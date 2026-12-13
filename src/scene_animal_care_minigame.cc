@@ -47,7 +47,7 @@ HarvestSpriteAnimalCareCore::HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCare
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
       sprite_460_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_488_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_4B0_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      round_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_4D8_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_500_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_528_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
@@ -140,7 +140,7 @@ extern "C" void func_080AE6C0(struct HardwareContext * context)
 EC void ResetAnimalCareMinigameTiles(HarvestSpriteAnimalCareCore * core)
 {
     core->tiles.timer.Reset(3);
-    core->tiles.unk_08.Reset(6);
+    core->tiles.round_banner.Reset(6);
     core->tiles.unk_18.Reset(5);
     core->tiles.unk_20.Reset(2);
     core->tiles.unk_28.Reset(4);
@@ -215,21 +215,16 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8, core->tiles.timer.GetTileIndex(), 2, 0,
                                                    ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
 
-    core->sprite_4B0_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
-    core->sprite_4B0_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(core->sprite_4B0_handle.Get(), 0);
-    core->sprite_4B0_parameters->x = 64;
-    core->sprite_4B0_parameters->y = 64;
-    IndexedResourceSpriteParameters * const start_banner_parameters = core->sprite_4B0_parameters.Get();
-    start_banner_parameters->tile_offset = core->tiles.unk_08.GetTileIndex();
-    core->sprite_4B0_parameters->palette_offset = 3;
-    core->sprite_4B0_group = core->sprite_4B0_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->sprite_4B0_group.tiles.GetData(),
-                         core->tiles.unk_08.GetTileIndex(), 0,
-                         core->sprite_4B0_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                             core->sprite_4B0_group.palettes.GetData(), OBJ_PLTT_BANKS[3],
-                             core->sprite_4B0_group.palettes.GetByteCount());
+    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
+    core->round_banner_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
+    core->round_banner_parameters->x = 64;
+    core->round_banner_parameters->y = 64;
+    core->round_banner_parameters->tile_offset = core->tiles.round_banner.GetTileIndex();
+    core->round_banner_parameters->palette_offset = 3;
+    core->round_banner_group = core->round_banner_handle->GetGroupData();
+    UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
+        core->tiles.round_banner, 3);
 
     core->sprite_4D8_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
     core->sprite_4D8_parameters = new IndexedResourceSpriteParameters;
@@ -392,8 +387,8 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
 
     if (core->animations_paused == 1 || core->phase == 2) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->sprite_4B0_group.sprites.Data(),
-            core->sprite_4B0_group.sprites.Count(), core->sprite_4B0_parameters.Get());
+            core->round_banner_group.sprites.Data(),
+            core->round_banner_group.sprites.Count(), core->round_banner_parameters.Get());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         core->sprite_4D8_group.sprites.Data(),
@@ -1550,33 +1545,12 @@ extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
     }
     IndexedResourceHandle * handle = new IndexedResourceHandle(
         core->pause_banner_archive.Get(), 0, PlaybackDelta);
-    core->sprite_4B0_handle = handle;
+    core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
-    core->sprite_4B0_group = core->sprite_4B0_handle->GetGroupData();
-    DmaTransferDescriptor transfer;
-    {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & range = core->sprite_4B0_group.tiles;
-        IndexedResourceTileUnit const * data = range.GetData();
-        u32 tile = core->tiles.unk_08.GetTileIndex();
-        u32 length = range.GetByteCount();
-        HardwareDmaQueue & destination = *queue;
-        transfer.SetCopy(data, OBJ_VRAM_TILES[tile], length);
-        destination.PushBack(transfer);
-    }
-    {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourcePaletteRange const & range = core->sprite_4B0_group.palettes;
-        IndexedResourcePaletteBank const * data = range.GetData();
-        u32 length = range.GetByteCount();
-        HardwareDmaQueue & destination = *queue;
-        DmaTransferDescriptor * command = &transfer;
-        void * palette = OBJ_PLTT_BANKS[RoundIndicatorPalette];
-        // Keep the Thumb argument order without emitting instructions.
-        asm ("" : "+l"(command), "+l"(palette));
-        command->SetCopy(data, palette, length);
-        destination.PushBack(transfer);
-    }
+    core->round_banner_group = core->round_banner_handle->GetGroupData();
+
+    UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
+        core->tiles.round_banner, RoundIndicatorPalette);
 
     DrawAnimalCareMinigameFrame(core);
 

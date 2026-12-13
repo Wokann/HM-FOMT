@@ -37,7 +37,7 @@ HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvesting
       clear_banner_archive(new IndexedResourceArchive(gMinigameClearBannerArchive)),
       miss_banner_archive(new IndexedResourceArchive(gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
-      start_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      round_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       score_summary_decoration_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       golden_swirl_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       harvesting_sprite_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
@@ -125,9 +125,9 @@ void HarvestSpriteHarvestingCore::PrepareDisplay()
 EC void ResetHarvestingMinigameTiles(HarvestSpriteHarvestingCore * core)
 {
     core->tiles.timer.Reset(3);
-    core->tiles.start_banner.Reset(6);
-    core->tiles.pause_banner.Reset(2);
-    core->tiles.score_summary_decoration.Reset(5);
+    core->tiles.round_banner.Reset(6);
+    core->tiles.score_summary_decoration.Reset(2);
+    core->tiles.result_score.Reset(5);
     core->tiles.golden_swirl.Reset(5);
     core->tiles.emotion_bubble.Reset(2);
     core->tiles.harvesting_sprite.Reset(4);
@@ -188,19 +188,16 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8,
         core->tiles.timer.GetTileIndex(), 2, 0, ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
 
-    core->start_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
-    core->start_banner_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(core->start_banner_handle.Get(), 0);
-    core->start_banner_parameters->x = 64;
-    core->start_banner_parameters->y = 64;
-    IndexedResourceSpriteParameters * const start_banner_parameters = core->start_banner_parameters.Get();
-    start_banner_parameters->tile_offset = core->tiles.start_banner.GetTileIndex();
-    core->start_banner_parameters->palette_offset = 3;
-    core->start_banner_group = core->start_banner_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->start_banner_group.tiles.GetData(),
-        core->tiles.start_banner.GetTileIndex(), 0, core->start_banner_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), core->start_banner_group.palettes.GetData(),
-        OBJ_PLTT_BANKS[3], core->start_banner_group.palettes.GetByteCount());
+    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
+    core->round_banner_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
+    core->round_banner_parameters->x = 64;
+    core->round_banner_parameters->y = 64;
+    core->round_banner_parameters->tile_offset = core->tiles.round_banner.GetTileIndex();
+    core->round_banner_parameters->palette_offset = 3;
+    core->round_banner_group = core->round_banner_handle->GetGroupData();
+    UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
+        core->tiles.round_banner, 3);
 
     core->golden_swirl_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
     core->golden_swirl_parameters = new IndexedResourceSpriteParameters;
@@ -301,8 +298,8 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
 
     if (static_cast<u32>(core->activity_state) - 2 <= 1 || core->phase == 2) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->start_banner_group.sprites.Data(),
-            core->start_banner_group.sprites.Count(), core->start_banner_parameters.Get());
+            core->round_banner_group.sprites.Data(),
+            core->round_banner_group.sprites.Count(), core->round_banner_parameters.Get());
     }
     if (core->show_score_summary) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
@@ -916,33 +913,12 @@ extern "C" void RunHarvestingMinigameRound(HarvestSpriteHarvestingCore * core)
     u16 effect_x_q8 = InitialEffectX * 256;
     IndexedResourceHandle * handle = new IndexedResourceHandle(
         core->pause_banner_archive.Get(), 0, PlaybackDelta);
-    core->start_banner_handle = handle;
+    core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
-    core->start_banner_group = core->start_banner_handle->GetGroupData();
-    DmaTransferDescriptor transfer;
-    {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & range = core->start_banner_group.tiles;
-        IndexedResourceTileUnit const * data = range.GetData();
-        u32 tile = core->tiles.start_banner.GetTileIndex();
-        u32 length = range.GetByteCount();
-        HardwareDmaQueue & destination = *queue;
-        transfer.SetCopy(data, OBJ_VRAM_TILES[tile], length);
-        destination.PushBack(transfer);
-    }
-    {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourcePaletteRange const & range = core->start_banner_group.palettes;
-        IndexedResourcePaletteBank const * data = range.GetData();
-        u32 length = range.GetByteCount();
-        HardwareDmaQueue & destination = *queue;
-        DmaTransferDescriptor * command = &transfer;
-        void * palette = OBJ_PLTT_BANKS[RoundIndicatorPalette];
-        // Keep the Thumb argument order without emitting instructions.
-        asm ("" : "+l"(command), "+l"(palette));
-        command->SetCopy(data, palette, length);
-        destination.PushBack(transfer);
-    }
+    core->round_banner_group = core->round_banner_handle->GetGroupData();
+
+    UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
+        core->tiles.round_banner, RoundIndicatorPalette);
 
     DrawHarvestingMinigameFrame(core);
     while (core->phase == Playing) {
@@ -1035,8 +1011,7 @@ struct HarvestingResultScores {
 
 enum HarvestScoreDrawStep {
     InitScore,
-    CountScore,
-    SkipScores,
+    UpdateScore,
 };
 
 template <HarvestScoreDrawStep Step>
@@ -1085,15 +1060,12 @@ static inline void DrawHarvestingResultNumber(HarvestSpriteHarvestingCore * core
     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
     void const * pixels = core->result_tiles[row].tiles;
 
-    // A row fits in 16 bits. Its zero high half keeps the slot address and byte count local to each
-    // draw.
+    // The zero high half keeps the score tile lookup inside the update loop.
     u32 offset = static_cast<u16>(row) >> 16;
     ObjTileCollectionEntry const * target =
-        Step == InitScore ? tile_slot : &core->tiles.score_summary_decoration + offset;
+        Step == InitScore ? tile_slot : &core->tiles.result_score + offset;
     u32 tile = row * TileCount + target->GetTileIndex();
     u32 bytes = sizeof(core->result_tiles[row].tiles);
-    if (Step == CountScore)
-        bytes += offset;
     UploadMinigameTiles(queue, pixels, tile, bytes);
 }
 
@@ -1154,7 +1126,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
         core->score_summary_decoration_parameters = decoration;
         decoration->x = 96;
         decoration->y = 117;
-        decoration->tile_offset = core->tiles.pause_banner.GetTileIndex();
+        decoration->tile_offset = core->tiles.score_summary_decoration.GetTileIndex();
         core->score_summary_decoration_parameters->palette_offset = ScoreSummaryPalette;
         core->score_summary_decoration_parameters->mosaic = true;
         core->score_summary_decoration_group = core->score_summary_decoration_handle->GetGroupData();
@@ -1163,7 +1135,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
         IndexedResourceTileRange const & tiles = core->score_summary_decoration_group.tiles;
         IndexedResourceTileUnit const * pixels = tiles.data;
-        u32 index = core->tiles.pause_banner.GetTileIndex();
+        u32 index = core->tiles.score_summary_decoration.GetTileIndex();
         UploadMinigameTiles(queue, pixels, index, tiles.GetByteCount());
     }
     UploadMinigamePalette(GetHardwareDmaQueue(&core->state),
@@ -1189,7 +1161,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     char text[8];
     for (row = 0; row <= 2; ++row) {
         FillHardwareDma3(0, &core->result_sprites[row], sizeof(core->result_sprites[row]));
-        ObjTileCollectionEntry const * slot = &core->tiles.score_summary_decoration;
+        ObjTileCollectionEntry const * slot = &core->tiles.result_score;
         DrawHarvestingResultNumber<InitScore>(core, row, 0, text, slot);
         // Build the OAM destination before resolving the tile, including the fixed total on the right.
         u8 * output;
@@ -1287,15 +1259,16 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                         increment_frames = 0;
                         ++shown.values[current_row];
                         core->music_player_2.Start(AUDIO_SFX_PICK_UP_ITEM);
-                        DrawHarvestingResultNumber<CountScore>(core, current_row,
-                                                               shown.values[current_row], text);
+                        DrawHarvestingResultNumber<UpdateScore>(core, current_row,
+                            shown.values[current_row], text);
                     }
                     if (shown.values[current_row] == target.values[current_row])
                         ++current_row;
                     if (keys & AcceptKeys) {
                         for (row = 0; row <= 2; ++row) {
                             shown.values[row] = target.values[row];
-                            DrawHarvestingResultNumber<SkipScores>(core, row, shown.values[row], text);
+                            DrawHarvestingResultNumber<UpdateScore>(core, row,
+                                shown.values[row], text);
                         }
                     }
                     if (shown.values[0] == target.values[0] && shown.values[1] == target.values[1]

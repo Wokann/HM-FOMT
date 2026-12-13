@@ -51,7 +51,7 @@ HarvestSpriteWateringCore::HarvestSpriteWateringCore(HarvestSpriteWateringSetup 
       clear_banner_archive(new IndexedResourceArchive(gMinigameClearBannerArchive)),
       miss_banner_archive(new IndexedResourceArchive(gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
-      sprite_550_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      round_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_578_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_5A0_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       actor_shadow_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
@@ -228,22 +228,17 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->timer_sprite = InitializeMosaicSpriteOam(timer_x, 8,
         core->tiles.timer.GetTileIndex(), 2, 0, ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
 
-    core->sprite_550_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
-    core->sprite_550_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(core->sprite_550_handle.Get(), 0);
-    core->sprite_550_parameters->x = 64;
-    core->sprite_550_parameters->y = 64;
-    IndexedResourceSpriteParameters * const start_banner = core->sprite_550_parameters.Get();
-    start_banner->tile_offset = core->tiles.round_banner.GetTileIndex();
-    core->sprite_550_parameters->palette_offset = 3;
-    core->sprite_550_parameters->mosaic = 1;
-    core->sprite_550_group = core->sprite_550_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-        core->sprite_550_group.tiles.GetData(), core->tiles.round_banner.GetTileIndex(),
-        0, core->sprite_550_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-        core->sprite_550_group.palettes.GetData(), OBJ_PLTT_BANKS[3],
-        core->sprite_550_group.palettes.GetByteCount());
+    core->round_banner_handle = new IndexedResourceHandle(core->start_banner_archive.Get(), 0, 256);
+    core->round_banner_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
+    core->round_banner_parameters->x = 64;
+    core->round_banner_parameters->y = 64;
+    core->round_banner_parameters->tile_offset = core->tiles.round_banner.GetTileIndex();
+    core->round_banner_parameters->palette_offset = 3;
+    core->round_banner_parameters->mosaic = 1;
+    core->round_banner_group = core->round_banner_handle->GetGroupData();
+    UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
+        core->tiles.round_banner, 3);
 
     core->sprite_578_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
     core->sprite_578_parameters = new IndexedResourceSpriteParameters;
@@ -439,8 +434,8 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
     if ((phase == WATERING_PLAYING && core->animations_paused == 1)
         || (phase == WATERING_ROUND_SETUP && core->demonstration_state != WATERING_FADE_OUT))
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->sprite_550_group.sprites.Data(),
-            core->sprite_550_group.sprites.Count(), core->sprite_550_parameters.Get());
+            core->round_banner_group.sprites.Data(),
+            core->round_banner_group.sprites.Count(), core->round_banner_parameters.Get());
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         core->sprite_578_group.sprites.Data(),
         core->sprite_578_group.sprites.Count(), core->sprite_578_parameters.Get());
@@ -1669,35 +1664,12 @@ extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
     i32 frame = 0;
     IndexedResourceHandle * handle = new IndexedResourceHandle(
         core->pause_banner_archive.Get(), 0, PlaybackDelta);
-    core->sprite_550_handle = handle;
+    core->round_banner_handle = handle;
     ResolveIndexedResourceHandle(handle, 0);
-    core->sprite_550_group = core->sprite_550_handle->GetGroupData();
+    core->round_banner_group = core->round_banner_handle->GetGroupData();
 
-    DmaTransferDescriptor transfer;
-    {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & range = core->sprite_550_group.tiles;
-        IndexedResourceTileUnit const * data = range.GetData();
-        u32 tile = core->tiles.round_banner.GetTileIndex();
-        u32 length = range.GetByteCount();
-        HardwareDmaQueue & destination = *queue;
-        transfer.SetCopy(data, OBJ_VRAM_TILES[tile], length);
-        destination.PushBack(transfer);
-    }
-    {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourcePaletteRange const & range = core->sprite_550_group.palettes;
-        IndexedResourcePaletteBank const * data = range.GetData();
-        u32 length = range.GetByteCount();
-        HardwareDmaQueue & destination = *queue;
-        DmaTransferDescriptor * command = &transfer;
-        void * palette = OBJ_PLTT_BANKS[RoundIndicatorPalette];
-        // Match the original Thumb argument order without emitting an
-        // instruction or fixing either value to a particular register.
-        asm ("" : "+l"(command), "+l"(palette));
-        command->SetCopy(data, palette, length);
-        destination.PushBack(transfer);
-    }
+    UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
+        core->tiles.round_banner, RoundIndicatorPalette);
 
     DrawWateringMinigameFrame(core);
     while (core->phase == WATERING_PLAYING) {
@@ -1722,16 +1694,14 @@ extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
     }
 }
 
-// This queue path keeps the native range reload after allocation and the
-// descriptor address used by the final word of the fast-path copy.
+// Reload the range after allocation before copying the existing descriptors.
 static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
     DmaTransferDescriptor * position, u32 count, DmaTransferDescriptor const * value)
 {
     u32 old_size = queue->last - queue->first;
     u32 new_size = old_size + std::max(old_size, count);
     DmaTransferDescriptor * storage = AllocateDmaDescriptors(new_size);
-    DmaTransferDescriptor * end;
-    end = storage;
+    DmaTransferDescriptor * end = storage;
     end = CopyDmaDescriptors(static_cast<HardwareDmaQueue volatile *>(queue)->first, position, end);
     if (count == 1) {
         std::construct(end, *value);
@@ -1744,6 +1714,7 @@ static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
     if (queue->first != nullptr)
         free(queue->first);
 
+    // Keep the byte extent first in the Thumb address calculation.
     u32 capacity = new_size * sizeof(DmaTransferDescriptor);
     capacity += reinterpret_cast<uptr>(storage);
     queue->first = storage;
@@ -1751,27 +1722,25 @@ static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
     queue->allocation.end = reinterpret_cast<DmaTransferDescriptor *>(capacity);
 }
 
-static inline void AppendTimeUpDmaTransfer(HardwareDmaQueue * queue, DmaTransferDescriptor * transfer)
+// Keep the append separate so the descriptor retains its stack slot.
+static inline void AppendTimeUpDmaTransfer(HardwareDmaQueue * queue, DmaTransferDescriptor const & transfer)
 {
-    DmaTransferDescriptor * value;
-    value = transfer;
     if (queue->last != queue->allocation.end) {
-        if (queue->last != nullptr) {
-            DmaTransferDescriptor const * source = value;
-            // Keep the final control word addressed through the descriptor.
-            asm ("" : "+l"(source));
-            std::construct(queue->last, *source);
-        }
+        if (queue->last != nullptr)
+            std::construct(queue->last, transfer);
         ++queue->last;
     } else {
-        GrowTimeUpDmaQueue(queue, queue->last, 1, value);
+        GrowTimeUpDmaQueue(queue, queue->last, 1, &transfer);
     }
 }
 
-static inline void SetTimeUpDmaCopy(DmaTransferDescriptor * transfer, void * source,
-    u32 destination, u32 size)
+// Use the resource byte count width to preserve the descriptor stack slots.
+static inline void QueueTimeUpDmaCopy(HardwareDmaQueue * queue,
+    void const * source, void * destination, u16 size)
 {
-    transfer->SetCopy(source, reinterpret_cast<void *>(destination), static_cast<u16>(size));
+    DmaTransferDescriptor transfer;
+    transfer.SetCopy(source, destination, size);
+    AppendTimeUpDmaTransfer(queue, transfer);
 }
 
 extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
@@ -1809,42 +1778,33 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
                 core->phase = WATERING_DEMONSTRATION;
                 core->watering_order_broken = 0;
                 {
-                    // Keep allocation, archive lookup and ownership transfer separate for the DMA stack slots.
+                    // Keep the allocation live across the archive lookup to preserve the DMA stack slots.
                     void * storage = ::operator new(sizeof(IndexedResourceHandle));
                     asm("" : : "l"(storage));
                     IndexedResourceArchive * resource = core->start_banner_archive.Get();
-                    asm("" : : "l"(resource));
                     IndexedResourceHandle * const handle = new (InPlace, storage) IndexedResourceHandle(
                         resource, 0, PlaybackDelta);
-                    core->sprite_550_handle = handle;
+                    core->round_banner_handle = handle;
                 }
-                ResolveIndexedResourceHandle(core->sprite_550_handle.Get(), 0);
-                core->sprite_550_group = core->sprite_550_handle->GetGroupData();
+                ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
+                core->round_banner_group = core->round_banner_handle->GetGroupData();
 
                 {
-                    DmaTransferDescriptor transfer;
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                    IndexedResourceTileRange const & range = core->sprite_550_group.tiles;
-                    IndexedResourceTileUnit * tiles = range.data;
+                    IndexedResourceTileRange const & range = core->round_banner_group.tiles;
+                    IndexedResourceTileUnit const * tiles = range.GetData();
                     i32 tile = core->tiles.round_banner.GetTileIndex();
                     u32 size = range.GetByteCount();
-                    SetTimeUpDmaCopy(&transfer, tiles, OBJ_VRAM0 + tile * TILE_SIZE_4BPP, size);
-                    AppendTimeUpDmaTransfer(queue, &transfer);
+                    QueueTimeUpDmaCopy(queue, tiles, OBJ_VRAM_TILES[tile], size);
                 }
                 {
-                    DmaTransferDescriptor transfer;
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                    IndexedResourcePaletteRange const & range = core->sprite_550_group.palettes;
-                    IndexedResourcePaletteBank * data = range.data;
-                    IndexedResourcePaletteBank * palette = data;
-                    u32 size = 0;
-                    if (data != nullptr)
-                        size = range.byte_count;
-                    {
-                        HardwareDmaQueue * destination = queue;
-                        SetTimeUpDmaCopy(&transfer, palette, OBJ_PLTT + RoundBannerPalette * sizeof(OBJ_PLTT_BANKS[0]), size);
-                        AppendTimeUpDmaTransfer(destination, &transfer);
-                    }
+                    IndexedResourcePaletteRange const & range = core->round_banner_group.palettes;
+                    IndexedResourcePaletteBank const * palette = range.GetData();
+                    u32 size = range.GetByteCount();
+                    // Retain the queue across descriptor setup for the Thumb copy path.
+                    HardwareDmaQueue * destination = queue;
+                    QueueTimeUpDmaCopy(destination, palette, OBJ_PLTT_BANKS[RoundBannerPalette], size);
                 }
 
                 core->total_watering_attempt_count += core->watering_attempt_count;
@@ -1892,13 +1852,10 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                 i32 tile = core->tiles.timer.GetTileIndex();
-                {
-                    DmaTransferDescriptor transfer;
-                    HardwareDmaQueue * destination = queue;
-                    SetTimeUpDmaCopy(&transfer, core->timer_tiles.tiles,
-                        OBJ_VRAM0 + tile * TILE_SIZE_4BPP, delta);
-                    AppendTimeUpDmaTransfer(destination, &transfer);
-                }
+                // Retain the queue across descriptor setup for the Thumb copy path.
+                HardwareDmaQueue * destination = queue;
+                QueueTimeUpDmaCopy(destination, core->timer_tiles.TileData(),
+                    OBJ_VRAM_TILES[tile], core->timer_tiles.TileBytes());
             }
         }
     }

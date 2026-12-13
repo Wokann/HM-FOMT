@@ -117,9 +117,9 @@ struct HarvestSpriteWateringCore : HardwareContext {
     HardwareBlendOwner blend;
     HardwareSpriteOamEntry timer_sprite;
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
-    SmartPtr<IndexedResourceHandle> sprite_550_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_550_parameters;
-    IndexedResourceGroupResult sprite_550_group;
+    SmartPtr<IndexedResourceHandle> round_banner_handle;
+    SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
+    IndexedResourceGroupResult round_banner_group;
     SmartPtr<IndexedResourceHandle> sprite_578_handle;
     SmartPtr<IndexedResourceSpriteParameters> sprite_578_parameters;
     IndexedResourceGroupResult sprite_578_group;

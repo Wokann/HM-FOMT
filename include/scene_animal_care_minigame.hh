@@ -23,7 +23,7 @@ struct AnimalCareMinigameTileHandles {
     AnimalCareMinigameTileHandles() {}
     ~AnimalCareMinigameTileHandles();
     ObjTileCollectionEntry timer;
-    ObjTileCollectionEntry unk_08;
+    ObjTileCollectionEntry round_banner;
     ObjTileCollectionEntry unk_10;
     ObjTileCollectionEntry unk_18;
     ObjTileCollectionEntry unk_20;
@@ -98,9 +98,9 @@ struct HarvestSpriteAnimalCareCore : HardwareContext {
     SmartPtr<IndexedResourceHandle> sprite_488_handle;
     SmartPtr<IndexedResourceSpriteParameters> sprite_488_parameters;
     IndexedResourceGroupResult sprite_488_group;
-    SmartPtr<IndexedResourceHandle> sprite_4B0_handle;
-    SmartPtr<IndexedResourceSpriteParameters> sprite_4B0_parameters;
-    IndexedResourceGroupResult sprite_4B0_group;
+    SmartPtr<IndexedResourceHandle> round_banner_handle;
+    SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
+    IndexedResourceGroupResult round_banner_group;
     SmartPtr<IndexedResourceHandle> sprite_4D8_handle;
     SmartPtr<IndexedResourceSpriteParameters> sprite_4D8_parameters;
     IndexedResourceGroupResult sprite_4D8_group;

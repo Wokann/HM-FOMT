@@ -23,9 +23,9 @@ struct HarvestSpriteHarvestingSetup {
 struct HarvestingMinigameTileHandles {
     ~HarvestingMinigameTileHandles();
     ObjTileCollectionEntry timer;
-    ObjTileCollectionEntry start_banner;
-    ObjTileCollectionEntry pause_banner;
+    ObjTileCollectionEntry round_banner;
     ObjTileCollectionEntry score_summary_decoration;
+    ObjTileCollectionEntry result_score;
     ObjTileCollectionEntry golden_swirl;
     ObjTileCollectionEntry emotion_bubble;
     ObjTileCollectionEntry result_banner;
@@ -76,9 +76,9 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
     HardwareSpriteOamEntry timer_sprite;
     HardwareSpriteOamEntry result_sprites[3];
     // Resource handles and drawing parameters own separate allocations. Groups borrow archive data.
-    SmartPtr<IndexedResourceHandle> start_banner_handle;
-    SmartPtr<IndexedResourceSpriteParameters> start_banner_parameters;
-    IndexedResourceGroupResult start_banner_group;
+    SmartPtr<IndexedResourceHandle> round_banner_handle;
+    SmartPtr<IndexedResourceSpriteParameters> round_banner_parameters;
+    IndexedResourceGroupResult round_banner_group;
     SmartPtr<IndexedResourceHandle> score_summary_decoration_handle;
     SmartPtr<IndexedResourceSpriteParameters> score_summary_decoration_parameters;
     IndexedResourceGroupResult score_summary_decoration_group;
