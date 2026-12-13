@@ -65,15 +65,14 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
         if (screen_y > 159)
             continue;
 
-        // Keep size and shape separate until both OAM fields have been extracted.
         u32 const size_index = coordinates >> 30;
-        asm ("" : : "r"(size_index));
         u32 const shape_offset = (coordinates & 0xc000u) >> 11;
+        // Finish the shape offset before combining it with the size bits.
         asm ("" : : "r"(shape_offset));
         u32 const offset = shape_offset | (size_index * sizeof(HardwareSpriteDimensions));
+        u8 const * sizes = reinterpret_cast<u8 const *>(&gHardwareSpriteDimensions);
         HardwareSpriteDimensions const dimensions =
-            *reinterpret_cast<HardwareSpriteDimensions const *>(
-                reinterpret_cast<u8 const *>(gHardwareSpriteDimensions) - -static_cast<i32>(offset));
+            *reinterpret_cast<HardwareSpriteDimensions const *>(sizes + offset);
         if (screen_x + dimensions.width <= 0 || screen_y + dimensions.height <= 0)
             continue;
 
@@ -82,9 +81,8 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
         u32 const palette_index = palette_bits >> 12;
         i32 palette_bank = banks[palette_index] - BANK_CACHE_BIAS;
         if (palette_bank < 0) {
-            palette_bank = palette_source->GetSpritePaletteBank(*reinterpret_cast<u8 const *>(
-                reinterpret_cast<uptr>(&palette_map) - -static_cast<i32>(palette_index
-                    + offsetof(GameScenePaletteIndices, resource_indices))));
+            u8 const & resource = palette_map.resource_indices[palette_index];
+            palette_bank = palette_source->GetSpritePaletteBank(resource);
             banks[palette_index] = palette_bank + BANK_CACHE_BIAS;
         }
         sprite.words.position_and_mode = PackWorldSpriteCoordinates(coordinates, screen_x, screen_y);
