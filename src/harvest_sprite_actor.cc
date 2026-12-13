@@ -3,6 +3,7 @@
 #include "actor_movement.hh"
 #include "npc_collection.hh"
 #include "farm.hh"
+#include "new.hh"
 #include "animal_actor.hh"
 #include "player_actor.hh"
 #include "world_prop_entities.hh"
@@ -70,12 +71,6 @@ extern "C" u16 const gHarvestSpriteEffectAnimations[] = {
 namespace
 {
 
-static inline void SetAnimalTargetKind(u8 * flags, HarvestSpriteWorkTargetKind kind, i32 keep_mask)
-{
-    // Keep the other bits in the first byte of the target record.
-    *flags = (*flags & keep_mask) | kind;
-}
-
 // Each getter returns an aligned coordinate pair before its distance is evaluated.
 struct ALIGN(4) FeederPositions
 {
@@ -93,11 +88,10 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
     Farm * farm, GameObject const * world, u32 map, i32 x, i32 y, HarvestSpriteWorkTarget const * reservations)
 {
     HarvestSpriteWorkTarget result;
+    // Each branch constructs its candidate in the same slot before the feeder coordinates.
     u8 candidate_storage[sizeof(HarvestSpriteWorkTarget)] ALIGN(4);
     FeederPositions positions;
     Vec2 const * feeder_position;
-    u8 * target_flags;
-    i32 feeder_kind_mask;
     i32 empty_feeders;
     u32 feeder_distance;
     u32 feeder_index;
@@ -124,7 +118,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
             if (nearest_distance < pregnancy_capacity)
             {
                 Vec2 const * pregnancy_coordinates = &positions.pregnancy_position;
-                i32 pregnancy_kind_mask = ~0xF;
                 do
                 {
                     u32 has_linked_animal =
@@ -150,9 +143,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                         if (result.kind == HARVEST_SPRITE_TARGET_NONE || pregnancy_distance < nearest_distance)
                         {
                             HarvestSpriteWorkTarget & candidate =
-                                *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
-                            SetAnimalTargetKind(candidate_storage, HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH,
-                                                pregnancy_kind_mask);
+                                *new (InPlace, candidate_storage) HarvestSpriteWorkTarget;
+                            candidate.kind = HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH;
                             candidate.x_or_index = static_cast<u8>(pregnancy_index);
                             if (!HasHarvestSpriteWorkTarget(reservations, candidate))
                             {
@@ -236,8 +228,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                             feeder_position = &positions.barn_position;
                             do
                             {
-                                target_flags = candidate_storage;
-                                feeder_kind_mask = ~0xF;
                                 u32 barn_feeder_empty = 0;
                                 if (feeder_index < BarnFeederCount)
                                 {
@@ -258,10 +248,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                                         feeder_distance < nearest_distance)
                                     {
                                         HarvestSpriteWorkTarget & candidate =
-                                            *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
-                                        SetAnimalTargetKind(target_flags,
-                                                            HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH,
-                                                            feeder_kind_mask);
+                                            *new (InPlace, candidate_storage) HarvestSpriteWorkTarget;
+                                        candidate.kind = HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH;
                                         candidate.x_or_index = static_cast<u8>(feeder_index);
                                         result = candidate;
                                         nearest_distance = feeder_distance;
@@ -358,8 +346,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                             feeder_position = &positions.coop_position;
                             do
                             {
-                                target_flags = candidate_storage;
-                                feeder_kind_mask = ~0xF;
                                 u32 coop_feeder_empty = 0;
                                 if (feeder_index < CoopFeederCount)
                                 {
@@ -380,10 +366,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                                         feeder_distance < nearest_distance)
                                     {
                                         HarvestSpriteWorkTarget & candidate =
-                                            *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
-                                        SetAnimalTargetKind(target_flags,
-                                                            HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH,
-                                                            feeder_kind_mask);
+                                            *new (InPlace, candidate_storage) HarvestSpriteWorkTarget;
+                                        candidate.kind = HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH;
                                         candidate.x_or_index = static_cast<u8>(feeder_index);
                                         result = candidate;
                                         nearest_distance = feeder_distance;
@@ -398,7 +382,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
         }
     }
     u32 animal_id = ENTITY_BARN_ANIMAL_SLOT_1;
-    i32 entity_kind_mask = ~0xF;
     do
     {
         AnimalActor const * work_animal = static_cast<AnimalActor *>(world->GetEntity(animal_id));
@@ -413,8 +396,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
             if ((result.kind == HARVEST_SPRITE_TARGET_NONE) || (animal_distance < nearest_distance))
             {
                 HarvestSpriteWorkTarget & candidate =
-                    *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
-                SetAnimalTargetKind(candidate_storage, HARVEST_SPRITE_TARGET_BARN_ANIMAL, entity_kind_mask);
+                    *new (InPlace, candidate_storage) HarvestSpriteWorkTarget;
+                candidate.kind = HARVEST_SPRITE_TARGET_BARN_ANIMAL;
                 candidate.x_or_index = static_cast<u8>(animal_id - ENTITY_BARN_ANIMAL_SLOT_1);
                 if (!HasHarvestSpriteWorkTarget(reservations, candidate))
                 {
@@ -433,7 +416,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
         ++chicken_id;
     } while (chicken_id <= ENTITY_ANIMAL_CHICKEN_SLOT_8);
     u32 egg_id = COOP_EGG_ENTITY_SLOT_1;
-    entity_kind_mask = ~0xF;
     do
     {
         AEntity const * egg = world->GetEntity(egg_id);
@@ -447,8 +429,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
             if ((result.kind == HARVEST_SPRITE_TARGET_NONE) || (egg_distance < nearest_distance))
             {
                 HarvestSpriteWorkTarget & candidate =
-                    *reinterpret_cast<HarvestSpriteWorkTarget *>(candidate_storage);
-                SetAnimalTargetKind(candidate_storage, HARVEST_SPRITE_TARGET_EGG, entity_kind_mask);
+                    *new (InPlace, candidate_storage) HarvestSpriteWorkTarget;
+                candidate.kind = HARVEST_SPRITE_TARGET_EGG;
                 candidate.x_or_index = static_cast<u8>(egg_id - COOP_EGG_ENTITY_SLOT_1);
                 if (!HasHarvestSpriteWorkTarget(reservations, candidate))
                 {
