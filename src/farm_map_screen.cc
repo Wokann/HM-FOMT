@@ -150,25 +150,23 @@ extern MapTilePatchFrameHeader const gFarmMapWinterMailboxStyleTiles;
 extern MapTilePatchFrameHeader const gFarmMapWinterWindowStyleTiles;
 }
 
-static inline volatile u16 * GetFarmMapOverlayTile(u32 first_screen, u32 x, u32 y, u32 mask)
+static inline volatile u16 * GetFarmMapOverlayTile(u32 first_screen, u32 x, u32 y)
 {
-    uptr row_address = BG_VRAM + ((y & mask) << 6);
     u32 screen = (y >> 5) * 2 + (x >> 5) + first_screen;
-    return reinterpret_cast<volatile u16 *>(screen * BG_SCREEN_SIZE + row_address) + (x & mask);
+    return &BG_VRAM_DATA->screen_rows[screen][y & 31][x & 31];
 }
+
 // Separate the soil address from the row shared by the other tile writes.
 // The halfword conversion contributes zero for the valid map coordinates.
-
 static inline u32 KeepFarmMapSoilAddressSeparate(u32 coordinate)
 {
     return static_cast<u32>(static_cast<u16>(coordinate)) >> 16;
 }
 
-static inline volatile u16 * GetFarmMapSoilTile(u32 first_screen, u32 x, u32 screen_row, u32 y, u32 row_bias, u32 mask)
+static inline volatile u16 * GetFarmMapSoilTile(u32 first_screen, u32 x, u32 screen_row, u32 y, u32 row_bias)
 {
-    uptr screen_address = (screen_row + (x >> 5) + first_screen) * BG_SCREEN_SIZE;
-    uptr row_address = BG_VRAM + (((y + row_bias) & mask) << 6);
-    return reinterpret_cast<volatile u16 *>(screen_address + row_address) + (x & mask);
+    u32 screen = screen_row + (x >> 5) + first_screen;
+    return &BG_VRAM_DATA->screen_rows[screen][(y + row_bias) & 31][x & 31];
 }
 
 void FarmMapScreenCore::LoadGraphics()
@@ -207,7 +205,6 @@ void FarmMapScreenCore::LoadGraphics()
     {
         u32 column = 0;
         FieldPlot const * plots = save->farm.field.plots;
-        u32 screen_mask = 31;
         u32 map_y = row + PlotOriginY;
         u32 soil_block_bias = KeepFarmMapSoilAddressSeparate(row);
         for (; column < Farm::FIELD_WIDTH; ++column)
@@ -219,11 +216,11 @@ void FarmMapScreenCore::LoadGraphics()
                 case 0:
                     break;
                 case 1:
-                    *GetFarmMapSoilTile(SoilScreen, map_x, (map_y >> 5) * 2 + soil_block_bias, map_y, KeepFarmMapSoilAddressSeparate(map_x), screen_mask) =
-                        ShadedTilledGround;
+                    *GetFarmMapSoilTile(SoilScreen, map_x, (map_y >> 5) * 2 + soil_block_bias,
+                        map_y, KeepFarmMapSoilAddressSeparate(map_x)) = ShadedTilledGround;
                     break;
                 case 2:
-                    *GetFarmMapOverlayTile(SoilScreen, map_x, map_y, screen_mask) = WateredGround;
+                    *GetFarmMapOverlayTile(SoilScreen, map_x, map_y) = WateredGround;
                     break;
             }
             u32 stage = plot.GetContentsStage();
@@ -233,7 +230,7 @@ void FarmMapScreenCore::LoadGraphics()
                 {
                     u32 crop = plot.GetContentsType();
                     if (crop <= LastCropTile)
-                        *GetFarmMapOverlayTile(CropScreen, map_x, map_y, screen_mask) = gFarmMapScreenTileLookup[crop];
+                        *GetFarmMapOverlayTile(CropScreen, map_x, map_y) = gFarmMapScreenTileLookup[crop];
                 }
             }
         }
@@ -585,7 +582,7 @@ void FarmMapScreenCore::SetTilemapPalette(u32 first_screen, u32 left, u32 row,
     u32 bottom = height + row;
     if (row < bottom) {
         do {
-            u32 palette_bits = (u16)(palette << 12) & *palette_field;
+            u32 palette_bits = static_cast<u16>(palette << 12) & *palette_field;
             u32 column = left;
             u32 following_row = row + 1;
             if (column < right) {
@@ -593,19 +590,18 @@ void FarmMapScreenCore::SetTilemapPalette(u32 first_screen, u32 left, u32 row,
                 row &= 31;
                 // This empty block changes the row-offset register, not the VRAM accesses.
                 do {} while (0);
-                u32 row_address = reinterpret_cast<u32>(BG_SCREEN_BLOCKS[0]) + (row << 6);
+                uptr row_address = BG_VRAM + row * 32 * sizeof(u16);
                 u32 tile_flags = 0xfff;
                 do {
-                    u32 low_column;
-                    u16 *entry = reinterpret_cast<u16 *>(
-                        ((first_screen + (row_block + (column >> 5))) << 11) + row_address
-                        + (low_column = ((column & 31) << 1)));
+                    u16 * entry = reinterpret_cast<u16 *>(
+                        (first_screen + (row_block + (column >> 5))) * BG_SCREEN_SIZE + row_address
+                        + (column & 31) * sizeof(u16));
                     // Keep the device access visible to agbcp; these constraints emit no instructions.
                     __asm__ volatile ("" : "+m"(*entry));
                     u32 entry_bits = *entry;
                     entry_bits &= tile_flags;
                     entry_bits |= palette_bits;
-                    *entry = (u16)entry_bits;
+                    *entry = static_cast<u16>(entry_bits);
                     __asm__ volatile ("" : "+m"(*entry));
                     ++column;
                 } while (column < right);
