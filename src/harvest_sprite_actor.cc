@@ -677,16 +677,14 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
                     MakePlotFoodProduct(product, (static_cast<u8>(fatigue) << 16) | id_and_stamina);
                     u32 price = product->GetPrice();
                     // Keep each arm's nonzero test in r1 so agbcp does not merge the two returns.
-                    register u32 mask asm("r1") = -price | price;
-                    asm("" : "+l"(mask));
+                    register u32 const mask asm("r1") = -price | price;
                     return mask >> 31;
                 }
                 case RucksackItem::KIND_ARTICLE:
                 {
                     u32 price = Product(item.GetArticle()).GetPrice();
                     // Keep each arm's nonzero test in r1 so agbcp does not merge the two returns.
-                    register u32 mask asm("r1") = -price | price;
-                    asm("" : "+l"(mask));
+                    register u32 const mask asm("r1") = -price | price;
                     return mask >> 31;
                 }
                 }

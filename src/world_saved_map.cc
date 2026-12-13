@@ -1577,9 +1577,7 @@ static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTree * owner,
     SavedMapTreeNode * current = static_cast<SavedMapTreeNode *>(candidate->parent);
     cache = state;
     while (current != nullptr) {
-        bool below = false;
-        if (current->entry.key < kind)
-            below = true;
+        bool const below = (current->entry.key < kind);
         if (!below) {
             candidate = current;
             current = static_cast<SavedMapTreeNode *>(candidate->left);
@@ -1588,14 +1586,12 @@ static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTree * owner,
         }
     }
     // Keep the sentinel in r3 for the comparison with the lower bound.
-    register SavedMapTreeNode * header asm("r3") = static_cast<SavedMapTreeNode *>(state->header);
-    asm ("" : "+l"(header));
+    register SavedMapTreeNode * const header asm("r3") = static_cast<SavedMapTreeNode *>(state->header);
+    // Return the sentinel itself on a miss to keep the original branch target.
     if (candidate == header)
         candidate = header;
     else {
-        bool found_higher_key = false;
-        if (kind < candidate->entry.key)
-            found_higher_key = true;
+        bool const found_higher_key = (kind < candidate->entry.key);
         if (found_higher_key)
             candidate = header;
     }
