@@ -7,12 +7,6 @@
 #include "ui_text_window.hh"
 #include <string.h>
 
-static inline void FillUiTextWindowTilemap(void * destination, u32 value)
-{
-    // The native window clears the first ten rows of its screen block.
-    CpuFastSet(&value, destination, (CPUSET_SRC_FIXED | 0xA0));
-}
-
 static inline void UploadUiTextWindowPalette(u32 palette)
 {
     CpuFastSet(gUiSharedPalette, BG_PLTT_BANKS[palette], PLTT_SIZE_4BPP / sizeof(u32));
@@ -21,9 +15,8 @@ static inline void UploadUiTextWindowPalette(u32 palette)
 bool UiTextWindowBorderCommand::Run()
 {
     u16 entry = ((first_tile + 3) & 0x3FF) | (palette << 12);
-    u32 value = entry | (static_cast<u32>(entry) << 16);
-    FillUiTextWindowTilemap(BG_SCREEN_BLOCKS[screen_block],
-        value);
+    u32 fill = entry | (static_cast<u32>(entry) << 16);
+    FillUiTextWindowTilemap(BG_SCREEN_BLOCKS[screen_block], fill);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[screen_block],
         x, 0, width, height, first_tile, palette);
     UploadUiTextWindowPalette(palette);

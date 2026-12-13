@@ -23,6 +23,12 @@ struct UiPosition {
 #include "gbaio.h"
 #include "gbasvc.h"
 
+// Fill ten rows of 32 tiles. Keep the source word on the stack for the BIOS transfer.
+static inline void FillUiTextWindowTilemap(u16 * destination, u32 volatile value)
+{
+    CpuFastSet(const_cast<u32 const *>(&value), destination, CPUSET_SRC_FIXED | (10 * 32 / 2));
+}
+
 #pragma interface "ui_text_window_commands.cc"
 
 struct UiTextWindow;

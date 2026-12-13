@@ -133,19 +133,12 @@ bool UiTextInputAdapter::Resume()
     return allow_resume && HasUiTextAdvanceKeys(static_cast<u8>(pressed));
 }
 
-static inline void FillUiFastWords(u32 value, void * destination, u32 count)
-{
-    // Keep the fill word in its own stack slot for the BIOS transfer.
-    u32 volatile source = value;
-    CpuFastSet(const_cast<u32 const *>(&source), destination, CPUSET_SRC_FIXED | count);
-}
-
 bool UiTextWindowSetupCommand::Run()
 {
     UiTextWindowSetupCommand * command = this;
     u16 tile = ((command->first_tile + 3) & 0x3FF) | (command->background_palette << 12);
     u32 fill = tile | (static_cast<u32>(tile) << 16);
-    FillUiFastWords(fill, BG_SCREEN_BLOCKS[command->screen_block], 160);
+    FillUiTextWindowTilemap(BG_SCREEN_BLOCKS[command->screen_block], fill);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[command->screen_block],
         16, 0, 14, 3, command->first_tile, command->background_palette);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[command->screen_block],
