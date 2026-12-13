@@ -93,21 +93,15 @@ SceneTransitionOwner CookingSceneCore::Run()
         switch (phase) {
         case Start:
             if (show_recipes) {
-                // Empty constraints preserve the old Thumb register choices.
+                // Load the page offset in r1 instead of advancing the previous field offset.
                 asm volatile ("" : : : "r1");
-                register u32 page_offset asm("r1") = offsetof(CookingSceneCore, recipe_page);
-                asm ("" : "+l"(page_offset));
-                register u8 * page asm("r0") = reinterpret_cast<u8 *>(this) + page_offset;
-                asm ("" : "+l"(page));
-                u8 zero = 0;
-                asm ("" : "+l"(zero));
-                *page = zero;
-                register u8 const * count asm("r1") = &recipe_count;
-                asm ("" : "+l"(count));
-                last_recipe_page = *count / 8;
-                if (*count % 8 == 0)
+                register u32 const page_offset asm("r1") = offsetof(CookingSceneCore, recipe_page);
+                asm ("" : : "l"(page_offset), "l"(&recipe_page));
+                recipe_page = 0;
+                last_recipe_page = recipe_count / 8;
+                if (recipe_count % 8 == 0)
                     --last_recipe_page;
-                selected_recipe_row = zero;
+                selected_recipe_row = 0;
                 last_recipe_row = 7;
                 phase = StoredRecipeList;
             } else {
@@ -119,12 +113,10 @@ SceneTransitionOwner CookingSceneCore::Run()
             if (result == -1)
                 finished = 1;
             if (result == 1) {
-                register u32 displacement asm("r2") = offsetof(CookingSceneCore, phase);
-                asm ("" : "+l"(displacement));
-                register i16 * next_phase asm("r1") =
-                    reinterpret_cast<i16 *>(reinterpret_cast<u8 *>(this) + displacement);
-                asm ("" : "+l"(next_phase));
-                *next_phase = StoredRecipeDetails;
+                // Use r2 for the phase offset and leave r0 free for the new state.
+                register u32 const phase_offset asm("r2") = offsetof(CookingSceneCore, phase);
+                asm ("" : : "l"(phase_offset), "l"(&phase));
+                phase = StoredRecipeDetails;
             }
             break;
         }
