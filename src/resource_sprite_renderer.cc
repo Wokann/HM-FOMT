@@ -125,8 +125,7 @@ void LoadResourceSprite(ResourceSpriteRenderer * renderer, IndexedResourceGroupR
         u32 const rectangular_shifts = (1 << 0) | (2 << 4) | (3 << 8) | (5 << 12);
         u32 const square_shifts = (0 << 0) | (2 << 4) | (4 << 8) | (6 << 12);
         u32 size_shifts = (rectangular_shifts << 16) | square_shifts;
-        // Read shape from the high byte of attr0 as in the native loader.
-        if (reinterpret_cast<u8 const *>(sprite)[1] >> 6)
+        if (sprite->shape != 0)
             size_shifts = rectangular_shifts;
         u32 size_shift = (size_shifts >> (sprite->size * 4)) & 15;
         tile_source = tiles + sprite->tile_index;

@@ -1440,8 +1440,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                         HardwareDmaQueue * active_queue;
                         // Keep the queue pointer live across the descriptor setup.
                         THUMB_REGISTER_SCOPE(3, active_queue = palette_queue);
-                        i32 destination_address = (slot_index * TILE_SIZE_4BPP) + OBJ_PLTT;
-                        transfer.SetCopy(source, reinterpret_cast<void *>(destination_address), byte_count);
+                        transfer.SetCopy(source, OBJ_PLTT_BANKS[slot_index], byte_count);
                         AppendFrisbeeDmaTransfer(active_queue, descriptor);
                     }
 
@@ -1456,8 +1455,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                         HardwareDmaQueue * active_queue;
                         // Keep the queue pointer live across the descriptor setup.
                         THUMB_REGISTER_SCOPE(3, active_queue = tile_queue);
-                        i32 destination_address = (slot_index * TILE_SIZE_4BPP) + OBJ_VRAM0;
-                        transfer.SetCopy(source, reinterpret_cast<void *>(destination_address), byte_count);
+                        transfer.SetCopy(source, OBJ_VRAM_TILES[slot_index], byte_count);
                         AppendFrisbeeDmaTransfer(active_queue, descriptor);
                     }
                     core->sprite_430.visible = 1;
@@ -1778,14 +1776,14 @@ static void DrawFrisbeePaletteMappedSprites(
     FrisbeePalettePairTiles *);
 extern "C" void DrawFrisbeeDistanceInterface(FrisbeeCore * core);
 
+template <class Block>
 static inline void QueueFrisbeeDrawTransfer(HardwareDmaQueue * pending_queue,
-    void const * source, u32 slot_index, u32 byte_count, u32 base, u32 source_offset = 0)
+    void const * source, u32 slot_index, u32 byte_count, Block * base, u32 source_offset = 0)
 {
     // Keep the queue live across descriptor initialization.
     HardwareDmaQueue * queue = pending_queue;
     DmaTransferDescriptor transfer;
-    transfer.SetCopy(static_cast<u8 const *>(source) + source_offset,
-        reinterpret_cast<void *>(slot_index * TILE_SIZE_4BPP + base), byte_count);
+    transfer.SetCopy(static_cast<u8 const *>(source) + source_offset, base[slot_index], byte_count);
     queue->PushBack(transfer);
 }
 
@@ -1807,9 +1805,11 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     {
         group = core->pause_banner_archive.GetGroupData(0);
         QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), core->tiles_498.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+            group.tiles.GetData(), core->tiles_498.GetTileIndex(),
+            group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-            group.palettes.GetData(), core->palette_4A0.GetIndex(), group.palettes.GetByteCount(), OBJ_PLTT);
+            group.palettes.GetData(), core->palette_4A0.GetIndex(),
+            group.palettes.GetByteCount(), OBJ_PLTT_BANKS);
         parameters.x = 64;
         parameters.y = 64;
         parameters.palette_offset = core->palette_4A0.GetIndex();
@@ -1830,10 +1830,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 {
                     QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                         group.tiles.GetData(), core->tiles_498.GetTileIndex(),
-                        group.tiles.GetByteCount(), OBJ_VRAM0);
+                        group.tiles.GetByteCount(), OBJ_VRAM_TILES);
                     QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                         group.palettes.GetData(), core->palette_4A0.GetIndex(),
-                        group.palettes.GetByteCount(), OBJ_PLTT);
+                        group.palettes.GetByteCount(), OBJ_PLTT_BANKS);
                     core->loaded_round_banner = FRISBEE_ROUND_BANNER_START;
                 }
                 break;
@@ -1843,10 +1843,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 {
                     QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                         group.tiles.GetData(), core->tiles_498.GetTileIndex(),
-                        group.tiles.GetByteCount(), OBJ_VRAM0);
+                        group.tiles.GetByteCount(), OBJ_VRAM_TILES);
                     QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                         group.palettes.GetData(), core->palette_4A0.GetIndex(),
-                        group.palettes.GetByteCount(), OBJ_PLTT);
+                        group.palettes.GetByteCount(), OBJ_PLTT_BANKS);
                     core->loaded_round_banner = FRISBEE_ROUND_BANNER_MISS;
                 }
                 break;
@@ -1856,10 +1856,10 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 {
                     QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                         group.tiles.GetData(), core->tiles_498.GetTileIndex(),
-                        group.tiles.GetByteCount(), OBJ_VRAM0);
+                        group.tiles.GetByteCount(), OBJ_VRAM_TILES);
                     QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                         group.palettes.GetData(), core->palette_4A0.GetIndex(),
-                        group.palettes.GetByteCount(), OBJ_PLTT);
+                        group.palettes.GetByteCount(), OBJ_PLTT_BANKS);
                     core->loaded_round_banner = FRISBEE_ROUND_BANNER_GOOD;
                 }
                 break;
@@ -1937,17 +1937,17 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.tiles.GetData(), core->palette_pair_tiles.tiles.GetTileIndex(),
-                group.tiles.GetByteCount(), OBJ_VRAM0);
+                group.tiles.GetByteCount(), OBJ_VRAM_TILES);
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
                 group.palettes.GetData(), core->palette_pair_tiles.palettes[0].GetIndex(),
-                group.palettes.GetByteCount() >> 1, OBJ_PLTT);
+                group.palettes.GetByteCount() >> 1, OBJ_PLTT_BANKS);
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                 IndexedResourcePaletteBank const * palette_source = group.palettes.GetData();
                 u32 half_size = group.palettes.GetByteCount() >> 1;
                 QueueFrisbeeDrawTransfer(queue, palette_source,
                     core->palette_pair_tiles.palettes[1].GetIndex(),
-                    group.palettes.GetByteCount() >> 1, OBJ_PLTT, half_size);
+                    group.palettes.GetByteCount() >> 1, OBJ_PLTT_BANKS, half_size);
             }
         }
         {
@@ -1974,7 +1974,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         if (core->sprite_350.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4C8.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+                group.tiles.GetData(), core->tiles_4C8.GetTileIndex(),
+                group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
@@ -1990,7 +1991,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     if (core->sprite_238.animation_update.flags.group_changed)
     {
         QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-            group.tiles.GetData(), core->tiles_468.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+            group.tiles.GetData(), core->tiles_468.GetTileIndex(),
+            group.tiles.GetByteCount(), OBJ_VRAM_TILES);
     }
     DrawFrisbeeSpriteGroup(core, group, parameters);
     if (core->sprite_3F8.visible == 1)
@@ -2006,7 +2008,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         if (core->sprite_3F8.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4E0.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+                group.tiles.GetData(), core->tiles_4E0.GetTileIndex(),
+                group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
@@ -2024,7 +2027,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         if (core->sprite_430.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4F0.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+                group.tiles.GetData(), core->tiles_4F0.GetTileIndex(),
+                group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
@@ -2042,7 +2046,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         if (core->sprite_388.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4D0.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+                group.tiles.GetData(), core->tiles_4D0.GetTileIndex(),
+                group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
@@ -2060,7 +2065,8 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         if (core->sprite_318.animation_update.flags.group_changed)
         {
             QueueFrisbeeDrawTransfer(GetHardwareDmaQueue(&core->state),
-                group.tiles.GetData(), core->tiles_4B8.GetTileIndex(), group.tiles.GetByteCount(), OBJ_VRAM0);
+                group.tiles.GetData(), core->tiles_4B8.GetTileIndex(),
+                group.tiles.GetByteCount(), OBJ_VRAM_TILES);
         }
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
