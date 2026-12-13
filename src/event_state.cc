@@ -1,19 +1,11 @@
 #include "event_state.hh"
+#include "utility/container_algorithms.hh"
 
-#include <string.h>
 #include <algorithm>
 
 extern template u16 const * std::find(u16 const *, u16 const *, u16 const &);
 extern template u16 * std::find(u16 *, u16 *, u16 const &);
 
-
-// The native erase path and range-copy operation each guard an empty
-// range. Copy left with memmove; the now-unused final entry is not cleared.
-static inline void CopyEventVariableRange(u16 const * first, u16 const * last, u16 * destination)
-{
-    if (last != first)
-        std::copy(first, last, destination);
-}
 bool GameEventState::HasRegisteredEvents() const
 {
     return registered_variables.count != 0;
@@ -44,8 +36,9 @@ void GameEventState::RemoveEventVariable(u16 value)
     {
         u16 * const last = registered_variables.values + registered_variables.count;
         u16 * const next = entry + 1;
+        // Shift the live entries left without clearing the vacated slot.
         if (next != last)
-            CopyEventVariableRange(next, last, entry);
+            copy_ptrs_inl(next, last, entry, __true_type());
         --registered_variables.count;
     }
 }

@@ -1,5 +1,7 @@
 #include "game_state.hh"
 
+#include <algorithm>
+
 GameStateSaveImage::GameStateSaveImage(GameStateSaveImage const & other)
     : owns_mountain_cottage(other.owns_mountain_cottage),
       owns_town_cottage(other.owns_town_cottage),
@@ -52,8 +54,7 @@ GameEventState::GameEventState(GameEventState const & other)
     u16 const * last = reinterpret_cast<u16 const *>(
         count * sizeof(*first) + reinterpret_cast<uptr>(first));
     if (last != first)
-        memmove(destination, first,
-            reinterpret_cast<u8 const *>(last) - reinterpret_cast<u8 const *>(first));
+        std::copy(first, last, destination);
     registered_variables.count = count;
     active_romance_event = other.active_romance_event;
 

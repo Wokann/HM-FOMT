@@ -538,20 +538,21 @@ inline u32 * ReferencePageStarredLines::Allocator::AllocateBytes(u32 bytes) cons
     return result;
 }
 
-static inline u8 * CopyReferenceLineBytes(u8 * destination, u8 const * first, u8 const * last)
-{
-    if (last != first)
-    {
-        u32 bytes = last - first;
-        return static_cast<u8 *>(memmove(destination, first, bytes)) + bytes;
-    }
-    return destination;
-}
-
 static inline u32 * CopyReferenceStarredLines(u32 * destination, u32 const * first, u32 const * last)
 {
-    return reinterpret_cast<u32 *>(CopyReferenceLineBytes(reinterpret_cast<u8 *>(destination),
-        reinterpret_cast<u8 const *>(first), reinterpret_cast<u8 const *>(last)));
+    u32 * end;
+    if (last != first)
+    {
+        // Advance from the address returned by memmove using the full byte span.
+        u32 bytes = reinterpret_cast<u8 const *>(last) - reinterpret_cast<u8 const *>(first);
+        u8 * copy = static_cast<u8 *>(memmove(destination, first, bytes));
+        end = reinterpret_cast<u32 *>(copy + bytes);
+    }
+    else
+    {
+        end = destination;
+    }
+    return end;
 }
 
 static inline void AppendReferenceStarredLine(ReferencePageStarredLines & rows, u32 const & value)
@@ -573,6 +574,7 @@ static inline void AppendReferenceStarredLine(ReferencePageStarredLines & rows, 
             *end++ = value;
         if (rows.first)
             rows.allocation.Deallocate(rows.first, rows.allocation.end - rows.first);
+        // Adding the byte extent first preserves the Thumb operand order.
         u32 * capacity_end = reinterpret_cast<u32 *>(
             capacity * sizeof(u32) + reinterpret_cast<uptr>(replacement));
         rows.first = replacement;
