@@ -582,13 +582,6 @@ static inline void UnpackFestivalBgTiles(FestivalMapVisual const & visual)
         Unpack(visual.tiles_lz, BG_VRAM_TILES[visual.destination_tile]);
 }
 
-struct PACKED SavedMapBgTile {
-    u16 tile_index : 10;
-    u16 flip_x : 1;
-    u16 flip_y : 1;
-    u16 palette : 4;
-};
-
 void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
 {
     GameSceneWorldMap::LoadTiles(queue);
@@ -671,9 +664,9 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
                 u8 styles[3];
                 memcpy(styles, gFarmMailboxStylePaletteBanks, sizeof(styles));
                 u32 tile = mailbox_y * GetMapData(map_data_id)->width + x;
-                SavedMapBgTile * target = reinterpret_cast<SavedMapBgTile *>(tile_layers[1]) + tile;
+                WorldMapBgTile * target = tile_layers[1] + tile;
                 target->palette = styles[save->farm.farm_house.GetMailboxStyle()];
-                target = reinterpret_cast<SavedMapBgTile *>(tile_layers[2]) + tile;
+                target = tile_layers[2] + tile;
                 target->palette = styles[save->farm.farm_house.GetMailboxStyle()];
             }
         }
@@ -685,9 +678,9 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
                 u8 styles[3];
                 memcpy(styles, gFarmDoghouseStylePaletteBanks, sizeof(styles));
                 u32 tile = doghouse_y * GetMapData(map_data_id)->width + x;
-                SavedMapBgTile * target = reinterpret_cast<SavedMapBgTile *>(tile_layers[1]) + tile;
+                WorldMapBgTile * target = tile_layers[1] + tile;
                 target->palette = styles[save->farm.farm_house.GetDoghouseStyle()];
-                target = reinterpret_cast<SavedMapBgTile *>(tile_layers[2]) + tile;
+                target = tile_layers[2] + tile;
                 target->palette = styles[save->farm.farm_house.GetDoghouseStyle()];
             }
         }
@@ -708,9 +701,9 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
                 u8 styles[3];
                 memcpy(styles, gFarmWinterMailboxStylePaletteBanks, sizeof(styles));
                 u32 tile = winter_mailbox_y * GetMapData(map_data_id)->width + x;
-                SavedMapBgTile * target = reinterpret_cast<SavedMapBgTile *>(tile_layers[1]) + tile;
+                WorldMapBgTile * target = tile_layers[1] + tile;
                 target->palette = styles[save->farm.farm_house.GetMailboxStyle()];
-                target = reinterpret_cast<SavedMapBgTile *>(tile_layers[2]) + tile;
+                target = tile_layers[2] + tile;
                 target->palette = styles[save->farm.farm_house.GetMailboxStyle()];
             }
         }
@@ -722,9 +715,9 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
                 u8 styles[3];
                 memcpy(styles, gFarmDoghouseStylePaletteBanks, sizeof(styles));
                 u32 tile = winter_doghouse_y * GetMapData(map_data_id)->width + x;
-                SavedMapBgTile * target = reinterpret_cast<SavedMapBgTile *>(tile_layers[1]) + tile;
+                WorldMapBgTile * target = tile_layers[1] + tile;
                 target->palette = styles[save->farm.farm_house.GetDoghouseStyle()];
-                target = reinterpret_cast<SavedMapBgTile *>(tile_layers[2]) + tile;
+                target = tile_layers[2] + tile;
                 target->palette = styles[save->farm.farm_house.GetDoghouseStyle()];
             }
         }
@@ -1459,6 +1452,7 @@ EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstanc
 
     u32 map_width = GetMapData(map->map_data_id)->width;
     Vec2 position(item->x / 8, item->y / 8);
+    // Both the tilemap and the generated item tiles replace complete screen entries.
     if (fixed_tiles) {
         if (tiles) {
             for (u32 y = 0; y < height; ++y) {
@@ -1467,7 +1461,7 @@ EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstanc
                     u32 const row_index = y * width;
                     do {
                         u32 index = position.x + x + (position.y + y) * map_width;
-                        u16 & destination = map->tile_layers[1][index];
+                        u16 & destination = reinterpret_cast<u16 &>(map->tile_layers[1][index]);
                         destination = (tiles + x)[row_index];
                         map->tile_attributes[index].fields.blocks_movement = true;
                         map->tile_attributes[index].fields.interaction_script_id = interaction;
@@ -1479,7 +1473,7 @@ EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstanc
         for (u32 y = 0; y < 2; ++y) {
             for (u32 x = 0; x < 2; ++x) {
                 u32 index = position.x + x + (position.y + y) * map_width;
-                u16 & destination = map->tile_layers[1][index];
+                u16 & destination = reinterpret_cast<u16 &>(map->tile_layers[1][index]);
                 destination = (slot.tile_index + x + y * 2)
                     | ((slot.palette_index + 1) << 12);
                 map->tile_attributes[index].fields.blocks_movement = true;
@@ -1489,9 +1483,6 @@ EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstanc
     }
     map->view_changed = true;
 }
-
-
-EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstance const * item);
 
 EC void RebuildSavedMapFieldItemGraphics(GameSceneSavedMap * map)
 {

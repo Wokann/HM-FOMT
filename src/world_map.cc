@@ -27,7 +27,7 @@ GameSceneWorldMap::GameSceneWorldMap()
     for (u32 layer = 0; layer < ARRAY_COUNT(time_palette_buffers); ++layer)
         time_palette_buffers[layer] = new IndexedResourcePaletteBank[TIME_PALETTE_BANK_COUNT];
     for (u32 layer = 0; layer < ARRAY_COUNT(tile_layers); ++layer)
-        tile_layers[layer] = new u16[0x3C80];
+        tile_layers[layer] = new WorldMapBgTile[0x3C80];
     tile_attributes = new FieldRenderTileAttributes[0x3C80];
 }
 
@@ -104,7 +104,7 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
         i32 width = layout->width;
         i32 source_index = camera_x / 8 + camera_y / 8 * width;
         for (u32 layer = 0; layer < ARRAY_COUNT(tile_layers); ++layer) {
-            u16 const * tiles = tile_layers[layer];
+            WorldMapBgTile const * tiles = tile_layers[layer];
             if (tiles != nullptr) {
                 u32 control_register = gWorldMapViewportControlRegisters[layer];
                 u32 priority = gWorldMapViewportPriorities[layer];
@@ -207,10 +207,10 @@ void GameSceneWorldMap::Draw(HardwareDmaQueue & queue, HardwareDisplayState & di
 
 bool MapViewportTilemapCommand::Run()
 {
-    u32 source_stride = source_width * sizeof(u16);
+    u32 source_stride = source_width * sizeof(WorldMapBgTile);
     volatile HardwareDmaRegisters * registers = &REG_DMA3;
     for (u32 layer = 0; layer < ARRAY_COUNT(layers); ++layer) {
-        u16 const * input = layers[layer].source;
+        WorldMapBgTile const * input = layers[layer].source;
         if (input != nullptr) {
             u8 const * source = reinterpret_cast<u8 const *>(input);
             u16 * destination = layers[layer].destination;
@@ -370,7 +370,7 @@ EC void ApplyMapTilePatch(GameSceneWorldMap * map,
             for (u32 row = 0; row < height; ++row) {
                 memcpy(map->tile_layers[layer] + x + (y + row) * map_width,
                     tilemaps[layer] + row * width,
-                    width * sizeof(u16));
+                    width * sizeof(WorldMapBgTile));
             }
         }
     }
@@ -390,7 +390,7 @@ void GameSceneWorldMap::LoadTilemaps()
     GameSceneWorldMap & map = *this;
     MapData const * data = GetMapData(map.map_data_id);
     u32 layer = 0;
-    u16 ** destination = map.tile_layers;
+    WorldMapBgTile ** destination = map.tile_layers;
     for (; layer < 3; ++destination, ++layer) {
         u8 const * source = data->tilemaps[layer];
         if (source != nullptr)
@@ -489,9 +489,10 @@ EC bool CanLeaveBeachFootprints(GameSceneWorldMap * map, Location const & locati
     Vec2 position(location.GetX() / 8, location.GetY() / 8);
     u32 width = GetMapData(MAP_DATA_MINERAL_BEACH)->width;
     for (u32 layer = 0; layer < 3; ++layer) {
-        u16 const * column = map->tile_layers[2 - layer] + position.x;
+        WorldMapBgTile const * column = map->tile_layers[2 - layer] + position.x;
         column += position.y * width;
-        u32 tile = *column & 0x3FF;
+        // Mask the screen entry as a halfword to ignore flips and palette.
+        u32 tile = reinterpret_cast<u16 const &>(*column) & 0x3FF;
         if (tile != 0x3FF) {
             if (tile - 0x58 <= 0x3C || tile <= 0x33)
                 return true;
@@ -508,7 +509,8 @@ EC void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,
     for (u32 row = 0; row < height; ++row) {
         for (u32 column = 0; column < width; ++column) {
             u32 index = position.x + column + (position.y + row) * map_width;
-            u16 & tile = map->tile_layers[layer][index];
+            // The empty entry clears the flip and palette bits too.
+            u16 & tile = reinterpret_cast<u16 &>(map->tile_layers[layer][index]);
             tile = 0x3FF;
             map->tile_attributes[index].fields.blocks_movement = false;
             map->tile_attributes[index].fields.interaction_script_id = 0;

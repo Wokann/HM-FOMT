@@ -38,10 +38,18 @@ struct MapTilePatchAnimationState {
     void ResetFrame();
 };
 
+// One GBA text background entry. Tile patches replace the whole halfword,
+// while house styles update only the palette in the high byte.
+struct PACKED ALIGN(2) WorldMapBgTile {
+    u16 tile_index : 10;
+    u16 flip_x : 1;
+    u16 flip_y : 1;
+    u16 palette : 4;
+};
 
 // One DMA source/destination pair for a visible tilemap layer.
 struct MapViewportTilemapTransfer {
-    u16 const * source;
+    WorldMapBgTile const * source;
     u16 * destination;
 };
 
@@ -65,7 +73,7 @@ struct GameSceneWorldMap {
     u32 map_data_id;
     GameSceneCameraCoordinate x;
     GameSceneCameraCoordinate y;
-    u16 * tile_layers[3];
+    WorldMapBgTile * tile_layers[3];
     enum { TIME_PALETTE_BANK_COUNT = 15 };
     IndexedResourcePaletteBank * time_palette_buffers[3];
     u8 tiles_changed;
