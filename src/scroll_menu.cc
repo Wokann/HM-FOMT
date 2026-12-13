@@ -120,14 +120,6 @@ void UpdateScrollMenu(ScrollMenu * menu)
     menu->page->Draw();
 }
 
-static inline u32 GetRepeatedPageDirection(u32 keys)
-{
-    u8 const rightward = static_cast<u8>(keys) >> 4;
-    u32 direction = 1;
-    direction &= ~rightward;
-    return direction;
-}
-
 void RunScrollMenu(ScrollMenu * menu)
 {
     GetHardwareDisplayState(&menu->state)->SetBlendControl(BLDCNT_TGT1_ALL);
@@ -157,14 +149,15 @@ void RunScrollMenu(ScrollMenu * menu)
                 GetHardwareCommandList(&menu->state)->Append(&blend);
             }
         }
-        u32 const up = reinterpret_cast<u8 const *>(&held.value)[0] & DPAD_UP;
-        u8 const * const held_bytes = reinterpret_cast<u8 const *>(&held.value);
-        u8 const * const up_keys = held_bytes;
+        // Fetch the low byte before applying the directional mask.
+        u32 up = held.bytes[0];
+        up &= DPAD_UP;
+        u8 const & shoulders = held.bytes[1];
         if (up) {
             if (position > 0) {
-                if (up_keys[1] & (R_BUTTON >> 8))
+                if (shoulders & (R_BUTTON >> 8))
                     position -= 0x80;
-                else if (up_keys[1] & (L_BUTTON >> 8))
+                else if (shoulders & (L_BUTTON >> 8))
                     position -= 8;
                 else
                     position -= 0x40;
@@ -172,12 +165,12 @@ void RunScrollMenu(ScrollMenu * menu)
             if (position < 0)
                 position = 0;
             SetScrollMenuPosition(menu, position >> 4);
-        } else if (held_bytes[0] & DPAD_DOWN) {
+        } else if (held.bytes[0] & DPAD_DOWN) {
             i32 bottom = GetScrollMenuBottomOffset(*menu->page->scroll);
             if ((position >> 4) < bottom) {
-                if (held_bytes[1] & (R_BUTTON >> 8))
+                if (shoulders & (R_BUTTON >> 8))
                     position += 0x80;
-                else if (held_bytes[1] & (L_BUTTON >> 8))
+                else if (shoulders & (L_BUTTON >> 8))
                     position += 8;
                 else
                     position += 0x40;
@@ -186,10 +179,11 @@ void RunScrollMenu(ScrollMenu * menu)
                 position = bottom << 4;
             SetScrollMenuPosition(menu, position >> 4);
         } else {
-            u32 right = repeated.value << 27;
-            u32 left = repeated.value << 26;
+            // Align both direction bits before testing for a single pressed key.
+            u32 const right = repeated.value << 27;
+            u32 const left = repeated.value << 26;
             if ((right >> 31) != (left >> 31)) {
-                menu->ChangePage(GetRepeatedPageDirection(repeated.value));
+                menu->ChangePage(!repeated.buttons.right);
                 position = GetScrollMenuPosition(menu) << 4;
             }
         }
@@ -252,16 +246,12 @@ static inline u32 GetScrollRowCount(Rows * rows)
 
 u32 ScrollMenuPage::Draw()
 {
-    enum { RowStrideShift = 4 }; // Both row types occupy 16 bytes.
     DmaTransferDescriptor transfer;
 
-    u32 index;
+    u32 index = 0;
     HardwareDmaQueue * queue;
-    HardwareSpriteBufferState * buffer;
-
-    index = 0;
     {
-        ScrollMenuSpriteRows * rows = &sprites;
+        ScrollMenuSpriteRows const * rows = &sprites;
         ScrollMenuSpriteRow * last = rows->last;
         u32 count;
         ScrollMenuSpriteRow * sprite_row = rows->first;
@@ -274,12 +264,11 @@ u32 ScrollMenuPage::Draw()
 
     i32 visible = 0;
     for (; index < GetScrollRowCount(&sprites); index++) {
-        ScrollMenuSpriteRows * rows = &sprites;
+        ScrollMenuSpriteRows const * rows = &sprites;
         {
-            ScrollMenuSpriteRow * first = rows->first;
-            // Keep the byte offset of the row's Y field live across both DMA uploads.
-            if (*reinterpret_cast<i16 const *>(reinterpret_cast<uptr>(&first->y)
-                    + (index << RowStrideShift)) > scroll_position + 160)
+            ScrollMenuSpriteRow const * first = rows->first;
+            ScrollMenuSpriteRow const & row = first[index];
+            if (row.y > scroll_position + 160)
                 continue;
         }
 
@@ -287,28 +276,28 @@ u32 ScrollMenuPage::Draw()
         i32 const palette = visible + 2;
         {
             HardwareDmaQueue * destination = GetHardwareDmaQueue(&menu->state);
-            ScrollMenuSpriteRow * row = rows->first + index;
+            ScrollMenuSpriteRow const & row = rows->first[index];
             queue = destination;
-            transfer.SetCopy(row->tiles, OBJ_VRAM_TILES[tile],
+            transfer.SetCopy(row.tiles, OBJ_VRAM_TILES[tile],
                 4 * TILE_SIZE_4BPP);
             queue->Append<true>(transfer);
         }
         {
             HardwareDmaQueue * destination = GetHardwareDmaQueue(&menu->state);
-            ScrollMenuSpriteRow * row = rows->first + index;
+            ScrollMenuSpriteRow const & row = rows->first[index];
             queue = destination;
-            transfer.SetCopy(row->palette, OBJ_PLTT_BANKS[palette],
+            transfer.SetCopy(row.palette, OBJ_PLTT_BANKS[palette],
                 PLTT_SIZE_4BPP);
             queue->Append<true>(transfer);
         }
 
-        buffer = GetHardwareSpriteBuffer(&menu->state);
+        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&menu->state);
         {
-            ScrollMenuSpriteRow * first = rows->first;
-            i32 y = *reinterpret_cast<i16 const *>(reinterpret_cast<uptr>(&first->y)
-                + (index << RowStrideShift)) - scroll_position;
+            ScrollMenuSpriteRow const * first = rows->first;
+            ScrollMenuSpriteRow const & row = first[index];
+            i32 const y = row.y - scroll_position;
             HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
-                rows->first[index].x, y, tile, palette, 1, ST_OAM_SIZE_1, ST_OAM_SQUARE);
+                row.x, y, tile, palette, 1, ST_OAM_SIZE_1, ST_OAM_SQUARE);
             u32 position = buffer->sprite_count;
             if (position < ARRAY_COUNT(buffer->sprites)) {
                 // Copy attributes 0-2 and keep the destination matrix coefficient.
@@ -322,7 +311,7 @@ u32 ScrollMenuPage::Draw()
 
     index = 0;
     {
-        ScrollMenuTransferRows * rows = &transfers;
+        ScrollMenuTransferRows const * rows = &transfers;
         ScrollMenuTransferRow * last = rows->last;
         u32 count;
         ScrollMenuTransferRow * transfer_row = rows->first;
@@ -333,18 +322,18 @@ u32 ScrollMenuPage::Draw()
                 index++;
             }
             for (; index < GetScrollRowCount(&transfers); index++) {
-                ScrollMenuTransferRows * rows = &transfers;
+                ScrollMenuTransferRows const * rows = &transfers;
                 {
-                    ScrollMenuTransferRow * first = rows->first;
-                    if (*reinterpret_cast<i16 const *>(reinterpret_cast<uptr>(&first->y)
-                            + (index << RowStrideShift)) > scroll_position + 160)
+                    ScrollMenuTransferRow const * first = rows->first;
+                    ScrollMenuTransferRow const & row = first[index];
+                    if (row.y > scroll_position + 160)
                         continue;
                 }
                 {
                     HardwareDmaQueue * destination = GetHardwareDmaQueue(&menu->state);
-                    ScrollMenuTransferRow * row = rows->first + index;
+                    ScrollMenuTransferRow const & row = rows->first[index];
                     queue = destination;
-                    transfer.SetCopy(row->source, row->destination, row->size);
+                    transfer.SetCopy(row.source, row.destination, row.size);
                     queue->Append<true>(transfer);
                 }
             }
