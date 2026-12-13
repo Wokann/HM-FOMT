@@ -254,15 +254,6 @@ void CarpenterShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-static inline void ShowOwnedQuantity(CarpenterShopSceneCore * shop, FixedStr<99> * description,
-    char const * quantity_text)
-{
-    description->AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
-    description->AppendClipped(quantity_text);
-    description->AppendClipped(gShopCommonQuantitySuffixTextRef);
-    SetShopDescriptionText(shop, shop->quantity_description);
-}
-
 struct CarpenterShopSelection {
     HardwareBlendOwner fade;
     CarpenterCatalogEntry entry;
@@ -438,7 +429,8 @@ void CarpenterShopSceneCore::Run()
                         quantity_description[0] = terminator;
                         description = &quantity_description;
                         AppendCarpenterQuantity(*description, gText_Carpenter_LumberHeader, terminator);
-                        ShowOwnedQuantity(this, description, quantity_text);
+                        AppendShopOwnedQuantity(*description, quantity_text);
+                        SetShopDescriptionText(this, quantity_description);
                     }
                     break;
                 }
@@ -489,7 +481,8 @@ void CarpenterShopSceneCore::Run()
                             *buffer = terminator;
                             description = &quantity_description;
                             AppendCarpenterQuantity(*description, gText_Carpenter_GoldenLumberHeader, terminator);
-                            ShowOwnedQuantity(this, description, quantity_text);
+                            AppendShopOwnedQuantity(*description, quantity_text);
+                            SetShopDescriptionText(this, quantity_description);
                         }
                     }
                     break;

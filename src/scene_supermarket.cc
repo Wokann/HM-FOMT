@@ -278,14 +278,9 @@ void SupermarketSceneCore::Run()
                             description.Clear();
                             char const * name = seed.GetName();
                             FixedStr<99> & text = description;
-                            // Preserve separate live pointers for measuring and copying the name.
-                            char const * length_source = name;
-                            asm ("" : "+l"(length_source));
-                            text.AppendClipped(name, length_source);
-                            text.AppendClipped(gText_Supermarket_BlankLinePair);
-                            text.AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
-                            text.AppendClipped(number);
-                            text.AppendClipped(gShopCommonQuantitySuffixTextRef);
+                            AppendShopItemName(text, name);
+                            text += gText_Supermarket_BlankLinePair;
+                            AppendShopOwnedQuantity(text, number);
                             SetShopDescriptionText(this, description);
                         }
                     } else {
@@ -548,13 +543,11 @@ void SupermarketPurchaseSceneCore::Run()
     description.Clear();
     char const * name = described_food.GetName();
     FixedStr<99> & text = description;
-    // Keep the name available for copying while measuring its length in a low register.
+    // Keep the food name in r5 for strlen so the literal pool stays after the final copy.
     register char const * length_source asm("r5") = name;
     text.AppendClipped(name, length_source);
-    text.AppendClipped(gText_Supermarket_BlankLinePair);
-    text.AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
-    text.AppendClipped(owned_quantity);
-    text.AppendClipped(gShopCommonQuantitySuffixTextRef);
+    text += gText_Supermarket_BlankLinePair;
+    AppendShopOwnedQuantity(text, owned_quantity);
     SetShopDescriptionText(this, description);
 
     HardwareBlendObject * const * fade_slot = &command.object;

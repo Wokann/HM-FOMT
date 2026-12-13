@@ -212,14 +212,10 @@ void ClinicShopSceneCore::Run()
                             Food medicine(offer.food_id);
                             description.Clear();
                             char const * name = medicine.GetName();
-                            FixedStr<99> & label = description;
-                            // Measure the name in a low register while retaining the copy source.
-                            register char const * length_source asm("r5") = name;
-                            description.AppendClipped(name, length_source);
-                            label.AppendClipped(gText_Clinic_BlankLinePair);
-                            label.AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
-                            label.AppendClipped(owned_quantity);
-                            label.AppendClipped(gShopCommonQuantitySuffixTextRef);
+                            FixedStr<99> & text = description;
+                            AppendShopItemName(text, name);
+                            text += gText_Clinic_BlankLinePair;
+                            AppendShopOwnedQuantity(text, owned_quantity);
                             SetShopDescriptionText(this, description);
                         }
                     } else {

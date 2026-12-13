@@ -311,14 +311,9 @@ static inline bool CannotAffordPoultryItem(u32 money, PoultryShopCatalogEntry co
 
 static inline void AppendPoultryStock(FixedStr<99> & buffer, char const * name, char const * number)
 {
-    char const * length_source = name;
-    // Keep the length operand separate from the name pointer used by memcpy.
-    asm("" : "+l"(length_source));
-    buffer.AppendClipped(name, length_source);
+    AppendShopItemName(buffer, name);
     buffer += gText_PoultryShop_BlankLinePair;
-    buffer += gShopCommonOwnedQuantityLabelTextRef;
-    buffer += number;
-    buffer += gShopCommonQuantitySuffixTextRef;
+    AppendShopOwnedQuantity(buffer, number);
 }
 
 i32 PoultryFarmShopSceneCore::Run()

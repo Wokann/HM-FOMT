@@ -177,26 +177,12 @@ void WineryShopSceneCore::Run()
 #endif
 
                             Food selected(offer->food_id);
-                            char & first = description[0];
-                            u32 terminator = '\0';
-                            first = terminator;
+                            description.Clear();
                             char const * name = selected.GetName();
                             FixedStr<99> & text = description;
-                            // Keep the name in r5 across the first length check.
-                            register char const * length_source asm("r5") = name;
-                            u32 used = strlen(text);
-                            char * end = &text[used];
-                            u32 remaining = FixedStr<99>::MAX_LENGTH - used;
-                            if (remaining != 0) {
-                                u32 length = min_inl<u32>(strlen(length_source), remaining);
-                                memcpy(end, name, length);
-                                end[length] = terminator;
-                            }
-
+                            AppendShopItemName(text, name);
                             text += gText_WineryShop_BlankLinePair;
-                            text += gShopCommonOwnedQuantityLabelTextRef;
-                            text += amount;
-                            text += gShopCommonQuantitySuffixTextRef;
+                            AppendShopOwnedQuantity(text, amount);
                             SetShopDescriptionText(this, description);
 
                             quantity_selector.Configure(price, available, 5);

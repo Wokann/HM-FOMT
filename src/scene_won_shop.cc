@@ -21,7 +21,6 @@
 WonShopSceneCore::WonShopSceneCore(GameStateSaveImage * image)
     : ShopScreenCore(image)
 {
-    description[0] = '\0';
     phase = WON_SHOP_PHASE_BROWSE;
     has_purchased = false;
 }
@@ -278,23 +277,12 @@ void WonShopSceneCore::Run()
                                 quantity_selector.Configure(price, available, 5);
                                 phase = WON_SHOP_PHASE_CHOOSE_QUANTITY;
                                 Tool tool(entry.item_id);
-                                description[0] = '\0';
+                                description.Clear();
                                 char const * name = tool.GetName();
                                 FixedStr<99> & text = description;
-                                // Keep the name in r5 across the first length check.
-                                register char const * length_source asm("r5") = name;
-                                u32 used = strlen(text);
-                                char * end = &text[used];
-                                u32 remaining = FixedStr<99>::MAX_LENGTH - used;
-                                if (remaining != 0) {
-                                    u32 length = min_inl<u32>(strlen(length_source), remaining);
-                                    memcpy(end, name, length);
-                                    end[length] = '\0';
-                                }
+                                AppendShopItemName(text, name);
                                 text += gText_WonShop_BlankLinePair;
-                                text += gShopCommonOwnedQuantityLabelTextRef;
-                                text += owned;
-                                text += gShopCommonQuantitySuffixTextRef;
+                                AppendShopOwnedQuantity(text, owned);
                                 SetShopDescriptionText(this, description);
                             } else {
                                 u32 quantity = 1;

@@ -218,25 +218,12 @@ void SpecialMerchantShopSceneCore::Run()
                                 FormatSignedDecimal(bag_amount + held_amount + shelf_amount, amount, 7);
 #endif
                                 Article article(entry.item_id);
-                                // Keep one NUL operand live from the clear through the first append.
-                                u8 const terminator = (reinterpret_cast<unsigned long>(&description) % 4u) / 4u;
-                                description[0] = terminator;
+                                description.Clear();
                                 char const * name = article.GetName();
                                 FixedStr<99> & text = description;
-                                // The byte-sized quotient is zero. It keeps the length and copy operands separate in agbcp.
-                                char const * name_for_length = name + (static_cast<u8>(reinterpret_cast<unsigned long>(name)) / 256u);
-                                u32 const used = strlen(text);
-                                char * destination = &text[used];
-                                u32 remaining = FixedStr<99>::MAX_LENGTH - used;
-                                if (remaining != 0) {
-                                    u32 length = min_inl<u32>(strlen(name_for_length), remaining);
-                                    memcpy(destination, name, length);
-                                    destination[length] = terminator;
-                                }
+                                AppendShopItemName(text, name);
                                 text += gText_SpecialMerchantShop_BlankLinePair;
-                                text += gShopCommonOwnedQuantityLabelTextRef;
-                                text += amount;
-                                text += gShopCommonQuantitySuffixTextRef;
+                                AppendShopOwnedQuantity(text, amount);
                                 SetShopDescriptionText(this, description);
                                 quantity_selector.Configure(entry.price, available, 5);
                                 phase = SPECIAL_MERCHANT_CHOOSE_QUANTITY;

@@ -404,9 +404,7 @@ static inline void AppendLivestockStock(FixedStr<99> & buffer, char const * text
     }
 
     buffer.AppendClipped(gText_LivestockShop_BlankLinePair);
-    buffer.AppendClipped(gShopCommonOwnedQuantityLabelTextRef);
-    buffer.AppendClipped(number);
-    buffer.AppendClipped(gShopCommonQuantitySuffixTextRef);
+    AppendShopOwnedQuantity(buffer, number);
 }
 
 enum LivestockShopPhase {
