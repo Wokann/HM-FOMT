@@ -6,11 +6,12 @@ void srand(unsigned int seed)
 {
     // Both entry points read the seed address from one Thumb literal pool.
     u32 *seed_slot;
-    __asm__("ldr %0, .LRandomConstants" : "=l"(seed_slot));
+    __asm__("ldr %0, sRandomConstants" : "=l"(seed_slot));
     *seed_slot = seed;
 }
 
-int rand(void)
+// Keep rand and its PC-relative literal pool in the same executable section.
+SECTION(".text") int rand(void)
 {
     // The Thumb block load reads the seed address and the two LCG constants.
     register u32 *seed_slot __asm__("r1");
@@ -18,7 +19,7 @@ int rand(void)
     register u32 increment __asm__("r3");
     u32 state;
 
-    __asm__("adr r0, .LRandomConstants\n\t"
+    __asm__("adr r0, sRandomConstants\n\t"
         "ldmia r0!, {%0, %1, %2}"
         : "=l"(seed_slot), "=l"(multiplier), "=l"(increment)
         :
@@ -29,10 +30,12 @@ int rand(void)
     return (state << 1) >> 1;
 }
 
-asm_unified(
-    "    .text\n"
-    "    .align 2, 0\n"
-    ".LRandomConstants: .word gRandomSeed\n"
-    "    .word 0x41C64E6D\n"
-    "    .word 12345\n"
-);
+static const struct {
+    u32 *seed_slot;
+    u32 multiplier;
+    u32 increment;
+} sRandomConstants SECTION(".text") = {
+    &gRandomSeed,
+    0x41C64E6D,
+    12345,
+};
