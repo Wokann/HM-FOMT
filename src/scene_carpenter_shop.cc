@@ -157,26 +157,25 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
 {
     i32 label = 11;
     i32 tile_row = 4;
-    u32 count_pos = (u32)this;
-    count_pos += offsetof(ShopScreenCore, rows.count);
-    u8 * begin = reinterpret_cast<u8 *>(rows.Begin());
-    u8 * last = reinterpret_cast<u8 *>(count_pos)
-        + ((static_cast<i32>(rows.Size()) << 4) + sizeof(rows.count));
-    register u8 * stop __asm__("r3") = last;
-    u8 * cur = begin;
-    i32 size;
+
+    // Keep the row list in r4 across the count reload and the erase loop.
+    register ShopScreenList<ShopScreenRow, 40> * list asm("r4") = &rows;
+    ShopScreenRow * first = rows.Begin();
+    ShopScreenRow * const last = &list->entries[rows.Size()];
+    ShopScreenRow * stop = last;
+    // Materialize the loop bound before the cursor, preserving last for the distance.
+    asm ("" : "+l"(list), "+l"(stop));
+    ShopScreenRow * current = first;
+    u32 size;
+    // The single pass keeps the saved count separate from the first row.
     do {
-        size = *reinterpret_cast<i32 *>(count_pos);
+        size = list->count;
     } while (0);
-    // Keep separate end and iterator registers while clearing the native row range.
-    __asm__ volatile ("" : : "r"(stop), "r"(cur));
-    if (cur != stop) {
-        do {
-            cur += sizeof(ShopScreenRow);
-        } while (cur != stop);
-    }
-    cur = begin;
-    *reinterpret_cast<u32 *>(count_pos) = size - ((last - cur) >> 4);
+    for (; current != stop; ++current)
+        current->~ShopScreenRow();
+    current = first;
+    list->count = size - (last - current);
+
     switch (category) {
     case 8:
         label = 11;
@@ -188,12 +187,12 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
         label = 17;
         break;
     }
-    count_pos = label * (18 * 2) + 208;
+    u32 tile = label * (18 * 2) + 208;
     i32 rows_left = 2;
     do {
-        Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(count_pos), 18, 2, 0, 32);
+        Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile), 18, 2, 0, 32);
         tile_row += 2;
-        count_pos += 36;
+        tile += 36;
     } while (--rows_left >= 0);
     return tile_row;
 }

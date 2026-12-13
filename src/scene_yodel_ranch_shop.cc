@@ -670,12 +670,8 @@ i32 YodelRanchShopSceneCore::Run()
                                         asm("" : : : "r4");
                                         if (cow->GetGrowthStage() == Cow::STAGE_2) {
                                             animal_menu.PushBack(9);
-                                            // Keep the unscaled row in r5 through the index store.
-                                            register u32 cursor_index asm("r5") = slot;
-                                            u32 index = cursor_index;
-                                            animals[index].animal_index = i;
-                                            asm("" : : "r"(cursor_index));
-                                            animals[index].price = GetAnimalSalePrice(i, 0);
+                                            animals[slot].animal_index = i;
+                                            animals[slot].price = GetAnimalSalePrice(i, 0);
                                             ++slot;
                                         }
                                     }
@@ -719,12 +715,8 @@ i32 YodelRanchShopSceneCore::Run()
                                         asm("" : : : "r4");
                                         if (sheep->GetGrowthStage() == Sheep::STAGE_1) {
                                             animal_menu.PushBack(10);
-                                            // Keep the unscaled row in r5 through the index store.
-                                            register u32 cursor_index asm("r5") = slot;
-                                            u32 index = cursor_index;
-                                            animals[index].animal_index = i;
-                                            asm("" : : "r"(cursor_index));
-                                            animals[index].price = GetAnimalSalePrice(i, 1);
+                                            animals[slot].animal_index = i;
+                                            animals[slot].price = GetAnimalSalePrice(i, 1);
                                             ++slot;
                                         }
                                     }
