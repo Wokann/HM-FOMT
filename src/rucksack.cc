@@ -1,5 +1,5 @@
 #include "rucksack.hh"
-#include "thumb_register_scope.h"
+#include <algorithm>
 #include <memory>
 
 template <typename T>
@@ -284,147 +284,60 @@ static inline void CopySlots(T * current, T * last, T * destination)
     for (; current != last; ++current, ++destination)
     {
         if (destination)
-            *destination = *current;
+            new (destination) T(*current);
     }
 }
 
 template <typename T>
-static inline void FillSlots(T * current, u32 count, T const * value)
+inline void Rucksack::Slots<T>::ResizeForUpgrade(u32 desired, T const & value)
 {
-    for (; count != 0; --count, ++current)
-        *current = *value;
-}
-
-template <typename T>
-static inline void FillSlotRange(T * current, T * last, T const * value)
-{
-    for (; current != last; ++current)
-        *current = *value;
-}
-
-template <>
-inline void Rucksack::Slots<RucksackItem>::ResizeForUpgrade(u32 desired, RucksackItem const & empty_item)
-{
-    RucksackItem const * value = &empty_item;
     if (desired < m_size)
     {
-        RucksackItem * const first = begin() + desired;
-        RucksackItem * const last = end();
-        // No slots follow this tail. The byte test preserves the original range erase.
-        u32 has_surviving_slots = 0;
-        RucksackItem * end = last;
-        RucksackItem * current = first;
-        if (*reinterpret_cast<u8 *>(&has_surviving_slots))
+        T * const first = begin() + desired;
+        T * const last = end();
+        // No slots follow a tail erase. The byte test keeps the size reload before destruction.
+        u32 const has_surviving_slots = 0;
+        T * finish = last;
+        T * current = first;
+        if (*reinterpret_cast<u8 const *>(&has_surviving_slots))
         {
             do
             {
-                *current++ = *end++;
+                *current++ = *finish++;
             } while (current != first);
         }
-        for (; current != end; ++current)
-            current->~RucksackItem();
+        for (; current != finish; ++current)
+            current->~T();
         current = first;
-        end = last;
-        // Preserve the active slot count's register allocation after the traversal.
-        THUMB_REGISTER_SCOPE(2, m_size -= end - current);
+        finish = last;
+        m_size -= finish - current;
     }
     else
     {
         u32 count = desired - m_size;
-        RucksackItem * const position = end();
+        T * const position = end();
         if (count != 0 && max_size() - m_size >= count)
         {
             u32 const remaining = m_size - (position - begin());
-            RucksackItem * last = position;
+            T * const last = position;
             if (remaining > count)
             {
-                RucksackItem * const tail = last - count;
+                T * const tail = last - count;
                 CopySlots(tail, last, last);
-                // Keep the active count live in the original register through the backward copy.
-                THUMB_REGISTER_SCOPE(4, m_size += count);
-                RucksackItem * source = tail;
-                for (i32 slots_to_shift = source - position; slots_to_shift > 0; --slots_to_shift)
-                    *--last = *--source;
-                FillSlots(position, count, value);
+                m_size += count;
+                std::copy_backward(position, tail, last);
+                T * slot = position;
+                for (u32 left = count; left != 0; --left, ++slot)
+                    *slot = value;
             }
             else
             {
                 count -= remaining;
-                {
-                    u32 uninitialized_count = count;
-                    RucksackItem * slot = last;
-                    for (; uninitialized_count != 0; --uninitialized_count, ++slot)
-                    {
-                        if (slot)
-                            *slot = *value;
-                    }
-                }
+                std::uninitialized_fill_n(last, count, value);
                 m_size += count;
                 CopySlots(position, last, last + count);
                 m_size += remaining;
-                FillSlotRange(position, last, value);
-            }
-        }
-    }
-}
-
-template <>
-inline void Rucksack::Slots<ToolStack>::ResizeForUpgrade(u32 desired, ToolStack const & empty_tool)
-{
-    ToolStack const * value = &empty_tool;
-    if (desired < m_size)
-    {
-        ToolStack * const first = begin() + desired;
-        ToolStack * const last = end();
-        // The byte test preserves the original empty tail move.
-        u32 has_surviving_slots = 0;
-        ToolStack * end = last;
-        ToolStack * current = first;
-        if (*reinterpret_cast<u8 *>(&has_surviving_slots))
-        {
-            do
-            {
-                *current++ = *end++;
-            } while (current != first);
-        }
-        for (; current != end; ++current)
-            current->~ToolStack();
-        current = first;
-        end = last;
-        m_size -= end - current;
-    }
-    else
-    {
-        u32 count = desired - m_size;
-        ToolStack * const position = end();
-        if (count != 0 && max_size() - m_size >= count)
-        {
-            u32 const remaining = m_size - (position - begin());
-            ToolStack * last = position;
-            if (remaining > count)
-            {
-                ToolStack * const tail = last - count;
-                CopySlots(tail, last, last);
-                m_size += count;
-                ToolStack * source = tail;
-                for (i32 slots_to_shift = source - position; slots_to_shift > 0; --slots_to_shift)
-                    *--last = *--source;
-                FillSlots(position, count, value);
-            }
-            else
-            {
-                count -= remaining;
-                u32 uninitialized_count = count;
-                ToolStack * destination = last;
-                for (; uninitialized_count != 0; --uninitialized_count, ++destination)
-                {
-                    if (destination)
-                        *destination = *value;
-                }
-                m_size += count;
-                CopySlots(position, last, last + count);
-                m_size += remaining;
-                FillSlotRange(position, last, value);
+                std::fill(position, last, value);
             }
         }
     }
@@ -437,24 +350,9 @@ void Rucksack::Upgrade()
         return;
 
     u32 const new_size = 2 << (level + 1);
-    u32 slot;
-    // The two empty slot values are constructed in the same stack storage.
-    // Keep the zero-offset address calculation for the shared stack slot.
-    u32 const tool_count = static_cast<u16>(tools.size());
-    ToolStack * empty_tool = reinterpret_cast<ToolStack *>(reinterpret_cast<u8 *>(&slot)
-        + (tool_count >> 16));
-    empty_tool = reinterpret_cast<ToolStack *>(&slot);
-    new (&slot) RucksackItem;
-    // Preserve the shared slot's register across the item resize.
-    RucksackItem const * const empty_item = reinterpret_cast<RucksackItem const *>(&slot);
-    do {
-        items.ResizeForUpgrade(new_size, *empty_item);
-    } while (0);
-    new (&slot) ToolStack;
-    tools.ResizeForUpgrade(new_size, *empty_tool);
+    items.ResizeForUpgrade(new_size, RucksackItem());
+    tools.ResizeForUpgrade(new_size, ToolStack());
 }
-
-
 
 RucksackItem & Rucksack::GetItemAt(u32 idx)
 {
