@@ -4,7 +4,6 @@
 #include "hardware_blend_owner.hh"
 #include "thumb_register_scope.h"
 #include "obj_palette_collection.hh"
-// The native core reads this actual saved-image layout and its existing API.
 #include "game_state.hh"
 #include "scene_calendar_core.hh"
 
@@ -68,18 +67,9 @@ CalendarSceneCore::CalendarSceneCore(GameStateSaveImage * image)
     }
 
     if (this->image->npcs.GetPartnerCharacterId() == 0) {
-        // Keep the unsigned year sentinel and the two signed date stores separate.
-        i16 * year_slot = &wedding_year;
-        i32 missing_year = 0xFFFF;
-        asm("" : "+l"(missing_year));
-        *year_slot = missing_year;
-        i16 * season_slot = &wedding_season;
-        i32 missing_season = -1;
-        asm("" : "+l"(missing_season));
-        *season_slot = missing_season;
-        i16 * day_slot = &wedding_day;
-        i32 missing_day = -1;
-        *day_slot = missing_day;
+        wedding_year = -1;
+        wedding_season = -1;
+        wedding_day = -1;
     } else {
         WeddingDate const & wedding = this->image->npcs.GetWeddingDate();
         u32 max_year = 200;
@@ -96,7 +86,6 @@ CalendarSceneCore::CalendarSceneCore(GameStateSaveImage * image)
     }
 }
 
-// The caller always supplies storage for the transition owner. Placement must not test it for null.
 static inline u32 AdvanceCalendarCursor(u8 & cursor, u32 last)
 {
     u32 next = cursor;
@@ -171,14 +160,11 @@ SceneTransitionOwner CalendarSceneCore::Run()
                     u8 const * base = reinterpret_cast<u8 const *>(this) + index * sizeof(CalendarEventMarker);
                     CalendarEventMarker const & event = *reinterpret_cast<CalendarEventMarker const *>(
                         base + offsetof(CalendarSceneCore, events));
-                    // Both offsets fold to zero, keeping the packed row and column reads separate.
+                    // Keep the index live through the column test so the row address loads last.
                     if (event.event_id != -1
-                        && static_cast<u32>(events[index].icon.column)
-                            + (static_cast<u16>(index) >> 16) == cursor_column
-                        && static_cast<u32>(events[index].position.row)
-                            + (static_cast<u16>(reinterpret_cast<uptr>(&event)) >> 16) == cursor_row) {
-                        text_variables.day = base[offsetof(CalendarSceneCore, events)
-                            + offsetof(CalendarEventMarker, day)];
+                        && events[index].icon.column + (static_cast<u16>(index) >> 16) == cursor_column
+                        && events[index].position.row == cursor_row) {
+                        text_variables.day = events[index].day;
                         text_variables.season = season;
                         selected_event = event.event_id;
                         break;
@@ -454,19 +440,18 @@ void CalendarSceneCore::LoadGraphics()
 
 void CalendarSceneCore::BuildMonthGrid()
 {
-    // Clear each week right to left, retaining the row displacement before advancing the line.
+    // Add the week offset before the grid address to preserve the Thumb operand order.
     i32 line = 0;
     u8 blank = 0;
-    u8 * cells = reinterpret_cast<u8 *>(this) + offsetof(CalendarSceneCore, days);
+    uptr const cells = reinterpret_cast<uptr>(days);
     do {
         i32 offset = line * 8;
-        i32 next = line + 1;
+        i32 const next = line + 1;
         offset -= line;
         i32 remaining = 6;
-        u8 * cell = reinterpret_cast<u8 *>(offset + reinterpret_cast<uptr>(cells));
-        cell += 6;
+        uptr cell = offset + cells + 6;
         do {
-            *cell = blank;
+            *reinterpret_cast<u8 *>(cell) = blank;
             --cell;
         } while (--remaining >= 0);
         line = next;
