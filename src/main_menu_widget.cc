@@ -1,12 +1,7 @@
-#include "prelude.h"
-#include "ui_text_window.hh"
-#include "resource_handle.hh"
-#include "obj_palette_collection.hh"
-#include "obj_tile_collection.hh"
-#include "hardware_dma.hh"
-#include <new>
 #include "main_menu_widget.hh"
-#include "hardware_context.hh"
+#include "main_menu_data.hh"
+#include "hardware_input.hh"
+#include <new>
 #include "sprite_oam.h"
 #include "hardware_sound.hh"
 #include "font_draw.hh"
@@ -26,14 +21,14 @@ MainMenuWidget::~MainMenuWidget()
     delete data;
 }
 
-u32 MainMenuWidget::Update(HardwareCoreState * input,
+u32 MainMenuWidget::Update(HardwareInputState const * input,
     HardwareSpriteBufferState * sprites, HardwareDisplayState * display,
     HardwareLinkedList * uploads, HardwareLinkedList * commands)
 {
     return UpdateImpl(input, sprites, display, uploads, commands, nullptr);
 }
 
-u32 MainMenuWidget::Update(HardwareCoreState * input,
+u32 MainMenuWidget::Update(HardwareInputState const * input,
     HardwareSpriteBufferState * sprites, HardwareDisplayState * display,
     HardwareLinkedList * uploads, HardwareLinkedList * commands,
     HardwareMusicPlayerSlot * music)
@@ -92,7 +87,7 @@ static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i3
     AppendMainMenuSprite(out, sprite);
 }
 
-u32 MainMenuWidget::UpdateImpl(HardwareCoreState * input, HardwareSpriteBufferState * out,
+u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteBufferState * out,
                                HardwareDisplayState * display, HardwareLinkedList * queue,
                                HardwareLinkedList * commands, HardwareMusicPlayerSlot * music)
 {
@@ -109,7 +104,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareCoreState * input, HardwareSpriteBufferSt
         u32 label_index;
         if (input_enabled)
         {
-            u32 keys = input->input.repeated;
+            u32 keys = input->repeated;
             u32 key_mask = keys;
             // Retain the unsigned key value for the two directional tests.
             asm("" : "+l"(key_mask));

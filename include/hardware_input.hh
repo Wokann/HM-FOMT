@@ -18,22 +18,24 @@ struct HardwareInputRepeatParameters {
 // A value snapshot of the returned key word, independent of live input state.
 // Native readers use both the word and its bytes in GBA little-endian order.
 struct HardwareKeySnapshot {
+    struct Buttons {
+        u32 a : 1;
+        u32 b : 1;
+        u32 select : 1;
+        u32 start : 1;
+        u32 right : 1;
+        u32 left : 1;
+        u32 up : 1;
+        u32 down : 1;
+        u32 r : 1;
+        u32 l : 1;
+        u32 unused : 22;
+    };
+
     union {
         u32 value;
         u8 bytes[4];
-        struct {
-            u32 a : 1;
-            u32 b : 1;
-            u32 select : 1;
-            u32 start : 1;
-            u32 right : 1;
-            u32 left : 1;
-            u32 up : 1;
-            u32 down : 1;
-            u32 r : 1;
-            u32 l : 1;
-            u32 unused : 22;
-        } buttons;
+        Buttons buttons;
     };
 
     static u32 ShoulderBits(u32 keys, u32 mask)

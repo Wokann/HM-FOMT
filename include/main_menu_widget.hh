@@ -2,17 +2,11 @@
 #define MAIN_MENU_WIDGET_HH
 
 #include "ui_text_window.hh"
-#include "resource_handle.hh"
-#include "obj_palette_collection.hh"
-#include "obj_tile_collection.hh"
-#include "hardware_dma.hh"
 
-struct HardwareCoreState;
-struct HardwareSpriteBufferState;
+struct HardwareInputState;
 struct HardwareMusicPlayerSlot;
-
-
-#include "main_menu_data.hh"
+struct HardwareSpriteBufferState;
+struct MainMenuData;
 
 #pragma interface "main_menu_widget.hh"
 struct MainMenuWidget : ControlWidget {
@@ -24,10 +18,10 @@ struct MainMenuWidget : ControlWidget {
     void DisableInput();
 
     // Return the window phase; a null music player suppresses menu SFX.
-    u32 Update(HardwareCoreState * input, HardwareSpriteBufferState * sprites,
+    u32 Update(HardwareInputState const * input, HardwareSpriteBufferState * sprites,
         HardwareDisplayState * display, HardwareLinkedList * uploads,
         HardwareLinkedList * commands);
-    u32 Update(HardwareCoreState * input, HardwareSpriteBufferState * sprites,
+    u32 Update(HardwareInputState const * input, HardwareSpriteBufferState * sprites,
         HardwareDisplayState * display, HardwareLinkedList * uploads,
         HardwareLinkedList * commands, HardwareMusicPlayerSlot * music);
 
@@ -38,13 +32,9 @@ struct MainMenuWidget : ControlWidget {
     u8 input_enabled;
 
 private:
-    u32 UpdateImpl(HardwareCoreState * input, HardwareSpriteBufferState * sprites,
+    u32 UpdateImpl(HardwareInputState const * input, HardwareSpriteBufferState * sprites,
         HardwareDisplayState * display, HardwareLinkedList * uploads,
         HardwareLinkedList * commands, HardwareMusicPlayerSlot * music);
 };
-
-
-extern "C" {
-}
 
 #endif // MAIN_MENU_WIDGET_HH

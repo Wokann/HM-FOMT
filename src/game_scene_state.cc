@@ -1,4 +1,5 @@
 #include "game_scene_state.hh"
+#include "hardware_input.hh"
 #include "scene_clock_transition.hh"
 #include FOMT_TEXT_INCLUDE(game_scene_state_1.cc)
 #include "obj_palette_collection.hh"
@@ -110,17 +111,6 @@ static inline void UpdateSceneDialogue(UiStateOwner * window, HardwareInputState
 {
     window->Update(input, sprites, display, commands, interrupts, music);
 }
-
-struct PACKED ALIGN(2) SceneKeyButtons {
-    u16 a : 1;
-    u16 b : 1;
-    u16 select : 1;
-    u16 start : 1;
-    u16 right : 1;
-    u16 left : 1;
-    u16 up : 1;
-    u16 down : 1;
-};
 
 template<bool Continuing>
 static inline void ShiftPendingRequests(GameSceneScriptRequest * first, GameSceneScriptRequest * last,
@@ -499,8 +489,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         }
         case 1: case 8: case 9: case 13: {
             MainMenuWidget * menu = state->pause_menu_selector.Get();
-            // MainMenuWidget takes the hardware input prefix through its core-state interface.
-            menu->Update(reinterpret_cast<HardwareCoreState *>(&input),
+            menu->Update(&input,
                 &sprites, &state->display, SceneCommands(state), GetHardwareManagerFrameCommands(&state->manager),
                 &state->music_player_3);
             break;
@@ -529,15 +518,16 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             break;
         case 17:
             if (UiStateOwner * window = state->talk_window.Get()) {
-                u32 keys = input.repeated;
-                // Clear individual repeat bits while retaining the original key word.
-                SceneKeyButtons & buttons = *reinterpret_cast<SceneKeyButtons *>(&keys);
+                HardwareKeySnapshot keys;
+                keys.value = input.repeated;
+                // Filter the repeat snapshot without changing the live input.
+                HardwareKeySnapshot::Buttons & buttons = keys.buttons;
                 buttons.b = 0;
                 buttons.up = 0;
                 buttons.down = 0;
                 buttons.left = 0;
                 buttons.right = 0;
-                HardwareInputState filtered(keys);
+                HardwareInputState filtered(keys.value);
                 UpdateSceneDialogue(window, &filtered, &sprites, &state->display, SceneCommands(state),
                     GetHardwareManagerFrameCommands(&state->manager), &state->music_player_3);
             }
@@ -559,7 +549,8 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         switch (state->script_state) {
         case 0: {
             u32 pressed = input.pressed;
-            u32 held = input.held;
+            HardwareKeySnapshot held;
+            held.value = input.held;
             if (pressed & (START_BUTTON | SELECT_BUTTON)) {
                 u32 phase = state->time_window->GetPhase();
                 DogBallEntity * ball = static_cast<DogBallEntity *>(state->game_object->GetEntity(ENTITY_BALL));
@@ -567,8 +558,8 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));
                 if ((phase == 3 || phase == 0) && RequestsEmpty(queues)
                     && (!ball || !ball->IsInFlight()) && player->vfunc_94()) {
-                    // Read the shoulder keys from the high byte of the held snapshot.
-                    if (reinterpret_cast<u8 const *>(&held)[1] & (L_BUTTON >> 8)) {
+                    u8 const & shoulders = held.bytes[1];
+                    if (shoulders & (L_BUTTON >> 8)) {
                         if (pressed & START_BUTTON) {
                             state->script_state = 4;
                             state->screen_blend->End(0x889, 1, 1);
