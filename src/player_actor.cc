@@ -3437,6 +3437,8 @@ u32 PlayerActor::SelectActionAnimation()
     return SelectPlayerActionAnimation(*this);
 }
 
+enum { InteractionDistance = 16 };
+
 struct MountedInputFrame {
     Location target;
     u8 terrain_result[sizeof(MapTerrainView)] ALIGN(4);
@@ -3444,7 +3446,7 @@ struct MountedInputFrame {
     HardwareKeySnapshot held;
 };
 
-static inline FieldRenderTileAttributes const * FindMountedInteractionTile(
+static inline FieldRenderTileAttributes const * FindInteractionTile(
     MapTerrainView const & terrain, u32 x, u32 y)
 {
     FieldRenderTileAttributes const * attributes = terrain.attributes;
@@ -3479,25 +3481,25 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
         new (&frame.target) Location(player->AEntity::GetLocation());
         switch (player->facing) {
         case FACING_UP:
-            frame.target.y = (static_cast<u32>(frame.target.y) * 0x10000 - 0x100000) >> 16;
+            frame.target.y -= InteractionDistance;
             break;
         case FACING_DOWN:
-            frame.target.y = (static_cast<u32>(frame.target.y) * 0x10000 + 0x100000) >> 16;
+            frame.target.y += InteractionDistance;
             break;
         case FACING_LEFT:
-            frame.target.x = static_cast<i16>(frame.target.x - 16);
+            frame.target.x -= InteractionDistance;
             break;
         case FACING_RIGHT:
-            frame.target.x = static_cast<i16>(frame.target.x + 16);
+            frame.target.x += InteractionDistance;
             break;
         }
 
         u32 map_id = player->location_map;
         GameObject * world = GetGameWorld(*player);
         MapTerrainView * terrain = new (frame.terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
-        u32 x = frame.target.x >> 3;
-        u32 y = static_cast<i16>(frame.target.y) >> 3;
-        FieldRenderTileAttributes const * tile = FindMountedInteractionTile(*terrain, x, y);
+        u32 const x = frame.target.x >> 3;
+        u32 const y = frame.target.y >> 3;
+        FieldRenderTileAttributes const * tile = FindInteractionTile(*terrain, x, y);
         if (tile && tile->fields.interaction_script_id) {
             GetGameWorld(*player)->QueueScript(
                 frame.request.Assign(tile->fields.interaction_script_id, 0), 0);
@@ -3941,7 +3943,6 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         LastEggSlot = FirstEggSlot + Coop::MAX_CAPACITY - 1,
         NoOverlappingEntity = 100,
         MountingFrames = 24,
-        InteractionDistance = 16,
     };
     PrimaryActionInputFrame frame;
 
@@ -3977,12 +3978,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
 
     player->action_state = 0;
     GameObject * world = GetGameWorld(*player);
-    new (&frame.position) Location(player->AEntity::GetLocation());
-    // Borrow the same return slot through the later tile query.
-    Location const * location;
-    do {
-        location = &frame.position;
-    } while (0);
+    Location const & location = *new (&frame.position) Location(player->AEntity::GetLocation());
     u32 facing = player->facing;
     new (&frame.front) Box(GetActorInteractionBounds(*player, facing));
     frame.front_query = frame.front;
@@ -3991,7 +3987,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
     do {
         front_query = &frame.front_query;
     } while (0);
-    u32 slot = world->FindNearestOverlappingEntitySlot(frame.position, *front_query);
+    u32 slot = world->FindNearestOverlappingEntitySlot(location, *front_query);
     i32 script_id = EventScript_None;
     i32 handled = 0;
     switch (slot) {
@@ -4235,25 +4231,24 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
     if (handled)
         return;
     if (!script_id) {
-        PrimaryActionLocation * target = reinterpret_cast<PrimaryActionLocation *>(frame.pickup_storage);
-        new (target) PrimaryActionLocation(*location);
-        // The decision tree keeps separate Thumb registers for the two axes.
-        register u32 direction asm("r0") = player->facing;
-        u32 horizontal = direction;
+        PrimaryActionLocation * target = new (frame.pickup_storage) PrimaryActionLocation(location);
+
+        // Separate branch targets keep the vertical and horizontal tests in distinct Thumb registers.
+        register i32 direction asm("r0") = player->facing;
+        i32 horizontal = direction;
         asm("" : "+l"(horizontal) : "l"(direction));
         if (direction == FACING_UP)
             goto tile_up;
-        if (static_cast<i32>(direction) > FACING_UP)
-            goto tile_horizontal;
-        if (direction == FACING_DOWN)
-            goto tile_down;
-        goto tile_ready;
-tile_horizontal:
-        if (horizontal == FACING_LEFT)
+        if (direction < FACING_LEFT) {
+            if (direction == FACING_DOWN)
+                goto tile_down;
+        } else if (horizontal == FACING_LEFT) {
             goto tile_left;
-        if (horizontal == FACING_RIGHT)
+        } else if (horizontal == FACING_RIGHT) {
             goto tile_right;
+        }
         goto tile_ready;
+
 tile_up:
         target->y -= InteractionDistance;
         goto tile_ready;
@@ -4270,20 +4265,12 @@ tile_ready:
         GameObject * current_world = GetGameWorld(*player);
         MapTerrainView * terrain =
             new (frame.terrain_storage) MapTerrainView(current_world->GetMapTerrain(map_id));
-        // Location packs a 10-bit map followed by signed 16-bit X and Y coordinates.
-        enum { MapBits = 10, CoordinateBits = 16, TileShift = 3 };
-        u32 packed_x = *reinterpret_cast<u32 const *>(frame.pickup_storage);
-        i32 x = static_cast<i32>(packed_x << (32 - MapBits - CoordinateBits)) >> (16 + TileShift);
-        // Keep the byte and halfword portions of Y in separate low registers.
-        register PrimaryActionInputFrame const * source asm("r1") = &frame;
-        asm("" : "+l"(source));
-        u32 low_y = source->pickup_storage[3] >> 2;
-        register u32 high_y asm("r0") = *reinterpret_cast<u16 const *>(source->pickup_storage + 4)
-            & ((1u << MapBits) - 1);
-        asm("" : "+l"(low_y), "+l"(high_y));
-        u32 packed_y = (high_y << 6) | low_y;
-        i32 y = static_cast<i32>(packed_y << (32 - CoordinateBits)) >> (16 + TileShift);
-        FieldRenderTileAttributes const * tile = FindMountedInteractionTile(*terrain, x, y);
+
+        // Reacquire the constructed position after the terrain call to read it from the stack.
+        PrimaryActionLocation & point = *reinterpret_cast<PrimaryActionLocation *>(frame.pickup_storage);
+        u32 const x = point.x >> 3;
+        u32 const y = point.y >> 3;
+        FieldRenderTileAttributes const * tile = FindInteractionTile(*terrain, x, y);
         if (tile != nullptr)
             script_id = tile->fields.interaction_script_id;
     }
@@ -4371,11 +4358,8 @@ tile_ready:
         PrimaryActionFieldPickup * pickup = new (frame.pickup_storage) PrimaryActionFieldPickup;
         GameObject * current_world = GetGameWorld(*player);
         current_world->vfunc_E0(*({
-            // Read the map before taking the destination address and reuse it for the packed writes.
-            u32 map_id;
-            do {
-                map_id = player->location_map;
-            } while (0);
+            u32 const map_id = player->location_map;
+            // Keep the destination address live across the packed coordinate writes.
             Location * position;
             do {
                 position = &pickup->location;
