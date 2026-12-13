@@ -137,10 +137,10 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         row.y = row_index * ROW_PIXELS;
         if (animal_icon == COW_ICON) {
             row.tiles = gAdultCowIconTiles;
-            row.palette = reinterpret_cast<IndexedResourcePaletteBank const *>(gAdultCowIconPalette);
+            row.palette = gAdultCowIconPalette;
         } else {
             row.tiles = gAdultSheepIconTiles;
-            row.palette = reinterpret_cast<IndexedResourcePaletteBank const *>(gAdultSheepIconPalette);
+            row.palette = gAdultSheepIconPalette;
         }
         rows.PushBack(row);
 
@@ -148,13 +148,13 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
             if (cow->IsFestivalWinner()) {
                 row.x = TROPHY_X;
                 row.tiles = gAnimalFestivalIcon01Tiles;
-                row.palette = reinterpret_cast<IndexedResourcePaletteBank const *>(gAnimalFestivalIcon01Palette);
+                row.palette = gAnimalFestivalIcon01Palette;
                 rows.PushBack(row);
             }
         } else if (sheep->IsFestivalWinner()) {
             row.x = TROPHY_X;
             row.tiles = gAnimalFestivalIcon01Tiles;
-            row.palette = reinterpret_cast<IndexedResourcePaletteBank const *>(gAnimalFestivalIcon01Palette);
+            row.palette = gAnimalFestivalIcon01Palette;
             rows.PushBack(row);
         }
 

@@ -162,12 +162,12 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
         row.x = 16;
         row.y = tile_row * 8;
         row.tiles = gAdultChickenIconTiles;
-        row.palette = reinterpret_cast<IndexedResourcePaletteBank const *>(gAdultChickenIconPalette);
+        row.palette = gAdultChickenIconPalette;
         rows.PushBack(row);
         if (chicken->IsFestivalWinner()) {
             row.x = 32;
             row.tiles = gAnimalFestivalIcon01Tiles;
-            row.palette = reinterpret_cast<IndexedResourcePaletteBank const *>(gAnimalFestivalIcon01Palette);
+            row.palette = gAnimalFestivalIcon01Palette;
             rows.PushBack(row);
         }
 

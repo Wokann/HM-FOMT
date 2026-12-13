@@ -84,8 +84,9 @@ struct ShopScreenList {
 struct ShopScreenRow {
     i16 y;
     i32 x;
+    // DMA sources may be static icon arrays or ranges from a resource group.
     void const * tiles;
-    IndexedResourcePaletteBank const * palette;
+    void const * palette;
 };
 
 struct ShopScreenSprite {
