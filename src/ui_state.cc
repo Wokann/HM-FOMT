@@ -217,18 +217,6 @@ struct UiSpriteWords {
     u32 affine_coefficient : 16;
 };
 
-struct UiSpriteHalfwords {
-    u16 vertical;
-    u16 x : 9;
-    u16 affine_index_low : 3;
-    u16 horizontal_flip : 1;
-    u16 vertical_flip : 1;
-    u16 size : 2;
-    u16 tile_index : 10;
-    u16 priority : 2;
-    u16 palette_bank : 4;
-} __attribute__((packed, aligned(2)));
-
 struct UiSpriteWordPair {
     u32 position_and_mode;
     u32 tile_palette_and_matrix;
@@ -686,10 +674,9 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     sprite.fields.tile_index = ((choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE) << 22) >> 22;
                     sprite.fields.palette_bank = static_cast<u16>(palette.GetIndex());
                     sprite.fields.mosaic = 1;
-                    u32 index;
-                    UiSpriteHalfwords * attributes;
-                    for (index = 0, attributes = reinterpret_cast<UiSpriteHalfwords *>(&sprite);
-                        index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
+                    u32 index = 0;
+                    UiSpriteWords & attributes = sprite.fields;
+                    do {
                         u32 count = sprites->sprite_count;
                         if (count < ARRAY_COUNT(sprites->sprites)) {
                             HardwareSpriteOamWords & slot = sprites->sprites[count].words;
@@ -697,9 +684,9 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                             slot.tile_palette = sprite.words.tile_palette;
                             sprites->sprite_count = count + 1;
                         }
-                        attributes->x += 32;
-                        attributes->tile_index += 8;
-                    }
+                        attributes.x += 32;
+                        attributes.tile_index += 8;
+                    } while (++index < UI_NAMEPLATE_TILE_BUFFER_COUNT);
                 }
             } else {
                 WRITE_UI_DISPLAY_HALFWORD(display->registers.window_horizontal[1], 0xF0F0);
