@@ -962,7 +962,10 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
         case OfferExplanation:
             break;
         case FeedingExample: {
-            // The completed scan leaves slot at five. The indexed byte then belongs to phase_flags[0].
+            // The scan finishes at slot five. Access the object bytes because the
+            // tutorial writes phase_flags[0], just past chicken_graphics_dirty.
+            u8 * const bytes = reinterpret_cast<u8 *>(this);
+            size_t const dirty_offset = offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
             if (frame == 0) {
                 selection_index = 3;
                 animation_dirty = 1;
@@ -973,28 +976,20 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 timers[2] = 1;
                 phase_flags[2] = 1;
                 music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
-            }
-
-            else if (frame == 60) {
+            } else if (frame == 60) {
                 timers[2] = 0;
                 selection_index = 0;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
-                {
-                    u8 * flags = reinterpret_cast<u8 *>(this)
-                                 + offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
-                    flags[slot] = 1;
-                }
+                u8 * flags = bytes + dirty_offset;
+                flags[slot] = 1;
             } else if (frame == 90) {
                 feed_states[2] = ANIMAL_CARE_FEED_REQUESTED;
                 selection_index = 3;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_HUNGRY;
-                {
-                    u8 * flags = reinterpret_cast<u8 *>(this)
-                                 + offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
-                    flags[slot] = 1;
-                }
+                u8 * flags = bytes + dirty_offset;
+                flags[slot] = 1;
                 music_player_2.Start(AUDIO_SFX_THROW_ITEM);
             } else if (frame == 120) {
                 feed_states[2] = ANIMAL_CARE_FEED_IDLE;
@@ -1003,24 +998,18 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 selection_index = 0;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
-                {
-                    u8 * flags = reinterpret_cast<u8 *>(this)
-                                 + offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
-                    flags[slot] = 1;
-                }
+                u8 * flags = bytes + dirty_offset;
+                flags[slot] = 1;
                 music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
             } else if (frame == 150) {
                 timers[2] = 0;
             } else if (frame == 180) {
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_HUNGRY;
-                {
-                    u8 * flags = reinterpret_cast<u8 *>(this)
-                                 + offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
-                    flags += slot;
-                    AnimalCareFeedState request = ANIMAL_CARE_FEED_REQUESTED;
-                    *flags = request;
-                    feed_states[2] = request;
-                }
+                u8 * flags = bytes + dirty_offset;
+                flags += slot;
+                AnimalCareFeedState request = ANIMAL_CARE_FEED_REQUESTED;
+                *flags = request;
+                feed_states[2] = request;
             } else if (frame == 210) {
                 feed_states[2] = ANIMAL_CARE_FEED_HIDDEN;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_LEAVING;
@@ -1028,13 +1017,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 music_player_2.Start(AUDIO_SEQUENCE_166);
             } else if (frame == 240) {
                 selection_index = 3;
-                {
-                    u8 * next = &animation_dirty;
-                    AnimalCareFeedState cleared = ANIMAL_CARE_FEED_IDLE;
-                    u32 value = 1;
-                    *next = value;
-                    feed_states[2] = cleared;
-                }
+                animation_dirty = 1;
+                feed_states[2] = ANIMAL_CARE_FEED_IDLE;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_ENTERING;
                 chicken_graphics_dirty[2] = 1;
                 music_player_2.Start(AUDIO_SFX_THROW_ITEM);
@@ -1052,10 +1036,9 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 frame = -1;
                 feeding_shown = 1;
             }
-            // Keep the original word-sized comparisons for the chicken phases.
-            if (static_cast<i32>(chicken_phases[2]) == ANIMAL_CARE_CHICKEN_LEAVING)
+            if (chicken_phases[2] == ANIMAL_CARE_CHICKEN_LEAVING)
                 ++chicken_y[2];
-            else if (static_cast<i32>(chicken_phases[2]) == ANIMAL_CARE_CHICKEN_ENTERING)
+            else if (chicken_phases[2] == ANIMAL_CARE_CHICKEN_ENTERING)
                 --chicken_y[2];
             ++frame;
         } break;
