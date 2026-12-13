@@ -1093,6 +1093,11 @@ clear_description:
     return result;
 }
 
+enum {
+    IngredientSlotTile = 0x101C,
+    IngredientBackgroundTile = 3,
+};
+
 extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
 {
     i32 count = 8;
@@ -1125,7 +1130,7 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
 
     u32 capacity = core->ingredient_page == 0 ? static_cast<u16>(core->rucksack_capacity) : 8;
     i32 slots = capacity;
-    u16 header_tile = core->ingredient_page == 0 ? 0x101C : 3;
+    u16 header_tile = core->ingredient_page == 0 ? IngredientSlotTile : IngredientBackgroundTile;
     // Menu selection zero is the header; cell selections are numbered 1..8.
     for (i32 selection = 0; selection < slots;) {
         ++selection;
@@ -1133,18 +1138,9 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
         MenuGridPosition const & cell = grid[selection];
         u8 x = cell.x + 15;
         u32 y = cell.y;
-        u32 tile = 0x101C;
-        u32 origin = offsetof(CookingSceneCore, tilemap);
-        u32 const next = (x + 1) * sizeof(u16);
-        uptr const base = reinterpret_cast<uptr>(core);
-        u32 const row_offset = y * sizeof(core->tilemap[0]);
-        u16 * right = reinterpret_cast<u16 *>(row_offset + (origin + next) + base);
-        u16 * left = reinterpret_cast<u16 *>(row_offset + (origin + x * sizeof(u16)) + base);
-        for (i32 row = 1; row >= 0; --row) {
-            *left = tile;
-            *right = tile;
-            right += 32;
-            left += 32;
+        for (i32 row = 0; row < 2; ++row) {
+            core->tilemap[y + row][x] = IngredientSlotTile;
+            core->tilemap[y + row][x + 1] = IngredientSlotTile;
         }
         // The zero high half keeps the loop indexed instead of advancing a grid pointer.
         selection += static_cast<u16>(selection) >> 16;
@@ -1156,32 +1152,18 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
             MenuGridPosition const & cell = grid[selection];
             u8 x = cell.x + 15;
             u32 y = cell.y;
-            u32 tile = 3;
-            u32 origin = offsetof(CookingSceneCore, tilemap);
-            u32 const next = (x + 1) * sizeof(u16);
-            uptr const base = reinterpret_cast<uptr>(core);
-            u32 const row_offset = y * sizeof(core->tilemap[0]);
-            u16 * right = reinterpret_cast<u16 *>(row_offset + (origin + next) + base);
-            u16 * left = reinterpret_cast<u16 *>(row_offset + (origin + x * sizeof(u16)) + base);
-            for (i32 row = 1; row >= 0; --row) {
-                *left = tile;
-                *right = tile;
-                right += 32;
-                left += 32;
+            for (i32 row = 0; row < 2; ++row) {
+                core->tilemap[y + row][x] = IngredientBackgroundTile;
+                core->tilemap[y + row][x + 1] = IngredientBackgroundTile;
             }
             // The zero high half keeps the loop indexed instead of advancing a grid pointer.
             selection += static_cast<u16>(selection) >> 16;
         }
     }
-    i32 row = 0;
-    u16 * header = &core->tilemap[1][17];
-    do {
-        header[0] = header_tile;
-        header[1] = header_tile;
-        header += 32;
-        // Preserve the ascending row counter in the Thumb loop.
-        asm("" : : "l"(row));
-    } while (++row < 2);
+    for (i32 row = 0; row < 2; ++row) {
+        core->tilemap[row + 1][17] = header_tile;
+        core->tilemap[row + 1][18] = header_tile;
+    }
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
         core->tilemap, BG_SCREEN_BLOCKS[31], 0x300);
     core->page_glyphs[0] = core->ingredient_page;
@@ -2377,18 +2359,9 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
         MenuGridPosition const & cell = grid[selection];
         u32 x = cell.x;
         u32 y = cell.y;
-        u32 tile = 0x101C;
-        u32 origin = offsetof(CookingSceneCore, tilemap);
-        u32 const next = (x + 1) * sizeof(u16);
-        uptr const base = reinterpret_cast<uptr>(core);
-        u32 const row_offset = y * sizeof(core->tilemap[0]);
-        u16 * right = reinterpret_cast<u16 *>(row_offset + (origin + next) + base);
-        u16 * left = reinterpret_cast<u16 *>(row_offset + (origin + x * sizeof(u16)) + base);
-        for (i32 row = 1; row >= 0; --row) {
-            *left = tile;
-            *right = tile;
-            right += 32;
-            left += 32;
+        for (i32 row = 0; row < 2; ++row) {
+            core->tilemap[y + row][x] = IngredientSlotTile;
+            core->tilemap[y + row][x + 1] = IngredientSlotTile;
         }
         // The zero high half keeps the loop indexed instead of advancing a grid pointer.
         selection += static_cast<u16>(selection) >> 16;
