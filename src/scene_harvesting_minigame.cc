@@ -772,7 +772,6 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
 
     // Store the pending flag through r3 before clearing the frame counter.
     register i32 pending_value asm("r3") = 1;
-    asm("" : "+l"(pending_value));
     prompt.score_pending = pending_value;
     prompt.elapsed_frames = 0;
     {
@@ -792,13 +791,9 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         HideUiWindowPortrait(core->ui_state.Get());
         // Preserve the callee-saved registers for the first frame arguments.
         register UiStateOwner * window asm("sl") = core->ui_state.Get();
-        asm("" : "+r"(window));
         register HardwareCoreState * hardware asm("sb") = GetHardwareCoreState(&core->state);
-        asm("" : "+r"(hardware));
         register HardwareSpriteBufferState * sprites asm("r8") = GetHardwareSpriteBuffer(&core->state);
-        asm("" : "+r"(sprites));
         register HardwareDisplayState * display asm("r6") = GetHardwareDisplayState(&core->state);
-        asm("" : "+l"(display));
         HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
@@ -834,7 +829,6 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         case 0: {
             // Preserve the distinct load used for the close-or-open decision.
             register i32 pending asm("r3") = prompt.score_pending;
-            asm("" : "+l"(pending));
             if (pending == 0)
                 core->phase = 2;
             else
@@ -858,11 +852,10 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
 
         // Keep the timeout check independent of the switch decision.
         register i32 pending asm("r1") = prompt.score_pending;
-        asm("" : "+l"(pending));
         if (!pending) {
             // Keep the increment and timeout comparison in the same scratch register.
-            register i32 frame asm("r2") = ++prompt.elapsed_frames;
-            asm("" : "+l"(frame));
+            register i32 const frame asm("r2") = prompt.elapsed_frames + 1;
+            prompt.elapsed_frames = frame;
             if (frame > 120) {
                 // Keep the owner offset separate when reloading the window on timeout.
                 register u32 owner_offset asm("r3") = offsetof(HarvestSpriteHarvestingCore, ui_state);
