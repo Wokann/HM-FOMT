@@ -213,7 +213,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     ScrollState * view = scroll.Get();
 
     // Keep the first counter buffer separate from its tile index in agbcp.
-    NewGameTextTileBuffer<2> & birds = bird_count_label;
+    UiTextTileBuffer<2> & birds = bird_count_label;
     i32 bird_tile = 0x38;
 #if defined(REGION_JP)
     birds.DrawString(0, 0, gText_FarmStatus_CounterBirds);
@@ -538,7 +538,7 @@ static inline void QueueAnimalPageTransfer(HardwareDmaQueue * queue, void const 
 
 template <u32 Width>
 static inline void DrawAnimalStatusLabel(HardwareDmaQueue * queue,
-    NewGameTextTileBuffer<Width> & label, char const * text, u32 tile)
+    UiTextTileBuffer<Width> & label, char const * text, u32 tile)
 {
     label.DrawString(0, 0, text);
     QueueAnimalPageTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
@@ -587,7 +587,7 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
 u32 const * FarmStatusAnimalPage::DrawAnimalName(u32 index, char const * text)
 {
     if (index < 16) {
-        NewGameTextTileBuffer<12> & buffer = name_tiles[index];
+        UiTextTileBuffer<12> & buffer = name_tiles[index];
         buffer.Clear();
         buffer.DrawString(0, 0, text);
         return buffer.TileData();
@@ -613,7 +613,7 @@ extern "C" u32 GetFarmStatusLivestockConditionTile(Livestock const * animal);
 u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
 {
     u32 const first_tile = FarmStatusAnimalPage::CONDITION_TILE;
-    u32 const label_tiles = NewGameTextTileBuffer<FarmStatusAnimalPage::CONDITION_LABEL_WIDTH>::TileCount;
+    u32 const label_tiles = UiTextTileBuffer<FarmStatusAnimalPage::CONDITION_LABEL_WIDTH>::TileCount;
 
     if (animal->IsSick())
         return first_tile + 2 * label_tiles;

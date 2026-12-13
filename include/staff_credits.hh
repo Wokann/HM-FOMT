@@ -21,7 +21,7 @@ extern char const * const gStaffCreditsLines[];
 #include "hardware_input.hh"
 #include "hardware_sound.hh"
 #include "font_draw.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "smart_ptr.hh"
 #pragma interface "staff_credits.hh"
 
@@ -40,7 +40,7 @@ struct StaffCreditsCore : HardwareContext {
     SceneTransitionOwner Run();
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
-    NewGameTextTileBuffer<28> text_buffer;
+    UiTextTileBuffer<28> text_buffer;
     u16 picture_scroll_y;
     u16 text_scroll_y;
     u16 previous_text_row_y;

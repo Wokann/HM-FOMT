@@ -881,7 +881,7 @@ extern "C" void PrepareChickenFestivalNameDisplay(ChickenFestivalMinigameCore * 
         NameParts = 3,
         NamePartCharacterPairs = 2,
     };
-    typedef NewGameTextTileBuffer<4> NamePart;
+    typedef UiTextTileBuffer<4> NamePart;
     i32 part;
 
     EnableHardwareForcedBlank(core);

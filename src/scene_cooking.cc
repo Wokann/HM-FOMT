@@ -1,7 +1,7 @@
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_cooking.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include <string.h>
 #include "config.h"
 #include "game_state.hh"
@@ -293,7 +293,7 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
 
 extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
 {
-    typedef NewGameTextTileBuffer<20> RecipeLabel;
+    typedef UiTextTileBuffer<20> RecipeLabel;
     enum {
         RowsPerPage = 8,
         FirstLabelTile = 256,
@@ -2189,7 +2189,7 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
         attributes.palette_bank = core->label_palette.GetIndex();
         attributes.affine_coefficient = 0;
         attributes.priority = 1;
-        typedef NewGameTextTileBuffer<10> SeasoningNameRow;
+        typedef UiTextTileBuffer<10> SeasoningNameRow;
         enum { GlyphsPerRow = SeasoningNameRow::TileCount / UiSpriteGlyphBuffer::TileCount };
         for (i32 row = 0; row < 5; ++row) {
             for (i32 column = 0; column < GlyphsPerRow; ++column) {

@@ -269,7 +269,7 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 
 extern "C" void ClearStaffCreditsText(StaffCreditsCore * core)
 {
-    typedef NewGameTextTileBuffer<28> TextBuffer;
+    typedef UiTextTileBuffer<28> TextBuffer;
     typedef u32 TextTileRow[TextBuffer::TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[0][96 * TILE_SIZE_4BPP],
         2 * sizeof(TextTileRow));

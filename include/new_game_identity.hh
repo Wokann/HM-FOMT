@@ -11,7 +11,7 @@
 #define NEW_GAME_IDENTITY_LABEL_WIDTH 14
 #endif
 
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "scene.hh"
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
@@ -19,8 +19,8 @@
 #include "unknown_types.hh"
 #include "utility/fixed_str.hh"
 
-typedef NewGameTextTileBuffer<NEW_GAME_IDENTITY_VALUE_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityValueBuffer;
-typedef NewGameTextTileBuffer<NEW_GAME_IDENTITY_LABEL_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityLabelBuffer;
+typedef UiTextTileBuffer<NEW_GAME_IDENTITY_VALUE_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityValueBuffer;
+typedef UiTextTileBuffer<NEW_GAME_IDENTITY_LABEL_WIDTH, NEW_GAME_IDENTITY_TILE_HEIGHT> NewGameIdentityLabelBuffer;
 
 
 // Physical field order: player name, birthday, farm name, dog name. Native

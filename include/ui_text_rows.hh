@@ -15,35 +15,6 @@
 
 struct UiDmaTransferQueue;
 
-// The output base supplies native no-op cursor/page defaults and a byte-valued
-// stop query. Concrete output storage below owns its three glyph rows.
-// The input adapter below stores a copied key snapshot and a byte-valued gate;
-// variable-store implementations still have additional native storage.
-
-// Plain inline storage types precede the explicit virtual interface.
-// The dialogue text output owns three rows with seven glyph buffers each.
-struct UiTextTileBuffer4x2
-{
-    // Buffers intentionally start uninitialized, including the inline array.
-    UiTextTileBuffer4x2() {}
-    u32 unk_00;
-    u32 tiles[64];
-};
-
-struct UiTextRowEntry
-{
-    SmartPtr<UiTextTileBuffer4x2> pixels;
-    ObjTileCollectionEntry state;
-    bool changed;
-    UiTextRowEntry() : pixels(new UiTextTileBuffer4x2), changed(false) {}
-};
-
-struct UiTextRow
-{
-    UiTextRowEntry entries[7];
-    UiTextRowEntry & Entry(unsigned index) { return entries[index]; }
-};
-
 struct UiTextTileDimensions
 {
     u16 width;
@@ -57,6 +28,83 @@ struct UiTextTileDimensions
         memcpy(&packed, this, sizeof(packed));
         return packed;
     }
+};
+
+// Text drawing leaves the first word untouched. The tile data starts
+// immediately after it and is initialized by the caller.
+template <u32 Width, u32 Height = 2>
+struct UiTextTileBuffer {
+    enum { TileWidth = Width, TileCount = Width * Height };
+
+    UiTextTileBuffer() {}
+
+    u32 TileBytes() const { return sizeof(tiles); }
+    u32 const * TileData() const { return tiles; }
+
+    void Clear()
+    {
+        UiTextTileDimensions size(Width, Height);
+        Clear2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles, 0);
+    }
+
+    void ClearRect(u32 x, u32 y, u32 width, u32 height, u32 color)
+    {
+        UiTextTileDimensions size(Width, Height);
+        Clear2DGfxBufferRect(size.Pack(), tiles,
+            x, y, width, height, color);
+    }
+
+    void DrawString(i32 x, i32 y, char const * text)
+    {
+        UiTextTileDimensions size(Width, Height);
+        DrawStringTo2DGfxBuffer(reinterpret_cast<u32 const &>(size), tiles,
+            x, y, text);
+    }
+
+    void DrawStringExt(i32 x, i32 y, char const * text, i32 background, i32 foreground)
+    {
+        UiTextTileDimensions size(Width, Height);
+        DrawStringTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), tiles,
+            x, y, text, background, foreground);
+    }
+
+    void DrawCharacter(i32 x, i32 y, i32 character)
+    {
+        UiTextTileDimensions size(Width, Height);
+        DrawCharacterGlyphTo2DGfxBuffer(size.Pack(), tiles,
+            x, y, character);
+    }
+
+    void DrawCharacterExt(i32 x, i32 y, i32 character, i32 background, i32 foreground)
+    {
+        UiTextTileDimensions size(Width, Height);
+        DrawCharacterGlyphTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), tiles,
+            x, y, character, background, foreground);
+    }
+
+    u32 unk_00;
+    u32 tiles[TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
+};
+
+#if defined(REGION_JP)
+typedef UiTextTileBuffer<2> UiSpriteGlyphBuffer;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+typedef UiTextTileBuffer<1> UiSpriteGlyphBuffer;
+#endif
+
+// Dialogue output owns three rows of seven glyph buffers.
+struct UiTextRowEntry
+{
+    SmartPtr<UiTextTileBuffer<4> > pixels;
+    ObjTileCollectionEntry state;
+    bool changed;
+    UiTextRowEntry() : pixels(new UiTextTileBuffer<4>), changed(false) {}
+};
+
+struct UiTextRow
+{
+    UiTextRowEntry entries[7];
+    UiTextRowEntry & Entry(unsigned index) { return entries[index]; }
 };
 
 // Only the counted descriptors have been initialized.
@@ -75,6 +123,10 @@ struct UiDmaTransferQueue
     }
 };
 
+// The output base supplies native no-op cursor/page defaults and a byte-valued
+// stop query. Concrete output storage below owns its three glyph rows.
+// The input adapter below stores a copied key snapshot and a byte-valued gate;
+// variable-store implementations still have additional native storage.
 #pragma interface "ui_text_commands.hh"
 struct UiTextOutput
 {

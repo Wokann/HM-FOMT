@@ -9,7 +9,7 @@
 #include "scroll_menu.hh"
 #include "harvest_sprite.hh"
 #include "utility/fixed_str.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 struct GameStateSaveImage;
 
@@ -25,7 +25,7 @@ struct RecordsScreenTextRow {
     bool rendered;
 };
 
-typedef NewGameTextTileBuffer<20> RecordsScreenTextTileBuffer;
+typedef UiTextTileBuffer<20> RecordsScreenTextTileBuffer;
 
 struct RecordsScreenPageEntry {
     void Clear()
@@ -106,7 +106,7 @@ struct ShippingRecordsPage : RecordsScreenPage {
     ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
 
-    NewGameTextTileBuffer<2> shipped_count_suffix;
+    UiTextTileBuffer<2> shipped_count_suffix;
 };
 
 // The native constructor draws and uploads these seven independent buffers.
@@ -115,95 +115,95 @@ struct FishingRecordsPage : RecordsScreenPage {
     FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
 
-    NewGameTextTileBuffer<4> name_heading;
+    UiTextTileBuffer<4> name_heading;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<10> maximum_size_heading;
-    NewGameTextTileBuffer<4> results_heading;
-    NewGameTextTileBuffer<2> fish_unit;
+    UiTextTileBuffer<10> maximum_size_heading;
+    UiTextTileBuffer<4> results_heading;
+    UiTextTileBuffer<2> fish_unit;
 #elif defined(REGION_US) || defined(REGION_EU)
-    NewGameTextTileBuffer<12> maximum_size_heading;
-    NewGameTextTileBuffer<8> results_heading;
-    NewGameTextTileBuffer<4> fish_unit;
+    UiTextTileBuffer<12> maximum_size_heading;
+    UiTextTileBuffer<8> results_heading;
+    UiTextTileBuffer<4> fish_unit;
 #elif defined(REGION_DE)
-    NewGameTextTileBuffer<14> maximum_size_heading;
-    NewGameTextTileBuffer<10> results_heading;
-    NewGameTextTileBuffer<6> fish_unit;
+    UiTextTileBuffer<14> maximum_size_heading;
+    UiTextTileBuffer<10> results_heading;
+    UiTextTileBuffer<6> fish_unit;
 #endif
-    NewGameTextTileBuffer<2> meter_unit;
-    NewGameTextTileBuffer<4> centimeter_unit;
-    NewGameTextTileBuffer<2> count_suffix;
+    UiTextTileBuffer<2> meter_unit;
+    UiTextTileBuffer<4> centimeter_unit;
+    UiTextTileBuffer<2> count_suffix;
 };
 
 struct OtherRecordsPage : RecordsScreenPage {
     OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image);
     virtual u32 Draw();
     void DrawAnimalLifetime(u32 days, u32 row);
-    NewGameTextTileBuffer<26> mini_game_heading;
+    UiTextTileBuffer<26> mini_game_heading;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<4> harvest_label;
-    NewGameTextTileBuffer<8> animal_care_label;
-    NewGameTextTileBuffer<6> watering_label;
-    NewGameTextTileBuffer<10> frisbee_label;
+    UiTextTileBuffer<4> harvest_label;
+    UiTextTileBuffer<8> animal_care_label;
+    UiTextTileBuffer<6> watering_label;
+    UiTextTileBuffer<10> frisbee_label;
 #elif defined(REGION_US) || defined(REGION_EU)
-    NewGameTextTileBuffer<8> harvest_label;
-    NewGameTextTileBuffer<16> animal_care_label;
-    NewGameTextTileBuffer<8> watering_label;
-    NewGameTextTileBuffer<8> frisbee_label;
+    UiTextTileBuffer<8> harvest_label;
+    UiTextTileBuffer<16> animal_care_label;
+    UiTextTileBuffer<8> watering_label;
+    UiTextTileBuffer<8> frisbee_label;
 #elif defined(REGION_DE)
-    NewGameTextTileBuffer<8> harvest_label;
-    NewGameTextTileBuffer<16> animal_care_label;
-    NewGameTextTileBuffer<12> watering_label;
-    NewGameTextTileBuffer<8> frisbee_label;
+    UiTextTileBuffer<8> harvest_label;
+    UiTextTileBuffer<16> animal_care_label;
+    UiTextTileBuffer<12> watering_label;
+    UiTextTileBuffer<8> frisbee_label;
 #endif
-    NewGameTextTileBuffer<2> count_suffix;
-    NewGameTextTileBuffer<2> meter_unit;
-    NewGameTextTileBuffer<4> centimeter_unit;
+    UiTextTileBuffer<2> count_suffix;
+    UiTextTileBuffer<2> meter_unit;
+    UiTextTileBuffer<4> centimeter_unit;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<2> seconds_unit;
+    UiTextTileBuffer<2> seconds_unit;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    NewGameTextTileBuffer<4> seconds_unit;
+    UiTextTileBuffer<4> seconds_unit;
 #endif
-    NewGameTextTileBuffer<26> income_expenses_heading;
+    UiTextTileBuffer<26> income_expenses_heading;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<8> highest_amount_label;
+    UiTextTileBuffer<8> highest_amount_label;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    NewGameTextTileBuffer<14> highest_amount_label;
+    UiTextTileBuffer<14> highest_amount_label;
 #endif
-    NewGameTextTileBuffer<8> income_label;
+    UiTextTileBuffer<8> income_label;
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    NewGameTextTileBuffer<8> expense_label;
+    UiTextTileBuffer<8> expense_label;
 #elif defined(REGION_DE)
-    NewGameTextTileBuffer<10> expense_label;
+    UiTextTileBuffer<10> expense_label;
 #endif
-    NewGameTextTileBuffer<2> gold_unit;
-    NewGameTextTileBuffer<26> longest_lived_animal_heading;
+    UiTextTileBuffer<2> gold_unit;
+    UiTextTileBuffer<26> longest_lived_animal_heading;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<2> chicken_label;
-    NewGameTextTileBuffer<2> cow_label;
-    NewGameTextTileBuffer<2> sheep_label;
-    NewGameTextTileBuffer<2> year_unit;
-    NewGameTextTileBuffer<4> month_unit;
+    UiTextTileBuffer<2> chicken_label;
+    UiTextTileBuffer<2> cow_label;
+    UiTextTileBuffer<2> sheep_label;
+    UiTextTileBuffer<2> year_unit;
+    UiTextTileBuffer<4> month_unit;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    NewGameTextTileBuffer<8> chicken_label;
-    NewGameTextTileBuffer<4> cow_label;
-    NewGameTextTileBuffer<6> sheep_label;
-    NewGameTextTileBuffer<6> year_unit;
-    NewGameTextTileBuffer<2> month_unit;
+    UiTextTileBuffer<8> chicken_label;
+    UiTextTileBuffer<4> cow_label;
+    UiTextTileBuffer<6> sheep_label;
+    UiTextTileBuffer<6> year_unit;
+    UiTextTileBuffer<2> month_unit;
 #endif
-    NewGameTextTileBuffer<2> day_unit;
-    NewGameTextTileBuffer<26> mine_depth_heading;
+    UiTextTileBuffer<2> day_unit;
+    UiTextTileBuffer<26> mine_depth_heading;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<4> below_ground_label;
-    NewGameTextTileBuffer<2> floor_unit;
+    UiTextTileBuffer<4> below_ground_label;
+    UiTextTileBuffer<2> floor_unit;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    NewGameTextTileBuffer<4> mine_depth_padding;
-    NewGameTextTileBuffer<20> below_ground_label;
+    UiTextTileBuffer<4> mine_depth_padding;
+    UiTextTileBuffer<20> below_ground_label;
 #endif
-    NewGameTextTileBuffer<24> moles_heading;
-    NewGameTextTileBuffer<2> mole_count_suffix;
-    NewGameTextTileBuffer<12> chicken_name;
-    NewGameTextTileBuffer<12> cow_name;
-    NewGameTextTileBuffer<12> sheep_name;
+    UiTextTileBuffer<24> moles_heading;
+    UiTextTileBuffer<2> mole_count_suffix;
+    UiTextTileBuffer<12> chicken_name;
+    UiTextTileBuffer<12> cow_name;
+    UiTextTileBuffer<12> sheep_name;
 };
 
 

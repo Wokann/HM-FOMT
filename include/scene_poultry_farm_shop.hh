@@ -4,11 +4,11 @@
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "fomt_constants.hh"
-
-struct GameStateSaveImage;
 #include "shop_common.hh"
+#include "ui_text_rows.hh"
 #include "utility/fixed_str.hh"
 
+struct GameStateSaveImage;
 struct Animal;
 
 struct PoultryShopChickenSaleEntry {
@@ -17,7 +17,7 @@ struct PoultryShopChickenSaleEntry {
 };
 
 // The name labels use the shared 12 x 2 4bpp text buffer.
-typedef NewGameTextTileBuffer<12> PoultryShopNameTiles;
+typedef UiTextTileBuffer<12> PoultryShopNameTiles;
 
 #pragma interface "scene_poultry_farm_shop.hh"
 struct PoultryFarmShopSceneCore;

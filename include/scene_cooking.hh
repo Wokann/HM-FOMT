@@ -11,7 +11,7 @@
 #include "obj_palette_pool.hh"
 #include "obj_tile_pool.hh"
 #include "ui_state.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 struct CookingSceneCore;
 
 #pragma interface "scene_cooking.hh"
@@ -105,7 +105,7 @@ struct CookingSceneCore : GameSceneMenuCorePrefix {
     u8 last_recipe_page;
     u8 recipe_count;
     u8 page_glyphs[5];
-    NewGameTextTileBuffer<20> recipe_labels[8];
+    UiTextTileBuffer<20> recipe_labels[8];
     // Zero selects the rucksack; 1..8 select refrigerator pages.
     u8 ingredient_page;
     // Runtime RAM between two verified fields. No use has yet established

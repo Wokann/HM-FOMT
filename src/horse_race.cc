@@ -23,7 +23,7 @@ extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
 #include "hardware_display_state.hh"
 #include "hardware_dma_queue.hh"
 #include "hardware_sprite_buffer.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "ui_text_window_border.hh"
 #include "compression.hh"
 #include "gbaio.h"
@@ -952,7 +952,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
         CopyHardwareDma3(gAnimalFestivalIcon01Palette,
             OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
     }
-    NewGameTextTileBuffer<12> name;
+    UiTextTileBuffer<12> name;
     HorseRaceRunner const * runner = core->runners;
     for (i32 index = 0; index < 4; ++index, ++runner)
     {
@@ -963,7 +963,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
             name.DrawStringExt(0, 0, core->player_horse->GetName(), 0, 1);
         CopyHardwareDma3(name.tiles, TicketBackgroundTileAddress(NameTile + index * name.TileCount), sizeof(name.tiles));
     }
-    NewGameTextTileBuffer<32> label;
+    UiTextTileBuffer<32> label;
     label.Clear();
     label.DrawStringExt(0, 0, gText_HorseRace_TicketPurchaseTitle, 0, 1);
     CopyHardwareDma3(label.tiles, TicketBackgroundTileAddress(TitleTile), sizeof(label.tiles));
@@ -1000,7 +1000,7 @@ extern "C" void LoadHorseRaceTicketControls(HorseRaceCore * core)
     for (u32 row = 0; row < 22; ++row)
         for (u32 column = 0; column < 32; ++column)
             tilemap[row][column] = 0x2000 + row * 32 + column;
-    NewGameTextTileBuffer<32> line;
+    UiTextTileBuffer<32> line;
     for (i32 index = 0; gHorseRaceTicketControls[index]; ++index)
     {
         line.Clear();

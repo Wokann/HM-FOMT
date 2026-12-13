@@ -216,9 +216,9 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
         u32 tile = (name_slot + (static_cast<u16>(hearts) >> 16));
         name_bytes = (tile * (sizeof(core->name_tiles[0].tiles) / sizeof(u32)) + name_slot) * sizeof(u32);
     } else
-        name_bytes = name_slot * sizeof(NewGameTextTileBuffer<12>);
+        name_bytes = name_slot * sizeof(UiTextTileBuffer<12>);
     // Recompute each address so the tile buffer pointer is not kept across calls.
-    reinterpret_cast<NewGameTextTileBuffer<12> *>(
+    reinterpret_cast<UiTextTileBuffer<12> *>(
         name_bytes + reinterpret_cast<uptr>(core) + names_offset)
         ->Clear();
 #if defined(REGION_JP)
@@ -227,20 +227,20 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
     {
         i32 ink = 1;
         char const * name = animal->GetName();
-        reinterpret_cast<NewGameTextTileBuffer<12> *>(
+        reinterpret_cast<UiTextTileBuffer<12> *>(
             name_bytes + reinterpret_cast<uptr>(core) + names_offset)
             ->DrawStringExt(0, 0, name, 0, ink);
     }
 #if defined(REGION_JP)
     else {
-        reinterpret_cast<NewGameTextTileBuffer<12> *>(
+        reinterpret_cast<UiTextTileBuffer<12> *>(
             name_bytes + reinterpret_cast<uptr>(core) + names_offset)
             ->DrawStringExt(0, 0, animal->GetName(), 0, 1);
     }
 #endif
     {
         i32 buffer_mask = 3;
-        entry->tiles = reinterpret_cast<NewGameTextTileBuffer<12> *>(
+        entry->tiles = reinterpret_cast<UiTextTileBuffer<12> *>(
             name_bytes + reinterpret_cast<uptr>(core) + names_offset)
             ->TileData();
         {

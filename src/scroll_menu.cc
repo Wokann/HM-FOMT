@@ -4,7 +4,7 @@
 #include "scroll_menu.hh"
 #include "hardware_dma_queue.hh"
 
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "sprite_oam.h"
 #include "ui_state.hh"
 #include "ui_text_window_border.hh"

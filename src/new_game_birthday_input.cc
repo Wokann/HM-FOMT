@@ -1,5 +1,6 @@
 #include "obj_palette_collection.hh"
 #include "new_game_birthday_input.hh"
+#include "ui_text_rows.hh"
 #include "birthday_date.hh"
 #include "gbaio.h"
 #include "new_game_identity.hh"

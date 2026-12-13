@@ -37,7 +37,7 @@ bool UiTextTileCopyCommand::Run()
 static inline u32 DrawUiTextEntry(UiTextRowEntry & entry, u32 code, u32 column)
 {
     if (column <= 3) {
-        UiTextTileBuffer4x2 * buffer = entry.pixels.Get();
+        UiTextTileBuffer<4> * buffer = entry.pixels.Get();
         u32 x = (column & 3) * 8;
         UiTextTileDimensions dimensions(4, 2);
         u32 result = DrawCharacterGlyphTo2DGfxBuffer(dimensions.Pack(),
@@ -85,7 +85,7 @@ void UiTextRowOutput::LineFeed()
         UiTextRow * row_buffer = rows[row].Get();
         for (int column = 0; column <= 6; ++column) {
             UiTextRowEntry * entry = &row_buffer->Entry(column);
-            UiTextTileBuffer4x2 * pixels = entry->pixels.Get();
+            UiTextTileBuffer<4> * pixels = entry->pixels.Get();
             UiTextTileDimensions dimensions(4, 2);
             Clear2DGfxBuffer(dimensions.Pack(), pixels->tiles, 0);
             entry->changed = entry->state.handle != 0;
@@ -100,7 +100,7 @@ void UiTextRowOutput::NextPage()
     for (int row = 0; row <= 2; ++row) {
         for (int column = 0; column <= 6; ++column) {
             UiTextRowEntry * entry = &GetUiTextEntry(*this, row, column);
-            UiTextTileBuffer4x2 * buffer = entry->pixels.Get();
+            UiTextTileBuffer<4> * buffer = entry->pixels.Get();
             UiTextTileDimensions dimensions(4, 2);
             Clear2DGfxBuffer(dimensions.Pack(), buffer->tiles, 0);
             entry->changed = entry->state.HasHandle();

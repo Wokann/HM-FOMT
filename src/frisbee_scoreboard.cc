@@ -1,6 +1,6 @@
 #include "frisbee_scoreboard.hh"
 #include "game_state.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 FrisbeeScoreboardCore::FrisbeeScoreboardCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)),
@@ -104,7 +104,7 @@ enum {
 };
 #endif
 
-typedef NewGameTextTileBuffer<12> ScoreboardNameTiles;
+typedef UiTextTileBuffer<12> ScoreboardNameTiles;
 
 struct ScoreboardDisplayBuffers {
     u16 register_value;
@@ -133,7 +133,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
 {
     {
         ScoreboardDisplayBuffers work;
-        NewGameTextTileBuffer<HeadingWidth> heading;
+        UiTextTileBuffer<HeadingWidth> heading;
         AnimalFestivalRankingEntry entry;
         ScoreboardTileDimensions clear_name_size, player_name_size, npc_name_size;
 

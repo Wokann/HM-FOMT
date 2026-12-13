@@ -13,10 +13,10 @@ struct HardwareKeySnapshot;
 #include "obj_tile_collection_storage.hh"
 #include "obj_palette_pool.hh"
 #include <stdlib.h>
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 // Native sprite state contains a resolved handle, OAM parameters, and flag.
-struct ReferencePageTitleBuffer : NewGameTextTileBuffer<28> {
+struct ReferencePageTitleBuffer : UiTextTileBuffer<28> {
     enum { GlyphCount = TileCount / UiSpriteGlyphBuffer::TileCount };
 
     ReferencePageTitleBuffer() { Clear(); }

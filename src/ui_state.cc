@@ -100,7 +100,7 @@ inline UiTextRowOutput::UiTextRowOutput(ObjPaletteCollectionEntry * palette,
             bool available = entry->state.HasHandle();
             if (available)
             {
-                UiTextTileBuffer4x2 * const buffer = entry->pixels.Get();
+                UiTextTileBuffer<4> * const buffer = entry->pixels.Get();
                 UiTextTileDimensions dimensions(4, 2);
                 Clear2DGfxBuffer(dimensions.Pack(), buffer->tiles, 0);
                 // Keep the successful allocation flag live across the buffer clear.
@@ -1075,7 +1075,7 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
     }
     char const * cursor = text;
     for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
-        UiTextTileBuffer4x2 * buffer = payload->nameplate_tiles + index;
+        UiTextTileBuffer<4> * buffer = payload->nameplate_tiles + index;
         UiTextTileDimensions clear_size(4, 2);
         Clear2DGfxBuffer(clear_size.Pack(), buffer->tiles, 0);
         if (remaining != 0) {

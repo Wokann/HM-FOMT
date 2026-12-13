@@ -21,7 +21,7 @@
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 9
 #endif
 
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "scene.hh"
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
@@ -29,8 +29,8 @@
 #include "unknown_types.hh"
 #include "utility/fixed_str.hh"
 
-typedef NewGameTextTileBuffer<NEW_GAME_NAME_INPUT_TILE_WIDTH, NEW_GAME_NAME_INPUT_TILE_HEIGHT> NewGameNameInputKeyboardBuffer;
-typedef NewGameTextTileBuffer<NEW_GAME_NAME_INPUT_PROMPT_WIDTH, NEW_GAME_NAME_INPUT_TILE_HEIGHT> NewGameNameInputPromptBuffer;
+typedef UiTextTileBuffer<NEW_GAME_NAME_INPUT_TILE_WIDTH, NEW_GAME_NAME_INPUT_TILE_HEIGHT> NewGameNameInputKeyboardBuffer;
+typedef UiTextTileBuffer<NEW_GAME_NAME_INPUT_PROMPT_WIDTH, NEW_GAME_NAME_INPUT_TILE_HEIGHT> NewGameNameInputPromptBuffer;
 
 // Each name-input sprite has four control bytes before its native OAM record.
 // Sprite 0 uses bytes 0/1 for keyboard column/row; sprite 1 uses byte 0 for

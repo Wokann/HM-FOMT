@@ -12,7 +12,7 @@
 #include "resource_handle.hh"
 #include "obj_tile_collection_storage.hh"
 #include "obj_palette_pool.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 struct GameStateSaveImage;
 
@@ -152,7 +152,7 @@ struct ShopScreenCore : HardwareContext {
     // This mask uses SetInterruptNestingMask, not InterruptGuard's API.
     u16 interrupt_mask;
     UiVCountBinding vcount;
-    NewGameTextTileBuffer<2> gold_unit;
+    UiTextTileBuffer<2> gold_unit;
     IndexedResourceArchive arrow_archive;
     IndexedResourceArchive cursor_archive;
     IndexedResourceArchive quantity_arrow_archive;

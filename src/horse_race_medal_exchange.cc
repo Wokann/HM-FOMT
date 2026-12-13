@@ -8,7 +8,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "obj_palette_collection.hh"
 #include "new_game_name_input.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "ui_text_window_border.hh"
 #include "font_draw.hh"
 #include "gbaio.h"
@@ -389,7 +389,7 @@ void InitializeHorseRacePrizeCatalogGraphics(HorseRaceMedalExchangeCore * core)
         group.palettes.GetByteCount());
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex()], group.tiles.GetByteCount());
-    NewGameTextTileBuffer<14> name;
+    UiTextTileBuffer<14> name;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->menu_prize_ids)); ++index)
     {
         name.Clear();

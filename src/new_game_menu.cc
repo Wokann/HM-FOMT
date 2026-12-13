@@ -22,6 +22,7 @@ extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
 #include "prelude.h"
 #include "gbaio.h"
 #include "new_game_menu.hh"
+#include "ui_text_rows.hh"
 #include "time_of_day.hh"
 #include "ui_graphics_sizes.hh"
 #include "ui_text_window_border.hh"
@@ -153,7 +154,7 @@ void RenderNewGameMenuLabelTiles(NewGameMenuCore *)
     FillHardwareDma3(0, &BG_CHAR_BLOCKS[1][BG_CHAR_SIZE - TILE_SIZE_4BPP],
         TILE_SIZE_4BPP);
     FillHardwareDma3(~u32(0), screen, BG_SCREEN_SIZE);
-    NewGameTextTileBuffer<30, 12> buffer;
+    UiTextTileBuffer<30, 12> buffer;
     u32 tile = 0;
     // The first tilemap row and two trailing columns keep the cleared blank tile.
     for (u32 y = 0; y < 12; ++y) {

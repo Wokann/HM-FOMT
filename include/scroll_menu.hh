@@ -6,7 +6,7 @@
 #include "resource_handle.hh"
 #include "smart_ptr.hh"
 #include "scroll_state.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 struct ScrollMenu;
 struct GameStateSaveImage;
@@ -86,7 +86,7 @@ struct ScrollMenuPage
 
     ScrollMenu * menu;
     SmartPtr<ScrollState> scroll;
-    NewGameTextTileBuffer<22> title;
+    UiTextTileBuffer<22> title;
     GameStateSaveImage const * save_image;
     i16 scroll_position;
     ScrollMenuSpriteRows sprites;

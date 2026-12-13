@@ -110,9 +110,9 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
     GetHardwareDisplayState(&shop->state)->SetVerticalOffset(3, 0x1EB);
 
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<2> digits;
+    UiTextTileBuffer<2> digits;
 #else
-    NewGameTextTileBuffer<1> digits;
+    UiTextTileBuffer<1> digits;
 #endif
     DmaTransferDescriptor transfer;
     for (i32 i = 0; i < 10; ++i) {

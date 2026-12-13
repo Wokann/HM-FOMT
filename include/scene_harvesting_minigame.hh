@@ -9,7 +9,7 @@
 #include "hardware_blend.hh"
 #include "resource_handle.hh"
 #include "smart_ptr.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 #include "sprite_oam.h"
 
 struct HarvestSpriteHarvestingSetup {
@@ -61,8 +61,8 @@ struct HarvestSpriteHarvestingCore : HardwareContext {
 
     // Four-by-two tile buffers: one timer and the result rows.
     // Drawing starts at +4 in each 0x104-byte buffer; the prefix stays unk.
-    NewGameTextTileBuffer<4> timer_tiles;
-    UiTextTileBuffer4x2 result_tiles[3];
+    UiTextTileBuffer<4> timer_tiles;
+    UiTextTileBuffer<4> result_tiles[3];
     GameSceneTalkWindowOwner ui_state;
     SmartPtr<IndexedResourceArchive> start_banner_archive;
     SmartPtr<IndexedResourceArchive> pause_banner_archive;

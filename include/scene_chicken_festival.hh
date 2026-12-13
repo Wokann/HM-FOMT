@@ -10,7 +10,7 @@
 #include "scene.hh"
 #include "ui_state.hh"
 #include "resource_handle.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 struct GameStateSaveImage;
 
@@ -114,7 +114,7 @@ struct ChickenFestivalMinigameCore : HardwareContext {
     FixedStr<99> winner_message;
     ChickenFestivalSlot slots[2];
     // Each participant's twelve name bytes are drawn in three four-byte parts.
-    NewGameTextTileBuffer<4> name_tiles[6];
+    UiTextTileBuffer<4> name_tiles[6];
     HardwareMusicPlayerSlot music_player_0;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_2;

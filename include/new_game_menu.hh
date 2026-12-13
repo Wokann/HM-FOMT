@@ -12,10 +12,6 @@
 #include "scene.hh"
 #include "sram_access.hh"
 #include "ui_state.hh"
-#include "new_game_ui.hh"
-
 #include "new_game_menu_types.hh"
-
-
 
 #endif // NEW_GAME_MENU_HH

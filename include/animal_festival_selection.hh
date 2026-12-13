@@ -60,7 +60,7 @@ struct GameStateSaveImage;
 #include "obj_tile_collection.hh"
 #include "obj_palette_pool.hh"
 #include "ui_state.hh"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 template <typename T, u32 Capacity>
 struct FestivalSelectionRecords {
@@ -190,27 +190,27 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     UiStateOwner ui;
     FestivalSelectionEligibility eligibility;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<6> healthy_label;
-    NewGameTextTileBuffer<6> unhappy_label;
-    NewGameTextTileBuffer<6> sick_label;
-    NewGameTextTileBuffer<2> spring_label;
-    NewGameTextTileBuffer<2> summer_label;
-    NewGameTextTileBuffer<2> autumn_label;
-    NewGameTextTileBuffer<2> winter_label;
-    NewGameTextTileBuffer<2> age_label;
-    NewGameTextTileBuffer<2> day_label;
+    UiTextTileBuffer<6> healthy_label;
+    UiTextTileBuffer<6> unhappy_label;
+    UiTextTileBuffer<6> sick_label;
+    UiTextTileBuffer<2> spring_label;
+    UiTextTileBuffer<2> summer_label;
+    UiTextTileBuffer<2> autumn_label;
+    UiTextTileBuffer<2> winter_label;
+    UiTextTileBuffer<2> age_label;
+    UiTextTileBuffer<2> day_label;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    NewGameTextTileBuffer<8> healthy_label;
-    NewGameTextTileBuffer<8> unhappy_label;
-    NewGameTextTileBuffer<8> sick_label;
-    NewGameTextTileBuffer<2> age_label;
-    NewGameTextTileBuffer<2> day_label;
-    NewGameTextTileBuffer<6> spring_label;
-    NewGameTextTileBuffer<6> summer_label;
-    NewGameTextTileBuffer<6> autumn_label;
-    NewGameTextTileBuffer<6> winter_label;
+    UiTextTileBuffer<8> healthy_label;
+    UiTextTileBuffer<8> unhappy_label;
+    UiTextTileBuffer<8> sick_label;
+    UiTextTileBuffer<2> age_label;
+    UiTextTileBuffer<2> day_label;
+    UiTextTileBuffer<6> spring_label;
+    UiTextTileBuffer<6> summer_label;
+    UiTextTileBuffer<6> autumn_label;
+    UiTextTileBuffer<6> winter_label;
 #endif
-    NewGameTextTileBuffer<12> name_tiles[16];
+    UiTextTileBuffer<12> name_tiles[16];
     FestivalSelectionRecords<FestivalSelectionPortraitRow, 16> portrait_rows;
     FestivalSelectionRecords<FestivalSelectionNameRow, 16> name_rows;
     FestivalSelectionAnimalSlots animal_slots;

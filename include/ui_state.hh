@@ -300,7 +300,7 @@ struct UiStatePayload
     UiPortraitGroupOwner portrait;
     ObjPaletteCollectionEntry portrait_palette;
     UiResourceChangeFlags nameplate_flags;
-    UiTextTileBuffer4x2 nameplate_tiles[UI_NAMEPLATE_TILE_BUFFER_COUNT];
+    UiTextTileBuffer<4> nameplate_tiles[UI_NAMEPLATE_TILE_BUFFER_COUNT];
     u8 heart_indicator_visible;
     IndexedResourceArchive heart_indicator_archive;
     IndexedResourceHandle heart_indicator_handle;

@@ -1930,13 +1930,13 @@ static inline void DrawWateringResultsNumber(HarvestSpriteWateringCore * const c
     FormatSignedDecimal(value, text, 0);
 #endif
     {
-        u8 * pixels = reinterpret_cast<u8 *>(row * sizeof(UiTextTileBuffer4x2) + reinterpret_cast<uptr>(core));
+        u8 * pixels = reinterpret_cast<u8 *>(row * sizeof(UiTextTileBuffer<4>) + reinterpret_cast<uptr>(core));
         UiTextTileDimensions size(4, 2);
         Clear2DGfxBuffer(size.Pack(), pixels += RowPixels, 0);
     }
     if (row != 2) {
         u32 x = 32 - strlen(text) * 8;
-        u8 * pixels = reinterpret_cast<u8 *>(row * sizeof(UiTextTileBuffer4x2) + reinterpret_cast<uptr>(core));
+        u8 * pixels = reinterpret_cast<u8 *>(row * sizeof(UiTextTileBuffer<4>) + reinterpret_cast<uptr>(core));
         i32 color = 5;
         UiTextTileDimensions size(4, 2);
         // Pass the original dimension word so the draw reuses its stack slot.

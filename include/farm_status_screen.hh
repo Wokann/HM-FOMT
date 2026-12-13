@@ -13,7 +13,7 @@ struct Livestock;
 #include "hardware_context.hh"
 #include "hardware_sprite_buffer.hh"
 #include "sprite_oam.h"
-#include "new_game_ui.hh"
+#include "ui_text_rows.hh"
 
 
 // Insertion initializes entries as they are added to the active range.
@@ -105,19 +105,19 @@ struct FarmStatusOverviewPage : ScrollMenuPage {
         ScrollMenuPage::Draw();
         return 1;
     }
-    NewGameTextTileBuffer<2> bird_count_label;
-    NewGameTextTileBuffer<2> head_count_label;
-    NewGameTextTileBuffer<2> animal_count_label;
-    NewGameTextTileBuffer<2> sheet_count_label;
-    NewGameTextTileBuffer<2> piece_count_label;
-    NewGameTextTileBuffer<2> lumber_count_label;
-    NewGameTextTileBuffer<2> gold_unit;
-    NewGameTextTileBuffer<12> farmer_name;
-    NewGameTextTileBuffer<12> spouse_name;
-    NewGameTextTileBuffer<12> child_name;
+    UiTextTileBuffer<2> bird_count_label;
+    UiTextTileBuffer<2> head_count_label;
+    UiTextTileBuffer<2> animal_count_label;
+    UiTextTileBuffer<2> sheet_count_label;
+    UiTextTileBuffer<2> piece_count_label;
+    UiTextTileBuffer<2> lumber_count_label;
+    UiTextTileBuffer<2> gold_unit;
+    UiTextTileBuffer<12> farmer_name;
+    UiTextTileBuffer<12> spouse_name;
+    UiTextTileBuffer<12> child_name;
     u8 unk_1260[0x1564 - 0x1260];
-    NewGameTextTileBuffer<12> dog_name;
-    NewGameTextTileBuffer<12> horse_name;
+    UiTextTileBuffer<12> dog_name;
+    UiTextTileBuffer<12> horse_name;
 };
 
 struct FarmStatusAnimalPage : ScrollMenuPage {
@@ -141,22 +141,22 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
         HEART_TILE = CHAMPION_TILE + 4,
     };
 
-    NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
-    NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
-    NewGameTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
+    UiTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
+    UiTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
+    UiTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    NewGameTextTileBuffer<2> age_label;
-    NewGameTextTileBuffer<2> count_label;
+    UiTextTileBuffer<2> age_label;
+    UiTextTileBuffer<2> count_label;
 #endif
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> spring_label;
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> summer_label;
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> autumn_label;
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> winter_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> spring_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> summer_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn_label;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> winter_label;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<2> age_label;
-    NewGameTextTileBuffer<2> count_label;
+    UiTextTileBuffer<2> age_label;
+    UiTextTileBuffer<2> count_label;
 #endif
-    NewGameTextTileBuffer<12> name_tiles[16];
+    UiTextTileBuffer<12> name_tiles[16];
 };
 
 struct FarmStatusChickenPage : FarmStatusAnimalPage {
@@ -215,11 +215,11 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
 #else
     enum { DAYS_REMAINING_WIDTH = 4, WORK_ASSIGNMENT_WIDTH = 8 };
 #endif
-    NewGameTextTileBuffer<2> day_unit;
-    NewGameTextTileBuffer<DAYS_REMAINING_WIDTH> days_remaining;
-    NewGameTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
-    NewGameTextTileBuffer<12> not_assigned;
-    NewGameTextTileBuffer<12> name_tiles[7];
+    UiTextTileBuffer<2> day_unit;
+    UiTextTileBuffer<DAYS_REMAINING_WIDTH> days_remaining;
+    UiTextTileBuffer<WORK_ASSIGNMENT_WIDTH> work_assignment;
+    UiTextTileBuffer<12> not_assigned;
+    UiTextTileBuffer<12> name_tiles[7];
     FarmStatusEntries<ScrollMenuSpriteRow, 21> task_markers;
 };
 
@@ -302,26 +302,26 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
         }
         return 1;
     }
-    NewGameTextTileBuffer<2> gold_unit;
-    NewGameTextTileBuffer<2> plus_sign;
-    NewGameTextTileBuffer<2> minus_sign;
-    NewGameTextTileBuffer<2> day_unit;
+    UiTextTileBuffer<2> gold_unit;
+    UiTextTileBuffer<2> plus_sign;
+    UiTextTileBuffer<2> minus_sign;
+    UiTextTileBuffer<2> day_unit;
 #if defined(REGION_JP)
     enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
 #else
     enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
-    NewGameTextTileBuffer<4> year;
+    UiTextTileBuffer<4> year;
 #endif
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> spring;
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> summer;
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
-    NewGameTextTileBuffer<SEASON_LABEL_WIDTH> winter;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> spring;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> summer;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
+    UiTextTileBuffer<SEASON_LABEL_WIDTH> winter;
 #if defined(REGION_JP)
-    NewGameTextTileBuffer<4> month;
-    NewGameTextTileBuffer<4> year;
+    UiTextTileBuffer<4> month;
+    UiTextTileBuffer<4> year;
 #endif
-    NewGameTextTileBuffer<INCOME_LABEL_WIDTH> income;
-    NewGameTextTileBuffer<EXPENSE_LABEL_WIDTH> expenses;
+    UiTextTileBuffer<INCOME_LABEL_WIDTH> income;
+    UiTextTileBuffer<EXPENSE_LABEL_WIDTH> expenses;
     FarmStatusEntries<FarmStatusEarningsMarkerRow, 61> income_markers;
     FarmStatusEntries<FarmStatusEarningsMarkerRow, 60> expense_markers;
 };
@@ -333,9 +333,9 @@ struct FarmStatusToolsPage : ScrollMenuPage {
         ScrollMenuPage::Draw();
         return 1;
     }
-    NewGameTextTileBuffer<2> percent_sign;
-    NewGameTextTileBuffer<6> upgrade_status_label;
-    NewGameTextTileBuffer<8> upgrade_offer_label;
+    UiTextTileBuffer<2> percent_sign;
+    UiTextTileBuffer<6> upgrade_status_label;
+    UiTextTileBuffer<8> upgrade_offer_label;
     IndexedResourceArchive archive;
 };
 
