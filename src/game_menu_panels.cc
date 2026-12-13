@@ -473,18 +473,6 @@ void GameMenuSpritePanel::DrawFrame()
         0x68, 8, 2, 0, 32);
 }
 
-static inline u8 AreIconTilesOrPaletteMissing(u8 const * tile_field)
-{
-    i32 empty = 0;
-    if (!*reinterpret_cast<IndexedResourceTileUnit const * const *>(tile_field) ||
-        !*reinterpret_cast<IndexedResourcePaletteBank const * const *>(tile_field
-            + (offsetof(GameMenuItemIcon, palette) - offsetof(GameMenuItemIcon, tiles))))
-    {
-        empty = 1;
-    }
-    return empty;
-}
-
 static inline void AppendMenuIconOam(HardwareSpriteBufferState * buffer, HardwareSpriteOamEntry const * entry)
 {
     u32 count = buffer->sprite_count;
@@ -505,6 +493,7 @@ void GameMenuSpritePanel::DrawItemIcons(HardwareSpriteBufferState * out)
     // Keep the mask as a local value so agbcp uses the original temporary register.
     u32 y_mask = ~0xffu;
 
+    // The single pass keeps the panel in a register across both sprite submissions.
     do {
         GameMenuPanel::PruneCompletedCommands();
     } while (0);
@@ -513,40 +502,25 @@ void GameMenuSpritePanel::DrawItemIcons(HardwareSpriteBufferState * out)
     if (index < this->icons.count)
     {
         u32 const * count = &panel->icons.count;
-        u8 const * fields = reinterpret_cast<u8 const *>(panel);
-        // Advance the two field cursors within the panel, including the last stride.
-        u8 const * handle_field = fields + offsetof(GameMenuSpritePanel, item_tiles[0].handle);
-        u8 const * tile_field = fields + offsetof(GameMenuSpritePanel, icons.storage[0].tiles);
         do
         {
-            i32 empty = AreIconTilesOrPaletteMissing(tile_field);
+            i32 empty = IsMenuItemIconEmpty(&panel->icons.storage[index]);
             if (!empty)
             {
                 // Both coordinates are taken from a single aligned word.
-                u32 position = reinterpret_cast<u32 const *>(gMenuGridTilePositions + 1)[index];
+                u32 position = *reinterpret_cast<u32 const *>(&gMenuGridTilePositions[index + 1]);
                 u32 x = (position + 15) << 24;
                 position &= y_mask;
                 x >>= 21;
                 u32 y = (position << 16) >> 21;
 
-                // Index each owner separately while advancing one cursor across both handle arrays.
-                u32 offset = index * sizeof(this->item_tiles[0]);
-                u8 * tile_slot = reinterpret_cast<u8 *>(offset + reinterpret_cast<uptr>(panel));
-                tile_slot += offsetof(GameMenuSpritePanel, item_tiles);
-                i32 tile_index = GetObjTileIndex(tile_slot, *reinterpret_cast<u32 const *>(handle_field));
-
-                u8 * palette_slot = reinterpret_cast<u8 *>(panel) + offset;
-                palette_slot += offsetof(GameMenuSpritePanel, item_palettes);
-                i32 palette_bank = GetObjPaletteBank(palette_slot, *reinterpret_cast<u32 const *>(
-                    handle_field + (offsetof(GameMenuSpritePanel, item_palettes[0].handle)
-                                    - offsetof(GameMenuSpritePanel, item_tiles[0].handle))));
+                i32 tile_index = panel->item_tiles[index].GetTileIndex();
+                i32 palette_bank = panel->item_palettes[index].GetIndex();
 
                 HardwareSpriteOamEntry entry = InitializeMosaicSpriteOam(x, y,
                     tile_index, palette_bank, 1, ST_OAM_SIZE_1, empty);
                 AppendMenuIconOam(buffer, &entry);
             }
-            handle_field += sizeof(this->item_tiles[0]);
-            tile_field += sizeof(this->icons.storage[0]);
             ++index;
         } while (index < *count);
     }
