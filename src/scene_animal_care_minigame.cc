@@ -1427,23 +1427,12 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         };
         // Form the local halfword address before expanding the display mask.
         u16 * const flags = &prompt.display_flags;
-        // Keep the display halfword in r1 for both stores.
-#if defined(REGION_JP)
-        register u16 value asm("r1") = DisplayFlags;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        register u32 mask asm("r3") = DisplayFlags;
-        asm("" : : "l"(mask));
-        register u16 value asm("r1") = mask;
-#endif
-        asm("" : : "l"(value));
+        u16 const value = DisplayFlags;
         *flags = value;
         *shadow = value;
     }
 
     {
-        // Keep the owner offset in r0 for the portrait and first window update.
-        register u32 owner_offset asm("r0") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
-        asm ("" : : "l"(&core->ui_state), "l"(owner_offset));
         HideUiWindowPortrait(core->ui_state.Get());
         // Preserve the callee-saved registers for the first frame arguments.
         register UiStateOwner * window asm("sl") = core->ui_state.Get();
@@ -1457,86 +1446,76 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
-        // The first window update forms the music slot offset in r2.
-        register u32 music_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, music_player_1);
-        asm ("" : : "l"(music_offset));
         window->Update(&hardware->input, sprites, display, commands, interrupts, music);
     }
 
-    // Start with the same draw and phase check used after each update.
-    u32 phase;
-    goto draw_frame;
-    do {
-        {
-            UpdateHardwareFrame(core);
-            UpdateHardwareInput(&core->state);
-            GameSceneTalkWindowOwner * owner = &core->ui_state;
-            // Materialize the owner offset separately from the window pointer.
-            u32 const owner_offset = offsetof(HarvestSpriteAnimalCareCore, ui_state);
-            asm ("" : : "l"(owner_offset));
-            i32 previous_state = owner->Get()->GetState();
-            UiStateOwner * window = owner->Get();
-            HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
-            HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
-            HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
-            HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
-            HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
-            HardwareMusicPlayerSlot * music = &core->music_player_1;
-#if defined(REGION_JP)
-            // Keep the same offset register after the two word-aligned copies.
-            register u32 music_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, music_player_1);
-            asm ("" : : "l"(music_offset));
-#endif
-            u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
-            switch (next_state) {
-            case 0: {
-                // Preserve the distinct load used for the close-or-open decision.
-                register i32 pending asm("r3") = prompt.score_pending;
-                asm("" : "+l"(pending));
-                if (pending == 0)
-                    core->phase = 2;
-                else
-                    OpenUiWindow(core->ui_state.Get());
-                break;
-            }
-            case 3:
-                if (previous_state == 1) {
-                    // Use r3 for the owner offset before updating the window.
-                    register u32 owner_offset asm("r3") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
-                    asm ("" : : "l"(&core->ui_state), "l"(owner_offset));
-                    SetUiWindowText(core->ui_state.Get(), prompt.message);
-                    core->ui_state->DisableResume();
-                    prompt.score_pending = 0;
-                }
-                // Fall through to the timeout while the window is active.
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6: {
-                // Keep the increment and timeout comparison in the same scratch register.
-                register i32 frame asm("r1") = ++prompt.elapsed_frames;
-                asm("" : "+l"(frame));
-                if (frame > 120) {
-                    // Keep the owner offset separate when reloading the window on timeout.
-                    register u32 owner_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
-                    asm ("" : : "l"(&core->ui_state), "l"(owner_offset));
-                    core->ui_state->EnableResume();
-                    CloseUiWindow(core->ui_state.Get());
-                }
-                break;
-            }
-            }
+    DrawAnimalCareMinigameFrame(core);
+    while (core->phase == 1)
+    {
+        UpdateHardwareFrame(core);
+        UpdateHardwareInput(&core->state);
+
+        GameSceneTalkWindowOwner * owner = &core->ui_state;
+        // Materialize the owner offset separately from the window pointer.
+        u32 const owner_offset = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+        asm("" : : "l"(owner_offset));
+        i32 previous_state = owner->Get()->GetState();
+        UiStateOwner * window = owner->Get();
+        HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+        HardwareMusicPlayerSlot * music = &core->music_player_1;
+
+        // Load the music slot offset in r2 before stacking the update arguments.
+        register u32 music_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, music_player_1);
+        asm("" : : "l"(music_offset));
+
+        u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+
+        switch (next_state) {
+        case 0: {
+            // Preserve the distinct load used for the close-or-open decision.
+            register i32 pending asm("r3") = prompt.score_pending;
+            asm("" : "+l"(pending));
+            if (pending == 0)
+                core->phase = 2;
+            else
+                OpenUiWindow(core->ui_state.Get());
+            break;
         }
-draw_frame:
+        case 3:
+            if (previous_state == 1) {
+                // Use r3 for the owner offset before updating the window.
+                register u32 owner_offset asm("r3") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+                asm("" : : "l"(&core->ui_state), "l"(owner_offset));
+                SetUiWindowText(core->ui_state.Get(), prompt.message);
+                core->ui_state->DisableResume();
+                prompt.score_pending = 0;
+            }
+            // Fall through to the timeout while the window is active.
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6: {
+            // Keep the increment and timeout comparison in the same scratch register.
+            register i32 frame asm("r1") = ++prompt.elapsed_frames;
+            asm("" : "+l"(frame));
+            if (frame > 120) {
+                // Keep the owner offset separate when reloading the window on timeout.
+                register u32 owner_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, ui_state);
+                asm("" : : "l"(&core->ui_state), "l"(owner_offset));
+                core->ui_state->EnableResume();
+                CloseUiWindow(core->ui_state.Get());
+            }
+            break;
+        }
+        }
+
         DrawAnimalCareMinigameFrame(core);
-        {
-            // Keep the phase offset in r3 across the address calculation.
-            register u32 phase_offset asm("r3") = offsetof(HarvestSpriteAnimalCareCore, phase);
-            asm ("" : : "l"(&core->phase), "l"(phase_offset));
-            phase = core->phase;
-        }
-    } while (phase == 1);
+    }
 }
 
 void HarvestSpriteAnimalCareCore::WaitForStart()
