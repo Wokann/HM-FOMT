@@ -305,12 +305,6 @@ static inline i32 ReadUiPhase(UiTextStream const & text)
     return static_cast<i32>(text.phase);
 }
 
-static inline u16 & UiDisplayRegister(HardwareDisplayRegisters & registers, u32 offset)
-{
-    u8 * bytes = reinterpret_cast<u8 *>(&registers);
-    return *reinterpret_cast<u16 *>(bytes + offset);
-}
-
 static inline bool HasUiHandle(u32 handle)
 {
     return static_cast<i32>((0u - handle) | handle) < 0;
@@ -494,17 +488,15 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
         u32 layer = background;
         display->registers.control.dispcnt |= (DISPCNT_BG0_ON << layer) | UI_WINDOW_ENABLE_BITS;
         {
-            u32 control_offset = layer * sizeof(display->registers.background_control[0]);
-            u32 scroll_offset = layer * sizeof(display->registers.background_scroll[0]);
-            u16 & background_control = UiDisplayRegister(display->registers,
-                control_offset + offsetof(HardwareDisplayRegisters, background_control));
+            u32 const control_offset = layer * sizeof(display->registers.background_control[0]);
+            u32 const scroll_offset = layer * sizeof(display->registers.background_scroll[0]);
+            u16 & background_control = display->RegisterAtOffset(control_offset + REG_OFFSET_BG0CNT);
             u32 const flags = background_control;
             WRITE_UI_DISPLAY_HALFWORD(background_control,
                 (flags & 0x73) | (BGCNT_SCREENBASE(screen_block) | BGCNT_CHARBASE(character_block)));
-            WRITE_UI_DISPLAY_HALFWORD(UiDisplayRegister(display->registers,
-                scroll_offset + offsetof(HardwareDisplayRegisters, background_scroll[0][0])), horizontal_scroll);
-            WRITE_UI_DISPLAY_HALFWORD(UiDisplayRegister(display->registers,
-                scroll_offset + offsetof(HardwareDisplayRegisters, background_scroll[0][1])), 0xFFB0);
+            WRITE_UI_DISPLAY_HALFWORD(display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0HOFS),
+                horizontal_scroll);
+            WRITE_UI_DISPLAY_HALFWORD(display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0VOFS), 0xFFB0);
         }
         WRITE_UI_DISPLAY_HALFWORD(display->registers.window_inside, UI_WINDOW_ALL_LAYERS);
         WRITE_UI_DISPLAY_HALFWORD(display->registers.window_outside, UI_WINDOW_ALL_LAYERS & ~(1 << layer));

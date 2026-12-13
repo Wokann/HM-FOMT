@@ -97,6 +97,13 @@ struct HardwareDisplayState {
 #ifdef __cplusplus
     HardwareDisplayState();
 
+    // Background layers and display tables share the hardware byte offsets.
+    u16 & RegisterAtOffset(u32 offset)
+    {
+        u8 * bytes = reinterpret_cast<u8 *>(&registers);
+        return *reinterpret_cast<u16 *>(bytes + offset);
+    }
+
     void SetDisplayFlags(u16 flags)
     {
         registers.control.dispcnt = ReadHardwareDisplayHalfword(flags);
@@ -142,9 +149,7 @@ struct HardwareDisplayState {
 inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
     u32 address, u16 input)
 {
-    u32 offset = address - REG_BASE;
-    u8 * register_bytes = reinterpret_cast<u8 *>(&display.registers);
-    u16 & destination = *reinterpret_cast<u16 *>(register_bytes + offset);
+    u16 & destination = display.RegisterAtOffset(address - REG_BASE);
     u16 const & value = input;
     destination = value;
 }

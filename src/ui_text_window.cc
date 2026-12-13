@@ -158,33 +158,12 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     return window;
 }
 
-
-static inline void StoreUiTextWindowHalfword(u16 * destination, u32 value)
-{
-    *destination = value;
-}
-
-static inline void StoreUiTextWindowBackgroundRegister(HardwareDisplayState * display,
-    u32 layer_offset, u32 register_offset, u32 value)
-{
-    // Calculate the indexed register offset before adding the display-shadow base.
-    *reinterpret_cast<u16 *>((layer_offset + register_offset) + reinterpret_cast<uptr>(display)) = value;
-}
-
-// The original also writes the halfword to its local staging slot.
-#define STAGE_UI_WINDOW_BG(staging, display, layer, reg, value) ({ \
-    u16 * slot = (staging); \
-    u32 flags = (value); \
-    StoreUiTextWindowHalfword(slot, flags); \
-    StoreUiTextWindowBackgroundRegister(display, layer, reg, flags); \
-    0; \
-})
+// Stage the halfword before copying it to the display shadow.
 #define STAGE_UI_WINDOW_REG(staging, destination, value) ({ \
-    u16 * slot = (staging); \
-    u32 flags = (value); \
-    StoreUiTextWindowHalfword(slot, flags); \
+    HardwareDisplayRegisterValue & slot = (staging); \
+    u32 const flags = (value); \
+    slot = flags; \
     (destination) = flags; \
-    0; \
 })
 
 struct UiTextWindowRegisterStaging {
@@ -195,7 +174,9 @@ struct UiTextWindowRegisterStaging {
 u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * uploads,
     HardwareLinkedList * commands)
 {
-    enum { EnableWindow0 = 1 << 13, WindowAllLayers = 63, WindowBlend = 1 << 5 };
+    enum { EnableWindow0 = 1 << 13, WindowBlend = 1 << 5 };
+    u32 const WindowAllLayers = 0x3F;
+
     UiTextWindowRegisterStaging staging;
     i32 layer, open_height, open_width, y, x;
     i32 upload_mode, empty;
@@ -247,21 +228,21 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             target->registers.control.dispcnt |= flags;
         }
         {
-            u32 control_offset = layer * 2;
-            u32 scroll_offset = layer * 4;
-            STAGE_UI_WINDOW_BG(&staging.value.value, display, control_offset,
-                offsetof(HardwareDisplayRegisters, background_control),
+            u32 const control_offset = layer * sizeof(display->registers.background_control[0]);
+            u32 const scroll_offset = layer * sizeof(display->registers.background_scroll[0]);
+            STAGE_UI_WINDOW_REG(staging.value,
+                display->RegisterAtOffset(control_offset + REG_OFFSET_BG0CNT),
                 BGCNT_CHARBASE(character_block)
                     | BGCNT_SCREENBASE(((static_cast<u32>(configuration) << 25) >> 27))
                     | BGCNT_MOSAIC);
-            STAGE_UI_WINDOW_BG(&staging.value.value, display, scroll_offset,
-                offsetof(HardwareDisplayRegisters, background_scroll), open_height);
+            STAGE_UI_WINDOW_REG(staging.value,
+                display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0HOFS),
+                open_height);
             {
                 UiTextWindowRegisterStaging * saved = &staging;
                 u32 y_scroll = -static_cast<i32>(previous_y = position.y);
-                saved->value.value = y_scroll;
-                StoreUiTextWindowBackgroundRegister(display, scroll_offset,
-                    offsetof(HardwareDisplayRegisters, background_scroll) + sizeof(u16), y_scroll);
+                saved->value = y_scroll;
+                display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0VOFS) = y_scroll;
                 // Retain the frame register used by both open-size calculations.
                 THUMB_REGISTER_SCOPE(4, opening_frame = frame);
                 saved->background_configuration = configuration;
@@ -269,9 +250,9 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         }
 
         if (opening_frame > 8) {
-            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_horizontal[0],
+            STAGE_UI_WINDOW_REG(staging.value, display->registers.window_horizontal[0],
                 (position.x << 8) | (position.x + width));
-            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_vertical[0],
+            STAGE_UI_WINDOW_REG(staging.value, display->registers.window_vertical[0],
                 (previous_y << 8) | (previous_y + height));
         } else {
             open_height = (height * opening_frame) / 9;
@@ -287,15 +268,14 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             open_width = (width * opening_frame) / 9;
             x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
                 - open_width / 2;
-            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_horizontal[0],
+            STAGE_UI_WINDOW_REG(staging.value, display->registers.window_horizontal[0],
                 (static_cast<u32>(x) << 8) | (x + open_width));
-            STAGE_UI_WINDOW_REG(&staging.value.value, display->registers.window_vertical[0],
+            STAGE_UI_WINDOW_REG(staging.value, display->registers.window_vertical[0],
                 (static_cast<u32>(y) << 8) | (y + open_height));
         }
 
         {
-            u16 * value = &staging.value.value;
-            StoreUiTextWindowHalfword(value, WindowAllLayers);
+            staging.value = WindowAllLayers;
             window_inside = &display->registers.window_inside;
             *window_inside = WindowAllLayers;
         }
@@ -304,7 +284,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             background_mask = saved->background_configuration;
             background_mask = 1 << ((static_cast<u32>(background_mask) << 30) >> 30);
             u32 visible_layers = WindowAllLayers & ~background_mask;
-            saved->value.value = visible_layers;
+            saved->value = visible_layers;
             display->registers.window_outside = visible_layers;
         }
         upload_mode = mode;
@@ -337,7 +317,6 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 }
 
 #undef STAGE_UI_WINDOW_REG
-#undef STAGE_UI_WINDOW_BG
 
 
 void UiTextWindow::Open()
