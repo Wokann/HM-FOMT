@@ -722,9 +722,7 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
     }
     case HARVEST_SPRITE_TARGET_BARN_ANIMAL:
     {
-        u32 entity_id = target->x_or_index + ENTITY_BARN_ANIMAL_SLOT_1;
-        // Evaluate the slot before fetching the GetEntity virtual function.
-        asm("" : "+l"(entity_id));
+        u32 const entity_id = target->x_or_index + ENTITY_BARN_ANIMAL_SLOT_1;
         AnimalActor * animal = static_cast<AnimalActor *>(world->GetEntity(entity_id));
         bool available = false;
         if (animal != nullptr && (animal->CanBeBrushed()
@@ -734,18 +732,14 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
     }
     case HARVEST_SPRITE_TARGET_CHICKEN:
     {
-        u32 entity_id = target->x_or_index + ENTITY_ANIMAL_CHICKEN_SLOT_1;
-        // Evaluate the slot before fetching the GetEntity virtual function.
-        asm("" : "+l"(entity_id));
+        u32 const entity_id = target->x_or_index + ENTITY_ANIMAL_CHICKEN_SLOT_1;
         // The original queries the chicken entity and still rejects this target.
         world->GetEntity(entity_id);
         return false;
     }
     case HARVEST_SPRITE_TARGET_EGG:
     {
-        u32 entity_id = target->x_or_index + COOP_EGG_ENTITY_SLOT_1;
-        // Evaluate the slot before fetching the GetEntity virtual function.
-        asm("" : "+l"(entity_id));
+        u32 const entity_id = target->x_or_index + COOP_EGG_ENTITY_SLOT_1;
         return world->GetEntity(entity_id) != nullptr;
     }
     }
@@ -1473,8 +1467,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
         }
         case HARVEST_SPRITE_TARGET_CHICKEN: {
             u32 entity_id = target.x_or_index + ENTITY_ANIMAL_CHICKEN_SLOT_1;
-            // Keep the chicken receiver in the same register through brushing and pausing.
-            register AnimalActor * entity asm("r4") = static_cast<AnimalActor *>(world->GetEntity(entity_id));
+            AnimalActor * const entity = static_cast<AnimalActor *>(world->GetEntity(entity_id));
             if (entity == nullptr)
                 goto failure;
             if (entity->CanBeBrushed())

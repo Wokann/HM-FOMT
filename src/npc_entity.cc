@@ -516,9 +516,9 @@ extern "C" void AdvanceNpcPath(ANpcEntity & self)
     u32 minute = hour * 60 + clock.clock_minute;
     i32 refresh_kind = 0;
 
-    // Keep the path point base in the original Thumb register across the count check.
-    register void const * points asm ("r3") = path->points;
-    asm ("" : "+l"(points));
+    void const * const points = path->points;
+    // Load the shared point base before checking the route length.
+    asm ("" : : "l"(points));
     if (points && path->num_points) {
         if (self.path_point_index >= path->num_points)
             return;

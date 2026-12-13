@@ -264,8 +264,7 @@ GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveIm
     SmartPtr<GameSceneWeatherEffect> * effect_owner = weather_slot;
     *effect_owner = nullptr;
     if (GetMapData(world->data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES) {
-        // Use the same low register for both halves of the summit range check.
-        register MaryMapId const map_id asm("r1") = static_cast<MaryMapId>(world->data.map->map);
+        MaryMapId map_id = static_cast<MaryMapId>(world->data.map->map);
         u32 const & saved_weather = world->save->clock.weather_today;
         u32 weather;
         switch (map_id) {

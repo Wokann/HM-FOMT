@@ -2457,10 +2457,10 @@ extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
     i32 x = actor.GetQ16X() >> 16;
     i32 y = actor.GetQ16Y() >> 16;
 
-    // Keep the facing and alternating frame in the native register order.
-    register i32 facing asm("r6") = actor.GetFacing();
+    i32 const facing = actor.GetFacing();
     i32 variant = index & 1;
-    asm("" : "+l"(variant), "+l"(facing));
+    // Keep the alternating frame separate from the slot index until the facing switch.
+    asm("" : "+l"(variant));
 
     PlayerSpriteSlot & slot = *reinterpret_cast<PlayerSpriteSlot *>(storage + offset);
     slot.active = true;
