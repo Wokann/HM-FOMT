@@ -2033,16 +2033,8 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
     parameters.priority = 1;
     parameters.mosaic = 1;
     if (core->previous_page.update_result.flags.group_changed) {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileUnit const * source = group.tiles.GetData();
-        u32 tile = core->page_arrow_tiles.GetTileIndex();
-        DmaTransferDescriptor transfer;
-        u32 size = group.tiles.GetByteCount();
-        // Keep both addresses live across descriptor setup.
-        HardwareDmaQueue * destination = queue;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile], size);
-        DmaTransferDescriptor const & value = transfer;
-        destination->Append<true>(value);
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+            OBJ_VRAM_TILES[core->page_arrow_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
@@ -2057,16 +2049,8 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
     parameters.priority = 1;
     parameters.mosaic = 1;
     if (core->next_page.update_result.flags.group_changed) {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileUnit const * source = group.tiles.GetData();
-        u32 tile = core->page_arrow_tiles.GetTileIndex();
-        DmaTransferDescriptor transfer;
-        u32 size = group.tiles.GetByteCount();
-        // Keep both addresses live across descriptor setup.
-        HardwareDmaQueue * destination = queue;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile + 2], size);
-        DmaTransferDescriptor const & value = transfer;
-        destination->Append<true>(value);
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+            OBJ_VRAM_TILES[core->page_arrow_tiles.GetTileIndex() + 2], group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
@@ -2248,16 +2232,8 @@ extern "C" void RenderCookingSelectionMarkers(CookingSceneCore * core,
     parameters.priority = 2;
     parameters.mosaic = 1;
     if (core->selection_marks.update_result.flags.group_changed && group.tiles.GetByteCount() != 0) {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileUnit const * source = group.tiles.GetData();
-        u32 tile = core->selection_highlight_tiles.GetTileIndex();
-        DmaTransferDescriptor transfer;
-        u32 size = group.tiles.GetByteCount();
-        // Keep the queue and descriptor addresses live across SetCopy.
-        HardwareDmaQueue * destination = queue;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile], size);
-        DmaTransferDescriptor const & value = transfer;
-        destination->PushBack(value);
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+            OBJ_VRAM_TILES[core->selection_highlight_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
     for (i32 i = 0; i < 7;) {
         u32 selected = (utensils >> i) & 1;
@@ -2306,16 +2282,8 @@ extern "C" void RenderCookingSelectionMarkers(CookingSceneCore * core,
         parameters.priority = 2;
         parameters.mosaic = 1;
         if (core->seasoning_marks.update_result.flags.group_changed && group.tiles.GetByteCount() != 0) {
-            HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileUnit const * source = group.tiles.GetData();
-            u32 tile = core->seasoning_mark_tiles.GetTileIndex();
-            DmaTransferDescriptor transfer;
-            u32 size = group.tiles.GetByteCount();
-            // Keep the queue and descriptor addresses live across SetCopy.
-            HardwareDmaQueue * destination = queue;
-            transfer.SetCopy(source, OBJ_VRAM_TILES[tile], size);
-            DmaTransferDescriptor const & value = transfer;
-            destination->PushBack(value);
+            QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+                OBJ_VRAM_TILES[core->seasoning_mark_tiles.GetTileIndex()], group.tiles.GetByteCount());
         }
         for (i32 i = 0; i < 5; ++i) {
             if ((utensils >> (i + 7)) & 1) {
@@ -2538,16 +2506,8 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     parameters.priority = 2;
     parameters.mosaic = 1;
     if (core->selection_marks.update_result.flags.group_changed && group.tiles.GetByteCount() != 0) {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileUnit const * source = group.tiles.GetData();
-        u32 tile = core->selection_highlight_tiles.GetTileIndex();
-        DmaTransferDescriptor transfer;
-        u32 size = group.tiles.GetByteCount();
-        // Keep the queue and descriptor addresses live across SetCopy.
-        HardwareDmaQueue * destination = queue;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile], size);
-        DmaTransferDescriptor const & value = transfer;
-        destination->PushBack(value);
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+            OBJ_VRAM_TILES[core->selection_highlight_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
     for (i32 i = 0; i < 8; ++i) {
         if (!core->ingredients[i].IsEmpty()) {
@@ -2574,16 +2534,8 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     parameters.priority = 1;
     parameters.mosaic = 1;
     if (core->scroll_up.update_result.flags.group_changed) {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileUnit const * source = group.tiles.GetData();
-        u32 tile = core->page_arrow_tiles.GetTileIndex();
-        DmaTransferDescriptor transfer;
-        u32 size = group.tiles.GetByteCount();
-        // Keep the queue and descriptor addresses live across SetCopy.
-        HardwareDmaQueue * destination = queue;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile], size);
-        DmaTransferDescriptor const & value = transfer;
-        destination->PushBack(value);
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+            OBJ_VRAM_TILES[core->page_arrow_tiles.GetTileIndex()], group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
@@ -2598,16 +2550,8 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     parameters.priority = 1;
     parameters.mosaic = 1;
     if (core->scroll_down.update_result.flags.group_changed) {
-        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileUnit const * source = group.tiles.GetData();
-        u32 tile = core->page_arrow_tiles.GetTileIndex();
-        DmaTransferDescriptor transfer;
-        u32 size = group.tiles.GetByteCount();
-        // Keep the queue and descriptor addresses live across SetCopy.
-        HardwareDmaQueue * destination = queue;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile + 2], size);
-        DmaTransferDescriptor const & value = transfer;
-        destination->PushBack(value);
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), group.tiles.GetData(),
+            OBJ_VRAM_TILES[core->page_arrow_tiles.GetTileIndex() + 2], group.tiles.GetByteCount());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
         group.sprites.Data(), group.sprites.Count(), &parameters);
