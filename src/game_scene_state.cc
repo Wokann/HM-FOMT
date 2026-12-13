@@ -961,11 +961,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 if (static_cast<u8>(minute % 10) == 0) {
                     u32 digits = static_cast<u8>(today->time.clock_minute / 10u) * 10;
                     SetMapClockStatusHudMinuteDigits(&clock->content, digits);
-                    u32 old_hour = previous.time.clock_hour;
-                    u32 hour = today->time.clock_hour;
-                    old_hour = static_cast<u8>(old_hour);
-                    hour = static_cast<u8>(hour);
-                    if (old_hour != hour) {
+                    if (previous.time.clock_hour != today->time.clock_hour) {
                         MapClockStatusHudWidget * hours = state->time_window.Get();
                         u32 displayed_hour = today->time.clock_hour;
                         SetMapClockStatusHudHour(&hours->content, displayed_hour);

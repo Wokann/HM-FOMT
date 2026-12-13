@@ -150,7 +150,7 @@ void BeachCafeShopSceneCore::Run()
     BlendPointer * blend_slot = new (shared_slot) BlendPointer;
     // Form the pointer slot before assigning the blend object to it.
     *blend_slot = blend;
-    BeginHardwareBlend(&blend->blend, 0x889, 1, 1);
+    blend->Begin(0x889, 1, 1);
     GetHardwareCommandList(&this->state)->Append(*blend_slot);
     bool closing = false;
     {
@@ -167,9 +167,7 @@ void BeachCafeShopSceneCore::Run()
             ::UpdateHardwareFrame(this);
             UpdateHardwareInput(&this->state);
             HardwareBlendObject * active_blend = *active_slot;
-            // Test the pending link with the original Thumb sign-bit calculation.
-            uptr pending_link = reinterpret_cast<uptr>(active_blend->previous_slot);
-            if (static_cast<i32>((0u - pending_link) | pending_link) < 0)
+            if (active_blend->IsLinked())
             {
                 UpdateShopScreenDisplay(this);
                 continue;
@@ -191,23 +189,15 @@ void BeachCafeShopSceneCore::Run()
                     // The zero offset keeps the menu slot live across the balance check.
                     ShopMealMenuEntry * entry = &work.menu_entry
                         + (reinterpret_cast<uptr>(&selection_catalog) >> 16 >> 16);
-                    {
-                        u32 index = selection_catalog[this->selected_row];
-                        *entry = gBeachCafeShopMenu[index];
-                        // Keep the copied menu entry in its stack slot across the balance lookup.
-                        asm ("" : "+m"(*entry));
-                    }
-                    bool can_afford_order;
-                    {
-                        u32 balance = this->save->money_account.GetBalance();
-                        can_afford_order = false;
-                        {
-                            u32 price = entry->price;
-                            selected_entry = entry;
-                            if (balance >= price)
-                                can_afford_order = true;
-                        }
-                    }
+                    *entry = gBeachCafeShopMenu[selection_catalog[this->selected_row]];
+                    // Keep the copied menu entry in its stack slot across the balance lookup.
+                    asm ("" : "+m"(*entry));
+                    u32 const balance = this->save->money_account.GetBalance();
+                    bool can_afford_order = false;
+                    u32 const price = entry->price;
+                    selected_entry = entry;
+                    if (balance >= price)
+                        can_afford_order = true;
 
                     if (can_afford_order)
                     {
@@ -285,7 +275,7 @@ void BeachCafeShopSceneCore::Run()
                 if (this->dialog_state == 3)
                 {
                     closing = true;
-                    EndHardwareBlend(&active_blend->blend, 0x889, 1, 1);
+                    active_blend->blend.End(0x889, 1, 1);
                     GetHardwareCommandList(&this->state)->Append(*active_slot);
                 }
                 break;
