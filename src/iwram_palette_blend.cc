@@ -1,16 +1,10 @@
 #include "rgb5_blend_weights.h"
 #include <string.h>
 
-extern "C" void BlendRgb5PaletteBank(u16 * destination, u16 const * first, u16 const * second,
-    Rgb5BlendWeights weights) NAKED SECTION(".text.iwram");
-
-void BlendRgb5PaletteBank(u16 * destination, u16 const * first, u16 const * second,
-    Rgb5BlendWeights weights)
+extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u16 const * first,
+    u16 const * second, Rgb5BlendWeights weights)
 {
-    // The native code uses r11 for a color pair. The ordinary ARM
-    // prologue omits that register, so preserve the full set here.
-    asm volatile ("stmfd sp!, {r4-r11, lr}" : : : "memory");
-
+    // Process both colors without spilling the pair or the two partial sums.
     register u32 first_factor asm("r9") = weights.first;
     u32 first_weight = first_factor + 1;
     register u32 second_weight asm("r6") = weights.second + 1;
@@ -42,6 +36,7 @@ void BlendRgb5PaletteBank(u16 * destination, u16 const * first, u16 const * seco
 
         u32 colors;
         memcpy(&colors, primary, sizeof(colors));
+        // The ARM prologue preserves r11 while it holds the first packed pair.
         register u32 first_pair asm("r11") = colors;
         primary += 2;
         register u32 rb_first asm("r9") = first_pair & upper_red_blue;
@@ -68,6 +63,4 @@ void BlendRgb5PaletteBank(u16 * destination, u16 const * first, u16 const * seco
         memcpy(output, &pair, sizeof(pair));
         output += 2;
     } while (output != end);
-
-    asm volatile ("ldmfd sp!, {r4-r11, lr}\n\tbx lr" : : : "memory");
 }
