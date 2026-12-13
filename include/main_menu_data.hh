@@ -2,6 +2,7 @@
 #define MAIN_MENU_DATA_HH
 
 #include "ui_text_window.hh"
+#include "ui_text_rows.hh"
 #include "smart_ptr.hh"
 #include "resource_handle.hh"
 #include "obj_palette_collection.hh"
@@ -17,15 +18,8 @@ struct MainMenuSpriteResource {
         : tiles(2), upload(), handle(provider, index, delta) {}
 };
 
-// The menu draws a twelve-by-two-tile label after this untouched prefix.
-struct MainMenuLabelTileBuffer {
-    u32 unk_00;
-    u32 tiles[12 * 2 * 8];
-    MainMenuLabelTileBuffer() {}
-};
-
 struct MainMenuLabelRenderer {
-    MainMenuLabelTileBuffer buffer;
+    UiTextTileBuffer<12> buffer;
     ObjTileCollectionEntry tiles[3];
     HardwareDmaCopyLink uploads[6];
 

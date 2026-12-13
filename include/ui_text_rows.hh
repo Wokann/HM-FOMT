@@ -68,10 +68,10 @@ struct UiTextTileBuffer {
             x, y, text, background, foreground);
     }
 
-    void DrawCharacter(i32 x, i32 y, i32 character)
+    i32 DrawCharacter(i32 x, i32 y, i32 character)
     {
         UiTextTileDimensions size(Width, Height);
-        DrawCharacterGlyphTo2DGfxBuffer(size.Pack(), tiles,
+        return DrawCharacterGlyphTo2DGfxBuffer(size.Pack(), tiles,
             x, y, character);
     }
 

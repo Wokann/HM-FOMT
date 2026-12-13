@@ -86,8 +86,8 @@ static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i3
     sprite.packed = *reinterpret_cast<u64 const *>(frame.sprites.data);
     sprite.attributes.x += x;
     sprite.attributes.y += 150;
-    sprite.attributes.palette_bank = static_cast<u16>(palette);
-    sprite.attributes.tile_index = static_cast<u16>(resource->tiles.GetTileIndex());
+    sprite.attributes.palette_bank = palette;
+    sprite.attributes.tile_index = resource->tiles.GetTileIndex();
     sprite.attributes.mosaic = 1;
     AppendMainMenuSprite(out, sprite);
 }
@@ -158,21 +158,16 @@ u32 MainMenuWidget::UpdateImpl(HardwareCoreState * input, HardwareSpriteBufferSt
             blink_frame = 40;
         if (blink_frame <= 19)
         {
-            // The folded displacement keeps the resource address live
-            // separately from the palette lookup in agbcp.
             MainMenuData * base = data;
             u32 x = selection * 16 + 16;
-            uptr cursor = reinterpret_cast<uptr>(base->cursor.Get());
-            DrawMainMenuIcon(
-                reinterpret_cast<MainMenuSpriteResource *>(cursor + (cursor >> 31 >> 1)),
-                x, base->palette.GetIndex(), out, queue);
+            DrawMainMenuIcon(base->cursor.Get(), x, base->palette.GetIndex(), out, queue);
         }
         {
             MainMenuData * base = data;
             for (u32 index = 0; index < ARRAY_COUNT(base->icons); ++index)
             {
                 MainMenuSpriteResource * icon = base->icons[index].Get();
-                // Retain the same address lifetime as the cursor draw.
+                // Keep each icon address live separately across the palette lookup.
                 DrawMainMenuIcon(icon + (reinterpret_cast<uptr>(icon) >> 31 >> 1),
                     index * 16 + 16, base->palette.GetIndex(), out, queue);
             }
@@ -198,7 +193,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareCoreState * input, HardwareSpriteBufferSt
         text.packed = 0;
         text.attributes.size = ST_OAM_SIZE_2;
         text.attributes.shape = ST_OAM_H_RECTANGLE;
-        text.attributes.palette_bank = static_cast<u16>(palette);
+        text.attributes.palette_bank = palette;
         text.attributes.y = 142;
         text.attributes.mosaic = 1;
         for (label_index = 0; label_index < ARRAY_COUNT(label_renderer->tiles); ++label_index)
@@ -223,7 +218,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareCoreState * input, HardwareSpriteBufferSt
                     ++row;
                 }
             }
-            text.attributes.tile_index = static_cast<u16>(tile);
+            text.attributes.tile_index = tile;
             text.attributes.x = label_index * 32 + 136;
             AppendMainMenuSprite(out, text);
         }

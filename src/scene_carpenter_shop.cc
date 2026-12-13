@@ -275,14 +275,6 @@ static inline void AppendCarpenterQuantity(FixedStr<99> & buffer, char const * t
     }
 }
 
-static inline CarpenterShopLabelTiles * GetCarpenterLabel(CarpenterShopSceneCore * shop, u32 index, u32 offset)
-{
-    uptr address = index * sizeof(CarpenterShopLabelTiles) + reinterpret_cast<uptr>(shop);
-    // Each label operation adds the member offset after computing the slot stride.
-    asm("" : "+l"(address));
-    return reinterpret_cast<CarpenterShopLabelTiles *>(address + offset);
-}
-
 static inline void RepositionCarpenterCatalog(CarpenterShopSceneCore * shop, i32 row_count)
 {
     shop->scroll_y = 0;
@@ -315,26 +307,19 @@ void CarpenterShopSceneCore::Run()
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
 
-    u32 offset = offsetof(CarpenterShopSceneCore, label_tiles);
-    for (u32 index = 0; index < sizeof(label_tiles) / sizeof(label_tiles[0]); ++index) {
+    for (u32 index = 0; index < ARRAY_COUNT(label_tiles); ++index) {
         CarpenterCatalogEntry entry = gCarpenterCatalog[index];
         DmaTransferDescriptor upload;
-        CarpenterShopLabelTiles * clear_label = GetCarpenterLabel(this, index, offset);
-        UiTextTileDimensions clear_size(18, 2);
-        Clear2DGfxBuffer(clear_size.Pack(), clear_label->tiles, 0);
+        label_tiles[index].Clear();
+        label_tiles[index].DrawStringExt(0, 0, entry.menu_text, 0, 1);
 
-        CarpenterShopLabelTiles * label = GetCarpenterLabel(this, index, offset);
-        char const * text = entry.menu_text;
-        UiTextTileDimensions text_size(18, 2);
-        DrawStringTo2DGfxBufferExt(text_size.Pack(), label->tiles,
-            0, 0, text, 0, 1);
-
-        u32 tile = 0xD0 + index * (18 * 2);
+        u32 tile = 0xD0 + index * CarpenterShopLabelTiles::TileCount;
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
-        u32 const * data = GetCarpenterLabel(this, index, offset)->tiles;
+        u32 const * data = label_tiles[index].TileData();
+        // Keep the queue live separately while building the transfer.
         HardwareDmaQueue * queue = dma;
         queue->PushBack(MakeShopTransfer(upload, data, BG_VRAM_TILES[tile],
-            sizeof(label_tiles[0].tiles)));
+            label_tiles[index].TileBytes()));
     }
 
     i32 row_count = DrawCatalog();

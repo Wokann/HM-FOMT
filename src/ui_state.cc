@@ -100,9 +100,7 @@ inline UiTextRowOutput::UiTextRowOutput(ObjPaletteCollectionEntry * palette,
             bool available = entry->state.HasHandle();
             if (available)
             {
-                UiTextTileBuffer<4> * const buffer = entry->pixels.Get();
-                UiTextTileDimensions dimensions(4, 2);
-                Clear2DGfxBuffer(dimensions.Pack(), buffer->tiles, 0);
+                entry->pixels->Clear();
                 // Keep the successful allocation flag live across the buffer clear.
                 available = true;
             }
@@ -1076,8 +1074,7 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
     char const * cursor = text;
     for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
         UiTextTileBuffer<4> * buffer = payload->nameplate_tiles + index;
-        UiTextTileDimensions clear_size(4, 2);
-        Clear2DGfxBuffer(clear_size.Pack(), buffer->tiles, 0);
+        buffer->Clear();
         if (remaining != 0) {
             char part[UI_NAMEPLATE_CHUNK_BYTE_COUNT + 1];
             char * output = part;
@@ -1086,8 +1083,7 @@ void SetUiNameplateText(UiStatePayload * payload, char const * text)
                 --remaining;
             } while (remaining != 0 && output != part + UI_NAMEPLATE_CHUNK_BYTE_COUNT);
             *output = '\0';
-            UiTextTileDimensions draw_size(4, 2);
-            DrawStringTo2DGfxBuffer(draw_size.Pack(), buffer->tiles, 0, 0, part);
+            buffer->DrawString(0, 0, part);
         }
     }
     payload->nameplate_flags.active = 1;

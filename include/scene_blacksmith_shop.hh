@@ -4,22 +4,14 @@
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "fomt_constants.hh"
+#include "shop_common.hh"
+#include "ui_text_rows.hh"
 
 struct GameStateSaveImage;
-#include "shop_common.hh"
-#include "fomt_constants.hh"
 
 #pragma interface "scene_blacksmith_shop.hh"
 
-// Each native label has a 24 by 2 tile buffer, plus one untouched word.
-
-#pragma interface "src/scene_blacksmith_shop.cc"
-struct BlacksmithShopLabelTiles {
-    BlacksmithShopLabelTiles() {}
-    u32 unk_00;
-    u32 tiles[24 * 2 * 8];
-};
-#pragma interface "scene_blacksmith_shop.hh"
+typedef UiTextTileBuffer<24> BlacksmithShopLabelTiles;
 
 struct BlacksmithShopSceneCore;
 

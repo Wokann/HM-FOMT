@@ -80,7 +80,7 @@ extern "C" u8 const gBlacksmithMayonnaiseMakerArchive[];
 extern "C" u8 const gBlacksmithCheeseMakerArchive[];
 extern "C" u8 const gBlacksmithYarnMakerArchive[];
 
-// Add the slot stride before the member offset, as in the Thumb label loads.
+// Keep the label stride ahead of the member offset for the text draw.
 static inline BlacksmithShopLabelTiles * GetCatalogLabel(BlacksmithShopSceneCore * shop, u32 slot, u32 offset)
 {
     uptr address = slot * sizeof(BlacksmithShopLabelTiles) + reinterpret_cast<uptr>(shop);
@@ -92,7 +92,7 @@ void BlacksmithShopSceneCore::DrawCatalog()
     u32 row = 4;
     u32 const label_column = 4;
     u32 const upgrade_column = 2;
-    u32 const label_width = 24;
+    u32 const label_width = BlacksmithShopLabelTiles::TileWidth;
     u32 const label_height = 2;
     u32 const map_stride = 32;
     u32 const price_column = 25;
@@ -132,29 +132,21 @@ void BlacksmithShopSceneCore::DrawCatalog()
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[row][icon_column], icon_tile, 2, 2, 0, map_stride);
         } else {
-            BlacksmithShopLabelTiles * clear_label = GetCatalogLabel(this, selected, offset);
-            UiTextTileDimensions clear_size(label_width, label_height);
-            // The clear call reads the two halfwords in place as a single word.
-            Clear2DGfxBuffer(reinterpret_cast<u32 const &>(clear_size), clear_label->tiles, 0);
+            label_tiles[selected].Clear();
 
-            i32 x = 0;
-            i32 y = 0;
-            i32 background = 0;
             BlacksmithShopLabelTiles * label = GetCatalogLabel(this, selected, offset);
             char const * text = entry.menu_text;
             u32 foreground = 1;
-            UiTextTileDimensions text_size(label_width, label_height);
-            DrawStringTo2DGfxBufferExt(text_size.Pack(), label->tiles, x, y,
-                text, background, foreground);
+            label->DrawStringExt(0, 0, text, 0, foreground);
 
             HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
-            u32 const * data = GetCatalogLabel(this, selected, offset)->tiles;
+            u32 const * data = label_tiles[selected].TileData();
             HardwareDmaQueue * queue = dma;
             DmaTransferDescriptor upload;
             // Keep the source live through setup and pass the stack descriptor to both queue paths.
             do {
                 upload.SetCopy(data, BG_VRAM_TILES[first_tile],
-                    sizeof(label_tiles[0].tiles));
+                    label_tiles[selected].TileBytes());
             } while (0);
             DmaTransferDescriptor const * descriptor = &upload;
             queue->PushBack(*descriptor);

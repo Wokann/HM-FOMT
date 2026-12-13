@@ -7,20 +7,14 @@
 
 #include "gotz.hh"
 #include "shop_common.hh"
+#include "ui_text_rows.hh"
 #include "utility/fixed_str.hh"
 
 #pragma interface "scene_carpenter_shop.hh"
 
 struct GameStateSaveImage;
-// Fixed native storage for one 18 by 2 tile menu label.
 
-#pragma interface "src/scene_carpenter_shop.cc"
-struct CarpenterShopLabelTiles {
-    CarpenterShopLabelTiles() {}
-    u32 unk_00;
-    u32 tiles[18 * 2 * 8];
-};
-#pragma interface "scene_carpenter_shop.hh"
+typedef UiTextTileBuffer<18> CarpenterShopLabelTiles;
 
 struct CarpenterShopSceneCore;
 
