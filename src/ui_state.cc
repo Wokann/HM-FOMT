@@ -14,6 +14,7 @@
 #include "font.hh"
 #include "font_draw.hh"
 #include "resource_handle.hh"
+#include "sprite_oam.h"
 #include "gbasvc.h"
 #include <string.h>
 #include <algorithm>
@@ -197,26 +198,6 @@ UiStatePayload::~UiStatePayload()
 {
 }
 
-// Hardware OAM attributes 0 and 1 form one word. Attribute 2 and the
-// affine coefficient form the next word when preparing a slot.
-struct UiSpriteWords {
-    u32 y : 8;
-    u32 affine_mode : 2;
-    u32 object_mode : 2;
-    u32 mosaic : 1;
-    u32 color_mode : 1;
-    u32 shape : 2;
-    u32 x : 9;
-    u32 affine_index_low : 3;
-    u32 horizontal_flip : 1;
-    u32 vertical_flip : 1;
-    u32 size : 2;
-    u32 tile_index : 10;
-    u32 priority : 2;
-    u32 palette_bank : 4;
-    u32 affine_coefficient : 16;
-};
-
 struct UiSpriteWordPair {
     u32 position_and_mode;
     u32 tile_palette_and_matrix;
@@ -224,7 +205,7 @@ struct UiSpriteWordPair {
 
 union UiSpriteAttributes {
     UiSpriteWordPair pair;
-    UiSpriteWords fields;
+    HardwareSpriteOamEntry fields;
     HardwareSpriteOamWords words;
     u64 packed;
 };
@@ -457,14 +438,14 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     && (sound_flags.enabled & UI_SOUND_WAIT) && sound)
                     sound->Start(AUDIO_SEQUENCE_202);
             }
-            cursor.fields.palette_bank = static_cast<u16>(palette.GetIndex());
-            cursor.fields.tile_index = (background_state.GetTileIndex() << 22) >> 22;
+            cursor.fields.palette_bank = palette.GetIndex();
+            cursor.fields.tile_index = background_state.GetTileIndex();
             cursor.fields.mosaic = 1;
             {
                 u32 count = sprites->sprite_count;
                 if (count < ARRAY_COUNT(sprites->sprites)) {
                     HardwareSpriteOamSlot & slot = sprites->sprites[count];
-                    memcpy(&slot, &cursor, offsetof(HardwareSpriteOamRecord, affine_coefficient));
+                    memcpy(&slot, &cursor, offsetof(HardwareSpriteOamEntry, affine_coefficient));
                     sprites->sprite_count = count + 1;
                 }
             }
@@ -513,7 +494,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         next_y = screen_y + 17;
                         // The initial Y assignment keeps the row loop spill order.
                         sprite_y = next_y;
-                        UiSpriteWords * current = &sprite.fields;
+                        HardwareSpriteOamEntry * current = &sprite.fields;
                         {
                             // The tile lookup advances the state address separately from the entry handle.
                             u8 * tile_allocation = reinterpret_cast<u8 *>(&entries[0].state);
@@ -551,7 +532,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                                 u32 count = sprites->sprite_count;
                                 if (count < ARRAY_COUNT(sprites->sprites)) {
                                     HardwareSpriteOamSlot & slot = sprites->sprites[count];
-                                    memcpy(&slot, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
+                                    memcpy(&slot, &sprite, offsetof(HardwareSpriteOamEntry, affine_coefficient));
                                     sprites->sprite_count = count + 1;
                                 }
 
@@ -671,11 +652,11 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     sprite.fields.x = 136;
                     sprite.fields.shape = ST_OAM_H_RECTANGLE;
                     sprite.fields.size = ST_OAM_SIZE_2;
-                    sprite.fields.tile_index = ((choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE) << 22) >> 22;
-                    sprite.fields.palette_bank = static_cast<u16>(palette.GetIndex());
+                    sprite.fields.tile_index = choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE;
+                    sprite.fields.palette_bank = palette.GetIndex();
                     sprite.fields.mosaic = 1;
                     u32 index = 0;
-                    UiSpriteWords & attributes = sprite.fields;
+                    HardwareSpriteOamEntry & attributes = sprite.fields;
                     do {
                         u32 count = sprites->sprite_count;
                         if (count < ARRAY_COUNT(sprites->sprites)) {
