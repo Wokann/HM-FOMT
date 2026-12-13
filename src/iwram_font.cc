@@ -10,7 +10,7 @@ static inline u32 * NextGlyphTileRow(u32 * row, u32 line)
 
 extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const * glyph, FontGlyphTiles * destination)
 {
-    u8 const * source = reinterpret_cast<u8 const *>(glyph);
+    uptr source_address = reinterpret_cast<uptr>(glyph);
     u32 * row = *destination;
     // Keep the row counter independent of the preceding shadow, even at zero.
     register u32 previous_right asm("r9") = 0;
@@ -36,11 +36,11 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         u32 bit = 0x80;
         register u32 left asm("r12") = 0;
         u32 right = 0;
-        if ((reinterpret_cast<uptr>(source) & 3) == 0)
-            packet = *reinterpret_cast<u32 const *>(source);
+        if ((source_address & 3) == 0)
+            packet = *reinterpret_cast<u32 const *>(source_address);
         else
             packet >>= 16;
-        source += 2;
+        source_address += 2;
 
         register u32 previous_left_edge asm("r7") = previous_left >> 28;
         previous_right <<= 4;
@@ -106,7 +106,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 
 extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const * glyph, FontGlyphTiles * destination)
 {
-    u8 const * source = reinterpret_cast<u8 const *>(glyph);
+    uptr source_address = reinterpret_cast<uptr>(glyph);
     u32 * row = *destination;
     u32 line = 0;
     // Separate the initial shadow from the loop counter.
@@ -128,11 +128,11 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         u32 pixel = 1;
         bit = 0x80;
         register u32 foreground asm("r12") = 0;
-        if ((reinterpret_cast<uptr>(source) & 3) == 0)
-            packet = *reinterpret_cast<u32 const *>(source);
+        if ((source_address & 3) == 0)
+            packet = *reinterpret_cast<u32 const *>(source_address);
         else
             packet >>= 8;
-        ++source;
+        ++source_address;
 
         u32 previous_edge = previous >> 28;
         u32 previous_shadow = previous << 4;
