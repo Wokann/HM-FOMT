@@ -7,33 +7,6 @@
 #include "ui_text_commands.hh"
 #include "gbaio.h"
 
-#include <string.h>
-
-// The font routines take width and height as the low and high halfwords.
-struct TextTileDimensions {
-    u16 axes[2];
-
-private:
-    static void Set(u16 (&axes)[2], u16 width, u16 height)
-    {
-        axes[0] = width;
-        axes[1] = height;
-    }
-
-public:
-    TextTileDimensions(u16 width, u16 height)
-    {
-        Set(axes, width, height);
-    }
-
-    u32 Pack() const
-    {
-        u32 packed;
-        memcpy(&packed, axes, sizeof(packed));
-        return packed;
-    }
-};
-
 // Clear2DGfxBuffer and DrawStringTo2DGfxBuffer consume the tile words after
 // the untouched four-byte prefix. Each 4bpp tile occupies eight words and
 // the default new-game text buffers are two tiles high. Native construction
@@ -46,11 +19,6 @@ struct NewGameTextTileBuffer {
 
     u32 TileBytes() const { return sizeof(tiles); }
     u32 const * TileData() const { return tiles; }
-
-    u32 PackedDimensions() const
-    {
-        return TextTileDimensions(Width, Height).Pack();
-    }
 
     void Clear()
     {

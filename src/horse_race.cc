@@ -1003,10 +1003,10 @@ extern "C" void LoadHorseRaceTicketControls(HorseRaceCore * core)
     NewGameTextTileBuffer<32> line;
     for (i32 index = 0; gHorseRaceTicketControls[index]; ++index)
     {
-        Clear2DGfxBuffer(line.PackedDimensions(), line.tiles, 0);
+        line.Clear();
+        u32 * destination = BG_VRAM_TILES[0x8000 / TILE_SIZE_4BPP + index * line.TileCount];
         line.DrawStringExt(0, 0, gHorseRaceTicketControls[index], 0, 1);
-        CopyHardwareDma3(line.tiles,
-            BG_VRAM_TILES[0x8000 / TILE_SIZE_4BPP + index * line.TileCount], sizeof(line.tiles));
+        CopyHardwareDma3(line.TileData(), destination, line.TileBytes());
     }
 }
 
