@@ -1188,12 +1188,13 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
             GameScenePaletteResource * resource = &resources[i];
             if (!resource->apply_environment_tint) {
                 // Keep the base bank live for both copies, then advance to the dirty flag.
-                THUMB_REGISTER_SCOPE(8, THUMB_REGISTER_SCOPE(8, THUMB_REGISTER_SCOPE(8,
-                    resource->transition_palettes[0] = resource->base_palette;);););
-                resource->transition_palettes[1] = resource->base_palette;
-                GameScenePaletteResource * updated = resource;
-                asm("" : "+l"(updated));
-                updated->palette_dirty = true;
+                THUMB_REGISTER_SCOPE(7, {
+                    resource->transition_palettes[0] = resource->base_palette;
+                    resource->transition_palettes[1] = resource->base_palette;
+                    GameScenePaletteResource * updated = resource;
+                    asm("" : "+l"(updated));
+                    updated->palette_dirty = true;
+                });
                 continue;
             }
 
@@ -1284,8 +1285,6 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                         resource, 10, 20, RGB(18, 17, 26), FillSpritePaletteTint);
                     TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 10, 20, RGB(9, 9, 9), FillTransitionTint);
-                    // The evening blend has a separate return path from the daytime blends.
-                    asm("");
                     break;
                 }
                 break;
