@@ -169,13 +169,12 @@ WorldAmbientEntity::~WorldAmbientEntity()
         u32 i = 0;
         u32 count = controller->sprites.count;
         for (; i < count; ++i) {
-            WorldAmbientSpriteController::SpriteOwner & sprite = controller->sprites[i];
+            WorldAmbientSpriteController::SpriteOwner & sprite = controller->sprites.Data()[i];
             if (sprite.Get() != nullptr)
                 sprite->SaveState(record[i]);
         }
     }
 }
-
 
 void WorldAmbientEntity::vfunc_14()
 {

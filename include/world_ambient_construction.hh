@@ -7,7 +7,7 @@
 inline void WorldAmbientSpriteOwners::Append(WorldAmbientSprite * sprite)
 {
     if (count < CAPACITY) {
-        new (&(*this)[count]) Owner(sprite);
+        new (End()) Owner(sprite);
         ++count;
     }
 }

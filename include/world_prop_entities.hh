@@ -59,8 +59,7 @@ struct EventScrollingSprites {
     EventScrollingSprite * Data() { return reinterpret_cast<EventScrollingSprite *>(storage); }
     EventScrollingSprite * End()
     {
-        return reinterpret_cast<EventScrollingSprite *>(
-            &storage[count * (sizeof(EventScrollingSprite) / sizeof(u32))]);
+        return reinterpret_cast<EventScrollingSprite *>(storage) + count;
     }
     void Push(EventScrollingSprite const & sprite);
     ~EventScrollingSprites()
@@ -83,8 +82,7 @@ struct EntityStarSparkles {
     GameSceneIndexedSprite * Data() { return reinterpret_cast<GameSceneIndexedSprite *>(storage); }
     GameSceneIndexedSprite * End()
     {
-        return reinterpret_cast<GameSceneIndexedSprite *>(
-            &storage[count * (sizeof(GameSceneIndexedSprite) / sizeof(u32))]);
+        return reinterpret_cast<GameSceneIndexedSprite *>(storage) + count;
     }
     inline EntityStarSparkles(GameObject * world);
     inline void Push(GameSceneIndexedSprite const & sprite);
