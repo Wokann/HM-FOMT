@@ -15,10 +15,12 @@
 
 struct UiDmaTransferQueue;
 
-struct UiTextTileDimensions
+struct ALIGN(4) UiTextTileDimensions
 {
     u16 width;
     u16 height;
+
+    UiTextTileDimensions() {}
     UiTextTileDimensions(u16 first, u16 second) : width(first), height(second) {}
 
     // The tile routines take the GBA halfword pair as one word.

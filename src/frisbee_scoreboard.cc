@@ -112,16 +112,12 @@ struct ScoreboardDisplayBuffers {
     ScoreboardNameTiles name;
 };
 
-struct ScoreboardTileDimensions {
-    u16 width;
-    u16 height;
-};
-
-inline u32 WriteTileDimensions(ScoreboardTileDimensions * size, u16 width, u16 height)
+inline u32 WriteTileDimensions(UiTextTileDimensions & size, u16 width, u16 height)
 {
-    size->width = width;
-    size->height = height;
-    return reinterpret_cast<u32 const &>(*size);
+    size.width = width;
+    size.height = height;
+    // Read both halfwords in place to keep each name call's size in its own slot.
+    return reinterpret_cast<u32 const &>(size);
 }
 
 } // namespace
@@ -135,7 +131,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
         ScoreboardDisplayBuffers work;
         UiTextTileBuffer<HeadingWidth> heading;
         AnimalFestivalRankingEntry entry;
-        ScoreboardTileDimensions clear_name_size, player_name_size, npc_name_size;
+        UiTextTileDimensions clear_name_size, player_name_size, npc_name_size;
 
         i32 place, previous_score, blank, contestant;
 
@@ -215,14 +211,14 @@ void FrisbeeScoreboardCore::InitializeDisplay()
             u32 clear_name_offset = player_name_offset;
             do {
                 CopyAnimalFestivalRankingEntry(save->animal_festival_opponents.entries, &entry, contestant);
-                Clear2DGfxBuffer(WriteTileDimensions(&clear_name_size, ScoreboardNameTiles::TileWidth, 2),
+                Clear2DGfxBuffer(WriteTileDimensions(clear_name_size, ScoreboardNameTiles::TileWidth, 2),
                     reinterpret_cast<u8 *>(&work) + clear_name_offset, 0);
                 {
                     u8 animal_index = entry.animal_index;
                     if (animal_index == 0) {
                         char const * name = save->dog.GetName();
                         DrawStringTo2DGfxBufferExt(
-                            WriteTileDimensions(&player_name_size, ScoreboardNameTiles::TileWidth, 2),
+                            WriteTileDimensions(player_name_size, ScoreboardNameTiles::TileWidth, 2),
                             reinterpret_cast<u8 *>(&work) + player_name_offset, 0, 0, name,
                             animal_index, foreground);
                     } else {
@@ -231,7 +227,7 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                         char const * name =
                             gText_FrisbeeScoreboard_ContestantNames[entry.animal_index - 1];
                         DrawStringTo2DGfxBufferExt(
-                            WriteTileDimensions(&npc_name_size, ScoreboardNameTiles::TileWidth, 2),
+                            WriteTileDimensions(npc_name_size, ScoreboardNameTiles::TileWidth, 2),
                             reinterpret_cast<u8 *>(&work) + npc_name_offset, 0, 0, name, 0, foreground);
                     }
                 }
