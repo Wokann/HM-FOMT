@@ -31,7 +31,7 @@ struct AnimalCareMinigameTileHandles {
     ObjTileCollectionEntry unk_30;
     ObjTileCollectionEntry unk_38;
     ObjTileCollectionEntry unk_40;
-    ObjTileCollectionEntry unk_48;
+    ObjTileCollectionEntry result_score;
     ObjTileCollectionEntry unk_50;
 };
 

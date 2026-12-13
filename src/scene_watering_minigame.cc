@@ -1922,43 +1922,31 @@ static inline void WriteWateringResultsDisplay(u16 * destination)
 
 static inline void DrawWateringResultsNumber(HarvestSpriteWateringCore * const core, u32 row, i32 value, char * text)
 {
-    // Apply the pixel offset after forming each row address for the two drawing calls.
-    enum { RowPixels = offsetof(HarvestSpriteWateringCore, result_tiles[0].tiles) };
 #if defined(REGION_JP)
     FormatFullWidthDecimal(value, text, 0);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     FormatSignedDecimal(value, text, 0);
 #endif
-    {
-        u8 * pixels = reinterpret_cast<u8 *>(row * sizeof(UiTextTileBuffer<4>) + reinterpret_cast<uptr>(core));
-        UiTextTileDimensions size(4, 2);
-        Clear2DGfxBuffer(size.Pack(), pixels += RowPixels, 0);
-    }
+    core->result_tiles[row].Clear();
     if (row != 2) {
         u32 x = 32 - strlen(text) * 8;
-        u8 * pixels = reinterpret_cast<u8 *>(row * sizeof(UiTextTileBuffer<4>) + reinterpret_cast<uptr>(core));
-        i32 color = 5;
-        UiTextTileDimensions size(4, 2);
-        // Pass the original dimension word so the draw reuses its stack slot.
-        DrawStringTo2DGfxBufferExt(reinterpret_cast<u32 const &>(size), pixels += RowPixels,
-            x, 0, text, 0, color);
+        core->result_tiles[row].DrawStringExt(x, 0, text, 0, 5);
     } else {
         u32 x = 32 - strlen(text) * 8;
-        i32 color = 7;
-        UiTextTileDimensions size(4, row);
-        DrawStringTo2DGfxBufferExt(size.Pack(), core->result_tiles[2].tiles, x, 0, text, 0, color);
+        core->result_tiles[2].DrawStringExt(x, 0, text, 0, 7);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        u32 const * pixels = core->result_tiles[row].tiles;
+        u32 const * pixels = core->result_tiles[row].TileData();
         u32 tiles_offset = offsetof(HarvestSpriteWateringCore, tiles.result_score);
         u8 * slot;
         // Retain the tile handle address in its own register allocation scope.
         do {
             slot = reinterpret_cast<u8 *>(core) + tiles_offset;
         } while (0);
-        u32 tile = row * 8 + reinterpret_cast<ObjTileCollectionEntry const *>(slot)->GetTileIndex();
-        u32 bytes = sizeof(core->result_tiles[row].tiles);
+        u32 tile = row * UiTextTileBuffer<4>::TileCount
+            + reinterpret_cast<ObjTileCollectionEntry const *>(slot)->GetTileIndex();
+        u32 bytes = core->result_tiles[row].TileBytes();
         UploadMinigameTiles(queue, pixels, tile, bytes);
     }
 }

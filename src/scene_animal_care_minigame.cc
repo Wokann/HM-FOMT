@@ -147,7 +147,7 @@ EC void ResetAnimalCareMinigameTiles(HarvestSpriteAnimalCareCore * core)
     core->tiles.unk_30.Reset(5);
     core->tiles.unk_38.Reset(5);
     core->tiles.unk_40.Reset(5);
-    core->tiles.unk_48.Reset(6);
+    core->tiles.result_score.Reset(6);
     core->tiles.unk_50.Reset(6);
 }
 
@@ -1612,7 +1612,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 {
     enum {
         NUM_SCORE_ROWS = 3,
-        TILES_PER_SCORE_ROW = 8,
+        TILES_PER_SCORE_ROW = UiTextTileBuffer<4>::TileCount,
         MAX_DISPLAYED_SCORE = 99,
         LEFT_SCORE_SPRITE_TILES = 36,
         RIGHT_SCORE_SPRITE_TILES = 40,
@@ -1677,7 +1677,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         window->Update(input, sprites, display, commands, interrupts, music);
     }
 
-    // Each score uses a 4 x 2 tile buffer. Form the row address before adding the tile offset.
+    // Start each score row at zero before counting up to its final value.
     char score_text[8];
 #if defined(REGION_JP)
     FormatFullWidthDecimal(0, score_text, 0);
@@ -1685,52 +1685,30 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     FormatSignedDecimal(0, score_text, 0);
 #endif
     for (i = 0; i < NUM_SCORE_ROWS; ++i) {
-        {
-            {
-                u8 * data = reinterpret_cast<u8 *>(i * sizeof(core->result_tiles[0])
-                                                   + reinterpret_cast<uptr>(core));
-                UiTextTileDimensions size(4, 2);
-                u32 dimensions = size.Pack();
-                data += offsetof(HarvestSpriteAnimalCareCore, result_tiles[0].tiles);
-                Clear2DGfxBuffer(dimensions, data, 0);
-            }
-            u32 text_color;
-            if (i != 1) {
-                i32 x = 32 - strlen(score_text) * 8;
-                u8 * data = reinterpret_cast<u8 *>(i * sizeof(core->result_tiles[0])
-                                                   + reinterpret_cast<uptr>(core));
-                text_color = 5;
-                UiTextTileDimensions size(4, 2);
-                u32 dimensions = reinterpret_cast<u32 const &>(size);
-                data += offsetof(HarvestSpriteAnimalCareCore, result_tiles[0].tiles);
-                DrawStringTo2DGfxBufferExt(dimensions, data, x, 0, score_text, 0, text_color);
-            } else {
-                i32 x = 32 - strlen(score_text) * 8;
-                u32 warning_color = 7;
-
-                UiTextTileDimensions warning_size(4, 2);
-                DrawStringTo2DGfxBufferExt(reinterpret_cast<u32 const &>(warning_size),
-                                           core->result_tiles[1].tiles, x, 0, score_text, 0,
-                                           warning_color);
-            }
-            HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            void const * buffer = core->result_tiles[i].tiles;
-            u32 base = core->tiles.unk_48.GetTileIndex();
-            u32 tile = i * TILES_PER_SCORE_ROW + base;
-            {
-                HardwareDmaQueue * target = queue;
-                QueueResultTransfer(target, ResultTileTransfer(buffer, OBJ_VRAM_TILES[tile],
-                                                               sizeof(core->result_tiles[i].tiles)));
-            }
+        core->result_tiles[i].Clear();
+        if (i != 1) {
+            i32 x = 32 - strlen(score_text) * 8;
+            core->result_tiles[i].DrawStringExt(x, 0, score_text, 0, 5);
+        } else {
+            i32 x = 32 - strlen(score_text) * 8;
+            core->result_tiles[1].DrawStringExt(x, 0, score_text, 0, 7);
         }
+        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
+        void const * buffer = core->result_tiles[i].TileData();
+        u32 tile = i * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
+        // Keep the queue live separately while constructing the transfer.
+        HardwareDmaQueue * target = queue;
+        ResultTileTransfer transfer(buffer, OBJ_VRAM_TILES[tile],
+                                    core->result_tiles[i].TileBytes());
+        QueueResultTransfer(target, transfer);
         FillHardwareDma3(0, &core->result_sprites[i], sizeof(core->result_sprites[i]));
         if (i != 2) {
             core->result_sprites[i] = InitializeMosaicSpriteOam(
-                120, i * 16 + 109, core->tiles.unk_48.GetTileIndex() + i * TILES_PER_SCORE_ROW, 2, 0,
+                120, i * 16 + 109, core->tiles.result_score.GetTileIndex() + i * TILES_PER_SCORE_ROW, 2, 0,
                 ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
         } else {
             core->result_sprites[2] = InitializeMosaicSpriteOam(
-                184, 141, core->tiles.unk_48.GetTileIndex() + 2 * TILES_PER_SCORE_ROW, 2, 0,
+                184, 141, core->tiles.result_score.GetTileIndex() + 2 * TILES_PER_SCORE_ROW, 2, 0,
                 ST_OAM_SIZE_2, ST_OAM_H_RECTANGLE);
         }
     }
@@ -1743,7 +1721,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     core->sprite_460_parameters->x = 112;
     core->sprite_460_parameters->y = 117;
     IndexedResourceSpriteParameters * feed_sprite = core->sprite_460_parameters.Get();
-    feed_sprite->tile_offset = core->tiles.unk_48.GetTileIndex() + LEFT_SCORE_SPRITE_TILES;
+    feed_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + LEFT_SCORE_SPRITE_TILES;
     core->sprite_460_parameters->palette_offset = 9;
     core->sprite_460_parameters->mosaic = 1;
     core->sprite_460_group = core->sprite_460_handle->GetGroupData();
@@ -1751,7 +1729,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
         IndexedResourceTileRange const & tiles = core->sprite_460_group.tiles;
         IndexedResourceTileUnit const * source = tiles.data;
-        u32 tile = core->tiles.unk_48.GetTileIndex();
+        u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
         QueueResultTransfer(
             queue, ResultTileTransfer(source, OBJ_VRAM_TILES[tile + LEFT_SCORE_SPRITE_TILES], bytes));
@@ -1777,7 +1755,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     core->sprite_488_parameters->x = 104;
     core->sprite_488_parameters->y = 125;
     IndexedResourceSpriteParameters * mistake_sprite = core->sprite_488_parameters.Get();
-    mistake_sprite->tile_offset = core->tiles.unk_48.GetTileIndex() + RIGHT_SCORE_SPRITE_TILES;
+    mistake_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + RIGHT_SCORE_SPRITE_TILES;
     core->sprite_488_parameters->palette_offset = 11;
     core->sprite_488_parameters->mosaic = 1;
     core->sprite_488_group = core->sprite_488_handle->GetGroupData();
@@ -1785,7 +1763,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
         IndexedResourceTileRange const & tiles = core->sprite_488_group.tiles;
         IndexedResourceTileUnit const * source = tiles.data;
-        u32 tile = core->tiles.unk_48.GetTileIndex();
+        u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
         QueueResultTransfer(
             queue, ResultTileTransfer(source, OBJ_VRAM_TILES[tile + RIGHT_SCORE_SPRITE_TILES], bytes));
@@ -1906,49 +1884,22 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 #else
                         FormatSignedDecimal(displayed_scores[score_row], score_text, 0);
 #endif
-                        {
-                            {
-                                u8 * data =
-                                    reinterpret_cast<u8 *>(score_row * sizeof(core->result_tiles[0])
-                                                           + reinterpret_cast<uptr>(core));
-                                UiTextTileDimensions size(4, 2);
-                                u32 dimensions = size.Pack();
-                                data += offsetof(HarvestSpriteAnimalCareCore, result_tiles[0].tiles);
-                                Clear2DGfxBuffer(dimensions, data, 0);
-                            }
-                            u32 text_color;
-                            if (score_row != 1) {
-                                i32 x = 32 - strlen(score_text) * 8;
-                                u8 * data =
-                                    reinterpret_cast<u8 *>(score_row * sizeof(core->result_tiles[0])
-                                                           + reinterpret_cast<uptr>(core));
-                                text_color = 5;
-                                UiTextTileDimensions size(4, 2);
-                                u32 dimensions = size.Pack();
-                                data += offsetof(HarvestSpriteAnimalCareCore, result_tiles[0].tiles);
-                                DrawStringTo2DGfxBufferExt(dimensions, data, x, 0, score_text, 0,
-                                                           text_color);
-                            } else {
-                                i32 x = 32 - strlen(score_text) * 8;
-                                text_color = 7;
-
-                                UiTextTileDimensions warning_size(4, 2);
-                                DrawStringTo2DGfxBufferExt(warning_size.Pack(),
-                                                           core->result_tiles[1].tiles, x, 0,
-                                                           score_text, 0, text_color);
-                            }
-                            HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                            void const * buffer = core->result_tiles[score_row].tiles;
-                            u32 base = core->tiles.unk_48.GetTileIndex();
-                            u32 tile = score_row * TILES_PER_SCORE_ROW + base;
-                            u32 size_bytes = sizeof(core->result_tiles[score_row].tiles);
-                            {
-                                HardwareDmaQueue * target = queue;
-                                QueueResultTransfer(
-                                    target,
-                                    ResultTileTransfer(buffer, OBJ_VRAM_TILES[tile], size_bytes));
-                            }
+                        core->result_tiles[score_row].Clear();
+                        if (score_row != 1) {
+                            i32 x = 32 - strlen(score_text) * 8;
+                            core->result_tiles[score_row].DrawStringExt(x, 0, score_text, 0, 5);
+                        } else {
+                            i32 x = 32 - strlen(score_text) * 8;
+                            core->result_tiles[1].DrawStringExt(x, 0, score_text, 0, 7);
                         }
+                        HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
+                        void const * buffer = core->result_tiles[score_row].TileData();
+                        u32 tile = score_row * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
+                        // Keep the queue live separately while constructing the transfer.
+                        HardwareDmaQueue * target = queue;
+                        ResultTileTransfer transfer(buffer, OBJ_VRAM_TILES[tile],
+                                                    core->result_tiles[score_row].TileBytes());
+                        QueueResultTransfer(target, transfer);
                     }
                     if (displayed_scores[score_row] == final_scores[score_row])
                         ++score_row;
@@ -1960,52 +1911,22 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 #else
                             FormatSignedDecimal(displayed_scores[i], score_text, 0);
 #endif
-                            {
-                                {
-                                    u8 * data = reinterpret_cast<u8 *>(i * sizeof(core->result_tiles[0])
-                                                                       + reinterpret_cast<uptr>(core));
-                                    UiTextTileDimensions size(4, 2);
-                                    u32 dimensions = size.Pack();
-                                    data +=
-                                        offsetof(HarvestSpriteAnimalCareCore, result_tiles[0].tiles);
-                                    Clear2DGfxBuffer(dimensions, data, 0);
-                                }
-                                u32 text_color;
-                                if (i != 1) {
-                                    i32 x = 32 - strlen(score_text) * 8;
-                                    u8 * data = reinterpret_cast<u8 *>(i * sizeof(core->result_tiles[0])
-                                                                       + reinterpret_cast<uptr>(core));
-                                    text_color = 5;
-                                    UiTextTileDimensions size(4, 2);
-                                    u32 dimensions = size.Pack();
-                                    data +=
-                                        offsetof(HarvestSpriteAnimalCareCore, result_tiles[0].tiles);
-                                    DrawStringTo2DGfxBufferExt(dimensions, data, x, 0, score_text, 0,
-                                                               text_color);
-                                } else {
-                                    i32 x = 32 - strlen(score_text) * 8;
-                                    u32 warning_color = 7;
-                                    // Keep the shared color live in the fast-forward loop.
-                                    text_color = warning_color;
-
-                                    UiTextTileDimensions warning_size(4, 2);
-                                    DrawStringTo2DGfxBufferExt(
-                                        reinterpret_cast<u32 const &>(warning_size),
-                                        core->result_tiles[1].tiles, x, 0, score_text, 0,
-                                        warning_color);
-                                }
-                                HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-                                void const * buffer = core->result_tiles[i].tiles;
-                                u32 base = core->tiles.unk_48.GetTileIndex();
-                                u32 tile = i * TILES_PER_SCORE_ROW + base;
-                                {
-                                    HardwareDmaQueue * target = queue;
-                                    QueueResultTransfer(
-                                        target,
-                                        ResultTileTransfer(buffer, OBJ_VRAM_TILES[tile],
-                                                           sizeof(core->result_tiles[i].tiles)));
-                                }
+                            core->result_tiles[i].Clear();
+                            if (i != 1) {
+                                i32 x = 32 - strlen(score_text) * 8;
+                                core->result_tiles[i].DrawStringExt(x, 0, score_text, 0, 5);
+                            } else {
+                                i32 x = 32 - strlen(score_text) * 8;
+                                core->result_tiles[1].DrawStringExt(x, 0, score_text, 0, 7);
                             }
+                            HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
+                            void const * buffer = core->result_tiles[i].TileData();
+                            u32 tile = i * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
+                            // Keep the queue live separately while constructing the transfer.
+                            HardwareDmaQueue * target = queue;
+                            ResultTileTransfer transfer(buffer, OBJ_VRAM_TILES[tile],
+                                                        core->result_tiles[i].TileBytes());
+                            QueueResultTransfer(target, transfer);
                         }
                     }
                     if (displayed_scores[0] == final_scores[0] && displayed_scores[1] == final_scores[1]
