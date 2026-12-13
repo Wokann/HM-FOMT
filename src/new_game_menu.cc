@@ -375,24 +375,19 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
     if (current_save != nullptr) {
         choices[0] = 0;
         choices[1] = last_save_slot != 0;
-        // Keep the running save and its display settings in separate registers.
-        register GameStateSaveImage const * image asm("r0") = current_save;
-        asm ("" : "+l"(image));
-        GameDisplayOptions const * settings = &image->display_options;
-        asm("" : : "l"(settings));
-        ApplyDisplayOptions(this, *settings);
+        // Keep the settings address live through the first option test.
+        asm ("" : : "l"(&current_save->display_options));
+        ApplyDisplayOptions(this, current_save->display_options);
     } else {
         active_row = 1;
         choices[0] = 1;
         choices[1] = last_save_slot != 0;
-        // Form the indexed byte address first, then project the save-options member.
-        register u32 offset asm("r0") = choices[1] * sizeof(GameDisplayOptions);
-        asm("" : "+l"(offset));
-        register uptr object asm("r4") = offset + reinterpret_cast<uptr>(this);
-        asm("" : : "l"(object));
-        GameDisplayOptions const & display = *reinterpret_cast<GameDisplayOptions const *>(
-            object + offsetof(NewGameMenuCore, saved_display_options));
-        ApplyDisplayOptions(this, display);
+        u32 const slot = choices[1];
+        // Add the slot stride before the fixed offset of saved_display_options.
+        register u32 const offset asm("r0") = slot * sizeof(GameDisplayOptions);
+        register uptr const indexed_base asm("r4") = offset + reinterpret_cast<uptr>(this);
+        asm ("" : : "l"(indexed_base));
+        ApplyDisplayOptions(this, saved_display_options[slot]);
     }
 }
 
@@ -588,12 +583,10 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
 
                     u32 slot = core->choices[1];
                     // Form the slot stride before adding the saved options offset.
-                    register u32 offset asm("r0") = slot * sizeof(GameDisplayOptions);
-                    asm("" : "+l"(offset));
-                    register uptr object asm("r4") = offset + reinterpret_cast<uptr>(core);
-                    asm("" : : "l"(object));
+                    register u32 const offset asm("r0") = slot * sizeof(GameDisplayOptions);
+                    register uptr const indexed_base asm("r4") = offset + reinterpret_cast<uptr>(core);
                     GameDisplayOptions const * options = reinterpret_cast<GameDisplayOptions const *>(
-                        object + offsetof(NewGameMenuCore, saved_display_options));
+                        indexed_base + offsetof(NewGameMenuCore, saved_display_options));
                     u8 const * flags = reinterpret_cast<u8 const *>(options);
                     {
                         // The control choice reads the packed word, while the other choices read its low byte.

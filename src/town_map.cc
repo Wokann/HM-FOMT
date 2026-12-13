@@ -574,7 +574,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     u32 cursor_count = cursor_archive->group_descriptor_count;
     u16 * marker_ids;
     char * label;
-    IndexedResourceResult * returned;
+    void * returned;
     IndexedResourceResult * snapshot;
     IndexedResourceResult * entries;
     IndexedResourceArchive * marker_archive;
@@ -582,7 +582,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     label = &core->farm_label[0];
     marker_archive = &core->marker_archive;
     marker_ids = state.cursor.marker_ids;
-    returned = reinterpret_cast<IndexedResourceResult *>(state.returned_entries);
+    returned = state.returned_entries;
     snapshot = reinterpret_cast<IndexedResourceResult *>(state.resolved_entries);
 
     // Re-form each address from its stack slot for the original Thumb calls.
@@ -606,13 +606,12 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         u16 const * id = marker_ids + marker;
         new (InPlace, returned) IndexedResourceResult(
             marker_archive->IndexedResourceArchive::Resolve(*id));
-        new (InPlace, state.resolved_entries) IndexedResourceResult(
+        IndexedResourceResult * resolved = new (InPlace, state.resolved_entries) IndexedResourceResult(
             reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
         u32 entry = 0;
         u32 count;
         {
-            IndexedResourceEntry * data =
-                reinterpret_cast<IndexedResourceResult &>(state.resolved_entries).entries;
+            IndexedResourceEntry * data = resolved->entries;
             u32 present = 0;
             if (data != nullptr)
                 present = snapshot->entry_count;
@@ -621,12 +620,9 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         // Retain the bounds value across the outer counter increment.
         marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
         while (entry < count) {
-            u16 group_id = ({
-                // The Thumb group lookup forms this byte offset in r0.
-                register u32 offset asm("r0") = entry * sizeof(IndexedResourceEntry);
-                reinterpret_cast<IndexedResourceEntry *>(reinterpret_cast<u8 *>(entries->entries)
-                    + offset)->group_index;
-            });
+            // Keep the entry address in r1 for the group index load.
+            register IndexedResourceEntry const * record asm("r1") = &entries->entries[entry];
+            u16 const group_id = record->group_index;
             u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry);
             new (InPlace, state.marker_group + output) IndexedResourceGroupResult(
                 marker_archive->IndexedResourceArchive::GetGroupData(group_id));
