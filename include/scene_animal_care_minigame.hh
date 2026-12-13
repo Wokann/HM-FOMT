@@ -179,8 +179,6 @@ struct AnimalCareSpritePosition {
 
 extern u32 const gAnimalCareInitialSpriteXPositions[5];
 extern AnimalCareSpritePosition const gAnimalCareInitialFeedPositions[5];
-extern u32 const gUnk_080B0BB8FirstValues[5];
-extern u32 const gUnk_080B0BB8SecondValues[5];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Yes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_No[];

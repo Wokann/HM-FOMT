@@ -712,13 +712,8 @@ void HarvestSpriteAnimalCareCore::ResetState()
 extern "C" u16 GetAnimalCareInstructionPortrait(HarvestSpriteAnimalCareCore const *);
 extern "C" void UpdateAnimalCareFeedSlotIndex(HarvestSpriteAnimalCareCore *);
 
-// Preserve the zero register used for the idle state across the slot lookup.
-static inline u32 MoveTutorialFeedCursor(u8 * cursor, u32 next)
-{
-    u32 zero = (reinterpret_cast<uptr>(cursor) >> 16) >> 16;
-    *cursor = next;
-    return zero;
-}
+extern i32 const gAnimalCareTutorialHungerDelays[5];
+extern i32 const gAnimalCareTutorialFeedingOrder[5];
 
 void HarvestSpriteAnimalCareCore::RunInstructions()
 {
@@ -751,8 +746,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
     i32 all_outside = 0;
     i32 feeding_pause = 0;
-    memcpy(hunger_delays, gUnk_080B0BB8FirstValues, sizeof(hunger_delays));
-    memcpy(feeding_order, gUnk_080B0BB8SecondValues, sizeof(feeding_order));
+    memcpy(hunger_delays, gAnimalCareTutorialHungerDelays, sizeof(hunger_delays));
+    memcpy(feeding_order, gAnimalCareTutorialFeedingOrder, sizeof(feeding_order));
     i32 order_index = 0;
     i32 feeding_shown = 0;
     i32 show_missed_feeds = 0;
@@ -1126,38 +1121,34 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         animation_dirty = 1;
                     }
                 } else {
-                    i32 action = selection_index;
-                    switch (action) {
+                    switch (selection_index) {
                     case 0:
                         break;
-                    case 1: {
-                        u32 idle = MoveTutorialFeedCursor(&feed_cursor_x, feed_cursor_x - 2);
+                    case 1:
+                        feed_cursor_x -= 2;
                         UpdateAnimalCareFeedSlotIndex(this);
                         if (feed_slot_index == 0) {
                             selection_index = 3;
-                            animation_dirty = action;
-                            feed_states[0] = static_cast<AnimalCareFeedState>(idle);
-                            fed[0] = action;
+                            animation_dirty = 1;
+                            feed_states[0] = ANIMAL_CARE_FEED_IDLE;
+                            fed[0] = 1;
                             music_player_2.Start(AUDIO_SFX_THROW_ITEM);
                         } else if (feed_slot_index == 2) {
-                            selection_index = idle;
-                            animation_dirty = action;
+                            selection_index = 0;
+                            animation_dirty = 1;
                         }
                         break;
-                    }
-                    case 2: {
-                        u32 idle = MoveTutorialFeedCursor(&feed_cursor_x, feed_cursor_x + 2);
+                    case 2:
+                        feed_cursor_x += 2;
                         UpdateAnimalCareFeedSlotIndex(this);
                         if (feed_slot_index != 0 && feed_slot_index != 5) {
                             selection_index = 3;
                             animation_dirty = 1;
-                            i32 target = feed_slot_index;
-                            feed_states[target] = static_cast<AnimalCareFeedState>(idle);
-                            fed[target] = 1;
+                            feed_states[feed_slot_index] = ANIMAL_CARE_FEED_IDLE;
+                            fed[feed_slot_index] = 1;
                             music_player_2.Start(AUDIO_SFX_THROW_ITEM);
                         }
                         break;
-                    }
                     case 3:
                         if (++feeding_pause > 30) {
                             if (feed_slot_index != 4)
@@ -1191,24 +1182,19 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     wait_frames[3] = 210;
                     wait_frames[4] = 60;
                     feed_slot_index = 4;
-                    {
-                        u8 * next = &feed_cursor_x;
-                        i32 idle = 0;
-                        u8 x = 0xA8;
-                        *next = x;
-                        selection_index = idle;
-                    }
+                    feed_cursor_x = 168;
+                    selection_index = 0;
                     animation_dirty = 1;
                     feeding_pause = 0;
-                    {
-                        // The signed comparison includes the first byte. The folded zero keeps
-                        // the end address separate from the loop cursor in Thumb code.
-                        i32 start = reinterpret_cast<i32>(fed);
-                        i32 address = start + 4 + ((reinterpret_cast<uptr>(this) >> 16) >> 16);
-                        do
-                            *reinterpret_cast<u8 *>(address) = 0;
-                        while (--address >= start);
-                    }
+
+                    // Keep the cursor separate from the lower bound before advancing to the last flag.
+                    iptr const first = reinterpret_cast<iptr>(fed);
+                    iptr address = first;
+                    asm("" : "+l"(address));
+                    address += ARRAY_COUNT(fed) - 1;
+                    do
+                        *reinterpret_cast<u8 *>(address) = 0;
+                    while (--address >= first);
                 }
                 for (slot = 0; slot < 5; ++slot) {
                     switch (chicken_phases[slot]) {
@@ -1267,10 +1253,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                 }
 
-                // Keep the action field in memory until the second demonstration starts its move.
-                asm("" : : "m"(selection_index));
-                i32 action = selection_index;
-                switch (action) {
+                switch (selection_index) {
                 case 0: {
                     i32 target = feeding_order[order_index];
                     if (static_cast<i32>(chicken_phases[target]) > ANIMAL_CARE_CHICKEN_WAITING) {
@@ -1282,24 +1265,22 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                     break;
                 }
-                case 1: {
-                    u32 idle = MoveTutorialFeedCursor(&feed_cursor_x, feed_cursor_x - 2);
+                case 1:
+                    feed_cursor_x -= 2;
                     UpdateAnimalCareFeedSlotIndex(this);
                     if (feed_slot_index == feeding_order[order_index]) {
-                        selection_index = idle;
-                        animation_dirty = action;
-                    }
-                    break;
-                }
-                case 2: {
-                    u32 idle = MoveTutorialFeedCursor(&feed_cursor_x, feed_cursor_x + 2);
-                    UpdateAnimalCareFeedSlotIndex(this);
-                    if (feed_slot_index == feeding_order[order_index]) {
-                        selection_index = idle;
+                        selection_index = 0;
                         animation_dirty = 1;
                     }
                     break;
-                }
+                case 2:
+                    feed_cursor_x += 2;
+                    UpdateAnimalCareFeedSlotIndex(this);
+                    if (feed_slot_index == feeding_order[order_index]) {
+                        selection_index = 0;
+                        animation_dirty = 1;
+                    }
+                    break;
                 case 3:
                     if (++feeding_pause == 30) {
                         feeding_pause = 0;
@@ -2350,10 +2331,11 @@ HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
-u32 const gUnk_080B0BB8FirstValues[5] = {
-    0x3C, 0x1E, 0x3C, 0x1E, 0x3C,
+i32 const gAnimalCareTutorialHungerDelays[5] = {
+    60, 30, 60, 30, 60,
 };
-u32 const gUnk_080B0BB8SecondValues[5] = {
+
+i32 const gAnimalCareTutorialFeedingOrder[5] = {
     4, 0, 2, 1, 3,
 };
 
