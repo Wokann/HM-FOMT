@@ -1421,23 +1421,14 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         // Form the stack-buffer arguments before loading the text symbols.
         char * const prefix_buffer = prefix_copy;
         char const * prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
-        asm("" : : "l"(prefix));
         memcpy(prefix_buffer, prefix, PrefixBytes);
         char const * const suffix = gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix;
         memcpy(suffix_copy, suffix, SuffixBytes);
-        // Both copies start on word boundaries. Keep the first pair in r2/r3
-        // so the later field offsets use the original scratch registers.
+        // The original writes the word-aligned prefix twice before appending the score.
         typedef char AlignedChar ALIGN(4);
         AlignedChar * const text = message;
         AlignedChar const * const control = prefix;
-        AlignedChar * out = text;
-        AlignedChar const * in = control;
-        asm volatile("ldmia %1!, {r2, r3}\n"
-            "stmia %0!, {r2, r3}"
-            : "+l"(out), "+l"(in) : : "r2", "r3", "memory");
-#if defined(REGION_JP)
-        memcpy(out, in, PrefixBytes - 2 * sizeof(u32));
-#endif
+        memcpy(text, control, PrefixBytes);
         memcpy(text, control, PrefixBytes);
         strcat(message, digits);
         strcat(message, suffix);
@@ -1450,6 +1441,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
 
     char const * score_prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
     char * building_message = message;
+    // Keep the message pointer separate from the later display flag address.
     asm("" : "+l"(building_message));
     // Write the command prefix twice, reusing its word and tail.
     typedef char AlignedChar ALIGN(4);
@@ -1467,19 +1459,9 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
 #endif
 
-#if defined(REGION_JP) || defined(REGION_DE)
-    // Keep the frame counter zero separate from the cell reset value.
-    register i32 first_tick asm("r3") = 0;
-    asm("" : "+l"(first_tick));
-    i32 elapsed_frames = first_tick;
-#elif defined(REGION_US) || defined(REGION_EU)
     i32 elapsed_frames = 0;
-#endif
     u16 * flags = &display_flags;
     i32 clear = 0;
-#if defined(REGION_JP) || defined(REGION_DE)
-    asm("" : "+l"(clear));
-#endif
     WateringMinigameCellAnimationState * cell = core->cell_animations;
     for (i32 index = ARRAY_COUNT(core->cell_animations) - 1; index >= 0; --index)
     {
@@ -1487,6 +1469,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         cell->sparkling = clear;
         ++cell;
     }
+
     i32 pending_score = 1;
     {
         u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
@@ -1494,15 +1477,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
             DisplayFlags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
                          | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
         };
-#if defined(REGION_JP) || defined(REGION_DE)
-        // Expand the mask in r3 and keep the halfword value in r1 for both stores.
-        register u32 mask asm("r3") = DisplayFlags;
-        asm("" : : "l"(mask));
-        register u16 value asm("r1") = mask;
-        asm("" : : "l"(value));
-#elif defined(REGION_US) || defined(REGION_EU)
         u16 const value = DisplayFlags;
-#endif
         *flags = value;
         *shadow = value;
     }
@@ -1519,121 +1494,51 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         window->Update(&hardware->input, sprites, display, commands, interrupts, music);
     }
 
-#if defined(REGION_JP) || defined(REGION_DE)
-    u32 phase;
-    // The first frame and subsequent frames share the draw and phase check.
-    goto draw_frame;
-    do
-    {
-        {
-            UpdateHardwareFrame(core);
-            GameSceneTalkWindowOwner * owner = &core->ui_state;
-            i32 previous_state = owner->Get()->GetState();
-            {
-                UiStateOwner * window = owner->Get();
-                HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
-                HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
-                HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
-                HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
-                HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
-                HardwareMusicPlayerSlot * music = &core->music_player_1;
-                u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
-                switch (next_state)
-                {
-                case 0:
-                {
-                    register i32 score_pending asm("r3") = pending_score;
-                    asm("" : "+l"(score_pending));
-                    if (score_pending == 0)
-                        core->phase = WATERING_DEMONSTRATION;
-                    else
-                        OpenUiWindow(core->ui_state.Get());
-                    break;
-                }
-                case 3:
-                    if (previous_state == 1)
-                    {
-                        // Retain the same owner slot across both calls using the native scratch register.
-                        register u32 owner_offset asm("r3") = offsetof(HarvestSpriteWateringCore, ui_state);
-                        asm ("" : : "l"(&core->ui_state), "l"(owner_offset));
-                        SetUiWindowText(core->ui_state.Get(), message);
-                        core->ui_state->DisableResume();
-                        pending_score = 0;
-                    }
-                    // Fall through to the window timeout.
-                case 1:
-                case 2:
-                case 4:
-                case 5:
-                case 6:
-                {
-                    if (++elapsed_frames > 120)
-                    {
-                        core->ui_state->EnableResume();
-                        CloseUiWindow(core->ui_state.Get());
-                    }
-                    break;
-                }
-                }
-            }
-        }
-draw_frame:
-        DrawWateringMinigameFrame(core);
-        {
-            // Preserve the scratch register used for the phase field load.
-            register u32 phase_offset asm("r3") = offsetof(HarvestSpriteWateringCore, phase);
-            asm ("" : : "l"(&core->phase), "l"(phase_offset));
-            phase = core->phase;
-        }
-    } while (phase == WATERING_TARGET_SCORE);
-#elif defined(REGION_US) || defined(REGION_EU)
     DrawWateringMinigameFrame(core);
-
-    if (core->phase == WATERING_TARGET_SCORE) do
+    while (core->phase == WATERING_TARGET_SCORE)
     {
         UpdateHardwareFrame(core);
+
         i32 previous_state = core->ui_state->GetState();
+        UiStateOwner * window = core->ui_state.Get();
+        HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
+        HardwareMusicPlayerSlot * music = &core->music_player_1;
+        u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
+        switch (next_state)
         {
-            UiStateOwner * window = core->ui_state.Get();
-            HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
-            HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
-            HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
-            HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
-            HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
-            HardwareMusicPlayerSlot * music = &core->music_player_1;
-            u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
-            switch (next_state)
+        case 0:
+            if (pending_score == 0)
+                core->phase = WATERING_DEMONSTRATION;
+            else
+                OpenUiWindow(core->ui_state.Get());
+            break;
+        case 3:
+            if (previous_state == 1)
             {
-            case 0:
-                if (pending_score == 0)
-                    core->phase = WATERING_DEMONSTRATION;
-                else
-                    OpenUiWindow(core->ui_state.Get());
-                break;
-            case 3:
-                if (previous_state == 1)
-                {
-                    SetUiWindowText(core->ui_state.Get(), message);
-                    core->ui_state->DisableResume();
-                    pending_score = 0;
-                }
-                // Fall through to the window timeout.
-            case 1:
-            case 2:
-            case 4:
-            case 5:
-            case 6:
-                if (++elapsed_frames > 120)
-                {
-                    core->ui_state->EnableResume();
-                    CloseUiWindow(core->ui_state.Get());
-                }
-                break;
+                SetUiWindowText(core->ui_state.Get(), message);
+                core->ui_state->DisableResume();
+                pending_score = 0;
             }
+            // Fall through to the window timeout.
+        case 1:
+        case 2:
+        case 4:
+        case 5:
+        case 6:
+            if (++elapsed_frames > 120)
+            {
+                core->ui_state->EnableResume();
+                CloseUiWindow(core->ui_state.Get());
+            }
+            break;
         }
+
         DrawWateringMinigameFrame(core);
-    } while (core->phase == WATERING_TARGET_SCORE);
-#endif
+    }
 }
 
 extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * core)
