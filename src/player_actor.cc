@@ -3505,99 +3505,72 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
         }
     }
 
-    u8 dx;
-    // The single scope retains the horizontal step in the original register.
-    do {
-        dx = 0;
-    } while (0);
-    u8 dy = 0;
+    i8 dx = 0;
+    i8 dy = 0;
     u8 direction = player->facing;
     if (player->condition_action || (pressed & (A_BUTTON | B_BUTTON))) {
         player->action_state = 0x23;
-    } else if (({
-        HardwareKeySnapshot captured;
-        captured.value = frame.held.value;
-        ({
-            u32 vertical = captured.buttons.up | captured.buttons.down;
-            u32 left_or_vertical = captured.buttons.left | vertical;
-            u32 dpad = captured.buttons.right | left_or_vertical;
-            captured.buttons.r | dpad;
-        });
-    })) {
-        HardwareKeySnapshot * held = &frame.held;
-        // Keep the selected facing in the same register across the movement switch.
-        if (held->buttons.left)
-            do {
+    } else {
+        HardwareKeySnapshot const captured = frame.held;
+        u32 const vertical = captured.buttons.up | captured.buttons.down;
+        u32 const left_or_vertical = captured.buttons.left | vertical;
+        u32 const dpad = captured.buttons.right | left_or_vertical;
+        if (captured.buttons.r | dpad) {
+            HardwareKeySnapshot * held = &frame.held;
+            if (held->buttons.left)
                 direction = FACING_LEFT;
-            } while (0);
-        else if (held->buttons.right)
-            do {
+            else if (held->buttons.right)
                 direction = FACING_RIGHT;
-            } while (0);
-        else if (held->buttons.up)
-            do {
+            else if (held->buttons.up)
                 direction = FACING_UP;
-            } while (0);
-        else if (held->buttons.down)
-            do {
+            else if (held->buttons.down)
                 direction = FACING_DOWN;
+
+            // Keep the facing in its Thumb register through the movement switch.
+            do {
+                switch (direction) {
+                case FACING_LEFT:
+                    dx = -2;
+                    break;
+                case FACING_RIGHT:
+                    dx = 2;
+                    break;
+                case FACING_UP:
+                    dy = -2;
+                    break;
+                case FACING_DOWN:
+                    dy = 2;
+                    break;
+                }
             } while (0);
 
-        switch (direction) {
-        case FACING_LEFT:
-            // Keep the horizontal step in the same register in both directions.
-            do {
-                dx = static_cast<u8>(-2);
-            } while (0);
-            break;
-        case FACING_RIGHT:
-            // Keep the horizontal step in the same register in both directions.
-            do {
-                dx = 2;
-            } while (0);
-            break;
-        case FACING_UP:
-            dy = static_cast<u8>(-2);
-            break;
-        case FACING_DOWN:
-            dy = 2;
-            break;
+            // Keep the held R button and both speeds in their original Thumb registers.
+            THUMB_REGISTER_SCOPE(3, {
+                u32 const control_scheme = player->save_image->display_options.control_scheme;
+                if (control_scheme == 0) {
+                    if (!held->buttons.r) {
+                        player->movement_mode = 1;
+                    } else {
+                        player->movement_mode = 2;
+                        dx *= 2;
+                        dy *= 2;
+                    }
+                } else if (!held->buttons.r) {
+                    player->movement_mode = 2;
+                    // Keep both R-button tests ahead of the shared speed calculation.
+                    do {
+                        dx *= 2;
+                    } while (0);
+                    dy *= 2;
+                } else {
+                    player->movement_mode = 1;
+                }
+            });
         }
-
-        // Keep the pressed shoulder and speed values in the original Thumb registers.
-        THUMB_REGISTER_SCOPE(3, {
-            u32 const control_scheme = player->save_image->display_options.control_scheme;
-            if (control_scheme == 0) {
-                if ((held->bytes[1] & (R_BUTTON >> 8)) == 0) {
-                    player->movement_mode = 1;
-                } else {
-                    player->movement_mode = 2;
-                    // Preserve the horizontal step across the scale operation.
-                    do {
-                        dx *= 2;
-                    } while (0);
-                    dy *= 2;
-                }
-            } else {
-                if ((held->bytes[1] & (R_BUTTON >> 8)) == 0) {
-                    player->movement_mode = 2;
-                    // Preserve the horizontal step across the scale operation.
-                    do {
-                        dx *= 2;
-                    } while (0);
-                    dy *= 2;
-                } else {
-                    player->movement_mode = 1;
-                }
-            }
-        });
     }
 
-    // Preserve the original register when writing the horizontal speed.
-    do {
-        player->x_speed_q16 = static_cast<i8>(dx) * 0x10000;
-    } while (0);
-    player->y_speed_q16 = static_cast<i8>(dy) * 0x10000;
+    player->x_speed_q16 = dx * 0x10000;
+    player->y_speed_q16 = dy * 0x10000;
     if (player->facing != direction)
         player->SetAnimFacing(direction);
 
@@ -4561,94 +4534,75 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
     } else if (pressed.bytes[1] & (L_BUTTON >> 8)) {
         player->action_state = 3;
         *idle_frames = 0;
-    } else if (({
-        u32 vertical = held.buttons.up | held.buttons.down;
-        u32 left_or_vertical = held.buttons.left | vertical;
-        u32 dpad = held.buttons.right | left_or_vertical;
-        held.buttons.r | dpad;
-    })) {
-        u8 direction = player->facing;
-        u8 previous_direction = direction;
-        if (held.bytes[0] & DPAD_LEFT)
-            direction = FACING_LEFT;
-        else if (held.bytes[0] & DPAD_RIGHT)
-            direction = FACING_RIGHT;
-        else if (held.bytes[0] & DPAD_UP)
-            direction = FACING_UP;
-        else if (held.bytes[0] & DPAD_DOWN)
-            direction = FACING_DOWN;
+    } else {
+        u32 const vertical = held.buttons.up | held.buttons.down;
+        u32 const left_or_vertical = held.buttons.left | vertical;
+        u32 const dpad = held.buttons.right | left_or_vertical;
+        if (held.buttons.r | dpad) {
+            u8 direction = player->facing;
+            u8 previous_direction = direction;
+            if (held.buttons.left)
+                direction = FACING_LEFT;
+            else if (held.buttons.right)
+                direction = FACING_RIGHT;
+            else if (held.buttons.up)
+                direction = FACING_UP;
+            else if (held.buttons.down)
+                direction = FACING_DOWN;
 
-        if (direction != previous_direction) {
-            player->animal_push_timeout = 0;
-            for (u32 entity_id = ENTITY_FARM_DOG; entity_id <= ENTITY_BARN_ANIMAL_SLOT_16; entity_id++) {
-                AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(entity_id));
-                if (animal)
-                    animal->vfunc_40();
+            if (direction != previous_direction) {
+                player->animal_push_timeout = 0;
+                for (u32 entity_id = ENTITY_FARM_DOG; entity_id <= ENTITY_BARN_ANIMAL_SLOT_16; entity_id++) {
+                    AnimalActor * animal = static_cast<AnimalActor *>(GetGameWorld(*player)->GetEntity(entity_id));
+                    if (animal)
+                        animal->vfunc_40();
+                }
             }
+            if (player->facing != direction)
+                player->SetAnimFacing(direction);
+
+            i8 horizontal_step;
+            i8 vertical_step;
+            switch (player->facing) {
+            default:
+            case FACING_LEFT:
+                horizontal_step = -1;
+                vertical_step = 0;
+                break;
+            case FACING_RIGHT:
+                horizontal_step = 1;
+                vertical_step = 0;
+                break;
+            case FACING_UP:
+                horizontal_step = 0;
+                vertical_step = -1;
+                break;
+            case FACING_DOWN:
+                horizontal_step = 0;
+                vertical_step = 1;
+                break;
+            }
+
+            u32 const control_scheme = player->save_image->display_options.control_scheme;
+            if (control_scheme == 0) {
+                if (!held.buttons.r) {
+                    player->movement_mode = 1;
+                } else {
+                    player->movement_mode = 2;
+                    horizontal_step *= 2;
+                    vertical_step *= 2;
+                }
+            } else if (!held.buttons.r) {
+                player->movement_mode = 2;
+                horizontal_step *= 2;
+                vertical_step *= 2;
+            } else {
+                player->movement_mode = 1;
+            }
+
+            player->x_speed_q16 = horizontal_step * 0x10000;
+            player->y_speed_q16 = vertical_step * 0x10000;
         }
-        if (player->facing != direction)
-            player->SetAnimFacing(direction);
-
-        u8 horizontal_step;
-        u8 vertical_step;
-        // Keep the horizontal step in the original Thumb register in each case.
-        switch (player->facing) {
-        default:
-        case FACING_LEFT:
-            THUMB_REGISTER_SCOPE(2, horizontal_step = static_cast<u8>(-1));
-            vertical_step = 0;
-            break;
-        case FACING_RIGHT:
-            THUMB_REGISTER_SCOPE(2, horizontal_step = 1);
-            vertical_step = 0;
-            break;
-        case FACING_UP:
-            THUMB_REGISTER_SCOPE(2, horizontal_step = 0);
-            vertical_step = static_cast<u8>(-1);
-            break;
-        case FACING_DOWN:
-            THUMB_REGISTER_SCOPE(2, horizontal_step = 0);
-            vertical_step = 1;
-            break;
-        }
-
-        u8 walk_mode;
-        u8 shoulder_byte;
-        u32 const control_scheme = player->save_image->display_options.control_scheme;
-        if (control_scheme == 0) {
-            shoulder_byte = held.bytes[1];
-            // The zero term keeps the shoulder mask in the original Thumb register.
-            walk_mode = (R_BUTTON >> 8) + (static_cast<u32>(shoulder_byte) >> 16);
-            if (!(walk_mode & shoulder_byte))
-                goto walk;
-            goto run;
-        } else {
-            // This condition folds to zero after register weighting.
-            if (static_cast<u32>(static_cast<u16>(reinterpret_cast<uptr>(player))) >> 16)
-                player->movement_mode = horizontal_step;
-            shoulder_byte = held.bytes[1];
-            // Keep the shoulder mask in the same register in this branch.
-            walk_mode = (R_BUTTON >> 8) + (static_cast<u32>(shoulder_byte) >> 16);
-            if (walk_mode & shoulder_byte)
-                goto walk;
-        }
-
-    run:
-        {
-            player->movement_mode = 2;
-            // Keep the doubled horizontal step in the original Thumb register.
-            THUMB_REGISTER_SCOPE(2, horizontal_step *= 2);
-            vertical_step *= 2;
-        }
-        goto set_speed;
-
-    walk:
-        // Keep the walk mode in the mask register through the common writeback.
-        player->movement_mode = walk_mode + (static_cast<u32>(shoulder_byte) >> 16);
-
-    set_speed:
-        player->x_speed_q16 = static_cast<i8>(horizontal_step) * 0x10000;
-        player->y_speed_q16 = static_cast<i8>(vertical_step) * 0x10000;
     }
 
     memcpy(footstep_intervals, gPlayerFootstepIntervalsByMovementMode, 3);
@@ -4669,9 +4623,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         }
     }
 
-    i32 advance_pedometer = 0;
-    if (player->animation_countdown == 0)
-        advance_pedometer = 1;
+    bool const advance_pedometer = (player->animation_countdown == 0);
     if (advance_pedometer) {
         if (player->movement_mode == 1) {
             UpdatePlayerPedometer(*player);
