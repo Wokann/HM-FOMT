@@ -1,5 +1,7 @@
 #include "fishing.hh"
 
+#include <stddef.h>
+
 #include FOMT_TEXT_INCLUDE(fishing.cc)
 
 u32 const gFishingCatchArticleIds[] = {
@@ -487,29 +489,30 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
 
         i32 index = first;
         if (index < last + 1) {
+            // Each season starts at its own field in the first record.
+            i8 const * const table = reinterpret_cast<i8 const *>(&gFishingCatchConfigurations);
             u8 season = save->clock.calendar.date.GetSeason();
             for (; index < last + 1; ++index) {
-                // Advance by one full record from each season field, keeping four distinct table bases.
                 switch (season) {
                 case SEASON_SPRING:
-                    requirements = reinterpret_cast<i8 const *>(&gFishingCatchConfigurations)
-                        + offsetof(FishingCatchConfiguration, rod_level_by_season)
-                        + SEASON_SPRING * FISHING_AREA_COUNT + index * sizeof(FishingCatchConfiguration);
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_SPRING])
+                        + index * sizeof(FishingCatchConfiguration);
                     break;
                 case SEASON_SUMMER:
-                    requirements = reinterpret_cast<i8 const *>(&gFishingCatchConfigurations)
-                        + offsetof(FishingCatchConfiguration, rod_level_by_season)
-                        + SEASON_SUMMER * FISHING_AREA_COUNT + index * sizeof(FishingCatchConfiguration);
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_SUMMER])
+                        + index * sizeof(FishingCatchConfiguration);
                     break;
                 case SEASON_FALL:
-                    requirements = reinterpret_cast<i8 const *>(&gFishingCatchConfigurations)
-                        + offsetof(FishingCatchConfiguration, rod_level_by_season)
-                        + SEASON_FALL * FISHING_AREA_COUNT + index * sizeof(FishingCatchConfiguration);
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_FALL])
+                        + index * sizeof(FishingCatchConfiguration);
                     break;
                 case SEASON_WINTER:
-                    requirements = reinterpret_cast<i8 const *>(&gFishingCatchConfigurations)
-                        + offsetof(FishingCatchConfiguration, rod_level_by_season)
-                        + SEASON_WINTER * FISHING_AREA_COUNT + index * sizeof(FishingCatchConfiguration);
+                    requirements = table
+                        + offsetof(FishingCatchConfiguration, rod_level_by_season[SEASON_WINTER])
+                        + index * sizeof(FishingCatchConfiguration);
                     break;
                 }
 
@@ -596,9 +599,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
                 if (save->fishing_records.GetCatchCount(FISHING_RECORD_MONKFISH) != 0) {
                     selected = -1;
                 } else {
-                    // Read only the clock byte containing the five hour bits.
-                    u8 hour = static_cast<u32>(*reinterpret_cast<u8 const *>(
-                        &save->clock.calendar.time)) << 27 >> 27;
+                    u8 const hour = save->clock.calendar.time.clock_hour;
                     if (static_cast<u8>(hour - 8) <= 11)
                         selected = -1;
                 }
