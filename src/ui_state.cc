@@ -229,9 +229,9 @@ struct UiDisplayHalfword {
     })
 
 static inline UiDmaTransferQueue * SetUiTransfer(UiDmaTransferQueue * queue,
-    DmaTransferDescriptor * transfer, void const * source, u32 destination, u32 bytes)
+    DmaTransferDescriptor * transfer, void const * source, void * destination, u32 bytes)
 {
-    transfer->SetCopy(source, reinterpret_cast<void *>(destination), bytes);
+    transfer->SetCopy(source, destination, bytes);
     return queue;
 }
 
@@ -274,7 +274,7 @@ static inline i32 ReadUiPhase(UiTextStream const & text)
 
 static inline bool HasUiHandle(u32 handle)
 {
-    return static_cast<i32>((0u - handle) | handle) < 0;
+    return handle != 0;
 }
 static inline bool HasUiTileAllocation(ObjTileCollectionEntry const * entry)
 {
@@ -305,7 +305,8 @@ enum
     UI_PORTRAIT_TILE_BYTES = 96 * TILE_SIZE_4BPP,
     UI_NAMEPLATE_FIRST_TILE = 96,
     UI_HEART_FIRST_TILE = 120,
-    UI_PANEL_TILE_BYTES = 8 * TILE_SIZE_4BPP,
+    UI_PANEL_TILE_COUNT = 8,
+    UI_PANEL_TILE_BYTES = UI_PANEL_TILE_COUNT * TILE_SIZE_4BPP,
 };
 
 i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState * sprites,
@@ -418,7 +419,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             if (update.flags.group_changed) {
                 void const * pixels = frame.tiles.GetData();
                 u32 tile = background_state.GetTileIndex();
-                APPEND_UI_TILE_DMA(pixels, OBJ_VRAM0 + tile * TILE_SIZE_4BPP, frame.tiles.GetByteCount());
+                APPEND_UI_TILE_DMA(pixels, OBJ_VRAM_TILES[tile], frame.tiles.GetByteCount());
             }
 
             UiSpriteAttributes cursor;
@@ -566,8 +567,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         if (bytes > UI_PANEL_TILE_BYTES)
                             bytes = UI_PANEL_TILE_BYTES;
                         u32 tile = choice_state.GetTileIndex();
-                        APPEND_UI_TILE_DMA(pixels, OBJ_VRAM0 + UI_HEART_FIRST_TILE * TILE_SIZE_4BPP
-                            + tile * TILE_SIZE_4BPP, bytes);
+                        APPEND_UI_TILE_DMA(pixels, OBJ_VRAM_TILES[UI_HEART_FIRST_TILE + tile], bytes);
 
                         IndexedResourcePaletteRange const * palettes = &frame.palettes;
                         void const * colors = palettes->data;
@@ -575,7 +575,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         if (bytes > PLTT_SIZE_4BPP)
                             bytes = PLTT_SIZE_4BPP;
                         i32 bank = heart_indicator_palette.GetIndex();
-                        APPEND_UI_PALETTE_DMA(colors, OBJ_PLTT + bank * PLTT_SIZE_4BPP, bytes);
+                        APPEND_UI_PALETTE_DMA(colors, OBJ_PLTT_BANKS[bank], bytes);
                     }
                     IndexedResourceSpriteParameters placement;
                     placement.x = 52;
@@ -594,7 +594,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     if (bytes > UI_PORTRAIT_TILE_BYTES)
                         bytes = UI_PORTRAIT_TILE_BYTES;
                     u32 tile = choice_state.GetTileIndex();
-                    APPEND_UI_TILE_DMA(pixels, OBJ_VRAM0 + tile * TILE_SIZE_4BPP, bytes);
+                    APPEND_UI_TILE_DMA(pixels, OBJ_VRAM_TILES[tile], bytes);
 
                     IndexedResourcePaletteRange const * palettes = &frame.palettes;
                     void const * colors = palettes->data;
@@ -602,7 +602,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     if (bytes > PLTT_SIZE_4BPP)
                         bytes = PLTT_SIZE_4BPP;
                     i32 bank = portrait_palette.GetIndex();
-                    APPEND_UI_PALETTE_DMA(colors, OBJ_PLTT + bank * PLTT_SIZE_4BPP, bytes);
+                    APPEND_UI_PALETTE_DMA(colors, OBJ_PLTT_BANKS[bank], bytes);
                     portrait_flags.changed = false;
                 }
                 IndexedResourceSpriteParameters placement;
@@ -625,7 +625,8 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     u32 tile = choice_state.GetTileIndex();
                     u32 index = 0;
                     UiDmaTransferQueue * transfer_queue = &records;
-                    u32 destination = OBJ_VRAM0 + UI_NAMEPLATE_FIRST_TILE * TILE_SIZE_4BPP + tile * TILE_SIZE_4BPP;
+                    u32 (*destination)[TILE_SIZE_4BPP / sizeof(u32)] =
+                        &OBJ_VRAM_TILES[UI_NAMEPLATE_FIRST_TILE + tile];
                     do {
                         DmaTransferDescriptor copy;
                         SetUiTransfer(&records, &copy, nameplate_tiles[index].tiles, destination, UI_PANEL_TILE_BYTES);
@@ -637,7 +638,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                                 *slot = copy;
                             ++records.count;
                         }
-                        destination += UI_PANEL_TILE_BYTES;
+                        destination += UI_PANEL_TILE_COUNT;
                         ++index;
                     } while (index < UI_NAMEPLATE_TILE_BUFFER_COUNT);
                     nameplate_flags.changed = false;
