@@ -677,10 +677,7 @@ static inline void ClearWateringInstructionCells(HarvestSpriteWateringCore * cor
         cell->watered = clear;
         cell->sparkling = clear;
         ++cell;
-        do {
-            --remaining;
-        } while (0);
-    } while (remaining >= 0);
+    } while (--remaining >= 0);
 }
 
 static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * core, u8 cell)

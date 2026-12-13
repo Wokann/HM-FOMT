@@ -104,18 +104,14 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
                 });
             }
 
+            u32 row_stride = 32;
             u16 * const price_tile = &scroll->rows[tile_row][25];
 #if defined(REGION_JP)
-            DrawDecimalTo2x2Tilemap(entry.price, price_tile, 0xA0, 0, 32);
+            DrawDecimalTo2x2Tilemap(entry.price, price_tile, 0xA0, 0, row_stride);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            DrawDecimalTo1x2Tilemap(entry.price, price_tile, 0xA0, 0, 32);
+            DrawDecimalTo1x2Tilemap(entry.price, price_tile, 0xA0, 0, row_stride);
 #endif
-            // Keep the fill width in the same register as the original layout.
-            i32 width;
-            do {
-                width = 32;
-            } while (0);
-            Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, width);
+            Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, row_stride);
             tile_row += 2;
         } while (++index < *catalog_count);
     }

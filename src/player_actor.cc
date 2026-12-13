@@ -2083,19 +2083,16 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
     HeldItem const * held_item = &player->farmer->held_item;
     if (IsHeldItemEmpty(held_item))
         return HELD_ITEM_PLACEMENT_KEEP_HELD;
-    i32 x, y;
-    GameObject * world;
-    u32 map_id;
     if (IsHeldItemWrapped(held_item))
-        goto throw_item;
+        return HELD_ITEM_PLACEMENT_THROW;
 
     // Keep the water-probe coordinates in the original Thumb registers.
     register i32 water_x asm("r9");
     register i32 water_y asm("r10");
     water_x = player->GetQ16X() >> 16;
     water_y = player->GetQ16Y() >> 16;
-    x = water_x;
-    y = water_y;
+    i32 x = water_x;
+    i32 y = water_y;
 
     switch (player->facing) {
     case FACING_UP:
@@ -2116,18 +2113,14 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
         break;
     }
 
-    world = GetGameWorld(*player);
-    map_id = player->location_map;
-    MapTerrainView * terrain;
-    // Preserve the original address of the returned terrain view.
-    do {
-        terrain = new (terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
-    } while (0);
+    GameObject * world = GetGameWorld(*player);
+    u32 map_id = player->location_map;
+    MapTerrainView * terrain = new (terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
 
     Box * bounds;
     switch (held_item->GetKind()) {
     case HeldItem::KIND_FOOD:
-        goto throw_item;
+        return HELD_ITEM_PLACEMENT_THROW;
     default:
         break;
     case HeldItem::KIND_ARTICLE: {
@@ -2177,7 +2170,7 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
         break;
     }
     throw_item:
-        // Keep a common return for the wrapped, food, and discarded-item paths.
+        // Keep the article paths on one throw exit for the original Thumb branch layout.
         return HELD_ITEM_PLACEMENT_THROW;
     case HeldItem::KIND_DOG:
         bounds = &frame.dog_bounds;
@@ -5406,9 +5399,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 u8 direction = this->facing;
                 switch (direction) {
                 case FACING_DOWN:
-                    do {
-                        front_y += 48;
-                    } while (0);
+                    front_y += 48;
                     break;
                 case FACING_UP:
                     front_y -= 48;

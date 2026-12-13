@@ -567,24 +567,10 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
         break;
     }
     case HarvestSprite::TASK_ANIMALS: {
-        Vec2 barn_exit_result, barn_exit, coop_exit_result, coop_exit, barn_entry_result,
-            barn_entry, coop_entry_result, coop_entry;
-        Vec2 *barn_exit_view, *coop_exit_view, *barn_entry_view, *coop_entry_view;
-        barn_exit_result = Farm::GetBarnExitPosition();
-        barn_exit = barn_exit_result;
-        barn_exit_view = &barn_exit;
-        coop_exit_result = Farm::GetCoopExitPosition();
-        coop_exit = coop_exit_result;
-        // Preserve the returned position and its borrowed address across calls.
-        do {
-            coop_exit_view = &coop_exit;
-        } while (0);
-        barn_entry_result = Barn::method_0800CE58();
-        barn_entry = barn_entry_result;
-        barn_entry_view = &barn_entry;
-        coop_entry_result = Coop::method_0800C554();
-        coop_entry = coop_entry_result;
-        coop_entry_view = &coop_entry;
+        Vec2 const & barn_exit = Farm::GetBarnExitPosition();
+        Vec2 const & coop_exit = Farm::GetCoopExitPosition();
+        Vec2 const & barn_entry = Barn::method_0800CE58();
+        Vec2 const & coop_entry = Coop::method_0800C554();
         switch ((i32)origin.map) {
         case MAP_FARM:
             result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_FARM, x, y, reservations);
@@ -593,27 +579,27 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
             {
                 i32 dx, dy;
                 u32 barn_distance, coop_distance;
-                dx = barn_exit_view->x - x;
-                dy = barn_exit_view->y - y;
+                dx = barn_exit.x - x;
+                dy = barn_exit.y - y;
                 barn_distance = dx * dx + dy * dy;
-                dx = coop_exit_view->x - x;
-                dy = coop_exit_view->y - y;
+                dx = coop_exit.x - x;
+                dy = coop_exit.y - y;
                 coop_distance = dx * dx + dy * dy;
                 if (barn_distance <= coop_distance) {
                     result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_BARN,
-                        barn_entry_view->x, barn_entry_view->y, reservations);
+                        barn_entry.x, barn_entry.y, reservations);
                     if (result.kind != HARVEST_SPRITE_TARGET_NONE)
                         break;
                     result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_CHICKEN_COOP,
-                        coop_entry_view->x, coop_entry_view->y, reservations);
+                        coop_entry.x, coop_entry.y, reservations);
                 }
                 else {
                     result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_CHICKEN_COOP,
-                        coop_entry_view->x, coop_entry_view->y, reservations);
+                        coop_entry.x, coop_entry.y, reservations);
                     if (result.kind != HARVEST_SPRITE_TARGET_NONE)
                         break;
                     result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_BARN,
-                        barn_entry_view->x, barn_entry_view->y, reservations);
+                        barn_entry.x, barn_entry.y, reservations);
                 }
             }
             break;
@@ -622,11 +608,11 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
             if (result.kind != HARVEST_SPRITE_TARGET_NONE)
                 break;
             result = SelectHarvestSpriteAnimalWorkTarget(
-                farm, world, MAP_FARM, barn_exit_view->x, barn_exit_view->y, reservations);
+                farm, world, MAP_FARM, barn_exit.x, barn_exit.y, reservations);
             if (result.kind != HARVEST_SPRITE_TARGET_NONE)
                 break;
             result = SelectHarvestSpriteAnimalWorkTarget(farm, world, MAP_CHICKEN_COOP,
-                coop_entry_view->x, coop_entry_view->y, reservations);
+                coop_entry.x, coop_entry.y, reservations);
             break;
         case MAP_CHICKEN_COOP:
             result = SelectHarvestSpriteAnimalWorkTarget(
@@ -634,11 +620,11 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteWorkTarget(Farm * farm, Ga
             if (result.kind != HARVEST_SPRITE_TARGET_NONE)
                 break;
             result = SelectHarvestSpriteAnimalWorkTarget(
-                farm, world, MAP_FARM, coop_exit_view->x, coop_exit_view->y, reservations);
+                farm, world, MAP_FARM, coop_exit.x, coop_exit.y, reservations);
             if (result.kind != HARVEST_SPRITE_TARGET_NONE)
                 break;
             result = SelectHarvestSpriteAnimalWorkTarget(
-                farm, world, MAP_BARN, barn_entry_view->x, barn_entry_view->y, reservations);
+                farm, world, MAP_BARN, barn_entry.x, barn_entry.y, reservations);
             break;
         }
         break;

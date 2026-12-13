@@ -1544,6 +1544,7 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
 
     i32 cursor = core->power_gauge_cursor_y;
     i32 endpoint;
+    // Keep the gauge endpoint in its original Thumb register across all thresholds.
     do {
         endpoint = core->power_gauge_endpoint_y;
     } while (0);
@@ -1551,17 +1552,11 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore * core)
     if (cursor > endpoint)
         success = 100;
     else if (cursor > endpoint - 8)
-        do {
-            success = 70;
-        } while (0);
-    else {
-        i32 short_cutoff = endpoint - 16;
-        do {
-            success = 0;
-        } while (0);
-        if (cursor > short_cutoff)
-            success = 30;
-    }
+        success = 70;
+    else if (cursor > endpoint - 16)
+        success = 30;
+    else
+        success = 0;
 
     cursor_band = (core->power_gauge_cursor_y - 48) / 8;
     u16 skill_band;
