@@ -34,6 +34,8 @@ struct SavedMapTreeStoredEntry {
     SavedMapGraphicsSlot slot;
     SavedMapTreeStoredEntry(SavedMapTreeEntry const & value)
         : key(value.key), slot(value.slot) {}
+    SavedMapTreeStoredEntry(SavedMapTreeStoredEntry const & other)
+        : key(other.key), slot(other.slot) {}
     static void * operator new(size_t, void * storage) throw() { return storage; }
 };
 
@@ -98,10 +100,10 @@ EXTERN_C
 void DestroySavedWorldMap(GameSceneSavedMap * map, int flags);
 SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state,
     RedBlackTreeNode * position, RedBlackTreeNode * parent,
-    SavedMapTreeEntry const & entry, RedBlackTreeNode * right_hint);
+    SavedMapTreeStoredEntry const & entry, RedBlackTreeNode * right_hint);
 // Signed keys are unique; an existing key returns its original node.
 SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * state,
-    SavedMapTreeEntry const * entry);
+    SavedMapTreeStoredEntry const & entry);
 
 void EraseSavedMapTreeNodes(SavedMapTreeState * state, SavedMapTreeNode * node);
 EXTERN_C_END

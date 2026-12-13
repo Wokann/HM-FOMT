@@ -8,8 +8,7 @@ static inline bool SavedMapTreeKeyLess(i32 const & first, i32 const & second)
     return first < second;
 }
 
-
-static inline SavedMapTreeNode * ConstructSavedMapTreeNode(SavedMapTreeEntry const & entry)
+static inline SavedMapTreeNode * ConstructSavedMapTreeNode(SavedMapTreeStoredEntry const & entry)
 {
     SavedMapTreeNode * node = static_cast<SavedMapTreeNode *>(malloc(sizeof(SavedMapTreeNode)));
     if (node == nullptr)
@@ -20,7 +19,7 @@ static inline SavedMapTreeNode * ConstructSavedMapTreeNode(SavedMapTreeEntry con
 
 extern "C" SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state,
     RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
-    SavedMapTreeEntry const & entry, RedBlackTreeNode * right_hint)
+    SavedMapTreeStoredEntry const & entry, RedBlackTreeNode * right_hint)
 {
     SavedMapTreeNode * parent = static_cast<SavedMapTreeNode *>(parent_base);
     SavedMapTreeNode * node;
@@ -49,25 +48,25 @@ extern "C" SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state
 }
 
 extern "C" SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * state,
-    SavedMapTreeEntry const * entry)
+    SavedMapTreeStoredEntry const & entry)
 {
     SavedMapTreeNode * parent = static_cast<SavedMapTreeNode *>(state->header);
     SavedMapTreeNode * position = static_cast<SavedMapTreeNode *>(parent->parent);
     bool less = true;
     while (position != nullptr) {
         parent = position;
-        less = SavedMapTreeKeyLess(entry->key, position->entry.key);
+        less = SavedMapTreeKeyLess(entry.key, position->entry.key);
         position = static_cast<SavedMapTreeNode *>(less ? position->left : position->right);
     }
     SavedMapTreeIterator previous(parent);
     if (less) {
         SavedMapTreeIterator begin(static_cast<SavedMapTreeNode *>(state->header->left));
         if (previous == begin)
-            return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, *entry, nullptr), true);
+            return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, entry, nullptr), true);
         previous.node = static_cast<SavedMapTreeNode *>(PreviousRedBlackTreeNode(previous.node));
     }
-    if (SavedMapTreeKeyLess(previous.node->entry.key, entry->key))
-        return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, *entry, nullptr), true);
+    if (SavedMapTreeKeyLess(previous.node->entry.key, entry.key))
+        return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, entry, nullptr), true);
     return SavedMapTreeInsertResult(previous, false);
 }
 

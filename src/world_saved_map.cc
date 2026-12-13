@@ -1563,19 +1563,11 @@ EC void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_p
 #define FARM_FALL_APPLE_PALETTE_ROW         11
 #define SAVED_MAP_FIELD_ITEM_TILE_COUNT     4
 
-// The staged map pair outlives the copy passed to the insertion routine.
-static inline SavedMapTreeEntry const & BorrowSavedMapInsertValue(SavedMapTreeEntry const & entry)
+static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTreeState const & state,
+    FieldItemKind const & kind)
 {
-    return entry;
-}
-static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTree * owner,
-    FieldItemKind const * input, SavedMapTreeState * & cache)
-{
-    SavedMapTreeState * state = &owner->state;
-    FieldItemKind const & kind = *input;
-    SavedMapTreeNode * candidate = static_cast<SavedMapTreeNode *>(state->header);
+    SavedMapTreeNode * candidate = static_cast<SavedMapTreeNode *>(state.header);
     SavedMapTreeNode * current = static_cast<SavedMapTreeNode *>(candidate->parent);
-    cache = state;
     while (current != nullptr) {
         bool const below = (current->entry.key < kind);
         if (!below) {
@@ -1586,7 +1578,7 @@ static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTree * owner,
         }
     }
     // Keep the sentinel in r3 for the comparison with the lower bound.
-    register SavedMapTreeNode * const header asm("r3") = static_cast<SavedMapTreeNode *>(state->header);
+    register SavedMapTreeNode * const header asm("r3") = static_cast<SavedMapTreeNode *>(state.header);
     // Return the sentinel itself on a miss to keep the original branch target.
     if (candidate == header)
         candidate = header;
@@ -1598,12 +1590,11 @@ static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTree * owner,
     return SavedMapTreeIterator(candidate);
 }
 
+// Keep the tree argument in r1 before forming the stored entry address in r2.
 static inline SavedMapTreeInsertResult InsertReadySavedMapEntry(
-    SavedMapTreeState * state, SavedMapTreeEntry const & entry)
+    SavedMapTreeState * state, SavedMapTreeStoredEntry const & entry)
 {
-    register SavedMapTreeState * arg asm("r1") = state;
-    asm volatile ("" : "+l"(arg) : : "memory");
-    return InsertSavedMapTreeEntry(arg, &entry);
+    return InsertSavedMapTreeEntry(state, entry);
 }
 
 extern "C" SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree * tree, FieldItemKind kind)
@@ -1611,14 +1602,13 @@ extern "C" SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree *
     if (kind == FIELD_ITEM_APPLE)
         return SavedMapGraphicsSlot(FARM_FALL_APPLE_FIRST_TILE, FARM_FALL_APPLE_PALETTE_ROW);
 
-    SavedMapTreeState * state;
-    SavedMapTreeIterator found = FindSavedMapSlot(tree, &kind, state);
+    SavedMapTreeIterator found = FindSavedMapSlot(tree->state, kind);
+    SavedMapTreeState * state = &tree->state;
     SavedMapTreeIterator end(static_cast<SavedMapTreeNode *>(state->header));
     if (found == end) {
         SavedMapTreeInsertResult result =
-            InsertReadySavedMapEntry(state, SavedMapTreeEntry(BorrowSavedMapInsertValue(
-                SavedMapTreeEntry(kind, SavedMapGraphicsSlot(
-                    tree->next_tile_index, tree->next_palette_index)))));
+            InsertReadySavedMapEntry(state, SavedMapTreeEntry(kind,
+                SavedMapGraphicsSlot(tree->next_tile_index, tree->next_palette_index)));
         found = result.iterator;
         tree->next_tile_index += SAVED_MAP_FIELD_ITEM_TILE_COUNT;
         ++tree->next_palette_index;
