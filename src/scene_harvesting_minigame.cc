@@ -733,8 +733,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     register char const * prefix asm("r4") = gText_HarvestSpriteMiniGame_Harvest_ScorePrefix;
     memcpy(prefix_copy_buffer, prefix, PrefixBytes);
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    register char * lead_copy_buffer asm("r0") = prompt.lead_copy;
-    asm("" : "+l"(lead_copy_buffer));
+    char * const lead_copy_buffer = prompt.lead_copy;
     char const * lead = gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix;
     memcpy(lead_copy_buffer, lead, LeadBytes);
 #endif
@@ -764,17 +763,11 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
     ending = tail;
     strcat(message, lead);
 #elif defined(REGION_JP)
-    // Both copies start on word boundaries. Keep the first pair in r2/r3
-    // so the later field offsets use the original scratch registers.
+    // Write the word-aligned prefix twice, as in the original score message.
     typedef char AlignedChar ALIGN(4);
     AlignedChar * const text = message;
     AlignedChar const * const control = prefix;
-    AlignedChar * out = text;
-    AlignedChar const * in = control;
-    asm volatile("ldmia %1!, {r2, r3}\n"
-        "stmia %0!, {r2, r3}"
-        : "+l"(out), "+l"(in) : : "r2", "r3", "memory");
-    memcpy(out, in, PrefixBytes - 2 * sizeof(u32));
+    memcpy(text, control, PrefixBytes);
     memcpy(text, control, PrefixBytes);
 #endif
     strcat(message, prompt.digits);
@@ -793,10 +786,14 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         };
         // Form the local halfword address before expanding the display mask.
         u16 * const flags = &prompt.display_flags;
-        // Expand the mask in r3 and keep the halfword value in r1 for both stores.
+        // Keep the display halfword in r1 for both stores.
+#if defined(REGION_JP)
+        register u16 value asm("r1") = DisplayFlags;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         register u32 mask asm("r3") = DisplayFlags;
         asm("" : : "l"(mask));
         register u16 value asm("r1") = mask;
+#endif
         asm("" : : "l"(value));
         *flags = value;
         *shadow = value;
@@ -819,6 +816,9 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
+        // The first window update forms the music slot offset in r2.
+        register u32 music_offset asm("r2") = offsetof(HarvestSpriteHarvestingCore, music_player_1);
+        asm ("" : : "l"(music_offset));
         window->Update(&hardware->input, sprites, display, commands, interrupts, music);
     }
 
@@ -837,6 +837,9 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
             UpdateHardwareFrame(core);
             UpdateHardwareInput(&core->state);
             GameSceneTalkWindowOwner * owner = &core->ui_state;
+            // Materialize the owner offset separately from the window pointer.
+            u32 const owner_offset = offsetof(HarvestSpriteHarvestingCore, ui_state);
+            asm ("" : : "l"(owner_offset));
             i32 previous_state = owner->Get()->GetState();
             UiStateOwner * window = owner->Get();
             HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
@@ -845,6 +848,11 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
             HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
             HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
             HardwareMusicPlayerSlot * music = &core->music_player_1;
+#if defined(REGION_JP)
+            // Keep the same offset register after the two word-aligned copies.
+            register u32 music_offset asm("r2") = offsetof(HarvestSpriteHarvestingCore, music_player_1);
+            asm ("" : : "l"(music_offset));
+#endif
             u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
             switch (next_state) {
             case 0: {
@@ -859,9 +867,11 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
             }
             case 3:
                 if (previous_state == 1) {
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                     // Use r3 for the owner offset before updating the window.
                     register u32 owner_offset asm("r3") = offsetof(HarvestSpriteHarvestingCore, ui_state);
                     asm ("" : : "l"(&core->ui_state), "l"(owner_offset));
+#endif
                     SetUiWindowText(core->ui_state.Get(), prompt.message);
                     core->ui_state->DisableResume();
                     prompt.score_pending = 0;
