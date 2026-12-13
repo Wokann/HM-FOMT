@@ -1551,28 +1551,23 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
     CookingRecipeEvaluation stored_result;
     bool different_recipe = false;
     CookingRecipeRecord remaining = core->stored_recipe;
-    CookingRecipeRecord const & prepared = core->prepared_recipe;
-    for (i32 index = 0; index < 8; ++index) {
-        u32 ingredient;
-        // Keep the empty-slot scan and ingredient comparison on distinct cursors.
-        do {
-            ingredient = core->prepared_recipe.ingredients[index];
-        } while (0);
-        if (ingredient != 0) {
-            i32 stored_index = 0;
-            for (; stored_index < 8; ++stored_index) {
-                if (prepared.ingredients[index] == remaining.ingredients[stored_index]) {
+    enum { IngredientSlots = ARRAY_COUNT(remaining.ingredients) };
+    for (i32 index = 0; index < IngredientSlots; ++index) {
+        if (core->prepared_recipe.ingredients[index] != 0) {
+            i32 stored_index;
+            for (stored_index = 0; stored_index < IngredientSlots; ++stored_index) {
+                if (core->prepared_recipe.ingredients[index] == remaining.ingredients[stored_index]) {
                     remaining.ingredients[stored_index] = 0;
                     break;
                 }
             }
-            if (stored_index == 8) {
+            if (stored_index == IngredientSlots) {
                 different_recipe = true;
                 break;
             }
         }
     }
-    for (i32 index = 0; index < 8; ++index) {
+    for (i32 index = 0; index < IngredientSlots; ++index) {
         if (remaining.ingredients[index] != 0) {
             different_recipe = true;
             break;
@@ -1584,25 +1579,15 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
         return 2;
 
     EvaluateCookingRecipeWithFallback(core, core->stored_recipe, stored_result);
-    i32 stamina_difference;
-    // Keep the two bonus differences in separate Thumb registers.
-    do {
-        stamina_difference = evaluation.stamina_bonus - stored_result.stamina_bonus;
-    } while (0);
-    i32 fatigue_difference = evaluation.fatigue_bonus - stored_result.fatigue_bonus;
+    i32 const stamina_difference = evaluation.stamina_bonus - stored_result.stamina_bonus;
+    i32 const fatigue_difference = evaluation.fatigue_bonus - stored_result.fatigue_bonus;
     u8 stamina_description;
-    // Both high halves are zero. The folded branch weights the two live deltas
-    // for agbcp without changing either bonus or emitting any additions.
-    u32 fatigue_description = static_cast<u16>(fatigue_difference) >> 16;
-    if (static_cast<u16>(stamina_difference) >> 16) {
-        fatigue_difference += stamina_difference;
-        fatigue_difference += stamina_difference;
-        fatigue_difference += stamina_difference;
-        fatigue_difference += stamina_difference;
+    u8 fatigue_description = 0;
+    // Keep zero and both deltas live together, leaving r4 for the stamina message.
+    asm("" : "+l"(fatigue_description) : "l"(stamina_difference), "l"(fatigue_difference) : "r4");
+
+    if (stamina_difference <= -11)
         stamina_description = fatigue_description;
-    } else if (stamina_difference <= -11) {
-        stamina_description = fatigue_description;
-    }
     else if (stamina_difference <= -6)
         stamina_description = 1;
     else if (stamina_difference <= -2)
