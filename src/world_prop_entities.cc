@@ -660,25 +660,6 @@ static inline void DrawEventSparkle(GameSceneIndexedSprite * sprite, i32 x, i32 
     asm("" : "+l"(sprite));
 }
 
-static inline void DrawScrollingEffect(EventScrollingSprite * record, GameSceneSpriteDrawContext context,
-    i32 camera_x, i32 camera_y)
-{
-    EventScrollingSprite & item = *record;
-    if (item.draw_on_next_call) {
-        i32 x = (item.x_q16 >> 16) - camera_x;
-        i32 y = item.y - camera_y;
-        u32 sort_key = 0x7FFF;
-        GameSceneSpriteDrawContext * draw = &context;
-        IndexedResourceGroupResult const & group = item.sprite.handle.GetGroupData();
-        u32 drawn = SubmitIndexedEffect(&item.sprite, draw, x, y, sort_key, &group);
-        if (drawn)
-            UploadIndexedEffect(item.sprite, draw, &group);
-        item.draw_on_next_call = false;
-    } else {
-        item.draw_on_next_call = true;
-    }
-}
-
 static inline void DrawEventGroup(GameSceneGroupSprite * sprite, GameSceneSpriteDrawContext * context,
     i32 x, i32 y, u8 tint)
 {
@@ -707,9 +688,22 @@ void EntityEventEffectController::Draw(EntityDrawContext const & input)
         (void)&scroll_context;
         // Index the backing words so the record and palette advance independently.
         for (u32 index = 0; index < scrolling->count; ++index) {
-            EventScrollingSprite * item = reinterpret_cast<EventScrollingSprite *>(
+            EventScrollingSprite * record = reinterpret_cast<EventScrollingSprite *>(
                 &scrolling->storage[index * (sizeof(EventScrollingSprite) / sizeof(u32))]);
-            DrawScrollingEffect(item, scroll_context, camera_x, camera_y);
+            GameSceneSpriteDrawContext draw_context = scroll_context;
+            EventScrollingSprite & item = *record;
+            if (item.draw_on_next_call) {
+                i32 x = (item.x_q16 >> 16) - camera_x;
+                i32 y = item.y - camera_y;
+                u32 sort_key = 0x7FFF;
+                GameSceneSpriteDrawContext * draw = &draw_context;
+                IndexedResourceGroupResult const & group = item.sprite.handle.GetGroupData();
+                if (SubmitIndexedEffect(&item.sprite, draw, x, y, sort_key, &group))
+                    UploadIndexedEffect(item.sprite, draw, &group);
+                item.draw_on_next_call = false;
+            } else {
+                item.draw_on_next_call = true;
+            }
         }
     }
 
@@ -732,11 +726,10 @@ void EntityEventEffectController::Draw(EntityDrawContext const & input)
         EntityStarSparkles * stars = sparkles.Get();
         GameSceneSpriteDrawContext star_context = context;
         EntityEventSparklePosition const * positions = gEntityEventSparklePositions;
-        // Keep the palette cursor separate from the sparkle record cursor.
+        GameSceneIndexedSprite * const sprites = stars->Data();
         for (u32 index = 0; index < EntityStarSparkles::CAPACITY; ++index) {
             if (!stars->complete[index]) {
-                DrawEventSparkle(reinterpret_cast<GameSceneIndexedSprite *>(
-                        &stars->storage[index * (sizeof(GameSceneIndexedSprite) / sizeof(u32))]),
+                DrawEventSparkle(&sprites[index],
                     positions[index].x - camera_x,
                     positions[index].y - camera_y,
                     0x8000, &star_context);
