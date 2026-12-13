@@ -97,17 +97,6 @@ static inline u32 AdvanceCalendarCursor(u8 & cursor, u32 last)
     return 0;
 }
 
-static inline u32 RetreatCalendarCursor(u8 & cursor, u32 last)
-{
-    u32 next = cursor;
-    if (next != 0) {
-        --next;
-        cursor = next;
-        return next & 0xFF;
-    }
-    return last;
-}
-
 SceneTransitionOwner CalendarSceneCore::Run()
 {
     EnableHardwareForcedBlank(this);
@@ -135,20 +124,20 @@ SceneTransitionOwner CalendarSceneCore::Run()
             i32 valid = 0;
             do {
                 if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_RIGHT) {
-                    u32 next = AdvanceCalendarCursor(cursor_column, 6);
-                    // Keep the wrapped column store separate from the in-range update.
-                    (&cursor_column)[static_cast<u16>(next) >> 16] = next;
+                    // Keep the byte update and the wraparound assignment separate.
+                    u8 const next_column = AdvanceCalendarCursor(cursor_column, 6);
+                    cursor_column = next_column;
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_LEFT) {
-                    u32 next = RetreatCalendarCursor(cursor_column, 6);
-                    // Keep the wrapped column store separate from the in-range update.
-                    (&cursor_column)[static_cast<u16>(next) >> 16] = next;
+                    u8 const next_column = cursor_column != 0 ? --cursor_column : 6;
+                    cursor_column = next_column;
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_DOWN) {
                     cursor_row = AdvanceCalendarCursor(cursor_row, 5);
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u16>(GetHardwareRepeatedKeys(&state)) & DPAD_UP) {
-                    cursor_row = RetreatCalendarCursor(cursor_row, 5);
+                    u8 const next_row = cursor_row != 0 ? --cursor_row : 5;
+                    cursor_row = next_row;
                     music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 if (days[cursor_row][cursor_column])
@@ -157,16 +146,14 @@ SceneTransitionOwner CalendarSceneCore::Run()
             if (static_cast<u16>(GetHardwarePressedKeys(&state)) & A_BUTTON) {
                 selected_event = 99;
                 for (i32 index = 1; index < 10; ++index) {
-                    u8 const * base = reinterpret_cast<u8 const *>(this) + index * sizeof(CalendarEventMarker);
-                    CalendarEventMarker const & event = *reinterpret_cast<CalendarEventMarker const *>(
-                        base + offsetof(CalendarSceneCore, events));
-                    // Keep the index live through the column test so the row address loads last.
-                    if (event.event_id != -1
-                        && events[index].icon.column + (static_cast<u16>(index) >> 16) == cursor_column
+                    // Test the signed empty marker before comparing the two cell coordinates.
+                    i8 const event_id = events[index].event_id;
+                    if (event_id != -1
+                        && events[index].icon.column == cursor_column
                         && events[index].position.row == cursor_row) {
                         text_variables.day = events[index].day;
                         text_variables.season = season;
-                        selected_event = event.event_id;
+                        selected_event = events[index].event_id;
                         break;
                     }
                 }

@@ -39,7 +39,7 @@ struct CalendarSprite {
 // Four-byte records consumed by month-grid selection and marker drawing.
 // The builder leaves slot zero unused and fills subsequent slots.
 struct CalendarEventMarker {
-    i8 event_id : 8;
+    i8 event_id;
     u8 day;
 
     struct PACKED Icon {
