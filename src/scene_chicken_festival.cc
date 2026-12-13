@@ -163,13 +163,15 @@ void ChickenFestivalMinigameCore::ResetRun()
 }
 
 // Both a 4bpp tile and a palette bank occupy 32 bytes. Keep the index separate until DMA setup.
+template <class Block>
 static inline void TransferChickenGraphics(HardwareDmaQueue * queue, DmaTransferDescriptor & copy,
-                                           void const * data, u32 index, uptr base, u32 size)
+                                           void const * data, u32 index, Block * base, u32 size)
 {
-    copy.SetCopy(data, reinterpret_cast<void *>(base + index * TILE_SIZE_4BPP), size);
-    // Pass the descriptor by address to preserve its lifetime across queue growth.
+    copy.SetCopy(data, base[index], size);
+    // Keep the descriptor address live across queue growth.
     DmaTransferDescriptor * element = &copy;
-    queue->Append<true>(*element);
+    // Qualify the member template so agbcp parses <true> as a template argument.
+    queue->HardwareDmaQueue::Append<true>(*element);
 }
 
 extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core, i32 timer);
@@ -224,7 +226,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
             // Keep the queue live across descriptor construction.
             HardwareDmaQueue * pending = queue;
             DmaTransferDescriptor transfer;
-            TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM0, bytes);
+            TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM_TILES, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
@@ -233,7 +235,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
             u32 bytes = groups_92C[index].palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
             DmaTransferDescriptor transfer;
-            TransferChickenGraphics(pending, transfer, data, bank, OBJ_PLTT, bytes);
+            TransferChickenGraphics(pending, transfer, data, bank, OBJ_PLTT_BANKS, bytes);
         }
     }
 
@@ -370,7 +372,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                     u32 bytes = groups_92C[participant].tiles.GetByteCount();
                     HardwareDmaQueue * pending = queue;
                     DmaTransferDescriptor transfer;
-                    TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM0, bytes);
+                    TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM_TILES, bytes);
                 }
                 {
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
@@ -378,7 +380,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                     u32 bank = palette_71C.GetIndex();
                     u32 bytes = groups_92C[participant].palettes.GetByteCount();
                     DmaTransferDescriptor transfer;
-                    TransferChickenGraphics(queue, transfer, data, bank, OBJ_PLTT, bytes);
+                    TransferChickenGraphics(queue, transfer, data, bank, OBJ_PLTT_BANKS, bytes);
                 }
             }
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
@@ -1011,7 +1013,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
         u32 bytes = sprite_8F4_group.tiles.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM0, bytes);
+        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
     }
 
     {
@@ -1021,7 +1023,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
         u32 bytes = sprite_8F4_group.palettes.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(pending, transfer, data, index, OBJ_PLTT, bytes);
+        TransferChickenGraphics(pending, transfer, data, index, OBJ_PLTT_BANKS, bytes);
     }
 
     InitializeChickenFestivalRound(this);
@@ -1033,7 +1035,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
         u32 bytes = group_AA8.tiles.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM0, bytes);
+        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
     }
 
     {
@@ -1043,7 +1045,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
         u32 bytes = group_ACC.tiles.GetByteCount();
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM0, bytes);
+        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
     }
 
     i32 i;
@@ -1079,7 +1081,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
             u32 index = effect_tile + i * 4;
             u32 bytes = groups_92C[i].tiles.GetByteCount();
             DmaTransferDescriptor transfer;
-            TransferChickenGraphics(queue, transfer, data, index, OBJ_VRAM0, bytes);
+            TransferChickenGraphics(queue, transfer, data, index, OBJ_VRAM_TILES, bytes);
         }
     }
     DrawChickenFestivalCachedArenaSprites(this, arena_tile);
@@ -1167,7 +1169,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                     u32 bytes = groups_92C[participant].tiles.GetByteCount();
                     HardwareDmaQueue * pending = queue;
                     DmaTransferDescriptor transfer;
-                    TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM0, bytes);
+                    TransferChickenGraphics(pending, transfer, data, tile, OBJ_VRAM_TILES, bytes);
                 }
                 {
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&this->state);
@@ -1175,7 +1177,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                     u32 bank = palette_71C.GetIndex();
                     u32 bytes = groups_92C[participant].palettes.GetByteCount();
                     DmaTransferDescriptor transfer;
-                    TransferChickenGraphics(queue, transfer, data, bank, OBJ_PLTT, bytes);
+                    TransferChickenGraphics(queue, transfer, data, bank, OBJ_PLTT_BANKS, bytes);
                 }
             }
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
@@ -1511,7 +1513,7 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
             IndexedResourceTileUnit const * data = tiles->data;
             u32 size = tiles->GetByteCount();
             HardwareDmaQueue * pending = queue;
-            TransferChickenGraphics(pending, copy, data, tile, OBJ_VRAM0, size);
+            TransferChickenGraphics(pending, copy, data, tile, OBJ_VRAM_TILES, size);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -1519,7 +1521,7 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
             u32 bank = core->palettes_72C[index].GetIndex();
             u32 size = group.palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
-            TransferChickenGraphics(pending, copy, palette, bank, OBJ_PLTT, size);
+            TransferChickenGraphics(pending, copy, palette, bank, OBJ_PLTT_BANKS, size);
         }
         core->slots[index].unk_31 = 0;
     }
@@ -2529,7 +2531,7 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
             entry = 0;
             u32 tile = i * ArenaTilesPerDecoration + first_tile;
             u32 bytes = core->groups_7DC[i].tiles.GetByteCount();
-            TransferChickenGraphics(queue, transfer, tiles, tile, OBJ_VRAM0, bytes);
+            TransferChickenGraphics(queue, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         HardwareSpriteOamRecord * sprites = core->groups_7DC[i].sprites.Data();
@@ -2542,6 +2544,7 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             IndexedResourceTileUnit const * tiles = core->groups_88C[i].tiles.GetData();
             u32 bytes = core->groups_88C[i].tiles.GetByteCount();
+            // Scale the second row's tile index before adding the VRAM base.
             uptr destination = i * ArenaTilesPerDecoration + first_tile;
             destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
             transfer.SetCopy(tiles, reinterpret_cast<void *>(destination), bytes);
@@ -2555,7 +2558,7 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
 
     TransferChickenGraphics(
         GetHardwareDmaQueue(&core->state), transfer, core->sprite_8CC_group.tiles.GetData(), first_tile,
-        OBJ_VRAM0 + ArenaMatchBanner * TILE_SIZE_4BPP, core->sprite_8CC_group.tiles.GetByteCount());
+        OBJ_VRAM_TILES + ArenaMatchBanner, core->sprite_8CC_group.tiles.GetByteCount());
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
     HardwareSpriteOamRecord * sprites = core->sprite_8CC_group.sprites.Data();
     DrawIndexedResourceSprites(buffer, sprites, core->sprite_8CC_group.sprites.Count(),
@@ -2568,12 +2571,6 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
 }
 
 // Prepare palette DMA separately so the descriptor address is recomputed at the call site.
-static inline void SetChickenFestivalPaletteCopy(DmaTransferDescriptor * copy, void const * data,
-                                                 void * destination, u32 size)
-{
-    copy->SetCopy(data, destination, size);
-}
-
 extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * core, u32 first_tile)
 {
     // Reuse the index across setup and uploads to preserve the original loop strides.
@@ -2632,9 +2629,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             IndexedResourceTileUnit const * tiles = core->groups_7DC[i].tiles.GetData();
             u32 bytes = core->groups_7DC[i].tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
-            transfer.SetCopy(tiles, OBJ_VRAM_TILES[i * ArenaTilesPerDecoration + first_tile], bytes);
-            DmaTransferDescriptor * element = &transfer;
-            pending->Append<true>(*element);
+            TransferChickenGraphics(pending, transfer, tiles,
+                i * ArenaTilesPerDecoration + first_tile, OBJ_VRAM_TILES, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -2648,9 +2644,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             entry = 0;
             u32 bank = core->palettes_73C[i].GetIndex();
             u32 bytes = core->groups_7DC[i].palettes.GetByteCount();
-            SetChickenFestivalPaletteCopy(&transfer, palette, OBJ_PLTT_BANKS[bank], bytes);
-            DmaTransferDescriptor * element = &transfer;
-            queue->Append<true>(*element);
+            TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         HardwareSpriteOamRecord * sprites = core->groups_7DC[i].sprites.Data();
@@ -2666,6 +2660,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             IndexedResourceTileUnit const * tiles = core->groups_88C[i].tiles.GetData();
             u32 bytes = core->groups_88C[i].tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
+            // Scale the second row's tile index before adding the VRAM base.
             uptr destination = i * ArenaTilesPerDecoration + first_tile;
             destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
             transfer.SetCopy(tiles, reinterpret_cast<void *>(destination), bytes);
@@ -2677,9 +2672,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             IndexedResourcePaletteBank const * palette = core->groups_88C[i].palettes.GetData();
             u32 bank = core->palettes_73C[i + 5].GetIndex();
             u32 bytes = core->groups_88C[i].palettes.GetByteCount();
-            SetChickenFestivalPaletteCopy(&transfer, palette, OBJ_PLTT_BANKS[bank], bytes);
-            DmaTransferDescriptor * element = &transfer;
-            queue->Append<true>(*element);
+            TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         HardwareSpriteOamRecord * sprites = core->groups_88C[i].sprites.Data();
@@ -2695,9 +2688,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             IndexedResourceTileUnit const * tiles = core->sprite_8CC_group.tiles.data;
             u32 bytes = core->sprite_8CC_group.tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
-            transfer.SetCopy(tiles, OBJ_VRAM_TILES[first_tile + ArenaMatchBanner], bytes);
-            DmaTransferDescriptor * element = &transfer;
-            pending->Append<true>(*element);
+            TransferChickenGraphics(pending, transfer, tiles,
+                first_tile, OBJ_VRAM_TILES + ArenaMatchBanner, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -2705,9 +2697,7 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             u32 bank = core->palettes_73C[7].GetIndex();
             u32 bytes = core->sprite_8CC_group.palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
-            SetChickenFestivalPaletteCopy(&transfer, palette, OBJ_PLTT_BANKS[bank], bytes);
-            DmaTransferDescriptor * element = &transfer;
-            pending->Append<true>(*element);
+            TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         HardwareSpriteOamRecord * sprites = core->sprite_8CC_group.sprites.Data();
@@ -2749,19 +2739,16 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
                 IndexedResourceTileUnit const * tiles = core->groups_7DC[i].tiles.GetData();
                 u32 bytes = core->groups_7DC[i].tiles.GetByteCount();
                 HardwareDmaQueue * pending = queue;
-                // The zero term keeps the loop induction variable in tiles rather than VRAM addresses.
-                transfer.SetCopy(
-                    tiles,
-                    OBJ_VRAM_TILES[i * ArenaTilesPerDecoration + first_tile + (static_cast<u16>(i) >> 16)],
-                    bytes);
-                pending->Append<true>(transfer);
+                // Keep the induction variable in tiles through the destination lookup.
+                u32 tile = i * ArenaTilesPerDecoration + first_tile + (static_cast<u16>(i) >> 16);
+                TransferChickenGraphics(pending, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
             }
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                 IndexedResourcePaletteBank const * palette = core->groups_7DC[i].palettes.GetData();
                 u32 bank = core->palettes_73C[i].GetIndex();
                 u32 bytes = core->groups_7DC[i].palettes.GetByteCount();
-                TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT, bytes);
+                TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
             }
         }
 
@@ -2798,7 +2785,7 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
                 IndexedResourcePaletteBank const * palette = core->groups_88C[i].palettes.GetData();
                 u32 bank = core->palettes_73C[i + 5].GetIndex();
                 u32 bytes = core->groups_88C[i].palettes.GetByteCount();
-                TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT, bytes);
+                TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
             }
         }
 
@@ -2822,8 +2809,8 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             IndexedResourceTileUnit const * tiles = core->sprite_8CC_group.tiles.data;
             u32 bytes = core->sprite_8CC_group.tiles.GetByteCount();
             HardwareDmaQueue * pending = queue;
-            TransferChickenGraphics(pending, transfer, tiles, first_tile + ArenaMatchBanner, OBJ_VRAM0,
-                                    bytes);
+            TransferChickenGraphics(pending, transfer, tiles,
+                first_tile + ArenaMatchBanner, OBJ_VRAM_TILES, bytes);
         }
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -2831,7 +2818,7 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             u32 bank = core->palettes_73C[7].GetIndex();
             u32 bytes = core->sprite_8CC_group.palettes.GetByteCount();
             HardwareDmaQueue * pending = queue;
-            TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT, bytes);
+            TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
     }
 
@@ -2876,7 +2863,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
         u32 bytes = core->group_AA8.tiles.GetByteCount();
 
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(queue, transfer, data, index, OBJ_VRAM0, bytes);
+        TransferChickenGraphics(queue, transfer, data, index, OBJ_VRAM_TILES, bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -2887,7 +2874,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
         // Retain the queue through descriptor setup in the last two transfers.
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(pending, transfer, data, index, OBJ_PLTT, bytes);
+        TransferChickenGraphics(pending, transfer, data, index, OBJ_PLTT_BANKS, bytes);
     }
 
     core->group_ACC = core->handle_AC8->GetGroupData();
@@ -2899,7 +2886,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
 
         HardwareDmaQueue * pending = queue;
         DmaTransferDescriptor transfer;
-        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM0, bytes);
+        TransferChickenGraphics(pending, transfer, data, index, OBJ_VRAM_TILES, bytes);
     }
 
     // The first eight entries are fixed. Keep the participant cursor as an integer
