@@ -686,8 +686,8 @@ static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * co
     core->cell_effect_y = core->GetCellPosition(cell).y + 24;
 }
 
-// Test each command link through its sign mask. The backward branches keep the
-// blend slot reload inside each wait and avoid hoisting the sprite coordinates.
+// The fade-out sign test keeps the link load in r0 before setting next_frame.
+// This backward branch reloads the blend owner inside the wait.
 #define RESTART_WATERING_PREVIEW(lesson, resume_frame) { \
     if (!core->blend.IsQueued()) { \
         core->blend.End(0x889, 1, 1); \
@@ -718,23 +718,9 @@ static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * co
     GetHardwareCommandList(&core->state)->Append(core->blend.object); \
     core->sprite_x = 120; \
     core->sprite_y = 81; \
-    u32 fading_in; \
-    { \
-        uptr link = reinterpret_cast<uptr>(core->blend.object->previous_slot); \
-        fading_in = 0 - link; \
-        fading_in |= link; \
-    } \
-    if (fading_in >> 31) { \
-    wait_in_##lesson: \
+    while (core->blend.IsQueued()) { \
         UpdateHardwareFrame(core); \
         DrawWateringMinigameFrame(core); \
-        { \
-            uptr link = reinterpret_cast<uptr>(core->blend.object->previous_slot); \
-            fading_in = 0 - link; \
-            fading_in |= link; \
-        } \
-        if (fading_in >> 31) \
-            goto wait_in_##lesson; \
     } \
 }
 
@@ -1788,14 +1774,6 @@ static inline void SetTimeUpDmaCopy(DmaTransferDescriptor * transfer, void * sou
     transfer->SetCopy(source, reinterpret_cast<void *>(destination), static_cast<u16>(size));
 }
 
-static inline bool IsTimeUpBlendLinked(HarvestSpriteWateringCore * core)
-{
-    uptr slot;
-    // Keep the link read in its own register allocation scope.
-    THUMB_REGISTER_SCOPE(2, slot = reinterpret_cast<uptr>(core->blend.object->previous_slot));
-    return static_cast<i32>((0 - slot) | slot) < 0;
-}
-
 extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
 {
     enum {
@@ -1884,38 +1862,18 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
     }
 
     if (core->phase == WATERING_DEMONSTRATION) {
-        {
-            HardwareBlendObject ** slot = &core->blend.object;
-            HardwareBlendObject * blend = *slot;
-            i32 previous_slot = reinterpret_cast<i32>(blend->previous_slot);
-            if (((-previous_slot) | previous_slot) >= 0) {
-                {
-                    i32 step = BlendStep;
-                    EndHardwareBlend(&blend->blend, step, 1, 1);
-                }
-                GetHardwareCommandList(&core->state)->Append(*slot);
-            }
-            {
-                i32 previous_slot = reinterpret_cast<i32>((*slot)->previous_slot);
-                if (((-previous_slot) | previous_slot) < 0) {
-                    do {
-                        UpdateHardwareFrame(core);
-                        DrawWateringMinigameFrame(core);
-                        // Keep the frame context live through the link check.
-                        asm ("" : : "l"(core));
-                    } while (IsTimeUpBlendLinked(core));
-                }
-            }
+        if (!core->blend.IsQueued()) {
+            core->blend.End(BlendStep, 1, 1);
+            GetHardwareCommandList(&core->state)->Append(core->blend.object);
         }
-        {
-            HardwareBlendObject ** slot = &core->blend.object;
-            HardwareBlendObject * blend = *slot;
-            {
-                i32 step = BlendStep;
-                BeginHardwareBlend(&blend->blend, step, 1, 1);
-            }
-            GetHardwareCommandList(&core->state)->Append(*slot);
+        while (core->blend.IsQueued()) {
+            UpdateHardwareFrame(core);
+            DrawWateringMinigameFrame(core);
         }
+        HardwareBlendObject * fade_in = core->blend.object;
+        i16 step = BlendStep;
+        fade_in->blend.Begin(step, 1, 1);
+        GetHardwareCommandList(&core->state)->Append(core->blend.object);
         {
             IndexedResourceHandle * shadow = core->sprite_5F0_handle.Get();
             u32 delta = PlaybackDelta;
