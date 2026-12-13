@@ -1053,9 +1053,6 @@ MapTerrainView GameSceneWorld::GetMapTerrain(u32 map_id)
     return MapTerrainView(attributes, indices, width, height);
 }
 
-// Keep the library copy for palette banks instead of expanding it into word transfers.
-extern "C" void * CopyWorldBytes(void *, void const *, size_t) asm("memcpy");
-
 static inline void FillSpritePaletteTint(u16 * first, u16 * last, u32 const * value)
 {
     for (; first != last; ++first)
@@ -1225,19 +1222,22 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                     TINT_WORLD_BANK(resource->transition_palettes[0].colors,
                         resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
                     {
-                        u16 * next;
+                        IndexedResourcePaletteBank * next;
                         // Preserve the bank address through the morning mixer call.
                         THUMB_REGISTER_SCOPE(8, THUMB_REGISTER_SCOPE(8,
-                            next = NextSpritePaletteBank(resource->transition_palettes)->colors;););
-                        CopyWorldBytes(next, resource->base_palette.colors, sizeof(IndexedResourcePaletteBank));
+                            next = NextSpritePaletteBank(resource->transition_palettes);););
+                        // A byte buffer keeps the bank copy as a library call.
+                        void const * const source = &resource->base_palette;
+                        memcpy(next, source, sizeof(resource->base_palette));
                     }
                     break;
-                case TIME_OF_DAY_PERIOD_AFTERNOON:
-                    CopyWorldBytes(resource->transition_palettes[0].colors,
-                        resource->base_palette.colors, sizeof(IndexedResourcePaletteBank));
+                case TIME_OF_DAY_PERIOD_AFTERNOON: {
+                    void const * const source = &resource->base_palette;
+                    memcpy(&resource->transition_palettes[0], source, sizeof(resource->base_palette));
                     TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 3, 27, EVENING_TINT_COLOR, FillSpritePaletteTint);
                     break;
+                }
                 case TIME_OF_DAY_PERIOD_EVENING:
                     // Keep the first blend separate from the night fill.
                     do {
@@ -1893,12 +1893,14 @@ u32 GameSceneWorld::ClaimSpritePaletteResource(i32 kind)
 
 void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_resource, u8 apply_environment_tint)
 {
+    // Use byte buffers for the library copies of complete banks.
     // Interior maps only receive the source bank.
     if (GetMapData(data.map.value->map_data_id)->environment != MAP_ENVIRONMENT_OUTDOOR_RULES)
     {
         GameScenePaletteResource * resources = data.palette_cache.resources;
         GameScenePaletteResource & resource = resources[palette_resource];
-        CopyWorldBytes(resource.base_palette.colors, colors, sizeof(IndexedResourcePaletteBank));
+        void * const destination = resource.base_palette.colors;
+        memcpy(destination, colors, sizeof(resource.base_palette.colors));
         resource.palette_dirty = true;
         resource.apply_environment_tint = apply_environment_tint;
         return;
@@ -1945,7 +1947,8 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
     {
         GameScenePaletteResource * resources = data.palette_cache.resources;
         GameScenePaletteResource & resource = resources[palette_resource];
-        CopyWorldBytes(resource.base_palette.colors, colors, sizeof(IndexedResourcePaletteBank));
+        void * const destination = resource.base_palette.colors;
+        memcpy(destination, colors, sizeof(resource.base_palette.colors));
         resource.palette_dirty = true;
         resource.apply_environment_tint = apply_environment_tint;
         palette = &resource;
@@ -1989,15 +1992,16 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
                             BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, *packed_weights);
                         }
-                        CopyWorldBytes(NextSpritePaletteBank(palette->transition_palettes)->colors,
-                                       palette->base_palette.colors, sizeof(IndexedResourcePaletteBank));
+                        void const * const source = &palette->base_palette;
+                        memcpy(NextSpritePaletteBank(palette->transition_palettes),
+                            source, sizeof(palette->base_palette));
                         break;
                     }
                     case TIME_OF_DAY_PERIOD_AFTERNOON:
                     {
                         Rgb5BlendWeights weights;
-                        CopyWorldBytes(palette->transition_palettes[0].colors,
-                                       palette->base_palette.colors, sizeof(IndexedResourcePaletteBank));
+                        void const * const source = &palette->base_palette;
+                        memcpy(&palette->transition_palettes[0], source, sizeof(palette->base_palette));
                         SET_TINT_WEIGHTS(weights, 3, 27)
                         u16 * destination = NextSpritePaletteBank(palette->transition_palettes)->colors;
                         {

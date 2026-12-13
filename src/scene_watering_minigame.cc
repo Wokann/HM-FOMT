@@ -1861,8 +1861,6 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
     }
 }
 
-extern "C" void * CopyWateringResultScoreWords(void *, void const *, size_t) asm("memcpy");
-
 struct WateringResultScores
 {
     i32 values[4];
@@ -1883,19 +1881,18 @@ struct WateringResultScores
         scores[1] = bonus;
         scores[2] = mistakes;
         scores[3] = total;
-        {
-            i32 * destination = values;
-            i32 * source = scores;
-            // Keep both addresses in low registers across the stack copy.
-        copy_score_words:
-            CopyWateringResultScoreWords(destination, source, sizeof(values));
-        }
+        i32 * const destination = values;
+        // Use a byte buffer to keep the library copy of all four scores.
+        void const * const source = scores;
+        // The label keeps both stack addresses live across the copy.
+    copy_score_words:
+        memcpy(destination, source, sizeof(values));
     }
 
     WateringResultScores & operator=(WateringResultScores const & other)
     {
-        i32 const * source = other.values;
-        CopyWateringResultScoreWords(this, source, sizeof(values));
+        void const * const source = other.values;
+        memcpy(values, source, sizeof(values));
         return *this;
     }
 
