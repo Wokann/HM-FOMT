@@ -190,11 +190,6 @@ static inline u8 BarnBirthDate(GameDate * date, u32 total)
     }
     return *reinterpret_cast<u8 *>(date);
 }
-
-static inline u32 FestivalDay(u32 packed_birthday)
-{
-    return (packed_birthday << 25) >> 27;
-}
 #endif
 
 // Add the row stride before the storage offset to preserve Thumb addressing.
@@ -207,6 +202,8 @@ template<bool coop>
 static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestock * animal, i32 row,
     u32 name_slot, i32 visible_index, u32 names_offset, u32 hearts)
 {
+    typedef UiTextTileBuffer<12> NameTiles;
+
     FestivalSelectionNameRow record;
     FestivalSelectionNameRow * entry = &record;
     u32 name_bytes;
@@ -216,36 +213,32 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
         u32 tile = (name_slot + (static_cast<u16>(hearts) >> 16));
         name_bytes = (tile * (sizeof(core->name_tiles[0].tiles) / sizeof(u32)) + name_slot) * sizeof(u32);
     } else
-        name_bytes = name_slot * sizeof(UiTextTileBuffer<12>);
-    // Recompute each address so the tile buffer pointer is not kept across calls.
-    reinterpret_cast<UiTextTileBuffer<12> *>(
-        name_bytes + reinterpret_cast<uptr>(core) + names_offset)
-        ->Clear();
+        name_bytes = name_slot * sizeof(core->name_tiles[0]);
+
+    // Add the stride before the field offset and recompute the address after calls.
+    uptr const base = reinterpret_cast<uptr>(core);
+    reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->Clear();
 #if defined(REGION_JP)
     if (coop)
 #endif
     {
         i32 ink = 1;
         char const * name = animal->GetName();
-        reinterpret_cast<UiTextTileBuffer<12> *>(
-            name_bytes + reinterpret_cast<uptr>(core) + names_offset)
-            ->DrawStringExt(0, 0, name, 0, ink);
+        reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->DrawStringExt(0, 0, name, 0, ink);
     }
 #if defined(REGION_JP)
     else {
-        reinterpret_cast<UiTextTileBuffer<12> *>(
-            name_bytes + reinterpret_cast<uptr>(core) + names_offset)
-            ->DrawStringExt(0, 0, animal->GetName(), 0, 1);
+        reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->DrawStringExt(
+            0, 0, animal->GetName(), 0, 1);
     }
 #endif
     {
         i32 buffer_mask = 3;
-        entry->tiles = reinterpret_cast<UiTextTileBuffer<12> *>(
-            name_bytes + reinterpret_cast<uptr>(core) + names_offset)
-            ->TileData();
+        entry->tiles = reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->TileData();
         {
-            i32 tile = (visible_index & buffer_mask) * 24 + NAME_TILE;
-            Fill2DGfxTilemapRect(&core->scroll->rows[row][3], static_cast<u16>(tile), 12, 2, 0, 32);
+            i32 tile = (visible_index & buffer_mask) * NameTiles::TileCount + NAME_TILE;
+            Fill2DGfxTilemapRect(&core->scroll->rows[row][3], static_cast<u16>(tile),
+                NameTiles::TileWidth, 2, 0, 32);
             entry->destination = BG_VRAM_TILES[tile];
         }
     }
@@ -254,8 +247,7 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
         FestivalSelectionRecords<FestivalSelectionNameRow, 16> * list;
         // This label keeps the list address separate from the tile offset in Thumb.
 append_name:
-        list = reinterpret_cast<FestivalSelectionRecords<FestivalSelectionNameRow, 16> *>(
-            reinterpret_cast<u8 *>(core) + rows_offset);
+        list = reinterpret_cast<FestivalSelectionRecords<FestivalSelectionNameRow, 16> *>(base + rows_offset);
         if (list->count <= 15) {
             new (list->End()) FestivalSelectionNameRow(record);
             ++list->count;
@@ -376,7 +368,9 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
                 static_cast<u16>(
                     season_tile + ((static_cast<u32>(packed_birthday) << 30) >> 30) * SEASON_WIDTH * 2),
                 SEASON_WIDTH, 2, 0, 32);
-            DrawDecimalTo2x2Tilemap(FestivalDay(packed_birthday) + 1,
+            // Extract bits 2-6 before taking the address of the day column.
+            u32 const day = ((static_cast<u32>(packed_birthday) << 25) >> 27) + 1;
+            DrawDecimalTo2x2Tilemap(day,
                 &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
             Fill2DGfxTilemapRect(
                 &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
@@ -451,7 +445,6 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     u32 tiles[DIGIT_WIDTH * 2 * TILE_SIZE_4BPP / sizeof(u32)];
     u16 condition_tiles[3];
 
-    i32 digit;
     u32 names_offset = offsetof(FestivalAnimalSelectionCore, name_tiles);
     EnableHardwareForcedBlank(core);
     {
@@ -482,19 +475,15 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     }
     CopyHardwareDma3(gUiSharedTiles, BG_VRAM_TILES[0], gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
-    {
-        u32 size;
-        for (digit = 0; digit <= 9; ++digit) {
-            u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
-
-            DrawFestivalDigit(*reinterpret_cast<u32 *>(new (&size) UiTextTileDimensions(DIGIT_WIDTH, 2)),
-                tiles, glyph, 0, 1);
-            CopyHardwareDma3(tiles, BG_VRAM_TILES[DIGIT_TILE + digit * DIGIT_WIDTH * 2], sizeof(tiles));
-        }
+    for (i32 digit = 0; digit <= 9; ++digit) {
+        u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
+        UiTextTileDimensions size(DIGIT_WIDTH, 2);
+        DrawFestivalDigit(reinterpret_cast<u32 const &>(size), tiles, glyph, 0, 1);
+        CopyHardwareDma3(tiles, BG_VRAM_TILES[DIGIT_TILE + digit * DIGIT_WIDTH * 2], sizeof(tiles));
     }
     memset(condition_tiles, 0, sizeof(condition_tiles));
     // Retain the stack order for the three condition labels.
-    KeepFestivalTemporaries<49>();
+    KeepFestivalTemporaries<53>();
     i32 tile_offset = 0;
     condition_tiles[0] = tile_offset + 32;
     core->healthy_label.Clear();
@@ -568,7 +557,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     core->scroll = new ScrollState(100, GetHardwareInterruptList(&core->state),
         GetHardwareDisplayState(&core->state), BG_VRAM_DATA->screen_blocks[30]);
     // Separate the row counters from the label temporaries.
-    KeepFestivalTemporaries<160>();
+    KeepFestivalTemporaries<156>();
     i32 row = 0;
     i32 chickens = 0;
     i32 cows = 0;
