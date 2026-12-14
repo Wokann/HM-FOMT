@@ -10,9 +10,6 @@
 #include "hardware_sound.hh"
 #include "fomt_constants.hh"
 
-void * operator new(unsigned long);
-void operator delete(void *);
-
 #pragma interface "new_game_name_entry.hh"
 inline NewGameFreshSaveTransition::NewGameFreshSaveTransition(char const * farm, char const * player,
         GameDate date, char const * dog)

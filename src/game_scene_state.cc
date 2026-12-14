@@ -9,6 +9,7 @@
 #include "hardware_dma_queue.hh"
 #include "world_prop_entities.hh"
 #include "town_map_transition.hh"
+#include "new.hh"
 #include "status_screen_transitions_construction.hh"
 #include "farming_tutorial_transition.hh"
 #include "scene_menu_transitions.hh"
@@ -65,12 +66,6 @@ void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,
 static inline DmaTransferDescriptor * SceneFillDescriptor(DmaTransferDescriptor & fill)
 {
     return &fill;
-}
-
-inline void * operator new(size_t, TownMapTransition * storage) { return storage; }
-inline void * operator new(size_t, ReturnToGameScene * storage)
-{
-    return storage;
 }
 
 static inline u8 SceneClockColon(GameSceneState * state)
@@ -223,14 +218,13 @@ static inline HardwareLinkedList * SceneCommands(GameSceneState * state)
 // Install the constructed pointer before passing the owner to the menu.
 #define PREPARE_GAME_RETURN(owner, resume_kind) \
     Request request(resume_kind); \
-    ReturnToGameScene * storage = \
-        static_cast<ReturnToGameScene *>(::operator new(sizeof(ReturnToGameScene))); \
+    void * storage = ::operator new(sizeof(ReturnToGameScene)); \
     GameStateSaveImage * image = state->save; \
     SceneTransitionOwner owner(SceneTransitionOwner::Pending); \
     { \
         Request copy; \
         copy = request; \
-        ReturnToGameScene * scene = new (storage) ReturnToGameScene(image, &copy); \
+        ReturnToGameScene * scene = new (InPlace, storage) ReturnToGameScene(image, &copy); \
         owner.value = scene; \
     }
 
@@ -684,9 +678,9 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                         break;
                     }
                     case 2: {
-                        TownMapTransition * map = static_cast<TownMapTransition *>(::operator new(sizeof(TownMapTransition)));
+                        void * map = ::operator new(sizeof(TownMapTransition));
                         GameStateSaveImage * game = state->save;
-                        state->pending_transition = new (map) TownMapTransition(1, game);
+                        state->pending_transition = new (InPlace, map) TownMapTransition(1, game);
                         break;
                     }
                     case 3: {

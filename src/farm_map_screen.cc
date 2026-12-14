@@ -11,8 +11,6 @@
 #include "utility/container_algorithms.hh"
 #include "hardware_display_state.hh"
 
-void * operator new(unsigned long);
-
 #include "gbaio.h"
 
 static inline volatile u16 * GetFarmMapTilemapEntry(u32 first_screen, u32 x, u32 y)

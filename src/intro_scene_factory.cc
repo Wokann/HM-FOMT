@@ -6,9 +6,6 @@
 #include FOMT_TEXT_INCLUDE(intro_scene_factory.cc)
 #endif
 
-void * operator new(unsigned long);
-void operator delete(void *);
-
 SceneOwner IntroNameEntryTransition::CreateScene()
 {
     return SceneOwner(new NewGameNameEntryScene);

@@ -11,9 +11,6 @@
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 
-void * operator new(unsigned long);
-void operator delete(void *);
-
 RucksackMenuCore::RucksackMenuCore(GameStateSaveImage * image)
     : GameSceneMenuSelectionCore(image)
 {

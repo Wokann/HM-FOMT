@@ -2,8 +2,6 @@
 #include "farming_tutorial.hh"
 #include "game_scene_actions.hh"
 
-void * operator new(unsigned long);
-
 inline FarmingTutorialScene::FarmingTutorialScene(SceneTransitionOwner next, MaryFarmingTutorialKind value)
     : continuation(next), kind(value), game_object(nullptr),
       talk_window(), screen_blend(nullptr), music_player_0(0),
