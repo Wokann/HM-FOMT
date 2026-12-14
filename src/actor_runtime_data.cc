@@ -1,3 +1,4 @@
+#include "constants/maps.h"
 #include "actor_runtime_data.hh"
 
 WildDogRuntimeData::WildDogRuntimeData()

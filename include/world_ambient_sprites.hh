@@ -1,6 +1,8 @@
 #ifndef WORLD_AMBIENT_SPRITES_HH
 #define WORLD_AMBIENT_SPRITES_HH
 
+#include "constants/animations.h"
+#include "constants/entities.h"
 #include "prelude.h"
 #include "entity.hh"
 #include "scene_sprite_indexed.hh"

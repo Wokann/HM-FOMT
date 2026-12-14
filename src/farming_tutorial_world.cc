@@ -1,3 +1,5 @@
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include <new>
 #include <iterator>
 #include "hardware_dma_queue.hh"
@@ -386,29 +388,29 @@ void FarmingTutorialWorld::SetPlot(i32 x, i32 y, FieldPlot const & plot)
     ((FarmingTutorialMap *)data.map.value)->SetPlot(x, y, plot);
 }
 
-void FarmingTutorialWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator)
+void FarmingTutorialWorld::RefreshChickenCoopIncubator(i32 incubator)
 {
     RefreshWorldMapCoopIncubator(data.map.value, incubator);
 }
 
-MaryItemArticleId FarmingTutorialWorld::SwapRecordPlayerAlbum(MaryItemArticleId article)
+i32 FarmingTutorialWorld::SwapRecordPlayerAlbum(i32 article)
 {
     ShowWorldMapRecordPlayerWithAlbum(data.map.value);
-    return (MaryItemArticleId)0;
+    return 0;
 }
 
-MaryItemArticleId FarmingTutorialWorld::RemoveRecordPlayerAlbum()
+i32 FarmingTutorialWorld::RemoveRecordPlayerAlbum()
 {
     ShowWorldMapEmptyRecordPlayer(data.map.value);
-    return (MaryItemArticleId)0;
+    return 0;
 }
 
-void FarmingTutorialWorld::RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough)
+void FarmingTutorialWorld::RefreshChickenFeedTrough(i32 trough)
 {
     RefreshCoopFeedTrough(data.map.value, trough);
 }
 
-void FarmingTutorialWorld::RefreshBarnFeedTrough(MaryBarnFeedTroughIndex trough)
+void FarmingTutorialWorld::RefreshBarnFeedTrough(i32 trough)
 {
     ::RefreshBarnFeedTrough(data.map.value, trough);
 }

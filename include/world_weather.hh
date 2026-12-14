@@ -46,7 +46,7 @@ struct WorldWeatherParticle {
     i32 y_q16;
 };
 
-// Mode numbering belongs to this renderer, not to the saved MaryWeather enum.
+// Mode numbering belongs to this renderer, not to the saved Weather enum.
 // The native constructor populates only the counted resource/particle records.
 struct GameSceneWeatherEffect {
     enum Kind {

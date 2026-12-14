@@ -1,3 +1,9 @@
+#include "constants/blacksmith.h"
+#include "constants/calendar.h"
+#include "constants/maps.h"
+#include "constants/television.h"
+#include "constants/upgrades.h"
+#include "constants/weather.h"
 #include "prelude.h"
 #include "utility/algorithm.hh"
 #include FOMT_TEXT_INCLUDE(game_state.cc)
@@ -498,7 +504,7 @@ static inline void AppendMemorialAnimalName(FixedStr<899> & output, char const *
 }
 
 extern "C" void AppendAnimalMemorialNames(GameSceneState * state,
-    MaryLivestockLifeState life_state, FixedStr<899> & output)
+    i32 life_state, FixedStr<899> & output)
 {
     // The original copies both controls before iterating over the animals.
     char line_break_storage[sizeof("\r\n")];

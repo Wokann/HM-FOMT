@@ -1,6 +1,8 @@
 #ifndef FIELD_HH
 #define FIELD_HH
 
+#include "constants/calendar.h"
+#include "constants/weather.h"
 #include "prelude.h"
 
 #include "rucksack_item.hh" // note: fwdable
@@ -28,7 +30,7 @@ struct FieldPlot
 
     u32 GetInitialObstacleDurability() const;
     bool IsTerrainBlocking() const;
-    MaryScriptId GetInteractionScriptId() const;
+    i32 GetInteractionScriptId() const;
     void SetSoilState(int soil);
     void SetContents(int type, int stage);
     u32 TillSoil(bool sunny);

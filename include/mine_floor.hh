@@ -2,7 +2,6 @@
 #define MINE_FLOOR_HH
 
 #include "prelude.h"
-#include "fomt_constants.hh"
 
 struct GameStateSaveImage;
 
@@ -57,7 +56,7 @@ struct ALIGN(4) MineFloorPosition {
 struct MineFloorState
 {
     MineFloorState();
-    MineFloorPosition GenerateLayout(MaryMineKind mine_kind, u32 floor,
+    MineFloorPosition GenerateLayout(i32 mine_kind, u32 floor,
         MineFloorPosition const * input, u32 count);
     void PlaceSpringMineItems(u32 floor, i32 rock_count, MineFloorPosition const * excluded);
     u32 GetSpringBuriedItemTableIndex(u32 floor) const;

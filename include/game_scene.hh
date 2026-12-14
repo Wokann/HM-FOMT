@@ -2,7 +2,6 @@
 #define GAME_SCENE_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
 
 // Memorial pieces are assembled by this scene and its save-image helper.
 extern char const gText_AnimalMemorial_LineBreak[];
@@ -22,7 +21,7 @@ struct GameStateSaveImage;
 // signed coordinates. Its natural padding remains untouched when unused.
 struct GameSceneTownMapSelection {
     bool has_selection;
-    MaryMapId map : 16;
+    u32 map : 16;
     i16 x;
     i16 y;
 };
@@ -113,7 +112,7 @@ struct GameSceneResumeRequest {
     union {
         u8 unk_04[8];
         GameSceneTownMapSelection town_map_selection;
-        MaryGameCubeLinkResult gamecube_link_result;
+        i32 gamecube_link_result;
         bool harvest_sprite_minigame_succeeded;
         bool chicken_festival_won;
         i32 festival_animal_index;  // Original livestock slot, or -1 on cancellation.
@@ -175,7 +174,7 @@ struct GameScene : AScene {
     void PlaySong(i32 mode, u32 sequence);
     void StopAllSongs();
     void OpenSupermarketShop();
-    void OpenSupermarketPurchase(MarySupermarketItemId item);
+    void OpenSupermarketPurchase(i32 item);
     void OpenBeachCafeShop();
     void OpenYodelRanchShop();
     void OpenWineryShop();
@@ -197,15 +196,15 @@ struct GameScene : AScene {
     void StartFarmInheritanceFlashback();
     void OpenRucksackMenu();
     void OpenTownMap(u8 allow_teleport);
-    void SelectFestivalAnimal(MaryFestivalAnimalKind kind);
+    void SelectFestivalAnimal(i32 kind);
     void RunStaffCredits();
-    void OpenFarmingTutorial(MaryFarmingTutorialKind kind);
-    void OpenNameEntry(MaryNameEntryKind kind, MaryNameEntryTargetIndex target_index);
+    void OpenFarmingTutorial(i32 kind);
+    void OpenNameEntry(i32 kind, i32 target_index);
     void FlashScreenColor(u32 color);
     void RebuildMapEntitiesForNewDay();
-    void RunHarvestSpriteAnimalCareMinigame(MaryCharacterId sprite_id);
-    void RunHarvestSpriteHarvestingMinigame(MaryCharacterId sprite_id);
-    void RunHarvestSpriteWateringMinigame(MaryCharacterId sprite_id);
+    void RunHarvestSpriteAnimalCareMinigame(i32 sprite_id);
+    void RunHarvestSpriteHarvestingMinigame(i32 sprite_id);
+    void RunHarvestSpriteWateringMinigame(i32 sprite_id);
     void OpenWonShop();
     void OpenCarpenterShop();
     void OpenBlacksmithShop();
@@ -236,7 +235,7 @@ struct GameScene : AScene {
     // The native command borrows the script VM's packed hour/minute value.
     void SetGameTime(GameTime const & time);
     void RunChickenFestivalContest();
-    void RunHorseRace(MaryFestivalHorseRaceMode mode);
+    void RunHorseRace(i32 mode);
     void OpenHorseRaceMedalExchange();
     void RunFrisbeeGame(bool contest);
     void ShowFrisbeeScoreboard();
@@ -246,8 +245,8 @@ struct GameScene : AScene {
     void RestoreAfterCookingMenu();
     void PrepareRecipeMenuTransition();
     void RestoreAfterRecipeMenu();
-    void RefreshBarnFeedTrough(MaryBarnFeedTroughIndex trough);
-    void RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough);
+    void RefreshBarnFeedTrough(i32 trough);
+    void RefreshChickenFeedTrough(i32 trough);
     void StartShipmentBoxDepositAnimation();
     bool IsPlayerRidingHorse();
     bool TryShipPlayerHeldItem();
@@ -256,30 +255,28 @@ struct GameScene : AScene {
     void ThrowPlayerHeldItem();
     void UsePlayerHeldItem();
     void ClearPlayerHeldItem();
-    MaryItemArticleId RemoveRecordPlayerAlbum();
-    MaryItemArticleId SwapRecordPlayerAlbum(MaryItemArticleId article);
-    void SetEntityEventScript(u32 entity_id, MaryScriptId script_id);
+    i32 RemoveRecordPlayerAlbum();
+    i32 SwapRecordPlayerAlbum(i32 article);
+    void SetEntityEventScript(u32 entity_id, i32 script_id);
     void ClearEntityEventScript(u32 entity_id);
-    void SetTelevisionProgram(MaryTelevisionProgramId program);
+    void SetTelevisionProgram(i32 program);
     void EndTelevisionProgram();
     void EnableScriptedNpcControl();
     void DisableScriptedNpcControl();
-    void LightFireplaceAtLocation(MaryMapId map);
-    void SetVaseArticleId(MaryItemArticleId article);
-    void BeginEggIncubation(MaryChickenCoopIncubatorIndex incubator);
+    void LightFireplaceAtLocation(i32 map);
+    void SetVaseArticleId(i32 article);
+    void BeginEggIncubation(i32 incubator);
     void RefreshAllNpcSchedules();
-    void ChangePlayerStaminaAndFatigue(MaryStaminaDelta stamina_delta,
-        MaryFatigueDelta fatigue_delta);
-    void CreateFarmHorse(MaryBool skip_creation, MaryAnimalHorseAgeStage age_stage,
-        MaryMapId map, MaryMapSpaceX x, MaryMapSpaceY y);
-    void RemoveFarmHorse(MaryBool skip_removal, i32 unused_value);
-    MaryAnimalSlotIndex GetInteractingAnimalIndex();
+    void ChangePlayerStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta);
+    void CreateFarmHorse(i32 skip_creation, i32 age_stage, i32 map, i32 x, i32 y);
+    void RemoveFarmHorse(i32 skip_removal, i32 unused_value);
+    i32 GetInteractingAnimalIndex();
     bool IsPlayerHoldingTool();
-    void BeginHoldingActorGraphic(MaryAnimationId animation_id);
+    void BeginHoldingActorGraphic(i32 animation_id);
     void ObtainPowerBerry();
     void ObtainMysticBerry();
-    bool IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id);
-    MaryHeldItemKind GetPresentedItemKind();
+    bool IsHarvestSpriteDailyWorkComplete(i32 sprite_id);
+    i32 GetPresentedItemKind();
     i32 GetPresentedItemId();
     i32 IsPresentedItemGiftWrapped();
     FishingCatchResult const * GetCaughtFish();
@@ -288,11 +285,11 @@ struct GameScene : AScene {
     // Returns whether a fade was requested; it does not wait for completion.
     bool FadeOutBackgroundMusic();
     void CreatePlayerChildEntity();
-    void SetContestAnimal(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
-    void ClearContestAnimal(MaryAnimalKind animal_kind);
-    MaryAnimalSlotIndex GetContestAnimalIndex(MaryAnimalKind animal_kind);
-    void OpenDoor(MaryDoorIndex door_index);
-    void CloseDoor(MaryDoorIndex door_index);
+    void SetContestAnimal(i32 animal_kind, i32 animal_index);
+    void ClearContestAnimal(i32 animal_kind);
+    i32 GetContestAnimalIndex(i32 animal_kind);
+    void OpenDoor(i32 door_index);
+    void CloseDoor(i32 door_index);
     void RedrawRucksackShelfAfterPurchase();
     void RedrawBlueFeatherShelfAfterPurchase();
     void func_08016C10();
@@ -302,19 +299,18 @@ struct GameScene : AScene {
     void PlayStarSparkleEffect();
     void EnterHotSpringBathingState();
     void ExitHotSpringBathingState();
-    void RefreshEntity(MaryEntityId entity_id);
-    void RemoveEntity(MaryEntityId entity_id);
+    void RefreshEntity(i32 entity_id);
+    void RemoveEntity(i32 entity_id);
     void PreservePlayerLocationForNextDay();
     void ClearPreservedPlayerLocation();
-    MaryMapId GetPreservedPlayerMapId();
+    i32 GetPreservedPlayerMapId();
     void EatRandomMeal();
     void PreparePlayerForScriptedAnimation();
     void RestorePlayerAfterScriptedAnimation();
-    void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x, MaryMapSpaceY y,
-        MaryEventIconLayer layer, MaryEventIconId icon_id);
-    void RemoveEventIcon(MaryEventIconSlot slot);
-    void SetPlayerActorUpdateSuspended(MaryBool suspended);
-    void ShowPlayerHoldingTool(MaryItemToolId tool_id);
+    void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, i32 icon_id);
+    void RemoveEventIcon(i32 slot);
+    void SetPlayerActorUpdateSuspended(i32 suspended);
+    void ShowPlayerHoldingTool(i32 tool_id);
     void CureAllSickLivestock();
 };
 

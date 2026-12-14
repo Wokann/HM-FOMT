@@ -1,3 +1,5 @@
+#include "constants/food.h"
+#include "constants/portraits.h"
 #include "decimal_text.hh"
 #include "font_decimal.hh"
 #include "font_draw.hh"

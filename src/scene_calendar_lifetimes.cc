@@ -1,4 +1,5 @@
 #pragma implementation "scene_calendar.hh"
+#include "constants/calendar.h"
 #include "scene_calendar.hh"
 #include "scene_calendar_core.hh"
 #include "decimal_text.hh"

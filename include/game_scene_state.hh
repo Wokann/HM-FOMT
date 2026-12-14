@@ -13,7 +13,7 @@
 #include "hardware_display_state.hh"
 #include "hardware_sprite_buffer.hh"
 #include "script_engine.hh"
-#include "fomt_constants.hh"
+#include "constants/songs.h"
 #include "utility/vec2.hh"
 #include "resource_handle.hh"
 #include "obj_palette_collection.hh"

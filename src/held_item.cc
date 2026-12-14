@@ -1,3 +1,5 @@
+#include "constants/articles.h"
+#include "constants/food.h"
 #include "held_item.hh"
 
 HeldItem::HeldItem()

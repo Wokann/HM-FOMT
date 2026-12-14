@@ -13,7 +13,7 @@
 #pragma interface "farming_tutorial.hh"
 
 struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScriptEngine {
-    FarmingTutorialScene(SceneTransitionOwner next, MaryFarmingTutorialKind value);
+    FarmingTutorialScene(SceneTransitionOwner next, i32 value);
     virtual SceneTransitionOwner Run();
     virtual int OnCall(int id);
     virtual ~FarmingTutorialScene();
@@ -21,7 +21,7 @@ struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScript
 
     SceneTransitionOwner continuation;
     // Run indexes gFarmingTutorialScriptIds before the Mary script table.
-    MaryFarmingTutorialKind kind;
+    i32 kind;
     // Run initializes this state before it is consumed.
     u32 script_state;
     SmartPtr<FarmingTutorialWorldBase> game_object;

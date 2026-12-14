@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "sprite_oam.h"
 #include "thumb_register_scope.h"
 #include "ui_text_window_border.hh"

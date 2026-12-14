@@ -2,7 +2,6 @@
 #define SCENE_MINIGAMES_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
 
 struct HarvestSpriteInstructionPortraitOrder {
     u32 by_sprite_variant[7];
@@ -25,34 +24,34 @@ struct ChickenFestivalContestScene : AScene {
 
 
 struct HarvestSpriteAnimalCareScene : AScene {
-    inline HarvestSpriteAnimalCareScene(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id);
+    inline HarvestSpriteAnimalCareScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual ~HarvestSpriteAnimalCareScene();
     virtual SceneTransitionOwner Run();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryCharacterId sprite_id;
+    i32 sprite_id;
 };
 
 #pragma interface "scene_minigames_lifetimes.cc"
 
 struct HarvestSpriteHarvestingScene : AScene {
-    inline HarvestSpriteHarvestingScene(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id);
+    inline HarvestSpriteHarvestingScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual ~HarvestSpriteHarvestingScene();
     virtual SceneTransitionOwner Run();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryCharacterId sprite_id;
+    i32 sprite_id;
 };
 
 #pragma interface "scene_minigames_lifetimes.cc"
 
 struct HarvestSpriteWateringScene : AScene {
-    inline HarvestSpriteWateringScene(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id);
+    inline HarvestSpriteWateringScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual ~HarvestSpriteWateringScene();
     virtual SceneTransitionOwner Run();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryCharacterId sprite_id;
+    i32 sprite_id;
 };
 
 #pragma interface "scene_minigames_lifetimes.cc"
@@ -66,19 +65,19 @@ inline ChickenFestivalContestScene::ChickenFestivalContestScene(
     : continuation(next), save(image) {}
 
 inline HarvestSpriteAnimalCareScene::HarvestSpriteAnimalCareScene(
-    SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id)
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
 
 inline HarvestSpriteAnimalCareScene::~HarvestSpriteAnimalCareScene() {}
 
 inline HarvestSpriteHarvestingScene::HarvestSpriteHarvestingScene(
-    SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id)
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
 
 inline HarvestSpriteHarvestingScene::~HarvestSpriteHarvestingScene() {}
 
 inline HarvestSpriteWateringScene::HarvestSpriteWateringScene(
-    SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id)
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
 
 inline HarvestSpriteWateringScene::~HarvestSpriteWateringScene() {}

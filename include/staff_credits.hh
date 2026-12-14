@@ -2,7 +2,6 @@
 #define STAFF_CREDITS_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
 
 #include "prelude.h"
 

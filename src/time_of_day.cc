@@ -1,3 +1,4 @@
+#include "constants/calendar.h"
 #include "time_of_day.hh"
 
 EC u32 GetTimeOfDayTransitionValue(u8 hour, u8 minute, u32 season, TimeOfDayPeriod period)

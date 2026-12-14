@@ -1,3 +1,4 @@
+#include "constants/tools.h"
 #include "hardware_display_state.hh"
 #include "hardware_dma.hh"
 #include "font.hh"

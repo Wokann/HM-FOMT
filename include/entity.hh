@@ -1,6 +1,7 @@
 #ifndef ENTITY_HH
 #define ENTITY_HH
 
+#include "constants/maps.h"
 #include "prelude.h"
 
 #include "actor.hh" // TODO: move Location

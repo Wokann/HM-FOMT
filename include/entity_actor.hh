@@ -59,7 +59,7 @@ struct EntitySpriteController : EntityVisualController {
     void SetEffectOffsetKind(u32 value);
     void StartEffect(u32 index, bool persistent);
     void StopEffect();
-    // Canonical values are MaryEntityAuxRenderProfile. Native callers
+    // Canonical values are EntityAuxRenderProfile. Native callers
     // store the low byte without validation.
     void SetAuxRenderProfile(u32 profile);
     void SetAuxSpriteYOffset(u32 value);
@@ -82,7 +82,7 @@ struct AActorEntity : public AEntity
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
 
     /* vt+34 */ virtual u32 vfunc_34();
-    /* vt+38 */ virtual void SetEventScript(MaryScriptId script_id);
+    /* vt+38 */ virtual void SetEventScript(i32 script_id);
 
     bool IsOnCurrentMap() const;
     void SetMovementSpeed(i32 speed_q16);
@@ -138,7 +138,7 @@ struct ScriptVisualEffectActor : AActorEntity {
     virtual Box GetBox() const;
     virtual EntityVisualController * CreateVisualController();
     virtual u32 vfunc_34(); // Return the script ID from the borrowed record.
-    virtual void SetEventScript(MaryScriptId script_id);
+    virtual void SetEventScript(i32 script_id);
 
     // Destruction writes the current location and base animation back here.
     GameSceneControllerActorRecord * record;
@@ -196,7 +196,7 @@ inline void AActorEntity::SetAnimIfChanged(u32 animation)
 }
 
 // Base actors deliberately ignore script assignment; concrete actors override it.
-inline void AActorEntity::SetEventScript(MaryScriptId script_id)
+inline void AActorEntity::SetEventScript(i32 script_id)
 {
 }
 

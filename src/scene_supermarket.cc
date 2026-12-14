@@ -1,3 +1,7 @@
+#include "constants/calendar.h"
+#include "constants/food.h"
+#include "constants/portraits.h"
+#include "constants/tools.h"
 #include <new>
 #include "font_decimal.hh"
 #include "font_draw.hh"
@@ -407,7 +411,7 @@ SceneTransitionOwner SupermarketScene::Run()
 }
 
 SupermarketPurchaseSceneCore::SupermarketPurchaseSceneCore(
-    GameStateSaveImage * image, MarySupermarketItemId item)
+    GameStateSaveImage * image, i32 item)
     : ShopScreenCore(image), item_id(item), phase(0)
 {
 }
@@ -630,7 +634,7 @@ deliver_food:
 
 SupermarketPurchaseScene::SupermarketPurchaseScene(
     SceneTransitionOwner next, GameStateSaveImage * image,
-    MarySupermarketItemId item)
+    i32 item)
     : core(new SupermarketPurchaseSceneCore(image, item)),
       continuation(next)
 {

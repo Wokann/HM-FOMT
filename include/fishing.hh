@@ -2,7 +2,7 @@
 #define FISHING_HH
 
 #include "prelude.h"
-#include "fomt_constants.hh"
+#include "constants/fishing.h"
 #include "rucksack_item.hh"
 #include "fishing_area.hh"
 
@@ -41,11 +41,11 @@ struct FishingCatchResult {
     RucksackItem item;
     bool power_berry;
     bool king_fish;
-    MaryFishingRecordId king_fish_record;
+    i32 king_fish_record;
     bool new_size_record;
 };
 
-// One record per MaryFishingRecordId. The native reader uses a 32-byte stride.
+// One record per FishingRecordId. The native reader uses a 32-byte stride.
 // The old ARM ABI rounds these 30 bytes to 32; the tail is padding.
 // Each seasonal row selects one of seven fishing areas: zero excludes a catch,
 // abs(value) - 1 selects the rod level, and the sign selects the 70/30 pool.

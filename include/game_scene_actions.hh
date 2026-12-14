@@ -1,6 +1,8 @@
 #ifndef GAME_SCENE_ACTIONS_HH
 #define GAME_SCENE_ACTIONS_HH
 
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "prelude.h"
 
 struct GameSceneState;

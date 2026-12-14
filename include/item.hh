@@ -3,7 +3,6 @@
 
 #include "prelude.h"
 
-#include "fomt_constants.hh"
 
 struct FoodInfo
 {

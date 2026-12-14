@@ -1,7 +1,10 @@
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/weather.h"
 #include "config.h"
 #include "field.hh"
 #include "field_data.hh"
-#include "data/scripts/fomt_scripts.mary.h"
+#include "fomt_scripts.mary.h"
 
 FieldPlot::FieldPlot()
     : soil_state(0), contents_type(0), contents_stage(0), growth_days(0), obstacle_durability(GetInitialObstacleDurability())
@@ -86,7 +89,7 @@ bool FieldPlot::IsTerrainBlocking() const
     return false;
 }
 
-MaryScriptId FieldPlot::GetInteractionScriptId() const
+i32 FieldPlot::GetInteractionScriptId() const
 {
     int val = contents_stage;
 

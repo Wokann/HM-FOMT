@@ -1,5 +1,5 @@
 #include "cooking_recipe.hh"
-#include "fomt_constants.mary.h"
+#include "constants/food.h"
 
 #define INGREDIENT_COUNT ((i32)ARRAY_COUNT(((CookingRecipeRecord const *)0)->ingredients))
 #define UTENSIL_COUNT 12

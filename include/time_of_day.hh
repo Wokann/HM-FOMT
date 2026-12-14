@@ -1,6 +1,7 @@
 #ifndef TIME_OF_DAY_HH
 #define TIME_OF_DAY_HH
 
+#include "constants/calendar.h"
 #include "time_of_day_types.hh"
 #include <algorithm>
 

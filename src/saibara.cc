@@ -1,3 +1,4 @@
+#include "constants/blacksmith.h"
 #include "saibara.hh"
 
 #include <stdlib.h>

@@ -1,3 +1,7 @@
+#include "constants/articles.h"
+#include "constants/food.h"
+#include "constants/products.h"
+#include "constants/tools.h"
 #include "config.h"
 #include "item.hh"
 

@@ -1,3 +1,4 @@
+#include "constants/calendar.h"
 #include "npc_schedule_lou.hh"
 #include "game_state.hh"
 

@@ -1,3 +1,6 @@
+#include "constants/maps.h"
+#include "constants/mines.h"
+#include "constants/tools.h"
 #include "config.h"
 #include "time_of_day.hh"
 #include "mine_floor.hh"
@@ -60,7 +63,7 @@ MineFloorState::MineFloorState()
     }
 }
 
-MineFloorPosition MineFloorState::GenerateLayout(MaryMineKind mine_kind,
+MineFloorPosition MineFloorState::GenerateLayout(i32 mine_kind,
     u32 floor, MineFloorPosition const * input, u32 count)
 {
     MineFloorPosition result;
@@ -569,7 +572,7 @@ u32 MineFloorState::ProcessItemCode(u32 code, GameStateSaveImage & game)
     i32 floor;
     switch (code) {
     case MINE_ITEM_POWER_BERRY:
-        if (game.farmer.GetLocation().map <= static_cast<i32>(MAP_SPRING_MINE_FLOOR_255)) {
+        if (static_cast<i32>(game.farmer.GetLocation().map) <= MAP_SPRING_MINE_FLOOR_255) {
             if (found_spring_mine_power_berry == false) {
                 found_spring_mine_power_berry = true;
             } else {
@@ -959,7 +962,7 @@ void MineFloorState::CopyCurrentItemWeights(u8 * weights, GameStateSaveImage con
     // The highest bit of the 10-bit map ID is set in deep lake mine floors.
     if (game.farmer.GetLocation().map > static_cast<u32>(MAP_SPRING_MINE_FLOOR_255)) {
 #else
-    if (game.farmer.GetLocation().map > static_cast<i32>(MAP_SPRING_MINE_FLOOR_255)) {
+    if (static_cast<i32>(game.farmer.GetLocation().map) > MAP_SPRING_MINE_FLOOR_255) {
 #endif
         u32 floor = game.farmer.GetLocation().map - static_cast<i32>(MAP_LAKE_MINE_FLOOR_0);
         u32 index = GetLakeBuriedItemTableIndex(floor);

@@ -8,7 +8,8 @@
 #include "new_game_data.hh"
 #include "hardware_manager.hh"
 #include "hardware_sound.hh"
-#include "fomt_constants.hh"
+#include "constants/calendar.h"
+#include "constants/songs.h"
 
 #pragma interface "new_game_name_entry.hh"
 inline NewGameFreshSaveTransition::NewGameFreshSaveTransition(char const * farm, char const * player,

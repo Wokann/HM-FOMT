@@ -1,3 +1,4 @@
+#include "constants/tools.h"
 #include "cursed_tool.hh"
 
 u8 const gCursedToolProgressLimits[CURSED_TOOL_COUNT] = {

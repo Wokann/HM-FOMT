@@ -2,14 +2,13 @@
 #define NAME_ENTRY_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
 #include "name_entry_lifetimes.hh"
 #pragma interface "name_entry.hh"
 
 // This body is also inlined by the scene transition factory. Its retained
 // standalone entry follows Run in the ordinary name-entry implementation.
 inline SavedNameEntryScene::SavedNameEntryScene(SceneTransitionOwner next,
-    GameStateSaveImage * image, MaryNameEntryKind input_kind, u8 index)
+    GameStateSaveImage * image, i32 input_kind, u8 index)
     : continuation(next), save(image), kind(input_kind), target_index(index) {}
 
 

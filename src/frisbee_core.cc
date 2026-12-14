@@ -1,3 +1,6 @@
+#include "constants/animations.h"
+#include "constants/articles.h"
+#include "constants/songs.h"
 #include "allocation_failure.hh"
 #include "frisbee_core.hh"
 #include "utility/algorithm.hh"

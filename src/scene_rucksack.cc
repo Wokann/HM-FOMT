@@ -1,3 +1,5 @@
+#include "constants/animations.h"
+#include "constants/articles.h"
 #include "game_menu_item_icon_ops.hh"
 #include "rucksack.hh"
 #include "prelude.h"

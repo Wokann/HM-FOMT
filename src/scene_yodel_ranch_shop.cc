@@ -1,3 +1,8 @@
+#include "constants/calendar.h"
+#include "constants/maps.h"
+#include "constants/name_entry.h"
+#include "constants/portraits.h"
+#include "constants/tools.h"
 #include "config.h"
 #include "game_state.hh"
 #include "money_account.hh"
@@ -1049,7 +1054,7 @@ SceneTransitionOwner YodelRanchShopScene::Run()
     i32 result = core->Run();
     if (result != -1) {
         u32 selection = core->GetAnimalChoice();
-        MaryNameEntryKind kind = selection != 0 ? NAME_ENTRY_SHEEP : NAME_ENTRY_COW;
+        i32 kind = selection != 0 ? NAME_ENTRY_SHEEP : NAME_ENTRY_COW;
         SceneTransitionOwner next(new YodelRanchShopTransition(continuation, save,
             selection != 0 ? 2 : 1));
         return SceneTransitionOwner(new SavedNameEntryTransition(next, save, kind, result));

@@ -3,7 +3,6 @@
 
 #include "scene.hh"
 #include "smart_ptr.hh"
-#include "fomt_constants.hh"
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 
@@ -25,7 +24,7 @@ struct SupermarketScene : AScene {
 };
 
 struct SupermarketPurchaseScene : AScene {
-    SupermarketPurchaseScene(SceneTransitionOwner next, GameStateSaveImage * image, MarySupermarketItemId item);
+    SupermarketPurchaseScene(SceneTransitionOwner next, GameStateSaveImage * image, i32 item);
     virtual ~SupermarketPurchaseScene();
     virtual SceneTransitionOwner Run();
 
@@ -46,18 +45,18 @@ struct SupermarketSceneCore : ShopScreenCore {
 };
 
 struct SupermarketPurchaseSceneCore : ShopScreenCore {
-    SupermarketPurchaseSceneCore(GameStateSaveImage * image, MarySupermarketItemId item);
+    SupermarketPurchaseSceneCore(GameStateSaveImage * image, i32 item);
     virtual ~SupermarketPurchaseSceneCore();
     void UpdateDescription(u32 selection);
     void Run();
 
-    MarySupermarketItemId item_id;
+    i32 item_id;
     FixedStr<99> description;
     i32 phase;
 };
 
 // Both catalogs store an item identifier and price. The seed menu uses
-// ToolUi; the separate grocery purchase flow uses FoodUi and MarySupermarketItemId.
+// ToolUi; the separate grocery purchase flow uses FoodUi and SupermarketItemId.
 struct SupermarketCatalogEntry
 {
     u32 item_id;

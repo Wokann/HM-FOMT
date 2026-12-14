@@ -1,3 +1,5 @@
+#include "constants/calendar.h"
+#include "constants/entities.h"
 #include "world_ambient_construction.hh"
 #include "game_object.hh"
 #include "game_scene_actions.hh"

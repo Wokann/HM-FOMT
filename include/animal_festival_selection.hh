@@ -2,7 +2,7 @@
 #define ANIMAL_FESTIVAL_SELECTION_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
+#include "constants/festivals.h"
 
 #include "prelude.h"
 
@@ -122,7 +122,7 @@ struct FestivalSelectionCursor {
 // The native selection keeps the requested kind even when no animal is chosen.
 struct FestivalAnimalSelectionResult {
     FestivalAnimalSelectionResult() : kind(FESTIVAL_ANIMAL_CHICKEN), animal_index(-1) {}
-    MaryFestivalAnimalKind kind;
+    i32 kind;
     i32 animal_index; // -1 means the selection was cancelled.
 };
 
@@ -165,7 +165,7 @@ struct FestivalAnimalSelectionCore;
 
 struct FestivalAnimalSelectionScene : AScene {
     FestivalAnimalSelectionScene(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryFestivalAnimalKind kind);
+        i32 kind);
     virtual ~FestivalAnimalSelectionScene();
     virtual SceneTransitionOwner Run();
     FestivalAnimalSelectionResult GetSelectionResult() const;
@@ -175,10 +175,10 @@ struct FestivalAnimalSelectionScene : AScene {
 // Only constructed ranges and owned resources participate in destruction.
 struct FestivalAnimalSelectionCore : HardwareContext {
     FestivalAnimalSelectionCore(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryFestivalAnimalKind kind);
+        i32 kind);
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryFestivalAnimalKind kind;
+    i32 kind;
     FestivalAnimalSelectionResult result;
     SmartPtr<ScrollState> scroll;
     i16 scroll_position;

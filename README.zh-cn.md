@@ -35,9 +35,9 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
 - `asm/` 存放汇编宏和常量，独立的启动、平台和声音驱动汇编放在 `src/`。
   待高级化的汇编保留在所属模块的 C/C++ 文件中。
 - `text/<region>/` 存放各版游戏文本，`reference_guide/` 存放图书指南页面，
-  `script/` 存放 Mary 脚本文本表。`data/scripts/` 中带文本表的编号脚本
-  包含对应区域的同名文本头。
-  [include/fomt_constants.mary.h](include/fomt_constants.mary.h) 提供常规代码与脚本共用的常量。
+  `script/` 存放 Mary 脚本文本表。脚本中的 `#include` 指定文本头路径，
+  Make 通过 `-I` 提供所选区域的搜索目录。原生代码按需引用[主题常量头](include/constants/)，
+  脚本通过[常量总表](include/fomt_constants.mary.h)引用这些定义。
 - `graphics/` 按主题存放索引 BMP 图块、调色板和屏幕地图。地图位于 `graphics/maps/`，
   索引资源包位于 `graphics/archives/`，直接调用的图形位于 `graphics/others/`。
   地区变体用文件名后缀区分。

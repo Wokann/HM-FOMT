@@ -1,3 +1,7 @@
+#include "constants/articles.h"
+#include "constants/food.h"
+#include "constants/portraits.h"
+#include "constants/songs.h"
 #include "horse_race_medal_exchange.hh"
 #include "game_state_types.hh"
 #include "hardware_blend.hh"

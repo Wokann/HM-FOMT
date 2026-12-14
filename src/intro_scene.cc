@@ -18,7 +18,7 @@ u8 const * const gIntroSceneStartupBgTilemaps[4] = {
 
 EXTERN_C_END
 
-#include "fomt_constants.hh"
+#include "constants/songs.h"
 #include "gbaio.h"
 #include "compression.hh"
 #include "random.hh"

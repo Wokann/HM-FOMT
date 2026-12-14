@@ -1,3 +1,5 @@
+#include "constants/portraits.h"
+#include "constants/songs.h"
 #include "allocation_failure.hh"
 #include "utility/container_algorithms.hh"
 #include "scene_minigames.hh"

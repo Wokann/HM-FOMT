@@ -1,6 +1,7 @@
 #ifndef TOWN_MAP_TRANSITION_HH
 #define TOWN_MAP_TRANSITION_HH
 
+#include "constants/maps.h"
 #include "town_map_selection.hh"
 
 struct GameStateSaveImage;

@@ -1,3 +1,6 @@
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "npc_schedule.hh"
 #include "byte_search.h"
 #include "npc_collection.hh"
@@ -51,7 +54,7 @@ static inline void PreviousGameDate(GameDate & date)
 }
 
 struct PACKED ScheduleWeekday {
-    MaryDayOfWeek value : 3;
+    u32 value : 3;
 
     explicit ScheduleWeekday(u32 days)
     {
@@ -88,8 +91,7 @@ GameDayDate::GameDayDate(GameCalendar const & calendar)
         PreviousGameDate(date);
         if (date.GetSeason() == SEASON_WINTER && date.GetDay() == 29)
             --year;
-        weekday.value = static_cast<MaryDayOfWeek>(
-            weekday.value > 1 ? weekday.value - 1 : 6);
+        weekday.value = static_cast<i32>(weekday.value) > 1 ? weekday.value - 1 : 6;
     }
     this->year = year;
     this->season = date.GetSeason();

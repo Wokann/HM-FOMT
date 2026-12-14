@@ -1,3 +1,8 @@
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/fishing.h"
+#include "constants/food.h"
+#include "constants/products.h"
 #include "fishing.hh"
 
 #include <stddef.h>
@@ -681,7 +686,7 @@ extern "C" FishingCatchResult SelectFishingCatch(u32 area, u8 charge_level, Game
         result.name = save->fishing_records.GetName(selected);
         if (selected > FISHING_RECORD_LAKE_SMELT) {
             result.king_fish = true;
-            result.king_fish_record = static_cast<MaryFishingRecordId>(selected);
+            result.king_fish_record = selected;
         }
     }
 

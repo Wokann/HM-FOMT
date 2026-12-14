@@ -1,3 +1,5 @@
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "npc_locations.hh"
 
 static inline void InitializeNpcLocation(ActorLocation * destination, Location const & position, int facing)

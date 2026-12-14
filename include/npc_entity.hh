@@ -18,7 +18,7 @@ struct ANpcEntity : public AActorEntity
     virtual void ResumeNormalUpdates();
     // The NPC override chooses its explicit script or its default script ID.
     virtual u32 vfunc_34();
-    virtual void SetEventScript(MaryScriptId script_id);
+    virtual void SetEventScript(i32 script_id);
     /* vt+3C */ virtual void UpdateSchedule(i32 refresh_kind);
 
     GameStateSaveImage const * GetScheduleContext() const;

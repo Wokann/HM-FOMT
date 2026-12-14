@@ -1,5 +1,5 @@
 #include "animal_data.hh"
-#include "fomt_constants.hh"
+#include "constants/entities.h"
 
 #include FOMT_TEXT_INCLUDE(animal_data.cc)
 

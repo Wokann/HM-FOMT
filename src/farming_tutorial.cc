@@ -1,6 +1,7 @@
 #pragma implementation "farming_tutorial_scene_base.hh"
 #pragma implementation "farming_tutorial_transition.hh"
 
+#include "constants/entities.h"
 #include "farming_tutorial_transition.hh"
 #include "farming_tutorial.hh"
 #include "new.hh"

@@ -4,7 +4,6 @@
 #include "prelude.h"
 
 #include "animal.hh"
-#include "fomt_constants.hh"
 
 struct LivestockDayUpdateInfo
 {
@@ -43,7 +42,7 @@ struct Livestock : public Animal
     bool IsUnhappy() const;
     bool IsSick() const;
     // Native callers compare the complete enum result, not a truncated byte.
-    MaryLivestockLifeState GetLifeState() const;
+    i32 GetLifeState() const;
     u32 GetCurrentOutdoorMinutes() const;
     u32 GetOutdoorMinutes() const;
     ProductRank GetProductRank() const;

@@ -3,7 +3,6 @@
 
 #include "prelude.h"
 #include "scene.hh"
-#include "fomt_constants.hh"
 
 struct GameStateSaveImage;
 
@@ -12,11 +11,11 @@ struct GameStateSaveImage;
 // Run edits the selected saved name; cleanup owns only the continuation.
 struct SavedNameEntryScene : AScene {
     SavedNameEntryScene(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryNameEntryKind input_kind, u8 index);
+        i32 input_kind, u8 index);
     virtual SceneTransitionOwner Run();
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryNameEntryKind kind;
+    i32 kind;
     u8 target_index;
 };
 

@@ -1,4 +1,8 @@
 
+#include "constants/animations.h"
+#include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/maps.h"
 #include "world_prop_entities.hh"
 
 #include "entity_ui.hh"
@@ -542,13 +546,13 @@ extern "C" bool HasEntityStarSparkleEffect(AEntity * entity)
 
 EntityEventEffectController::EntityEventEffectController(EntityEventEffectHost * host)
     : EntityVisualController(host),
-      moon(static_cast<MaryEventLifecycleState>(host->event_state->moon_viewing_festival_event_state)
+      moon(static_cast<i32>(host->event_state->moon_viewing_festival_event_state)
           == EVENT_LIFECYCLE_IN_PROGRESS
           ? new MoonViewingEffectState(GetGameWorld(*host)) : nullptr),
       sunrise(), sparkles(), scrolling_sprites()
 {
     scrolling_sprites = new EventScrollingSprites(GetGameWorld(*entity),
-        static_cast<MaryEventLifecycleState>(host->event_state->new_year_sunrise_event_state)
+        static_cast<i32>(host->event_state->new_year_sunrise_event_state)
             == EVENT_LIFECYCLE_IN_PROGRESS);
 }
 

@@ -1,3 +1,7 @@
+#include "constants/animations.h"
+#include "constants/entities.h"
+#include "constants/maps.h"
+#include "constants/songs.h"
 #include "animal_actor.hh"
 #include <stdlib.h>
 #include "player_actor.hh"

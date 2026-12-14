@@ -3,7 +3,6 @@
 
 #include "scene.hh"
 #include "smart_ptr.hh"
-#include "fomt_constants.hh"
 #include "game_menu.hh"
 #include "utility/fixed_str.hh"
 #pragma interface "scene_rucksack.hh"

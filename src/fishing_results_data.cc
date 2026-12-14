@@ -1,3 +1,4 @@
+#include "constants/fishing.h"
 #include "config.h"
 #include "fishing_results_data.hh"
 
@@ -71,7 +72,7 @@ char const * FishingRecords::GetName(u32 index) const {
 
 #include FOMT_TEXT_INCLUDE(fishing_results_data.cc)
 
-// Indexed directly by the native MaryFishingRecordId domain.  When a regional
+// Indexed directly by the native FishingRecordId domain.  When a regional
 // ROM uses one physical string for multiple records, the table repeats that
 // same pointer instead of introducing an assembler alias.
 char const * const gFishingRecordNames[FISHING_RECORD_COUNT] = {

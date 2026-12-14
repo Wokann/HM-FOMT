@@ -1,3 +1,6 @@
+#include "constants/calendar.h"
+#include "constants/festivals.h"
+#include "constants/portraits.h"
 #include "animal_festival_selection.hh"
 #include "config.h"
 #include "obj_palette_collection.hh"
@@ -40,7 +43,7 @@ extern "C" u8 const gAnimalAffectionHeartIconTiles[];
 extern "C" u16 const gAnimalAffectionHeartIconPalette[];
 
 FestivalAnimalSelectionCore::FestivalAnimalSelectionCore(SceneTransitionOwner next,
-    GameStateSaveImage * image, MaryFestivalAnimalKind animal_kind)
+    GameStateSaveImage * image, i32 animal_kind)
     : continuation(next), save(image), kind(animal_kind), result(), scroll(), scroll_position(0),
       arrow_archive(&gUiNavigationArrowArchive), cursor_archive(&gUiHandCursorArchive),
       up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1), cursor(&cursor_archive),
@@ -1239,7 +1242,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
 }
 
 FestivalAnimalSelectionScene::FestivalAnimalSelectionScene(SceneTransitionOwner next,
-    GameStateSaveImage * image, MaryFestivalAnimalKind kind)
+    GameStateSaveImage * image, i32 kind)
     : core(new FestivalAnimalSelectionCore(next, image, kind))
 {
 }

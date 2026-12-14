@@ -6,7 +6,7 @@
 #include "hardware_sound.hh"
 #include "font_draw.hh"
 #include "ui_text_rows.hh"
-#include "fomt_constants.hh"
+#include "constants/songs.h"
 
 MainMenuWidget::MainMenuWidget(u32 background, u32 screen, u32 palette,
     u32 mode, u32 selection)

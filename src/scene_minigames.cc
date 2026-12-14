@@ -1,4 +1,5 @@
 #pragma implementation "scene_minigames.cc"
+#include "constants/characters.h"
 #include "prelude.h"
 #include "scene_minigames.hh"
 #include "game_scene.hh"

@@ -132,17 +132,16 @@ struct PlayerActor : PlayerActorBase {
     /* vt+58 */ virtual void EatFood(Food const & food);
     /* vt+5C */ virtual bool SetHeldItem(RucksackItem const & item, bool wrapped);
     /* vt+60 */ virtual bool GiveBasket();
-    /* vt+64 */ virtual bool ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
-        MaryFatigueDelta fatigue_delta);
+    /* vt+64 */ virtual bool ChangeStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta);
     /* vt+68 */ virtual void BeginHoldingActorGraphic(u16 animation_id);
     // Paired player hooks prepare and restore direct script animation control.
     /* vt+6C */ virtual void PrepareForScriptedAnimation();
     /* vt+70 */ virtual void RestoreAfterScriptedAnimation();
-    /* vt+74 */ virtual void ShowHoldingTool(MaryItemToolId tool_id);
-    /* vt+78 */ virtual MaryAnimalSlotIndex GetInteractingAnimalIndex();
+    /* vt+74 */ virtual void ShowHoldingTool(i32 tool_id);
+    /* vt+78 */ virtual i32 GetInteractingAnimalIndex();
     /* vt+7C */ virtual void ObtainMysticBerry();
     /* vt+80 */ virtual void ObtainPowerBerry();
-    /* vt+84 */ virtual MaryHeldItemKind GetPresentedItemKind();
+    /* vt+84 */ virtual i32 GetPresentedItemKind();
     /* vt+88 */ virtual i32 GetPresentedItemId();
     /* vt+8C */ virtual i32 IsPresentedItemGiftWrapped();
     // The caller borrows the catch stored on the player.
@@ -221,7 +220,7 @@ struct PlayerActor : PlayerActorBase {
     u8 unk_A4;
     u8 unk_A5;
     u16 empty_handed_idle_frames;
-    MaryHeldItemKind presented_item_kind;
+    i32 presented_item_kind;
     i32 presented_item_id;
     bool presented_item_wrapped;
     u8 interacting_animal_index;

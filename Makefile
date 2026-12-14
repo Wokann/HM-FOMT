@@ -170,8 +170,8 @@ REGION_TEXT_DEPS := $(REGION_TEXT_OBJS:.o=.d)
 MARY_SOURCE_DIR := data/scripts
 MARY_SCRIPT_TEXT_DIR := text/$(REGION_DIR)/script
 MARY_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
-MARY_LIBRARY := $(MARY_SOURCE_DIR)/fomt_callables.mary.h
-MARY_SCRIPT_TABLE := $(MARY_SOURCE_DIR)/fomt_scripts.mary.h
+MARY_LIBRARY := include/fomt_callables.mary.h
+MARY_SCRIPT_TABLE := include/fomt_scripts.mary.h
 MARY_CONSTANTS := include/fomt_constants.mary.h
 MARY_SOURCES := $(wildcard $(MARY_SOURCE_DIR)/*.mary.c)
 MARY_BUNDLE_STAMP := $(MARY_OUTPUT_DIR)/.mary-bundle.stamp

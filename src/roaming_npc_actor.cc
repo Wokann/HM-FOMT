@@ -1,5 +1,9 @@
 
 #pragma implementation "roaming_npc_actor.cc"
+#include "constants/animations.h"
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/weather.h"
 #include "random.hh"
 #include "roaming_npc_actor.hh"
 

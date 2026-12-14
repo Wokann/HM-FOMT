@@ -1,6 +1,7 @@
 #ifndef SHIPPING_BIN_HH
 #define SHIPPING_BIN_HH
 
+#include "constants/products.h"
 #include "item.hh"
 
 struct ShippingBin

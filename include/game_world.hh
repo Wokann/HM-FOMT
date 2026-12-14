@@ -1,6 +1,7 @@
 #ifndef GAME_WORLD_HH
 #define GAME_WORLD_HH
 
+#include "constants/calendar.h"
 #include "prelude.h"
 #include "game_world_interface.hh"
 #include "map_terrain.hh"
@@ -144,11 +145,11 @@ struct GameSceneWorld : GameObject {
     virtual void RestoreAfterCookingMenu();
     virtual void PrepareRecipeMenuTransition();
     virtual void RestoreAfterRecipeMenu();
-    virtual void RefreshBarnFeedTrough(MaryBarnFeedTroughIndex trough);
-    virtual void RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough);
-    virtual MaryItemArticleId RemoveRecordPlayerAlbum();
-    virtual MaryItemArticleId SwapRecordPlayerAlbum(MaryItemArticleId article);
-    virtual void RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator);
+    virtual void RefreshBarnFeedTrough(i32 trough);
+    virtual void RefreshChickenFeedTrough(i32 trough);
+    virtual i32 RemoveRecordPlayerAlbum();
+    virtual i32 SwapRecordPlayerAlbum(i32 article);
+    virtual void RefreshChickenCoopIncubator(i32 incubator);
     virtual bool IsTimePaused() const;
     virtual void ChangeMap(Location const & location, bool update_audio);
     virtual void RefreshMapTimeOfDayPalette();
@@ -172,10 +173,10 @@ struct GameSceneWorld : GameObject {
     virtual void RedrawBlueFeatherShelfAfterPurchase();
     virtual void vfunc_104();
     virtual bool GrazeNearestMatureGrass(Vec2 const & position);
-    virtual void OpenDoor(MaryDoorIndex door_index);
-    virtual void CloseDoor(MaryDoorIndex door_index);
+    virtual void OpenDoor(i32 door_index);
+    virtual void CloseDoor(i32 door_index);
     virtual void vfunc_114();
-    virtual void SetTelevisionProgram(MaryTelevisionProgramId program);
+    virtual void SetTelevisionProgram(i32 program);
     virtual void EndTelevisionProgram();
     virtual bool CanLeaveFootprints(Location const & location);
     virtual void SuspendUpdates();
@@ -190,12 +191,12 @@ struct GameSceneWorld : GameObject {
     virtual GameStateClock const * GetClock();
     virtual u32 GetDefaultAudioSequence();
     virtual GameSceneSongPlayerPool & GetSongPlayerPool();
-    virtual void LightFireplaceAtLocation(MaryMapId map);
-    virtual void SetVaseArticleId(MaryItemArticleId article);
+    virtual void LightFireplaceAtLocation(i32 map);
+    virtual void SetVaseArticleId(i32 article);
     virtual u32 ShowItemLanding(Location const & location, RucksackItem const & item);
     virtual void ShipProduct(Product const & product);
-    virtual void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x, MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id);
-    virtual void RemoveEventIcon(MaryEventIconSlot slot);
+    virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id);
+    virtual void RemoveEventIcon(i32 slot);
 
     GameSceneWorld(GameStateSaveImage * save, GameScene * scene,
         GameSceneWorldMapOwner map, bool update_audio);

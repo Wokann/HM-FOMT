@@ -1,4 +1,7 @@
 
+#include "constants/entities.h"
+#include "constants/maps.h"
+#include "constants/weather.h"
 #include "wild_dog_actor.hh"
 #include "game_object.hh"
 #include "actor_runtime_data.hh"

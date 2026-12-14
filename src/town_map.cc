@@ -1,3 +1,7 @@
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/maps.h"
+#include "constants/songs.h"
 #include "allocation_failure.hh"
 #include "utility/container_algorithms.hh"
 #include "rucksack.hh"
@@ -662,7 +666,7 @@ static inline void SetInitialTownMapHotspot(TownMapUiCore * core, i32 x, i32 y)
 static inline void SetTownMapSelectionLocation(Location * destination,
     TownMapHotspot const * hotspot, i32 x, i32 y)
 {
-    destination->map = static_cast<MaryMapId>(hotspot->map_id);
+    destination->map = hotspot->map_id;
     destination->x = x;
     destination->y = y;
 }

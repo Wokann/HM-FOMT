@@ -1,3 +1,5 @@
+#include "constants/characters.h"
+#include "constants/link.h"
 #include "config.h"
 #include "obj_palette_collection.hh"
 #include "prelude.h"
@@ -215,7 +217,7 @@ GameCubeLinkUiScene::~GameCubeLinkUiScene()
 {
 }
 
-MaryGameCubeLinkResult GameCubeLinkUiScene::GetResult()
+i32 GameCubeLinkUiScene::GetResult()
 {
     return core->result;
 }
@@ -343,7 +345,7 @@ extern "C" u32 GetHeldKeys__18GameCubeLinkUiCore(GameCubeLinkUiCore * core)
     return core->GameCubeLinkUiCore::GetHeldKeys();
 }
 
-MaryGameCubeLinkResult GameCubeLinkUiCore::GetUiResult() const
+i32 GameCubeLinkUiCore::GetUiResult() const
 {
     return result;
 }

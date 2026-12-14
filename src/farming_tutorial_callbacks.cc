@@ -1,4 +1,6 @@
 #pragma implementation "farming_tutorial.hh"
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "farming_tutorial.hh"
 #include "game_scene_state.hh"
 #include "new.hh"
@@ -621,19 +623,19 @@ inline int FarmingTutorialScene::OnCall(int id)
     case 0x0BF: { // FillBarnFeedTrough
         u32 trough = stack.Top();
         stack.Pop();
-        game_object->RefreshBarnFeedTrough(static_cast<MaryBarnFeedTroughIndex>(trough));
+        game_object->RefreshBarnFeedTrough(trough);
         break;
     }
     case 0x0B8: { // FillChickenFeedTrough
         u32 trough = stack.Top();
         stack.Pop();
-        game_object->RefreshChickenFeedTrough(static_cast<MaryChickenCoopFeedTroughIndex>(trough));
+        game_object->RefreshChickenFeedTrough(trough);
         break;
     }
     case 0x0B9: { // BeginEggIncubation
         u32 slot = stack.Top();
         stack.Pop();
-        game_object->RefreshChickenCoopIncubator(static_cast<MaryChickenCoopIncubatorIndex>(slot));
+        game_object->RefreshChickenCoopIncubator(slot);
         break;
     }
     case 0x13E: { // SetTutorialFieldPlot
@@ -685,7 +687,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         stack.Pop();
         FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(
             game_object->GetEntity(ENTITY_TUTORIAL_PLAYER));
-        player->ShowHoldingTool(static_cast<MaryItemToolId>(tool));
+        player->ShowHoldingTool(tool);
         script_state = 11;
         return 1;
     }

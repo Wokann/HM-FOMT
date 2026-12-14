@@ -1,3 +1,4 @@
+#include "constants/characters.h"
 #include "bachelorette_marriage_candidate_data.hh"
 
 u32 const gMarriageCandidateCharacterIds[] = {

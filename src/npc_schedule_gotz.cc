@@ -1,3 +1,6 @@
+#include "constants/calendar.h"
+#include "constants/upgrades.h"
+#include "constants/weather.h"
 #include "npc_schedule_gotz.hh"
 #include "game_state.hh"
 

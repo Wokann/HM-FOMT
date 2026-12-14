@@ -3,7 +3,6 @@
 
 #include "scene.hh"
 #include "smart_ptr.hh"
-#include "fomt_constants.hh"
 
 struct GameStateSaveImage;
 #include "joy_bus.hh"
@@ -249,7 +248,7 @@ struct LinkBlockProtocol : LinkProtocol {
 struct GameCubeLinkUiScene : AScene {
     GameCubeLinkUiScene(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual ~GameCubeLinkUiScene();
-    MaryGameCubeLinkResult GetResult();
+    i32 GetResult();
     virtual SceneTransitionOwner Run();
 
     SmartPtr<GameCubeLinkUiCore> core;
@@ -314,9 +313,9 @@ struct GameCubeLinkUiCore : HardwareContext, JoyBusLinkProtocol {
     virtual inline void EnterConnect();
     virtual inline u32 GetPressedKeys();
     virtual inline u32 GetHeldKeys();
-    MaryGameCubeLinkResult GetUiResult() const;
+    i32 GetUiResult() const;
 
-    MaryGameCubeLinkResult result;
+    i32 result;
     SmartPtr<GameCubeLinkSaveData> data;
     GameStateSaveImage * save; // Borrowed.
     UiStateOwner ui;

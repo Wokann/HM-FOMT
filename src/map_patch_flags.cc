@@ -1,3 +1,4 @@
+#include "constants/doors.h"
 #include <bitset>
 #include "map_patch_flags.hh"
 #include "field_render_rect_descriptors.hh"

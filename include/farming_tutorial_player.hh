@@ -79,7 +79,7 @@ struct FarmingTutorialPlayer : FarmingTutorialPlayerBase {
     virtual void UpdateWhileSuspended(EntityUpdateContext const & context);
     virtual EntityVisualController * CreateVisualController();
     virtual bool IsActionActive() const;
-    virtual void ShowHoldingTool(MaryItemToolId tool_id);
+    virtual void ShowHoldingTool(i32 tool_id);
     virtual void BeginHoldingGraphic(u16 resource_index, bool alternate_archive);
     virtual void ThrowHeldItem();
     virtual void UseHeldItem();

@@ -1,5 +1,5 @@
 #include "field_item_records.h"
-#include "fomt_constants.mary.h"
+#include "constants/maps.h"
 
 // Use the same pixel-axis notation as Mary scripts in this table.
 #define X(value) (value)

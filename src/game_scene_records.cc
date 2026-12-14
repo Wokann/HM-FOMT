@@ -1,3 +1,4 @@
+#include "constants/maps.h"
 #include "game_scene_records.hh"
 
 GameSceneControllerActorRecord::GameSceneControllerActorRecord()

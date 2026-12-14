@@ -1,3 +1,4 @@
+#include "constants/products.h"
 #include "shipping_bin.hh"
 
 #include "utility/algorithm.hh"

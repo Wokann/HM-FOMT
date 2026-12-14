@@ -1,6 +1,7 @@
 #ifndef BIRTHDAY_DATE_HH
 #define BIRTHDAY_DATE_HH
 
+#include "constants/calendar.h"
 #include "unknown_types.hh"
 
 // Resolve dates from the zero-based saved day or the one-based display day.

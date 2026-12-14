@@ -2,7 +2,6 @@
 #define SCENE_CALENDAR_CORE_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
 
 #include "unknown_types.hh"
 struct GameStateSaveImage;

@@ -1,3 +1,5 @@
+#include "constants/fishing.h"
+#include "constants/products.h"
 #include "records_screen.hh"
 #include "scroll_menu_rows.hh"
 #include "config.h"

@@ -1,6 +1,7 @@
 #ifndef FARM_HOUSE_HH
 #define FARM_HOUSE_HH
 
+#include "constants/calendar.h"
 #include "prelude.h"
 
 #include "furniture.hh"

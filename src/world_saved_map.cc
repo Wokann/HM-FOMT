@@ -1,3 +1,10 @@
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/characters.h"
+#include "constants/festivals.h"
+#include "constants/maps.h"
+#include "constants/tools.h"
+#include "constants/weather.h"
 #include <algorithm>
 #include "hardware_blend.hh"
 #include "resource_archive.hh"
@@ -8,7 +15,7 @@
 #include "map_patch_flags.hh"
 #include "compression.hh"
 #include "game_state.hh"
-#include "data/scripts/fomt_scripts.mary.h"
+#include "fomt_scripts.mary.h"
 #include "map_data.hh"
 #include "map_selection.h"
 #include "field_render_rect_descriptors.hh"
@@ -48,7 +55,7 @@ void GameSceneSavedMap::Update()
     GameSceneWorldMap::Update();
     GameStateSaveImage * save = this->save;
     if (this->map == MAP_ROSE_SQUARE
-        && save->event_state.harvest_festival_active == FESTIVAL_PHASE_INITIAL) {
+        && static_cast<i32>(save->event_state.harvest_festival_active) == FESTIVAL_PHASE_INITIAL) {
         this->harvest_festival_soup_animation.Tick(gRoseSquareHarvestFestivalSoupAnimation);
         this->harvest_festival_fire_animation.Tick(gRoseSquareHarvestFestivalFireAnimation);
     }
@@ -74,7 +81,7 @@ void GameSceneSavedMap::Draw(HardwareDmaQueue & queue,
         }
         break;
     case MAP_ROSE_SQUARE:
-        if (save->event_state.harvest_festival_active == FESTIVAL_PHASE_INITIAL) {
+        if (static_cast<i32>(save->event_state.harvest_festival_active) == FESTIVAL_PHASE_INITIAL) {
             QueueMapAnimationFrame(this->harvest_festival_soup_animation, this,
                 gRoseSquareHarvestFestivalSoupAnimation, queue);
             QueueMapAnimationFrame(this->harvest_festival_fire_animation, this,
@@ -108,7 +115,7 @@ void GameSceneSavedMap::LoadTilemaps()
 {
     GameSceneWorldMap::LoadTilemaps();
     Season season = static_cast<Season>(GetCalendarEffectiveSeason(save->clock.calendar));
-    switch (static_cast<MaryMapId>(map)) {
+    switch (static_cast<i32>(map)) {
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
         break;
     case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -121,35 +128,35 @@ void GameSceneSavedMap::LoadTilemaps()
     }
 
     GameEventState const & events = save->event_state;
-    switch (static_cast<MaryMapId>(map)) {
+    switch (static_cast<i32>(map)) {
     case MAP_MINERAL_BEACH:
-        if (static_cast<MaryFestivalActivityPhase>(events.beach_day_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.beach_day_festival_active == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gMineralBeachFrisbeeCounterPatch, 23, 17);
         break;
     case MAP_ROSE_SQUARE:
-        if (static_cast<MaryFestivalActivityPhase>(events.new_years_eve_noodle_festival_event_state) == FESTIVAL_PHASE_INITIAL)
+        if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareNewYearsEveNoodlesVisual.tile_patch, 19, 17);
-        if (static_cast<MaryFestivalActivityPhase>(events.harvest_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareHarvestFestivalVisual.tile_patch, 22, 16);
-        if (static_cast<MaryFestivalActivityPhase>(events.cooking_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, 19, 17);
-        if (static_cast<MaryFestivalActivityPhase>(events.cooking_festival_completed) == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, 19, 17);
-        if (static_cast<MaryFestivalActivityPhase>(events.spring_festival_horse_race_festival_active) == FESTIVAL_PHASE_INITIAL) {
+        if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
             ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, 17, 15);
         }
-        if (static_cast<MaryFestivalActivityPhase>(events.chicken_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareChickenFestivalVisual.tile_patch, 23, 23);
-        if (static_cast<MaryFestivalActivityPhase>(events.cow_festival_session_state) == FESTIVAL_PHASE_INITIAL)
+        if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
-        if (static_cast<MaryFestivalActivityPhase>(events.fall_festival_horse_race_festival_active) == FESTIVAL_PHASE_INITIAL) {
+        if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
             ApplyMapTilePatch(this, gRoseSquareHorseRaceVisual.tile_patch, 17, 15);
         }
-        if (static_cast<MaryFestivalActivityPhase>(events.sheep_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
             ApplyMapTilePatch(this, gRoseSquareContestReceptionVisual.tile_patch, 8, 12);
-        if (static_cast<MaryFestivalActivityPhase>(events.new_year_rice_cake_festival_event_state) == FESTIVAL_PHASE_INITIAL) {
+        if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
             ApplyMapTilePatch(this, gRoseSquareRiceCakeFestivalVisual.tile_patch, 27, 26);
             ApplyMapTilePatch(this, gRoseSquareCookingFestivalVisual.tile_patch, 19, 17);
         }
@@ -519,7 +526,7 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
     Season season = static_cast<Season>(GetCalendarEffectiveSeason(save->clock.calendar));
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
 
-    switch (static_cast<MaryMapId>(map)) {
+    switch (static_cast<i32>(map)) {
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
         break;
     case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -714,46 +721,36 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
         break;
     }
 
-    switch (static_cast<MaryMapId>(map)) {
+    switch (static_cast<i32>(map)) {
     case MAP_MOTHERS_HILL_SUMMIT:
         break;
     case MAP_FARMHOUSE:
         stocking_tile_refresh_pending = true;
         break;
     case MAP_ROSE_SQUARE:
-        if (static_cast<MaryFestivalActivityPhase>(events.new_years_eve_noodle_festival_event_state)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareNewYearsEveNoodlesVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.harvest_festival_active)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareHarvestFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.cooking_festival_active)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.cooking_festival_completed)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.spring_festival_horse_race_festival_active)
-            == FESTIVAL_PHASE_INITIAL) {
+        if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
             UnpackFestivalBgTiles(gRoseSquareHorseRaceVisual);
         }
-        if (static_cast<MaryFestivalActivityPhase>(events.chicken_festival_active)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareChickenFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.cow_festival_session_state)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.fall_festival_horse_race_festival_active)
-            == FESTIVAL_PHASE_INITIAL) {
+        if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
             UnpackFestivalBgTiles(gRoseSquareHorseRaceVisual);
         }
-        if (static_cast<MaryFestivalActivityPhase>(events.sheep_festival_active)
-            == FESTIVAL_PHASE_INITIAL)
+        if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
             UnpackFestivalBgTiles(gRoseSquareContestReceptionVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.new_year_rice_cake_festival_event_state)
-            == FESTIVAL_PHASE_INITIAL) {
+        if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
             UnpackFestivalBgTiles(gRoseSquareRiceCakeFestivalVisual);
             UnpackFestivalBgTiles(gRoseSquareCookingFestivalVisual);
         }
@@ -845,7 +842,7 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     i32 weather = save->clock.weather_today;
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
 
-    switch (static_cast<MaryMapId>(map)) {
+    switch (static_cast<i32>(map)) {
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
         break;
     case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -881,7 +878,7 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         }
         break;
     case MAP_DATA_MOTHERS_HILL_SUMMIT_WINTER:
-        if (static_cast<MaryFestivalActivityPhase>(events.new_year_sunrise_event_state) == FESTIVAL_PHASE_INITIAL) {
+        if (events.new_year_sunrise_event_state == FESTIVAL_PHASE_INITIAL) {
             Unpack(gSummitNewYearSunrisePaletteLz, time_palette_buffers[index]);
             break;
         }
@@ -1050,29 +1047,29 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     }
 
     if (map == MAP_ROSE_SQUARE) {
-        if (static_cast<MaryFestivalActivityPhase>(events.new_years_eve_noodle_festival_event_state) == FESTIVAL_PHASE_INITIAL)
+        if (events.new_years_eve_noodle_festival_event_state == FESTIVAL_PHASE_INITIAL)
             CopyTimedFestivalPalette(this, index, period, gRoseSquareNewYearsEveNoodlesVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.harvest_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.harvest_festival_active == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareHarvestFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.cooking_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_active == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareCookingFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.cooking_festival_completed) == FESTIVAL_PHASE_INITIAL)
+        if (events.cooking_festival_completed == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareCookingFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.spring_festival_horse_race_festival_active) == FESTIVAL_PHASE_INITIAL) {
+        if (events.spring_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
             CopyFestivalPalette(this, index, gRoseSquareHorseRaceVisual);
         }
-        if (static_cast<MaryFestivalActivityPhase>(events.chicken_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.chicken_festival_active == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareChickenFestivalVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.cow_festival_session_state) == FESTIVAL_PHASE_INITIAL)
+        if (events.cow_festival_session_state == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.fall_festival_horse_race_festival_active) == FESTIVAL_PHASE_INITIAL) {
+        if (events.fall_festival_horse_race_festival_active == FESTIVAL_PHASE_INITIAL) {
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
             CopyFestivalPalette(this, index, gRoseSquareHorseRaceVisual);
         }
-        if (static_cast<MaryFestivalActivityPhase>(events.sheep_festival_active) == FESTIVAL_PHASE_INITIAL)
+        if (events.sheep_festival_active == FESTIVAL_PHASE_INITIAL)
             CopyFestivalPalette(this, index, gRoseSquareContestReceptionVisual);
-        if (static_cast<MaryFestivalActivityPhase>(events.new_year_rice_cake_festival_event_state) == FESTIVAL_PHASE_INITIAL) {
+        if (events.new_year_rice_cake_festival_event_state == FESTIVAL_PHASE_INITIAL) {
             CopyTimedFestivalPalette(this, index, period, gRoseSquareRiceCakeFestivalVisual);
             CopyTimedFestivalPalette(this, index, period, gRoseSquareCookingFestivalVisual);
         }
@@ -1096,8 +1093,9 @@ EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 b
 {
     i32 season = GetCalendarEffectiveSeason(map->save->clock.calendar);
     u32 weather;
-    MaryMapId current_map = static_cast<MaryMapId>(map->map);
+    MapId current_map = static_cast<MapId>(map->map);
     GameStateClock * clock = &map->save->clock;
+    // An enum switch keeps agbcp from using ASCII costs for summit map IDs 0x2C-0x2F.
     switch (current_map) {
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
     case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -1328,7 +1326,7 @@ EC void ApplySavedMapFieldItemGraphics(GameSceneSavedMap * map, FieldItemInstanc
     u16 const * tiles = nullptr;
     u32 width = 0;
     u32 height = 0;
-    MaryScriptId interaction = EventScript_None;
+    i32 interaction = EventScript_None;
     switch (item->kind) {
     case FIELD_ITEM_BAMBOO_SHOOT:
     case FIELD_ITEM_WILD_GRAPES:

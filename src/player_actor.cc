@@ -12,7 +12,19 @@
 #include "farming_tutorial_player.hh"
 #include "farming_tutorial_world.hh"
 #include "entity_actor.hh"
-#include "fomt_constants.hh"
+#include "constants/animations.h"
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/food.h"
+#include "constants/inventory.h"
+#include "constants/maps.h"
+#include "constants/products.h"
+#include "constants/songs.h"
+#include "constants/tools.h"
+#include "constants/vars.h"
+#include "constants/weather.h"
 #include "map_data.hh"
 #include "item.hh"
 #include "mine_item_codes.h"
@@ -29,7 +41,7 @@
 #include <new>
 #include <algorithm>
 
-#include "data/scripts/fomt_scripts.mary.h"
+#include "fomt_scripts.mary.h"
 
 extern template u8 const * std::find(u8 const *, u8 const *, u8 const &);
 
@@ -620,8 +632,7 @@ void PlayerActor::UpdateWhileSuspended(EntityUpdateContext const & context)
     }
 }
 
-bool PlayerActor::ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
-    MaryFatigueDelta fatigue_delta)
+bool PlayerActor::ChangeStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta)
 {
     if (save_image->scripted_npc_control != 0)
         return false;
@@ -1886,7 +1897,7 @@ void PlayerActor::RestoreAfterScriptedAnimation()
     action_active = 1;
 }
 
-void PlayerActor::ShowHoldingTool(MaryItemToolId tool_id)
+void PlayerActor::ShowHoldingTool(i32 tool_id)
 {
     unk_A4 = 1;
     PlayerHeldGraphic & graphic = held_graphic;
@@ -2702,7 +2713,7 @@ u32 FarmingTutorialPlayer::GetActionAnimation() const
     return animation;
 }
 
-void FarmingTutorialPlayer::ShowHoldingTool(MaryItemToolId tool_id)
+void FarmingTutorialPlayer::ShowHoldingTool(i32 tool_id)
 {
     FarmingTutorialHeldGraphic & held = graphic;
     held.visible = 1;
@@ -2923,7 +2934,7 @@ static inline void SelectAndPauseToolTarget(PlayerActor & player, AnimalInteract
 extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
 {
     player->action_state = 9;
-    MaryStaminaDelta stamina_delta = 0;
+    i32 stamina_delta = 0;
 
     switch (player->tool_action_kind) {
     case PLAYER_TOOL_ACTION_FISHING_ROD: {
@@ -4158,7 +4169,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         if (egg == nullptr)
             break;
         u32 quality = egg->quality;
-        MaryItemFoodId food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
+        u8 food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
         switch (quality) {
         case 0:
             food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
@@ -4861,8 +4872,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (this->action_timer)
             --this->action_timer;
         if (minute_advanced)
-            this->ChangeStaminaAndFatigue(
-                static_cast<MaryStaminaDelta>(1), static_cast<MaryFatigueDelta>(-1));
+            this->ChangeStaminaAndFatigue(1, -1);
         break;
     }
     case 14: {
@@ -5001,8 +5011,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             return;
         this->action_state = 0;
         RucksackItem item = ::MakeRucksackItemFromHeldItem(&this->farmer->held_item);
-        this->presented_item_kind
-            = static_cast<MaryHeldItemKind>(static_cast<u32>(this->farmer->held_item.GetKind()));
+        this->presented_item_kind = this->farmer->held_item.GetKind();
         this->presented_item_wrapped = ::IsHeldItemWrapped(&this->farmer->held_item);
         switch (this->presented_item_kind) {
         case 0: {
@@ -6180,14 +6189,14 @@ i32 PlayerActor::GetPresentedItemId()
     return presented_item_id;
 }
 
-MaryHeldItemKind PlayerActor::GetPresentedItemKind()
+i32 PlayerActor::GetPresentedItemKind()
 {
     return presented_item_kind;
 }
 
-MaryAnimalSlotIndex PlayerActor::GetInteractingAnimalIndex()
+i32 PlayerActor::GetInteractingAnimalIndex()
 {
-    return static_cast<MaryAnimalSlotIndex>(interacting_animal_index);
+    return interacting_animal_index;
 }
 
 bool PlayerActor::IsHoldingTool()

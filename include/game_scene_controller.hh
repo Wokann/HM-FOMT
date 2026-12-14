@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_CONTROLLER_HH
 #define GAME_SCENE_CONTROLLER_HH
 
+#include "constants/maps.h"
 #include "prelude.h"
 #include "game_state_owner.hh"
 #include "unknown_types.hh"
@@ -35,7 +36,7 @@ union GameScenePreservedClock {
 struct GameScenePreservedPlayerLocation {
     u8 active;
     u8 unk_01[3];
-    MaryMapId map;
+    i32 map;
     GameScenePreservedClock time;
 
     GameScenePreservedPlayerLocation()

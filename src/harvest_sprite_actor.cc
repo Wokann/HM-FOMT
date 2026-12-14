@@ -1,4 +1,10 @@
 
+#include "constants/articles.h"
+#include "constants/characters.h"
+#include "constants/entities.h"
+#include "constants/food.h"
+#include "constants/maps.h"
+#include "constants/weather.h"
 #include "harvest_sprite_actor.hh"
 #include "actor_movement.hh"
 #include "npc_collection.hh"
@@ -13,7 +19,7 @@
 #include "time_of_day_types.hh"
 #include "utility/algorithm.hh"
 #include "utility/vec2.hh"
-#include "data/scripts/fomt_scripts.mary.h"
+#include "fomt_scripts.mary.h"
 
 #include FOMT_TEXT_INCLUDE(harvest_sprite_actor.cc)
 extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5] = {
@@ -1359,20 +1365,19 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
         case HARVEST_SPRITE_TARGET_CHICKEN_FEED_TROUGH:
             state->farm->coop.SubtractStoredBushels(1);
             state->farm->coop.SetEntBushel(target.x_or_index);
-            world->RefreshChickenFeedTrough(static_cast<MaryChickenCoopFeedTroughIndex>(target.x_or_index));
+            world->RefreshChickenFeedTrough(target.x_or_index);
             task = HarvestSprite::TASK_ANIMALS;
             break;
         case HARVEST_SPRITE_TARGET_BARN_FEED_TROUGH:
             state->farm->barn.SubtractStoredBushels(1);
             state->farm->barn.SetBushelForStall(target.x_or_index);
-            world->RefreshBarnFeedTrough(static_cast<MaryBarnFeedTroughIndex>(target.x_or_index));
+            world->RefreshBarnFeedTrough(target.x_or_index);
             task = HarvestSprite::TASK_ANIMALS;
             break;
         case HARVEST_SPRITE_TARGET_PREGNANCY_STALL_TROUGH:
             state->farm->barn.SubtractStoredBushels(1);
             state->farm->barn.SetBushelForPregnancyStall(target.x_or_index);
-            world->RefreshBarnFeedTrough(
-                static_cast<MaryBarnFeedTroughIndex>(target.x_or_index + Barn::MAX_CAPACITY));
+            world->RefreshBarnFeedTrough(target.x_or_index + Barn::MAX_CAPACITY);
             task = HarvestSprite::TASK_ANIMALS;
             break;
         case HARVEST_SPRITE_TARGET_BARN_ANIMAL: {

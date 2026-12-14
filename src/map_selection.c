@@ -1,5 +1,6 @@
 #include "map_selection.h"
-#include "fomt_constants.hh"
+#include "constants/calendar.h"
+#include "constants/maps.h"
 
 u32 SelectMapDataId(i32 map, u32 season, u32 house, u32 coop, u32 barn)
 {

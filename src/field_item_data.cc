@@ -1,5 +1,7 @@
 #include "field_item_data.hh"
-#include "fomt_constants.hh"
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/food.h"
 
 FieldItemState::FieldItemState() {}
 

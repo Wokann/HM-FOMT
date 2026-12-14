@@ -84,17 +84,16 @@ struct PlayerActorBase : AActorEntity {
     /* vt+58 */ virtual void EatFood(Food const & food) = 0;
     /* vt+5C */ virtual bool SetHeldItem(RucksackItem const & item, bool wrapped) = 0;
     /* vt+60 */ virtual bool GiveBasket() = 0;
-    /* vt+64 */ virtual bool ChangeStaminaAndFatigue(MaryStaminaDelta stamina_delta,
-        MaryFatigueDelta fatigue_delta) = 0;
+    /* vt+64 */ virtual bool ChangeStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta) = 0;
     /* vt+68 */ virtual void BeginHoldingActorGraphic(u16 animation_id) = 0;
     // Paired player hooks prepare and restore direct script animation control.
     /* vt+6C */ virtual void PrepareForScriptedAnimation() = 0;
     /* vt+70 */ virtual void RestoreAfterScriptedAnimation() = 0;
-    /* vt+74 */ virtual void ShowHoldingTool(MaryItemToolId tool_id) = 0;
-    /* vt+78 */ virtual MaryAnimalSlotIndex GetInteractingAnimalIndex() = 0;
+    /* vt+74 */ virtual void ShowHoldingTool(i32 tool_id) = 0;
+    /* vt+78 */ virtual i32 GetInteractingAnimalIndex() = 0;
     /* vt+7C */ virtual void ObtainMysticBerry() = 0;
     /* vt+80 */ virtual void ObtainPowerBerry() = 0;
-    /* vt+84 */ virtual MaryHeldItemKind GetPresentedItemKind() = 0;
+    /* vt+84 */ virtual i32 GetPresentedItemKind() = 0;
     /* vt+88 */ virtual i32 GetPresentedItemId() = 0;
     /* vt+8C */ virtual i32 IsPresentedItemGiftWrapped() = 0;
     /* vt+90 */ virtual FishingCatchResult const * GetCaughtFish() = 0;
@@ -120,7 +119,7 @@ struct FarmingTutorialPlayerBase : AActorEntity {
     FarmingTutorialPlayerBase(FarmingTutorialWorldBase * world);
 
     /* vt+3C */ virtual bool IsActionActive() const = 0;
-    /* vt+40 */ virtual void ShowHoldingTool(MaryItemToolId tool_id) = 0;
+    /* vt+40 */ virtual void ShowHoldingTool(i32 tool_id) = 0;
     /* vt+44 */ virtual void BeginHoldingGraphic(u16 resource_index, bool alternate_archive) = 0;
     /* vt+48 */ virtual void ThrowHeldItem() = 0;
     /* vt+4C */ virtual void UseHeldItem() = 0;

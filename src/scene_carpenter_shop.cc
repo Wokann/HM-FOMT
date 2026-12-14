@@ -1,3 +1,5 @@
+#include "constants/articles.h"
+#include "constants/portraits.h"
 #include "decimal_text.hh"
 #include "utility/algorithm.hh"
 #include "font_decimal.hh"

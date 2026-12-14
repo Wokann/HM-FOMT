@@ -1,3 +1,4 @@
+#include "constants/animations.h"
 #include "prelude.h"
 #include "gbaio.h"
 #pragma implementation "entity_auxiliary_sprites.hh"

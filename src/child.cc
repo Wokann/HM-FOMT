@@ -1,3 +1,7 @@
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/family.h"
+#include "constants/maps.h"
 #include "child.hh"
 #include "character_names_empty.hh"
 

@@ -1,3 +1,4 @@
+#include "constants/name_entry.h"
 #include "prelude.h"
 #pragma implementation "name_entry.hh"
 #include "name_entry.hh"

@@ -1,3 +1,4 @@
+#include "constants/maps.h"
 #include "coop.hh"
 
 #include "utility/popcnt.hh"

@@ -1,6 +1,7 @@
 #ifndef COOKING_RECIPE_HH
 #define COOKING_RECIPE_HH
 
+#include "constants/food.h"
 #include "prelude.h"
 #ifdef __cplusplus
 #include "item.hh"
@@ -40,7 +41,7 @@ typedef struct CookingRecipeRecord
     CookingRecipeRecord();
 #endif
 
-    u16 recipe_id; // One-based food/article result ID, not a MaryItemFoodId.
+    u16 recipe_id; // One-based food/article result ID, not an ItemFoodId.
     u16 ingredients[8];
     u32 utensil_mask : 12;
     u32 learned : 1;

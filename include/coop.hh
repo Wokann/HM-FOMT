@@ -1,6 +1,7 @@
 #ifndef COOP_HH
 #define COOP_HH
 
+#include "constants/maps.h"
 #include "prelude.h"
 
 #include "utility/vec2.hh"

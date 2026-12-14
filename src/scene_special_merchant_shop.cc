@@ -1,3 +1,5 @@
+#include "constants/articles.h"
+#include "constants/portraits.h"
 #include "money_account.hh"
 #include "rucksack.hh"
 #include "prelude.h"

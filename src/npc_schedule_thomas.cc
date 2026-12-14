@@ -1,3 +1,5 @@
+#include "constants/calendar.h"
+#include "constants/weather.h"
 #include "npc_schedule_thomas.hh"
 #include "game_state.hh"
 

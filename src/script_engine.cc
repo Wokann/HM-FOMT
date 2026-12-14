@@ -1,3 +1,18 @@
+#include "constants/animals.h"
+#include "constants/articles.h"
+#include "constants/blacksmith.h"
+#include "constants/calendar.h"
+#include "constants/characters.h"
+#include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/festivals.h"
+#include "constants/food.h"
+#include "constants/global.h"
+#include "constants/inventory.h"
+#include "constants/maps.h"
+#include "constants/television.h"
+#include "constants/tools.h"
+#include "constants/vars.h"
 #include "script_engine.hh"
 #include "utility/algorithm.hh"
 #include "config.h"
@@ -60,7 +75,7 @@ extern "C" bool HasScriptFood(ScriptEngine * engine, u32 item_id);
 extern "C" bool CanStoreScriptFood(ScriptEngine * engine, u32 item_id);
 extern "C" bool HasScriptArticle(ScriptEngine * engine, u32 item_id);
 extern "C" bool CanStoreScriptArticle(ScriptEngine * engine, u32 item_id);
-extern "C" Animal * GetScriptAnimal(ScriptEngine * engine, MaryAnimalKind kind, i32 index);
+extern "C" Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index);
 extern "C" void ShowLivestockNeglectDeathSummary(GameScene *);
 extern "C" void ShowNaturalLivestockDeathSummary(GameScene *);
 extern "C" void GenerateMineFloorLayout(GameScene *, i32, i32);
@@ -1070,7 +1085,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->SetEntityEventScript(static_cast<u32>(entity_id), static_cast<MaryScriptId>(script_id));
+            scene->SetEntityEventScript(static_cast<u32>(entity_id), script_id);
         return 0;
     }
     case 0x08A: { // ClearEntityEventScript
@@ -1092,7 +1107,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->OpenSupermarketPurchase(static_cast<MarySupermarketItemId>(item_id));
+            scene->OpenSupermarketPurchase(item_id);
         return 1;
     }
     case 0x096: { // OpenSpecialMerchantShop
@@ -1259,7 +1274,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         engine->save->farm.coop.SetEntBushel(trough_index);
         if (engine->scene != nullptr)
-            engine->scene->RefreshChickenFeedTrough(static_cast<MaryChickenCoopFeedTroughIndex>(trough_index));
+            engine->scene->RefreshChickenFeedTrough(trough_index);
         return 0;
     }
     case 0x0BE: { // IsBarnFeedTroughFilled
@@ -1280,7 +1295,7 @@ int ScriptEngine::OnCall(int id)
             engine->save->farm.barn.SetBushelForStall(trough_index);
         GameScene * scene = engine->scene;
         if (scene != nullptr)
-            scene->RefreshBarnFeedTrough(static_cast<MaryBarnFeedTroughIndex>(trough_index));
+            scene->RefreshBarnFeedTrough(trough_index);
         break;
     }
     case 0x0C0: { // StartShipmentBoxDepositAnimation
@@ -1294,7 +1309,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->SetTelevisionProgram(static_cast<MaryTelevisionProgramId>(program_id));
+            scene->SetTelevisionProgram(program_id);
         return 0;
     }
     case 0x0FD: { // EndTelevisionProgram
@@ -1311,7 +1326,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            article = scene->SwapRecordPlayerAlbum(static_cast<MaryItemArticleId>(article));
+            article = scene->SwapRecordPlayerAlbum(article);
         engine->stack.Push(article);
         return 0;
     }
@@ -1378,7 +1393,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->SelectFestivalAnimal(static_cast<MaryFestivalAnimalKind>(festival_kind));
+            scene->SelectFestivalAnimal(festival_kind);
         return 1;
     }
     case 0x0A8: { // RunStaffCredits
@@ -1392,7 +1407,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->OpenFarmingTutorial(static_cast<MaryFarmingTutorialKind>(tutorial_kind));
+            scene->OpenFarmingTutorial(tutorial_kind);
         return 1;
     }
     case 0x0CB: { // GetHarvestSpriteCurrentTask
@@ -1475,7 +1490,7 @@ int ScriptEngine::OnCall(int id)
         i32 result = 0;
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            result = scene->IsHarvestSpriteDailyWorkComplete(static_cast<MaryCharacterId>(sprite_id));
+            result = scene->IsHarvestSpriteDailyWorkComplete(sprite_id);
         engine->stack.Push(result);
         break;
     }
@@ -1484,7 +1499,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RunHarvestSpriteAnimalCareMinigame(static_cast<MaryCharacterId>(sprite_id));
+            scene->RunHarvestSpriteAnimalCareMinigame(sprite_id);
         return 1;
     }
     case 0x0D5: { // RunHarvestSpriteWateringMinigame
@@ -1492,7 +1507,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RunHarvestSpriteWateringMinigame(static_cast<MaryCharacterId>(sprite_id));
+            scene->RunHarvestSpriteWateringMinigame(sprite_id);
         return 1;
     }
     case 0x0D4: { // RunHarvestSpriteHarvestingMinigame
@@ -1500,7 +1515,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RunHarvestSpriteHarvestingMinigame(static_cast<MaryCharacterId>(sprite_id));
+            scene->RunHarvestSpriteHarvestingMinigame(sprite_id);
         return 1;
     }
     case 0x0D6: { // RunChickenFestivalContest
@@ -1514,7 +1529,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RunHorseRace(static_cast<MaryFestivalHorseRaceMode>(race_mode));
+            scene->RunHorseRace(race_mode);
         return 1;
     }
     case 0x0D8: { // PrepareHorseRaceEntries
@@ -1901,7 +1916,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->OpenNameEntry(static_cast<MaryNameEntryKind>(kind), static_cast<MaryNameEntryTargetIndex>(target_index));
+            scene->OpenNameEntry(kind, target_index);
         return 1;
     }
     case 0x0C6: { // HasGoldenLumberOnFarm
@@ -1937,7 +1952,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->LightFireplaceAtLocation(static_cast<MaryMapId>(map_id));
+            scene->LightFireplaceAtLocation(map_id);
         return 0;
     }
     case 0x0B4: { // IsFireplaceLitAtLocation
@@ -1964,7 +1979,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->SetVaseArticleId(static_cast<MaryItemArticleId>(article_id));
+            scene->SetVaseArticleId(article_id);
         return 0;
     }
     case 0x0B6: { // GetVaseArticleId
@@ -1980,7 +1995,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->BeginEggIncubation(static_cast<MaryChickenCoopIncubatorIndex>(incubator_index));
+            scene->BeginEggIncubation(incubator_index);
         return 0;
     }
     case 0x0BA: { // IsIncubatorOccupied
@@ -2363,7 +2378,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->ChangePlayerStaminaAndFatigue(static_cast<MaryStaminaDelta>(stamina_delta), static_cast<MaryFatigueDelta>(fatigue_delta));
+            scene->ChangePlayerStaminaAndFatigue(stamina_delta, fatigue_delta);
         return 0;
     }
     case 0x0FE: { // RefreshAllNpcSchedules
@@ -2377,7 +2392,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
-        engine->stack.Push(GetScriptAnimal(engine, static_cast<MaryAnimalKind>(animal_kind), animal_index) != nullptr);
+        engine->stack.Push(GetScriptAnimal(engine, animal_kind, animal_index) != nullptr);
         return 0;
     }
     case 0x100: { // CreateFarmHorse
@@ -2393,7 +2408,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->CreateFarmHorse(static_cast<MaryBool>(skip_creation), static_cast<MaryAnimalHorseAgeStage>(age_stage), static_cast<MaryMapId>(map_id), static_cast<MaryMapSpaceX>(x), static_cast<MaryMapSpaceY>(y));
+            scene->CreateFarmHorse(skip_creation, age_stage, map_id, x, y);
         return 0;
     }
     case 0x101: { // RemoveFarmHorse
@@ -2403,13 +2418,13 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RemoveFarmHorse(static_cast<MaryBool>(skip_removal), unused_value);
+            scene->RemoveFarmHorse(skip_removal, unused_value);
         return 0;
     }
     case 0x102: { // GetAnimalName
         i32 index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 kind = engine->stack.Top();
         engine->stack.Pop();
         u32 text_slot = engine->stack.Top();
         engine->stack.Pop();
@@ -2429,7 +2444,7 @@ int ScriptEngine::OnCall(int id)
     case 0x104: { // HasAnimalBeenTalkedTo
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
         if (animal != nullptr)
@@ -2441,7 +2456,7 @@ int ScriptEngine::OnCall(int id)
     case 0x105: { // SetAnimalTalkedTo
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
         if (animal != nullptr)
@@ -2451,7 +2466,7 @@ int ScriptEngine::OnCall(int id)
     case 0x10B: { // GetAnimalAge
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
         if (animal != nullptr)
@@ -2465,7 +2480,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
         if (animal != nullptr)
@@ -2475,7 +2490,7 @@ int ScriptEngine::OnCall(int id)
     case 0x107: { // IsAnimalUnhappy
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Livestock * animal = static_cast<Livestock *>(GetScriptAnimal(engine, animal_kind, animal_index));
         if (animal != nullptr)
@@ -2487,7 +2502,7 @@ int ScriptEngine::OnCall(int id)
     case 0x108: { // IsAnimalSick
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Livestock * animal = static_cast<Livestock *>(GetScriptAnimal(engine, animal_kind, animal_index));
         if (animal != nullptr)
@@ -2499,7 +2514,7 @@ int ScriptEngine::OnCall(int id)
     case 0x109: { // IsAnimalPregnant
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         BarnAnimal * animal = static_cast<BarnAnimal *>(GetScriptAnimal(engine, animal_kind, animal_index));
         if (animal != nullptr)
@@ -2511,7 +2526,7 @@ int ScriptEngine::OnCall(int id)
     case 0x10A: { // GetAnimalHealthyPregnancyDays
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         BarnAnimal * animal = static_cast<BarnAnimal *>(GetScriptAnimal(engine, animal_kind, animal_index));
         if (animal != nullptr)
@@ -2523,7 +2538,7 @@ int ScriptEngine::OnCall(int id)
     case 0x10C: { // GetAnimalAffection
         i32 animal_index = engine->stack.Top();
         engine->stack.Pop();
-        MaryAnimalKind animal_kind = static_cast<MaryAnimalKind>(engine->stack.Top());
+        i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         Animal * animal = GetScriptAnimal(engine, animal_kind, animal_index);
         i32 result = 0;
@@ -2587,7 +2602,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->SetContestAnimal(static_cast<MaryAnimalKind>(animal_kind), static_cast<MaryAnimalSlotIndex>(animal_index));
+            scene->SetContestAnimal(animal_kind, animal_index);
         return 0;
     }
     case 0x119: { // ClearContestAnimal
@@ -2595,7 +2610,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->ClearContestAnimal(static_cast<MaryAnimalKind>(animal_kind));
+            scene->ClearContestAnimal(animal_kind);
         return 0;
     }
     case 0x11A: { // GetContestAnimalIndex
@@ -2603,7 +2618,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            engine->stack.Push(scene->GetContestAnimalIndex(static_cast<MaryAnimalKind>(animal_kind)));
+            engine->stack.Push(scene->GetContestAnimalIndex(animal_kind));
         else
             engine->stack.Push(0);
         break;
@@ -2720,7 +2735,7 @@ int ScriptEngine::OnCall(int id)
         i32 slot = engine->save->farm.coop.AttemptHatch(incubator_index);
         engine->stack.Push(slot);
         if (engine->scene != nullptr)
-            engine->scene->RefreshEntity(static_cast<MaryEntityId>(ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot));
+            engine->scene->RefreshEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot);
         return 0;
     }
     case 0x0C1: { // GetPregnancyStallCapacity
@@ -2741,7 +2756,7 @@ int ScriptEngine::OnCall(int id)
         i32 slot = engine->save->farm.barn.AttemptBirth(stall_index);
         engine->stack.Push(slot);
         if (engine->scene != nullptr)
-            engine->scene->RefreshEntity(static_cast<MaryEntityId>(ENTITY_BARN_ANIMAL_SLOT_1 + slot));
+            engine->scene->RefreshEntity(ENTITY_BARN_ANIMAL_SLOT_1 + slot);
         return 0;
     }
     case 0x114: { // IsCowAtBarnSlot
@@ -2818,7 +2833,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->OpenDoor(static_cast<MaryDoorIndex>(door_index));
+            scene->OpenDoor(door_index);
         return 0;
     }
     case 0x0C8: { // CloseDoor
@@ -2826,7 +2841,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->CloseDoor(static_cast<MaryDoorIndex>(door_index));
+            scene->CloseDoor(door_index);
         return 0;
     }
     case 0x136: { // IsToolCursed
@@ -2935,7 +2950,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->CreateEventIcon(static_cast<MaryEventIconSlot>(slot), static_cast<MaryMapSpaceX>(x), static_cast<MaryMapSpaceY>(y), static_cast<MaryEventIconLayer>(layer), static_cast<MaryEventIconId>(static_cast<u16>(icon_id)));
+            scene->CreateEventIcon(slot, x, y, layer, static_cast<u16>(icon_id));
         return 0;
     }
     case 0x13A: { // RemoveEventIcon
@@ -2943,7 +2958,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->RemoveEventIcon(static_cast<MaryEventIconSlot>(slot));
+            scene->RemoveEventIcon(slot);
         return 0;
     }
     case 0x13D: { // GetToolIconId
@@ -3044,7 +3059,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->ShowPlayerHoldingTool(static_cast<MaryItemToolId>(tool_id));
+            scene->ShowPlayerHoldingTool(tool_id);
         return 1;
     }
     case 0x01D: { // FadeOutBGM
@@ -3063,7 +3078,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
-            scene->BeginHoldingActorGraphic(static_cast<MaryAnimationId>(static_cast<u16>(animation_id)));
+            scene->BeginHoldingActorGraphic(static_cast<u16>(animation_id));
         return 1;
     }
     case 0x145: // GetEventContextValue
@@ -3136,7 +3151,7 @@ static inline bool ConflictsWithWeddingDate(GameDate const & date,
 }
 
 extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
-    MaryCharacterId character_id, i32 mode, u32 required_count, bool rival)
+    i32 character_id, i32 mode, u32 required_count, bool rival)
 {
     GameStateSaveImage * save = engine->save;
     GameEventState * events = &save->event_state;
@@ -4444,7 +4459,7 @@ int ScriptEngine::VarGet(u32 variable_id)
 
 
 extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
-    MaryCharacterId character, i32 value, u32 event_number, bool rival);
+    i32 character, i32 value, u32 event_number, bool rival);
 
 void ScriptEngine::VarSet(u32 variable_id, int value)
 {
@@ -4537,7 +4552,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT:
         save->event_state.spring_festival_horse_race_result = value;
         if (value != 0 && scene != nullptr) {
-            MaryAnimalSlotIndex index = scene->GetContestAnimalIndex(ANIMAL_KIND_HORSE);
+            i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_HORSE);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_HORSE, index);
             if (animal != nullptr)
                 animal->SetFestivalWinner();
@@ -4546,7 +4561,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_FRISBEE_TOURNAMENT_RESULT:
         save->event_state.frisbee_tournament_result = value;
         if (value != 0 && scene != nullptr) {
-            MaryAnimalSlotIndex index = scene->GetContestAnimalIndex(ANIMAL_KIND_DOG);
+            i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_DOG);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_DOG, index);
             if (animal != nullptr)
                 animal->SetFestivalWinner();
@@ -4555,7 +4570,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_CHICKEN_FESTIVAL_RESULT:
         save->event_state.chicken_festival_result = value;
         if (value != 0 && scene != nullptr) {
-            MaryAnimalSlotIndex index = scene->GetContestAnimalIndex(ANIMAL_KIND_CHICKEN);
+            i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_CHICKEN);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_CHICKEN, index);
             if (animal != nullptr)
                 animal->SetFestivalWinner();
@@ -4564,7 +4579,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_COW_FESTIVAL_PLAYER_RESULT:
         save->event_state.cow_festival_player_result = value;
         if (value != 0 && scene != nullptr) {
-            MaryAnimalSlotIndex index = scene->GetContestAnimalIndex(ANIMAL_KIND_COW);
+            i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_COW);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_COW, index);
             if (animal != nullptr)
                 animal->SetFestivalWinner();
@@ -4573,7 +4588,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_FALL_FESTIVAL_HORSE_RACE_RESULT:
         save->event_state.fall_festival_horse_race_result = value;
         if (value != 0 && scene != nullptr) {
-            MaryAnimalSlotIndex index = scene->GetContestAnimalIndex(ANIMAL_KIND_HORSE);
+            i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_HORSE);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_HORSE, index);
             if (animal != nullptr)
                 animal->SetFestivalWinner();
@@ -4582,7 +4597,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SHEEP_FESTIVAL_RESULT:
         save->event_state.sheep_festival_result = value;
         if (value != 0 && scene != nullptr) {
-            MaryAnimalSlotIndex index = scene->GetContestAnimalIndex(ANIMAL_KIND_SHEEP);
+            i32 index = scene->GetContestAnimalIndex(ANIMAL_KIND_SHEEP);
             Animal * animal = GetScriptAnimal(this, ANIMAL_KIND_SHEEP, index);
             if (animal != nullptr)
                 animal->SetFestivalWinner();
@@ -5618,7 +5633,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         save->event_state.harvest_festival_invitation_event_state = value;
         break;
     case VAR_HARVEST_FESTIVAL_ACTIVE:
-        save->event_state.harvest_festival_active = static_cast<MaryFestivalActivityPhase>(value);
+        save->event_state.harvest_festival_active = value;
         break;
     case VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED:
         save->event_state.harvest_festival_contributed_ingredient_accepted = value;
@@ -6545,7 +6560,7 @@ EC bool HasScriptTool(ScriptEngine * engine, u32 tool_id)
     return false;
 }
 
-EC Animal * GetScriptAnimal(ScriptEngine * engine, MaryAnimalKind kind, i32 index)
+EC Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index)
 {
     Animal * animal = nullptr;
     switch (kind) {

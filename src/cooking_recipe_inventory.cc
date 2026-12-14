@@ -1,5 +1,5 @@
 #include "cooking_recipe_inventory.hh"
-#include "fomt_constants.hh"
+#include "constants/food.h"
 
 CookingRecipeInventory::CookingRecipeInventory()
     : failed_dish(false), failed_drink(false), failed_pot_dish(false),

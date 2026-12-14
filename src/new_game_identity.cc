@@ -11,7 +11,7 @@
 #include "new_game_data.hh"
 #include "hardware_blend.hh"
 #include "hardware_sound.hh"
-#include "fomt_constants.hh"
+#include "constants/songs.h"
 #include "gbaio.h"
 #include "font.hh"
 #include "font_decimal.hh"

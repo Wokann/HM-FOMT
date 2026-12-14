@@ -1,3 +1,4 @@
+#include "constants/animals.h"
 #include "livestock.hh"
 
 #include <stdlib.h>
@@ -51,9 +52,9 @@ bool Livestock::IsSick() const
     return sick;
 }
 
-MaryLivestockLifeState Livestock::GetLifeState() const
+i32 Livestock::GetLifeState() const
 {
-    return static_cast<MaryLivestockLifeState>(life_state);
+    return life_state;
 }
 
 u32 Livestock::GetCurrentOutdoorMinutes() const
@@ -216,7 +217,7 @@ void Livestock::DayUpdate(LivestockDayUpdateInfo const * info)
         days_sick = 0;
     }
 
-    MaryLivestockLifeState next_life_state = LIVESTOCK_LIFE_STATE_ALIVE;
+    i32 next_life_state = LIVESTOCK_LIFE_STATE_ALIVE;
 
     if (sick)
     {

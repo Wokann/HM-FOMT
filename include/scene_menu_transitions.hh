@@ -2,7 +2,8 @@
 #define SCENE_MENU_TRANSITIONS_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
+#include "constants/articles.h"
+#include "constants/tools.h"
 #include "gamecube_link_scene.hh"
 #include "intro_story_scene.hh"
 #include "animal_festival_selection.hh"
@@ -53,7 +54,7 @@ struct SupermarketTransition : SceneTransition {
 
 struct SupermarketPurchaseTransition : SceneTransition {
     SupermarketPurchaseTransition(SceneTransitionOwner next, GameStateSaveImage * image,
-        MarySupermarketItemId item);
+        i32 item);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new SupermarketPurchaseScene(
@@ -62,7 +63,7 @@ struct SupermarketPurchaseTransition : SceneTransition {
 
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MarySupermarketItemId item_id;
+    i32 item_id;
 };
 
 struct BlacksmithShopTransition : SceneTransition {
@@ -350,61 +351,61 @@ struct ChickenFestivalContestTransition : SceneTransition {
 };
 
 struct HarvestSpriteAnimalCareTransition : SceneTransition {
-    HarvestSpriteAnimalCareTransition(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id);
+    HarvestSpriteAnimalCareTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new HarvestSpriteAnimalCareScene(continuation, save, sprite_id));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryCharacterId sprite_id;
+    i32 sprite_id;
 };
 
 struct HarvestSpriteHarvestingTransition : SceneTransition {
-    HarvestSpriteHarvestingTransition(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id);
+    HarvestSpriteHarvestingTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new HarvestSpriteHarvestingScene(continuation, save, sprite_id));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryCharacterId sprite_id;
+    i32 sprite_id;
 };
 
 struct HarvestSpriteWateringTransition : SceneTransition {
-    HarvestSpriteWateringTransition(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id);
+    HarvestSpriteWateringTransition(SceneTransitionOwner next, GameStateSaveImage * image, i32 id);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new HarvestSpriteWateringScene(continuation, save, sprite_id));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryCharacterId sprite_id;
+    i32 sprite_id;
 };
 
 struct SavedNameEntryTransition : SceneTransition {
     SavedNameEntryTransition(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryNameEntryKind input_kind, u8 index);
+        i32 input_kind, u8 index);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new SavedNameEntryScene(continuation, save, kind, target_index));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryNameEntryKind kind;
+    i32 kind;
     u8 target_index;
 };
 
 struct FestivalAnimalSelectionTransition : SceneTransition {
     FestivalAnimalSelectionTransition(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryFestivalAnimalKind input_kind);
+        i32 input_kind);
     virtual SceneOwner CreateScene()
     {
         return SceneOwner(new FestivalAnimalSelectionScene(continuation, save, kind));
     }
     SceneTransitionOwner continuation;
     GameStateSaveImage * save;
-    MaryFestivalAnimalKind kind;
+    i32 kind;
 };
 
 struct IntroStoryTransition : SceneTransition
@@ -434,7 +435,7 @@ inline SupermarketTransition::SupermarketTransition(SceneTransitionOwner next, G
     : continuation(next), save(image) {}
 
 inline SupermarketPurchaseTransition::SupermarketPurchaseTransition(SceneTransitionOwner next, GameStateSaveImage * image,
-        MarySupermarketItemId item)
+        i32 item)
     : continuation(next), save(image), item_id(item) {}
 
 inline BlacksmithShopTransition::BlacksmithShopTransition(SceneTransitionOwner next, GameStateSaveImage * image,
@@ -516,21 +517,24 @@ inline CalendarTransition::CalendarTransition(SceneTransitionOwner next, GameSta
 inline ChickenFestivalContestTransition::ChickenFestivalContestTransition(SceneTransitionOwner next, GameStateSaveImage * image)
     : continuation(next), save(image) {}
 
-inline HarvestSpriteAnimalCareTransition::HarvestSpriteAnimalCareTransition(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id)
+inline HarvestSpriteAnimalCareTransition::HarvestSpriteAnimalCareTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
 
-inline HarvestSpriteHarvestingTransition::HarvestSpriteHarvestingTransition(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id)
+inline HarvestSpriteHarvestingTransition::HarvestSpriteHarvestingTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
 
-inline HarvestSpriteWateringTransition::HarvestSpriteWateringTransition(SceneTransitionOwner next, GameStateSaveImage * image, MaryCharacterId id)
+inline HarvestSpriteWateringTransition::HarvestSpriteWateringTransition(
+    SceneTransitionOwner next, GameStateSaveImage * image, i32 id)
     : continuation(next), save(image), sprite_id(id) {}
 
 inline SavedNameEntryTransition::SavedNameEntryTransition(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryNameEntryKind input_kind, u8 index)
+        i32 input_kind, u8 index)
     : continuation(next), save(image), kind(input_kind), target_index(index) {}
 
 inline FestivalAnimalSelectionTransition::FestivalAnimalSelectionTransition(SceneTransitionOwner next, GameStateSaveImage * image,
-        MaryFestivalAnimalKind input_kind)
+        i32 input_kind)
     : continuation(next), save(image), kind(input_kind) {}
 
 inline IntroStoryTransition::IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image)

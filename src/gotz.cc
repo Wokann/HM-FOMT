@@ -1,3 +1,4 @@
+#include "constants/maps.h"
 #include "gotz.hh"
 
 #include <stdlib.h>

@@ -26,8 +26,16 @@
 #include "entity_actor.hh"
 #include "npc_entity.hh"
 #include "entity_ui.hh"
-#include "fomt_constants.hh"
-#include "data/scripts/fomt_scripts.mary.h"
+#include "constants/animations.h"
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/entities.h"
+#include "constants/food.h"
+#include "constants/maps.h"
+#include "constants/songs.h"
+#include "constants/vars.h"
+#include "constants/weather.h"
+#include "fomt_scripts.mary.h"
 #include "hardware_sound.hh"
 #include "script_engine.hh"
 #include "game_scene_script_queue.hh"
@@ -249,9 +257,10 @@ GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveIm
     SmartPtr<GameSceneWeatherEffect> * effect_owner = weather_slot;
     *effect_owner = nullptr;
     if (GetMapData(world->data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES) {
-        MaryMapId map_id = static_cast<MaryMapId>(world->data.map->map);
+        MapId map_id = static_cast<MapId>(world->data.map->map);
         u32 const & saved_weather = world->save->clock.weather_today;
         u32 weather;
+        // An enum switch keeps agbcp from using ASCII costs for summit map IDs 0x2C-0x2F.
         switch (map_id) {
         case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
         case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -897,10 +906,10 @@ void GameSceneWorld::ChangeMap(Location const & location, bool update_audio)
     data.entity_auxiliary_sprites = new EntityAuxiliarySprites(this);
     if (GetMapData(data.map->map_data_id)->environment == MAP_ENVIRONMENT_OUTDOOR_RULES)
     {
-        i32 map_id = data.map->map;
+        MapId map_id = static_cast<MapId>(data.map->map);
         u32 const * saved_weather = &save->clock.weather_today;
         i32 weather;
-        switch (static_cast<MaryMapId>(map_id))
+        switch (map_id)
         {
             case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
             case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -1110,10 +1119,10 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
     if (world.time_of_day_period != period || force) {
         world.time_of_day_period = period;
         SetWorldMapTimeOfDayPalette(*world.data.map.value, period);
-        i32 map = world.data.map.value->map;
+        MapId map = static_cast<MapId>(world.data.map.value->map);
         GameStateClock const * clock = &world.save->clock;
         i32 lighting;
-        switch (static_cast<MaryMapId>(map)) {
+        switch (map) {
         case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
         case MAP_MOTHERS_HILL_SUMMIT_RAIN:
             lighting = WEATHER_SUNNY;
@@ -1286,7 +1295,7 @@ extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject *, GameStateSaveImag
 
 void GameSceneWorld::vfunc_38(u32 entity_id)
 {
-    // Slots 76-93 are native IDs not yet represented in MaryEntityId.
+    // The native object factory also handles slots 76-93 outside EntityId.
     // The retail object factory uses 45 for the wild dog, not the Frisbee.
     enum {
         WildDogSlot = 45, FirstEggSlot = 76, LastEggSlot = 83, AmbientSlot = 84,
@@ -1863,10 +1872,10 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
 
     u32 weather;
     {
-        i32 map = data.map.value->map;
+        MapId map = static_cast<MapId>(data.map.value->map);
         u32 const * saved_weather = &save->clock.weather_today;
         // The summit maps select their weather independently of the saved weather.
-        switch (static_cast<MaryMapId>(map))
+        switch (map)
         {
             case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
             case MAP_MOTHERS_HILL_SUMMIT_RAIN:
@@ -2240,13 +2249,12 @@ bool GameSceneWorld::DigMineSoil(Location const & location, u32 & item_code)
     return false;
 }
 
-void GameSceneWorld::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
-    MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id)
+void GameSceneWorld::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id)
 {
     GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
     GameSceneEventIconRecord & record = records[slot];
     record.state = 1;
-    record.location.map = static_cast<MaryMapId>(vfunc_14());
+    record.location.map = vfunc_14();
     record.location.x = x;
     record.location.y = y;
     record.layer = layer;
@@ -2254,7 +2262,7 @@ void GameSceneWorld::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
     event_icon_sprites[slot] = new GameSceneGroupSprite(GetObjectIconArchive(), icon_id, this, 2, 0x1B);
 }
 
-void GameSceneWorld::RemoveEventIcon(MaryEventIconSlot slot)
+void GameSceneWorld::RemoveEventIcon(i32 slot)
 {
     GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
     GameSceneEventIconRecord & record = records[slot];
@@ -2887,7 +2895,7 @@ EC void UpdateWorldBackgroundAudio(GameSceneWorld & world)
     scene->PlayBGM(AUDIO_START_WEAK, sequence, settings);
 }
 
-void GameSceneWorld::SetTelevisionProgram(MaryTelevisionProgramId index)
+void GameSceneWorld::SetTelevisionProgram(i32 index)
 {
     GameSceneWorld & world = *this;
     GameSceneIndexedSprite * sprite = world.television_sprite.Get();
@@ -2952,13 +2960,13 @@ void GameSceneWorld::RestoreAfterRecipeMenu()
     RestoreWorldMapAfterRecipeMenu(world.data.map.value);
 }
 
-void GameSceneWorld::RefreshBarnFeedTrough(MaryBarnFeedTroughIndex index)
+void GameSceneWorld::RefreshBarnFeedTrough(i32 index)
 {
     GameSceneWorld & world = *this;
     ::RefreshBarnFeedTrough(world.data.map.value, index);
 }
 
-void GameSceneWorld::RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex index)
+void GameSceneWorld::RefreshChickenFeedTrough(i32 index)
 {
     GameSceneWorld & world = *this;
     RefreshCoopFeedTrough(world.data.map.value, index);
@@ -2970,31 +2978,31 @@ void GameSceneWorld::StartShipmentBoxDepositAnimation()
     StartWorldMapShipmentBoxAnimation(world.data.map.value);
 }
 
-MaryItemArticleId GameSceneWorld::RemoveRecordPlayerAlbum()
+i32 GameSceneWorld::RemoveRecordPlayerAlbum()
 {
     GameSceneWorld & world = *this;
     RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
     ShowWorldMapEmptyRecordPlayer(world.data.map.value);
     ArticleStack album = record_player->RemoveAlbum();
     UpdateWorldBackgroundAudio(world);
-    return static_cast<MaryItemArticleId>(album.GetArticle().GetId());
+    return album.GetArticle().GetId();
 }
 
-void GameSceneWorld::OpenDoor(MaryDoorIndex index)
+void GameSceneWorld::OpenDoor(i32 index)
 {
     GameSceneWorld & world = *this;
     world.save->map_patch_flags.Set(index);
     RefreshWorldDoorPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
 }
 
-void GameSceneWorld::CloseDoor(MaryDoorIndex index)
+void GameSceneWorld::CloseDoor(i32 index)
 {
     GameSceneWorld & world = *this;
     world.save->map_patch_flags.Clear(index);
     RefreshWorldDoorPatch(static_cast<GameSceneSavedMap *>(world.data.map.value), index);
 }
 
-void GameSceneWorld::RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator)
+void GameSceneWorld::RefreshChickenCoopIncubator(i32 incubator)
 {
     GameSceneWorld & world = *this;
     RefreshWorldMapCoopIncubator(world.data.map.value, incubator);
@@ -3018,14 +3026,14 @@ void GameSceneWorld::vfunc_104()
     QueueFarmhouseStockingTileRefresh(static_cast<GameSceneSavedMap *>(world.data.map.value));
 }
 
-MaryItemArticleId GameSceneWorld::SwapRecordPlayerAlbum(MaryItemArticleId article_id)
+i32 GameSceneWorld::SwapRecordPlayerAlbum(i32 article_id)
 {
     GameSceneWorld & world = *this;
     RecordPlayer * record_player = world.save->farm.farm_house.GetRecordPlayer();
     ShowWorldMapRecordPlayerWithAlbum(world.data.map.value);
     ArticleStack album = record_player->SetAlbum(Article(article_id));
     UpdateWorldBackgroundAudio(world);
-    return static_cast<MaryItemArticleId>(album.GetArticle().GetId());
+    return album.GetArticle().GetId();
 }
 
 static inline FieldPlot const * GetGrazingPlot(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
@@ -3890,7 +3898,7 @@ void RefreshWorldVase(GameSceneWorld & world)
     }
 }
 
-void GameSceneWorld::LightFireplaceAtLocation(MaryMapId map)
+void GameSceneWorld::LightFireplaceAtLocation(i32 map)
 {
     switch (map) {
     case MAP_FARMHOUSE:
@@ -3913,7 +3921,7 @@ void GameSceneWorld::LightFireplaceAtLocation(MaryMapId map)
     }
 }
 
-void GameSceneWorld::SetVaseArticleId(MaryItemArticleId article)
+void GameSceneWorld::SetVaseArticleId(i32 article)
 {
     save->farm.farm_house.SetVaseArticleId(article);
     RefreshWorldVase(*this);

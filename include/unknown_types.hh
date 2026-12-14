@@ -3,7 +3,7 @@
 
 #include "prelude.h"
 
-#include "fomt_constants.hh"
+#include "constants/calendar.h"
 #include "animal.hh"
 #include "map_data.hh"
 #include "resource_archive.hh"

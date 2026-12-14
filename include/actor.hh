@@ -1,7 +1,6 @@
 #ifndef ACTOR_HH
 #define ACTOR_HH
 
-#include "fomt_constants.hh"
 #include "prelude.h"
 
 struct PACKED ALIGN(2) Location
@@ -9,7 +8,7 @@ struct PACKED ALIGN(2) Location
     Location() {}
 
     Location(u32 map, u32 x, u32 y)
-        : map(static_cast<MaryMapId>(map)), x(x), y(y)
+        : map(map), x(x), y(y)
     {
     }
 
@@ -17,7 +16,7 @@ struct PACKED ALIGN(2) Location
     i16 GetX() const { return x; }
     i16 GetY() const { return y; }
 
-    /* +00 */ MaryMapId map : 10;
+    /* +00 */ u32 map : 10;
     /* +01 */ i16 x : 16;
     /* +03 */ i16 y : 16;
 };

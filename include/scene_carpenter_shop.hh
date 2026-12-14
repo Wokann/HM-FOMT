@@ -3,7 +3,6 @@
 
 #include "scene.hh"
 #include "smart_ptr.hh"
-#include "fomt_constants.hh"
 
 #include "gotz.hh"
 #include "shop_common.hh"

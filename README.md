@@ -43,9 +43,10 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   recovery keep their assembly in the owning C/C++ files.
 - `text/<region>/` contains regional game text. Reference Guide pages live in
   `reference_guide/` and Mary script text tables live in `script/`.
-  Each numbered script in `data/scripts/` includes its text header when
-  it has a text table. [include/fomt_constants.mary.h](include/fomt_constants.mary.h)
-  supplies shared native-code and script constants.
+  Scripts in `data/scripts/` select their text headers through `#include`.
+  Make passes the regional search directory with `-I`. Native code includes
+  [topic headers](include/constants/) directly, and Mary uses the
+  [aggregate header](include/fomt_constants.mary.h).
 - `graphics/` groups indexed BMP tiles, palettes and screen maps by theme.
   Map graphics live in `graphics/maps/`, indexed packages in `graphics/archives/`,
   and directly loaded graphics in `graphics/others/`.

@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "prelude.h"
 #include "staff_credits.hh"
 #include "compression.hh"

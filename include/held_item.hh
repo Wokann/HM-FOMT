@@ -2,7 +2,7 @@
 #define HELD_ITEM_HH
 
 #include "prelude.h"
-#include "fomt_constants.hh"
+#include "constants/inventory.h"
 
 #include "rucksack_item.hh"
 

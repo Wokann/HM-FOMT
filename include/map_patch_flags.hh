@@ -1,11 +1,11 @@
 #ifndef MAP_PATCH_FLAGS_HH
 #define MAP_PATCH_FLAGS_HH
 
-#include "fomt_constants.hh"
+#include "constants/doors.h"
 #include "prelude.h"
 #include <stl_bitset.h>
 
-// Saved open-door bits at +0x34D8, indexed by MaryDoorIndex.
+// Saved open-door bits at +0x34D8, indexed by DoorIndex.
 struct MapPatchFlags
 {
     enum { DOOR_COUNT = DOOR_HOT_SPRING_ENTRANCE + 1 };

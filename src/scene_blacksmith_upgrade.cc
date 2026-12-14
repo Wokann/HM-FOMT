@@ -1,3 +1,7 @@
+#include "constants/animations.h"
+#include "constants/articles.h"
+#include "constants/portraits.h"
+#include "constants/tools.h"
 #include "hardware_blend_owner.hh"
 #include "decimal_text.hh"
 #include "scene_menu_transitions.hh"

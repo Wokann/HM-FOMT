@@ -1,6 +1,8 @@
 #ifndef TIME_OF_DAY_TYPES_HH
 #define TIME_OF_DAY_TYPES_HH
 
+#include "constants/calendar.h"
+#include "constants/weather.h"
 #include "unknown_types.hh"
 
 enum TimeOfDayPeriod
@@ -46,10 +48,10 @@ struct PACKED GameWeekday {
     {
         if (days > DAY_OF_WEEK_SATURDAY)
             days %= DAY_OF_WEEK_SATURDAY + 1;
-        value = static_cast<MaryDayOfWeek>(days);
+        value = days;
     }
 
-    MaryDayOfWeek value : 3;
+    u32 value : 3;
 };
 
 // Stored at +0x10 in the save image. The first byte encodes the year as

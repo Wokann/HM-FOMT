@@ -1,3 +1,4 @@
+#include "constants/articles.h"
 #include "spouse_gift.hh"
 
 #include "item.hh"

@@ -1,3 +1,5 @@
+#include "constants/articles.h"
+#include "constants/songs.h"
 #include "record_player.hh"
 
 // Album 1 through Album 15 select audio sequence IDs 18 through 32.

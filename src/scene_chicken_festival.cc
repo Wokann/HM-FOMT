@@ -1,3 +1,4 @@
+#include "constants/songs.h"
 #include "obj_palette_collection.hh"
 #include "new.hh"
 #include "game_scene.hh"

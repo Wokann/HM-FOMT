@@ -1,5 +1,7 @@
 #pragma implementation "entity_actor.hh"
 
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "prelude.h"
 #include "map_terrain.hh"
 #include "entity_actor.hh"
@@ -396,7 +398,7 @@ u32 ScriptVisualEffectActor::vfunc_34()
     return record->event_script;
 }
 
-void ScriptVisualEffectActor::SetEventScript(MaryScriptId script_id)
+void ScriptVisualEffectActor::SetEventScript(i32 script_id)
 {
     record->event_script = script_id;
 }

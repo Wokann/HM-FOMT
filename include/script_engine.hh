@@ -29,7 +29,7 @@ struct ScriptEngine : public AScriptEngine
     void SetScene(GameScene * scene);
     void ClearScene();
     void Push(i32 value);
-    // IDs are MaryVarId values. An out-of-range read returns zero.
+    // IDs are VarId values. An out-of-range read returns zero.
     int VarGet(u32 variable_id);
     // Event registration uses the value read back from storage after the write.
     void VarSet(u32 variable_id, int value);

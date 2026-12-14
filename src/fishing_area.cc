@@ -1,3 +1,4 @@
+#include "constants/maps.h"
 #include "fishing_area.hh"
 #include "actor.hh"
 

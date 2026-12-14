@@ -2,7 +2,6 @@
 #define FRISBEE_CORE_HH
 
 #include "scene.hh"
-#include "fomt_constants.hh"
 
 #include "hardware_context.hh"
 #include "hardware_sound.hh"

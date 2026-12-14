@@ -1,3 +1,5 @@
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "harvest_sprite.hh"
 
 #include <stdlib.h>

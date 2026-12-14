@@ -1,3 +1,5 @@
+#include "constants/calendar.h"
+#include "constants/maps.h"
 #include "saved_map_graphics.hh"
 #include "field_item_data.hh"
 

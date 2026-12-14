@@ -1,3 +1,6 @@
+#include "constants/entities.h"
+#include "constants/maps.h"
+#include "constants/tutorial.h"
 #include "game_scene_state.hh"
 #include "hardware_input.hh"
 #include "scene_clock_transition.hh"
@@ -266,7 +269,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
     if (state->resume_request.kind == GameSceneResumeRequest::AFTER_TOWN_MAP
         && state->resume_request.town_map_selection.has_selection) {
         state->game_object = CreateGameWorld(state->save, state->scene, false);
-        MaryMapId map = state->resume_request.town_map_selection.map;
+        i32 map = state->resume_request.town_map_selection.map;
         i32 x = state->resume_request.town_map_selection.x;
         i32 y = state->resume_request.town_map_selection.y;
         ChangeSceneMap(state, map, x, y);
@@ -297,7 +300,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         {
             GameScenePreservedPlayerLocation & home = gCurrentGameSceneScriptController->preserved_player_location;
             GameTime morning(6, 0);
-            MaryMapId location = MAP_FARMHOUSE;
+            i32 location = MAP_FARMHOUSE;
             home.active = true;
             home.map = location;
             memcpy(&home.time.encoded, &morning, sizeof(morning));
@@ -352,7 +355,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         {
             GameScenePreservedPlayerLocation & home = gCurrentGameSceneScriptController->preserved_player_location;
             GameTime morning(6, 0);
-            MaryMapId location = MAP_FARMHOUSE;
+            i32 location = MAP_FARMHOUSE;
             home.active = true;
             home.map = location;
             memcpy(&home.time.encoded, &morning, sizeof(morning));
@@ -946,8 +949,8 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                             u32 season = save->clock.calendar.date.GetSeason();
                             year += 6;
                             GameWeekday weekday(year * 120 + season * 30 + day - 1);
-                            MaryDayOfWeek value = weekday.value;
-                            SetMapClockStatusHudDayAndWeekday(&clock->content, day, value);
+                            u8 day_of_week = weekday.value;
+                            SetMapClockStatusHudDayAndWeekday(&clock->content, day, day_of_week);
                             if (previous.date.GetSeason() != save->clock.calendar.date.GetSeason())
                                 SetMapClockStatusHudSeason(&state->time_window->content,
                                     save->clock.calendar.date.GetSeason());

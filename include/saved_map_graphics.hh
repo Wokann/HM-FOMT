@@ -2,7 +2,7 @@
 #define SAVED_MAP_GRAPHICS_HH
 
 #include "prelude.h"
-#include "fomt_constants.hh"
+#include "constants/calendar.h"
 #include "field_item_records.h"
 
 struct GameSceneSavedMap;

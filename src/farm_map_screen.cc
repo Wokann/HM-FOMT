@@ -1,3 +1,6 @@
+#include "constants/articles.h"
+#include "constants/calendar.h"
+#include "constants/maps.h"
 #include "farm_map_screen.hh"
 #include <memory>
 #include "calendar.hh"

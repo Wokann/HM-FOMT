@@ -1,6 +1,7 @@
 #ifndef NPC_COLLECTION_HH
 #define NPC_COLLECTION_HH
 
+#include "constants/calendar.h"
 #include "bachelorette.hh"
 #include "child.hh"
 #include "gotz.hh"

@@ -69,7 +69,7 @@
  * 当前朝向（下 0、上 1、左 2、右 3），再查询物理表。因此，起点后的
  * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnim
  * 输入，运行时会再次叠加朝向。 */
-typedef enum MaryAnimationId
+typedef enum AnimationId
 {
     ANIMATION_ID_0000 = 0,
     ANIMATION_ID_0001 = 1,
@@ -2623,7 +2623,7 @@ typedef enum MaryAnimationId
     ANIMATION_ID_2549 = 2549,
     ANIMATION_ID_2550 = 2550,
     ANIMATION_ID_2551 = 2551,
-} MaryAnimationId;
+} AnimationId;
 
 /* Runtime entity facing values are shared by all four targets. The mapping is
  * confirmed by entrance, bed, and scripted-movement call sites: 0 faces down,
@@ -2631,13 +2631,13 @@ typedef enum MaryAnimationId
  *
  * 四个目标版本共用运行时实体朝向值。入口、床铺及脚本移动调用点共同确认：
  * 0 向下、1 向上、2 向左、3 向右。 */
-typedef enum MaryFacingDirection
+typedef enum FacingDirection
 {
     FACING_DOWN = 0,
     FACING_UP = 1,
     FACING_LEFT = 2,
     FACING_RIGHT = 3,
-} MaryFacingDirection;
+} FacingDirection;
 
 /* Open signed map-space X coordinate shared by entity placement, map loading,
  * event-camera movement, relative entity offsets, and temporary event icons. X(value) is a typed
@@ -2712,7 +2712,7 @@ typedef int MaryCharacterLoveDelta;
  * 分派器实际使用的精确边界。与下一心色下界比较即表示当前心色的
  * 上界，例如 `love < LOVE_HEART_PURPLE_MIN` 表示黑心。
  */
-typedef enum MaryCharacterLoveValue
+typedef enum CharacterLoveValue
 {
     LOVE_HEART_BLACK_MIN = 0,
     LOVE_HEART_PURPLE_MIN = 10000,
@@ -2721,7 +2721,7 @@ typedef enum MaryCharacterLoveValue
     LOVE_HEART_YELLOW_MIN = 40000,
     LOVE_HEART_ORANGE_MIN = 50000,
     LOVE_HEART_RED_MIN = 60000,
-} MaryCharacterLoveValue;
+} CharacterLoveValue;
 
 /* Harvest Sprite work-contract duration in days. Vanilla hiring dialogue offers
  * one day, three days, or one week. The engine stores a numeric day count, so
@@ -2730,12 +2730,12 @@ typedef enum MaryCharacterLoveValue
  * 小矮人工作委托的天数。原版雇佣对话提供一天、三天或一周；引擎实际保存数字
  * 天数，因此其他整数时长仍然有效，并保持数字形式输出。
  */
-typedef enum MaryHarvestSpriteWorkDays
+typedef enum HarvestSpriteWorkDays
 {
     HARVEST_SPRITE_WORK_DAYS_ONE_DAY = 1,
     HARVEST_SPRITE_WORK_DAYS_THREE_DAYS = 3,
     HARVEST_SPRITE_WORK_DAYS_ONE_WEEK = 7,
-} MaryHarvestSpriteWorkDays;
+} HarvestSpriteWorkDays;
 
 /* Currency amount added or subtracted by a callable; emitted as a plain integer.
  *
@@ -2784,11 +2784,11 @@ typedef int MaryRequestedInventoryCount;
 /* Requested tool-stack quantity before the native ToolStack constructor
  * normalizes it. Zero is accepted and becomes one; values above 99 are
  * clamped to 99. This input domain is intentionally distinct from
- * MaryItemToolStackCount, whose -1 member is a getter-only "not present"
+ * ItemToolStackCount, whose -1 member is a getter-only "not present"
  * result.
  *
  * 原生 ToolStack 构造函数归一化之前请求设置的工具堆数量。输入 0 会变成 1，
- * 大于 99 的值会限制为 99。该输入域有意区别于 MaryItemToolStackCount；后者
+ * 大于 99 的值会限制为 99。该输入域有意区别于 ItemToolStackCount；后者
  * 的 -1 成员只表示 getter 返回的“不存在”，并不是合法的请求数量语义。 */
 typedef int MaryItemToolRequestedStackCount;
 
@@ -2832,11 +2832,11 @@ typedef int MaryDaysSinceNpcConversation;
  * 仅由鸡舍扩建位决定的可用孵化箱数量：扩建前为 1，扩建后为 2。它表示容量，
  * 不是已占用孵化箱数量。下列两项是完整的原生返回域。
  */
-typedef enum MaryChickenCoopIncubatorCapacity
+typedef enum ChickenCoopIncubatorCapacity
 {
     CHICKEN_COOP_INCUBATOR_CAPACITY_BASIC_COOP = 1,
     CHICKEN_COOP_INCUBATOR_CAPACITY_EXPANDED_COOP = 2,
-} MaryChickenCoopIncubatorCapacity;
+} ChickenCoopIncubatorCapacity;
 
 /* Complete usable barn pregnancy-stall capacity domain, derived solely from
  * the barn's upgrade bit: one before expansion and two after expansion. This
@@ -2845,11 +2845,11 @@ typedef enum MaryChickenCoopIncubatorCapacity
  * 仅由畜棚扩建位决定的可用怀孕栏数量：扩建前为 1，扩建后为 2。它表示容量，
  * 不是已占用怀孕栏数量。下列两项是完整的原生返回域。
  */
-typedef enum MaryBarnPregnancyStallCapacity
+typedef enum BarnPregnancyStallCapacity
 {
     BARN_PREGNANCY_STALL_CAPACITY_BASIC_BARN = 1,
     BARN_PREGNANCY_STALL_CAPACITY_EXPANDED_BARN = 2,
-} MaryBarnPregnancyStallCapacity;
+} BarnPregnancyStallCapacity;
 
 /* Harvest Sprite experience in one work category. Vanilla dialogue divides the
  * continuous value into four bands at 50, 100, and 150; values other than the
@@ -2858,12 +2858,12 @@ typedef enum MaryBarnPregnancyStallCapacity
  * 小矮人在一种工作类别中的经验值。原版对话以 50、100、150 为边界，将连续数值
  * 分成四档；除这三个已确认边界外，其他数值仍保持数字形式。
  */
-typedef enum MaryHarvestSpriteTaskExperience
+typedef enum HarvestSpriteTaskExperience
 {
     HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX = 50,
     HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX = 100,
     HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX = 150,
-} MaryHarvestSpriteTaskExperience;
+} HarvestSpriteTaskExperience;
 
 /* Fish quantity accumulated by a record or globally; emitted as a plain integer.
  *
@@ -2949,14 +2949,14 @@ typedef int MaryFestivalWinningAnimalCount;
  * 参数转换成有符号 Q16.16，因此这些名称表达精确的每帧像素数，而不是虚构的
  * 慢／普通／快三档。原版脚本使用 1、2、3、5；由于物理域连续，这里也列出 4。
  * 其他整数速度仍可直接使用原始数值。 */
-typedef enum MaryEntityMoveSpeed
+typedef enum EntityMoveSpeed
 {
     ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME = 1,
     ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME = 2,
     ENTITY_MOVE_SPEED_3_PIXELS_PER_FRAME = 3,
     ENTITY_MOVE_SPEED_4_PIXELS_PER_FRAME = 4,
     ENTITY_MOVE_SPEED_5_PIXELS_PER_FRAME = 5,
-} MaryEntityMoveSpeed;
+} EntityMoveSpeed;
 
 /* Open signed Q16.16 movement-speed domain used by the Raw movement
  * callables. The half-pixel value is used by all four vanilla script sets;
@@ -2966,7 +2966,7 @@ typedef enum MaryEntityMoveSpeed
  * Raw 移动 callable 使用的开放有符号 Q16.16 速度域。四套原版脚本均使用每帧
  * 半像素；整像素常量记录其精确的定点等价值，使用后不会改变编译字节。其他
  * Q16.16 数值仍然有效。 */
-typedef enum MaryEntityMoveSpeedQ16
+typedef enum EntityMoveSpeedQ16
 {
     ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME = 0x00008000,
     ENTITY_MOVE_SPEED_Q16_1_PIXEL_PER_FRAME = 0x00010000,
@@ -2974,7 +2974,7 @@ typedef enum MaryEntityMoveSpeedQ16
     ENTITY_MOVE_SPEED_Q16_3_PIXELS_PER_FRAME = 0x00030000,
     ENTITY_MOVE_SPEED_Q16_4_PIXELS_PER_FRAME = 0x00040000,
     ENTITY_MOVE_SPEED_Q16_5_PIXELS_PER_FRAME = 0x00050000,
-} MaryEntityMoveSpeedQ16;
+} EntityMoveSpeedQ16;
 
 /* Camera-pan speed values observed across all four retail script sets. The
  * native field controller consumes this as an integer movement quantity, not
@@ -2992,12 +2992,12 @@ typedef enum MaryEntityMoveSpeedQ16
  * 控制器以整数距离除以速度求出更新次数，再计算 Q16.16 轴向增量；取整使其
  * 无法保证每次更新精确移动固定像素数。0 按 1 处理。名称保留数值大小，不将其
  * 描述为视觉速度档位，也不承诺精确位移。 */
-typedef enum MaryCameraMoveSpeed
+typedef enum CameraMoveSpeed
 {
     CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE = 1,
     CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE = 2,
     CAMERA_MOVE_SPEED_NOMINAL_5_PIXELS_PER_UPDATE = 5,
-} MaryCameraMoveSpeed;
+} CameraMoveSpeed;
 
 /* Default entity OBJ priorities, not seating-state values. The actor renderer
  * reads byte +0x21, masks it with 3 and repeats the pair four times before
@@ -3016,13 +3016,13 @@ typedef enum MaryCameraMoveSpeed
  * HIGHEST/HIGH/LOW/LOWEST 表示这四级硬件顺序；已替换的编号语义名不再接受。
  * 视觉控制器模式 1/2 可以用 0x19/0x1A 映射覆盖此值。茶会使用 1/2 是遮挡控制，
  * 并非通用就座状态机。 */
-typedef enum MaryEntitySpritePriority
+typedef enum EntitySpritePriority
 {
     ENTITY_SPRITE_PRIORITY_HIGHEST = 0,
     ENTITY_SPRITE_PRIORITY_HIGH = 1,
     ENTITY_SPRITE_PRIORITY_LOW = 2,
     ENTITY_SPRITE_PRIORITY_LOWEST = 3,
-} MaryEntitySpritePriority;
+} EntitySpritePriority;
 
 /* Auxiliary render-component profiles assigned to temporary event entities.
  * The native renderer maps values 0, 1, and 2 to visual-controller components
@@ -3038,13 +3038,13 @@ typedef enum MaryEntitySpritePriority
  * 默认配置。四套原版脚本中，配置 0 只用于鸡和狗，配置 2 只用于牛、羊和马，
  * 配置 3 只用于人物或女神角色。这些动物名称描述的是已经证实的脚本用途，
  * 枚举类型名则明确保留该字段真实的渲染作用。 */
-typedef enum MaryEntityAuxRenderProfile
+typedef enum EntityAuxRenderProfile
 {
     ENTITY_AUX_RENDER_SMALL_ANIMAL = 0,
     ENTITY_AUX_RENDER_DEFAULT = 1,
     ENTITY_AUX_RENDER_LIVESTOCK = 2,
     ENTITY_AUX_RENDER_DISABLED = 3,
-} MaryEntityAuxRenderProfile;
+} EntityAuxRenderProfile;
 
 /* Canonical boolean values used by predicate callables and two-state game
  * variables. They remain ordinary VM integers and therefore preserve the
@@ -3052,11 +3052,11 @@ typedef enum MaryEntityAuxRenderProfile
  *
  * 谓词 callable 与二态游戏变量使用的统一布尔值。它们仍是普通 VM 整数，
  * 因而会精确保留原始字节。 */
-typedef enum MaryBool
+typedef enum Bool
 {
     FALSE = 0,
     TRUE = 1,
-} MaryBool;
+} Bool;
 
 /* Complete screen-transition selector domains shared by all four targets.
  * The native dispatcher maps styles 0-4 to GBA BLDCNT brightness decrease
@@ -3071,26 +3071,26 @@ typedef enum MaryBool
  * MOSAIC 尺寸的组合，以及纯马赛克。速度 0-2 使用 16 位进度步长 0x1112、
  * 0x0889、0x0444，约在 15、30、60 帧完成。四套原版脚本合计使用了全部样式
  * 与速度。 */
-typedef enum MaryScreenFadeStyle
+typedef enum ScreenFadeStyle
 {
     SCREEN_FADE_STYLE_BLACK = 0,
     SCREEN_FADE_STYLE_WHITE = 1,
     SCREEN_FADE_STYLE_BLACK_MOSAIC = 2,
     SCREEN_FADE_STYLE_WHITE_MOSAIC = 3,
     SCREEN_FADE_STYLE_MOSAIC = 4,
-} MaryScreenFadeStyle;
+} ScreenFadeStyle;
 
 /* Screen-fade timing presets shared by all four targets. Native progress steps
  * 0x1112, 0x0889, and 0x0444 complete in approximately 15, 30, and 60 frames.
  *
  * 四个目标共用的屏幕渐变速度预设。原生进度步长 0x1112、0x0889、0x0444
  * 分别约在 15、30、60 帧完成。 */
-typedef enum MaryScreenFadeSpeed
+typedef enum ScreenFadeSpeed
 {
     SCREEN_FADE_SPEED_FAST = 0,
     SCREEN_FADE_SPEED_NORMAL = 1,
     SCREEN_FADE_SPEED_SLOW = 2,
-} MaryScreenFadeSpeed;
+} ScreenFadeSpeed;
 
 /* Complete zero-based text-substitution slot domain shared by all targets.
  * The character maps expose exactly four physical control codes, {Var1}
@@ -3098,13 +3098,13 @@ typedef enum MaryScreenFadeSpeed
  *
  * 四个目标共用的完整文本替换槽域，从 0 开始编号。码表恰好提供四个物理控制码
  * {Var1} 至 {Var4}；callable 参数 0 至 3 会直接访问这些槽。 */
-typedef enum MaryTextVariableSlot
+typedef enum TextVariableSlot
 {
     TEXT_VARIABLE_1 = 0,
     TEXT_VARIABLE_2 = 1,
     TEXT_VARIABLE_3 = 2,
     TEXT_VARIABLE_4 = 3,
-} MaryTextVariableSlot;
+} TextVariableSlot;
 
 /* Entity emote-bubble animation IDs shared by all four targets. Callable
  * 0x011 forwards this value unchanged to the entity's emote DefinedSprite;
@@ -3125,7 +3125,7 @@ typedef enum MaryTextVariableSlot
  * 四版一致的图形从空白引入帧逐步显示一、二、三个 `Z` 睡眠符号。因此 SLEEP
  * 不再依赖社区标签。HEART 修正来源目录中的 `Hearth` 拼写错误，
  * 其主要依据是实际爱心事件调用点。 */
-typedef enum MaryEntityEmoteId
+typedef enum EntityEmoteId
 {
     ENTITY_EMOTE_ANGRY = 0,
     ENTITY_EMOTE_HEART = 1,
@@ -3138,7 +3138,7 @@ typedef enum MaryEntityEmoteId
     ENTITY_EMOTE_SLEEP = 8,
     ENTITY_EMOTE_GOOD = 9,
     ENTITY_EMOTE_BAD = 10,
-} MaryEntityEmoteId;
+} EntityEmoteId;
 
 /* MusicPlayer start operations are shared by all four targets. Native
  * handlers in each ROM dispatch 0 to startSong, 1 to startSongWeak, and 2 to
@@ -3162,12 +3162,12 @@ typedef enum MaryEntityEmoteId
  * 启动请求仍需通过 m4a 的播放器标识检查和有条件的优先级检查。START 并不
  * 表示无条件覆盖优先级。不过四个原版 ROM 的五个播放器表项均将优先级检查
  * 开关初始化为零，默认绕过该优先级限制；运行时代码启用开关时才需考虑它。 */
-typedef enum MaryAudioStartMode
+typedef enum AudioStartMode
 {
     AUDIO_START = 0,
     AUDIO_START_WEAK = 1,
     AUDIO_START_OR_CONTINUE = 2,
-} MaryAudioStartMode;
+} AudioStartMode;
 
 /* Complete physical m4a sequence-ID domain. Each target independently has 211
  * consecutive SongEnt records: FoMT-US 0x0813ABF0-0x0813B288, FoMT-JP
@@ -3196,7 +3196,7 @@ typedef enum MaryAudioStartMode
  * 物品文本只把最后五项称为 Album 11 至 Album 15，并标明它们未使用，没有提供
  * 曲名，因此这五项常量有意保留唱片编号。
  */
-typedef enum MaryAudioSequenceId
+typedef enum AudioSequenceId
 {
     AUDIO_UNUSED_SLOT_000 = 0,
     AUDIO_BGM_SPRING = 1,
@@ -3409,7 +3409,7 @@ typedef enum MaryAudioSequenceId
     AUDIO_SEQUENCE_208 = 208,
     AUDIO_SEQUENCE_209 = 209,
     AUDIO_SEQUENCE_210 = 210,
-} MaryAudioSequenceId;
+} AudioSequenceId;
 
 /* Dialogue portrait IDs are ordered identically by physical portrait slot in
  * all four targets. Each ROM's portrait table independently declares 0xB8
@@ -3481,7 +3481,7 @@ typedef enum MaryAudioSequenceId
  * Ruby”。`Lou` 是游戏实际采用过的英文名，并非本项目从 `ルウ` 自行音译。Mary-C
  * 特意采用中立组合符号 `LOU_OR_RUBY`，同时保留两套已有英文名，不宣布其中任一套
  * 在所有历史版本中绝对规范。来源链接见上。 */
-typedef enum MaryTalkPortraitId
+typedef enum TalkPortraitId
 {
     TALK_PORTRAIT_RICK_NORMAL = 0,
     TALK_PORTRAIT_RICK_HAPPY = 1,
@@ -3708,7 +3708,7 @@ typedef enum MaryTalkPortraitId
     TALK_PORTRAIT_BARLEY_HAPPY = 181,
     TALK_PORTRAIT_BARLEY_ANGRY = 182,
     TALK_PORTRAIT_BARLEY_AFRAID = 183,
-} MaryTalkPortraitId;
+} TalkPortraitId;
 
 /* One-based character-name IDs. All four targets use the same physical order.
  * ID 34 is the same Inner Inn cook linked from A Wonderful Life in every
@@ -3724,7 +3724,7 @@ typedef enum MaryTalkPortraitId
  * `Ruby`，MFoMT-US 及 DS 时代英文作品继续沿用 `Ruby`；近年的英文重制版则
  * 重新统一为 `Lou`。两个日版 ROM 均写作 `ルウ`，本项目不从日文自行推导
  * 拉丁字母拼法。Van 在四版中均为编号 33。 */
-typedef enum MaryCharacterId
+typedef enum CharacterId
 {
     CHARACTER_LILLIA = 1,
     CHARACTER_RICK = 2,
@@ -3770,11 +3770,11 @@ typedef enum MaryCharacterId
     CHARACTER_AQUA = 40,
     CHARACTER_HOGGY = 41,
     CHARACTER_TIMID = 42,
-} MaryCharacterId;
+} CharacterId;
 
 /* Static runtime entity IDs shared by all four targets. Entity 0 is the
  * player actor; IDs 1-42 are the scene-entity counterparts of the complete
- * MaryCharacterId domain. Their order is confirmed by the FoMT-US native name
+ * CharacterId domain. Their order is confirmed by the FoMT-US native name
  * table and by matching entity/character calls throughout all four vanilla
  * script sets. The native lookup implementations at FoMT-US 0x0801FD00,
  * FoMT-JP 0x0801FA94, MFoMT-US 0x0801FE88, and MFoMT-JP 0x0801FCFC directly
@@ -3787,7 +3787,7 @@ typedef enum MaryCharacterId
  * adult-dog AI, 46-53 are coop chicken slots 1-8, 54-69 are shared barn
  * cow/sheep slots 1-16, and 74 is the basket. The barn range is
  * independently confirmed by all four script sets: they consistently address
- * the entity as `54 + MaryAnimalSlotIndex` in cow/sheep interaction, birth,
+ * the entity as `54 + AnimalSlotIndex` in cow/sheep interaction, birth,
  * pregnancy, and festival flows. Other observed upper IDs use stable
  * `ENTITY_<id>` placeholders until each slot or range is independently
  * established. No shipped script passes 45 to an entity callable because
@@ -3797,7 +3797,7 @@ typedef enum MaryCharacterId
  * Those layout-local IDs must not acquire one global semantic name.
  *
  * 四个目标版本共用的固定运行时实体 ID。实体 0 是玩家角色；1-42 是完整
- * MaryCharacterId 域在场景实体系统中的对应编号。其顺序由 FoMT-US 原生姓名表
+ * CharacterId 域在场景实体系统中的对应编号。其顺序由 FoMT-US 原生姓名表
  * 以及四套原版脚本中相互对应的实体／人物调用共同确认。FoMT-US
  * 0x0801FD00、FoMT-JP 0x0801FA94、MFoMT-US 0x0801FE88 与 MFoMT-JP
  * 0x0801FCFC 的原生查询实现都会直接读取
@@ -3807,12 +3807,12 @@ typedef enum MaryCharacterId
  * 43 是狗、44 是马、45 是成年狗 AI 追踪的飞盘投掷实体，46-53 是鸡舍的第
  * 1-8 个鸡槽、54-69 是牛羊共用的牛羊舍第 1-16 个槽、74 是篮子。四套脚本
  * 均在牛羊互动、生产、怀孕与比赛流程中
- * 一致使用 `54 + MaryAnimalSlotIndex`，由此独立确认牛羊舍范围。其他高位 ID
+ * 一致使用 `54 + AnimalSlotIndex`，由此独立确认牛羊舍范围。其他高位 ID
  * 在各槽或范围得到独立确认前，使用稳定的 `ENTITY_<编号>` 占位常量。四套原版脚本
  * 均未把 45 传给实体 callable，是因为原生飞盘游戏代码会直接创建并管理该实体；70-75 会在女神家庭事件、家畜生产、多个动物节
  * 与料理节场景之间复用，94-97 则是教程布局角色。这些布局局部 ID 不能获得
  * 一个虚假的全局语义名称。 */
-typedef enum MaryEntityId
+typedef enum EntityId
 {
     ENTITY_PLAYER = 0,
     ENTITY_LILLIA = 1,
@@ -3894,7 +3894,7 @@ typedef enum MaryEntityId
     ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_1 = 95,
     ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_2 = 96,
     ENTITY_TUTORIAL_YOUNG_ANIMAL = 97,
-} MaryEntityId;
+} EntityId;
 
 /* Entity 45 is allocated by the native object-construction path at FoMT-US
  * 0x08013DC8 with runtime ID 45. The adult-dog update routine at 0x080204CC
@@ -3946,20 +3946,20 @@ typedef enum MaryEntityId
  * 人物 ID 1-42 是运行时实体 ID 中一一对应的稳定子域。该编译器元数据使同时传给
  * 人物与场景实体 callable 的局部值仍能保留较窄的人物符号。它不生成字节码，也
  * 不会把临时事件实体槽误认成人物。 */
-mary_type_subset(MaryCharacterId, MaryEntityId);
+mary_type_subset(CharacterId, EntityId);
 
 /* Harvest Sprite task values are shared by all four targets. The order is
  * confirmed by the engine Task enum and by each ROM's hiring dialogue.
  *
  * 四个目标版本共用的小矮人工作类型。其顺序已经由引擎 Task 枚举和各 ROM 的
  * 雇佣对话共同确认。 */
-typedef enum MaryHarvestSpriteTask
+typedef enum HarvestSpriteTask
 {
     HARVEST_SPRITE_TASK_HARVEST = 0,
     HARVEST_SPRITE_TASK_WATER = 1,
     HARVEST_SPRITE_TASK_ANIMALS = 2,
     HARVEST_SPRITE_TASK_NONE = 3,
-} MaryHarvestSpriteTask;
+} HarvestSpriteTask;
 
 /* Ordered TV Shopping item IDs shared by all four targets. Delivery dispatch
  * in the engine maps 0-14 to farmhouse upgrades and 15 to the Power Berry;
@@ -3968,7 +3968,7 @@ typedef enum MaryHarvestSpriteTask
  * 四个目标版本共用的电视购物商品顺序 ID。引擎的送货分派将 0-14 映射到
  * 农舍设施与厨具，将 15 映射到力量果实；购物状态以 16 明确表示当前没有
  * 选择商品或等待送货的订单。 */
-typedef enum MaryTVShoppingItemId
+typedef enum TVShoppingItemId
 {
     TV_SHOPPING_ITEM_CLOCK = 0,
     TV_SHOPPING_ITEM_MIRROR = 1,
@@ -3987,7 +3987,7 @@ typedef enum MaryTVShoppingItemId
     TV_SHOPPING_ITEM_SEASONING_SET = 14,
     TV_SHOPPING_ITEM_POWER_BERRY = 15,
     TV_SHOPPING_ITEM_NONE = 16,
-} MaryTVShoppingItemId;
+} TVShoppingItemId;
 
 /* Final result of a TV Shopping phone purchase attempt. Every merchandise
  * branch in all four vanilla script sets assigns exactly these values, and
@@ -3996,12 +3996,12 @@ typedef enum MaryTVShoppingItemId
  *
  * 电视购物电话订单的最终结果。四套原版脚本中的每个商品分支都只赋予这三个
  * 值，公共结尾 switch 分别将其映射到确认订单、余额不足以及玩家主动放弃。 */
-typedef enum MaryTVShoppingPhoneOrderOutcome
+typedef enum TVShoppingPhoneOrderOutcome
 {
     TV_SHOPPING_PHONE_ORDER_PURCHASED = 0,
     TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS = 1,
     TV_SHOPPING_PHONE_ORDER_DECLINED = 2,
-} MaryTVShoppingPhoneOrderOutcome;
+} TVShoppingPhoneOrderOutcome;
 
 /* Television presentation slots shared by all four targets. These IDs select
  * the television frame, presenter, or weather image used by subsequent text;
@@ -4015,7 +4015,7 @@ typedef enum MaryTVShoppingPhoneOrderOutcome
  * 天气画面，并不是脚本 ID。映射由完整频道分派脚本、节目切换测试脚本，以及
  * 男女版 US/JP 的一致调用共同确认。HARVEST_THEATER 刻意表示多个电视剧共用的
  * 显示族；LATE_NIGHT 与 NO_SIGNAL 只描述已证实的播放时段作用，不猜测具体图像。 */
-typedef enum MaryTelevisionProgramId
+typedef enum TelevisionProgramId
 {
     TELEVISION_PROGRAM_CARD_COLLECTOR_CHISATO = 0,
     TELEVISION_PROGRAM_LATE_NIGHT = 1,
@@ -4044,7 +4044,7 @@ typedef enum MaryTelevisionProgramId
     TELEVISION_PROGRAM_WEATHER_TYPHOON = 24,
     TELEVISION_PROGRAM_WEATHER_SNOWSTORM = 25,
     TELEVISION_PROGRAM_NEW_YEAR_WINTER_SPECIAL = 26,
-} MaryTelevisionProgramId;
+} TelevisionProgramId;
 
 /* Input results returned by ShowTelevisionMessage. The four directional
  * values are confirmed by both the native television dispatcher and the
@@ -4057,7 +4057,7 @@ typedef enum MaryTelevisionProgramId
  * 官方英文版 "Life on the Farm" 教学共同确认：上键选择天气，下键保留农业
  * 教学节目，右键选择新闻，左键选择综艺。非方向键的继续结果用于继续／快进
  * 文本，B 键结果用于关闭电视。 */
-typedef enum MaryTelevisionInput
+typedef enum TelevisionInput
 {
     TELEVISION_INPUT_UP_WEATHER = 0,
     TELEVISION_INPUT_DOWN_FARM_PROGRAM = 1,
@@ -4065,7 +4065,7 @@ typedef enum MaryTelevisionInput
     TELEVISION_INPUT_LEFT_VARIETY = 3,
     TELEVISION_INPUT_ADVANCE_TEXT = 4,
     TELEVISION_INPUT_TURN_OFF = 5,
-} MaryTelevisionInput;
+} TelevisionInput;
 
 /* One-based result domain returned by TalkPromptChoice2 through
  * TalkPromptChoice4. The native menu builder stores ordinal values 1 through
@@ -4080,13 +4080,13 @@ typedef enum MaryTelevisionInput
  * 菜单项，选择时返回该项携带的值，而不是暴露光标的从 0 开始数组下标。因此
  * 1 表示第一项，依次到 4 表示第四项。强制销毁 UI 不属于可见菜单选项，也不在
  * 此成功选择结果域内。 */
-typedef enum MaryPromptChoiceResult
+typedef enum PromptChoiceResult
 {
     PROMPT_CHOICE_OPTION_1 = 1,
     PROMPT_CHOICE_OPTION_2 = 2,
     PROMPT_CHOICE_OPTION_3 = 3,
     PROMPT_CHOICE_OPTION_4 = 4,
-} MaryPromptChoiceResult;
+} PromptChoiceResult;
 
 /* One-based result domain returned by TalkChoice2 through TalkChoice6.
  * The native menu builder stores ordinals 1 through N in its visible entries,
@@ -4099,7 +4099,7 @@ typedef enum MaryPromptChoiceResult
  * 的序号存入可见菜单项，四套原版脚本也稳定以 1 表示第一项、依次到 6 表示
  * 第六项；没有直接选项分派把 0 作为第一项。强制销毁 UI 不属于此成功选择
  * 结果域。 */
-typedef enum MaryChoiceResult
+typedef enum ChoiceResult
 {
     CHOICE_OPTION_1 = 1,
     CHOICE_OPTION_2 = 2,
@@ -4107,7 +4107,7 @@ typedef enum MaryChoiceResult
     CHOICE_OPTION_4 = 4,
     CHOICE_OPTION_5 = 5,
     CHOICE_OPTION_6 = 6,
-} MaryChoiceResult;
+} ChoiceResult;
 
 /* Terminal results returned by the Game Boy Advance/GameCube communication
  * task. The FoMT-US native state machine establishes these values directly:
@@ -4122,13 +4122,13 @@ typedef enum MaryChoiceResult
  * 不兼容路径，对应“两个游戏的数据无法配合”的提示；3 是没有可用的
  * 已结束通信任务时，VM 包装层使用的后备值。FoMT-JP 及 MFoMT 两版的
  * 包装层与状态机结构等价。 */
-typedef enum MaryGameCubeLinkResult
+typedef enum GameCubeLinkResult
 {
     GAMECUBE_LINK_RESULT_SUCCESS = 0,
     GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED = 1,
     GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA = 2,
     GAMECUBE_LINK_RESULT_UNAVAILABLE = 3,
-} MaryGameCubeLinkResult;
+} GameCubeLinkResult;
 
 /* Complete A Wonderful Life character-profile progress domain shared by all
  * four targets. Each received profile-progress milestone increments the
@@ -4143,13 +4143,13 @@ typedef enum MaryGameCubeLinkResult
  * 范围为 0-3。书架菜单只把 0 视为不可用，等级 1-3 均会打开对应人物资料页。
  * 三个已解锁等级有意保留编号：脚本能够证明其顺序和边界，但没有提供三档页面
  * 内容各自的官方英文名称。 */
-typedef enum MaryAwlProfileLevel
+typedef enum AwlProfileLevel
 {
     AWL_PROFILE_LOCKED = 0,
     AWL_PROFILE_LEVEL_1 = 1,
     AWL_PROFILE_LEVEL_2 = 2,
     AWL_PROFILE_LEVEL_3 = 3,
-} MaryAwlProfileLevel;
+} AwlProfileLevel;
 
 /* Complete local GBA-to-GameCube milestone bit domain. The shipped FoMT
  * dispatcher enumerates slots 0-21; MFoMT extends the same physical domain
@@ -4163,7 +4163,7 @@ typedef enum MaryAwlProfileLevel
  * 10-26 在两个地区版本中都直接与具名完成条件及持久化“已记录里程碑”变量配对；
  * 27 是 MFoMT 独有、由 Thomas 处理的料理节十胜记录。
  */
-typedef enum MaryLocalLinkMilestoneId
+typedef enum LocalLinkMilestoneId
 {
     LOCAL_LINK_MILESTONE_VAN_ALBUM_PROGRESS = 0,
     LOCAL_LINK_MILESTONE_LOU_OR_RUBY_RECIPE_PROGRESS = 1,
@@ -4187,7 +4187,7 @@ typedef enum MaryLocalLinkMilestoneId
     LOCAL_LINK_MILESTONE_GOLDEN_LUMBER_ON_FARM = 19,
     LOCAL_LINK_MILESTONE_MOUNTAIN_AND_SEASIDE_COTTAGES_BUILT = 20,
     LOCAL_LINK_MILESTONE_MYTHIC_TOOL_OBTAINED = 21,
-} MaryLocalLinkMilestoneId;
+} LocalLinkMilestoneId;
 
 /* Complete GameCube-to-GBA received-milestone bit domain. The four shipped
  * dispatchers prove slots 0-2 and 4-38 from the exact profile or unlock state
@@ -4205,7 +4205,7 @@ typedef enum MaryLocalLinkMilestoneId
  * 域扩展到 60。它有意与本地里程碑使用不同类型，因为两个方向中相同的数字
  * ID 并不表示相同语义。
  */
-typedef enum MaryReceivedLinkMilestoneId
+typedef enum ReceivedLinkMilestoneId
 {
     RECEIVED_LINK_MILESTONE_VAN_INTRODUCTION_AND_ALBUM_PROGRESS = 0,
     RECEIVED_LINK_MILESTONE_LOU_OR_RUBY_INTRODUCTION_AND_RECIPE_PROGRESS = 1,
@@ -4256,7 +4256,7 @@ typedef enum MaryReceivedLinkMilestoneId
     RECEIVED_LINK_MILESTONE_CARTER_DIALOGUE_UPDATE = 46,
     RECEIVED_LINK_MILESTONE_GOTZ_DIALOGUE_UPDATE = 47,
     RECEIVED_LINK_MILESTONE_HARVEST_SPRITES_DIALOGUE_UPDATE = 48,
-} MaryReceivedLinkMilestoneId;
+} ReceivedLinkMilestoneId;
 
 /* Reference-page IDs from all four physical page tables. Ghidra confirms that
  * ShowReferencePage indexes the top-level pointer table directly. Entries
@@ -4270,7 +4270,7 @@ typedef enum MaryReceivedLinkMilestoneId
  * 指针表；0-76 在所有目标中同序。后续邮件／通知区按男女版选择：FoMT 共 137
  * 项，MFoMT 共 190 项；同一游戏族的 US/JP 保持相同语义顺序。18-54 是联动用
  * 遗忘谷人物资料，并非矿石镇普通对话人物 ID 表。 */
-typedef enum MaryReferencePageId
+typedef enum ReferencePageId
 {
     REFERENCE_PAGE_HARVEST_SPRITE_MINIGAMES = 0,
     REFERENCE_PAGE_FESTIVAL_MINIGAMES = 1,
@@ -4409,7 +4409,7 @@ typedef enum MaryReferencePageId
     REFERENCE_PAGE_HARVEST_SPRITE_TEA_PARTY_INVITATION = 134,
     REFERENCE_PAGE_STAFF_CREDITS = 135,
     REFERENCE_PAGE_USEFUL_CONTROLS = 136,
-} MaryReferencePageId;
+} ReferencePageId;
 
 /* Physical mailbox-letter IDs. The native mailbox state stores independent
  * pending/unread and read/archive bitmaps indexed by letter_id - 77. FoMT
@@ -4421,7 +4421,7 @@ typedef enum MaryReferencePageId
  * 均以 letter_id - 77 为索引。FoMT 将索引限制为 0-59（ID 77-136，两张
  * 8 字节位图）；MFoMT 将其限制为 0-112（ID 77-189，两张 16 字节位图）。
  * 两个游戏族在 ID 86 之后的语义顺序也不同。 */
-typedef enum MaryLetterId
+typedef enum LetterId
 {
     LETTER_NEW_YEAR_CLIFF_AT_WINERY = 77,
     LETTER_NEW_YEAR_CLIFF_AT_INN = 78,
@@ -4483,7 +4483,7 @@ typedef enum MaryLetterId
     LETTER_HARVEST_SPRITE_TEA_PARTY_INVITATION = 134,
     LETTER_STAFF_CREDITS = 135,
     LETTER_USEFUL_CONTROLS = 136,
-} MaryLetterId;
+} LetterId;
 
 /* Blacksmith order IDs shared by all four targets. The complete 1-37 order
  * sequence is confirmed independently by each target's order-collection
@@ -4491,7 +4491,7 @@ typedef enum MaryLetterId
  *
  * 四个目标版本共用的锻冶屋订单 ID。完整的 1-37 顺序已由每个目标版本的
  * 订单领取脚本及引擎分派逻辑分别确认；0 表示当前没有订单。 */
-typedef enum MaryBlacksmithOrderId
+typedef enum BlacksmithOrderId
 {
     BLACKSMITH_ORDER_NONE = 0,
     BLACKSMITH_ORDER_SICKLE_COPPER = 1,
@@ -4531,7 +4531,7 @@ typedef enum MaryBlacksmithOrderId
     BLACKSMITH_ORDER_MAYONNAISE_MAKER = 35,
     BLACKSMITH_ORDER_CHEESE_MAKER = 36,
     BLACKSMITH_ORDER_YARN_MAKER = 37,
-} MaryBlacksmithOrderId;
+} BlacksmithOrderId;
 
 /* Product family selected from a completed blacksmith order. All four
  * targets classify orders 1-30 as tools, 31-34 as accessories, and 35-37 as
@@ -4539,25 +4539,25 @@ typedef enum MaryBlacksmithOrderId
  *
  * 已完成锻冶屋订单的成品类别。四个目标版本都会先将订单 1-30 归为农具、
  * 31-34 归为饰品、35-37 归为加工机，再据此分派对应的领取对话与动作。 */
-typedef enum MaryBlacksmithProductCategory
+typedef enum BlacksmithProductCategory
 {
     BLACKSMITH_PRODUCT_CATEGORY_TOOL = 0,
     BLACKSMITH_PRODUCT_CATEGORY_ACCESSORY = 1,
     BLACKSMITH_PRODUCT_CATEGORY_MAKER = 2,
-} MaryBlacksmithProductCategory;
+} BlacksmithProductCategory;
 
 /* Results returned while placing a completed blacksmith order. The same
  * values cover tools, accessories, and makers in all four targets.
  *
  * 领取锻冶屋成品时返回的放置结果。四个目标版本的农具、饰品和加工机均使用
  * 同一组值。 */
-typedef enum MaryBlacksmithCollectionResult
+typedef enum BlacksmithCollectionResult
 {
     BLACKSMITH_COLLECTION_HELD = 0,
     BLACKSMITH_COLLECTION_RUCKSACK = 1,
     BLACKSMITH_COLLECTION_STORAGE = 2,
     BLACKSMITH_COLLECTION_NO_SPACE = 3,
-} MaryBlacksmithCollectionResult;
+} BlacksmithCollectionResult;
 
 /* Complete rucksack slot/result domain shared by all four targets. Successful
  * results are zero-based indices in the currently unlocked range; the native
@@ -4573,7 +4573,7 @@ typedef enum MaryBlacksmithCollectionResult
  * 或空闲槽。FoMT 源码的四个查找函数均返回无符号 -1，MFoMT-US/JP 的原生循环
  * 也分别确认使用相同哨兵值。Mary-C 会把具名负常量编译成与源码字面量 `-1`
  * 相同的“压入正数后取负”结构，因此反编译可以显示该符号而不改变原始字节。 */
-typedef enum MaryRucksackSlotIndex
+typedef enum RucksackSlotIndex
 {
     RUCKSACK_SLOT_NOT_FOUND = -1,
     RUCKSACK_SLOT_1 = 0,
@@ -4584,7 +4584,7 @@ typedef enum MaryRucksackSlotIndex
     RUCKSACK_SLOT_6 = 5,
     RUCKSACK_SLOT_7 = 6,
     RUCKSACK_SLOT_8 = 7,
-} MaryRucksackSlotIndex;
+} RucksackSlotIndex;
 
 /* Result domain for the held tool-stack count. Positive values are ordinary
  * quantities (1-99) and intentionally remain numeric; -1 is the distinct
@@ -4595,10 +4595,10 @@ typedef enum MaryRucksackSlotIndex
  * 手持农具堆数量的返回域。正数 1-99 是普通数量，故意保留数字形式；-1 是
  * 当前不存在有效手持农具堆的独立状态。具名负常量会保留虚拟机“压入 1 后
  * 取负”的指令结构，因此可以在不削弱逐字节重建的前提下输出该状态符号。 */
-typedef enum MaryItemToolStackCount
+typedef enum ItemToolStackCount
 {
     ITEM_TOOL_STACK_NOT_PRESENT = -1,
-} MaryItemToolStackCount;
+} ItemToolStackCount;
 
 /* Result domain for AddArticleToRucksack, AddFoodToRucksack, and
  * AddToolToRucksack. The native result is the unsigned remainder of the
@@ -4612,10 +4612,10 @@ typedef enum MaryItemToolStackCount
  * 原生返回值是原请求的无符号余量。正数是未能装入的普通剩余数量；0 表示
  * 请求数量已全部加入。无效物品 ID 会原样返回请求数量；负的 requested_count
  * 会被重新解释为无符号数，其返回余量不能当作普通的小正数。 */
-typedef enum MaryItemUnaddedCount
+typedef enum ItemUnaddedCount
 {
     ITEM_UNADDED_COUNT_NONE = 0,
-} MaryItemUnaddedCount;
+} ItemUnaddedCount;
 
 /* Complete physical chicken-coop feed-trough index domain. All four vanilla
  * script sets independently map the eight coop feed-box interactions to slots
@@ -4626,7 +4626,7 @@ typedef enum MaryItemUnaddedCount
  * 完整的鸡舍饲料槽物理索引域。四套原版脚本均独立证明，八个鸡舍饲料箱
  * 交互依次对应槽位 01-08。原生容量读取在扩建前开放槽位 01-04，扩建后开放
  * 槽位 01-08；callable 会按当前容量校验索引。数值仍是引擎的从 0 开始索引。 */
-typedef enum MaryChickenCoopFeedTroughIndex
+typedef enum ChickenCoopFeedTroughIndex
 {
     CHICKEN_COOP_FEED_TROUGH_SLOT_01 = 0,
     CHICKEN_COOP_FEED_TROUGH_SLOT_02 = 1,
@@ -4636,7 +4636,7 @@ typedef enum MaryChickenCoopFeedTroughIndex
     CHICKEN_COOP_FEED_TROUGH_SLOT_06 = 5,
     CHICKEN_COOP_FEED_TROUGH_SLOT_07 = 6,
     CHICKEN_COOP_FEED_TROUGH_SLOT_08 = 7,
-} MaryChickenCoopFeedTroughIndex;
+} ChickenCoopFeedTroughIndex;
 
 /* Complete physical chicken-incubator index domain. All four vanilla script
  * sets map value 0 to the south incubator and value 1 to the north incubator.
@@ -4644,11 +4644,11 @@ typedef enum MaryChickenCoopFeedTroughIndex
  *
  * 完整的鸡舍孵化箱物理索引域。四套原版脚本均把数值 0 映射到南侧孵化箱，
  * 把数值 1 映射到北侧孵化箱。原生容量在扩建前为一个，扩建后为两个。 */
-typedef enum MaryChickenCoopIncubatorIndex
+typedef enum ChickenCoopIncubatorIndex
 {
     CHICKEN_COOP_INCUBATOR_SOUTH = 0,
     CHICKEN_COOP_INCUBATOR_NORTH = 1,
-} MaryChickenCoopIncubatorIndex;
+} ChickenCoopIncubatorIndex;
 
 /* Complete chicken-record slot domain shared by GetPlayerHeldChickenId and
  * chicken-selection interfaces. The native held-item getter accepts only kind
@@ -4663,7 +4663,7 @@ typedef enum MaryChickenCoopIncubatorIndex
  * -1 表示未选择或取消，因此哨兵有意命名为 ANIMAL_CHICKEN_SLOT_NONE，而不只描述某个
  * 调用者。符号为便于阅读采用从 1 开始的编号，实际值仍保持引擎使用的从 0
  * 开始索引。 */
-typedef enum MaryAnimalChickenSlotIndex
+typedef enum AnimalChickenSlotIndex
 {
     ANIMAL_CHICKEN_SLOT_NONE = -1,
     ANIMAL_CHICKEN_SLOT_1 = 0,
@@ -4674,7 +4674,7 @@ typedef enum MaryAnimalChickenSlotIndex
     ANIMAL_CHICKEN_SLOT_6 = 5,
     ANIMAL_CHICKEN_SLOT_7 = 6,
     ANIMAL_CHICKEN_SLOT_8 = 7,
-} MaryAnimalChickenSlotIndex;
+} AnimalChickenSlotIndex;
 
 /* Complete physical barn feed-trough selector domain. All four script sets
  * independently establish the physical layout: 0-3 are north-row slots 1-4,
@@ -4690,7 +4690,7 @@ typedef enum MaryAnimalChickenSlotIndex
  * 另一条容量检查路径分别选择北侧与南侧怀孕栏饲料槽。
  * 四个 ROM 的图块补丁起点也一致：16 为 (3, 8)，17 为 (3, 20)，确认是
  * 南北排列而非东西排列。这些是地图图块坐标，不是实体像素坐标。 */
-typedef enum MaryBarnFeedTroughIndex
+typedef enum BarnFeedTroughIndex
 {
     BARN_FEED_TROUGH_NORTH_ROW_SLOT_01 = 0,
     BARN_FEED_TROUGH_NORTH_ROW_SLOT_02 = 1,
@@ -4710,7 +4710,7 @@ typedef enum MaryBarnFeedTroughIndex
     BARN_FEED_TROUGH_SOUTH_ROW_SLOT_08 = 15,
     BARN_PREGNANCY_FEED_TROUGH_NORTH = 16,
     BARN_PREGNANCY_FEED_TROUGH_SOUTH = 17,
-} MaryBarnFeedTroughIndex;
+} BarnFeedTroughIndex;
 
 /* Complete physical barn pregnancy-stall index domain. FoMT-US Barn's
  * method_0800D0C0 returns (32, 112 + 96 * index), and DayUpdate uses that
@@ -4723,37 +4723,37 @@ typedef enum MaryBarnFeedTroughIndex
  * (32, 112 + 96 * 索引)，DayUpdate 将关联动物放到对应坐标。因此数值 0 为
  * 北侧，数值 1 为南侧，与配套饲料箱交互及已确认的游戏布局一致。扩建前只开放
  * 北侧栏，扩建后两栏均开放。 */
-typedef enum MaryBarnPregnancyStallIndex
+typedef enum BarnPregnancyStallIndex
 {
     BARN_PREGNANCY_STALL_NORTH = 0,
     BARN_PREGNANCY_STALL_SOUTH = 1,
-} MaryBarnPregnancyStallIndex;
+} BarnPregnancyStallIndex;
 
 /* Stable animal-family selectors confirmed by all four ROM script sets and
  * the corresponding livestock source structures.
  *
  * 四套 ROM 脚本及相应畜牧源码结构共同确认的稳定动物类别选择器。 */
-typedef enum MaryAnimalKind
+typedef enum AnimalKind
 {
     ANIMAL_KIND_HORSE = 0,
     ANIMAL_KIND_COW = 1,
     ANIMAL_KIND_SHEEP = 2,
     ANIMAL_KIND_CHICKEN = 3,
     ANIMAL_KIND_DOG = 4,
-} MaryAnimalKind;
+} AnimalKind;
 
 /* Complete family-local animal-record slot domain. The shared barn has a
  * physical maximum of sixteen cow/sheep records and the coop uses the first
  * eight values for chickens. Horse and dog do not use this roster domain:
  * their native resolvers ignore the index argument. -1 is the native
  * no-selection/no-registered-animal sentinel returned by selector interfaces.
- * The animal family remains a separate MaryAnimalKind argument.
+ * The animal family remains a separate AnimalKind argument.
  *
  * 完整的动物类别内记录槽位域。共享牛羊舍最多有十六个牛／羊记录，鸡舍使用
  * 前八个值。马与狗不使用此名册域，其原生解析器会忽略索引参数。-1 是选择界面
  * 及参赛登记读取函数返回的原生“未选择／未登记”哨兵；动物类别仍由独立的
- * MaryAnimalKind 参数指定。 */
-typedef enum MaryAnimalSlotIndex
+ * AnimalKind 参数指定。 */
+typedef enum AnimalSlotIndex
 {
     ANIMAL_SLOT_NOT_SELECTED = -1,
     ANIMAL_SLOT_1 = 0,
@@ -4772,7 +4772,7 @@ typedef enum MaryAnimalSlotIndex
     ANIMAL_SLOT_14 = 13,
     ANIMAL_SLOT_15 = 14,
     ANIMAL_SLOT_16 = 15,
-} MaryAnimalSlotIndex;
+} AnimalSlotIndex;
 
 /* Canonical spellings for the otherwise ignored index argument of horse and
  * dog handlers. The native resolver does not inspect this value; zero and one
@@ -4783,11 +4783,11 @@ typedef enum MaryAnimalSlotIndex
  * 马与狗 handler 中实际会被忽略的索引参数之规范写法。原生解析器不读取该值；
  * 原版脚本实际同时使用 0 和 1，因此保留两种物理编码。其他手写整数仍然合法，
  * 但会故意保持为裸数字，避免被误解成家畜名册槽位。 */
-typedef enum MaryAnimalIgnoredPetIndexArgument
+typedef enum AnimalIgnoredPetIndexArgument
 {
     ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO = 0,
     ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ONE = 1,
-} MaryAnimalIgnoredPetIndexArgument;
+} AnimalIgnoredPetIndexArgument;
 
 /* Tool categories used by MFoMT's tool-experience query. The public order is
  * sickle, hoe, axe, hammer, watering can, and fishing rod; the engine maps the
@@ -4795,7 +4795,7 @@ typedef enum MaryAnimalIgnoredPetIndexArgument
  *
  * MFoMT 农具经验查询使用的农具类别。对外顺序依次为镰刀、锄头、斧头、
  * 锤子、洒水壶和钓竿；引擎会把前两项映射到较早的“锄头/镰刀”内部存储顺序。 */
-typedef enum MaryItemToolKind
+typedef enum ItemToolKind
 {
     ITEM_TOOL_KIND_SICKLE = 0,
     ITEM_TOOL_KIND_HOE = 1,
@@ -4803,7 +4803,7 @@ typedef enum MaryItemToolKind
     ITEM_TOOL_KIND_HAMMER = 3,
     ITEM_TOOL_KIND_WATERING_CAN = 4,
     ITEM_TOOL_KIND_FISHING_ROD = 5,
-} MaryItemToolKind;
+} ItemToolKind;
 
 /* Raw tool-experience requirements used by the blacksmith upgrade check in all
  * four targets. The selected upgrade material is an Article ID, while these
@@ -4813,46 +4813,46 @@ typedef enum MaryItemToolKind
  * 四个版本铁匠升级判断使用的原始农具经验要求。升级材料使用 Article ID，
  * 下列数值则与所选农具的无符号16位经验比较。秘银与贤者之石均要求达到
  * 该字段的存储上限。 */
-typedef enum MaryItemToolExperienceRequirement
+typedef enum ItemToolExperienceRequirement
 {
     ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER = 6000,
     ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER = 18000,
     ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD = 36000,
     ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC = 65535,
-} MaryItemToolExperienceRequirement;
+} ItemToolExperienceRequirement;
 
 /* Livestock-family selectors used specifically by the festival-entry screen.
- * This domain differs from MaryAnimalKind: chicken is zero here, followed by
+ * This domain differs from AnimalKind: chicken is zero here, followed by
  * cow and sheep. All four ROM script sets use the same order.
  *
- * 祭典参赛选择界面专用的家畜类别。该编号域不同于 MaryAnimalKind：鸡为 0，
+ * 祭典参赛选择界面专用的家畜类别。该编号域不同于 AnimalKind：鸡为 0，
  * 随后是牛和羊；四套 ROM 脚本使用相同顺序。 */
-typedef enum MaryFestivalAnimalKind
+typedef enum FestivalAnimalKind
 {
     FESTIVAL_ANIMAL_CHICKEN = 0,
     FESTIVAL_ANIMAL_COW = 1,
     FESTIVAL_ANIMAL_SHEEP = 2,
-} MaryFestivalAnimalKind;
+} FestivalAnimalKind;
 
 /* Interactive tutorial categories offered by Thomas during the opening farm
  * guidance. All four targets use the same two-value order.
  *
  * Thomas 在开场农场说明中提供的交互式教程类别。四个目标共用相同的两项顺序。 */
-typedef enum MaryFarmingTutorialKind
+typedef enum FarmingTutorialKind
 {
     FARMING_TUTORIAL_CROPS = 0,
     FARMING_TUTORIAL_ANIMALS = 1,
-} MaryFarmingTutorialKind;
+} FarmingTutorialKind;
 
 /* Horse-race interface modes confirmed by the race-start and betting branches
  * in all four ROM script sets.
  *
  * 四套 ROM 的正式开赛与下注分支共同确认的赛马界面模式。 */
-typedef enum MaryFestivalHorseRaceMode
+typedef enum FestivalHorseRaceMode
 {
     FESTIVAL_HORSE_RACE_MODE_BETTING = 0,
     FESTIVAL_HORSE_RACE_MODE_COMPETE = 1,
-} MaryFestivalHorseRaceMode;
+} FestivalHorseRaceMode;
 
 /* Results returned by the horse-race interface in both betting and player-
  * competition modes. All four event scripts dispatch the same four values:
@@ -4862,33 +4862,33 @@ typedef enum MaryFestivalHorseRaceMode
  * 赛马界面在投注及玩家参赛模式下返回的结果。四个版本的事件脚本都分派相同的
  * 四个值：-1 表示取消界面，0 表示未产生比赛结果便关闭，1 表示玩家获胜，2 表示
  * 玩家落败。 */
-typedef enum MaryFestivalHorseRaceInterfaceResult
+typedef enum FestivalHorseRaceInterfaceResult
 {
     FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED = -1,
     FESTIVAL_HORSE_RACE_INTERFACE_CLOSED_WITHOUT_RESULT = 0,
     FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_WON = 1,
     FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST = 2,
-} MaryFestivalHorseRaceInterfaceResult;
+} FestivalHorseRaceInterfaceResult;
 
 /* Horse-race entry generation modes confirmed by the invitation choice and
  * daily race-state reset scripts in all four targets.
  *
  * 四个目标的参赛邀请选项及每日赛马状态重置脚本共同确认的参赛阵容生成模式。 */
-typedef enum MaryFestivalHorseRaceEntryMode
+typedef enum FestivalHorseRaceEntryMode
 {
     FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY = 0,
     FESTIVAL_HORSE_RACE_ENTRIES_INCLUDE_PLAYER_HORSE = 1,
-} MaryFestivalHorseRaceEntryMode;
+} FestivalHorseRaceEntryMode;
 
 /* Dog-frisbee interface modes confirmed by the beach practice and festival
  * contest scripts in all four targets.
  *
  * 四个目标的海滩自由练习与祭典比赛脚本共同确认的爱犬飞盘界面模式。 */
-typedef enum MaryFestivalFrisbeeMode
+typedef enum FestivalFrisbeeMode
 {
     FESTIVAL_FRISBEE_MODE_PRACTICE = 0,
     FESTIVAL_FRISBEE_MODE_CONTEST = 1,
-} MaryFestivalFrisbeeMode;
+} FestivalFrisbeeMode;
 
 /* Livestock life-state values stored by the engine for cows, sheep, and
  * chickens. The daily-update code and the animal-death event independently
@@ -4896,12 +4896,12 @@ typedef enum MaryFestivalFrisbeeMode
  *
  * 引擎为牛、羊、鸡保存的家畜生命状态。每日更新代码与动物死亡事件分别确认：
  * 0 为存活，1 为自然死亡，2 为照料不当导致的死亡。 */
-typedef enum MaryLivestockLifeState
+typedef enum LivestockLifeState
 {
     LIVESTOCK_LIFE_STATE_ALIVE = 0,
     LIVESTOCK_LIFE_STATE_DIED_NATURALLY = 1,
     LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT = 2,
-} MaryLivestockLifeState;
+} LivestockLifeState;
 
 /* Cooking Festival dish-rating results. The native evaluator first checks the
  * current year's dish category, then grades stamina gain minus fatigue gain
@@ -4910,7 +4910,7 @@ typedef enum MaryLivestockLifeState
  *
  * 料理祭菜品评价结果。原生评价器先检查当年料理类别，再以“体力恢复减疲劳变化”
  * 对照该类别阈值评分。事件对话确认五个评价等级；无效或不合主题的料理返回 5。 */
-typedef enum MaryFestivalCookingDishRating
+typedef enum FestivalCookingDishRating
 {
     FESTIVAL_COOKING_DISH_RATING_EXCELLENT = 0,
     FESTIVAL_COOKING_DISH_RATING_GREAT = 1,
@@ -4918,7 +4918,7 @@ typedef enum MaryFestivalCookingDishRating
     FESTIVAL_COOKING_DISH_RATING_FAIR = 3,
     FESTIVAL_COOKING_DISH_RATING_POOR = 4,
     FESTIVAL_COOKING_DISH_RATING_INELIGIBLE = 5,
-} MaryFestivalCookingDishRating;
+} FestivalCookingDishRating;
 
 /* Candidate indices selected for the Moon-Viewing Festival. The engine uses
  * the same numeric range in both games, but each index names a bachelorette
@@ -4931,22 +4931,22 @@ typedef enum MaryFestivalCookingDishRating
  * 对应女性候选人，MFoMT 则对应男性候选人。这些值是函数返回索引，不是原生
  * 人物 ID，也不是选择器内部扫描顺序。结婚、资格、门槛、同分及回退规则参见
  * SelectMoonViewingPartner。 */
-typedef enum MaryFestivalMoonViewingPartner
+typedef enum FestivalMoonViewingPartner
 {
     FESTIVAL_MOON_VIEWING_PARTNER_KAREN = 0,
     FESTIVAL_MOON_VIEWING_PARTNER_ANN = 1,
     FESTIVAL_MOON_VIEWING_PARTNER_POPURI = 2,
     FESTIVAL_MOON_VIEWING_PARTNER_MARY = 3,
     FESTIVAL_MOON_VIEWING_PARTNER_ELLI = 4,
-} MaryFestivalMoonViewingPartner;
+} FestivalMoonViewingPartner;
 
 /* Fireworks Festival partner-selection values. Zero means no invitation was
  * accepted; values 1-5 identify the accepted standard spouse candidate. The
- * numeric order differs from MaryFestivalMoonViewingPartner and is gender-specific.
+ * numeric order differs from FestivalMoonViewingPartner and is gender-specific.
  *
  * 烟火大会同行对象选择值。0 表示尚未接受任何邀请，1-5 表示已接受邀请的常规
- * 结婚候选人。其编号顺序不同于 MaryFestivalMoonViewingPartner，并且男女版分别定义。 */
-typedef enum MaryFestivalFireworksPartner
+ * 结婚候选人。其编号顺序不同于 FestivalMoonViewingPartner，并且男女版分别定义。 */
+typedef enum FestivalFireworksPartner
 {
     FESTIVAL_FIREWORKS_PARTNER_NONE = 0,
     FESTIVAL_FIREWORKS_PARTNER_KAREN = 1,
@@ -4954,7 +4954,7 @@ typedef enum MaryFestivalFireworksPartner
     FESTIVAL_FIREWORKS_PARTNER_MARY = 3,
     FESTIVAL_FIREWORKS_PARTNER_ELLI = 4,
     FESTIVAL_FIREWORKS_PARTNER_ANN = 5,
-} MaryFestivalFireworksPartner;
+} FestivalFireworksPartner;
 
 /* Core calendar/time, player-condition, farm-facility, storage, and inventory
  * variables. FoMT's VarGet dispatch reads the player's stored birthday and
@@ -5125,7 +5125,7 @@ typedef enum MaryFestivalFireworksPartner
  * FoMT fields 535-571 and MFoMT fields 627-663 are the unlock levels for the
  * 37 A Wonderful Life profiles shown by farmhouse bookshelf
  * reference pages 18-54. Their names follow the explicit ShowReferencePage
- * argument and the MaryReferencePage table, not a positional character guess.
+ * argument and the ReferencePageId table, not a positional character guess.
  * The profile-text filter independently maps page marker 32 (Child) to FoMT
  * field 536 and MFoMT field 628 in both regions; the catalogue menu does not
  * expose a separate selectable Child row, but the stored unlock field is real.
@@ -5178,7 +5178,7 @@ typedef enum MaryFestivalFireworksPartner
  * Frisbee-tournament session/result, and Harvest Festival session phase.
  * Cooking Festival fields 443-445 record whether the player entered, the
  * native six-level dish rating returned by GetCookingFestivalDishRating, and
- * the entered dish's MaryItemFoodId used to draw its judging-table icon.
+ * the entered dish's ItemFoodId used to draw its judging-table icon.
  * Fields 689-696 cover the Queen of the Night offering counter, four proven
  * achievement guards, Gourmet's monthly lunch/dinner visits, and the girls'
  * sleepover. Fields 698-702 are the five girls' cooking-request states;
@@ -5331,7 +5331,7 @@ typedef enum MaryFestivalFireworksPartner
  * 1000 枚奖牌的真实之玉，528 是 Won 商品表中 ID 0x27、价格 50000G 的真实之玉。
  * FoMT 的 535-571 与 MFoMT 的 627-663 是农舍书架资料页 18-54 所显示
  * 的 37 个《A Wonderful Life》人物档案解锁等级。名称依据脚本明确传入的
- * ShowReferencePage 参数及 MaryReferencePage 表，而不是按人物位置猜测。资料
+ * ShowReferencePage 参数及 ReferencePageId 表，而不是按人物位置猜测。资料
  * 文本过滤器又在两个游戏、两个地区中分别把页面标记 32（Child）映射到 FoMT
  * 槽 536 与 MFoMT 槽 628；目录菜单虽没有独立可选的 Child 行，存储字段真实存在。
  * FoMT 的每日交互字段 572-579 依次涵盖当日开始时的黄金资材快照、女神／河童
@@ -5369,7 +5369,7 @@ typedef enum MaryFestivalFireworksPartner
  * 曲奇交换；434 是 Gourmet 的对应互动状态。437、448-449、466 分别是赛马大会
  * 会话状态、飞盘大会会话／结果以及收获祭阶段。料理祭的 443-445 依次记录玩家
  * 是否参赛、GetCookingFestivalDishRating 返回的六级料理评价，以及用于绘制
- * 评审桌图标的参赛料理 MaryItemFoodId。689-696 包含月下美人献花累计、
+ * 评审桌图标的参赛料理 ItemFoodId。689-696 包含月下美人献花累计、
  * 四项已证实成就、Gourmet 每月午餐／晚餐来访及女孩留宿事件；698-702 是五位
  * 女孩的料理请求状态，703-704、706-707 是 Won 事件及百问测验完成状态。
  * 709-717 记录女孩版九套电视连续剧完结，718-720 保存鱼塘的大、中、小鱼数量。
@@ -5398,7 +5398,7 @@ typedef enum MaryFestivalFireworksPartner
  * 是向河童求婚所需的教堂祝福。673-677 是五组情敌婚礼路由状态，随后 678-681
  * 依次为结婚纪念日累计、赛马／飞盘力量果实领取状态和 Zack 空出货箱建议游标。
  */
-typedef enum MaryVarId
+typedef enum VarId
 {
     VAR_YEAR = 0,
     VAR_SEASON = 1,
@@ -6018,24 +6018,24 @@ typedef enum MaryVarId
     VAR_UNKNOWN_SLOT_449 = 449,
     VAR_NEW_YEAR_SUNRISE_SCENE_WRITE_MARKER = 466,
     VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS = 507,
-} MaryVarId;
+} VarId;
 
 /* Tool selected while the MFoMT protagonist repeatedly attacks Thomas during
- * the opening farm-offer scene. This is not MaryItemToolKind: its one-based values
+ * the opening farm-offer scene. This is not ItemToolKind: its one-based values
  * are a private dialogue-state domain used to select Thomas's matching reply,
  * and the menu order places the hoe before the sickle.
  *
  * MFoMT 开场农场转让事件中，主角反复攻击 Thomas 时所选的工具。它不是
- * MaryItemToolKind：这里从 1 开始的数值是脚本私有的对话状态域，用于选择 Thomas
+ * ItemToolKind：这里从 1 开始的数值是脚本私有的对话状态域，用于选择 Thomas
  * 对应的制止台词，而且菜单顺序是锄头先于镰刀。 */
-typedef enum MaryMFoMTOpeningAttackTool
+typedef enum MFoMTOpeningAttackTool
 {
     MFOMT_OPENING_ATTACK_TOOL_HOE = 1,
     MFOMT_OPENING_ATTACK_TOOL_SICKLE = 2,
     MFOMT_OPENING_ATTACK_TOOL_AXE = 3,
     MFOMT_OPENING_ATTACK_TOOL_HAMMER = 4,
     MFOMT_OPENING_ATTACK_TOOL_WATERING_CAN = 5,
-} MaryMFoMTOpeningAttackTool;
+} MFoMTOpeningAttackTool;
 
 /* MFoMT's five girls' cooking requests share one state encoding. Zero means
  * that no dish has been selected. Values 1 and 2 are deliberately named as
@@ -6048,13 +6048,13 @@ typedef enum MaryMFoMTOpeningAttackTool
  * 有意命名为配方选择种子，而不是某道固定料理，因为各脚本会把该值与当前分钟
  * 对 5 取模后共同决定请求内容。3 表示已经交付请求的料理；五个字段全部达到 3
  * 后，事件会把它们一起清零。 */
-typedef enum MaryGirlsCookingRequestState
+typedef enum GirlsCookingRequestState
 {
     GIRLS_COOKING_REQUEST_STATE_INACTIVE = 0,
     GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_1 = 1,
     GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_2 = 2,
     GIRLS_COOKING_REQUEST_STATE_COMPLETED = 3,
-} MaryGirlsCookingRequestState;
+} GirlsCookingRequestState;
 
 /* Temporary response state used by each of MFoMT's five individual cooking-
  * request scripts. Zero is the initialization state before the player answers;
@@ -6063,78 +6063,78 @@ typedef enum MaryGirlsCookingRequestState
  *
  * MFoMT 五个独立料理请求脚本共用的临时回答状态。0 是玩家回答前的初始化
  * 状态；1 对应选项一并保留请求，2 对应选项二并立即执行整组请求的取消清理。 */
-typedef enum MaryGirlsCookingRequestResponse
+typedef enum GirlsCookingRequestResponse
 {
     GIRLS_COOKING_REQUEST_RESPONSE_PENDING = 0,
     GIRLS_COOKING_REQUEST_RESPONSE_ACCEPTED = 1,
     GIRLS_COOKING_REQUEST_RESPONSE_DECLINED = 2,
-} MaryGirlsCookingRequestResponse;
+} GirlsCookingRequestResponse;
 
 /* Popuri's recipe indices in MFoMT's five-girl cooking request. Her order
  * script derives one index from its saved recipe seed and the current minute.
  *
  * MFoMT 五位女孩料理委托中 Popuri 的配方索引。她的点餐脚本根据已保存的
  * 配方种子与当前分钟计算出其中一个索引。 */
-typedef enum MaryPopuriCookingRequestDish
+typedef enum PopuriCookingRequestDish
 {
     POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET = 0,
     POPURI_COOKING_REQUEST_DISH_OMELET = 1,
     POPURI_COOKING_REQUEST_DISH_OMELET_RICE = 2,
     POPURI_COOKING_REQUEST_DISH_BOILED_EGG = 3,
     POPURI_COOKING_REQUEST_DISH_EGG_BOWL = 4,
-} MaryPopuriCookingRequestDish;
+} PopuriCookingRequestDish;
 
 /* Karen's separate recipe-index domain. Its numeric values must not be
  * interpreted through another girl's dish list.
  *
  * Karen 的独立配方索引域；其中的数字不能按照其他女孩的料理列表解释。 */
-typedef enum MaryKarenCookingRequestDish
+typedef enum KarenCookingRequestDish
 {
     KAREN_COOKING_REQUEST_DISH_FRENCH_FRIES = 0,
     KAREN_COOKING_REQUEST_DISH_POPCORN = 1,
     KAREN_COOKING_REQUEST_DISH_PIZZA = 2,
     KAREN_COOKING_REQUEST_DISH_SASHIMI = 3,
     KAREN_COOKING_REQUEST_DISH_TEMPURA = 4,
-} MaryKarenCookingRequestDish;
+} KarenCookingRequestDish;
 
 /* Ann's separate recipe-index domain. The selected index is compared with the
  * food held by the player before her request is accepted.
  *
  * Ann 的独立配方索引域；接受她的委托前，所选索引会与玩家手持料理核对。 */
-typedef enum MaryAnnCookingRequestDish
+typedef enum AnnCookingRequestDish
 {
     ANN_COOKING_REQUEST_DISH_CHEESE_FONDUE = 0,
     ANN_COOKING_REQUEST_DISH_TRUFFLE_RICE = 1,
     ANN_COOKING_REQUEST_DISH_CAKE = 2,
     ANN_COOKING_REQUEST_DISH_PANCAKES = 3,
     ANN_COOKING_REQUEST_DISH_STEW = 4,
-} MaryAnnCookingRequestDish;
+} AnnCookingRequestDish;
 
 /* Mary's separate recipe-index domain. These five values describe only Mary's
  * requested dishes in this event.
  *
  * Mary 的独立配方索引域；这五个值只描述本事件中 Mary 请求的料理。 */
-typedef enum MaryMaryCookingRequestDish
+typedef enum MaryCookingRequestDish
 {
     MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE = 0,
     MARY_COOKING_REQUEST_DISH_RELAX_TEA = 1,
     MARY_COOKING_REQUEST_DISH_RAISIN_BREAD = 2,
     MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE = 3,
     MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE = 4,
-} MaryMaryCookingRequestDish;
+} MaryCookingRequestDish;
 
 /* Elli's separate recipe-index domain. Sharing the numeric range zero through
  * four with the other girls does not make their dish meanings interchangeable.
  *
  * Elli 的独立配方索引域。虽然同样使用 0 至 4，但不能与其他女孩的料理含义互换。 */
-typedef enum MaryElliCookingRequestDish
+typedef enum ElliCookingRequestDish
 {
     ELLI_COOKING_REQUEST_DISH_HOT_MILK = 0,
     ELLI_COOKING_REQUEST_DISH_MOON_DUMPLINGS = 1,
     ELLI_COOKING_REQUEST_DISH_STRAWBERRY_MILK = 2,
     ELLI_COOKING_REQUEST_DISH_SALAD = 3,
     ELLI_COOKING_REQUEST_DISH_SANDWICH = 4,
-} MaryElliCookingRequestDish;
+} ElliCookingRequestDish;
 
 /* Source of the Moon Dumplings given to the selected partner in MFoMT's Moon
  * Viewing event. Zero means that no gift can be made; one makes the script lift
@@ -6145,12 +6145,12 @@ typedef enum MaryElliCookingRequestDish
  * MFoMT 月见节向所选伴侣赠送赏月丸子时使用的来源状态。0 表示无法赠送；1 会
  * 从背包找到对应食物、举起后消耗该格；2 则直接消耗玩家已经手持的对应食物。
  * 两个非零分支都会增加相同爱情度并进入伴侣回应。 */
-typedef enum MaryMoonDumplingGiftSource
+typedef enum MoonDumplingGiftSource
 {
     MOON_DUMPLING_GIFT_UNAVAILABLE = 0,
     MOON_DUMPLING_GIFT_FROM_RUCKSACK = 1,
     MOON_DUMPLING_GIFT_FROM_HELD_ITEM = 2,
-} MaryMoonDumplingGiftSource;
+} MoonDumplingGiftSource;
 
 /* Complete six-way result domain computed by MFoMT's Won lottery. Values 1-3
  * distinguish which pair of digits matches because each branch draws prizes
@@ -6160,7 +6160,7 @@ typedef enum MaryMoonDumplingGiftSource
  * MFoMT Won 抽奖计算出的完整六态结果。1-3 必须区分具体哪一对数字相同，因为
  * 三个分支从不同种子奖池抽奖；4 表示三个数字按升序或降序连续，5 表示三位数字
  * 完全相同。只有 0 不发放奖品。 */
-typedef enum MaryWonLotteryResult
+typedef enum WonLotteryResult
 {
     WON_LOTTERY_RESULT_NO_MATCH = 0,
     WON_LOTTERY_RESULT_SECOND_AND_THIRD_MATCH = 1,
@@ -6168,7 +6168,7 @@ typedef enum MaryWonLotteryResult
     WON_LOTTERY_RESULT_FIRST_AND_SECOND_MATCH = 3,
     WON_LOTTERY_RESULT_SEQUENTIAL_DIGITS = 4,
     WON_LOTTERY_RESULT_THREE_MATCHING_DIGITS = 5,
-} MaryWonLotteryResult;
+} WonLotteryResult;
 
 /* Three drawing stages used by MFoMT's Won lottery animation. Each pass locks
  * one more digit: all digits spin first, then only the last two, and finally
@@ -6176,12 +6176,12 @@ typedef enum MaryWonLotteryResult
  *
  * MFoMT Won 抽奖动画使用的三个抽取阶段。每轮会多锁定一位数字：先三位全部
  * 滚动，随后只滚动后两位，最后只滚动第三位，然后计算奖项。 */
-typedef enum MaryWonLotteryDrawStage
+typedef enum WonLotteryDrawStage
 {
     WON_LOTTERY_DRAW_STAGE_ALL_DIGITS_SPINNING = 0,
     WON_LOTTERY_DRAW_STAGE_FIRST_DIGIT_LOCKED = 1,
     WON_LOTTERY_DRAW_STAGE_FIRST_TWO_DIGITS_LOCKED = 2,
-} MaryWonLotteryDrawStage;
+} WonLotteryDrawStage;
 
 /* Seasonal and weekday bonus schedules applied by MFoMT's Won item-selling
  * service. Values 1-4 identify the item's native season and increase its offer
@@ -6192,7 +6192,7 @@ typedef enum MaryWonLotteryDrawStage
  * MFoMT Won 物品出售服务采用的季节及星期加价计划。1-4 表示商品所属季节，并在
  * 非该季节出售时提高报价；10-16 表示获得 5% 加价的星期。0 表示不采用任何计划，
  * 有意作为局部变量默认值存在，而不是显式 switch 分支。 */
-typedef enum MaryWonSellingPriceSchedule
+typedef enum WonSellingPriceSchedule
 {
     WON_SELLING_PRICE_SCHEDULE_NONE = 0,
     WON_SELLING_PRICE_SCHEDULE_SPRING_PRODUCT = 1,
@@ -6206,7 +6206,7 @@ typedef enum MaryWonSellingPriceSchedule
     WON_SELLING_PRICE_SCHEDULE_THURSDAY_PRODUCT = 14,
     WON_SELLING_PRICE_SCHEDULE_FRIDAY_PRODUCT = 15,
     WON_SELLING_PRICE_SCHEDULE_SATURDAY_PRODUCT = 16,
-} MaryWonSellingPriceSchedule;
+} WonSellingPriceSchedule;
 
 /* Shared round-result encoding used by both Harvest Goddess television games.
  * In Rock-Paper-Scissors, zero is a player win, one a draw, and two a loss. In
@@ -6217,12 +6217,12 @@ typedef enum MaryWonSellingPriceSchedule
  * 两个女神电视小游戏共用的回合结果编码。猜拳中 0/1/2 分别表示玩家胜／平／负；
  * 猜数字中相同数值分别表示方向猜对、数字相等而重来、方向猜错。两个脚本都会在
  * 0 或 1 时继续，并在 2 时结束该轮。 */
-typedef enum MaryHarvestGoddessGameRoundResult
+typedef enum HarvestGoddessGameRoundResult
 {
     HARVEST_GODDESS_GAME_ROUND_WIN = 0,
     HARVEST_GODDESS_GAME_ROUND_DRAW = 1,
     HARVEST_GODDESS_GAME_ROUND_LOSS = 2,
-} MaryHarvestGoddessGameRoundResult;
+} HarvestGoddessGameRoundResult;
 
 /* Apple identity selected by Won after shuffling. These values identify the
  * Super, Hyper, and Angel apples and are deliberately separate from the
@@ -6230,12 +6230,12 @@ typedef enum MaryHarvestGoddessGameRoundResult
  *
  * Won 洗牌后要求玩家寻找的苹果身份。三个数值分别标识 Super、Hyper、Angel
  * Apple；它们与下方数值相同的画面位置域含义不同，故意使用独立类型。 */
-typedef enum MaryAppleShuffleApple
+typedef enum AppleShuffleApple
 {
     APPLE_SHUFFLE_APPLE_SUPER = 1,
     APPLE_SHUFFLE_APPLE_HYPER = 2,
     APPLE_SHUFFLE_APPLE_ANGEL = 3,
-} MaryAppleShuffleApple;
+} AppleShuffleApple;
 
 /* Current screen position of each named apple during Won's shuffle game.
  * The shuffle permutations update three independent locals with this domain;
@@ -6244,12 +6244,12 @@ typedef enum MaryAppleShuffleApple
  *
  * Won 洗苹果游戏中每个命名苹果当前所在的画面位置。洗牌排列会用此类型更新三个
  * 独立局部变量，随后把玩家的三选一回答与目标苹果的位置进行比较。 */
-typedef enum MaryAppleShufflePosition
+typedef enum AppleShufflePosition
 {
     APPLE_SHUFFLE_POSITION_LEFT = 1,
     APPLE_SHUFFLE_POSITION_CENTER = 2,
     APPLE_SHUFFLE_POSITION_RIGHT = 3,
-} MaryAppleShufflePosition;
+} AppleShufflePosition;
 
 /* One of the six position transformations randomly applied during each round
  * of Won's apple shuffle. The values cover the identity, all three pairwise
@@ -6257,7 +6257,7 @@ typedef enum MaryAppleShufflePosition
  *
  * Won 苹果洗牌每回合随机采用的六种位置变换。取值完整覆盖保持原位、三种两两
  * 交换以及两个方向的三位置轮转。 */
-typedef enum MaryAppleShuffleTransformation
+typedef enum AppleShuffleTransformation
 {
     APPLE_SHUFFLE_TRANSFORMATION_KEEP_POSITIONS = 0,
     APPLE_SHUFFLE_TRANSFORMATION_SWAP_CENTER_RIGHT = 1,
@@ -6265,7 +6265,7 @@ typedef enum MaryAppleShuffleTransformation
     APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT = 3,
     APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT = 4,
     APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_RIGHT = 5,
-} MaryAppleShuffleTransformation;
+} AppleShuffleTransformation;
 
 /* Six examination results computed by the clinic script from the player's
  * stamina percentage and fatigue. Results 0-2 cover stamina at or above 50
@@ -6281,7 +6281,7 @@ typedef enum MaryAppleShuffleTransformation
  * 路径：体力 50%-69% 且疲劳低于 70，或体力不低于 70% 且疲劳为
  * 50-69。因此它是综合健康状态分类，不是纯疲劳等级或疾病诊断。结果 4
  * 与 5 目前显示相同的最终建议，但分别代表中等疲劳与高疲劳，必须保持为两个物理值。 */
-typedef enum MaryClinicExaminationResult
+typedef enum ClinicExaminationResult
 {
     CLINIC_EXAM_RESULT_HEALTHY = 0,
     CLINIC_EXAM_RESULT_MODERATE_STAMINA_OR_FATIGUE = 1,
@@ -6289,7 +6289,7 @@ typedef enum MaryClinicExaminationResult
     CLINIC_EXAM_RESULT_LOW_STAMINA = 3,
     CLINIC_EXAM_RESULT_LOW_STAMINA_AND_MODERATE_FATIGUE = 4,
     CLINIC_EXAM_RESULT_LOW_STAMINA_AND_HIGH_FATIGUE = 5,
-} MaryClinicExaminationResult;
+} ClinicExaminationResult;
 
 /* Control result of the GameCube-link AWL character-profile menu. Page changes
  * leave the menu in browsing state; successfully displaying a profile exits
@@ -6298,12 +6298,12 @@ typedef enum MaryClinicExaminationResult
  *
  * GameCube 联动 AWL 人物资料菜单的控制结果。翻页会保持浏览状态；成功显示资料
  * 后退出循环；选择尚未解锁的资料时先显示不可用提示，再重置为浏览状态。 */
-typedef enum MaryAwlProfileMenuResult
+typedef enum AwlProfileMenuResult
 {
     AWL_PROFILE_MENU_CONTINUE_BROWSING = 0,
     AWL_PROFILE_MENU_PROFILE_DISPLAYED = 1,
     AWL_PROFILE_MENU_PROFILE_LOCKED = 2,
-} MaryAwlProfileMenuResult;
+} AwlProfileMenuResult;
 
 /* Marriage-state values are shared by the ten standard spouse candidates and
  * the five rival couples. Each target's wedding dispatcher changes 0 to 1
@@ -6316,12 +6316,12 @@ typedef enum MaryAwlProfileMenuResult
  * 脚本会在进入或暂缓婚礼脚本前把 0 改为 1，婚礼完成后再写入 2。FoMT 与
  * MFoMT 为竞争情侣分配了不同编号，但各自 US/JP 的顺序一致；MFoMT-US/JP 的
  * Ghidra VarGet 表又分别确认了五个物理槽位。 */
-typedef enum MaryMarriageState
+typedef enum MarriageState
 {
     MARRIAGE_STATE_SINGLE = 0,
     MARRIAGE_STATE_WEDDING_IN_PROGRESS = 1,
     MARRIAGE_STATE_MARRIED = 2,
-} MaryMarriageState;
+} MarriageState;
 
 /* TV Shopping delivery-state values are shared by all sixteen products. The
  * FoMT and MFoMT tables are eight slots apart, while US and JP preserve the
@@ -6332,12 +6332,12 @@ typedef enum MaryMarriageState
  * 电视购物十六种商品共用的配送状态。FoMT 与 MFoMT 的整张表相差八个槽位，
  * 同一游戏的 US/JP 顺序一致。四套配送脚本都在进入托马斯送货场景时写入 1，
  * 并且只在实际授予对应家具、厨具或力量果实后写入 2。 */
-typedef enum MaryTVShoppingDeliveryState
+typedef enum TVShoppingDeliveryState
 {
     TV_SHOPPING_DELIVERY_NOT_STARTED = 0,
     TV_SHOPPING_DELIVERY_IN_PROGRESS = 1,
     TV_SHOPPING_DELIVERY_COMPLETED = 2,
-} MaryTVShoppingDeliveryState;
+} TVShoppingDeliveryState;
 
 /* Thomas's winter request interaction uses the same three transient values in
  * all four targets. The script sets 1 while examining the held item, returns
@@ -6349,12 +6349,12 @@ typedef enum MaryTVShoppingDeliveryState
  * 物品时写入 1；任何错误物品都会恢复为 0；只有接受正确委托物品后才写入 2。
  * FoMT 使用槽 266，MFoMT 使用槽 274；MFoMT-US/JP 的 Ghidra VarGet 分发表
  * 又分别确认槽 274 指向相同的物理字段。 */
-typedef enum MaryThomasRandomItemRequestDeliveryState
+typedef enum ThomasRandomItemRequestDeliveryState
 {
     THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE = 0,
     THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_CHECKING_ITEM = 1,
     THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_COMPLETED = 2,
-} MaryThomasRandomItemRequestDeliveryState;
+} ThomasRandomItemRequestDeliveryState;
 
 /* Thomas chooses one of five mineral gifts for the Winter 25 stocking event.
  * Zero is the cleared/inactive value; the native selector returns 1-5 and the
@@ -6365,7 +6365,7 @@ typedef enum MaryThomasRandomItemRequestDeliveryState
  * Thomas 会为冬 25 日袜子事件选择五种矿石礼物之一。零表示已清除／未激活；
  * 原生选择函数返回 1-5，事件脚本会把每个值直接映射到对应物品。按照下列声明
  * 顺序，五种结果在 256 种原生随机输入中精确占 126、43、43、43、1 种。 */
-typedef enum MaryThomasStockingGift
+typedef enum ThomasStockingGift
 {
     THOMAS_STOCKING_GIFT_NONE = 0,
     THOMAS_STOCKING_GIFT_MYSTRILE = 1,
@@ -6373,7 +6373,7 @@ typedef enum MaryThomasStockingGift
     THOMAS_STOCKING_GIFT_MOON_STONE = 3,
     THOMAS_STOCKING_GIFT_SAND_ROSE = 4,
     THOMAS_STOCKING_GIFT_ALEXANDRITE = 5,
-} MaryThomasStockingGift;
+} ThomasStockingGift;
 
 /* Festival invitation variables use the same 0/1/2 lifecycle in all four
  * targets: the dispatcher writes 1 before calling the home invitation scene,
@@ -6384,12 +6384,12 @@ typedef enum MaryThomasStockingGift
  * 四个目标版本的节日邀请变量都使用同一套 0/1/2 生命周期：派发器在调用上门
  * 邀请场景前写入 1，来访者离开后场景写入 2，与玩家是否报名动物无关。动物报名
  * 变量是独立布尔值；1 表示玩家选定的动物已经登记参加该项比赛。 */
-typedef enum MaryFestivalInvitationState
+typedef enum FestivalInvitationState
 {
     FESTIVAL_INVITATION_NOT_TRIGGERED = 0,
     FESTIVAL_INVITATION_IN_PROGRESS = 1,
     FESTIVAL_INVITATION_COMPLETED = 2,
-} MaryFestivalInvitationState;
+} FestivalInvitationState;
 
 /* Binary festival-entry selection state shared by all four targets. Festival
  * registration scripts clear it before selection and set it only after the
@@ -6397,11 +6397,11 @@ typedef enum MaryFestivalInvitationState
  *
  * 四个目标共用的二态节日报名选择状态。节日报名脚本会在选择前清零，并且只在
  * 所选动物成功登记后将其设为已选择。 */
-typedef enum MaryFestivalEntrySelection
+typedef enum FestivalEntrySelection
 {
     FESTIVAL_PLAYER_ENTRY_NOT_SELECTED = 0,
     FESTIVAL_PLAYER_ENTRY_SELECTED = 1,
-} MaryFestivalEntrySelection;
+} FestivalEntrySelection;
 
 /* Horse-race result state shared by the spring and fall race fields. The
  * festival host writes 1 only for the winning result branch and clears the
@@ -6409,11 +6409,11 @@ typedef enum MaryFestivalEntrySelection
  *
  * 春、秋赛马结果字段共用的状态。四套脚本中，节日主持人仅在获胜分支写入 1，
  * 所有未获胜及重置分支均写入 0。 */
-typedef enum MaryFestivalHorseRaceResult
+typedef enum FestivalHorseRaceResult
 {
     FESTIVAL_HORSE_RACE_RESULT_NOT_WON = 0,
     FESTIVAL_HORSE_RACE_RESULT_WON = 1,
-} MaryFestivalHorseRaceResult;
+} FestivalHorseRaceResult;
 
 /* Achievement event variables use a common three-state lifecycle in all four
  * targets. The threshold check starts only from 0, writes 1 before the Harvest
@@ -6424,12 +6424,12 @@ typedef enum MaryFestivalHorseRaceResult
  * 四个目标版本的成就事件变量共用三阶段生命周期。阈值检查只从 0 状态触发，
  * 女神演出开始前写入 1，对话及奖励副作用结束后写入 2。该状态适用于上方已
  * 命名的计步、出货、钓鱼与矿场成就变量。 */
-typedef enum MaryAchievementEventState
+typedef enum AchievementEventState
 {
     ACHIEVEMENT_EVENT_NOT_REACHED = 0,
     ACHIEVEMENT_EVENT_PRESENTING = 1,
     ACHIEVEMENT_EVENT_COMPLETED = 2,
-} MaryAchievementEventState;
+} AchievementEventState;
 
 /* Proven pregnancy-counter thresholds shared by the applicable original
  * scripts. The counter begins after the pregnancy-discovery event and its
@@ -6446,7 +6446,7 @@ typedef enum MaryAchievementEventState
  * 范围。第 1、20 天只用于 MFoMT 诊所检查分段，第 9 天只开始第二段配偶对白，
  * 因此名称有意保留这些较窄的用途，不把它们包装成通用生命周期状态。
  */
-typedef enum MaryPregnancyDays
+typedef enum PregnancyDays
 {
     PREGNANCY_DAYS_CLINIC_CONFIRMED_START = 1,
     PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START = 9,
@@ -6454,7 +6454,7 @@ typedef enum MaryPregnancyDays
     PREGNANCY_DAYS_LATE_STAGE_START = 40,
     PREGNANCY_DAYS_BIRTH_IMMINENT_START = 59,
     PREGNANCY_DAYS_CHILDBIRTH_EVENT_START = 60,
-} MaryPregnancyDays;
+} PregnancyDays;
 
 /* Proven child-age day thresholds shared by all four targets. The child age is
  * initialized to zero at construction, incremented once by the native daily
@@ -6470,12 +6470,12 @@ typedef enum MaryPregnancyDays
  * 每日事件调度器可以启动学步事件。这里只收录共享的引擎里程碑，不把仅用于
  * 切换对白的中间数值包装成通用成长阶段。
  */
-typedef enum MaryChildAgeDays
+typedef enum ChildAgeDays
 {
     CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START = 60,
     CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START = 120,
     CHILD_AGE_DAYS_SATURATED_MAXIMUM = 255,
-} MaryChildAgeDays;
+} ChildAgeDays;
 
 /* Child walking-state values returned by VAR_CHILD_CAN_WALK. The child object
  * stores this as bit 0 of its milestone byte; all four ROMs use 0 before the
@@ -6488,11 +6488,11 @@ typedef enum MaryChildAgeDays
  * 此变量的 VarSet 只能置位：写入 0 不会清除。非零写入仅在孩子存在且
  * 尚未置位时设置该位。
  */
-typedef enum MaryChildWalkingState
+typedef enum ChildWalkingState
 {
     CHILD_WALKING_NOT_YET = 0,
     CHILD_WALKING_CAN_WALK = 1,
-} MaryChildWalkingState;
+} ChildWalkingState;
 
 /* Rick's blue-heart event stores the literal answer to whether his story was
  * boring. Value 0 is
@@ -6502,11 +6502,11 @@ typedef enum MaryChildWalkingState
  * Rick 蓝心事件保存玩家对“故事是否无聊”的实际回答。它与通用二选一爱情
  * 事件变量不同：值 0 是伤人的回答（爱情度 -2000），值 1 是支持性的回答
  *（爱情度 +3000），因此数值直接按实际回答命名。 */
-typedef enum MaryRickBlueHeartResponse
+typedef enum RickBlueHeartResponse
 {
     RICK_BLUE_HEART_RESPONSE_BORED = 0,
     RICK_BLUE_HEART_RESPONSE_NOT_BORED = 1,
-} MaryRickBlueHeartResponse;
+} RickBlueHeartResponse;
 
 /* Gray's purple-heart event stores the literal wording selected by the player.
  * Assuming that Gray will eventually become a master is value 0 and loses
@@ -6516,11 +6516,11 @@ typedef enum MaryRickBlueHeartResponse
  * Gray 紫心事件保存玩家选择的实际回答。认为 Gray 将来会成为大师对应值 0，
  * 爱情度减少 2000；称赞他现在已经很出色对应值 1，爱情度增加 3000。
  * 因此数值按回答本身命名，而不按奖励的正负命名。 */
-typedef enum MaryGrayPurpleHeartResponse
+typedef enum GrayPurpleHeartResponse
 {
     GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER = 0,
     GRAY_PURPLE_HEART_RESPONSE_ALREADY_GREAT = 1,
-} MaryGrayPurpleHeartResponse;
+} GrayPurpleHeartResponse;
 
 /* Mary's purple-heart event stores whether the player agreed to help find her
  * missing book. These values follow the two ordered dialogue branches in both
@@ -6528,11 +6528,11 @@ typedef enum MaryGrayPurpleHeartResponse
  *
  * Mary 紫心事件保存玩家是否答应帮助寻找遗失的书。这两个值与 FoMT 两个
  * 地区版本中有序的对话分支一致。 */
-typedef enum MaryMaryPurpleHeartResponse
+typedef enum MaryPurpleHeartResponse
 {
     MARY_PURPLE_HEART_RESPONSE_HELP_FIND_BOOK = 0,
     MARY_PURPLE_HEART_RESPONSE_REFUSE_TO_HELP = 1,
-} MaryMaryPurpleHeartResponse;
+} MaryPurpleHeartResponse;
 
 /* Ann's blue-heart event stores the literal selected answer, not a universal
  * favorable/unfavorable polarity. Values follow the ordered TalkChoice2
@@ -6540,132 +6540,132 @@ typedef enum MaryMaryPurpleHeartResponse
  *
  * Ann 蓝心事件保存玩家选择的实际回答，而不是统一的有利／不利极性。数值顺序
  * 已由 FoMT 的 US/JP 两版 TalkChoice2 分支共同确认。 */
-typedef enum MaryAnnBlueHeartResponse
+typedef enum AnnBlueHeartResponse
 {
     ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC = 0,
     ANN_BLUE_HEART_RESPONSE_DO_NOT_KNOW = 1,
-} MaryAnnBlueHeartResponse;
+} AnnBlueHeartResponse;
 
 /* Ordered answers stored by Ann's purple-heart event in both FoMT regions.
  * The values preserve the physical two-choice branch order.
  *
  * FoMT 两个地区版本的 Ann 紫心事件保存的有序回答；数值保持物理二选一
  * 分支顺序。 */
-typedef enum MaryAnnPurpleHeartResponse
+typedef enum AnnPurpleHeartResponse
 {
     ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING = 0,
     ANN_PURPLE_HEART_RESPONSE_HATE_CLEANING = 1,
-} MaryAnnPurpleHeartResponse;
+} AnnPurpleHeartResponse;
 
 /* Ordered answers stored by Ann's yellow-heart event in both FoMT regions.
  * The values preserve the physical two-choice branch order.
  *
  * FoMT 两个地区版本的 Ann 黄心事件保存的有序回答；数值保持物理二选一
  * 分支顺序。 */
-typedef enum MaryAnnYellowHeartResponse
+typedef enum AnnYellowHeartResponse
 {
     ANN_YELLOW_HEART_RESPONSE_LIKE_ANN = 0,
     ANN_YELLOW_HEART_RESPONSE_ONLY_FRIENDS = 1,
-} MaryAnnYellowHeartResponse;
+} AnnYellowHeartResponse;
 
 /* Ordered answers stored by Elli's blue-heart event in both FoMT regions.
  * The values preserve the physical two-choice branch order.
  *
  * FoMT 两个地区版本的 Elli 蓝心事件保存的有序回答；数值保持物理二选一
  * 分支顺序。 */
-typedef enum MaryElliBlueHeartResponse
+typedef enum ElliBlueHeartResponse
 {
     ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH = 0,
     ELLI_BLUE_HEART_RESPONSE_HELP_FIND_STU = 1,
-} MaryElliBlueHeartResponse;
+} ElliBlueHeartResponse;
 
 /* Ordered seed choices stored by Karen's purple-heart event in both FoMT
  * regions. Values follow the physical menu order.
  *
  * FoMT 两个地区版本的 Karen 紫心事件保存的有序种子选择；数值遵循物理菜单
  * 顺序。 */
-typedef enum MaryKarenPurpleHeartResponse
+typedef enum KarenPurpleHeartResponse
 {
     KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS = 0,
     KAREN_PURPLE_HEART_RESPONSE_PINK_CAT_SEEDS = 1,
-} MaryKarenPurpleHeartResponse;
+} KarenPurpleHeartResponse;
 
 /* Ordered activity choices stored by Popuri's blue-heart event in both FoMT
  * regions. Values follow the physical dialogue branch order.
  *
  * FoMT 两个地区版本的 Popuri 蓝心事件保存的有序行动选择；数值遵循物理对话
  * 分支顺序。 */
-typedef enum MaryPopuriBlueHeartResponse
+typedef enum PopuriBlueHeartResponse
 {
     POPURI_BLUE_HEART_RESPONSE_PLAY_WITH_CHILDREN = 0,
     POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK = 1,
-} MaryPopuriBlueHeartResponse;
+} PopuriBlueHeartResponse;
 
 /* Ordered medicine answers stored by Doctor's black-heart event in both
  * MFoMT regions. Values follow the physical dialogue branch order.
  *
  * MFoMT 两个地区版本的 Doctor 黑心事件保存的有序药物回答；数值遵循物理对话
  * 分支顺序。 */
-typedef enum MaryDoctorBlackHeartResponse
+typedef enum DoctorBlackHeartResponse
 {
     DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE = 0,
     DOCTOR_BLACK_HEART_RESPONSE_TRY_MEDICINE = 1,
-} MaryDoctorBlackHeartResponse;
+} DoctorBlackHeartResponse;
 
 /* Ordered advice answers stored by Doctor's yellow-heart event in both MFoMT
  * regions. Values follow the physical dialogue branch order.
  *
  * MFoMT 两个地区版本的 Doctor 黄心事件保存的有序建议回答；数值遵循物理对话
  * 分支顺序。 */
-typedef enum MaryDoctorYellowHeartResponse
+typedef enum DoctorYellowHeartResponse
 {
     DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART = 0,
     DOCTOR_YELLOW_HEART_RESPONSE_SAY_DOCTOR_IS_FINE = 1,
-} MaryDoctorYellowHeartResponse;
+} DoctorYellowHeartResponse;
 
 /* Ordered answers stored by Gray's yellow-heart event in both MFoMT regions.
  * Values follow the physical dialogue branch order.
  *
  * MFoMT 两个地区版本的 Gray 黄心事件保存的有序回答；数值遵循物理对话分支
  * 顺序。 */
-typedef enum MaryGrayYellowHeartResponse
+typedef enum GrayYellowHeartResponse
 {
     GRAY_YELLOW_HEART_RESPONSE_BELIEVE_HE_WILL_STAY = 0,
     GRAY_YELLOW_HEART_RESPONSE_EXPRESS_UNCERTAINTY = 1,
-} MaryGrayYellowHeartResponse;
+} GrayYellowHeartResponse;
 
 /* Ordered answers stored by Kai's yellow-heart event in both MFoMT regions.
  * Values follow the physical dialogue branch order.
  *
  * MFoMT 两个地区版本的 Kai 黄心事件保存的有序回答；数值遵循物理对话分支
  * 顺序。 */
-typedef enum MaryKaiYellowHeartResponse
+typedef enum KaiYellowHeartResponse
 {
     KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST = 0,
     KAI_YELLOW_HEART_RESPONSE_SUGGEST_CHANGING = 1,
-} MaryKaiYellowHeartResponse;
+} KaiYellowHeartResponse;
 
 /* Ordered food-preference answers stored by Rick's black-heart event in both
  * MFoMT regions. Values follow the physical dialogue branch order.
  *
  * MFoMT 两个地区版本的 Rick 黑心事件保存的有序食物偏好回答；数值遵循物理
  * 对话分支顺序。 */
-typedef enum MaryRickBlackHeartResponse
+typedef enum RickBlackHeartResponse
 {
     RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS = 0,
     RICK_BLACK_HEART_RESPONSE_DISLIKE_SPA_BOILED_EGGS = 1,
-} MaryRickBlackHeartResponse;
+} RickBlackHeartResponse;
 
 /* Ordered time estimates stored by Rick's purple-heart event in both MFoMT
  * regions. Values follow the physical dialogue branch order.
  *
  * MFoMT 两个地区版本的 Rick 紫心事件保存的有序时间估计；数值遵循物理对话
  * 分支顺序。 */
-typedef enum MaryRickPurpleHeartResponse
+typedef enum RickPurpleHeartResponse
 {
     RICK_PURPLE_HEART_RESPONSE_THREE_DAYS = 0,
     RICK_PURPLE_HEART_RESPONSE_ONE_WEEK = 1,
-} MaryRickPurpleHeartResponse;
+} RickPurpleHeartResponse;
 
 /* This MFoMT slot is never written by any script in either region. Its only
  * observed use selects Doug's inherited Ann-related line at value 0 and his
@@ -6675,11 +6675,11 @@ typedef enum MaryRickPurpleHeartResponse
  * 此 MFoMT 槽位在两个地区版本的全部脚本中均没有写入点。唯一可观察用途是：
  * 值 0 显示 Doug 沿用的 Ann 相关台词，其他值显示普通用餐邀请，因此枚举按
  * 实际行为命名，不把它伪称为未经观察的玩家选择。 */
-typedef enum MaryCliffYellowHeartDougFollowupState
+typedef enum CliffYellowHeartDougFollowupState
 {
     CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_ASK_CARE_FOR_ANN = 0,
     CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_OFFER_MEAL = 1,
-} MaryCliffYellowHeartDougFollowupState;
+} CliffYellowHeartDougFollowupState;
 
 /* Popuri's yellow-heart event stores which side the player chose during the
  * family argument. The three values come directly from the ordered TalkChoice3
@@ -6687,35 +6687,35 @@ typedef enum MaryCliffYellowHeartDougFollowupState
  *
  * Popuri 黄心事件保存玩家在家庭争执中支持的一方。三个值直接来自 FoMT
  * 两个地区版本中 TalkChoice3 的选项顺序及其后续对话。 */
-typedef enum MaryPopuriYellowHeartChoice
+typedef enum PopuriYellowHeartChoice
 {
     POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI = 0,
     POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK = 1,
     POPURI_YELLOW_HEART_CHOICE_SYMPATHIZE_WITH_LILLIA = 2,
-} MaryPopuriYellowHeartChoice;
+} PopuriYellowHeartChoice;
 
 /* Kai's purple-heart event stores the player's answer about current crops.
  * The values match the ordered TalkChoice3 branches in both MFoMT regions.
  *
  * Kai 紫心事件保存玩家对当前种植作物的回答。各值对应 MFoMT 两个地区版本
  * 中 TalkChoice3 的选项顺序。 */
-typedef enum MaryKaiPurpleHeartChoice
+typedef enum KaiPurpleHeartChoice
 {
     KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS = 0,
     KAI_PURPLE_HEART_CHOICE_MANY_PINEAPPLES = 1,
     KAI_PURPLE_HEART_CHOICE_NOTHING_YET = 2,
-} MaryKaiPurpleHeartChoice;
+} KaiPurpleHeartChoice;
 
 /* Cliff's winery employment status. Value 1 is used while he has the
  * temporary grape-harvest job; the permanent-job event writes value 2.
  *
  * Cliff 的酒庄就业状态。1 表示葡萄收获期间的临时工作，永久雇佣事件写入 2。 */
-typedef enum MaryCliffWineryEmploymentStatus
+typedef enum CliffWineryEmploymentStatus
 {
     CLIFF_WINERY_NOT_EMPLOYED = 0,
     CLIFF_WINERY_TEMPORARY_HARVEST_WORKER = 1,
     CLIFF_WINERY_PERMANENT_EMPLOYEE = 2,
-} MaryCliffWineryEmploymentStatus;
+} CliffWineryEmploymentStatus;
 
 /* Requested-item indices for Thomas's wager errand with the mayor of the
  * neighboring town. All four targets select the same ten items in the same
@@ -6724,7 +6724,7 @@ typedef enum MaryCliffWineryEmploymentStatus
  *
  * Thomas 与邻镇镇长打赌后委托玩家寻找物品时使用的索引。四个目标版本以相同
  * 顺序选择同一组十件物品，之后据此分派物品验证和提醒对话。 */
-typedef enum MaryThomasRandomItemRequestItem
+typedef enum ThomasRandomItemRequestItem
 {
     THOMAS_RANDOM_ITEM_REQUEST_DIAMOND = 0,
     THOMAS_RANDOM_ITEM_REQUEST_BRACELET = 1,
@@ -6736,7 +6736,7 @@ typedef enum MaryThomasRandomItemRequestItem
     THOMAS_RANDOM_ITEM_REQUEST_MOON_STONE = 7,
     THOMAS_RANDOM_ITEM_REQUEST_AEPFE_APPLE = 8,
     THOMAS_RANDOM_ITEM_REQUEST_RICE_CAKE = 9,
-} MaryThomasRandomItemRequestItem;
+} ThomasRandomItemRequestItem;
 
 /* Classification produced while Thomas checks the player's held item against
  * his random request. Zero is an unrelated item, one is an exact match, and
@@ -6747,7 +6747,7 @@ typedef enum MaryThomasRandomItemRequestItem
  * Thomas 核对玩家手持物与随机委托时产生的分类。0 表示无关物品，1 表示完全
  * 匹配，其余值表示会触发专用拒绝对话的易混淆物品。四套脚本使用相同物理值，
  * 其中蘑菇类别特意使用不连续的数值 12。 */
-typedef enum MaryThomasRandomItemDeliveryMatchResult
+typedef enum ThomasRandomItemDeliveryMatchResult
 {
     THOMAS_RANDOM_ITEM_DELIVERY_UNRELATED_ITEM = 0,
     THOMAS_RANDOM_ITEM_DELIVERY_EXACT_MATCH = 1,
@@ -6762,7 +6762,7 @@ typedef enum MaryThomasRandomItemDeliveryMatchResult
     THOMAS_RANDOM_ITEM_DELIVERY_COOKED_APPLE = 10,
     THOMAS_RANDOM_ITEM_DELIVERY_ROASTED_RICE_CAKE = 11,
     THOMAS_RANDOM_ITEM_DELIVERY_MUSHROOM = 12,
-} MaryThomasRandomItemDeliveryMatchResult;
+} ThomasRandomItemDeliveryMatchResult;
 
 /* Alternating phases of the town's Golden Lumber anger sequence. The event
  * dispatcher enters phase 1, the first dialogue sequence advances it to 2,
@@ -6770,12 +6770,12 @@ typedef enum MaryThomasRandomItemDeliveryMatchResult
  *
  * 全镇居民因黄金木材发怒事件的交替阶段。调度器进入阶段 1，第一段对话推进到
  * 阶段 2，第二段对话再重置为 0。 */
-typedef enum MaryGoldenLumberAngerDialoguePhase
+typedef enum GoldenLumberAngerDialoguePhase
 {
     GOLDEN_LUMBER_ANGER_DIALOGUE_INACTIVE = 0,
     GOLDEN_LUMBER_ANGER_DIALOGUE_FIRST_SEQUENCE = 1,
     GOLDEN_LUMBER_ANGER_DIALOGUE_SECOND_SEQUENCE = 2,
-} MaryGoldenLumberAngerDialoguePhase;
+} GoldenLumberAngerDialoguePhase;
 
 /* Accepted Starry Night Festival invitation host. FoMT uses values 1-5;
  * MFoMT retains those household values and adds the five bachelors at 6-10.
@@ -6783,7 +6783,7 @@ typedef enum MaryGoldenLumberAngerDialoguePhase
  *
  * 已接受的星夜祭邀请对象。FoMT 使用 1-5；MFoMT 保留这些家庭编号，并在
  * 6-10 添加五位男性候选。0 表示尚未接受邀请或事件已经清除。 */
-typedef enum MaryFestivalStarryNightHost
+typedef enum FestivalStarryNightHost
 {
     STARRY_NIGHT_HOST_NONE = 0,
     STARRY_NIGHT_HOST_POPURI_HOUSEHOLD = 1,
@@ -6796,7 +6796,7 @@ typedef enum MaryFestivalStarryNightHost
     STARRY_NIGHT_HOST_CLIFF = 8,
     STARRY_NIGHT_HOST_GRAY = 9,
     STARRY_NIGHT_HOST_DOCTOR = 10,
-} MaryFestivalStarryNightHost;
+} FestivalStarryNightHost;
 
 /* Cooking Festival theme category, not the player's contest outcome.
  * Both families use VAR_COOKING_FESTIVAL_DISH_CATEGORY, with their own IDs.
@@ -6808,14 +6808,14 @@ typedef enum MaryFestivalStarryNightHost
  * VAR_COOKING_FESTIVAL_DISH_CATEGORY，但保留各自 ID。原生读取器提取存档偏移 0x219B
  * （FoMT）／0x21BC（MFoMT）的第 1..3 位。支持的五类主题共用同一枚举；
  * 原始值 5..7 不是额外主题，料理评分处理器会判为不合格。 */
-typedef enum MaryFestivalCookingDishCategory
+typedef enum FestivalCookingDishCategory
 {
     FESTIVAL_COOKING_DISH_CATEGORY_JUICE = 0,
     FESTIVAL_COOKING_DISH_CATEGORY_DESSERT = 1,
     FESTIVAL_COOKING_DISH_CATEGORY_BREAD = 2,
     FESTIVAL_COOKING_DISH_CATEGORY_NOODLES = 3,
     FESTIVAL_COOKING_DISH_CATEGORY_RICE = 4,
-} MaryFestivalCookingDishCategory;
+} FestivalCookingDishCategory;
 
 /* Binary contest result shared by animal and minigame festivals. Native
  * contest functions return the same 0/1 convention used by script-written
@@ -6823,63 +6823,63 @@ typedef enum MaryFestivalCookingDishCategory
  *
  * 动物比赛及小游戏节日共用的二态赛果。原生比赛函数与脚本写入的牛羊比赛
  * 使用相同的 0/1 约定：1 选择获胜对话及奖励路径。 */
-typedef enum MaryFestivalContestResult
+typedef enum FestivalContestResult
 {
     FESTIVAL_CONTEST_RESULT_NOT_WON = 0,
     FESTIVAL_CONTEST_RESULT_WON = 1,
-} MaryFestivalContestResult;
+} FestivalContestResult;
 
 /* Harvest Festival session phase shared by all four targets. The event starts
  * at zero and advances to one when judging begins.
  *
  * 四个目标共用的收获节会话阶段。事件以 0 开始，并在评审开始时推进到 1。 */
-typedef enum MaryFestivalHarvestSessionPhase
+typedef enum FestivalHarvestSessionPhase
 {
     HARVEST_FESTIVAL_SESSION_BEFORE_JUDGING = 0,
     HARVEST_FESTIVAL_SESSION_JUDGING_STARTED = 1,
-} MaryFestivalHarvestSessionPhase;
+} FestivalHarvestSessionPhase;
 
 /* Ordered accept/decline result of Thomas's random-item request. The two
  * values follow the physical dialogue-choice order in both game families.
  *
  * Thomas 随机物品委托的有序接受／拒绝结果；两个值遵循男女两版的物理对话
  * 选择顺序。 */
-typedef enum MaryThomasRandomItemRequestChoice
+typedef enum ThomasRandomItemRequestChoice
 {
     THOMAS_RANDOM_ITEM_REQUEST_ACCEPTED = 0,
     THOMAS_RANDOM_ITEM_REQUEST_DECLINED = 1,
-} MaryThomasRandomItemRequestChoice;
+} ThomasRandomItemRequestChoice;
 
 /* Ordered advice choices in Basil's letter event, confirmed by the paired
  * dialogue branches in both regions of the applicable game.
  *
  * Basil 信件事件中的有序建议选项；由对应游戏两个地区版本的配套对话分支确认。 */
-typedef enum MaryBasilLetterAdviceChoice
+typedef enum BasilLetterAdviceChoice
 {
     BASIL_LETTER_ADVICE_APOLOGIZE = 0,
     BASIL_LETTER_ADVICE_EXPLAIN_ERROR = 1,
-} MaryBasilLetterAdviceChoice;
+} BasilLetterAdviceChoice;
 
 /* Ordered intervention choices in Doug and Duke's argument event, confirmed
  * by the paired dialogue branches in both regions.
  *
  * Doug 与 Duke 争执事件中的有序介入选项；由两个地区版本的配套对话分支确认。 */
-typedef enum MaryDougDukeArgumentChoice
+typedef enum DougDukeArgumentChoice
 {
     DOUG_DUKE_ARGUMENT_STOP_FIGHT = 0,
     DOUG_DUKE_ARGUMENT_DO_NOT_INTERVENE = 1,
-} MaryDougDukeArgumentChoice;
+} DougDukeArgumentChoice;
 
 /* Ordered advice choices in Harris's Aja letter event, confirmed by the paired
  * dialogue branches in both regions of the applicable game.
  *
  * Harris 的 Aja 信件事件中的有序建议选项；由对应游戏两个地区版本的配套对话
  * 分支确认。 */
-typedef enum MaryHarrisAjaLetterAdviceChoice
+typedef enum HarrisAjaLetterAdviceChoice
 {
     HARRIS_AJA_LETTER_ADVICE_TELL_HER_FEELINGS = 0,
     HARRIS_AJA_LETTER_ADVICE_THINK_FOR_YOURSELF = 1,
-} MaryHarrisAjaLetterAdviceChoice;
+} HarrisAjaLetterAdviceChoice;
 
 /* Ordered advice selected after Zack finds the shipping bin empty. The
  * complete eight-value cycle is written and dispatched directly by the same
@@ -6888,7 +6888,7 @@ typedef enum MaryHarrisAjaLetterAdviceChoice
  *
  * Zack 发现出货箱为空后依次给出的建议。四套原版脚本都直接写入并分派同一套
  * 八值完整循环，钓鱼建议之后会回到养鸡建议。 */
-typedef enum MaryZackEmptyShippingBinAdvice
+typedef enum ZackEmptyShippingBinAdvice
 {
     ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_CHICKENS_FOR_EGGS = 0,
     ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_COWS_FOR_MILK = 1,
@@ -6898,7 +6898,7 @@ typedef enum MaryZackEmptyShippingBinAdvice
     ZACK_EMPTY_SHIPPING_BIN_ADVICE_FORAGE_MOUNTAINS_AND_FORESTS = 5,
     ZACK_EMPTY_SHIPPING_BIN_ADVICE_GROW_CROPS = 6,
     ZACK_EMPTY_SHIPPING_BIN_ADVICE_CATCH_FISH = 7,
-} MaryZackEmptyShippingBinAdvice;
+} ZackEmptyShippingBinAdvice;
 
 /* Persistent marker written only when the player names the hidden marriage
  * candidate in the Harvest Goddess's ten-offering matchmaking question. The
@@ -6907,11 +6907,11 @@ typedef enum MaryZackEmptyShippingBinAdvice
  *
  * 女神十次供奉牵线问题中，玩家选择隐藏结婚候选人时写入的持久标记。菜单第六项
  * 以从零计数的标记 5 保存；FoMT 对应女神，MFoMT 对应河童。 */
-typedef enum MaryHiddenMarriageCandidatePreference
+typedef enum HiddenMarriageCandidatePreference
 {
     HIDDEN_MARRIAGE_CANDIDATE_NOT_SELECTED = 0,
     HIDDEN_MARRIAGE_CANDIDATE_HARVEST_GODDESS = 5,
-} MaryHiddenMarriageCandidatePreference;
+} HiddenMarriageCandidatePreference;
 
 /* General event-script lifecycle used by ordinary story and system events.
  * The verified dispatchers initialize these fields to 0, write 1 when an
@@ -6923,12 +6923,12 @@ typedef enum MaryHiddenMarriageCandidatePreference
  * 在事件已调度或正在执行时写入 1，并在最终副作用完成后写入 2。可重复事件
  * 之后可能将 COMPLETED 重置为 NOT_STARTED；具有更具体含义的值域继续使用
  * 各自的专用枚举。 */
-typedef enum MaryEventLifecycleState
+typedef enum EventLifecycleState
 {
     EVENT_LIFECYCLE_NOT_STARTED = 0,
     EVENT_LIFECYCLE_IN_PROGRESS = 1,
     EVENT_LIFECYCLE_COMPLETED = 2,
-} MaryEventLifecycleState;
+} EventLifecycleState;
 
 /* Persistent farmhouse construction levels shared by all four targets.
  * Scripts and native accessors use 0 for the original house, 1 after the
@@ -6936,33 +6936,33 @@ typedef enum MaryEventLifecycleState
  *
  * 四个目标版本共用的永久住宅扩建等级。脚本及原生访问器以 0 表示初始住宅，
  * 1 表示第一次扩建完成，2 表示第二次扩建完成。 */
-typedef enum MaryFarmhouseUpgradeLevel
+typedef enum FarmhouseUpgradeLevel
 {
     FARMHOUSE_UPGRADE_ORIGINAL = 0,
     FARMHOUSE_UPGRADE_FIRST_EXTENSION = 1,
     FARMHOUSE_UPGRADE_SECOND_EXTENSION = 2,
-} MaryFarmhouseUpgradeLevel;
+} FarmhouseUpgradeLevel;
 
 /* Rucksack capacity tiers shared by all four targets.
  *
  * 四个目标版本共用的背包容量等级。 */
-typedef enum MaryRucksackUpgradeLevel
+typedef enum RucksackUpgradeLevel
 {
     RUCKSACK_UPGRADE_SMALL = 0,
     RUCKSACK_UPGRADE_MEDIUM = 1,
     RUCKSACK_UPGRADE_LARGE = 2,
-} MaryRucksackUpgradeLevel;
+} RucksackUpgradeLevel;
 
 /* Coop and barn construction levels. These are upgrade levels, not boolean
  * flags, even though each building currently has only two physical states.
  *
  * 鸡舍及牛羊棚的建筑等级。即使每种建筑当前只有两种物理状态，它们仍是升级
  * 等级而不是布尔标志。 */
-typedef enum MaryFarmBuildingUpgradeLevel
+typedef enum FarmBuildingUpgradeLevel
 {
     FARM_BUILDING_STANDARD = 0,
     FARM_BUILDING_UPGRADED = 1,
-} MaryFarmBuildingUpgradeLevel;
+} FarmBuildingUpgradeLevel;
 
 /* Runtime phase fields used while a festival is being dispatched. Value 0
  * is the inactive/reset state, 1 is the initial active phase, and 2 is the
@@ -6973,12 +6973,12 @@ typedef enum MaryFarmBuildingUpgradeLevel
  * 节日调度期间使用的运行阶段字段。0 为未激活或已重置，1 为初始活动阶段，
  * 2 为主要交互推进后的后续阶段。不同节日的第 2 阶段具体活动不同，因此共用
  * 名称只描述阶段顺序，不将其误称为“已完成”。 */
-typedef enum MaryFestivalActivityPhase
+typedef enum FestivalActivityPhase
 {
     FESTIVAL_PHASE_INACTIVE = 0,
     FESTIVAL_PHASE_INITIAL = 1,
     FESTIVAL_PHASE_ADVANCED = 2,
-} MaryFestivalActivityPhase;
+} FestivalActivityPhase;
 
 /* Growth-stage values returned by the dog and horse growth variables and by
  * GetAnimalGrowthStage for those two pet kinds. FoMT source changes the dog
@@ -6990,11 +6990,11 @@ typedef enum MaryFestivalActivityPhase
  * 源码分别在狗满 60 天、马满 120 天时切换阶段；MFoMT-US/JP 的原生 accessor
  * 又分别以 59、119 为比较上限，并返回相同的 0/1 阶段。
  */
-typedef enum MaryAnimalPetGrowthStage
+typedef enum AnimalPetGrowthStage
 {
     ANIMAL_PET_GROWTH_STAGE_YOUNG = 0,
     ANIMAL_PET_GROWTH_STAGE_ADULT = 1,
-} MaryAnimalPetGrowthStage;
+} AnimalPetGrowthStage;
 
 /* Chicken growth stages. FoMT changes from chick to adult at age seven days;
  * the four script sets use stage 0 when handling a chick and stage 1 when
@@ -7002,11 +7002,11 @@ typedef enum MaryAnimalPetGrowthStage
  *
  * 鸡的成长阶段。FoMT 在鸡龄达到七天时由小鸡切换为成年鸡；四套脚本在处理
  * 小鸡时使用阶段 0，在要求斗鸡节成年参赛鸡时使用阶段 1。 */
-typedef enum MaryAnimalChickenGrowthStage
+typedef enum AnimalChickenGrowthStage
 {
     ANIMAL_CHICKEN_GROWTH_STAGE_CHICK = 0,
     ANIMAL_CHICKEN_GROWTH_STAGE_ADULT = 1,
-} MaryAnimalChickenGrowthStage;
+} AnimalChickenGrowthStage;
 
 /* Cow growth stages. The native FoMT thresholds produce calf, young-cow,
  * and adult stages 0-2; only stage 2 can be milked, made pregnant, or entered
@@ -7016,12 +7016,12 @@ typedef enum MaryAnimalChickenGrowthStage
  * 牛的成长阶段。FoMT 原生门槛依次产生 0-2 的小牛、幼年牛与成年牛阶段；只有
  * 阶段 2 可以挤奶、怀孕或参加评牛节。MFoMT 及不同地区版的对应处理函数保持
  * 相同的三个值。 */
-typedef enum MaryAnimalCowGrowthStage
+typedef enum AnimalCowGrowthStage
 {
     ANIMAL_COW_GROWTH_STAGE_CALF = 0,
     ANIMAL_COW_GROWTH_STAGE_YOUNG = 1,
     ANIMAL_COW_GROWTH_STAGE_ADULT = 2,
-} MaryAnimalCowGrowthStage;
+} AnimalCowGrowthStage;
 
 /* Sheep growth stages. FoMT changes from lamb to adult after the native
  * age/fed-day threshold; only stage 1 can be sheared, made pregnant, or enter
@@ -7029,11 +7029,11 @@ typedef enum MaryAnimalCowGrowthStage
  *
  * 羊的成长阶段。FoMT 在原生年龄／喂养天数门槛后由羔羊切换为成年羊；只有
  * 阶段 1 可以剪毛、怀孕或参加评羊节。四个目标版本使用相同的两个值。 */
-typedef enum MaryAnimalSheepGrowthStage
+typedef enum AnimalSheepGrowthStage
 {
     ANIMAL_SHEEP_GROWTH_STAGE_LAMB = 0,
     ANIMAL_SHEEP_GROWTH_STAGE_ADULT = 1,
-} MaryAnimalSheepGrowthStage;
+} AnimalSheepGrowthStage;
 
 /* VAR_SEASON values are shared by all four targets. The FoMT engine Season
  * enum and each ROM's calendar-formatting script independently use this
@@ -7059,7 +7059,7 @@ typedef enum Season
  *
  * VAR_DAY 表示当前 30 天季节内从 1 开始的日期。本作每个季节同时相当于一个
  * 月份，并不存在一月至十二月的独立月份取值域。 */
-typedef enum MaryDayOfMonth
+typedef enum DayOfMonth
 {
     DAY_01 = 1,
     DAY_02 = 2,
@@ -7091,7 +7091,7 @@ typedef enum MaryDayOfMonth
     DAY_28 = 28,
     DAY_29 = 29,
     DAY_30 = 30,
-} MaryDayOfMonth;
+} DayOfMonth;
 
 /* Calendar encodings. DATE_* event constants use zero-based annual indices;
  * BIRTHDAY_* and SPECIALDAY_* use packed one-based NPC dates. Neither
@@ -7188,7 +7188,7 @@ typedef enum MaryDayOfMonth
  *
  * 四个目标版本共用 VAR_DAY_OF_WEEK 的取值。日历脚本把每个数值直接映射到
  * 对应的本地化星期文本。 */
-typedef enum MaryDayOfWeek
+typedef enum DayOfWeek
 {
     DAY_OF_WEEK_SUNDAY = 0,
     DAY_OF_WEEK_MONDAY = 1,
@@ -7197,20 +7197,20 @@ typedef enum MaryDayOfWeek
     DAY_OF_WEEK_THURSDAY = 4,
     DAY_OF_WEEK_FRIDAY = 5,
     DAY_OF_WEEK_SATURDAY = 6,
-} MaryDayOfWeek;
+} DayOfWeek;
 
 /* Weather values used by both current- and next-day weather variables. The
  * order is confirmed by the forecast branches in all four ROMs.
  *
  * 今日与明日天气变量共用的天气值；顺序已经由四套 ROM 的天气预报分支确认。 */
-typedef enum MaryWeather
+typedef enum Weather
 {
     WEATHER_SUNNY = 0,
     WEATHER_RAIN = 1,
     WEATHER_SNOW = 2,
     WEATHER_TYPHOON = 3,
     WEATHER_SNOWSTORM = 4,
-} MaryWeather;
+} Weather;
 
 /* Values of this type come from fomt_scripts.mary.h. The ordered script table
  * supplies the actual symbols for the selected ROM target.
@@ -7224,7 +7224,7 @@ typedef int MaryScriptId;
  *
  * FoMT 的门编号对应固定的图块和地形补丁。开门和关门把所选补丁应用到当前地图。
  * 脚本 ChangeMap 会清除存档中的开门标志。 */
-typedef enum MaryDoorIndex
+typedef enum DoorIndex
 {
     DOOR_AJA_WINERY_MANNA_ROOM = 0,
     DOOR_INN_BACK_ROOM         = 1,
@@ -7240,7 +7240,7 @@ typedef enum MaryDoorIndex
     DOOR_CHURCH_CONFESSIONAL   = 11,
     DOOR_FARMHOUSE_BATHROOM    = 12,
     DOOR_HOT_SPRING_ENTRANCE   = 13,
-} MaryDoorIndex;
+} DoorIndex;
 
 /* Event-local handle used to create and later remove one temporary scene
  * icon. Slot meaning belongs to the current script, not to a global icon.
@@ -7259,7 +7259,7 @@ typedef enum MaryDoorIndex
  * FoMT-JP 0x0801953E、MFoMT-US 0x0801992E、MFoMT-JP 0x080197A2。
  * 创建／删除仍直接索引数组，没有范围检查；
  * 不能因为包装函数接受整数，就认为 5 以外的槽位也受支持。 */
-typedef enum MaryEventIconSlot
+typedef enum EventIconSlot
 {
     EVENT_ICON_SLOT_0 = 0,
     EVENT_ICON_SLOT_1 = 1,
@@ -7267,7 +7267,7 @@ typedef enum MaryEventIconSlot
     EVENT_ICON_SLOT_3 = 3,
     EVENT_ICON_SLOT_4 = 4,
     EVENT_ICON_SLOT_5 = 5,
-} MaryEventIconSlot;
+} EventIconSlot;
 
 /* Complete two-bit stored layer domain for temporary event icons. Headless
  * disassembly of all four native creation routines confirms layer & 3 is
@@ -7309,13 +7309,13 @@ typedef enum MaryEventIconSlot
  * 不是地图层 ID。数值越小，相对背景的优先级越高；同级精灵还受排列顺序影响，
  * 不应把 0 称为“永远在最前”。语义名表达四级硬件顺序，旧编号写法保留为兼容
  * 别名。硬件位定义见上面的 Tonc 文档链接。 */
-typedef enum MaryEventIconLayer
+typedef enum EventIconLayer
 {
     EVENT_ICON_LAYER_HIGHEST_PRIORITY = 0,
     EVENT_ICON_LAYER_HIGH_PRIORITY = 1,
     EVENT_ICON_LAYER_LOW_PRIORITY = 2,
     EVENT_ICON_LAYER_LOWEST_PRIORITY = 3,
-} MaryEventIconLayer;
+} EventIconLayer;
 
 /* Engine icon ID accepted by CreateEventIcon and returned by GetFoodIconId,
  * GetArticleIconId, or GetToolIconId. Keeping one opaque type connects these
@@ -7342,7 +7342,7 @@ typedef int MaryEventIconId;
  * 保存 BeginHoldingActorGraphic 安装的角色图形 ID。GetPlayerHeldItemKind 在
  * 未手持对象时返回独立的 -1 哨兵。MFoMT-US/JP 的对应原生 handler 保持相同
  * 六种对象值及同一哨兵。 */
-typedef enum MaryHeldItemKind
+typedef enum HeldItemKind
 {
     HELD_ITEM_KIND_NONE = -1,
     HELD_ITEM_KIND_FOOD = 0,
@@ -7351,7 +7351,7 @@ typedef enum MaryHeldItemKind
     HELD_ITEM_KIND_CHICKEN = 3,
     HELD_ITEM_KIND_BASKET = 4,
     HELD_ITEM_KIND_ACTOR_GRAPHIC = 5,
-} MaryHeldItemKind;
+} HeldItemKind;
 
 /* Complete interaction-category domain built by each Harvest Sprite dialogue
  * script after inspecting the object held by the player. Values 1 through 5
@@ -7370,7 +7370,7 @@ typedef enum MaryHeldItemKind
  * 化妆品和香水；值 12 表示茶会邀请函，并进入独立的季节、地点、时间及七名
  * 小矮人是否全部在场的检查流程。FoMT 与 MFoMT 的七个小矮人脚本共用同一
  * 物理取值域，但每名小矮人划入各偏好档的具体物品不同。 */
-typedef enum MaryHarvestSpriteInteractionCategory
+typedef enum HarvestSpriteInteractionCategory
 {
     HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT = 1,
     HARVEST_SPRITE_INTERACTION_LIKED_GIFT = 2,
@@ -7384,7 +7384,7 @@ typedef enum MaryHarvestSpriteInteractionCategory
     HARVEST_SPRITE_INTERACTION_COSMETIC = 10,
     HARVEST_SPRITE_INTERACTION_PERFUME = 11,
     HARVEST_SPRITE_INTERACTION_TEA_PARTY_INVITATION = 12,
-} MaryHarvestSpriteInteractionCategory;
+} HarvestSpriteInteractionCategory;
 
 /* Complete held-item interaction category used by the ordinary NPC dialogue
  * and gift-response scripts. Each script constructs this value from the
@@ -7414,7 +7414,7 @@ typedef enum MaryHarvestSpriteInteractionCategory
  * 照片或 Ellen 织袜事件所需的毛线），因此有意保留通用名称；类别 14 只由春季
  * 或冬季感恩节礼物交换路径设置。FoMT 与 MFoMT 共用该物理域，但具体物品归类
  * 仍由各脚本及目标版本独立决定。 */
-typedef enum MaryNpcHeldItemInteractionCategory
+typedef enum NpcHeldItemInteractionCategory
 {
     NPC_INTERACTION_SPECIAL_FAVORITE_GIFT = 0,
     NPC_INTERACTION_FAVORITE_GIFT = 1,
@@ -7431,10 +7431,10 @@ typedef enum MaryNpcHeldItemInteractionCategory
     NPC_INTERACTION_UNUSED_12 = 12,
     NPC_INTERACTION_CHARACTER_EVENT_ITEM = 13,
     NPC_INTERACTION_THANKSGIVING_GIFT = 14,
-} MaryNpcHeldItemInteractionCategory;
+} NpcHeldItemInteractionCategory;
 
 /* Complete shipping-product ID table. This domain is distinct from
- * MaryItemFoodId and MaryItemArticleId: it indexes the ShippingBin statistics array.
+ * ItemFoodId and ItemArticleId: it indexes the ShippingBin statistics array.
  * FoMT data/item/product.def defines 103 contiguous entries, and all four ROM
  * handlers index matching 0x00-0x66 arrays directly. The complete packed
  * product records were checked at ROM
@@ -7444,14 +7444,14 @@ typedef enum MaryNpcHeldItemInteractionCategory
  * product semantics independently verified from each ROM rather than relying
  * on labels from an unverified external source tree.
  *
- * 完整的出货产品 ID 表。该编号域不同于 MaryItemFoodId 和 MaryItemArticleId，它直接
+ * 完整的出货产品 ID 表。该编号域不同于 ItemFoodId 和 ItemArticleId，它直接
  * 索引 ShippingBin 的统计数组。FoMT 的 data/item/product.def 定义了 103 个
  * 连续项目；四个 ROM 的处理函数也直接索引相应的 0x00-0x66 数组。完整压缩
  * 产品记录已在 FoMT-US 0x0F0348、FoMT-JP
  * 0x0EFBAC、MFoMT-US 0x0F8B40、MFoMT-JP 0x0F8B1C 处逐项核对；所有类型/物品
  * 配对一致，只有 FoMT-JP 调整了产品槽 0x3D 与 0x3F 的价格。因此符号以四个 ROM
  * 分别验证的物理产品语义为准，不依赖尚未确认身份的外部源码树标签。 */
-typedef enum MaryProductId
+typedef enum ProductId
 {
     PRODUCT_TURNIP = 0x00,
     PRODUCT_POTATO = 0x01,
@@ -7557,13 +7557,13 @@ typedef enum MaryProductId
     PRODUCT_AGATE = 0x65,
     PRODUCT_AMETHYST = 0x66,
     PRODUCT_NONE = 0x67,
-} MaryProductId;
+} ProductId;
 
 /* Number of physical product records, excluding the sentinel. 不含哨兵的产品记录数。 */
-typedef enum MaryProductCount
+typedef enum ProductCount
 {
     NUM_PRODUCTS = 0x67,
-} MaryProductCount;
+} ProductCount;
 
 /* Complete physical food-ID table. ITEM_FOOD_NOT_PRESENT is the separate -1 value
  * returned by the held-food VM wrapper when the current object is absent or
@@ -7580,7 +7580,7 @@ typedef enum MaryProductCount
  * 其中明确的 0x00-0xAA 顺序也与 MFoMT 脚本调用及 US/JP ROM 物品表一致。同一
  * 物理食品若在 FoMT-US 与 MFoMT-US 使用了不同官方英文译名，符号以 OR 同时
  * 保留两种名称，不再静默偏向其中一作的措辞。 */
-typedef enum MaryItemFoodId
+typedef enum ItemFoodId
 {
     ITEM_FOOD_NOT_PRESENT = -1,
     ITEM_FOOD_TURNIP = 0x00,
@@ -7755,7 +7755,7 @@ typedef enum MaryItemFoodId
     ITEM_FOOD_CANDIED_POTATO = 0xA9,
     ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE = 0xAA,
     ITEM_FOOD_NONE = 0xAB,
-} MaryItemFoodId;
+} ItemFoodId;
 
 /* FoMT-US and MFoMT-US display 0x86 and 0x89 with the same official localized
  * name, "Fried Noodles", and even reuse the same name/description pointers.
@@ -7776,7 +7776,7 @@ typedef enum MaryItemFoodId
  * 杂货店常备商品数量购买界面使用的有序 ID。四个目标版本的脚本调用及商品
  * 对话共同确认了相同顺序。
  */
-typedef enum MarySupermarketItemId
+typedef enum SupermarketItemId
 {
     SUPERMARKET_ITEM_RICE_BALL = 0,
     SUPERMARKET_ITEM_BREAD = 1,
@@ -7785,7 +7785,7 @@ typedef enum MarySupermarketItemId
     SUPERMARKET_ITEM_CURRY_POWDER = 4,
     SUPERMARKET_ITEM_DUMPLING_POWDER = 5,
     SUPERMARKET_ITEM_CHOCOLATE = 6,
-} MarySupermarketItemId;
+} SupermarketItemId;
 
 /*
  * Name-entry target kinds shared by all four targets. MFoMT-JP independently
@@ -7797,7 +7797,7 @@ typedef enum MarySupermarketItemId
  * 牛、2 命名新生羊、3 命名新生鸡、4 命名孩子；其原始槽 0x0A6 的 native
  * callable 也进入与另外三版相同的命名任务。
  */
-typedef enum MaryNameEntryKind
+typedef enum NameEntryKind
 {
     NAME_ENTRY_HORSE = 0,
     NAME_ENTRY_COW = 1,
@@ -7805,7 +7805,7 @@ typedef enum MaryNameEntryKind
     NAME_ENTRY_CHICKEN = 3,
     NAME_ENTRY_CHILD = 4,
     NAME_ENTRY_SPOUSE_NICKNAME = 5,
-} MaryNameEntryKind;
+} NameEntryKind;
 
 /* The original games have exactly one horse-name target, one child-name
  * target, and one custom spouse-nickname target. All four vanilla script sets
@@ -7816,10 +7816,10 @@ typedef enum MaryNameEntryKind
  * 原版游戏的马名、孩子名及自定义配偶昵称都各自只有一个目标，四套原版脚本在
  * 这三种模式下均选择槽 0。该符号只描述已证实的原版单目标槽，不表示原生代码会
  * 校验或拒绝人为注入的非零值。 */
-typedef enum MarySingletonNameEntrySlot
+typedef enum SingletonNameEntrySlot
 {
     NAME_ENTRY_SINGLETON_SLOT = 0,
-} MarySingletonNameEntrySlot;
+} SingletonNameEntrySlot;
 
 /* Article IDs 0x00-0x32 are shared by both game families. FoMT continues with
  * its romance keepsakes and fifteen albums through 0x5F. MFoMT instead uses
@@ -7838,7 +7838,7 @@ typedef enum MarySingletonNameEntrySlot
  * 发现该物理空值后向脚本返回的另一种 -1 结果。女孩版的专属尾表已经由 Won
  * 完整手持物品分支所选择的官方 US 物品文本确认，JP 脚本也使用完全相同的 case
  * 布局。 */
-typedef enum MaryItemArticleId
+typedef enum ItemArticleId
 {
     ITEM_ARTICLE_NOT_PRESENT = -1,
     ITEM_ARTICLE_FLOWER_MOON_DROP = 0x00,
@@ -7950,7 +7950,7 @@ typedef enum MaryItemArticleId
         ITEM_ARTICLE_LOTTERY = 0x5D,
         ITEM_ARTICLE_FRISBEE = 0x5E,
         ITEM_ARTICLE_NONE = 0x5F,
-} MaryItemArticleId;
+} ItemArticleId;
 
 /* Map IDs use the engine's 10-bit map field. Spring Mine floors occupy
  * 0x0034-0x0133 and Lake Mine floors occupy 0x0134-0x0233; within either
@@ -7976,11 +7976,11 @@ typedef enum MaryItemArticleId
  *
  * 程序化矿层生成器使用的矿场类别。四个目标版本共用这些值，用于选择对应的
  * 256 层地图范围及物品规则；配套的 floor_index 参数从 0 开始。 */
-typedef enum MaryMineKind
+typedef enum MineKind
 {
     MINE_SPRING = 0,
     MINE_LAKE = 1,
-} MaryMineKind;
+} MineKind;
 
 /* Horse creation presets are shared by all four targets. The native callable
  * converts these stage values to age in days by multiplying by 120.
@@ -7988,11 +7988,11 @@ typedef enum MaryMineKind
  * 四个目标版本共用的建马年龄预设。原生 callable 会把阶段值乘以 120，换算
  * 为年龄天数。
  */
-typedef enum MaryAnimalHorseAgeStage
+typedef enum AnimalHorseAgeStage
 {
     ANIMAL_HORSE_AGE_STAGE_FOAL = 0,
     ANIMAL_HORSE_AGE_STAGE_ADULT = 1,
-} MaryAnimalHorseAgeStage;
+} AnimalHorseAgeStage;
 
 /* Complete fishing-record slot order. The FoMT-US save/RAM record published
  * for the original GBA release is a contiguous 59-entry array beginning with
@@ -8013,7 +8013,7 @@ typedef enum MaryAnimalHorseAgeStage
  * 都显示 `Silver Carp`。槽 22 实为银鲫（ギンブナ，silver crucian carp），
  * 槽 37 为鲢鱼（ハクレン，silver carp）。标识符采用英文鱼名，不附数字后缀。
  */
-typedef enum MaryFishingRecordId
+typedef enum FishingRecordId
 {
     FISHING_RECORD_PIRATE_FORTUNE = 0,
     FISHING_RECORD_FOSSIL_OF_FISH = 1,
@@ -8075,7 +8075,7 @@ typedef enum MaryFishingRecordId
     FISHING_RECORD_COELACANTH = 57,
     FISHING_RECORD_SQUID = 58,
     FISHING_RECORD_COUNT = 59,
-} MaryFishingRecordId;
+} FishingRecordId;
 
 /* Complete physical map selector domains for the four targets. FoMT uses
  * 0x0000-0x0233 followed by the 0x0234 no-map sentinel. MFoMT inserts six
@@ -8096,7 +8096,7 @@ typedef enum MaryFishingRecordId
  * 槽 5 是主角走向电话并致电地产商的场景。由于四张蒙太奇各自描绘的具体地点仍
  * 未确认，它们继续使用有序后缀而不猜测地点。有正式英文地点名的项目使用官方
  * 英文名，矿洞地图则在每个目标中保持真实楼层编号。 */
-typedef enum MaryMapId
+typedef enum MapId
 {
     MAP_MOTHERS_HILL_MIDDLE = 0x0000,
     MAP_MINERAL_BEACH = 0x0001,
@@ -8663,7 +8663,7 @@ typedef enum MaryMapId
     MAP_LAKE_MINE_FLOOR_254 = 0x0232,
     MAP_LAKE_MINE_FLOOR_255 = 0x0233,
         MAP_NONE = 0x0234,
-} MaryMapId;
+} MapId;
 
 /* Tool IDs are kept in physical numeric order and currently treated as one
  * shared table across all four targets. ITEM_TOOL_NOT_PRESENT is the script-facing
@@ -8678,7 +8678,7 @@ typedef enum MaryMapId
  * 与物理表成员 ITEM_TOOL_NONE 不同。源码表、
  * FoMT-US/FoMT-JP 金手指资料以及 MFoMT-JP 解除诅咒流程分别为该布局提供了
  * 证据；后续若证实某目标存在差异，只对相应成员缩小定义范围。 */
-typedef enum MaryItemToolId
+typedef enum ItemToolId
 {
     ITEM_TOOL_NOT_PRESENT = -1,
     ITEM_TOOL_SICKLE_IRON = 0x00,
@@ -8763,27 +8763,27 @@ typedef enum MaryItemToolId
     ITEM_TOOL_GEM_KAPPA = 0x4F,
     ITEM_TOOL_GEM_TRUTH = 0x50,
     ITEM_TOOL_NONE = 0x51,
-} MaryItemToolId;
+} ItemToolId;
 
-mary_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, MaryFestivalHorseRaceResult);
-mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, MaryFestivalHorseRaceResult);
+mary_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
+mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
 mary_var_type(VAR_SEASON, Season);
-mary_var_type(VAR_DAY, MaryDayOfMonth);
-mary_var_type(VAR_DAY_OF_WEEK, MaryDayOfWeek);
-mary_var_type(VAR_PLAYER_BIRTHDAY_DAY, MaryDayOfMonth);
-mary_var_type(VAR_CHILD_BIRTHDAY_DAY, MaryDayOfMonth);
-mary_var_type(VAR_WEDDING_DAY, MaryDayOfMonth);
-mary_var_type(VAR_WEATHER_TODAY, MaryWeather);
-mary_var_type(VAR_WEATHER_TOMORROW, MaryWeather);
-mary_var_type(VAR_DAYS_SINCE_PREGNANCY_EVENT, MaryPregnancyDays);
-mary_var_type(VAR_CHILD_AGE_DAYS, MaryChildAgeDays);
-mary_var_type(VAR_CHILD_CAN_WALK, MaryChildWalkingState);
-mary_var_type(VAR_DOG_GROWTH_STAGE, MaryAnimalPetGrowthStage);
-mary_var_type(VAR_HORSE_GROWTH_STAGE, MaryAnimalPetGrowthStage);
-mary_var_type(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX, MaryFestivalMoonViewingPartner);
-mary_var_type(VAR_FIREWORKS_FESTIVAL_PARTNER, MaryFestivalFireworksPartner);
-mary_var_type(VAR_THOMAS_STOCKING_GIFT_SELECTION, MaryThomasStockingGift);
-mary_var_type(VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE, MaryZackEmptyShippingBinAdvice);
+mary_var_type(VAR_DAY, DayOfMonth);
+mary_var_type(VAR_DAY_OF_WEEK, DayOfWeek);
+mary_var_type(VAR_PLAYER_BIRTHDAY_DAY, DayOfMonth);
+mary_var_type(VAR_CHILD_BIRTHDAY_DAY, DayOfMonth);
+mary_var_type(VAR_WEDDING_DAY, DayOfMonth);
+mary_var_type(VAR_WEATHER_TODAY, Weather);
+mary_var_type(VAR_WEATHER_TOMORROW, Weather);
+mary_var_type(VAR_DAYS_SINCE_PREGNANCY_EVENT, PregnancyDays);
+mary_var_type(VAR_CHILD_AGE_DAYS, ChildAgeDays);
+mary_var_type(VAR_CHILD_CAN_WALK, ChildWalkingState);
+mary_var_type(VAR_DOG_GROWTH_STAGE, AnimalPetGrowthStage);
+mary_var_type(VAR_HORSE_GROWTH_STAGE, AnimalPetGrowthStage);
+mary_var_type(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX, FestivalMoonViewingPartner);
+mary_var_type(VAR_FIREWORKS_FESTIVAL_PARTNER, FestivalFireworksPartner);
+mary_var_type(VAR_THOMAS_STOCKING_GIFT_SELECTION, ThomasStockingGift);
+mary_var_type(VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE, ZackEmptyShippingBinAdvice);
 
 /* Proven two-state fields shared by all four targets. Each field is only
  * written or tested as 0/1, and its native/script lifecycle identifies those
@@ -8791,63 +8791,63 @@ mary_var_type(VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE, MaryZackEmptyShippingBin
  *
  * 四个目标版本共用且已经确认的二态字段。每个字段都只以 0/1 读写，并且其
  * 原生或脚本生命周期可确认二者表示假/真，而不是有序计数。 */
-mary_var_type(VAR_ANNA_COOKING_LESSONS_ACCEPTED, MaryBool);
-mary_var_type(VAR_CHURCH_CONFESSION_USED_TODAY, MaryBool);
-mary_var_type(VAR_ENTERED_FARMHOUSE_TODAY, MaryBool);
-mary_var_type(VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_FIFTY_YEARS_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_MYTHIC_TOOL_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ONE_MILLION_STEPS_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_TEN_THOUSAND_FISH_CAUGHT_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_PLAYER_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_CHILD_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_TAKAKURA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_ROMANA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_LUMINA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_SEBASTIAN_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_WALLY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_CHRIS_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_HUGH_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_GRANT_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_SAMANTHA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_KATE_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_GALEN_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_NINA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_DARYL_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_GUSTAFA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_CODY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_KASSEY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_PATRICK_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_MURREY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_TIM_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_LOU_OR_RUBY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_NAMI_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_ROCK_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_GRIFFIN_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_MUFFY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_CARTER_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_FLORA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_VESTA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_MARLIN_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_CELIA_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_HARDY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_VAN_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_MOOKY_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_NAK_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_NIC_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GAMECUBE_LINK_AWL_FLAK_PROFILE_LEVEL, MaryAwlProfileLevel);
-mary_var_type(VAR_GOLDEN_LUMBER_WAS_ON_FARM_AT_DAY_START, MaryBool);
-mary_var_type(VAR_GOTZ_WORK_SUSPENDED, MaryBool);
-mary_var_type(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED, MaryBool);
+mary_var_type(VAR_ANNA_COOKING_LESSONS_ACCEPTED, Bool);
+mary_var_type(VAR_CHURCH_CONFESSION_USED_TODAY, Bool);
+mary_var_type(VAR_ENTERED_FARMHOUSE_TODAY, Bool);
+mary_var_type(VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_FIFTY_YEARS_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_MYTHIC_TOOL_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ONE_MILLION_STEPS_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_TEN_THOUSAND_FISH_CAUGHT_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_PLAYER_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_CHILD_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_TAKAKURA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_ROMANA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_LUMINA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_SEBASTIAN_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_WALLY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_CHRIS_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_HUGH_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_GRANT_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_SAMANTHA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_KATE_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_GALEN_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_NINA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_DARYL_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_GUSTAFA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_CODY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_KASSEY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_PATRICK_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_MURREY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_TIM_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_LOU_OR_RUBY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_NAMI_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_ROCK_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_GRIFFIN_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_MUFFY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_CARTER_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_FLORA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_VESTA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_MARLIN_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_CELIA_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_HARDY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_VAN_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_MOOKY_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_NAK_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_NIC_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GAMECUBE_LINK_AWL_FLAK_PROFILE_LEVEL, AwlProfileLevel);
+mary_var_type(VAR_GOLDEN_LUMBER_WAS_ON_FARM_AT_DAY_START, Bool);
+mary_var_type(VAR_GOTZ_WORK_SUSPENDED, Bool);
+mary_var_type(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED, Bool);
 /* FoMT native accessors store slot 275 as bit 7 of farm-save byte +0x217C and
  * slot 276 as the adjacent two-bit scalar field at +0x217D. Ellen's
  * gift script requires 275 to be clear before yarn may route to the
@@ -8871,7 +8871,7 @@ mary_var_type(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED, MaryBool);
  * 证明其生产者或更广泛的事件归属。
  * 原版脚本不写入槽 276，也不能说明各数值的含义，因此两位宽度不能作为事件
  * 生命周期的证据。槽 276 继续保留物理名称，且不绑定 Mary-C 值类型。 */
-mary_var_type(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED, MaryBool);
+mary_var_type(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED, Bool);
 /* FoMT slot 343 is exactly save byte 0x218E bit 5 in both regional ROMs.
  * Its getter extracts one bit and its setter masks the input with 1 while
  * preserving every other bit. The only non-accessor native user of the same
@@ -8883,7 +8883,7 @@ mary_var_type(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED, MaryBool);
  * getter 只提取一位，setter 将输入与 1 相与并保留其余全部位。同一字节唯一的
  * 非通用原生访问读取的是 bits 3-4，原版脚本也没有揭示 bit 5 的归属。因此其
  * 取值域可确定为布尔，但语义名称仍必须保持未知。 */
-mary_var_type(VAR_UNKNOWN_016, MaryBool);
+mary_var_type(VAR_UNKNOWN_016, Bool);
 /* Slot 423 is written only by the FoMT daily-reset script, which clears it
  * between the Harvest Festival session field and the Moon Viewing event
  * field. No script-side producer or consumer identifies its ownership. The
@@ -8893,464 +8893,464 @@ mary_var_type(VAR_UNKNOWN_016, MaryBool);
  * 槽 423 只由 FoMT 每日重置脚本清零；其物理位置位于收获祭会话字段与赏月事件
  * 字段之间，但尚未找到能说明归属的脚本生产者或消费者。清零操作足以证明布尔
  * 表示，却不能仅凭相邻位置命名为收获祭状态，因此只使用跨游戏对应的逻辑未知名。 */
-mary_var_type(VAR_UNKNOWN_022, MaryBool);
-mary_var_type(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, MaryBool);
-mary_var_type(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, MaryBool);
-mary_var_type(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, MaryBool);
-mary_var_type(VAR_ANN_CLIFF_WEDDING_ATTENDANCE_DEFERRED, MaryBool);
-mary_var_type(VAR_ANN_CLIFF_WEDDING_MISSED, MaryBool);
-mary_var_type(VAR_BEEHIVE_HONEY_AVAILABLE, MaryBool);
-mary_var_type(VAR_COOKING_FESTIVAL_PLAYER_ENTERED, MaryBool);
-mary_var_type(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, MaryBool);
-mary_var_type(VAR_ELLI_DOCTOR_WEDDING_ATTENDANCE_DEFERRED, MaryBool);
-mary_var_type(VAR_ELLI_DOCTOR_WEDDING_MISSED, MaryBool);
-mary_var_type(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_BARLEY_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_CARTER_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_ELLEN_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_GOTZ_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_JEFF_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_RICK_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_THOMAS_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_VAN_ALBUM_UNLOCK_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_VAN_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_VAN_INTRODUCTION_AVAILABLE, MaryBool);
-mary_var_type(VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY, MaryBool);
-mary_var_type(VAR_HAS_CARPET, MaryBool);
-mary_var_type(VAR_HAS_CLOCK, MaryBool);
-mary_var_type(VAR_HAS_HORSE, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_FRYING_PAN, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_KNIFE, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_MIXER, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_OVEN, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_POT, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_ROLLING_PIN, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_SEASONING_SET, MaryBool);
-mary_var_type(VAR_HAS_KITCHEN_WHISK, MaryBool);
-mary_var_type(VAR_HAS_LARGE_BED, MaryBool);
-mary_var_type(VAR_HAS_MIRROR, MaryBool);
-mary_var_type(VAR_HAS_MOUNTAIN_COTTAGE, MaryBool);
-mary_var_type(VAR_HAS_MYSTIC_BERRY, MaryBool);
-mary_var_type(VAR_HAS_RECORD_PLAYER, MaryBool);
-mary_var_type(VAR_HAS_REFRIGERATOR, MaryBool);
-mary_var_type(VAR_HAS_SEASIDE_COTTAGE, MaryBool);
-mary_var_type(VAR_HAS_SHELF, MaryBool);
-mary_var_type(VAR_HAS_STOCKING, MaryBool);
-mary_var_type(VAR_HAS_TOWN_COTTAGE, MaryBool);
-mary_var_type(VAR_HAS_VASE, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_BOOKSHELF_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_CALENDAR_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_DOG_HOUSE_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_HARVEST_GODDESS_MATH_QUIZ_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED, MaryBool);
-mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED, MaryBool);
-mary_var_type(VAR_KAPPA_CUCUMBER_OFFERING_MADE_TODAY, MaryBool);
-mary_var_type(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, MaryBool);
-mary_var_type(VAR_MARY_GRAY_WEDDING_ATTENDANCE_DEFERRED, MaryBool);
-mary_var_type(VAR_MARY_GRAY_WEDDING_MISSED, MaryBool);
-mary_var_type(VAR_NEW_YEAR_SUNRISE_SCENE_WRITE_MARKER, MaryBool);
-mary_var_type(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, MaryBool);
-mary_var_type(VAR_POPURI_KAI_WEDDING_ATTENDANCE_DEFERRED, MaryBool);
-mary_var_type(VAR_POPURI_KAI_WEDDING_MISSED, MaryBool);
-mary_var_type(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, MaryBool);
-mary_var_type(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE, MaryBool);
-mary_var_type(VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED, MaryBool);
-mary_var_type(VAR_RICK_KAREN_WEDDING_MISSED, MaryBool);
-mary_var_type(VAR_STARRY_NIGHT_ANN_INVITATION_HANDLED, MaryBool);
-mary_var_type(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED, MaryBool);
-mary_var_type(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED, MaryBool);
-mary_var_type(VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED, MaryBool);
-mary_var_type(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED, MaryBool);
-mary_var_type(VAR_TOLD_BASIL_ABOUT_GRAPE_HARVEST_JOB, MaryBool);
-mary_var_type(VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB, MaryBool);
-mary_var_type(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB, MaryBool);
-mary_var_type(VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB, MaryBool);
-mary_var_type(VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB, MaryBool);
+mary_var_type(VAR_UNKNOWN_022, Bool);
+mary_var_type(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, Bool);
+mary_var_type(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, Bool);
+mary_var_type(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, Bool);
+mary_var_type(VAR_ANN_CLIFF_WEDDING_ATTENDANCE_DEFERRED, Bool);
+mary_var_type(VAR_ANN_CLIFF_WEDDING_MISSED, Bool);
+mary_var_type(VAR_BEEHIVE_HONEY_AVAILABLE, Bool);
+mary_var_type(VAR_COOKING_FESTIVAL_PLAYER_ENTERED, Bool);
+mary_var_type(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, Bool);
+mary_var_type(VAR_ELLI_DOCTOR_WEDDING_ATTENDANCE_DEFERRED, Bool);
+mary_var_type(VAR_ELLI_DOCTOR_WEDDING_MISSED, Bool);
+mary_var_type(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_BARLEY_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_CARTER_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_ELLEN_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_GOTZ_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_JEFF_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_RICK_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_THOMAS_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_VAN_ALBUM_UNLOCK_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_VAN_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_VAN_INTRODUCTION_AVAILABLE, Bool);
+mary_var_type(VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY, Bool);
+mary_var_type(VAR_HAS_CARPET, Bool);
+mary_var_type(VAR_HAS_CLOCK, Bool);
+mary_var_type(VAR_HAS_HORSE, Bool);
+mary_var_type(VAR_HAS_KITCHEN, Bool);
+mary_var_type(VAR_HAS_KITCHEN_FRYING_PAN, Bool);
+mary_var_type(VAR_HAS_KITCHEN_KNIFE, Bool);
+mary_var_type(VAR_HAS_KITCHEN_MIXER, Bool);
+mary_var_type(VAR_HAS_KITCHEN_OVEN, Bool);
+mary_var_type(VAR_HAS_KITCHEN_POT, Bool);
+mary_var_type(VAR_HAS_KITCHEN_ROLLING_PIN, Bool);
+mary_var_type(VAR_HAS_KITCHEN_SEASONING_SET, Bool);
+mary_var_type(VAR_HAS_KITCHEN_WHISK, Bool);
+mary_var_type(VAR_HAS_LARGE_BED, Bool);
+mary_var_type(VAR_HAS_MIRROR, Bool);
+mary_var_type(VAR_HAS_MOUNTAIN_COTTAGE, Bool);
+mary_var_type(VAR_HAS_MYSTIC_BERRY, Bool);
+mary_var_type(VAR_HAS_RECORD_PLAYER, Bool);
+mary_var_type(VAR_HAS_REFRIGERATOR, Bool);
+mary_var_type(VAR_HAS_SEASIDE_COTTAGE, Bool);
+mary_var_type(VAR_HAS_SHELF, Bool);
+mary_var_type(VAR_HAS_STOCKING, Bool);
+mary_var_type(VAR_HAS_TOWN_COTTAGE, Bool);
+mary_var_type(VAR_HAS_VASE, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_BOOKSHELF_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_CALENDAR_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_DOG_HOUSE_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_HARVEST_GODDESS_MATH_QUIZ_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED, Bool);
+mary_var_type(VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED, Bool);
+mary_var_type(VAR_KAPPA_CUCUMBER_OFFERING_MADE_TODAY, Bool);
+mary_var_type(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, Bool);
+mary_var_type(VAR_MARY_GRAY_WEDDING_ATTENDANCE_DEFERRED, Bool);
+mary_var_type(VAR_MARY_GRAY_WEDDING_MISSED, Bool);
+mary_var_type(VAR_NEW_YEAR_SUNRISE_SCENE_WRITE_MARKER, Bool);
+mary_var_type(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, Bool);
+mary_var_type(VAR_POPURI_KAI_WEDDING_ATTENDANCE_DEFERRED, Bool);
+mary_var_type(VAR_POPURI_KAI_WEDDING_MISSED, Bool);
+mary_var_type(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, Bool);
+mary_var_type(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE, Bool);
+mary_var_type(VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED, Bool);
+mary_var_type(VAR_RICK_KAREN_WEDDING_MISSED, Bool);
+mary_var_type(VAR_STARRY_NIGHT_ANN_INVITATION_HANDLED, Bool);
+mary_var_type(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED, Bool);
+mary_var_type(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED, Bool);
+mary_var_type(VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED, Bool);
+mary_var_type(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED, Bool);
+mary_var_type(VAR_TOLD_BASIL_ABOUT_GRAPE_HARVEST_JOB, Bool);
+mary_var_type(VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB, Bool);
+mary_var_type(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB, Bool);
+mary_var_type(VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB, Bool);
+mary_var_type(VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB, Bool);
 
-mary_var_type(VAR_RECIPE_LEARNED_FROM_BARLEY, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_BASIL, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_CARTER, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_CHEF, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_DOCTOR, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_DOUG, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_ELLEN, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_GOTZ, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_HARRIS, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_KAI, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_LILLIA, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_MANNA, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_SAIBARA, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_SASHA, MaryBool);
-mary_var_type(VAR_RECIPE_LEARNED_FROM_ZACK, MaryBool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_BARLEY, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_BASIL, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_CARTER, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_CHEF, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_DOCTOR, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_DOUG, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_ELLEN, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_GOTZ, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_HARRIS, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_KAI, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_LILLIA, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_MANNA, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_SAIBARA, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_SASHA, Bool);
+mary_var_type(VAR_RECIPE_LEARNED_FROM_ZACK, Bool);
 
-mary_var_type(VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANNA_COOKING_LESSON_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_AND_CLIFF_SIBLING_COMPARISON_ARGUMENT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CLIFF_WEDDING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_BARLEY_AND_DOUG_DISCUSS_JOANNAS_PHONE_CALL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_BARLEY_FOAL_OFFER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_BASIL_LETTER_ADVICE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_CLIFF_COLLAPSES_IN_SNOW_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_COLLECT_POWER_BERRY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_DOUG_AND_DUKE_ARGUMENT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLEN_KNITS_STOCKING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLEN_WHITE_FLOWER_DISCOVERY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_STUDIES_MEDICINE_FOR_ELLENS_LEGS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_JEFF_BLOOD_TYPE_CORRECTION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAI_RETURNS_FOR_SUMMER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAI_RETURN_GREETING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_AND_DUKE_DRINKING_CONTEST_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_COMFORTS_LONELY_RICK_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MANNA_FLATTERS_JEFF_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_AND_GRAY_BOOK_AND_HEALTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_GRAY_WEDDING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_NEW_YEAR_SUNRISE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_PLAYER_SNEAKS_PAST_SLEEPING_CARTER_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_BRINGS_CUSTOMERS_TO_KAIS_BEACH_CAFE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_KAI_WEDDING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_KAREN_WEDDING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_SHOOTING_STAR_WISH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_STARRY_NIGHT_FARMHOUSE_SPOUSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_THOMAS_STOCKING_DELIVERY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_VAN_INTRODUCTION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WON_APPLE_CHALLENGE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WON_INTRODUCTION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WON_VASE_PURCHASE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE, MaryEventLifecycleState);
+mary_var_type(VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANNA_COOKING_LESSON_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_AND_CLIFF_SIBLING_COMPARISON_ARGUMENT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CLIFF_WEDDING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_BARLEY_AND_DOUG_DISCUSS_JOANNAS_PHONE_CALL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_BARLEY_FOAL_OFFER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_BASIL_LETTER_ADVICE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_CLIFF_COLLAPSES_IN_SNOW_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_COLLECT_POWER_BERRY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_DOUG_AND_DUKE_ARGUMENT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLEN_KNITS_STOCKING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLEN_WHITE_FLOWER_DISCOVERY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_STUDIES_MEDICINE_FOR_ELLENS_LEGS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_JEFF_BLOOD_TYPE_CORRECTION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAI_RETURNS_FOR_SUMMER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAI_RETURN_GREETING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_AND_DUKE_DRINKING_CONTEST_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_COMFORTS_LONELY_RICK_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MANNA_FLATTERS_JEFF_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_AND_GRAY_BOOK_AND_HEALTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_GRAY_WEDDING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_NEW_YEAR_SUNRISE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_PLAYER_SNEAKS_PAST_SLEEPING_CARTER_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_BRINGS_CUSTOMERS_TO_KAIS_BEACH_CAFE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_KAI_WEDDING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_KAREN_WEDDING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_SHOOTING_STAR_WISH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_STARRY_NIGHT_FARMHOUSE_SPOUSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_THOMAS_STOCKING_DELIVERY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_VAN_INTRODUCTION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WON_APPLE_CHALLENGE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WON_INTRODUCTION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WON_VASE_PURCHASE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE, EventLifecycleState);
 mary_var_type(VAR_PLAYER_BIRTHDAY_SEASON, Season);
 mary_var_type(VAR_CHILD_BIRTHDAY_SEASON, Season);
 mary_var_type(VAR_WEDDING_SEASON, Season);
-mary_var_type(VAR_STOCKING_ARTICLE_ID, MaryItemArticleId);
-mary_var_type(VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID, MaryItemFoodId);
-mary_var_type(VAR_KAPPA_JEWEL_EXCHANGE_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE, MaryHiddenMarriageCandidatePreference);
-mary_var_type(VAR_HAS_BATHROOM, MaryBool);
-mary_var_type(VAR_CLIFF_WINERY_EMPLOYMENT_STATUS, MaryCliffWineryEmploymentStatus);
-mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, MaryThomasRandomItemRequestItem);
-mary_var_type(VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE, MaryGoldenLumberAngerDialoguePhase);
-mary_var_type(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, MaryFestivalStarryNightHost);
-mary_var_type(VAR_CHICKEN_FESTIVAL_RESULT, MaryFestivalContestResult);
-mary_var_type(VAR_FRISBEE_TOURNAMENT_RESULT, MaryFestivalContestResult);
-mary_var_type(VAR_SHEEP_FESTIVAL_RESULT, MaryFestivalContestResult);
-mary_var_type(VAR_HARVEST_FESTIVAL_SESSION_PHASE, MaryFestivalHarvestSessionPhase);
-mary_var_type(VAR_COOKING_FESTIVAL_PLAYER_DISH_RATING, MaryFestivalCookingDishRating);
-mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE, MaryThomasRandomItemRequestChoice);
-mary_var_type(VAR_BASIL_LETTER_ADVICE_CHOICE, MaryBasilLetterAdviceChoice);
-mary_var_type(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE, MaryDougDukeArgumentChoice);
-mary_var_type(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE, MaryHarrisAjaLetterAdviceChoice);
-mary_var_type(VAR_FARMHOUSE_UPGRADE_LEVEL, MaryFarmhouseUpgradeLevel);
-mary_var_type(VAR_RUCKSACK_UPGRADE_LEVEL, MaryRucksackUpgradeLevel);
-mary_var_type(VAR_COOP_UPGRADE_LEVEL, MaryFarmBuildingUpgradeLevel);
-mary_var_type(VAR_BARN_UPGRADE_LEVEL, MaryFarmBuildingUpgradeLevel);
-mary_var_type(VAR_CHICKEN_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_COOKING_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_COOKING_FESTIVAL_COMPLETED, MaryFestivalActivityPhase);
-mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_FIREWORKS_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_HARVEST_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_MUSIC_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_SHEEP_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_JEWELS_OF_TRUTH_REWARD_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_3_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_3_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE, MaryEventLifecycleState);
+mary_var_type(VAR_STOCKING_ARTICLE_ID, ItemArticleId);
+mary_var_type(VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID, ItemFoodId);
+mary_var_type(VAR_KAPPA_JEWEL_EXCHANGE_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE, HiddenMarriageCandidatePreference);
+mary_var_type(VAR_HAS_BATHROOM, Bool);
+mary_var_type(VAR_CLIFF_WINERY_EMPLOYMENT_STATUS, CliffWineryEmploymentStatus);
+mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX, ThomasRandomItemRequestItem);
+mary_var_type(VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE, GoldenLumberAngerDialoguePhase);
+mary_var_type(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, FestivalStarryNightHost);
+mary_var_type(VAR_CHICKEN_FESTIVAL_RESULT, FestivalContestResult);
+mary_var_type(VAR_FRISBEE_TOURNAMENT_RESULT, FestivalContestResult);
+mary_var_type(VAR_SHEEP_FESTIVAL_RESULT, FestivalContestResult);
+mary_var_type(VAR_HARVEST_FESTIVAL_SESSION_PHASE, FestivalHarvestSessionPhase);
+mary_var_type(VAR_COOKING_FESTIVAL_PLAYER_DISH_RATING, FestivalCookingDishRating);
+mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE, ThomasRandomItemRequestChoice);
+mary_var_type(VAR_BASIL_LETTER_ADVICE_CHOICE, BasilLetterAdviceChoice);
+mary_var_type(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE, DougDukeArgumentChoice);
+mary_var_type(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE, HarrisAjaLetterAdviceChoice);
+mary_var_type(VAR_FARMHOUSE_UPGRADE_LEVEL, FarmhouseUpgradeLevel);
+mary_var_type(VAR_RUCKSACK_UPGRADE_LEVEL, RucksackUpgradeLevel);
+mary_var_type(VAR_COOP_UPGRADE_LEVEL, FarmBuildingUpgradeLevel);
+mary_var_type(VAR_BARN_UPGRADE_LEVEL, FarmBuildingUpgradeLevel);
+mary_var_type(VAR_CHICKEN_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_COOKING_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_COOKING_FESTIVAL_COMPLETED, FestivalActivityPhase);
+mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_FIREWORKS_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_HARVEST_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_MUSIC_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_SHEEP_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, EventLifecycleState);
+mary_var_type(VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE, EventLifecycleState);
+mary_var_type(VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE, EventLifecycleState);
+mary_var_type(VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE, EventLifecycleState);
+mary_var_type(VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE, EventLifecycleState);
+mary_var_type(VAR_JEWELS_OF_TRUTH_REWARD_STATE, EventLifecycleState);
+mary_var_type(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE, EventLifecycleState);
+mary_var_type(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_2_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_3_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, EventLifecycleState);
+mary_var_type(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EventLifecycleState);
+mary_var_type(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EventLifecycleState);
+mary_var_type(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_1_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_2_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_3_STATE, EventLifecycleState);
+mary_var_type(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE, EventLifecycleState);
+mary_var_type(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE, EventLifecycleState);
+mary_var_type(VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE, EventLifecycleState);
 
-mary_var_type(VAR_COOKING_FESTIVAL_DISH_CATEGORY, MaryFestivalCookingDishCategory);
-mary_var_type(VAR_COW_FESTIVAL_PLAYER_RESULT, MaryFestivalContestResult);
-mary_var_type(VAR_BEACH_DAY_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_COW_FESTIVAL_SESSION_STATE, MaryFestivalActivityPhase);
-mary_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, MaryFestivalActivityPhase);
-mary_var_type(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_ANNIVERSARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_BLACK_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_BLUE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CHILDBIRTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CHILD_FIRST_STEPS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_CHILD_INJURY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_NICKNAME_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_PREGNANCY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_PROPOSAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_PURPLE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_YELLOW_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_ANNIVERSARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_BLACK_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_BLUE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_CHILDBIRTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_CHILD_FIRST_STEPS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_CHILD_INJURY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_NICKNAME_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_PREGNANCY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_PROPOSAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_PURPLE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ELLI_YELLOW_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_CHILD_FIRST_STEPS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_CHILD_INJURY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_ANNIVERSARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_BLACK_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_BLUE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_CHILDBIRTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_CHILD_FIRST_STEPS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_CHILD_INJURY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_NICKNAME_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_PREGNANCY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_PROPOSAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_PURPLE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_KAREN_YELLOW_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_ANNIVERSARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_BLACK_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_BLUE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_CHILDBIRTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_CHILD_FIRST_STEPS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_CHILD_INJURY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_NICKNAME_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_PREGNANCY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_PROPOSAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_PURPLE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_MARY_YELLOW_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_ANNIVERSARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_BLACK_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_BLUE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_CHILDBIRTH_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_CHILD_FIRST_STEPS_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_CHILD_INJURY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_NICKNAME_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_PREGNANCY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_PROPOSAL_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_PURPLE_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_POPURI_YELLOW_HEART_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_STARRY_NIGHT_ANN_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_STARRY_NIGHT_ELLI_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_STARRY_NIGHT_KAREN_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_STARRY_NIGHT_MARY_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_STARRY_NIGHT_POPURI_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WINTER_THANKSGIVING_ANN_VISIT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WINTER_THANKSGIVING_KAREN_VISIT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE, MaryEventLifecycleState);
-mary_var_type(VAR_ANN_BLUE_HEART_EVENT_CHOICE, MaryAnnBlueHeartResponse);
-mary_var_type(VAR_ANN_PURPLE_HEART_EVENT_CHOICE, MaryAnnPurpleHeartResponse);
-mary_var_type(VAR_ANN_YELLOW_HEART_EVENT_CHOICE, MaryAnnYellowHeartResponse);
-mary_var_type(VAR_ELLI_BLUE_HEART_EVENT_CHOICE, MaryElliBlueHeartResponse);
-mary_var_type(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE, MaryKarenPurpleHeartResponse);
-mary_var_type(VAR_MARY_PURPLE_HEART_EVENT_CHOICE, MaryMaryPurpleHeartResponse);
-mary_var_type(VAR_POPURI_BLUE_HEART_EVENT_CHOICE, MaryPopuriBlueHeartResponse);
-mary_var_type(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE, MaryPopuriYellowHeartChoice);
-mary_var_type(VAR_HARVEST_GODDESS_MARRIAGE_BLESSING_RECEIVED, MaryBool);
-mary_var_type(VAR_SPOUSE_CONTINUES_FAMILY_WORK, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_LOU_OR_RUBY_DIALOGUE_PENDING, MaryBool);
-mary_var_type(VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE, MaryBool);
-mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN, MaryBool);
-mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, MaryBool);
-mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, MaryBool);
-mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, MaryBool);
-mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, MaryBool);
-mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ANN, MaryBool);
-mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, MaryBool);
-mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, MaryBool);
-mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, MaryBool);
-mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, MaryBool);
+mary_var_type(VAR_COOKING_FESTIVAL_DISH_CATEGORY, FestivalCookingDishCategory);
+mary_var_type(VAR_COW_FESTIVAL_PLAYER_RESULT, FestivalContestResult);
+mary_var_type(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_COW_FESTIVAL_SESSION_STATE, FestivalActivityPhase);
+mary_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FestivalActivityPhase);
+mary_var_type(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_ANNIVERSARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_BLACK_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_BLUE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CHILDBIRTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CHILD_FIRST_STEPS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_CHILD_INJURY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_NICKNAME_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_PREGNANCY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_PROPOSAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_PURPLE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_YELLOW_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_ANNIVERSARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_BLACK_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_BLUE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_CHILDBIRTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_CHILD_FIRST_STEPS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_CHILD_INJURY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_NICKNAME_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_PREGNANCY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_PROPOSAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_PURPLE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ELLI_YELLOW_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_CHILD_FIRST_STEPS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_CHILD_INJURY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_ANNIVERSARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_BLACK_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_BLUE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_CHILDBIRTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_CHILD_FIRST_STEPS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_CHILD_INJURY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_NICKNAME_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_PREGNANCY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_PROPOSAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_PURPLE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_KAREN_YELLOW_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_ANNIVERSARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_BLACK_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_BLUE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_CHILDBIRTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_CHILD_FIRST_STEPS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_CHILD_INJURY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_NICKNAME_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_PREGNANCY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_PROPOSAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_PURPLE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_MARY_YELLOW_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_ANNIVERSARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_BLACK_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_BLUE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_CHILDBIRTH_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_CHILD_FIRST_STEPS_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_CHILD_INJURY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_NICKNAME_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_PREGNANCY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_PROPOSAL_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_STARRY_NIGHT_ANN_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_STARRY_NIGHT_ELLI_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_STARRY_NIGHT_KAREN_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_STARRY_NIGHT_MARY_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_STARRY_NIGHT_POPURI_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WINTER_THANKSGIVING_ANN_VISIT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WINTER_THANKSGIVING_KAREN_VISIT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE, EventLifecycleState);
+mary_var_type(VAR_ANN_BLUE_HEART_EVENT_CHOICE, AnnBlueHeartResponse);
+mary_var_type(VAR_ANN_PURPLE_HEART_EVENT_CHOICE, AnnPurpleHeartResponse);
+mary_var_type(VAR_ANN_YELLOW_HEART_EVENT_CHOICE, AnnYellowHeartResponse);
+mary_var_type(VAR_ELLI_BLUE_HEART_EVENT_CHOICE, ElliBlueHeartResponse);
+mary_var_type(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE, KarenPurpleHeartResponse);
+mary_var_type(VAR_MARY_PURPLE_HEART_EVENT_CHOICE, MaryPurpleHeartResponse);
+mary_var_type(VAR_POPURI_BLUE_HEART_EVENT_CHOICE, PopuriBlueHeartResponse);
+mary_var_type(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE, PopuriYellowHeartChoice);
+mary_var_type(VAR_HARVEST_GODDESS_MARRIAGE_BLESSING_RECEIVED, Bool);
+mary_var_type(VAR_SPOUSE_CONTINUES_FAMILY_WORK, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_LOU_OR_RUBY_DIALOGUE_PENDING, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE, Bool);
+mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN, Bool);
+mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, Bool);
+mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, Bool);
+mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, Bool);
+mary_var_type(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, Bool);
+mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ANN, Bool);
+mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, Bool);
+mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, Bool);
+mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, Bool);
+mary_var_type(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, Bool);
 
 /* Unknown multi-bit slots intentionally have no mary_var_type binding. A
  * comparison with one lifecycle constant in the global event-exclusion guard
  * proves only that one tested numeric value, not that the slot implements the
- * complete MaryEventLifecycleState contract. Keeping raw numbers prevents a
+ * complete EventLifecycleState contract. Keeping raw numbers prevents a
  * plausible-looking but unproven state name from being emitted.
  *
  * 未知的多比特槽有意不绑定 mary_var_type。全局事件互斥条件中与某一个生命
  * 周期常量的比较，只能证明被比较的那个数值，不能证明该槽实现了完整的
- * MaryEventLifecycleState 契约。保留裸数字可避免反编译输出看似合理但未经
+ * EventLifecycleState 契约。保留裸数字可避免反编译输出看似合理但未经
  * 证实的状态名。 */
 
-mary_var_type(VAR_KAREN_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_POPURI_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_ANN_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_MARY_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_ELLI_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MaryMarriageState);
-mary_var_type(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MaryMarriageState);
+mary_var_type(VAR_KAREN_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_POPURI_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_ANN_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_MARY_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_ELLI_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MarriageState);
+mary_var_type(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MarriageState);
 
-mary_var_type(VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_SHELF_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_CARPET_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_LARGE_BED_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_POT_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_MIXER_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_WHISK_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_OVEN_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE, MaryTVShoppingDeliveryState);
-mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, MaryThomasRandomItemRequestDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_SHELF_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_CARPET_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_LARGE_BED_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_POT_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_MIXER_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_WHISK_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_OVEN_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE, TVShoppingDeliveryState);
+mary_var_type(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, ThomasRandomItemRequestDeliveryState);
 
-mary_var_type(VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_COW_FESTIVAL_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE, MaryFestivalInvitationState);
-mary_var_type(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, MaryFestivalEntrySelection);
-mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, MaryFestivalEntrySelection);
-mary_var_type(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED, MaryFestivalEntrySelection);
-mary_var_type(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED, MaryFestivalEntrySelection);
-mary_var_type(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED, MaryFestivalEntrySelection);
+mary_var_type(VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_COW_FESTIVAL_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE, FestivalInvitationState);
+mary_var_type(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, FestivalEntrySelection);
+mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED, FestivalEntrySelection);
+mary_var_type(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED, FestivalEntrySelection);
+mary_var_type(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED, FestivalEntrySelection);
+mary_var_type(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED, FestivalEntrySelection);
 
-mary_var_type(VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_WALKED_1000000_STEPS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_WALKED_10000000_STEPS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_WALKED_100000000_STEPS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_10000_ITEMS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_100000_ITEMS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_1000000_ITEMS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_10000000_ITEMS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_100000000_ITEMS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_1000000000_ITEMS_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_SHIPPED_EVERY_ITEM_KIND_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_10000_FISH_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_100000_FISH_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_1000000_FISH_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_10000000_FISH_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_100000000_FISH_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_1000000000_FISH_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B100_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B200_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_BOTTOM_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_COLLECTED_EVERY_SPRING_MINE_ITEM_STATE, MaryAchievementEventState);
-mary_var_type(VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE, MaryAchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_WALKED_1000000_STEPS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_WALKED_10000000_STEPS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_WALKED_100000000_STEPS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_10000_ITEMS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_100000_ITEMS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_1000000_ITEMS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_10000000_ITEMS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_100000000_ITEMS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_1000000000_ITEMS_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_SHIPPED_EVERY_ITEM_KIND_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_10000_FISH_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_100000_FISH_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_1000000_FISH_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_10000000_FISH_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_100000000_FISH_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_1000000000_FISH_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B100_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B200_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_BOTTOM_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_COLLECTED_EVERY_SPRING_MINE_ITEM_STATE, AchievementEventState);
+mary_var_type(VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE, AchievementEventState);
 
 /* GetAnimalGrowthStage has a species-dependent result domain. These metadata
  * declarations affect only decompiler symbol selection; they compile to no
@@ -9358,11 +9358,11 @@ mary_var_type(VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE, MaryAchievem
  *
  * GetAnimalGrowthStage 的返回域取决于动物类别。以下元数据只控制反编译时
  * 选择的符号类型，不生成任何字节码，也不改变 callable 的物理整数返回值。 */
-mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_HORSE, MaryAnimalPetGrowthStage);
-mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_COW, MaryAnimalCowGrowthStage);
-mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_SHEEP, MaryAnimalSheepGrowthStage);
-mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_CHICKEN, MaryAnimalChickenGrowthStage);
-mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, MaryAnimalPetGrowthStage);
+mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_HORSE, AnimalPetGrowthStage);
+mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_COW, AnimalCowGrowthStage);
+mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_SHEEP, AnimalSheepGrowthStage);
+mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_CHICKEN, AnimalChickenGrowthStage);
+mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, AnimalPetGrowthStage);
 
 /* GetPresentedItemId reads the player actor's captured presentation-ID cache.
  * The native producer writes that cache only for FOOD and ARTICLE; inside a
@@ -9374,8 +9374,8 @@ mary_callable_return_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, MaryAni
  * FOOD 与 ARTICLE 流程中写入该缓存；在已证实为这两类之一的分支中，其保存
  * 结果分别使用对应的完整 ID 域。其他提交类别故意保持整数：HeldItem 自身的
  * 存储布局不能证明这项独立缓存中也保存了相应 ID。 */
-mary_callable_return_type_when_callable(GetPresentedItemId, GetPresentedItemKind, HELD_ITEM_KIND_FOOD, MaryItemFoodId);
-mary_callable_return_type_when_callable(GetPresentedItemId, GetPresentedItemKind, HELD_ITEM_KIND_ARTICLE, MaryItemArticleId);
+mary_callable_return_type_when_callable(GetPresentedItemId, GetPresentedItemKind, HELD_ITEM_KIND_FOOD, ItemFoodId);
+mary_callable_return_type_when_callable(GetPresentedItemId, GetPresentedItemKind, HELD_ITEM_KIND_ARTICLE, ItemArticleId);
 
 /* OpenNameEntry's target index is interpreted by the selected naming mode.
  * Cow and sheep names address the shared barn-animal slots, chicken names
@@ -9386,12 +9386,12 @@ mary_callable_return_type_when_callable(GetPresentedItemId, GetPresentedItemKind
  * OpenNameEntry 的目标索引由所选命名模式决定。牛、羊名称使用共用的大动物
  * 槽位，鸡名称使用独立的鸡槽位；马、孩子与配偶模式选择其已证实的原版唯一
  * 目标。以下声明仅影响反编译器选择符号。 */
-mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_HORSE, 1, MarySingletonNameEntrySlot);
-mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_COW, 1, MaryAnimalSlotIndex);
-mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SHEEP, 1, MaryAnimalSlotIndex);
-mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_CHILD, 1, MarySingletonNameEntrySlot);
-mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 1, MarySingletonNameEntrySlot);
+mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_HORSE, 1, SingletonNameEntrySlot);
+mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_COW, 1, AnimalSlotIndex);
+mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SHEEP, 1, AnimalSlotIndex);
+mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_CHILD, 1, SingletonNameEntrySlot);
+mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 1, SingletonNameEntrySlot);
 
 /* The shared livestock handlers use a family-local index. Chicken records
  * occupy the eight-slot coop domain; cow and sheep records occupy the shared
@@ -9404,45 +9404,45 @@ mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 
  * 的十六槽畜舍域。静态声明以畜舍域作为保守默认值；当判别参数能够证明类别为
  * 鸡时，以下元数据恢复鸡槽位符号。祭典参赛选择器使用另一套
  * FESTIVAL_ANIMAL_* 判别顺序。 */
-mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(IsAnimalPregnant, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalHealthyPregnancyDays, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalAge, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(SetContestAnimal, 0, ANIMAL_KIND_CHICKEN, 1, MaryAnimalChickenSlotIndex);
-mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_HORSE, 2, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_DOG, 2, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(IsAnimalPregnant, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(IsAnimalPregnant, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalHealthyPregnancyDays, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalHealthyPregnancyDays, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalAge, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalAge, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalAffection, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_HORSE, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, 1, MaryAnimalIgnoredPetIndexArgument);
-mary_callable_return_type_when(GetContestAnimalIndex, 0, ANIMAL_KIND_CHICKEN, MaryAnimalChickenSlotIndex);
-mary_callable_return_type_when(SelectFestivalAnimal, 0, FESTIVAL_ANIMAL_CHICKEN, MaryAnimalChickenSlotIndex);
+mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(IsAnimalPregnant, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(GetAnimalHealthyPregnancyDays, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(GetAnimalAge, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(GetAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(SetContestAnimal, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(IsAnimalPregnant, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(IsAnimalPregnant, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalHealthyPregnancyDays, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalHealthyPregnancyDays, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalAge, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalAge, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalAffection, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_return_type_when(GetContestAnimalIndex, 0, ANIMAL_KIND_CHICKEN, AnimalChickenSlotIndex);
+mary_callable_return_type_when(SelectFestivalAnimal, 0, FESTIVAL_ANIMAL_CHICKEN, AnimalChickenSlotIndex);
 
 #if !defined(MARY_C)
 #undef mary_typed_identity

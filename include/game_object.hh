@@ -2,7 +2,6 @@
 #define GAME_OBJECT_HH
 
 #include "prelude.h"
-#include "fomt_constants.hh"
 #include "map_terrain.hh"
 #include "resource_archive.hh"
 
@@ -81,11 +80,11 @@ struct GameObjectBase
     virtual void RestoreAfterCookingMenu() = 0;
     virtual void PrepareRecipeMenuTransition() = 0;
     virtual void RestoreAfterRecipeMenu() = 0;
-    virtual void RefreshBarnFeedTrough(MaryBarnFeedTroughIndex trough) = 0;
-    virtual void RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough) = 0;
-    virtual MaryItemArticleId RemoveRecordPlayerAlbum() = 0;
-    virtual MaryItemArticleId SwapRecordPlayerAlbum(MaryItemArticleId article) = 0;
-    virtual void RefreshChickenCoopIncubator(MaryChickenCoopIncubatorIndex incubator) = 0;
+    virtual void RefreshBarnFeedTrough(i32 trough) = 0;
+    virtual void RefreshChickenFeedTrough(i32 trough) = 0;
+    virtual i32 RemoveRecordPlayerAlbum() = 0;
+    virtual i32 SwapRecordPlayerAlbum(i32 article) = 0;
+    virtual void RefreshChickenCoopIncubator(i32 incubator) = 0;
 };
 
 enum FarmPlotArticlePlacement
@@ -122,10 +121,10 @@ struct GameObject : GameObjectBase
     virtual void RedrawBlueFeatherShelfAfterPurchase() = 0;
     virtual void vfunc_104() = 0;
     virtual bool GrazeNearestMatureGrass(Vec2 const & position) = 0;
-    virtual void OpenDoor(MaryDoorIndex door_index) = 0;
-    virtual void CloseDoor(MaryDoorIndex door_index) = 0;
+    virtual void OpenDoor(i32 door_index) = 0;
+    virtual void CloseDoor(i32 door_index) = 0;
     virtual void vfunc_114() = 0;
-    virtual void SetTelevisionProgram(MaryTelevisionProgramId program) = 0;
+    virtual void SetTelevisionProgram(i32 program) = 0;
     virtual void EndTelevisionProgram() = 0;
     virtual bool CanLeaveFootprints(Location const & location) = 0;
     virtual void SuspendUpdates() = 0;
@@ -141,13 +140,12 @@ struct GameObject : GameObjectBase
 
     virtual u32 GetDefaultAudioSequence() = 0;
     virtual GameSceneSongPlayerPool & GetSongPlayerPool() = 0;
-    virtual void LightFireplaceAtLocation(MaryMapId map) = 0;
-    virtual void SetVaseArticleId(MaryItemArticleId article) = 0;
+    virtual void LightFireplaceAtLocation(i32 map) = 0;
+    virtual void SetVaseArticleId(i32 article) = 0;
     virtual u32 ShowItemLanding(Location const & location, RucksackItem const & item) = 0;
     virtual void ShipProduct(Product const & product) = 0;
-    virtual void CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
-        MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id) = 0;
-    virtual void RemoveEventIcon(MaryEventIconSlot slot) = 0;
+    virtual void CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, u16 icon_id) = 0;
+    virtual void RemoveEventIcon(i32 slot) = 0;
 
     /* +00 */ // vtable
 };

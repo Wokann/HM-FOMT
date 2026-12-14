@@ -3,7 +3,7 @@
 
 #include "prelude.h"
 
-#include "fomt_constants.hh"
+#include "constants/fishing.h"
 
 // Saved at GameStateSaveImage +0x2C80. The first eight record IDs are
 // non-fish catches; the completion and total-count queries start at ID 8.

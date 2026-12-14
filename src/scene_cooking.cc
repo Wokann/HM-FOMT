@@ -1,3 +1,5 @@
+#include "constants/food.h"
+#include "constants/songs.h"
 #include "rucksack.hh"
 #include "prelude.h"
 #include "scene_cooking.hh"

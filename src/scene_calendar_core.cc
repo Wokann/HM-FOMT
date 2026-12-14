@@ -1,3 +1,5 @@
+#include "constants/calendar.h"
+#include "constants/songs.h"
 #include <algorithm>
 #include <new>
 #include "npc_collection.hh"

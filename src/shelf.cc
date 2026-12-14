@@ -1,3 +1,4 @@
+#include "constants/articles.h"
 #include "furniture.hh"
 
 #include "utility/reverse_iterator.hh"

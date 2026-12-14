@@ -5,7 +5,8 @@
 #include "map_clock_status.hh"
 #include "time_of_day_types.hh"
 
-#include "fomt_constants.hh"
+#include "constants/calendar.h"
+#include "constants/weather.h"
 
 #include <string.h>
 

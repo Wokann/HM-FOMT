@@ -12,7 +12,7 @@
 #include "hardware_dma.hh"
 #include "hardware_sound.hh"
 #include "gbaio.h"
-#include "fomt_constants.hh"
+#include "constants/songs.h"
 #include "ui_text_window_border.hh"
 #include <string.h>
 

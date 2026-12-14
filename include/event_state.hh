@@ -2,7 +2,6 @@
 #define EVENT_STATE_HH
 
 #include "prelude.h"
-#include "fomt_constants.hh"
 
 #include <string.h>
 
@@ -334,7 +333,7 @@ struct GameEventState {
     u32 music_festival_player_performance_accepted : 1;
     u32 music_festival_active : 2;
     u32 harvest_festival_invitation_event_state : 2;
-    MaryFestivalActivityPhase harvest_festival_active : 2;
+    u32 harvest_festival_active : 2;
     u32 harvest_festival_contributed_ingredient_accepted : 1;
     u32 harvest_festival_session_phase : 1;
     u32 unknown_022 : 1;

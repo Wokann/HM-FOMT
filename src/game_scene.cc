@@ -29,8 +29,16 @@
 #include "entity_ui.hh"
 #include "harvest_sprite_actor.hh"
 #include "world_prop_entities.hh"
-#include "fomt_constants.hh"
-#include "data/scripts/fomt_scripts.mary.h"
+#include "constants/animals.h"
+#include "constants/characters.h"
+#include "constants/display.h"
+#include "constants/entities.h"
+#include "constants/festivals.h"
+#include "constants/food.h"
+#include "constants/global.h"
+#include "constants/maps.h"
+#include "constants/mines.h"
+#include "fomt_scripts.mary.h"
 #include "hardware_sound.hh"
 #include "font.hh"
 #include "font_decimal.hh"
@@ -659,7 +667,7 @@ void GameScene::OpenSupermarketShop()
     current->script_state = 0x18;
 }
 
-void GameScene::OpenSupermarketPurchase(MarySupermarketItemId item)
+void GameScene::OpenSupermarketPurchase(i32 item)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SUPERMARKET_PURCHASE);
@@ -868,7 +876,7 @@ void GameScene::RunGameCubeLink()
     current->script_state = 0x18;
 }
 
-void GameScene::RunHarvestSpriteAnimalCareMinigame(MaryCharacterId sprite_id)
+void GameScene::RunHarvestSpriteAnimalCareMinigame(i32 sprite_id)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME);
@@ -877,7 +885,7 @@ void GameScene::RunHarvestSpriteAnimalCareMinigame(MaryCharacterId sprite_id)
     current->script_state = 0x18;
 }
 
-void GameScene::RunHarvestSpriteHarvestingMinigame(MaryCharacterId sprite_id)
+void GameScene::RunHarvestSpriteHarvestingMinigame(i32 sprite_id)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME);
@@ -886,7 +894,7 @@ void GameScene::RunHarvestSpriteHarvestingMinigame(MaryCharacterId sprite_id)
     current->script_state = 0x18;
 }
 
-void GameScene::RunHarvestSpriteWateringMinigame(MaryCharacterId sprite_id)
+void GameScene::RunHarvestSpriteWateringMinigame(i32 sprite_id)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_WATERING_MINIGAME);
@@ -920,7 +928,7 @@ void GameScene::OpenTownMap(u8 allow_teleport)
     current->script_state = 0x18;
 }
 
-void GameScene::SelectFestivalAnimal(MaryFestivalAnimalKind kind)
+void GameScene::SelectFestivalAnimal(i32 kind)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FESTIVAL_ANIMAL_SELECTION);
@@ -938,7 +946,7 @@ void GameScene::RunStaffCredits()
     current->script_state = 0x18;
 }
 
-void GameScene::OpenFarmingTutorial(MaryFarmingTutorialKind kind)
+void GameScene::OpenFarmingTutorial(i32 kind)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FARMING_TUTORIAL);
@@ -947,7 +955,7 @@ void GameScene::OpenFarmingTutorial(MaryFarmingTutorialKind kind)
     current->script_state = 0x18;
 }
 
-void GameScene::OpenNameEntry(MaryNameEntryKind kind, MaryNameEntryTargetIndex target_index)
+void GameScene::OpenNameEntry(i32 kind, i32 target_index)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_NAME_ENTRY);
@@ -986,12 +994,12 @@ void GameScene::RestoreAfterRecipeMenu()
     state->game_object->RestoreAfterRecipeMenu();
 }
 
-void GameScene::RefreshBarnFeedTrough(MaryBarnFeedTroughIndex trough)
+void GameScene::RefreshBarnFeedTrough(i32 trough)
 {
     state->game_object->RefreshBarnFeedTrough(trough);
 }
 
-void GameScene::RefreshChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough)
+void GameScene::RefreshChickenFeedTrough(i32 trough)
 {
     state->game_object->RefreshChickenFeedTrough(trough);
 }
@@ -1054,17 +1062,17 @@ void GameScene::ClearPlayerHeldItem()
     static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER))->ClearHeldItem();
 }
 
-MaryItemArticleId GameScene::RemoveRecordPlayerAlbum()
+i32 GameScene::RemoveRecordPlayerAlbum()
 {
     return state->game_object->RemoveRecordPlayerAlbum();
 }
 
-MaryItemArticleId GameScene::SwapRecordPlayerAlbum(MaryItemArticleId article)
+i32 GameScene::SwapRecordPlayerAlbum(i32 article)
 {
     return state->game_object->SwapRecordPlayerAlbum(article);
 }
 
-void GameScene::SetEntityEventScript(u32 entity_id, MaryScriptId script_id)
+void GameScene::SetEntityEventScript(u32 entity_id, i32 script_id)
 {
     AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(entity_id));
     if (entity != nullptr)
@@ -1078,7 +1086,7 @@ void GameScene::ClearEntityEventScript(u32 entity_id)
         entity->SetEventScript(0);
 }
 
-void GameScene::SetTelevisionProgram(MaryTelevisionProgramId program)
+void GameScene::SetTelevisionProgram(i32 program)
 {
     state->game_object->SetTelevisionProgram(program);
 }
@@ -1130,7 +1138,7 @@ void GameScene::RunChickenFestivalContest()
     current->script_state = 0x18;
 }
 
-void GameScene::RunHorseRace(MaryFestivalHorseRaceMode mode)
+void GameScene::RunHorseRace(i32 mode)
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HORSE_RACE);
@@ -1172,17 +1180,17 @@ EC GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene)
     return scene.state->song_players;
 }
 
-void GameScene::LightFireplaceAtLocation(MaryMapId map)
+void GameScene::LightFireplaceAtLocation(i32 map)
 {
     static_cast<GameSceneWorld *>(state->game_object.value)->LightFireplaceAtLocation(map);
 }
 
-void GameScene::SetVaseArticleId(MaryItemArticleId article)
+void GameScene::SetVaseArticleId(i32 article)
 {
     static_cast<GameSceneWorld *>(state->game_object.value)->SetVaseArticleId(article);
 }
 
-void GameScene::BeginEggIncubation(MaryChickenCoopIncubatorIndex incubator)
+void GameScene::BeginEggIncubation(i32 incubator)
 {
     GameSceneState * current = state;
     // Storage checks capacity, but the native refresh still receives the
@@ -1343,15 +1351,13 @@ void GameScene::RefreshAllNpcSchedules()
     }
 }
 
-void GameScene::ChangePlayerStaminaAndFatigue(MaryStaminaDelta stamina_delta,
-    MaryFatigueDelta fatigue_delta)
+void GameScene::ChangePlayerStaminaAndFatigue(i32 stamina_delta, i32 fatigue_delta)
 {
     static_cast<PlayerActor *>(state->game_object->GetEntity(
         ENTITY_PLAYER))->ChangeStaminaAndFatigue(stamina_delta, fatigue_delta);
 }
 
-void GameScene::CreateFarmHorse(MaryBool skip_creation, MaryAnimalHorseAgeStage age_stage,
-    MaryMapId map, MaryMapSpaceX x, MaryMapSpaceY y)
+void GameScene::CreateFarmHorse(i32 skip_creation, i32 age_stage, i32 map, i32 x, i32 y)
 {
     GameSceneState * current = state;
     // The same native guard is also the only reachable facing value (zero).
@@ -1366,7 +1372,7 @@ void GameScene::CreateFarmHorse(MaryBool skip_creation, MaryAnimalHorseAgeStage 
     }
 }
 
-void GameScene::RemoveFarmHorse(MaryBool skip_removal, i32 unused_value)
+void GameScene::RemoveFarmHorse(i32 skip_removal, i32 unused_value)
 {
     GameSceneState * current = state;
     // The VM consumes unused_value, but the native operation never reads it.
@@ -1376,7 +1382,7 @@ void GameScene::RemoveFarmHorse(MaryBool skip_removal, i32 unused_value)
     }
 }
 
-MaryAnimalSlotIndex GameScene::GetInteractingAnimalIndex()
+i32 GameScene::GetInteractingAnimalIndex()
 {
     return static_cast<PlayerActor *>(state->game_object->GetEntity(
         ENTITY_PLAYER))->GetInteractingAnimalIndex();
@@ -1388,7 +1394,7 @@ bool GameScene::IsPlayerHoldingTool()
         ENTITY_PLAYER))->IsHoldingTool();
 }
 
-static inline void RemoveDeadLivestock(GameSceneState * state, MaryLivestockLifeState life_state)
+static inline void RemoveDeadLivestock(GameSceneState * state, i32 life_state)
 {
     u32 coop_capacity = state->save->farm.coop.GetCapacity();
     for (u32 slot = 0; slot < coop_capacity; ++slot) {
@@ -1569,7 +1575,7 @@ void RemoveNaturallyDeadLivestock(GameScene * scene)
 
 
 
-void GameScene::BeginHoldingActorGraphic(MaryAnimationId animation_id)
+void GameScene::BeginHoldingActorGraphic(i32 animation_id)
 {
     // The native player action consumes only the low 16 animation-ID bits.
     u16 animation = animation_id;
@@ -1595,7 +1601,7 @@ void GameScene::ObtainMysticBerry()
     current->script_state = 0x19;
 }
 
-bool GameScene::IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id)
+bool GameScene::IsHarvestSpriteDailyWorkComplete(i32 sprite_id)
 {
     GameSceneState * current = state;
     // These seven character IDs are also their runtime entity IDs.
@@ -1607,7 +1613,7 @@ bool GameScene::IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id)
     return false;
 }
 
-MaryHeldItemKind GameScene::GetPresentedItemKind()
+i32 GameScene::GetPresentedItemKind()
 {
     return static_cast<PlayerActor *>(state->game_object->GetEntity(
         ENTITY_PLAYER))->GetPresentedItemKind();
@@ -1647,7 +1653,7 @@ struct OccupiedMineTiles {
     MineFloorPosition slots[MINE_EXCLUDED_POSITION_COUNT];
 };
 
-static inline bool IsEntityOnMineFloor(AEntity const * entity, MaryMineKind mine_kind, u32 floor)
+static inline bool IsEntityOnMineFloor(AEntity const * entity, i32 mine_kind, u32 floor)
 {
     i32 map = entity->GetMap();
     if (mine_kind == MINE_SPRING && map >= MAP_SPRING_MINE_FLOOR_0
@@ -1662,9 +1668,8 @@ static inline bool IsEntityOnMineFloor(AEntity const * entity, MaryMineKind mine
     return false;
 }
 
-extern "C" void GenerateMineFloorLayout(GameScene * scene, i32 mine, i32 depth)
+extern "C" void GenerateMineFloorLayout(GameScene * scene, i32 mine_kind, i32 depth)
 {
-    MaryMineKind mine_kind = static_cast<MaryMineKind>(mine);
     u32 floor = static_cast<u32>(depth);
     GameSceneState * state = scene->state;
     OccupiedMineTiles positions;
@@ -1854,7 +1859,7 @@ extern "C" void DescendMineFloor(GameScene * scene)
     y += 8;
     state->game_object->ChangeMap(Location(next_map, x, y), true);
     RefreshSceneNpcSchedules(state);
-    MaryFacingDirection facing = FACING_DOWN;
+    u8 facing = FACING_DOWN;
     RelocateEntityToMap(state, ENTITY_PLAYER, state->game_object->vfunc_14(), x, y, facing);
 }
 
@@ -1902,7 +1907,7 @@ void GameScene::CreatePlayerChildEntity()
         child->SuspendNormalUpdates();
 }
 
-void GameScene::SetContestAnimal(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index)
+void GameScene::SetContestAnimal(i32 animal_kind, i32 animal_index)
 {
     GameSceneState * current = state;
     switch (animal_kind) {
@@ -1946,7 +1951,7 @@ static inline void PlaceReturnedFarmAnimal(AEntity * animal, i32 x, i32 y)
         animal->SetLocation(MAP_FARM, x, y);
 }
 
-void GameScene::ClearContestAnimal(MaryAnimalKind animal_kind)
+void GameScene::ClearContestAnimal(i32 animal_kind)
 {
     GameSceneState * current = state;
     switch (animal_kind) {
@@ -1990,10 +1995,10 @@ void GameScene::ClearContestAnimal(MaryAnimalKind animal_kind)
     }
 }
 
-MaryAnimalSlotIndex GameScene::GetContestAnimalIndex(MaryAnimalKind animal_kind)
+i32 GameScene::GetContestAnimalIndex(i32 animal_kind)
 {
     GameSceneState * current = state;
-    MaryAnimalSlotIndex result;
+    i32 result;
     switch (animal_kind) {
     case ANIMAL_KIND_HORSE:
         if (current->save->event_state.festival_horse_race_player_entry_selected
@@ -2013,10 +2018,10 @@ MaryAnimalSlotIndex GameScene::GetContestAnimalIndex(MaryAnimalKind animal_kind)
         break;
     case ANIMAL_KIND_COW:
     case ANIMAL_KIND_SHEEP:
-        result = static_cast<MaryAnimalSlotIndex>(current->save->farm.barn.GetContestAnimalIndex());
+        result = current->save->farm.barn.GetContestAnimalIndex();
         break;
     case ANIMAL_KIND_CHICKEN:
-        result = static_cast<MaryAnimalSlotIndex>(current->save->farm.coop.GetContestAnimalIndex());
+        result = current->save->farm.coop.GetContestAnimalIndex();
         break;
     }
     return result;
@@ -2024,12 +2029,12 @@ MaryAnimalSlotIndex GameScene::GetContestAnimalIndex(MaryAnimalKind animal_kind)
 
 
 
-void GameScene::OpenDoor(MaryDoorIndex door_index)
+void GameScene::OpenDoor(i32 door_index)
 {
     state->game_object->OpenDoor(door_index);
 }
 
-void GameScene::CloseDoor(MaryDoorIndex door_index)
+void GameScene::CloseDoor(i32 door_index)
 {
     state->game_object->CloseDoor(door_index);
 }
@@ -2086,7 +2091,7 @@ void GameScene::ExitHotSpringBathingState()
         ->ExitHotSpringBathingState();
 }
 
-void GameScene::RefreshEntity(MaryEntityId entity_id)
+void GameScene::RefreshEntity(i32 entity_id)
 {
     // Refresh may replace the world; re-read its current slot afterwards.
     GameSceneWorldOwner & world = state->game_object;
@@ -2096,7 +2101,7 @@ void GameScene::RefreshEntity(MaryEntityId entity_id)
         actor->SuspendNormalUpdates();
 }
 
-void GameScene::RemoveEntity(MaryEntityId entity_id)
+void GameScene::RemoveEntity(i32 entity_id)
 {
     state->game_object->RemoveEntity(entity_id);
 }
@@ -2111,7 +2116,7 @@ void GameScene::PreservePlayerLocationForNextDay()
     u32 map = player->GetMap();
     GameStateSaveImage * save = current->save;
     saved.active = 1;
-    saved.map = static_cast<MaryMapId>(map);
+    saved.map = map;
     // The native operation copies all 16 encoded clock bits, not the slot's
     // remaining padding. Preserve unknown bits instead of rebuilding the time.
     memcpy(&saved.time, &save->clock.calendar.time, sizeof(GameTime));
@@ -2125,7 +2130,7 @@ void GameScene::ClearPreservedPlayerLocation()
     saved.map = MAP_NONE;
 }
 
-MaryMapId GameScene::GetPreservedPlayerMapId()
+i32 GameScene::GetPreservedPlayerMapId()
 {
     // This native query returns the stored map even when active is zero.
     GameScenePreservedPlayerLocation const & saved =
@@ -2172,8 +2177,7 @@ void GameScene::RestorePlayerAfterScriptedAnimation()
     current->script_state = 0x19;
 }
 
-void GameScene::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
-    MaryMapSpaceY y, MaryEventIconLayer layer, MaryEventIconId icon_id)
+void GameScene::CreateEventIcon(i32 slot, i32 x, i32 y, i32 layer, i32 icon_id)
 {
     // Preserve native narrowing before obtaining the world dispatch target.
     u16 id = icon_id;
@@ -2181,12 +2185,12 @@ void GameScene::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
         ->CreateEventIcon(slot, x, y, layer, id);
 }
 
-void GameScene::RemoveEventIcon(MaryEventIconSlot slot)
+void GameScene::RemoveEventIcon(i32 slot)
 {
     static_cast<GameSceneWorld *>(state->game_object.value)->RemoveEventIcon(slot);
 }
 
-void GameScene::SetPlayerActorUpdateSuspended(MaryBool suspended)
+void GameScene::SetPlayerActorUpdateSuspended(i32 suspended)
 {
     // Native entry keeps the low byte; do not replace it with bool normalization.
     u8 value = suspended;
@@ -2194,7 +2198,7 @@ void GameScene::SetPlayerActorUpdateSuspended(MaryBool suspended)
         ->SetUpdateSuspended(value);
 }
 
-void GameScene::ShowPlayerHoldingTool(MaryItemToolId tool_id)
+void GameScene::ShowPlayerHoldingTool(i32 tool_id)
 {
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))

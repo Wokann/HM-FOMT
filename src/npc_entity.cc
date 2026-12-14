@@ -1,4 +1,10 @@
 
+#include "constants/animations.h"
+#include "constants/characters.h"
+#include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/family.h"
+#include "constants/maps.h"
 #include "npc_entity.hh"
 extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor);
 
@@ -45,7 +51,7 @@ extern template ScheduleEntry const * std::__upper_bound<
     ScheduleEntry const *, ScheduleEntry const *, u32 const &,
     NpcScheduleTimeCompare, ptrdiff_t *);
 
-#include "data/scripts/fomt_scripts.mary.h"
+#include "fomt_scripts.mary.h"
 
 #include FOMT_TEXT_INCLUDE(npc_entity.cc)
 
@@ -153,7 +159,7 @@ u32 ANpcEntity::vfunc_34()
     return npc->unk_10;
 }
 
-void ANpcEntity::SetEventScript(MaryScriptId script_id)
+void ANpcEntity::SetEventScript(i32 script_id)
 {
     npc->unk_10 = script_id;
 }

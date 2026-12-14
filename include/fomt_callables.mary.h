@@ -445,7 +445,7 @@ mary_callable_table
  * RebuildMapEntitiesForNewDay 进入的每日状态更新路径中清除该保护。不能把本
  * 函数当作没有其他副作用的纯显示操作。
  */
-void SetEntityPosition(MaryEntityId entity_id, MaryMapSpaceX x, MaryMapSpaceY y, MaryFacingDirection facing);
+void SetEntityPosition(EntityId entity_id, MaryMapSpaceX x, MaryMapSpaceY y, FacingDirection facing);
 
 /*
  * Returns a runtime map entity's X coordinate.
@@ -458,7 +458,7 @@ void SetEntityPosition(MaryEntityId entity_id, MaryMapSpaceX x, MaryMapSpaceY y,
  * 返回值：实体 Q16.16 地图 X 坐标的有符号整数部分；实体不存在时返回 0。
  * 0 本身也是合法坐标，不能用于判断实体是否存在。
  */
-MaryMapSpaceX GetEntityX(MaryEntityId entity_id);
+MaryMapSpaceX GetEntityX(EntityId entity_id);
 
 /*
  * Returns a runtime map entity's Y coordinate.
@@ -471,7 +471,7 @@ MaryMapSpaceX GetEntityX(MaryEntityId entity_id);
  * 返回值：实体 Q16.16 地图 Y 坐标的有符号整数部分；实体不存在时返回 0。
  * 0 本身也是合法坐标，不能用于判断实体是否存在。
  */
-MaryMapSpaceY GetEntityY(MaryEntityId entity_id);
+MaryMapSpaceY GetEntityY(EntityId entity_id);
 
 /*
  * Sets a runtime map entity's facing direction.
@@ -489,7 +489,7 @@ MaryMapSpaceY GetEntityY(MaryEntityId entity_id);
  * FACING_DOWN/UP/LEFT/RIGHT，不要指望引擎拒绝域外数值。四版 SetAnimFacing
  * 函数体一致。
  */
-void SetEntityFacing(MaryEntityId entity_id, MaryFacingDirection facing);
+void SetEntityFacing(EntityId entity_id, FacingDirection facing);
 
 /*
  * Returns a runtime map entity's facing direction.
@@ -502,7 +502,7 @@ void SetEntityFacing(MaryEntityId entity_id, MaryFacingDirection facing);
  * 返回值：已存储的朝向字节；实体不存在时也返回 0。因此单凭 FACING_DOWN
  * 不能证明实体存在。
  */
-MaryFacingDirection GetEntityFacing(MaryEntityId entity_id);
+FacingDirection GetEntityFacing(EntityId entity_id);
 
 /*
  * Sets a runtime entity's default OBJ display priority; it does not seat or
@@ -510,7 +510,7 @@ MaryFacingDirection GetEntityFacing(MaryEntityId entity_id);
  * is stored in actor byte +0x21 and its low two bits feed the sprite renderer.
  * The four native leaves store the byte without validating it and do not
  * immediately refresh the entity. Rendering masks it with 3, so the public
- * MaryEntitySpritePriority domain exposes the four physically distinct values.
+ * EntitySpritePriority domain exposes the four physically distinct values.
  * Tea-party scripts use 1 at the table and restore 2 afterward to change
  * occlusion. The visual controller can override this default with a per-piece
  * priority mapping, so it is not an unconditional "draw in front" command.
@@ -518,16 +518,16 @@ MaryFacingDirection GetEntityFacing(MaryEntityId entity_id);
  * 设置运行时实体的默认 OBJ 显示优先级，并不使角色就座或离座。
  * 参数：entity_id 选择场景实体；priority 写入角色 +0x21 字节，绘制时取低两位。
  * 四版原生叶函数均不验证数值，只写入低字节，也不会立即刷新实体；绘制端再与 3
- * 相与，因此公开的 MaryEntitySpritePriority 域列出四个物理上不同的值。
+ * 相与，因此公开的 EntitySpritePriority 域列出四个物理上不同的值。
  * 茶会脚本在桌边使用 1，结束后恢复 2，以改变遮挡关系。视觉控制器可以用逐部件
  * 优先级映射覆盖此默认值，因此它不是无条件的“显示在最前”命令。
  */
-void SetEntitySpritePriority(MaryEntityId entity_id, MaryEntitySpritePriority priority);
+void SetEntitySpritePriority(EntityId entity_id, EntitySpritePriority priority);
 
 /*
  * Starts horizontal movement toward an absolute X coordinate.
  * Parameters: entity_id selects the runtime scene entity; x is the target
- * coordinate; speed is a MaryEntityMoveSpeed measured in pixels per frame and
+ * coordinate; speed is an EntityMoveSpeed measured in pixels per frame and
  * converted by the engine to Q16.16. The call starts movement and returns immediately; use
  * WaitForEntityMovement when synchronization is required.
  * X/Y and Raw variants share one movement command per entity; a later call
@@ -542,7 +542,7 @@ void SetEntitySpritePriority(MaryEntityId entity_id, MaryEntitySpritePriority pr
  *
  * 启动实体向绝对 X 坐标的水平移动。
  * 参数：entity_id 为运行时场景实体编号；x 为目标坐标；speed 为以每帧像素数
- * 表示的 MaryEntityMoveSpeed，引擎会将其转换成 Q16.16。本调用只启动移动并立即返回；需要同步时应再调用
+ * 表示的 EntityMoveSpeed，引擎会将其转换成 Q16.16。本调用只启动移动并立即返回；需要同步时应再调用
  * WaitForEntityMovement。
  * X/Y 及 Raw 变体共用每个实体唯一的移动命令；后一次调用覆盖前一次的轴与目标，
  * 不会组合成斜向移动。设置时丢弃所选坐标的小数部分；速度为零或目标等于该整数
@@ -551,49 +551,49 @@ void SetEntitySpritePriority(MaryEntityId entity_id, MaryEntitySpritePriority pr
  * 因此擅自改写源字节码。证据为四版相同的成对设置函数：FoMT-US 0x08032308、
  * FoMT-JP 0x0803209C、MFoMT-US 0x080326C4、MFoMT-JP 0x08032538。
  */
-void MoveEntityXTo(MaryEntityId entity_id, MaryMapSpaceX x, MaryEntityMoveSpeed speed);
+void MoveEntityXTo(EntityId entity_id, MaryMapSpaceX x, EntityMoveSpeed speed);
 
 /*
  * Starts horizontal movement like MoveEntityXTo.
  * Parameters: entity_id is the
  * runtime scene entity; x is the absolute target coordinate; speed_q16 is a
- * MaryEntityMoveSpeedQ16 passed directly without scaling.
+ * EntityMoveSpeedQ16 passed directly without scaling.
  * The shared-command, zero-speed and u16-target rules of MoveEntityXTo apply.
  *
  * 与 MoveEntityXTo 相同地启动水平移动。
  * 参数：entity_id 为运行时场景实体；
- * x 为绝对目标坐标；speed_q16 为 MaryEntityMoveSpeedQ16，会直接传入而不做缩放。
+ * x 为绝对目标坐标；speed_q16 为 EntityMoveSpeedQ16，会直接传入而不做缩放。
  * 同样遵循 MoveEntityXTo 的共用命令、零速度及 u16 目标字段规则。
  */
-void MoveEntityXToRaw(MaryEntityId entity_id, MaryMapSpaceX x, MaryEntityMoveSpeedQ16 speed_q16);
+void MoveEntityXToRaw(EntityId entity_id, MaryMapSpaceX x, EntityMoveSpeedQ16 speed_q16);
 
 /*
  * Starts vertical movement toward an absolute Y coordinate.
  * Parameters: entity_id selects the runtime scene entity; y is the target
- * coordinate; speed is a MaryEntityMoveSpeed measured in pixels per frame and
+ * coordinate; speed is an EntityMoveSpeed measured in pixels per frame and
  * converted by the engine to Q16.16. Use WaitForEntityMovement when synchronization is required.
  * Shares the command slot and target-storage rules documented for MoveEntityXTo.
  *
  * 启动实体向绝对 Y 坐标的垂直移动。
  * 参数：entity_id 为运行时场景实体编号；y 为目标坐标；speed 为以每帧像素数
- * 表示的 MaryEntityMoveSpeed，引擎会将其转换成 Q16.16。需要同步时应再调用 WaitForEntityMovement。
+ * 表示的 EntityMoveSpeed，引擎会将其转换成 Q16.16。需要同步时应再调用 WaitForEntityMovement。
  * 与 MoveEntityXTo 共用移动命令，并遵循其目标存储规则。
  */
-void MoveEntityYTo(MaryEntityId entity_id, MaryMapSpaceY y, MaryEntityMoveSpeed speed);
+void MoveEntityYTo(EntityId entity_id, MaryMapSpaceY y, EntityMoveSpeed speed);
 
 /*
  * Starts vertical movement like MoveEntityYTo.
  * Parameters: entity_id is the
  * runtime scene entity; y is the absolute target coordinate; speed_q16 is a
- * MaryEntityMoveSpeedQ16 passed directly without scaling.
+ * EntityMoveSpeedQ16 passed directly without scaling.
  * The shared-command, zero-speed and u16-target rules of MoveEntityXTo apply.
  *
  * 与 MoveEntityYTo 相同地启动垂直移动。
  * 参数：entity_id 为运行时场景实体；
- * y 为绝对目标坐标；speed_q16 为 MaryEntityMoveSpeedQ16，会直接传入而不做缩放。
+ * y 为绝对目标坐标；speed_q16 为 EntityMoveSpeedQ16，会直接传入而不做缩放。
  * 同样遵循 MoveEntityXTo 的共用命令、零速度及 u16 目标字段规则。
  */
-void MoveEntityYToRaw(MaryEntityId entity_id, MaryMapSpaceY y, MaryEntityMoveSpeedQ16 speed_q16);
+void MoveEntityYToRaw(EntityId entity_id, MaryMapSpaceY y, EntityMoveSpeedQ16 speed_q16);
 
 /*
  * Suspends the current script until the selected scene entity finishes its
@@ -607,7 +607,7 @@ void MoveEntityYToRaw(MaryEntityId entity_id, MaryMapSpaceY y, MaryEntityMoveSpe
  * SetEntityFacing 使用同一编号域。脚本同时启动多个实体移动后，可以依次对
  * 每个实体调用本函数。
  */
-void WaitForEntityMovement(MaryEntityId entity_id);
+void WaitForEntityMovement(EntityId entity_id);
 
 /*
  * Sets a runtime map entity's direction-relative animation group.
@@ -632,7 +632,7 @@ void WaitForEntityMovement(MaryEntityId entity_id);
  * 并非任意物理 ANIMATION_ID_* 都适合作为组起点；编译器原样保留输入整数，
  * 不会擅自将其对齐到某个动画组。
  */
-void SetEntityAnim(MaryEntityId entity_id, MaryAnimationId animation_id);
+void SetEntityAnim(EntityId entity_id, AnimationId animation_id);
 
 /*
  * Compatibility no-op at callable slot 0x00E. The VM consumes one integer.
@@ -661,7 +661,7 @@ void NoOp014(int unused_value);
  * 参数：entity_id 使用运行时场景实体编号域。本操作不会销毁实体；后续位置或
  * 地图操作仍可让它再次出现。
  */
-void HideEntity(MaryEntityId entity_id);
+void HideEntity(EntityId entity_id);
 
 /*
  * Selects the auxiliary render component used by a temporary event entity.
@@ -681,7 +681,7 @@ void HideEntity(MaryEntityId entity_id);
  * 参数：entity_id 选择运行时实体；render_profile 选择 AUX_RENDER_PROFILE_*，
  * 并会原样保存。
  */
-void SetEntityAuxRenderProfile(MaryEntityId entity_id, MaryEntityAuxRenderProfile render_profile);
+void SetEntityAuxRenderProfile(EntityId entity_id, EntityAuxRenderProfile render_profile);
 
 /*
  * Starts an auxiliary visual effect attached to a live scene entity.
@@ -705,7 +705,7 @@ void SetEntityAuxRenderProfile(MaryEntityId entity_id, MaryEntityAuxRenderProfil
  * 可能不会发生回绕；需要明确清理时应调用 StopEntityEffect。FoMT-US 在
  * 0x08032670 检查该状态，其余三版对应路径和动画步进函数体均逐字节一致。
  */
-void StartEntityEffect(MaryEntityId entity_id, MaryEntityEmoteId effect_id, MaryBool persistent);
+void StartEntityEffect(EntityId entity_id, EntityEmoteId effect_id, Bool persistent);
 
 /*
  * Stops and clears the auxiliary visual effect attached to an entity.
@@ -722,40 +722,40 @@ void StartEntityEffect(MaryEntityId entity_id, MaryEntityEmoteId effect_id, Mary
  * 实体并清除其视觉控制器偏移 0x8A 的第 0-1 位；它们既不轮询状态，也不暂停
  * 脚本。因此 FOMT Studio 参考 CSV 中的 `Wait_For_Animation` 标签并非原生行为。
  */
-void StopEntityEffect(MaryEntityId entity_id);
+void StopEntityEffect(EntityId entity_id);
 
 /*
  * Converts a facing direction to its opposite direction.
  * Parameter: facing is the engine direction value.
  * Return value: DOWN maps to UP, UP to DOWN, LEFT to RIGHT, and RIGHT to LEFT.
  * All four native handlers return FACING_UP for an out-of-domain input rather
- * than preserving or rejecting it; callers should still pass MaryFacingDirection.
+ * than preserving or rejecting it; callers should still pass FacingDirection.
  *
  * 将朝向转换为相反方向。
  * 参数：facing 为引擎朝向值。
  * 返回值：下转为上、上转为下、左转为右、右转为左。四版原生 handler 对域外
  * 输入都会返回 FACING_UP，而不是保留原值或拒绝输入；调用方仍应传入
- * MaryFacingDirection 域内值。
+ * FacingDirection 域内值。
  */
-MaryFacingDirection GetOppositeFacing(MaryFacingDirection facing);
+FacingDirection GetOppositeFacing(FacingDirection facing);
 
 /*
  * Returns the map containing a runtime map entity. FoMT source calls this
  * value `location`, and all four ROM handlers return the same map-ID field
  * consumed by ChangeMap and the fireplace callables.
  * Parameter: entity_id is the runtime map entity ID.
- * Return value: the entity's MaryMapId, or MAP_NONE for an absent entity.
+ * Return value: the entity's MapId, or MAP_NONE for an absent entity.
  * MAP_NONE is 0x0234 in FoMT and 0x023A in MFoMT; it can also identify a
  * detached/hidden entity, so it is not a unique missing-entity indicator.
  *
  * 返回运行时地图实体所在的地图。FoMT 源码将该值称为 `location`；四个 ROM
  * 的处理函数均返回与 ChangeMap 及壁炉函数共用的地图 ID 字段。
  * 参数：entity_id 为运行时地图实体 ID。
- * 返回值：实体所在地图的 MaryMapId；实体不存在时返回 MAP_NONE（FoMT 为
+ * 返回值：实体所在地图的 MapId；实体不存在时返回 MAP_NONE（FoMT 为
  * 0x0234，MFoMT 为 0x023A）。脱离地图／隐藏的实体也可以具有该值，因此它
  * 不是“实体不存在”的唯一标志。
  */
-MaryMapId GetEntityLocation(MaryEntityId entity_id);
+MapId GetEntityLocation(EntityId entity_id);
 
 /*
  * Moves a live scene entity relative to its current position.
@@ -781,12 +781,12 @@ MaryMapId GetEntityLocation(MaryEntityId entity_id);
  * 调试游行脚本把玩家坐标表达式作为偏移量传入；这一特殊调用点不会改变原生函数
  * 的相对坐标契约。
  */
-void OffsetEntityPosition(MaryEntityId entity_id, MaryMapSpaceX delta_x, MaryMapSpaceY delta_y);
+void OffsetEntityPosition(EntityId entity_id, MaryMapSpaceX delta_x, MaryMapSpaceY delta_y);
 
 /*
  * Changes the active field map and installs the destination coordinates in
  * the engine's packed location record.
- * Parameters: map_id is a MaryMapId or
+ * Parameters: map_id is a MapId or
  * the exact target-specific numeric map ID; x and y are destination map-space
  * coordinates local to that map. The native packed Location keeps the low
  * 10 bits of map_id and the low 16-bit two's-complement representation of
@@ -794,12 +794,12 @@ void OffsetEntityPosition(MaryEntityId entity_id, MaryMapSpaceX delta_x, MaryMap
  * entity's position/facing explicitly after this call.
  *
  * 切换当前野外地图，并把目标坐标写入引擎的压缩位置记录。
- * 参数：map_id 为 MaryMapId 或目标版本的精确数字地图 ID；x、y 为目标地图
+ * 参数：map_id 为 MapId 或目标版本的精确数字地图 ID；x、y 为目标地图
  * 内部坐标，不是跨地图的全局坐标。原生压缩 Location 保留 map_id 的低 10 位，
  * 以及两个坐标各自低 16 位的补码表示，不执行越界拒绝。脚本通常先淡出画面，
  * 调用本函数后再显式设置玩家实体的位置和朝向。
  */
-void ChangeMap(MaryMapId map_id, MaryMapSpaceX x, MaryMapSpaceY y);
+void ChangeMap(MapId map_id, MaryMapSpaceX x, MaryMapSpaceY y);
 
 /*
  * Starts an event-camera pan toward a map coordinate.
@@ -835,7 +835,7 @@ void ChangeMap(MaryMapId map_id, MaryMapSpaceX x, MaryMapSpaceY y);
  * 定点位移除以次数得到增量。因此受整数取整影响，speed 不保证每次更新都
  * 精确移动该距离。新的平移会覆盖已存储的增量与计数，不会追加到移动队列。
  */
-void PanCameraTo(MaryMapSpaceX x, MaryMapSpaceY y, MaryCameraMoveSpeed speed);
+void PanCameraTo(MaryMapSpaceX x, MaryMapSpaceY y, CameraMoveSpeed speed);
 
 /*
  * Suspends the current script until the field controller reports that the
@@ -868,7 +868,7 @@ void WaitForCameraMovement(void);
  * 原生 wrapper 会将 song_id 截断为 16 位，随后把事件 handler 提供的中性
  * 音量、音高、声像及调制参数应用到该播放器；它不会从 PlaySong 播放器池分配。
  */
-void PlayBGM(MaryAudioStartMode start_mode, MaryAudioSequenceId song_id);
+void PlayBGM(AudioStartMode start_mode, AudioSequenceId song_id);
 
 /*
  * Stops the event state's dedicated background-music player immediately.
@@ -903,7 +903,7 @@ void StopBGM(void);
  * handler 优先选择池中第一个已停止的播放器；若全都未停止，则对最后一个
  * 播放器执行所选启动模式。没有请求队列，也不会自动等待播放器空闲。
  */
-void PlaySong(MaryAudioStartMode start_mode, MaryAudioSequenceId sequence_id);
+void PlaySong(AudioStartMode start_mode, AudioSequenceId sequence_id);
 
 /*
  * Stops all active songs or sound sequences.
@@ -1057,7 +1057,7 @@ void TalkAppendMessage(const char *message);
  * 参数：prompt 为前置提示；option_1、option_2 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 或 2）。
  */
-MaryPromptChoiceResult TalkPromptChoice2(
+PromptChoiceResult TalkPromptChoice2(
     const char *prompt,
     const char *option_1,
     const char *option_2
@@ -1072,7 +1072,7 @@ MaryPromptChoiceResult TalkPromptChoice2(
  * 参数：prompt 为前置提示；option_1 至 option_3 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 至 3）。
  */
-MaryPromptChoiceResult TalkPromptChoice3(
+PromptChoiceResult TalkPromptChoice3(
     const char *prompt,
     const char *option_1,
     const char *option_2,
@@ -1088,7 +1088,7 @@ MaryPromptChoiceResult TalkPromptChoice3(
  * 参数：prompt 为前置提示；option_1 至 option_4 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 至 4）。
  */
-MaryPromptChoiceResult TalkPromptChoice4(
+PromptChoiceResult TalkPromptChoice4(
     const char *prompt,
     const char *option_1,
     const char *option_2,
@@ -1105,7 +1105,7 @@ MaryPromptChoiceResult TalkPromptChoice4(
  * 参数：choice_1、choice_2 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 2）。
  */
-MaryChoiceResult TalkChoice2(const char *choice_1, const char *choice_2);
+ChoiceResult TalkChoice2(const char *choice_1, const char *choice_2);
 
 /*
  * Displays three choices.
@@ -1116,7 +1116,7 @@ MaryChoiceResult TalkChoice2(const char *choice_1, const char *choice_2);
  * 参数：choice_1 至 choice_3 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 3）。
  */
-MaryChoiceResult TalkChoice3(const char *choice_1, const char *choice_2, const char *choice_3);
+ChoiceResult TalkChoice3(const char *choice_1, const char *choice_2, const char *choice_3);
 
 /*
  * Displays four choices.
@@ -1127,7 +1127,7 @@ MaryChoiceResult TalkChoice3(const char *choice_1, const char *choice_2, const c
  * 参数：choice_1 至 choice_4 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 4）。
  */
-MaryChoiceResult TalkChoice4(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4);
+ChoiceResult TalkChoice4(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4);
 
 /*
  * Displays five choices.
@@ -1138,7 +1138,7 @@ MaryChoiceResult TalkChoice4(const char *choice_1, const char *choice_2, const c
  * 参数：choice_1 至 choice_5 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 5）。
  */
-MaryChoiceResult TalkChoice5(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5);
+ChoiceResult TalkChoice5(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5);
 
 /*
  * Displays six choices.
@@ -1149,7 +1149,7 @@ MaryChoiceResult TalkChoice5(const char *choice_1, const char *choice_2, const c
  * 参数：choice_1 至 choice_6 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 6）。
  */
-MaryChoiceResult TalkChoice6(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5, const char *choice_6);
+ChoiceResult TalkChoice6(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5, const char *choice_6);
 
 /*
  * Displays a character's localized name in the talk-window nameplate.
@@ -1167,7 +1167,7 @@ MaryChoiceResult TalkChoice6(const char *choice_1, const char *choice_2, const c
  * SetTalkPortrait 设置。玩家关闭“Name／姓名显示”选项时，两种姓名牌设置函数
  * 都保持当前姓名牌不变。
  */
-void SetTalkNameplateCharacter(MaryCharacterId character_id);
+void SetTalkNameplateCharacter(CharacterId character_id);
 
 /*
  * Displays caller-supplied text in the talk-window nameplate. The native
@@ -1213,7 +1213,7 @@ void ClearTalkNameplate(void);
  * 本操作使用当前文本窗口 UI 对象，不会隐式设置独立渲染的姓名牌。
  * 人物姓名需另外通过 SetTalkNameplateCharacter 显示。
  */
-void SetTalkPortrait(MaryTalkPortraitId portrait_id);
+void SetTalkPortrait(TalkPortraitId portrait_id);
 
 /*
  * Clears the portrait currently displayed by the talk UI. This does not close
@@ -1239,7 +1239,7 @@ void ClearTalkPortrait(void);
  * 原生处理函数会读取该人物当前爱情度，并映射为黑、紫、蓝、绿、黄、橙、红
  * 七档爱心；它不会保存一个持久的“当前交互人物”。
  */
-void ShowTalkHeartIndicator(MaryCharacterId character_id);
+void ShowTalkHeartIndicator(CharacterId character_id);
 
 /* Hides the talk-window heart indicator.
  * Parameters: none. The FoMT handler clears the heart-display enable flag;
@@ -1263,7 +1263,7 @@ void HideTalkHeartIndicator(void);
  * fade_speed 选择约 15、30、60 帧的过渡速度。场景切换脚本通常会在完成状态
  * 修改后，以相同参数调用 FadeInScreen。
  */
-void FadeOutScreen(MaryScreenFadeStyle fade_style, MaryScreenFadeSpeed fade_speed);
+void FadeOutScreen(ScreenFadeStyle fade_style, ScreenFadeSpeed fade_speed);
 
 /*
  * Starts the screen fade-in that completes a scene transition.
@@ -1274,7 +1274,7 @@ void FadeOutScreen(MaryScreenFadeStyle fade_style, MaryScreenFadeSpeed fade_spee
  * 参数：fade_style 与 fade_speed 的编号域与 FadeOutScreen 相同；引擎执行
  * 与渐隐相反的调色板过渡路径。
  */
-void FadeInScreen(MaryScreenFadeStyle fade_style, MaryScreenFadeSpeed fade_speed);
+void FadeInScreen(ScreenFadeStyle fade_style, ScreenFadeSpeed fade_speed);
 
 /*
  * Starts the same inward palette transition as FadeInScreen but deliberately
@@ -1292,8 +1292,8 @@ void FadeInScreen(MaryScreenFadeStyle fade_style, MaryScreenFadeSpeed fade_speed
  * 参数：fade_style、fade_speed 使用与 FadeInScreen 相同的取值域。
  */
 void FadeInScreenWithoutSceneHook(
-    MaryScreenFadeStyle fade_style,
-    MaryScreenFadeSpeed fade_speed);
+    ScreenFadeStyle fade_style,
+    ScreenFadeSpeed fade_speed);
 
 /*
  * Suspends the current script for frame_count engine frames.
@@ -1349,7 +1349,7 @@ void CallScript(MaryScriptId script_id);
  * 本 callable 在 FoMT 为槽 0x038，在 MFoMT 为槽 0x039。它先通过地区对应的
  * 零宽度格式化器生成文本，再使用与 SetTextVariableString 相同的字节限长 setter。
  */
-void SetTextVariableNumber(MaryTextVariableSlot variable_index, int value);
+void SetTextVariableNumber(TextVariableSlot variable_index, int value);
 
 /*
  * Stores a decimal number in a text substitution slot and formats it to a
@@ -1380,7 +1380,7 @@ void SetTextVariableNumber(MaryTextVariableSlot variable_index, int value);
  * 本 callable 在 FoMT 为槽 0x039，在 MFoMT 为槽 0x03A。
  */
 void SetTextVariableNumberFieldWidth(
-    MaryTextVariableSlot variable_index,
+    TextVariableSlot variable_index,
     int value,
     MaryTextNumberFieldWidth field_width
 );
@@ -1409,7 +1409,7 @@ void SetTextVariableNumberFieldWidth(
  * 第二个文本引用显示成了整数表索引。本 callable 在 FoMT 为 0x03A，在 MFoMT
  * 为 0x03B。
  */
-void SetTextVariableString(MaryTextVariableSlot variable_index, const char *text);
+void SetTextVariableString(TextVariableSlot variable_index, const char *text);
 
 /* Returns the engine PRNG's nonnegative 15-bit sample.
  * Parameters: none.
@@ -1455,7 +1455,7 @@ int RandomIntInclusive(int min_value, int max_value);
  * 参数：var_id 为 VAR_* 或精确数字变量 ID。
  * 返回值：所选变量当前的整数值。
  */
-int VarGet(MaryVarId var_id);
+int VarGet(VarId var_id);
 
 /*
  * Writes a numbered game-state variable.
@@ -1501,7 +1501,7 @@ int VarGet(MaryVarId var_id);
  * ResetTalkUi（四版物理 callable 槽 0x01E）相同的上下文对象清理。
  * 这些副作用取决于 ID，并非所有 VAR_* 的统一规则。
  */
-void VarSet(MaryVarId var_id, int value);
+void VarSet(VarId var_id, int value);
 
 /*
  * Tests whether the player is holding nothing.
@@ -1512,7 +1512,7 @@ void VarSet(MaryVarId var_id, int value);
  * 参数：无。
  * 返回值：未手持物品时为非零，否则为零。
  */
-MaryBool IsPlayerHoldingNothing(void);
+Bool IsPlayerHoldingNothing(void);
 
 /*
  * Returns the category of the player's held object.
@@ -1527,7 +1527,7 @@ MaryBool IsPlayerHoldingNothing(void);
  * HELD_ITEM_KIND_NONE。
  * 应先依据此结果，再解释具体类别的手持物 ID。
  */
-MaryHeldItemKind GetPlayerHeldItemKind(void);
+HeldItemKind GetPlayerHeldItemKind(void);
 
 /*
  * Tests whether the player's held object is gift-wrapped.
@@ -1538,7 +1538,7 @@ MaryHeldItemKind GetPlayerHeldItemKind(void);
  * 参数：无。
  * 返回值：已包装时为非零，否则为零。
  */
-MaryBool IsPlayerHeldItemWrapped(void);
+Bool IsPlayerHeldItemWrapped(void);
 
 /*
  * Returns the food ID of the held object.
@@ -1554,7 +1554,7 @@ MaryBool IsPlayerHeldItemWrapped(void);
  * ITEM_FOOD_NOT_PRESENT。FoMT-US 原生包装器会先检查空状态和手持类别，再读取
  * Food::GetId；任一检查失败都会向 VM 返回 -1。
  */
-MaryItemFoodId GetPlayerHeldFoodId(void);
+ItemFoodId GetPlayerHeldFoodId(void);
 
 /*
  * Returns the article ID of the held object.
@@ -1569,7 +1569,7 @@ MaryItemFoodId GetPlayerHeldFoodId(void);
  * ITEM_ARTICLE_NOT_PRESENT。FoMT-US 包装器在读取 Article::GetId 前执行两项检查，
  * 任一失败都会返回 -1。
  */
-MaryItemArticleId GetPlayerHeldArticleId(void);
+ItemArticleId GetPlayerHeldArticleId(void);
 
 /*
  * Returns the chicken-record slot represented by the held object.
@@ -1582,7 +1582,7 @@ MaryItemArticleId GetPlayerHeldArticleId(void);
  * 返回值：手持有效鸡记录时为 ANIMAL_CHICKEN_SLOT_1 至 ANIMAL_CHICKEN_SLOT_8；当前手持物
  * 不是有效鸡记录时为 ANIMAL_CHICKEN_SLOT_NONE。
  */
-MaryAnimalChickenSlotIndex GetPlayerHeldChickenId(void);
+AnimalChickenSlotIndex GetPlayerHeldChickenId(void);
 
 /*
  * Runs the player's normal context-sensitive action for the current held
@@ -1626,7 +1626,7 @@ void ClearPlayerHeldItem(void);
  * 结构，不会提供脚本层的越界错误。
  * 参数：food_id 为 ITEM_FOOD_* 或精确原始有效食品 ID。
  */
-void SetPlayerHeldFood(MaryItemFoodId food_id);
+void SetPlayerHeldFood(ItemFoodId food_id);
 
 /*
  * Constructs an article object, equips it as the player's unwrapped held
@@ -1640,7 +1640,7 @@ void SetPlayerHeldFood(MaryItemFoodId food_id);
  * 物品选择值，不会提供脚本层的越界错误。
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始有效物品 ID。
  */
-void SetPlayerHeldArticle(MaryItemArticleId article_id);
+void SetPlayerHeldArticle(ItemArticleId article_id);
 
 /*
  * Performs the same food construction and held-object transition as
@@ -1651,7 +1651,7 @@ void SetPlayerHeldArticle(MaryItemArticleId article_id);
  * 设为 1。
  * 参数：food_id 为 ITEM_FOOD_* 或精确原始有效食品 ID。
  */
-void SetPlayerHeldWrappedFood(MaryItemFoodId food_id);
+void SetPlayerHeldWrappedFood(ItemFoodId food_id);
 
 /*
  * Performs the same article construction and held-object transition as
@@ -1662,7 +1662,7 @@ void SetPlayerHeldWrappedFood(MaryItemFoodId food_id);
  * 标志设为 1。
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始有效物品 ID。
  */
-void SetPlayerHeldWrappedArticle(MaryItemArticleId article_id);
+void SetPlayerHeldWrappedArticle(ItemArticleId article_id);
 
 /*
  * Tests whether the player is holding an Article whose native
@@ -1680,7 +1680,7 @@ void SetPlayerHeldWrappedArticle(MaryItemArticleId article_id);
  * 参数：无。
  * 返回值：三层条件全部通过时为 TRUE，否则为 FALSE。
  */
-MaryBool CanDiscardPlayerHeldArticle(void);
+Bool CanDiscardPlayerHeldArticle(void);
 
 /*
  * Asks the shipment-box interaction handler to accept the currently held
@@ -1697,7 +1697,7 @@ MaryBool CanDiscardPlayerHeldArticle(void);
  * 参数：无。
  * 返回值：出货箱处理器接收手持物并启动玩家动作时为 TRUE；拒绝时为 FALSE。
  */
-MaryBool TryShipPlayerHeldItem(void);
+Bool TryShipPlayerHeldItem(void);
 
 /*
  * Throws the current held object in the direction the player is facing and
@@ -1727,7 +1727,7 @@ void ThrowPlayerHeldItem(void);
  * 写入工具 ID；原版脚本会在赠送钓竿前使用该哨兵。MFoMT-US/JP 调用点使用
  * 相同约定。
  */
-MaryItemToolId GetPlayerHeldToolId(void);
+ItemToolId GetPlayerHeldToolId(void);
 
 /*
  * Returns the number of copies in the player's held tool stack. This is an
@@ -1742,7 +1742,7 @@ MaryItemToolId GetPlayerHeldToolId(void);
  * 返回值：非空堆为 1-99；不存在有效手持工具堆时为
  * ITEM_TOOL_STACK_NOT_PRESENT。
  */
-MaryItemToolStackCount GetPlayerHeldToolStackCount(void);
+ItemToolStackCount GetPlayerHeldToolStackCount(void);
 
 /*
  * Sets the player's held object to a tool.
@@ -1760,7 +1760,7 @@ MaryItemToolStackCount GetPlayerHeldToolStackCount(void);
  * 声明的 1-99 取值域，不应依赖该回退行为。应用工具堆时会进入玩家通常的
  * 手持工具切换路径。
  */
-void SetPlayerHeldTool(MaryItemToolId tool_id, MaryItemToolRequestedStackCount stack_count);
+void SetPlayerHeldTool(ItemToolId tool_id, MaryItemToolRequestedStackCount stack_count);
 
 /*
  * Constructs an empty ToolStack and applies it through the same player
@@ -1783,7 +1783,7 @@ void ClearPlayerHeldTool(void);
  * 参数：food_id 为 ITEM_FOOD_* 或精确原始食品 ID。
  * 返回值：从零开始的物品槽位；没有该食品时返回 RUCKSACK_SLOT_NOT_FOUND。
  */
-MaryRucksackSlotIndex FindFoodInRucksack(MaryItemFoodId food_id);
+RucksackSlotIndex FindFoodInRucksack(ItemFoodId food_id);
 
 /*
  * Finds an article in the rucksack.
@@ -1795,21 +1795,21 @@ MaryRucksackSlotIndex FindFoodInRucksack(MaryItemFoodId food_id);
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始物品 ID。
  * 返回值：从零开始的物品槽位；没有该物品时返回 RUCKSACK_SLOT_NOT_FOUND。
  */
-MaryRucksackSlotIndex FindArticleInRucksack(MaryItemArticleId article_id);
+RucksackSlotIndex FindArticleInRucksack(ItemArticleId article_id);
 
 /*
  * Clears one rucksack item slot.
  * Parameter: slot_id is the zero-based rucksack item-slot index and accepts a
- * MaryRucksackSlotIndex symbol or the identical raw integer. The native path
+ * RucksackSlotIndex symbol or the identical raw integer. The native path
  * indexes the currently allocated item vector directly and performs no bounds
  * check; RUCKSACK_SLOT_NOT_FOUND and locked/out-of-range slots are invalid.
  *
  * 清空一个背包物品槽。
- * 参数：slot_id 为从 0 开始的背包物品槽序号，可使用 MaryRucksackSlotIndex
+ * 参数：slot_id 为从 0 开始的背包物品槽序号，可使用 RucksackSlotIndex
  * 符号或数值相同的原始整数。原生路径会直接索引当前分配的物品向量，不执行
  * 边界检查；RUCKSACK_SLOT_NOT_FOUND、尚未解锁及越界槽位均不可传入。
  */
-void ClearRucksackItemSlot(MaryRucksackSlotIndex slot_id);
+void ClearRucksackItemSlot(RucksackSlotIndex slot_id);
 
 /*
  * Finds the first free rucksack tool slot.
@@ -1822,7 +1822,7 @@ void ClearRucksackItemSlot(MaryRucksackSlotIndex slot_id);
  * 返回值：从零开始的农具槽位；当前已解锁农具槽全部占用时返回
  * RUCKSACK_SLOT_NOT_FOUND。
  */
-MaryRucksackSlotIndex GetFirstFreeRucksackToolSlot(void);
+RucksackSlotIndex GetFirstFreeRucksackToolSlot(void);
 
 /*
  * Finds the first free rucksack item slot.
@@ -1835,7 +1835,7 @@ MaryRucksackSlotIndex GetFirstFreeRucksackToolSlot(void);
  * 返回值：从零开始的物品槽位；当前已解锁物品槽全部占用时返回
  * RUCKSACK_SLOT_NOT_FOUND。
  */
-MaryRucksackSlotIndex GetFirstFreeRucksackItemSlot(void);
+RucksackSlotIndex GetFirstFreeRucksackItemSlot(void);
 
 /*
  * Attempts to add an article stack to the rucksack.
@@ -1853,8 +1853,8 @@ MaryRucksackSlotIndex GetFirstFreeRucksackItemSlot(void);
  * 返回值：未能加入背包的剩余份数；返回 0 表示请求数量全部装入当前已解锁
  * 的物品槽。
  */
-MaryItemUnaddedCount AddArticleToRucksack(
-    MaryItemArticleId article_id,
+ItemUnaddedCount AddArticleToRucksack(
+    ItemArticleId article_id,
     MaryRequestedInventoryCount requested_count
 );
 
@@ -1874,8 +1874,8 @@ MaryItemUnaddedCount AddArticleToRucksack(
  * 返回值：未能加入背包的剩余份数；返回 0 表示请求数量全部装入当前已解锁
  * 的物品槽。
  */
-MaryItemUnaddedCount AddFoodToRucksack(
-    MaryItemFoodId food_id,
+ItemUnaddedCount AddFoodToRucksack(
+    ItemFoodId food_id,
     MaryRequestedInventoryCount requested_count
 );
 
@@ -1895,8 +1895,8 @@ MaryItemUnaddedCount AddFoodToRucksack(
  * 返回值：未能加入背包的剩余数量；返回 0 表示请求数量全部装入当前已解锁
  * 的工具槽。
  */
-MaryItemUnaddedCount AddToolToRucksack(
-    MaryItemToolId tool_id,
+ItemUnaddedCount AddToolToRucksack(
+    ItemToolId tool_id,
     MaryRequestedInventoryCount requested_count
 );
 
@@ -1914,7 +1914,7 @@ MaryItemUnaddedCount AddToolToRucksack(
  * 原生例程会调用玩家的展示回调，并把事件／玩家动作状态切换为 0x19；它不会
  * 把工具加入任何存储容器。
  */
-void ShowPlayerHoldingTool(MaryItemToolId tool_id);
+void ShowPlayerHoldingTool(ItemToolId tool_id);
 
 /*
  * Applies signed changes to player stamina and fatigue.
@@ -1963,7 +1963,7 @@ void ChangePlayerStaminaAndFatigue(
  * 参数：无。
  * 返回值：手持工具时为非零，否则为零。
  */
-MaryBool IsPlayerHoldingTool(void);
+Bool IsPlayerHoldingTool(void);
 
 /*
  * Tests whether the specified tool is currently held, present in the
@@ -1975,7 +1975,7 @@ MaryBool IsPlayerHoldingTool(void);
  * 参数：tool_id 为 ITEM_TOOL_* 或精确原始工具 ID。
  * 返回值：拥有时为非零，否则为零。
  */
-MaryBool PlayerOwnsTool(MaryItemToolId tool_id);
+Bool PlayerOwnsTool(ItemToolId tool_id);
 
 /* Tests whether the player owns a specific food in the held-item slot,
  * rucksack, or refrigerator.
@@ -1986,7 +1986,7 @@ MaryBool PlayerOwnsTool(MaryItemToolId tool_id);
  * 参数：food_id 为 ITEM_FOOD_* 或精确原始食品 ID。
  * 返回值：拥有时为非零，否则为零。
  */
-MaryBool PlayerOwnsFood(MaryItemFoodId food_id);
+Bool PlayerOwnsFood(ItemFoodId food_id);
 
 /*
  * Tests whether the specified article is currently held, present in the
@@ -1998,7 +1998,7 @@ MaryBool PlayerOwnsFood(MaryItemFoodId food_id);
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始物品 ID。
  * 返回值：拥有时为非零，否则为零。
  */
-MaryBool PlayerOwnsArticle(MaryItemArticleId article_id);
+Bool PlayerOwnsArticle(ItemArticleId article_id);
 
 /*
  * Removes every copy of an article from the current held-object slot, all
@@ -2011,7 +2011,7 @@ MaryBool PlayerOwnsArticle(MaryItemArticleId article_id);
  * 副本。已包装和未包装副本都会按物品 ID 匹配；其他容器和物品类别不受影响。
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始有效物品 ID。
  */
-void RemoveAllOwnedArticles(MaryItemArticleId article_id);
+void RemoveAllOwnedArticles(ItemArticleId article_id);
 
 /*
  * Gives the player one Power Berry and runs the engine's acquisition action.
@@ -2069,7 +2069,7 @@ void ObtainMysticBerry(void);
  * 返回值：骑乘时为非零，否则为零。
  * 脚本通过该检查阻止骑马时进入室内，或执行骑乘状态下不可用的交互。
  */
-MaryBool IsPlayerRidingHorse(void);
+Bool IsPlayerRidingHorse(void);
 
 /*
  * Enters the player's persistent hot-spring bathing actor state after the
@@ -2130,14 +2130,14 @@ void ClearPreservedPlayerLocation(void);
  * Returns the map stored by PreservePlayerLocationForNextDay, or MAP_NONE
  * when no return location is active.
  * Parameters: none. Return value: the
- * preserved MaryMapId; it is not necessarily the currently displayed map.
+ * preserved MapId; it is not necessarily the currently displayed map.
  *
  * 返回 PreservePlayerLocationForNextDay 保存的地图；没有有效返回位置时返回
  * MAP_NONE。
  * 参数：无。
- * 返回值：保存的 MaryMapId；它不一定是当前显示的地图。
+ * 返回值：保存的 MapId；它不一定是当前显示的地图。
  */
-MaryMapId GetPreservedPlayerMapId(void);
+MapId GetPreservedPlayerMapId(void);
 
 /*
  * Makes the player eat one randomly selected cooked meal from the saved meal
@@ -2187,7 +2187,7 @@ void RestorePlayerAfterScriptedAnimation(void);
  * 参数：无。
  * 返回值：描述所捕获物品类别的 HELD_ITEM_KIND_* 值。
  */
-MaryHeldItemKind GetPresentedItemKind(void);
+HeldItemKind GetPresentedItemKind(void);
 
 /*
  * Returns the captured presentation ID. The native player actor stores this
@@ -2219,7 +2219,7 @@ int GetPresentedItemId(void);
  * 参数：无。
  * 返回值：捕获物品已包装时为 TRUE，否则为 FALSE。
  */
-MaryBool IsPresentedItemGiftWrapped(void);
+Bool IsPresentedItemGiftWrapped(void);
 
 /* Tests whether the held-tool slot, rucksack, or tool chest can accept a tool.
  * An empty held-tool slot accepts it; a nonempty held stack accepts only the
@@ -2233,7 +2233,7 @@ MaryBool IsPresentedItemGiftWrapped(void);
  * 参数：tool_id 为 ITEM_TOOL_* 或精确原始工具 ID。
  * 返回值：至少一个适用位置能够容纳时为非零；所有适用位置均已满时为零。
  */
-MaryBool CanReceiveTool(MaryItemToolId tool_id);
+Bool CanReceiveTool(ItemToolId tool_id);
 
 /*
  * Tests whether a food item can be received without being lost.
@@ -2249,7 +2249,7 @@ MaryBool CanReceiveTool(MaryItemToolId tool_id);
  * 非零；所有适用存放位置均已满时为零。商店脚本会在检查价格之后、交付商品
  * 之前调用它。
  */
-MaryBool CanReceiveFood(MaryItemFoodId food_id);
+Bool CanReceiveFood(ItemFoodId food_id);
 
 /* Tests whether the empty held-item slot, an unlocked rucksack item slot, or
  * the shelf can accept an article.
@@ -2261,7 +2261,7 @@ MaryBool CanReceiveFood(MaryItemFoodId food_id);
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始物品 ID。
  * 返回值：至少一个适用位置能够容纳时为非零；所有适用位置均已满时为零。
  */
-MaryBool CanReceiveArticle(MaryItemArticleId article_id);
+Bool CanReceiveArticle(ItemArticleId article_id);
 
 /*
  * Gives the basket to the player.
@@ -2281,7 +2281,7 @@ void GivePlayerBasket(void);
  * 参数：无。
  * 返回值：拥有时为非零，否则为零。
  */
-MaryBool PlayerHasBasket(void);
+Bool PlayerHasBasket(void);
 
 /*
  * Advances the rucksack to its next capacity tier.
@@ -2300,7 +2300,7 @@ void UpgradeRucksack(void);
  * 参数：无。
  * 返回值：RUCKSACK_UPGRADE_LEVEL_* 值。
  */
-MaryRucksackUpgradeLevel GetRucksackUpgradeLevel(void);
+RucksackUpgradeLevel GetRucksackUpgradeLevel(void);
 
 /*
  * Enables or disables the player actor's normal per-frame update.
@@ -2313,7 +2313,7 @@ MaryRucksackUpgradeLevel GetRucksackUpgradeLevel(void);
  * 参数：suspended 按布尔值处理；非零时
  * 跳过常规移动及动画选择更新，零则恢复。它不会暂停脚本引擎或对话系统。
  */
-void SetPlayerActorUpdateSuspended(MaryBool suspended);
+void SetPlayerActorUpdateSuspended(Bool suspended);
 /*
  * Reads the selected milestone bit from the local link-data record. Normal
  * event scripts set these bits when relationship or farm milestones are met;
@@ -2326,7 +2326,7 @@ void SetPlayerActorUpdateSuspended(MaryBool suspended);
  * 参数：milestone_id 为目标版本完整本地位域中的 LOCAL_LINK_MILESTONE_*。
  * 返回值：该位已设置时为非零。
  */
-MaryBool HasLocalLinkMilestone(MaryLocalLinkMilestoneId milestone_id);
+Bool HasLocalLinkMilestone(LocalLinkMilestoneId milestone_id);
 
 /*
  * Reads a milestone bit from the link partner's received data. The received
@@ -2339,7 +2339,7 @@ MaryBool HasLocalLinkMilestone(MaryLocalLinkMilestoneId milestone_id);
  * 参数：milestone_id 为目标版本完整接收位域中的 RECEIVED_LINK_MILESTONE_*。
  * 返回值：该位已设置时为非零。
  */
-MaryBool HasReceivedLinkMilestone(MaryReceivedLinkMilestoneId milestone_id);
+Bool HasReceivedLinkMilestone(ReceivedLinkMilestoneId milestone_id);
 
 /*
  * Sets one local pending link milestone.
@@ -2351,7 +2351,7 @@ MaryBool HasReceivedLinkMilestone(MaryReceivedLinkMilestoneId milestone_id);
  * 参数：milestone_id 为本地联机记录中从零开始的位索引。本函数不会修改另行
  * 存储的联机伙伴接收数据。
  */
-void SetLocalLinkMilestone(MaryLocalLinkMilestoneId milestone_id);
+void SetLocalLinkMilestone(LocalLinkMilestoneId milestone_id);
 
 /*
  * Clears one local pending link milestone.
@@ -2363,7 +2363,7 @@ void SetLocalLinkMilestone(MaryLocalLinkMilestoneId milestone_id);
  * 参数：milestone_id 为本地联机记录中从零开始的位索引。本函数不会修改另行
  * 存储的联机伙伴接收数据。
  */
-void ClearLocalLinkMilestone(MaryLocalLinkMilestoneId milestone_id);
+void ClearLocalLinkMilestone(LocalLinkMilestoneId milestone_id);
 
 /*
  * Tests whether today is a character's birthday. The native handler obtains
@@ -2382,7 +2382,7 @@ void ClearLocalLinkMilestone(MaryLocalLinkMilestoneId milestone_id);
  * 参数：character_id 为 CHARACTER_* 或目标版本的精确人物 ID。
  * 返回值：今天是该人物生日时为非零，否则为零。
  */
-MaryBool IsCharacterBirthdayToday(MaryCharacterId character_id);
+Bool IsCharacterBirthdayToday(CharacterId character_id);
 
 /*
  * Gets an NPC's friendship points.
@@ -2394,7 +2394,7 @@ MaryBool IsCharacterBirthdayToday(MaryCharacterId character_id);
  * 参数：character_id 为 CHARACTER_* 或目标版本的精确 ID。
  * 返回值：NPC 当前的友好度；ID 无法解析为 NPC 时返回零。
  */
-MaryNpcFriendshipValue GetNpcFriendship(MaryCharacterId character_id);
+MaryNpcFriendshipValue GetNpcFriendship(CharacterId character_id);
 
 /*
  * Adds a signed amount to an NPC's friendship points.
@@ -2411,7 +2411,7 @@ MaryNpcFriendshipValue GetNpcFriendship(MaryCharacterId character_id);
  * 溢出的极端调整量，因为结果可能在范围检查前回绕。人物 ID 无法解析时，
  * 不修改 NPC 状态。
  */
-void AddNpcFriendship(MaryCharacterId character_id, MaryNpcFriendshipDelta amount);
+void AddNpcFriendship(CharacterId character_id, MaryNpcFriendshipDelta amount);
 
 /*
  * Replaces an NPC's friendship value.
@@ -2424,7 +2424,7 @@ void AddNpcFriendship(MaryCharacterId character_id, MaryNpcFriendshipDelta amoun
  * 本函数直接写入低八位，不执行 AddNpcFriendship 的范围限制：256 变成 0，
  * -1 变成 255。无法解析的人物 ID 被忽略。
  */
-void SetNpcFriendship(MaryCharacterId character_id, MaryNpcFriendshipValue friendship);
+void SetNpcFriendship(CharacterId character_id, MaryNpcFriendshipValue friendship);
 
 /*
  * Gets the number of days since the player last spoke to an NPC.
@@ -2435,7 +2435,7 @@ void SetNpcFriendship(MaryCharacterId character_id, MaryNpcFriendshipValue frien
  * 参数：character_id 选择 NPC。
  * 返回值：保存的天数；ID 无效时返回零。
  */
-MaryDaysSinceNpcConversation GetDaysSinceLastSpokenToNpc(MaryCharacterId character_id);
+MaryDaysSinceNpcConversation GetDaysSinceLastSpokenToNpc(CharacterId character_id);
 
 /*
  * Records a conversation attempt with an NPC and resets days-since-last-spoken
@@ -2449,7 +2449,7 @@ MaryDaysSinceNpcConversation GetDaysSinceLastSpokenToNpc(MaryCharacterId charact
  * 交谈和刚刚交谈标志。
  * 参数：character_id 选择 NPC。
  */
-void MarkNpcSpokenTo(MaryCharacterId character_id);
+void MarkNpcSpokenTo(CharacterId character_id);
 
 /*
  * Tests whether the player has spoken to an NPC today.
@@ -2460,7 +2460,7 @@ void MarkNpcSpokenTo(MaryCharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：今天交谈过时为非零；否则或 ID 无效时为零。
  */
-MaryBool WasNpcSpokenToToday(MaryCharacterId character_id);
+Bool WasNpcSpokenToToday(CharacterId character_id);
 
 /*
  * Tests whether an NPC was spoken to in the engine's current interaction window.
@@ -2471,7 +2471,7 @@ MaryBool WasNpcSpokenToToday(MaryCharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：被标记为刚刚交谈过时为非零，否则为零。
  */
-MaryBool WasNpcSpokenToJustNow(MaryCharacterId character_id);
+Bool WasNpcSpokenToJustNow(CharacterId character_id);
 
 /*
  * Tests whether the player has met an NPC.
@@ -2482,7 +2482,7 @@ MaryBool WasNpcSpokenToJustNow(MaryCharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：已经见过时为非零；否则或 ID 无效时为零。
  */
-MaryBool HasMetNpc(MaryCharacterId character_id);
+Bool HasMetNpc(CharacterId character_id);
 
 /*
  * Records that an NPC has received a gift today and resets
@@ -2494,7 +2494,7 @@ MaryBool HasMetNpc(MaryCharacterId character_id);
  * 已见面或交谈标志。
  * 参数：character_id 选择 NPC。本操作会更新 WasNpcGiftedToday 查询的状态。
  */
-void MarkNpcGifted(MaryCharacterId character_id);
+void MarkNpcGifted(CharacterId character_id);
 
 /*
  * Tests whether an NPC has already received a gift today.
@@ -2505,7 +2505,7 @@ void MarkNpcGifted(MaryCharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：今天已收礼时为非零；否则或 ID 无效时为零。
  */
-MaryBool WasNpcGiftedToday(MaryCharacterId character_id);
+Bool WasNpcGiftedToday(CharacterId character_id);
 
 /*
  * Gets a romance candidate's love points.
@@ -2518,7 +2518,7 @@ MaryBool WasNpcGiftedToday(MaryCharacterId character_id);
  * 返回值：当前爱情度；ID 不是恋爱候选人时返回零。FOMT 对应女性候选人，
  * MFOMT 对应男性候选人。
  */
-MaryCharacterLoveValue GetCharacterLove(MaryCharacterId character_id);
+CharacterLoveValue GetCharacterLove(CharacterId character_id);
 
 /*
  * Adds a signed amount to a romance candidate's love points.
@@ -2533,7 +2533,7 @@ MaryCharacterLoveValue GetCharacterLove(MaryCharacterId character_id);
  * 原生 32 位加法结果限制到 0-65535，并非友好度的 0-255；极端调整量
  * 可能在范围检查前溢出。
  */
-void AddCharacterLove(MaryCharacterId character_id, MaryCharacterLoveDelta amount);
+void AddCharacterLove(CharacterId character_id, MaryCharacterLoveDelta amount);
 
 /*
  * Replaces a romance candidate's love points with an exact value.
@@ -2548,13 +2548,13 @@ void AddCharacterLove(MaryCharacterId character_id, MaryCharacterLoveDelta amoun
  * ID 不会修改候选人表。
  * 仅写入低 16 位：65536 变成 0，-1 变成 65535，并非封顶处理。
  */
-void SetCharacterLove(MaryCharacterId character_id, MaryCharacterLoveValue love);
+void SetCharacterLove(CharacterId character_id, CharacterLoveValue love);
 
 /*
  * Assigns an event script to a live scene entity.
  * Parameters: entity_id selects the scene entity; script_id is a symbol from
  * fomt_scripts.mary.h or the exact target-specific script-table ID.
- * entity_id uses MaryEntityId (ENTITY_*), not MaryCharacterId (CHARACTER_*):
+ * entity_id uses EntityId (ENTITY_*), not CharacterId (CHARACTER_*):
  * it addresses a live scene entity rather than the character-name table.
  * For NPC entities, stores the low 16 bits as a script override, without
  * executing the script immediately. Zero selects the entity's default script
@@ -2566,15 +2566,15 @@ void SetCharacterLove(MaryCharacterId character_id, MaryCharacterLoveValue love)
  *
  * 为当前场景中的实体绑定事件脚本。
  * 参数：entity_id 选择场景实体；script_id 为 fomt_scripts.mary.h 中的符号或
- * 目标版本脚本表的精确 ID。entity_id 使用 MaryEntityId（ENTITY_*），
- * 而不是 MaryCharacterId（CHARACTER_*）；它指向运行时场景实体，并非人物名称表。
+ * 目标版本脚本表的精确 ID。entity_id 使用 EntityId（ENTITY_*），
+ * 而不是 CharacterId（CHARACTER_*）；它指向运行时场景实体，并非人物名称表。
  * 对 NPC 实体，将脚本 ID 的低 16 位保存为覆盖值，不会立即执行该脚本。
  * 零表示使用实体默认脚本，而不是覆盖它。实体 70-73 则直接保存记录中的
  * 低 16 位脚本值；四个版本的读取函数均没有零值回退到默认脚本的逻辑。
  * 其他角色实体类型可能忽略此操作，
  * 不能假定所有实体都支持脚本绑定。须使用有效实体 ID；空槽检查不等于越界检查。
  */
-void SetEntityEventScript(MaryEntityId entity_id, MaryScriptId script_id);
+void SetEntityEventScript(EntityId entity_id, MaryScriptId script_id);
 
 /*
  * Clears the event script assigned to a live scene entity.
@@ -2594,7 +2594,7 @@ void SetEntityEventScript(MaryEntityId entity_id, MaryScriptId script_id);
  * 实体 70-73 则直接清零记录中的脚本半字；读取时返回零，不选择默认脚本。
  * 其他实体类型可能忽略该设置。与 SetEntityEventScript 一样，须使用有效实体 ID。
  */
-void ClearEntityEventScript(MaryEntityId entity_id);
+void ClearEntityEventScript(EntityId entity_id);
 
 /*
  * Opens the supermarket's main shopping interface and waits until it closes.
@@ -2617,7 +2617,7 @@ void OpenSupermarketShop(void);
  * SUPERMARKET_ITEM_* 或精确原始整数；四个已验证目标共用同一商品顺序。
  * 参数：item_id 为 SUPERMARKET_ITEM_* 或精确原始整数。
  */
-void PurchaseSupermarketItem(MarySupermarketItemId item_id);
+void PurchaseSupermarketItem(SupermarketItemId item_id);
 
 /*
  * Opens Won's merchant interface and waits until it closes.
@@ -2733,7 +2733,7 @@ void OpenGiftWrappingMenu(void);
  * notices, and achievement pages. US and JP use the same index range within
  * each game family, but the strings remain target-specific. The native viewer
  * also recognizes internal pseudo-page values 0x1000..0x1002; vanilla event
- * scripts do not pass those values here. MaryReferencePageId models the shared
+ * scripts do not pass those values here. ReferencePageId models the shared
  * prefix and the protagonist-version-specific tail of all four tables.
  * Parameter: page_id is a REFERENCE_PAGE_* value for the selected target.
  *
@@ -2742,11 +2742,11 @@ void OpenGiftWrappingMenu(void);
  * （0..189）。每个条目再指向一个以空指针结束的文本指针列表；教程、书籍、
  * 电话簿、信件、通知及成就页实际共用这张物理表。同一游戏族的 US/JP 使用相同
  * 索引范围，但字符串内容仍属于各自目标。原生查看器还识别 0x1000..0x1002
- * 三个内部伪页面值；原版事件脚本不会在这里传入这些值。MaryReferencePageId
+ * 三个内部伪页面值；原版事件脚本不会在这里传入这些值。ReferencePageId
  * 已分别建模四版共用前缀和按男女版变化的后半段。
  * 参数：page_id 为所选目标的 REFERENCE_PAGE_* 值。
  */
-void ShowReferencePage(MaryReferencePageId page_id);
+void ShowReferencePage(ReferencePageId page_id);
 
 /*
  * Opens the farmhouse bookshelf's collected-book list and waits until it
@@ -2838,7 +2838,7 @@ void OpenRecipeList(void);
 
 /*
  * Runs the Game Boy Advance/GameCube communication interface and waits for a
- * terminal MaryGameCubeLinkResult. All four VM wrappers use the same four
+ * terminal GameCubeLinkResult. All four VM wrappers use the same four
  * result classes. SUCCESS is the only result for which the vanilla Harvest
  * Goddess script imports received link milestones. CANCELED_OR_FAILED covers
  * the ordinary unsuccessful and user/partner cancellation paths;
@@ -2849,7 +2849,7 @@ void OpenRecipeList(void);
  * Parameters: none.
  *
  * 运行 Game Boy Advance/GameCube 通信界面，并等待终态
- * MaryGameCubeLinkResult。四版 VM 包装层使用相同的四类结果。
+ * GameCubeLinkResult。四版 VM 包装层使用相同的四类结果。
  * SUCCESS 是唯一会让原版女神脚本导入联机里程碑的结果；
  * CANCELED_OR_FAILED 覆盖普通失败及玩家／联机对方取消路径；
  * INCOMPATIBLE_SAVE_DATA 由显示两个游戏存档数据不兼容提示的原生
@@ -2857,7 +2857,7 @@ void OpenRecipeList(void);
  * 返回值：上述 GAMECUBE_LINK_RESULT_* 之一。
  * 参数：无。
  */
-MaryGameCubeLinkResult RunGameCubeLink(void);
+GameCubeLinkResult RunGameCubeLink(void);
 
 /*
  * Opens the name-entry interface for the selected target kind.
@@ -2875,7 +2875,7 @@ MaryGameCubeLinkResult RunGameCubeLink(void);
  * 参数：kind 选择 NAME_ENTRY_*；target_index 选择动物槽，单例目标使用
  * NAME_ENTRY_SINGLETON_SLOT。
  */
-void OpenNameEntry(MaryNameEntryKind kind, MaryNameEntryTargetIndex target_index);
+void OpenNameEntry(NameEntryKind kind, MaryNameEntryTargetIndex target_index);
 
 /*
  * Starts the farm-inheritance flashback shown during Thomas's opening
@@ -2915,7 +2915,7 @@ void OpenNameEntryKeyboard(void);
  *
  * 打开城镇地图并等待场景返回。allow_teleport 非零时允许选择传送目的地。
  */
-void OpenTownMap(MaryBool allow_teleport);
+void OpenTownMap(Bool allow_teleport);
 
 /*
  * Opens the festival-entry selector for one livestock family.
@@ -2927,7 +2927,7 @@ void OpenTownMap(MaryBool allow_teleport);
  * 参数：festival_kind 为 FESTIVAL_ANIMAL_*。
  * 返回值：所选动物从 0 开始的槽位；取消选择时为 -1。
  */
-MaryAnimalSlotIndex SelectFestivalAnimal(MaryFestivalAnimalKind festival_kind);
+AnimalSlotIndex SelectFestivalAnimal(FestivalAnimalKind festival_kind);
 
 /*
  * Runs the staff-credits sequence and waits for it to finish. The parameterless
@@ -2964,7 +2964,7 @@ void RunStaffCredits(void);
  * FARMING_TUTORIAL_*。
  * 参数：tutorial_kind 为 FARMING_TUTORIAL_*。
  */
-void OpenFarmingTutorial(MaryFarmingTutorialKind tutorial_kind);
+void OpenFarmingTutorial(FarmingTutorialKind tutorial_kind);
 
 /*
  * Runs the clock-menu preparation hook before fade-out and again after the
@@ -3046,7 +3046,7 @@ void RestoreAfterRecipeMenu(void);
  * 返回值：唱片机的一位 has_album 字段置位时为非零，否则为零。该状态与 Van
  * 商店的唱片解锁库存无关；唱片机交互脚本会在选择或播放音乐前调用本函数。
  */
-MaryBool RecordPlayerHasAlbum(void);
+Bool RecordPlayerHasAlbum(void);
 
 /*
  * Inserts an album article into the farmhouse record player and returns the
@@ -3071,7 +3071,7 @@ MaryBool RecordPlayerHasAlbum(void);
  * 不会改变唱片机，并返回 ITEM_ARTICLE_NONE。已有唱片的分支会先移除手持物，再把
  * 返回的旧唱片交还给玩家。
  */
-MaryItemArticleId SwapRecordPlayerAlbum(MaryItemArticleId article_id);
+ItemArticleId SwapRecordPlayerAlbum(ItemArticleId article_id);
 
 /*
  * Removes the album currently inserted in the farmhouse record player.
@@ -3085,7 +3085,7 @@ MaryItemArticleId SwapRecordPlayerAlbum(MaryItemArticleId article_id);
  * 返回值：取出的唱片物品 ID；没有唱片时返回引擎使用的空物品槽值。交互脚本
  * 会把该返回值作为玩家新拿起的物品。
  */
-MaryItemArticleId RemoveRecordPlayerAlbum(void);
+ItemArticleId RemoveRecordPlayerAlbum(void);
 
 /*
  * Attempts to light the fireplace associated with a map. The matching four-ROM
@@ -3095,30 +3095,30 @@ MaryItemArticleId RemoveRecordPlayerAlbum(void);
  * farmhouse accepts the change only when its upgrade level is greater than 1;
  * otherwise that branch has no effect. The farmhouse lit flag is cleared by its
  * daily update.
- * Parameter: map_id is one of the three supported MaryMapId values above.
+ * Parameter: map_id is one of the three supported MapId values above.
  *
  * 尝试点燃指定地图关联的壁炉。与其配套的四版查询操作证明，可读取的壁炉状态
  * 只有 MAP_MOUNTAIN_COTTAGE、MAP_FARMHOUSE 与 MAP_TOWN_COTTAGE 三项；本
  * setter 会把 map_id 交给原生地点状态分派器。FoMT 源码证明，农舍分支仅在
  * 扩建等级大于 1 时接受点燃操作，否则无效果；农舍每日更新会清除其点燃标志。
- * 参数：map_id 为上述三个受支持的 MaryMapId 之一。
+ * 参数：map_id 为上述三个受支持的 MapId 之一。
  */
-void LightFireplaceAtLocation(MaryMapId map_id);
+void LightFireplaceAtLocation(MapId map_id);
 
 /*
  * Tests whether the fireplace associated with a map is lit. All four native
  * wrappers dispatch exactly MAP_MOUNTAIN_COTTAGE, MAP_FARMHOUSE, and
  * MAP_TOWN_COTTAGE; every other map ID takes the explicit false branch.
- * Parameter: map_id is one of the three supported MaryMapId values above.
+ * Parameter: map_id is one of the three supported MapId values above.
  * Return value: TRUE when lit; FALSE when unlit or when map_id is unsupported.
  *
  * 判断指定地图关联的壁炉是否已经点燃。四个原生包装函数均只分派
  * MAP_MOUNTAIN_COTTAGE、MAP_FARMHOUSE 与 MAP_TOWN_COTTAGE；其他地图 ID
  * 明确进入返回 FALSE 的分支。
- * 参数：map_id 为上述三个受支持的 MaryMapId 之一。
+ * 参数：map_id 为上述三个受支持的 MapId 之一。
  * 返回值：已点燃时为 TRUE；未点燃或 map_id 不受支持时为 FALSE。
  */
-MaryBool IsFireplaceLitAtLocation(MaryMapId map_id);
+Bool IsFireplaceLitAtLocation(MapId map_id);
 
 /*
  * Places an article in the farmhouse vase and initializes its vase lifespan.
@@ -3131,7 +3131,7 @@ MaryBool IsFireplaceLitAtLocation(MaryMapId map_id);
  * 参数：article_id 通常为 ITEM_ARTICLE_FLOWER_*；也可继续传入精确整数，编译字节
  * 保持一致。花瓶交互脚本从手持物品取得该值，并与 GetVaseArticleId 配合使用。
  */
-void SetVaseArticleId(MaryItemArticleId article_id);
+void SetVaseArticleId(ItemArticleId article_id);
 
 /*
  * Gets the article currently placed in the farmhouse vase.
@@ -3147,7 +3147,7 @@ void SetVaseArticleId(MaryItemArticleId article_id);
  * FoMT-US 原生包装器会比较 FarmHouse 的物理 ITEM_ARTICLE_NONE，并在返回 VM 前
  * 映射成 -1；MFoMT 包装器及两个地区的脚本使用同一个脚本侧哨兵。
  */
-MaryItemArticleId GetVaseArticleId(void);
+ItemArticleId GetVaseArticleId(void);
 
 /*
  * Tests whether a chicken-coop feed trough is already filled.
@@ -3164,7 +3164,7 @@ MaryItemArticleId GetVaseArticleId(void);
  * 的地图图块刷新。饲料箱检查脚本会将其与
  * FillChickenFeedTrough 配对使用。
  */
-MaryBool IsChickenFeedTroughFilled(MaryChickenCoopFeedTroughIndex trough_index);
+Bool IsChickenFeedTroughFilled(ChickenCoopFeedTroughIndex trough_index);
 
 /*
  * Fills a chicken-coop feed trough.
@@ -3185,7 +3185,7 @@ MaryBool IsChickenFeedTroughFilled(MaryChickenCoopFeedTroughIndex trough_index);
  * 均用原始槽位编号索引 X 坐标表，没有独立容量检查。必须传入有效编号，不可依赖
  * 越界输入会安全地不执行任何操作。
  */
-void FillChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough_index);
+void FillChickenFeedTrough(ChickenCoopFeedTroughIndex trough_index);
 
 /*
  * Begins egg incubation in the selected coop incubator.
@@ -3208,7 +3208,7 @@ void FillChickenFeedTrough(MaryChickenCoopFeedTroughIndex trough_index);
  * 超出当前容量的编号会跳过存储写入，但外层上下文方法仍将该编号传给刷新
  * 回调。应使用有效孵化箱编号，不能将存储层保护等同于整个调用毫无影响。
  */
-void BeginEggIncubation(MaryChickenCoopIncubatorIndex incubator_index);
+void BeginEggIncubation(ChickenCoopIncubatorIndex incubator_index);
 
 /*
  * Tests whether a chicken-coop incubator is occupied.
@@ -3224,7 +3224,7 @@ void BeginEggIncubation(MaryChickenCoopIncubatorIndex incubator_index);
  * 返回值：已占用时为 TRUE；为空或超出当前孵化箱容量时均返回 FALSE，
  * 所以仅凭 FALSE 不能认定编号可用。孵化器检查脚本使用索引 0 和 1。
  */
-MaryBool IsIncubatorOccupied(MaryChickenCoopIncubatorIndex incubator_index);
+Bool IsIncubatorOccupied(ChickenCoopIncubatorIndex incubator_index);
 
 /*
  * Gets the number of usable incubators in the current chicken coop.
@@ -3239,7 +3239,7 @@ MaryBool IsIncubatorOccupied(MaryChickenCoopIncubatorIndex incubator_index);
  * 该函数读取鸡舍的一位扩建等级，不统计已占用或空闲孵化箱。四个原生版本使用
  * 相同规则。
  */
-MaryChickenCoopIncubatorCapacity GetIncubatorCapacity(void);
+ChickenCoopIncubatorCapacity GetIncubatorCapacity(void);
 
 /*
  * Tests whether the egg in an incubator has reached its hatch day.
@@ -3252,7 +3252,7 @@ MaryChickenCoopIncubatorCapacity GetIncubatorCapacity(void);
  * CHICKEN_COOP_INCUBATOR_NORTH，并按当前一个或两个孵化箱的容量校验。
  * 返回值：可以孵化时为非零，否则为零。
  */
-MaryBool IsEggReadyToHatch(MaryChickenCoopIncubatorIndex incubator_index);
+Bool IsEggReadyToHatch(ChickenCoopIncubatorIndex incubator_index);
 
 /*
  * Hatches a ready egg and inserts the new chick into the chicken-coop roster.
@@ -3275,7 +3275,7 @@ MaryBool IsEggReadyToHatch(MaryChickenCoopIncubatorIndex incubator_index);
  * 四个版本都在构造小鸡后、插入列表前增加 rand() % 10 的好感度（0-9 点）。
  * 构造时好感度初始化为零，因此这也是小鸡的初始总好感度，不是事件状态编号。
  */
-MaryAnimalChickenSlotIndex AttemptEggHatch(MaryChickenCoopIncubatorIndex incubator_index);
+AnimalChickenSlotIndex AttemptEggHatch(ChickenCoopIncubatorIndex incubator_index);
 
 /*
  * Tests whether a barn feed trough is already filled.
@@ -3298,7 +3298,7 @@ MaryAnimalChickenSlotIndex AttemptEggHatch(MaryChickenCoopIncubatorIndex incubat
  * 物理饲料槽索引不是动物记录索引。FoMT-US Barn::DayUpdate 汇总普通槽中的
  * 饲料，再分配给符合条件的动物；妊娠槽饲料则先检查该妊娠栏关联的动物。
  */
-MaryBool IsBarnFeedTroughFilled(MaryBarnFeedTroughIndex trough_index);
+Bool IsBarnFeedTroughFilled(BarnFeedTroughIndex trough_index);
 
 /*
  * Fills a barn feed trough with fodder.
@@ -3325,7 +3325,7 @@ MaryBool IsBarnFeedTroughFilled(MaryBarnFeedTroughIndex trough_index);
  * 刷新路径，该路径索引坐标表时没有沿用存储函数的容量检查。因此，存储函数
  * 拒绝越界编号并不保证整个 callable 会安全地不执行任何操作。
  */
-void FillBarnFeedTrough(MaryBarnFeedTroughIndex trough_index);
+void FillBarnFeedTrough(BarnFeedTroughIndex trough_index);
 
 /*
  * Starts the player's shipment-box deposit animation. The held object must
@@ -3355,7 +3355,7 @@ void StartShipmentBoxDepositAnimation(void);
  * 该函数读取畜舍的一位扩建等级，不统计已占用或空闲妊娠栏。四个原生版本使用
  * 相同规则。
  */
-MaryBarnPregnancyStallCapacity GetPregnancyStallCapacity(void);
+BarnPregnancyStallCapacity GetPregnancyStallCapacity(void);
 
 /*
  * Tests whether the cow or sheep in a pregnancy stall is ready to give birth.
@@ -3381,7 +3381,7 @@ MaryBarnPregnancyStallCapacity GetPregnancyStallCapacity(void);
  * BARN_PREGNANCY_STALL_SOUTH；扩建前只有北侧妊娠栏存在。
  * 返回值：可以生产时为非零，否则为零。
  */
-MaryBool IsBarnAnimalReadyToGiveBirth(MaryBarnPregnancyStallIndex pregnancy_stall_index);
+Bool IsBarnAnimalReadyToGiveBirth(BarnPregnancyStallIndex pregnancy_stall_index);
 
 /*
  * Delivers a ready cow or sheep and inserts the newborn into the barn roster.
@@ -3426,7 +3426,7 @@ MaryBool IsBarnAnimalReadyToGiveBirth(MaryBarnPregnancyStallIndex pregnancy_stal
  * 实现。这里记录的是原版实际数据流，不能把它当成可移植的初始化规则，也不
  * 能由编译器擅自修复。
  */
-MaryAnimalSlotIndex AttemptBarnAnimalBirth(MaryBarnPregnancyStallIndex pregnancy_stall_index);
+AnimalSlotIndex AttemptBarnAnimalBirth(BarnPregnancyStallIndex pregnancy_stall_index);
 
 /*
  * Permanently unlocks the mountain cottage awarded by the fiftieth wedding
@@ -3474,7 +3474,7 @@ void BuildSeasideCottage(void);
  * FALSE。它不会检查背包、置物柜、出货历史或缓存的事件变量。每日对话和成就
  * 脚本用它触发村民对展示黄金资材的特殊反应。
  */
-MaryBool HasGoldenLumberOnFarm(void);
+Bool HasGoldenLumberOnFarm(void);
 
 /*
  * Applies the open patch for a FoMT door ID to the current map. Scripts
@@ -3484,14 +3484,14 @@ MaryBool HasGoldenLumberOnFarm(void);
  * 将 FoMT 指定门的打开状态应用到当前地图。脚本可播放开门音效并让角色穿过入口。
  * 场景已绑定时立即分派。
  */
-void OpenDoor(MaryDoorIndex door_index);
+void OpenDoor(DoorIndex door_index);
 
 /*
  * Applies the closed patch for the same FoMT door ID used by OpenDoor.
  *
  * 将 OpenDoor 所用的同一 FoMT 门编号对应的关闭状态应用到当前地图。
  */
-void CloseDoor(MaryDoorIndex door_index);
+void CloseDoor(DoorIndex door_index);
 
 /*
  * Redraws the supermarket shelf after a rucksack purchase. It copies a fixed
@@ -3534,7 +3534,7 @@ void RedrawBlueFeatherShelfAfterPurchase(void);
  * 返回值：HARVEST_SPRITE_TASK_*；空闲或 ID 无法解析为小矮人时返回
  * HARVEST_SPRITE_TASK_NONE。
  */
-MaryHarvestSpriteTask GetHarvestSpriteCurrentTask(MaryCharacterId sprite_id);
+HarvestSpriteTask GetHarvestSpriteCurrentTask(CharacterId sprite_id);
 
 /*
  * Gets the remaining work days for a Harvest Sprite's current assignment.
@@ -3545,7 +3545,7 @@ MaryHarvestSpriteTask GetHarvestSpriteCurrentTask(MaryCharacterId sprite_id);
  * 参数：sprite_id 为该小矮人的 CHARACTER_* ID。
  * 返回值：剩余天数；ID 无效时返回零。
  */
-MaryHarvestSpriteWorkDays GetHarvestSpriteWorkDaysLeft(MaryCharacterId sprite_id);
+HarvestSpriteWorkDays GetHarvestSpriteWorkDaysLeft(CharacterId sprite_id);
 
 /*
  * Gets a Harvest Sprite's experience for one task category.
@@ -3558,9 +3558,9 @@ MaryHarvestSpriteWorkDays GetHarvestSpriteWorkDaysLeft(MaryCharacterId sprite_id
  * HARVEST_SPRITE_TASK_HARVEST、WATER 或 ANIMALS。
  * 返回值：保存的工作经验值；ID 无效时返回零。
  */
-MaryHarvestSpriteTaskExperience GetHarvestSpriteTaskExperience(
-    MaryCharacterId sprite_id,
-    MaryHarvestSpriteTask task
+HarvestSpriteTaskExperience GetHarvestSpriteTaskExperience(
+    CharacterId sprite_id,
+    HarvestSpriteTask task
 );
 
 /*
@@ -3572,7 +3572,7 @@ MaryHarvestSpriteTaskExperience GetHarvestSpriteTaskExperience(
  * 参数：sprite_id 为该小矮人的 CHARACTER_* ID。
  * 返回值：今天已经玩过时为非零，否则为零。
  */
-MaryBool HasHarvestSpritePlayedMinigameToday(MaryCharacterId sprite_id);
+Bool HasHarvestSpritePlayedMinigameToday(CharacterId sprite_id);
 
 /* Tests whether the selected sprite has nonzero minigame experience for a
  * task category. Parameters: sprite_id is the sprite's CHARACTER_* ID; task
@@ -3589,9 +3589,9 @@ MaryBool HasHarvestSpritePlayedMinigameToday(MaryCharacterId sprite_id);
  * 返回值：该类小游戏已有经验时为非零；没有经验、工作类型无效或人物 ID
  * 无法解析为小矮人时返回零。
  */
-MaryBool HasHarvestSpriteMinigameExperience(
-    MaryCharacterId sprite_id,
-    MaryHarvestSpriteTask task
+Bool HasHarvestSpriteMinigameExperience(
+    CharacterId sprite_id,
+    HarvestSpriteTask task
 );
 
 /*
@@ -3606,9 +3606,9 @@ MaryBool HasHarvestSpriteMinigameExperience(
  * HARVEST_SPRITE_WORK_DAYS_ONE_DAY、THREE_DAYS 或 ONE_WEEK。
  */
 void StartHarvestSpriteTask(
-    MaryCharacterId sprite_id,
-    MaryHarvestSpriteTask task,
-    MaryHarvestSpriteWorkDays days
+    CharacterId sprite_id,
+    HarvestSpriteTask task,
+    HarvestSpriteWorkDays days
 );
 
 /*
@@ -3622,7 +3622,7 @@ void StartHarvestSpriteTask(
  * 无法解析为小矮人的 ID 不产生操作。
  * 参数：sprite_id 为小矮人的 CHARACTER_* ID。
  */
-void ScheduleHarvestSpriteTaskToEndAfterToday(MaryCharacterId sprite_id);
+void ScheduleHarvestSpriteTaskToEndAfterToday(CharacterId sprite_id);
 
 /*
  * Tests whether the selected Harvest Sprite's runtime entity has completed or
@@ -3639,7 +3639,7 @@ void ScheduleHarvestSpriteTaskToEndAfterToday(MaryCharacterId sprite_id);
  * 返回值：当天已无可执行工作时为非零；仍有工作、ID 不属于七名小矮人或当前
  * 地图不存在该小矮人实体时为零。
  */
-MaryBool IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id);
+Bool IsHarvestSpriteDailyWorkComplete(CharacterId sprite_id);
 
 /*
  * Runs the selected Harvest Sprite's animal-care training minigame and waits
@@ -3652,7 +3652,7 @@ MaryBool IsHarvestSpriteDailyWorkComplete(MaryCharacterId sprite_id);
  * 返回 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 CHARACTER_* ID。
  * 返回值：成功或能力提升时为 TRUE，否则为 FALSE。
  */
-MaryBool RunHarvestSpriteAnimalCareMinigame(MaryCharacterId sprite_id);
+Bool RunHarvestSpriteAnimalCareMinigame(CharacterId sprite_id);
 
 /*
  * Runs the selected Harvest Sprite's harvesting training minigame and waits
@@ -3665,7 +3665,7 @@ MaryBool RunHarvestSpriteAnimalCareMinigame(MaryCharacterId sprite_id);
  * 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 CHARACTER_* ID。
  * 返回值：成功或能力提升时为 TRUE，否则为 FALSE。
  */
-MaryBool RunHarvestSpriteHarvestingMinigame(MaryCharacterId sprite_id);
+Bool RunHarvestSpriteHarvestingMinigame(CharacterId sprite_id);
 
 /*
  * Runs the selected Harvest Sprite's watering training minigame and waits for
@@ -3678,7 +3678,7 @@ MaryBool RunHarvestSpriteHarvestingMinigame(MaryCharacterId sprite_id);
  * 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 CHARACTER_* ID。
  * 返回值：成功或能力提升时为 TRUE，否则为 FALSE。
  */
-MaryBool RunHarvestSpriteWateringMinigame(MaryCharacterId sprite_id);
+Bool RunHarvestSpriteWateringMinigame(CharacterId sprite_id);
 
 /*
  * Runs the Chicken Festival contest sequence and waits for its result. Returns
@@ -3692,7 +3692,7 @@ MaryBool RunHarvestSpriteWateringMinigame(MaryCharacterId sprite_id);
  * 返回值：获胜时为 FESTIVAL_CONTEST_RESULT_WIN，否则为
  * FESTIVAL_CONTEST_RESULT_LOSS。
  */
-MaryFestivalContestResult RunChickenFestivalContest(void);
+FestivalContestResult RunChickenFestivalContest(void);
 
 /*
  * Runs the horse-race interface.
@@ -3705,7 +3705,7 @@ MaryFestivalContestResult RunChickenFestivalContest(void);
  * 返回值：取消界面时为
  * -1；未产生比赛结果而退出时为 0；玩家的马获胜时为 1，落败时为 2。
  */
-MaryFestivalHorseRaceInterfaceResult RunHorseRace(MaryFestivalHorseRaceMode race_mode);
+FestivalHorseRaceInterfaceResult RunHorseRace(FestivalHorseRaceMode race_mode);
 
 /*
  * Rebuilds the horse-race entry records, including the randomized NPC horse
@@ -3720,7 +3720,7 @@ MaryFestivalHorseRaceInterfaceResult RunHorseRace(MaryFestivalHorseRaceMode race
  * 标记为参赛，NPC_ONLY 则生成不含玩家马匹的阵容。邀请事件只在玩家同意参赛后
  * 使用 INCLUDE_PLAYER_HORSE。
  */
-void PrepareHorseRaceEntries(MaryFestivalHorseRaceEntryMode entry_mode);
+void PrepareHorseRaceEntries(FestivalHorseRaceEntryMode entry_mode);
 
 /*
  * Opens the horse-race medal exchange interface and waits until it closes.
@@ -3743,7 +3743,7 @@ void OpenHorseRaceMedalExchange(void);
  * 返回值：引擎的飞盘结果 FESTIVAL_CONTEST_RESULT_*；比赛脚本会将其直接写入
  * VAR_FRISBEE_TOURNAMENT_RESULT，自由练习脚本可以忽略该值。
  */
-MaryFestivalContestResult RunFrisbeeGame(MaryFestivalFrisbeeMode game_mode);
+FestivalContestResult RunFrisbeeGame(FestivalFrisbeeMode game_mode);
 
 /* Runs the Frisbee Tournament round entered from the beach-rules sign while
  * the tournament state is active. Normal-day practice uses
@@ -3781,7 +3781,7 @@ void PrepareAnimalFestivalOpponents(void);
  * 返回值：TV_SHOPPING_ITEM_*；当前没有可订购商品时返回
  * TV_SHOPPING_ITEM_NONE。
  */
-MaryTVShoppingItemId GetTVShoppingSelection(void);
+TVShoppingItemId GetTVShoppingSelection(void);
 
 /*
  * Returns the item stored as the pending TV Shopping delivery order.
@@ -3794,7 +3794,7 @@ MaryTVShoppingItemId GetTVShoppingSelection(void);
  * 返回值：TV_SHOPPING_ITEM_*；没有等待送货的订单时返回
  * TV_SHOPPING_ITEM_NONE。
  */
-MaryTVShoppingItemId GetPendingTVShoppingItem(void);
+TVShoppingItemId GetPendingTVShoppingItem(void);
 
 /*
  * Tests whether the pending TV Shopping order is ready to be delivered.
@@ -3811,7 +3811,7 @@ MaryTVShoppingItemId GetPendingTVShoppingItem(void);
  * 本函数不检查时段或其他竞争事件。四版原版农场进入分派脚本另行要求小时
  * 大于等于 6 且小于 12；前面的事件分支还可能优先于送货。
  */
-MaryBool IsTVShoppingDeliveryReady(void);
+Bool IsTVShoppingDeliveryReady(void);
 
 /*
  * Selects the item currently offered by the TV Shopping program.
@@ -3826,7 +3826,7 @@ MaryBool IsTVShoppingDeliveryReady(void);
  * 已下单时若把当前选择清为 NONE，会暂停原生送货计数：更新器要求当前选择
  * 和待送货商品均不是 NONE。
  */
-void SetTVShoppingSelection(MaryTVShoppingItemId item_id);
+void SetTVShoppingSelection(TVShoppingItemId item_id);
 
 /*
  * Confirms the current TV Shopping selection as the pending delivery order.
@@ -3888,7 +3888,7 @@ void CompleteTVShoppingDelivery(void);
  * 参数：无。
  * 返回值：Gotz 完成别墅施工后为非零，否则为零。
  */
-MaryBool IsVacationVillaBuilt(void);
+Bool IsVacationVillaBuilt(void);
 
 /*
  * Tests the maximum-friendship completion condition for every required,
@@ -3906,7 +3906,7 @@ MaryBool IsVacationVillaBuilt(void);
  * 参数：无。
  * 返回值：满足条件时为非零，否则为零。
  */
-MaryBool AreAllRequiredVillagersAtMaxFriendship(void);
+Bool AreAllRequiredVillagersAtMaxFriendship(void);
 
 /*
  * Tests all 15 crop-product records. Every record must be visible in the
@@ -3920,7 +3920,7 @@ MaryBool AreAllRequiredVillagersAtMaxFriendship(void);
  * 参数：无。
  * 返回值：完成时为非零，否则为零。
  */
-MaryBool HasShippedOneOfEachCrop(void);
+Bool HasShippedOneOfEachCrop(void);
 
 /*
  * Tests the maximum-affection condition for the dog, the horse when present,
@@ -3936,7 +3936,7 @@ MaryBool HasShippedOneOfEachCrop(void);
  * 参数：无。
  * 返回值：满足条件时为非零，否则为零。
  */
-MaryBool AreAllFarmAnimalsAtMaxAffection(void);
+Bool AreAllFarmAnimalsAtMaxAffection(void);
 
 /*
  * Tests all 20 mineral-product records. Every record must be visible in the
@@ -3949,7 +3949,7 @@ MaryBool AreAllFarmAnimalsAtMaxAffection(void);
  * 参数：无。
  * 返回值：完成时为非零，否则为零。
  */
-MaryBool HasShippedOneOfEachMineral(void);
+Bool HasShippedOneOfEachMineral(void);
 
 /*
  * Tests fishing-record slots 8 through 58: all 45 ordinary fish and all six
@@ -3963,7 +3963,7 @@ MaryBool HasShippedOneOfEachMineral(void);
  * 参数：无。
  * 返回值：完成时为非零，否则为零。
  */
-MaryBool HasCaughtEveryFishSpecies(void);
+Bool HasCaughtEveryFishSpecies(void);
 
 /*
  * Sums the caught-count field of fishing-record slots 8 through 58: all 45
@@ -3996,7 +3996,7 @@ MaryFishCount GetTotalFishCaught(void);
  * 返回值：上述六种订单至少成功领取过一种后为非零，否则为零。仅通过其他方式
  * 把农具放入存档，或因空间不足导致领取失败，不能据此证明该位会置位。
  */
-MaryBool HasObtainedMythicTool(void);
+Bool HasObtainedMythicTool(void);
 
 /* Tests every one of the 103 physical shipping-product records, IDs 0x00
  * through 0x66. Each record must be visible in the shipping list and have a
@@ -4010,7 +4010,7 @@ MaryBool HasObtainedMythicTool(void);
  * 参数：无。
  * 返回值：全部 103 项同时满足两个条件时为 TRUE，否则为 FALSE。
  */
-MaryBool HasShippedOneOfEachProduct(void);
+Bool HasShippedOneOfEachProduct(void);
 
 /*
  * Returns the player's current money. The four native handlers directly load
@@ -4122,7 +4122,7 @@ void DisableScriptedNpcControl(void);
  * 返回值：BLACKSMITH_ORDER_*；BLACKSMITH_ORDER_NONE 表示当前没有订单。物理
  * 字段宽六位，但原版订单域只使用 0-37。
  */
-MaryBlacksmithOrderId GetBlacksmithOrderId(void);
+BlacksmithOrderId GetBlacksmithOrderId(void);
 
 /*
  * Tests whether an order exists and its three-bit remaining-days field is zero.
@@ -4135,7 +4135,7 @@ MaryBlacksmithOrderId GetBlacksmithOrderId(void);
  * 返回值：仅当订单 bit 0-5 非零且计时 bit 6-8 全为零时为非零；没有订单或
  * 计时字段仍非零时返回零。
  */
-MaryBool IsBlacksmithOrderReady(void);
+Bool IsBlacksmithOrderReady(void);
 
 /*
  * Tries to collect the completed blacksmith order. This operation places the
@@ -4154,7 +4154,7 @@ MaryBool IsBlacksmithOrderReady(void);
  * 返回值：BLACKSMITH_COLLECTION_* 放置结果。NO_SPACE 不会清除订单，可在
  * 腾出空间后再次领取。
  */
-MaryBlacksmithCollectionResult CollectBlacksmithOrder(void);
+BlacksmithCollectionResult CollectBlacksmithOrder(void);
 
 /*
  * Requests the target in-game clock time.
@@ -4190,7 +4190,7 @@ void SetGameTime(MaryClockHour hour, MaryClockMinute minute);
  * 参数：letter_id 为所选目标的 LETTER_* 值。
  * 返回值：信件尚待阅读时为 TRUE，否则为 FALSE。
  */
-MaryBool IsLetterWaiting(MaryLetterId letter_id);
+Bool IsLetterWaiting(LetterId letter_id);
 
 /*
  * Tests the read/archive bitmap for one mailbox letter. This does not include
@@ -4202,7 +4202,7 @@ MaryBool IsLetterWaiting(MaryLetterId letter_id);
  * 参数：letter_id 为所选目标的 LETTER_* 值。
  * 返回值：信件已标记为已读时为 TRUE，否则为 FALSE。
  */
-MaryBool HasReceivedLetter(MaryLetterId letter_id);
+Bool HasReceivedLetter(LetterId letter_id);
 
 /*
  * Delivers a letter by setting its pending/unread bit. Repeating the call is
@@ -4212,7 +4212,7 @@ MaryBool HasReceivedLetter(MaryLetterId letter_id);
  * 通过设置待阅读位来投递信件。重复调用只会再次设置同一位，因此结果幂等。
  * 参数：letter_id 为所选目标的 LETTER_* 值。
  */
-void DeliverLetter(MaryLetterId letter_id);
+void DeliverLetter(LetterId letter_id);
 
 /*
  * Marks a letter as read by clearing its pending/unread bit and setting its
@@ -4222,7 +4222,7 @@ void DeliverLetter(MaryLetterId letter_id);
  * 将信件标记为已读：清除待阅读位，并设置已读／归档位。重复操作保持相同终态。
  * 参数：letter_id 为所选目标的 LETTER_* 值。
  */
-void MarkLetterRead(MaryLetterId letter_id);
+void MarkLetterRead(LetterId letter_id);
 
 /*
  * Returns the number of set bits in the pending/unread letter map.
@@ -4251,7 +4251,7 @@ MaryLetterCount GetSavedLetterCount(void);
  * for its navigation action. Unlike TalkMessage, this operation returns the
  * viewer action used by the caller to change channels or leave the program.
  * Parameters: message is a string from the current script's mary_text_table.
- * Return value: a MaryTelevisionInput value. Directional results select a
+ * Return value: a TelevisionInput value. Directional results select a
  * channel; TELEVISION_INPUT_ADVANCE_TEXT continues the current text and
  * TELEVISION_INPUT_TURN_OFF leaves the television.
  * Call SetTelevisionProgram first when the program requires a specific visual
@@ -4262,7 +4262,7 @@ MaryLetterCount GetSavedLetterCount(void);
  * 通过电视观看界面显示一段节目文本，并等待导航操作。它与 TalkMessage 不同，
  * 会返回供调用脚本切换频道或退出节目使用的观看界面操作值。
  * 参数：message 为当前脚本 mary_text_table 中的字符串。
- * 返回值：MaryTelevisionInput。方向键结果用于选择频道；
+ * 返回值：TelevisionInput。方向键结果用于选择频道；
  * TELEVISION_INPUT_ADVANCE_TEXT 继续当前文本，TELEVISION_INPUT_TURN_OFF
  * 离开电视界面。
  * 需要特定节目画面时先调用 SetTelevisionProgram，最后一段文本后调用
@@ -4270,21 +4270,21 @@ MaryLetterCount GetSavedLetterCount(void);
  * 四版原生叶函数均以速率 0x40 提交文本并请求观看器状态 0x11，不使用普通
  * 对话窗口状态。
  */
-MaryTelevisionInput ShowTelevisionMessage(const char *message);
+TelevisionInput ShowTelevisionMessage(const char *message);
 
 /*
  * Selects the television program presentation used by subsequent television
- * messages. The value is a MaryTelevisionProgramId, not a script ID. All four
+ * messages. The value is a TelevisionProgramId, not a script ID. All four
  * native leaves dispatch through television-viewer virtual method offset 0x118.
  * Parameters: program_id is the television program/presentation slot.
  * Return value: none.
  *
- * 选择后续电视文本使用的节目显示样式。该值是 MaryTelevisionProgramId，
+ * 选择后续电视文本使用的节目显示样式。该值是 TelevisionProgramId，
  * 不是脚本 ID。四版原生叶函数均通过电视观看器虚表偏移 0x118 分派。
  * 参数：program_id 为电视节目/显示槽位。
  * 返回值：无。
  */
-void SetTelevisionProgram(MaryTelevisionProgramId program_id);
+void SetTelevisionProgram(TelevisionProgramId program_id);
 
 /*
  * Ends the active television-program presentation after its final message.
@@ -4335,17 +4335,17 @@ void RefreshAllNpcSchedules(void);
  * 返回值：解析器返回记录时为 TRUE，否则为 FALSE。
  * 遍历牛羊棚或鸡舍槽位时，应先调用本函数再读取动物属性。
  */
-MaryBool DoesAnimalExist(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+Bool DoesAnimalExist(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Creates and registers the farm's horse, then creates its runtime entity.
  * Parameters: skip_creation must be FALSE to perform creation; any nonzero
  * value returns without creating the horse. The reachable initial facing is
  * therefore always zero (down), not a selectable direction. age_stage is a
- * MaryAnimalHorseAgeStage whose value is converted to age_stage * 120 days and
+ * AnimalHorseAgeStage whose value is converted to age_stage * 120 days and
  * stored in a ten-bit age field. Noncanonical values wrap rather than clamp
  * to a growth stage (for example, 128 becomes zero days);
- * map_id is the initial MaryMapId; x and y are absolute map coordinates.
+ * map_id is the initial MapId; x and y are absolute map coordinates.
  * The shipped horse-offer events use entity slot 44 internally after this
  * call.
  * If the farm already has a registered horse, the registration helper keeps
@@ -4355,18 +4355,18 @@ MaryBool DoesAnimalExist(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_
  * 创建并登记农场的马，随后创建其运行时实体。
  * 参数：skip_creation 必须为 FALSE 才执行创建，任何非零值都会直接返回、不创建马。
  * 因此实际可达的初始朝向固定为零（向下），不是可选朝向。age_stage 为
- * MaryAnimalHorseAgeStage，引擎会将其
+ * AnimalHorseAgeStage，引擎会将其
  * 换算为 age_stage * 120 天后存入 10 位年龄字段。非标准值会截断回绕，
  * 而非限制到有效成长阶段（例如 128 会变成零天）。
- * map_id 为初始 MaryMapId；x、y 为绝对地图坐标。
+ * map_id 为初始 MapId；x、y 为绝对地图坐标。
  * 原版送马事件在本调用后使用运行时实体槽 44。
  * 如果农场已有登记的马，登记辅助函数保留原记录；外层函数仍继续运行时实体
  * 的设置流程。因此这既不是通用覆盖操作，也不能保证重复调用完全无影响。
  */
 void CreateFarmHorse(
-    MaryBool skip_creation,
-    MaryAnimalHorseAgeStage age_stage,
-    MaryMapId map_id,
+    Bool skip_creation,
+    AnimalHorseAgeStage age_stage,
+    MapId map_id,
     MaryMapSpaceX x,
     MaryMapSpaceY y);
 
@@ -4394,7 +4394,7 @@ void CreateFarmHorse(
  * 参数：skip_removal 为 FALSE 时执行移除；unused_value 只保留被 VM 弹出的原始
  * 栈操作数，原生逻辑不读取其值。
  */
-void RemoveFarmHorse(MaryBool skip_removal, int unused_value);
+void RemoveFarmHorse(Bool skip_removal, int unused_value);
 
 /*
  * Copies the selected animal's name into a text string-substitution slot.
@@ -4426,9 +4426,9 @@ void RemoveFarmHorse(MaryBool skip_removal, int unused_value);
  * TEXT_VARIABLE_* 槽；越界整数不是可用的额外替换槽。
  */
 void GetAnimalName(
-    MaryTextVariableSlot text_variable,
-    MaryAnimalKind animal_kind,
-    MaryAnimalSlotIndex animal_index
+    TextVariableSlot text_variable,
+    AnimalKind animal_kind,
+    AnimalSlotIndex animal_index
 );
 
 /*
@@ -4451,7 +4451,7 @@ void GetAnimalName(
  * 返回值：已准备动物交互所选的从零开始名册槽；脱离该上下文时，原始值没有
  * 受支持的含义。
  */
-MaryAnimalSlotIndex GetInteractingAnimalIndex(void);
+AnimalSlotIndex GetInteractingAnimalIndex(void);
 
 /*
  * Tests the selected animal's daily talked-to flag.
@@ -4465,7 +4465,7 @@ MaryAnimalSlotIndex GetInteractingAnimalIndex(void);
  * 牛羊共享畜棚名册，鸡另用鸡舍名册，马和狗忽略槽位。动物解析失败时返回零。
  * 返回值：记录字节 0x19 第 4 位的规范化布尔值；当日已经交谈时为 TRUE。
  */
-MaryBool HasAnimalBeenTalkedTo(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+Bool HasAnimalBeenTalkedTo(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Sets the selected animal's daily talked-to flag.
@@ -4485,7 +4485,7 @@ MaryBool HasAnimalBeenTalkedTo(MaryAnimalKind animal_kind, MaryAnimalSlotIndex a
  * 原版交互脚本另外调用 AddAnimalAffection。动物解析失败时不写入；马和狗
  * 忽略槽位参数。原生 setter 只设置记录字节 0x19 的第 4 位并保留其余位。
  */
-void SetAnimalTalkedTo(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+void SetAnimalTalkedTo(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Adds a signed amount to the selected animal's affection.
@@ -4504,8 +4504,8 @@ void SetAnimalTalkedTo(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_in
  * 应避免在检查前导致溢出的极端增量。无法解析到动物时不写入好感度。
  */
 void AddAnimalAffection(
-    MaryAnimalKind animal_kind,
-    MaryAnimalSlotIndex animal_index,
+    AnimalKind animal_kind,
+    AnimalSlotIndex animal_index,
     MaryAnimalAffectionDelta amount
 );
 
@@ -4529,7 +4529,7 @@ void AddAnimalAffection(
  * 返回值：不高兴时为非零，否则为零。
  * 对应的准确存储字段为记录字节 0x1C 第 6 位。
  */
-MaryBool IsAnimalUnhappy(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+Bool IsAnimalUnhappy(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Tests whether the selected livestock animal is sick.
@@ -4551,7 +4551,7 @@ MaryBool IsAnimalUnhappy(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_
  * 返回值：生病时为非零，否则为零。
  * 对应的准确存储字段为记录字节 0x1C 第 7 位。
  */
-MaryBool IsAnimalSick(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+Bool IsAnimalSick(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Tests whether the selected barn animal is pregnant.
@@ -4571,7 +4571,7 @@ MaryBool IsAnimalSick(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_ind
  * 为共享牛羊棚中从 0 开始的槽位。
  * 返回值：记录字节 0x24 第 0 位，规范化为零或一。
  */
-MaryBool IsAnimalPregnant(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+Bool IsAnimalPregnant(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Returns the healthy-pregnancy day counter for the selected barn animal.
@@ -4597,8 +4597,8 @@ MaryBool IsAnimalPregnant(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal
  * 它是普通数量，不是事件状态枚举。
  */
 MaryAnimalHealthyPregnancyDays GetAnimalHealthyPregnancyDays(
-    MaryAnimalKind animal_kind,
-    MaryAnimalSlotIndex animal_index
+    AnimalKind animal_kind,
+    AnimalSlotIndex animal_index
 );
 
 /*
@@ -4619,7 +4619,7 @@ MaryAnimalHealthyPregnancyDays GetAnimalHealthyPregnancyDays(
  * 证明动物存在。
  * 返回值：0-1023 的原始年龄计数；解析失败时为零。
  */
-MaryAnimalAgeDays GetAnimalAge(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+MaryAnimalAgeDays GetAnimalAge(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Returns the selected animal's affection value.
@@ -4641,8 +4641,8 @@ MaryAnimalAgeDays GetAnimalAge(MaryAnimalKind animal_kind, MaryAnimalSlotIndex a
  * 限制到 250，但读取函数不会裁剪存档中的 251-255。零不能单独证明动物存在。
  */
 MaryAnimalAffectionValue GetAnimalAffection(
-    MaryAnimalKind animal_kind,
-    MaryAnimalSlotIndex animal_index
+    AnimalKind animal_kind,
+    AnimalSlotIndex animal_index
 );
 
 /*
@@ -4654,18 +4654,18 @@ MaryAnimalAffectionValue GetAnimalAffection(
  * sheep, and chicken use it to resolve a family-local record. An invalid kind,
  * a missing horse, or an unresolved livestock slot returns zero. When
  * animal_kind is a statically known symbol, the decompiler uses
- * MaryAnimalPetGrowthStage, MaryAnimalCowGrowthStage, MaryAnimalSheepGrowthStage, or
- * MaryAnimalChickenGrowthStage as appropriate.
+ * AnimalPetGrowthStage, AnimalCowGrowthStage, AnimalSheepGrowthStage, or
+ * AnimalChickenGrowthStage as appropriate.
  *
  * 返回指定动物的成长阶段值。
  * 参数：animal_kind 为 ANIMAL_KIND_*；animal_index 为该类别内从 0 开始的槽位。
  * 返回值：由 animal_kind 选择的马、牛、羊、鸡或狗的引擎成长阶段值。马和狗
  * 忽略 animal_index；牛、羊、鸡用它解析各自类别内的记录。动物类别无效、马
  * 不存在或家畜槽无法解析时返回零。当 animal_kind 是静态可知的符号时，反编译器
- * 会按物种选用 MaryAnimalPetGrowthStage、MaryAnimalCowGrowthStage、MaryAnimalSheepGrowthStage
- * 或 MaryAnimalChickenGrowthStage。
+ * 会按物种选用 AnimalPetGrowthStage、AnimalCowGrowthStage、AnimalSheepGrowthStage
+ * 或 AnimalChickenGrowthStage。
  */
-int GetAnimalGrowthStage(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+int GetAnimalGrowthStage(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Tests whether the selected sheep has been sheared.
@@ -4677,7 +4677,7 @@ int GetAnimalGrowthStage(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_
  * 参数：sheep_index 为共享牛羊棚中从 0 开始的羊槽位。
  * 返回值：已经剪毛时为非零；未剪毛或共享畜棚槽无法解析为羊记录时为零。
  */
-MaryBool IsSheepSheared(MaryAnimalSlotIndex sheep_index);
+Bool IsSheepSheared(AnimalSlotIndex sheep_index);
 
 /*
  * Counts cows, sheep, or chickens whose stored life state matches the requested
@@ -4696,8 +4696,8 @@ MaryBool IsSheepSheared(MaryAnimalSlotIndex sheep_index);
  * 无效类别返回零。动物死亡汇总事件会在清理相应记录前读取两种死亡状态。
  */
 MaryAnimalCount CountAnimalsByLifeState(
-    MaryAnimalKind animal_kind,
-    MaryLivestockLifeState life_state);
+    AnimalKind animal_kind,
+    LivestockLifeState life_state);
 
 /*
  * Builds the localized list of livestock that died from neglect and displays
@@ -4755,7 +4755,7 @@ void RemoveNaturallyDeadLivestock(void);
  * 参数：barn_slot 为从 0 开始的共享牛羊棚槽位。
  * 返回值：槽位中为牛时为非零；为羊、空槽或越界槽时均返回零。
  */
-MaryBool IsCowAtBarnSlot(MaryAnimalSlotIndex barn_slot);
+Bool IsCowAtBarnSlot(AnimalSlotIndex barn_slot);
 
 /*
  * Returns the number of cow records currently present within barn capacity.
@@ -4823,7 +4823,7 @@ MaryAnimalCount GetChickenCount(void);
  * 联动调用：GetContestAnimalIndex 读取登记槽位；比赛或事件结束后由
  * ClearContestAnimal 清除登记。
  */
-void SetContestAnimal(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_index);
+void SetContestAnimal(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Clears the registered contest entrant for one animal family.
@@ -4840,7 +4840,7 @@ void SetContestAnimal(MaryAnimalKind animal_kind, MaryAnimalSlotIndex animal_ind
  * 马和狗同样通过固定实体 ID 恢复。无效类别不执行操作。
  * 联动调用：SetContestAnimal 负责登记；GetContestAnimalIndex 读取其槽位。
  */
-void ClearContestAnimal(MaryAnimalKind animal_kind);
+void ClearContestAnimal(AnimalKind animal_kind);
 
 /*
  * Returns the selected contest entrant slot for an animal family.
@@ -4854,7 +4854,7 @@ void ClearContestAnimal(MaryAnimalKind animal_kind);
  * 返回值：所选动物在该类别内从 0 开始的槽位；马和狗的已转移实体存在时返回槽位零。
  * 未登记／实体不存在或 animal_kind 无效时返回 -1。
  */
-MaryAnimalSlotIndex GetContestAnimalIndex(MaryAnimalKind animal_kind);
+AnimalSlotIndex GetContestAnimalIndex(AnimalKind animal_kind);
 
 /*
  * Writes the current catch's localized fish name into a numbered text-variable
@@ -4869,7 +4869,7 @@ MaryAnimalSlotIndex GetContestAnimalIndex(MaryAnimalKind animal_kind);
  * 应在捕获结果已经写入当前鱼事件状态后调用；GetCaughtFishSize 及两个鱼属性判断
  * 函数读取同一状态。
  */
-void SetTextVariableToCaughtFishName(MaryTextVariableSlot text_variable);
+void SetTextVariableToCaughtFishName(TextVariableSlot text_variable);
 
 /*
  * Returns the size of the fish currently being processed by the event.
@@ -4894,7 +4894,7 @@ MaryFishSize GetCaughtFishSize(void);
  * 参数：无。
  * 返回值：属于最大尺寸纪录时为非零，否则为零。
  */
-MaryBool IsCaughtFishMaximumSize(void);
+Bool IsCaughtFishMaximumSize(void);
 
 /*
  * Tests whether the current catch belongs to the special Fish King group.
@@ -4908,7 +4908,7 @@ MaryBool IsCaughtFishMaximumSize(void);
  * 返回值：属于鱼王时为非零，否则为零。FoMT-US 的奖励对话称其为 “River King”，
  * MFoMT-US 则写作 “king fish”；中性的 callable 名称有意兼容两套官方文本。
  */
-MaryBool IsCaughtFishKing(void);
+Bool IsCaughtFishKing(void);
 
 /*
  * Selects the partner index used by the upcoming Moon-Viewing Festival.
@@ -4931,7 +4931,7 @@ MaryBool IsCaughtFishKing(void);
  * 随机性，但并不是在全部同分候选人之间作均匀随机选择。无人满足条件时，FoMT
  * 固定回退到 Popuri，MFoMT 固定回退到 Rick。
  */
-MaryFestivalMoonViewingPartner SelectMoonViewingPartner(void);
+FestivalMoonViewingPartner SelectMoonViewingPartner(void);
 /*
  * Rates the food currently held by the player for the active Cooking Festival
  * theme.
@@ -4956,11 +4956,11 @@ MaryFestivalMoonViewingPartner SelectMoonViewingPartner(void);
  * ITEM_FOOD_NONE；有效的手持食品在类别及评分判断前便记录其 ID，即使随后评分
  * 为不合格，也不代表该变量会恢复为 ITEM_FOOD_NONE。
  */
-MaryFestivalCookingDishRating GetCookingFestivalDishRating(void);
+FestivalCookingDishRating GetCookingFestivalDishRating(void);
 
 /*
  * Selects the weighted mineral gift for Thomas's Winter 25 stocking event.
- * Parameters: none. Return value: MaryThomasStockingGift values 1-5; the
+ * Parameters: none. Return value: ThomasStockingGift values 1-5; the
  * delivery script maps them to Mystrile, Orichalc, Moon Stone, Sand Rose, or
  * Alexandrite respectively.
  *
@@ -4970,20 +4970,20 @@ MaryFestivalCookingDishRating GetCookingFestivalDishRating(void);
  * delivery state, or existing gift; those checks belong to the event script.
  *
  * 为 Thomas 的冬 25 日袜子礼物事件按权重选择矿石礼物。
- * 参数：无。返回值：MaryThomasStockingGift 的 1-5；送礼脚本依次把它们映射为
+ * 参数：无。返回值：ThomasStockingGift 的 1-5；送礼脚本依次把它们映射为
  * 秘银、奥利哈钢、月亮石、沙漠玫瑰石和亚历山大石。
  *
  * 四版原生 handler 都取 rand() >> 4 的低八位，并使用相同的五项权重表。按
  * 256 种输入精确计算，各结果依次占 126、43、43、43、1 种。选择器本身不检查
  * 袜子、背包、送达状态或已有礼物；这些条件由事件脚本处理。
  */
-MaryThomasStockingGift SelectThomasStockingGift(void);
+ThomasStockingGift SelectThomasStockingGift(void);
 
 /*
  * Draws one article ID from the weighted gift table used by post-marriage
  * spouse-present events.
  * Parameters: none. Return value: the selected
- * MaryItemArticleId, suitable for SetPlayerHeldArticle or its wrapped variant.
+ * ItemArticleId, suitable for SetPlayerHeldArticle or its wrapped variant.
  * All four targets use the same table. Exact counts out of 256 are:
  * Amethyst 126, Topaz 43, Ruby 43, Diamond 43, and Pink Diamond 1. The
  * selector only draws and returns the article ID; it does not inspect or
@@ -4991,13 +4991,13 @@ MaryThomasStockingGift SelectThomasStockingGift(void);
  *
  * 从婚后配偶赠礼事件使用的加权礼物表中抽取一个物品 ID。
  * 参数：无。
- * 返回值：选中的 MaryItemArticleId，可直接传给 SetPlayerHeldArticle
+ * 返回值：选中的 ItemArticleId，可直接传给 SetPlayerHeldArticle
  * 或其包装物品版本。
  * 四个版本使用相同的表。按 256 种输入精确计算，紫水晶占 126，黄玉占 43，
  * 红宝石占 43，钻石占 43，粉红钻石占 1。选择器只抽取并返回物品 ID，不检查
  * 或修改背包、包装、婚姻状态或事件状态。
  */
-MaryItemArticleId GetRandomSpouseGiftArticleId(void);
+ItemArticleId GetRandomSpouseGiftArticleId(void);
 
 /*
  * Unlocks the next Van-shop music album made available by GameCube link
@@ -5017,7 +5017,7 @@ MaryItemArticleId GetRandomSpouseGiftArticleId(void);
  * 在偏移 0x16 保存已解锁前缀长度，在偏移 0x14 保存逐唱片移除／售出位图。
  * 本函数只增加前缀长度，不会清除或恢复任何唱片的位图状态。
  */
-MaryBool UnlockNextVanAlbum(void);
+Bool UnlockNextVanAlbum(void);
 
 /*
  * Tests whether all ten GameCube-link albums are currently available in
@@ -5034,7 +5034,7 @@ MaryBool UnlockNextVanAlbum(void);
  * 商店库存中移除时为 1；否则为 0。具体而言，已解锁前缀长度必须至少为 10，
  * 且移除／售出位图中对应十个位必须全部为 0。
  */
-MaryBool AreAllVanAlbumsAvailable(void);
+Bool AreAllVanAlbumsAvailable(void);
 
 /*
  * Stores a preset nickname that the player's spouse will use for the player.
@@ -5185,11 +5185,11 @@ void EnableShootingStarShippingBonus(void);
 
 /*
  * Returns the cumulative shipped count for a product.
- * Parameter: product_id is the target-specific MaryProductId. This is the
- * complete ShippingBin table domain 0x00..0x66, not MaryItemFoodId or
- * MaryItemArticleId. Values above 0x66 return zero. The native comparison is
+ * Parameter: product_id is the target-specific ProductId. This is the
+ * complete ShippingBin table domain 0x00..0x66, not ItemFoodId or
+ * ItemArticleId. Values above 0x66 return zero. The native comparison is
  * signed and does not reject negative raw integers, which can index before
- * the table; callers must therefore use MaryProductId rather than treating
+ * the table; callers must therefore use ProductId rather than treating
  * this as a generally range-safe integer API.
  * Return value: the entry's 31-bit cumulative shipped amount when its display
  * flag is enabled, otherwise zero. Shipping saturates the stored count at
@@ -5197,13 +5197,13 @@ void EnableShootingStarShippingBonus(void);
  *
  * 返回指定产品的累计出货量。
  * 参数：product_id 为目标版本完整的 ShippingBin 表编号域 0x00..0x66；它不是
- * MaryItemFoodId 或 MaryItemArticleId。大于 0x66 的值返回零。原生比较使用有符号条件，
- * 不会拒绝负的原始整数，负值可能索引到表之前；调用方必须使用 MaryProductId，
+ * ItemFoodId 或 ItemArticleId。大于 0x66 的值返回零。原生比较使用有符号条件，
+ * 不会拒绝负的原始整数，负值可能索引到表之前；调用方必须使用 ProductId，
  * 不能把它当作对任意整数都安全的接口。
  * 返回值：显示标志已启用时返回该表项的 31 位累计出货量，否则返回零。出货时
  * 存储计数会在 1,000,000,000 饱和。
  */
-MaryProductShippedCount GetAmountShipped(MaryProductId product_id);
+MaryProductShippedCount GetAmountShipped(ProductId product_id);
 
 /*
  * Initializes the player's child record when needed, then creates and enables
@@ -5229,7 +5229,7 @@ void CreatePlayerChildEntity(void);
 /*
  * Sets a runtime entity's explicitly selected map and target coordinates.
  * Parameters: entity_id is the runtime actor ID; map_id is a
- * MaryMapId; x and y are target map coordinates. Unlike SetEntityPosition,
+ * MapId; x and y are target map coordinates. Unlike SetEntityPosition,
  * this uses map_id rather than the current scene map. The dispatcher passes
  * zero as the actor-facing argument. This is not a guarantee of save-file
  * persistence or entity creation. For ENTITY_PLAYER it reaches the same
@@ -5241,7 +5241,7 @@ void CreatePlayerChildEntity(void);
  *
  * 设置运行时实体的指定地图和目标坐标。
  * 参数：entity_id 为运行时
- * 角色 ID；map_id 为 MaryMapId；x、y 为目标地图坐标。它与
+ * 角色 ID；map_id 为 MapId；x、y 为目标地图坐标。它与
  * SetEntityPosition 不同，使用 map_id 而非当前场景地图。分派器把角色朝向参数
  * 设为零。本调用不保证写入存档或创建实体。对 ENTITY_PLAYER 而言，它会进入与
  * SetEntityPosition 相同的版本专用定位副作用路径：矿地图可能更新两座矿共用的
@@ -5250,8 +5250,8 @@ void CreatePlayerChildEntity(void);
  * 受保护访问计数。
  */
 void RelocateEntityToMap(
-    MaryEntityId entity_id,
-    MaryMapId map_id,
+    EntityId entity_id,
+    MapId map_id,
     MaryMapSpaceX x,
     MaryMapSpaceY y);
 
@@ -5349,7 +5349,7 @@ MaryKnownRecipeCount GetKnownRecipeCount(void);
  * 256 层范围内从 0 开始的层号。包装层假定枚举值和层号有效；超出范围的原始
  * 整数不会在本层被拒绝，而会继续传给原生生成器。
  */
-void GenerateMineFloorLayout(MaryMineKind mine_kind, MaryMineFloorIndex floor_index);
+void GenerateMineFloorLayout(MineKind mine_kind, MaryMineFloorIndex floor_index);
 
 /*
  * Builds and enters the next deeper floor of the current spring or lake mine.
@@ -5390,7 +5390,7 @@ void DescendMineFloor(void);
  * 传入其他原始整数并不安全：原生映射器会回落到诅咒锄头记录，而不是报告
  * 无效 ID。
  */
-MaryBool IsToolCursed(MaryItemToolId tool_id);
+Bool IsToolCursed(ItemToolId tool_id);
 
 /*
  * Advances the consecutive-equipped-day lift condition for the cursed sickle
@@ -5410,7 +5410,7 @@ MaryBool IsToolCursed(MaryItemToolId tool_id);
  * 参数：tool_id 必须为 ITEM_TOOL_SICKLE_CURSED 或 ITEM_TOOL_HAMMER_CURSED。
  * 返回值：本次调用恰好完成第十天解除条件时为 TRUE，否则为 FALSE。
  */
-MaryBool AdvanceCursedToolLiftProgress(MaryItemToolId tool_id);
+Bool AdvanceCursedToolLiftProgress(ItemToolId tool_id);
 
 /*
  * Applies one paid church/confessional removal visit to the cursed hoe or
@@ -5431,7 +5431,7 @@ MaryBool AdvanceCursedToolLiftProgress(MaryItemToolId tool_id);
  * 返回值：本次访问恰好完成锄头或洒水壶解除时为 TRUE；重置、无变化及尚未完成
  * 路径均为 FALSE。
  */
-MaryBool AttemptChurchCursedToolRemoval(MaryItemToolId tool_id);
+Bool AttemptChurchCursedToolRemoval(ItemToolId tool_id);
 
 /*
  * Creates a temporary event icon in an event-local scene slot. Coordinates
@@ -5460,10 +5460,10 @@ MaryBool AttemptChurchCursedToolRemoval(MaryItemToolId tool_id);
  * EVENT_ICON_LAYER_*；icon_id 为引擎图标 ID。
  */
 void CreateEventIcon(
-    MaryEventIconSlot slot,
+    EventIconSlot slot,
     MaryMapSpaceX x,
     MaryMapSpaceY y,
-    MaryEventIconLayer layer,
+    EventIconLayer layer,
     MaryEventIconId icon_id);
 
 /*
@@ -5475,7 +5475,7 @@ void CreateEventIcon(
  * 参数：slot 为传给 CreateEventIcon() 的同一句柄；删除一个槽不会影响其他槽中
  * 保留的图标。
  */
-void RemoveEventIcon(MaryEventIconSlot slot);
+void RemoveEventIcon(EventIconSlot slot);
 
 /*
  * Maps a food ID to the icon used by menus and message presentation.
@@ -5489,7 +5489,7 @@ void RemoveEventIcon(MaryEventIconSlot slot);
  * 返回值：该食品关联的引擎图标 ID。四个目标的有效 ID 均为 0x00～0xAA。
  * 无效 ID 在 FoMT 返回图标 428，在 MFoMT 返回图标 439；不会报错或返回零。
  */
-MaryEventIconId GetFoodIconId(MaryItemFoodId food_id);
+MaryEventIconId GetFoodIconId(ItemFoodId food_id);
 
 /*
  * Maps an article ID to the icon used by menus and event presentation.
@@ -5504,7 +5504,7 @@ MaryEventIconId GetFoodIconId(MaryItemFoodId food_id);
  * 图标 457；MFoMT 接受 0x00～0x69，无效时返回图标 468。无效 ID 不会
  * 报错或返回零。
  */
-MaryEventIconId GetArticleIconId(MaryItemArticleId article_id);
+MaryEventIconId GetArticleIconId(ItemArticleId article_id);
 
 /*
  * Maps a tool ID to the icon used by menus and event presentation.
@@ -5518,7 +5518,7 @@ MaryEventIconId GetArticleIconId(MaryItemArticleId article_id);
  * 返回值：该工具关联的引擎图标 ID。四个目标的有效 ID 均为 0x00～0x50。
  * 无效 ID 在 FoMT 返回图标 457，在 MFoMT 返回图标 468；不会报错或返回零。
  */
-MaryEventIconId GetToolIconId(MaryItemToolId tool_id);
+MaryEventIconId GetToolIconId(ItemToolId tool_id);
 
 /*
  * Verified retail no-op retained by the farming-tutorial bytecode. The VM
@@ -5582,22 +5582,22 @@ void NoOpTutorialEggSelection(int unused_operand);
 /*
  * Puts the player into the scripted state for holding an actor graphic above
  * their head and waits for the transition.
- * Parameter: animation_id selects a target-specific MaryAnimationId graphic
+ * Parameter: animation_id selects a target-specific AnimationId graphic
  * animation by its single canonical constant name. Chicken tutorials call
  * this after removing the live chicken entity;
  * FoMT and MFoMT use different physical IDs for ANIMATION_CHICKEN_HELD.
  *
  * 让玩家进入把角色图形举在头顶的脚本状态，并等待状态转场完成。
- * 参数：animation_id 通过唯一规范常量名选择目标版本的 MaryAnimationId 图形动画。
+ * 参数：animation_id 通过唯一规范常量名选择目标版本的 AnimationId 图形动画。
  * 养鸡教程会在删除活动鸡实体后调用本函数；FoMT 与 MFoMT 的
  * ANIMATION_CHICKEN_HELD 使用不同物理编号。
  */
-void BeginHoldingActorGraphic(MaryAnimationId animation_id);
+void BeginHoldingActorGraphic(AnimationId animation_id);
 
 /*
  * Verified three-operand retail no-op found before animal animation setup in
  * tutorial scripts. All four retail script sets consistently pass tutorial
- * entity slots 95-97 as the first operand, so that operand retains MaryEntityId.
+ * entity slots 95-97 as the first operand, so that operand retains EntityId.
  * The remaining growth- and actor-kind-like values are not consumed and do not
  * have independently verified native domains, so they deliberately remain int.
  * Actual entity setup is performed by other engine paths.
@@ -5606,14 +5606,14 @@ void BeginHoldingActorGraphic(MaryAnimationId animation_id);
  * consumes none of the three values.
  *
  * 教程脚本在设置动物动画前保留的已确认三操作数零售版空操作。四套零售脚本都
- * 一致地把教程实体槽 95-97 作为第一个操作数，因此该操作数保留 MaryEntityId。
+ * 一致地把教程实体槽 95-97 作为第一个操作数，因此该操作数保留 EntityId。
  * 其余看似成长阶段和角色类别的值既不被消费，也没有独立确认的原生取值域，故意
  * 继续使用 int；实际实体初始化由其他引擎路径完成。
  * 参数：entity_id 保留已确认的教程实体；growth_stage 与 animal_actor_kind 仅保留
  * 原始栈操作数，原生 handler 不消费三者。
  */
 void NoOpAnimalEventEntityInitialization(
-    MaryEntityId entity_id,
+    EntityId entity_id,
     int growth_stage,
     int animal_actor_kind
 );
@@ -5631,8 +5631,8 @@ void NoOpAnimalEventEntityInitialization(
  * 完整出货产品域中的 PRODUCT_*。
  */
 void SetTextVariableToProductName(
-    MaryTextVariableSlot text_variable,
-    MaryProductId product_id
+    TextVariableSlot text_variable,
+    ProductId product_id
 );
 
 /*

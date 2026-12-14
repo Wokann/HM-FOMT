@@ -1,3 +1,4 @@
+#include "constants/entities.h"
 #include "actor_movement.hh"
 
 #include "random.hh"

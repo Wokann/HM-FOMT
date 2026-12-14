@@ -1,3 +1,6 @@
+#include "constants/articles.h"
+#include "constants/food.h"
+#include "constants/tools.h"
 #include "rucksack.hh"
 #include <algorithm>
 #include <memory>

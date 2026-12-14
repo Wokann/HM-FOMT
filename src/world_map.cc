@@ -1,3 +1,6 @@
+#include "constants/animals.h"
+#include "constants/calendar.h"
+#include "constants/maps.h"
 #include "calendar.hh"
 #include "hardware_blend.hh"
 #include "map_terrain.hh"

@@ -1,7 +1,7 @@
 #pragma implementation "ui_state.cc"
 #include "obj_palette_collection.hh"
 #include "gbaio.h"
-#include "fomt_constants.hh"
+#include "constants/songs.h"
 #include "hardware_display_state.hh"
 #include "hardware_input.hh"
 #include "hardware_interrupt_guard.hh"

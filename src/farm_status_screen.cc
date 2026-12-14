@@ -1,3 +1,7 @@
+#include "constants/calendar.h"
+#include "constants/characters.h"
+#include "constants/events.h"
+#include "constants/tools.h"
 #include "farm_status_screen.hh"
 
 #include "animal.hh"

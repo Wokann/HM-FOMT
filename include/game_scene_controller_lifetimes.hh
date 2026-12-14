@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_CONTROLLER_LIFETIMES_HH
 #define GAME_SCENE_CONTROLLER_LIFETIMES_HH
 
+#include "constants/food.h"
 #include "game_state.hh"
 #include "game_scene_controller.hh"
 
