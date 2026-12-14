@@ -10,29 +10,29 @@ void EventScript_0390_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpst
     {
         if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
             SetTalkNameplateCharacter(ENTITY_MANNA);
-            TalkMessage(gText_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpstairs);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpstairs);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
             }
             MoveEntityYTo(ENTITY_PLAYER, Y(128), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
             return;
         }

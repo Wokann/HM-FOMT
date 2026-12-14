@@ -11,11 +11,11 @@ void EventScript_1104_FestivalEvent_CookingFestival_PreJudgingDialogue_Doctor(vo
         MarkNpcSpokenTo(ENTITY_DOCTOR);
     }
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Doctor);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Doctor);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOCTOR) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOCTOR, 5);

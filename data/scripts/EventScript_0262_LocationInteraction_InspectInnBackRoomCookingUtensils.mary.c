@@ -6,7 +6,7 @@
 
 void EventScript_0262_LocationInteraction_InspectInnBackRoomCookingUtensils(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomCookingUtensils);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInnBackRoomCookingUtensils);
+    CloseTalkWindow();
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0407_LocationInteraction_InspectPestleAndMortar(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectPestleAndMortar);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectPestleAndMortar);
+    CloseTalkWindow();
 }

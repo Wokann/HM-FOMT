@@ -12,14 +12,14 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
     SetEntityPosition(ENTITY_PLAYER, X(220), Y(432), FACING_UP);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_THOMAS, X(220), Y(408), FACING_DOWN);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     var_0 = VarGet(VAR_SEASON);
     var_1 = VarGet(VAR_DAY);
@@ -27,11 +27,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
     VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     if (VarGet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_0 == SEASON_SPRING && var_1 == DAY_01)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_THOMAS);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_NewYearsFestivalAnnouncement);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_NewYearsFestivalAnnouncement);
+        CloseTalkWindow();
         VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -43,11 +43,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
     {
         if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_THOMAS);
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-            TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_SpringHorseRaceAnnouncement);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_SpringHorseRaceAnnouncement);
+            CloseTalkWindow();
             VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -59,11 +59,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
         {
             if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_22)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_CookingFestivalThemeAnnouncement);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_CookingFestivalThemeAnnouncement);
+                CloseTalkWindow();
                 VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -75,11 +75,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
             {
                 if (VarGet(VAR_CHICKEN_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_07)
                 {
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                    TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_ChickenFestivalAnnouncement);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_ChickenFestivalAnnouncement);
+                    CloseTalkWindow();
                     VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -91,11 +91,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                 {
                     if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
                     {
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                        TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_CowFestivalAnnouncement);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_CowFestivalAnnouncement);
+                        CloseTalkWindow();
                         VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -107,11 +107,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                     {
                         if (VarGet(VAR_HARVEST_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_09)
                         {
-                            TalkOpen();
+                            OpenTalkWindow();
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                            TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_HarvestFestivalAnnouncement);
-                            TalkClose();
+                            ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_HarvestFestivalAnnouncement);
+                            CloseTalkWindow();
                             VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -123,11 +123,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                         {
                             if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_18)
                             {
-                                TalkOpen();
+                                OpenTalkWindow();
                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                                TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_FallHorseRaceAnnouncement);
-                                TalkClose();
+                                ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_FallHorseRaceAnnouncement);
+                                CloseTalkWindow();
                                 VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                 ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -139,11 +139,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                             {
                                 if (VarGet(VAR_SHEEP_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_21)
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkNameplateCharacter(ENTITY_THOMAS);
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                                    TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_SheepFestivalAnnouncement);
-                                    TalkClose();
+                                    ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_SheepFestivalAnnouncement);
+                                    CloseTalkWindow();
                                     VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));
@@ -155,11 +155,11 @@ void EventScript_0690_FestivalEvent_DayAnnouncement_SouthTownEntrance(void)
                                 {
                                     if (VarGet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_0 == SEASON_WINTER && var_1 == DAY_30)
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkNameplateCharacter(ENTITY_THOMAS);
                                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                                        TalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_YearEndFestivalAnnouncement);
-                                        TalkClose();
+                                        ShowTalkMessage(gText_FestivalEvent_DayAnnouncement_SouthTownEntrance_YearEndFestivalAnnouncement);
+                                        CloseTalkWindow();
                                         VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                         ChangeMap(MAP_SOUTH_SIDE_TOWN, X(1272), Y(24));

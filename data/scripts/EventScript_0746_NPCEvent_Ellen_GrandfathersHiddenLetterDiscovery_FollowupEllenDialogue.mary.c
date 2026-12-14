@@ -8,13 +8,13 @@ void EventScript_0746_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupE
 {
     if (VarGet(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ELLEN);
-        TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupEllenDialogue_EllenSaysHidingLetterWasLikeHim);
+        ShowTalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupEllenDialogue_EllenSaysHidingLetterWasLikeHim);
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
-        TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupEllenDialogue_EllenRemembersHusbandsShyness);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupEllenDialogue_EllenRemembersHusbandsShyness);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ELLEN);
     }
 }

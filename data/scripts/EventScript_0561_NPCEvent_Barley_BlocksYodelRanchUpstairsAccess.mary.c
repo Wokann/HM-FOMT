@@ -35,25 +35,25 @@ void EventScript_0561_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess(void)
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             if (var_1 >= 22)
             {
-                TalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleyWarnsYouMightGetLostUpstairs);
+                ShowTalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleyWarnsYouMightGetLostUpstairs);
             }
             else
             {
-                if (GetEntityMap(ENTITY_BARLEY) != MAP_YODEL_RANCH_HOUSE_1F && GetNpcFriendship(ENTITY_BARLEY) <= 100)
+                if (GetEntityMapId(ENTITY_BARLEY) != MAP_YODEL_RANCH_HOUSE_1F && GetNpcFriendship(ENTITY_BARLEY) <= 100)
                 {
-                    TalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_HannahBlocksTheStairs);
+                    ShowTalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_HannahBlocksTheStairs);
                 }
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_BARLEY);
-                    TalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleySaysDoNotGoUpstairs);
+                    ShowTalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleySaysDoNotGoUpstairs);
                 }
             }
-            TalkClose();
+            CloseTalkWindow();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             PanCameraTo(X(GetEntityX(ENTITY_PLAYER)), Y(GetEntityY(ENTITY_PLAYER) + 2), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
             WaitForEntityMovement(ENTITY_PLAYER);

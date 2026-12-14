@@ -17,7 +17,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
     }
     else
     {
-        if (GetEntityMap(ENTITY_CARTER) != MAP_NORTH_SIDE_TOWN && GetEntityMap(ENTITY_CARTER) != MAP_CHURCH)
+        if (GetEntityMapId(ENTITY_CARTER) != MAP_NORTH_SIDE_TOWN && GetEntityMapId(ENTITY_CARTER) != MAP_CHURCH)
         {
             var_3 = TRUE;
         }
@@ -29,15 +29,15 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
     if (var_3 == TRUE)
     {
         var_2 = FALSE;
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         OpenDoor(DOOR_CHURCH_CONFESSIONAL);
         if (IsPlayerHoldingNothing() == TRUE)
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
         }
         else
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
         }
         MoveEntityXTo(ENTITY_PLAYER, X(60), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_PLAYER);
@@ -45,44 +45,44 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
         WaitForEntityMovement(ENTITY_PLAYER);
         if (IsPlayerHoldingNothing() == TRUE)
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         }
         else
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         }
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
+        OpenTalkWindow();
         do
         {
             if (var_2 != TRUE)
             {
-                TalkMessage(gText_LocationInteraction_ChurchConfessional_InitialServicePrompt);
+                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_InitialServicePrompt);
             }
             else
             {
-                TalkMessage(gText_LocationInteraction_ChurchConfessional_FollowupConcernPrompt);
+                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_FollowupConcernPrompt);
             }
-            var_0 = TalkChoice3(gText_LocationInteraction_ChurchConfessional_ChoiceRemoveCursedTool, gText_LocationInteraction_ChurchConfessional_ChoiceConfess, gText_LocationInteraction_ChurchConfessional_ChoiceJustSayingHi);
+            var_0 = Show3TalkChoices(gText_LocationInteraction_ChurchConfessional_ChoiceRemoveCursedTool, gText_LocationInteraction_ChurchConfessional_ChoiceConfess, gText_LocationInteraction_ChurchConfessional_ChoiceJustSayingHi);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
                     if (GetPlayerHeldToolId() == ITEM_TOOL_SICKLE_CURSED || GetPlayerHeldToolId() == ITEM_TOOL_HOE_CURSED || GetPlayerHeldToolId() == ITEM_TOOL_AXE_CURSED || GetPlayerHeldToolId() == ITEM_TOOL_HAMMER_CURSED || GetPlayerHeldToolId() == ITEM_TOOL_WATERING_CAN_CURSED || GetPlayerHeldToolId() == ITEM_TOOL_FISHING_ROD_CURSED)
                     {
-                        var_0 = TalkPromptChoice2(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalFeePrompt, gText_LocationInteraction_ChurchConfessional_ChoicePayRemovalFee, gText_LocationInteraction_ChurchConfessional_ChoiceDeclineRemoval);
+                        var_0 = ShowTalkPromptWith2Choices(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalFeePrompt, gText_LocationInteraction_ChurchConfessional_ChoicePayRemovalFee, gText_LocationInteraction_ChurchConfessional_ChoiceDeclineRemoval);
                         switch (var_0)
                         {
                             case PROMPT_CHOICE_OPTION_1:
                                 if (GetMoney() >= 1000)
                                 {
-                                    TalkMessage(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalPrayer);
-                                    PlaySong(AUDIO_START, AUDIO_SFX_HEAL_OR_PURIFY);
+                                    ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalPrayer);
+                                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HEAL_OR_PURIFY);
                                     WaitFrames(60);
                                     SubtractMoney(1000);
                                     var_2 = FALSE;
                                     var_8 = GetPlayerHeldToolId();
                                     var_9 = var_8 + 1;
-                                    var_7 = AttemptChurchCursedToolRemoval(var_8);
+                                    var_7 = TryRemoveCursedToolAtChurch(var_8);
                                     if (var_7)
                                     {
                                         SetPlayerHeldTool(var_9, 1);
@@ -91,31 +91,31 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                 }
                                 else
                                 {
-                                    TalkMessage(gText_LocationInteraction_ChurchConfessional_InsufficientMoneyForCursedToolRemoval);
+                                    ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_InsufficientMoneyForCursedToolRemoval);
                                     var_2 = TRUE;
                                 }
                                 break;
                             case PROMPT_CHOICE_OPTION_2:
-                                TalkMessage(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalConfirmationPrompt);
+                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_CursedToolRemovalConfirmationPrompt);
                                 var_2 = TRUE;
                                 break;
                         }
                     }
                     else
                     {
-                        TalkMessage(gText_LocationInteraction_ChurchConfessional_NoCursedToolEquipped);
+                        ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_NoCursedToolEquipped);
                         var_2 = TRUE;
                     }
                     break;
                 case CHOICE_OPTION_2:
                     if (VarGet(VAR_CHURCH_CONFESSION_USED_TODAY) == TRUE)
                     {
-                        TalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionAvailableOncePerDay);
+                        ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionAvailableOncePerDay);
                         var_2 = TRUE;
                     }
                     else
                     {
-                        TalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionTopicPrompt);
+                        ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionTopicPrompt);
                         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_HARVEST_GODDESS_MARRIAGE_BLESSING_RECEIVED) == TRUE)
                         {
                             var_1 = RandomIntInclusive(1, 4);
@@ -127,7 +127,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                         switch (var_1)
                         {
                             case 0:
-                                var_0 = TalkChoice3(gText_LocationInteraction_ChurchConfessional_ChoiceConfessInsufficientSleep, gText_LocationInteraction_ChurchConfessional_ChoiceConfessOverworkingHarvestSprites, gText_LocationInteraction_ChurchConfessional_ChoiceConfessDesireToMarryHarvestGoddess);
+                                var_0 = Show3TalkChoices(gText_LocationInteraction_ChurchConfessional_ChoiceConfessInsufficientSleep, gText_LocationInteraction_ChurchConfessional_ChoiceConfessOverworkingHarvestSprites, gText_LocationInteraction_ChurchConfessional_ChoiceConfessDesireToMarryHarvestGoddess);
                                 switch (var_0)
                                 {
                                     case CHOICE_OPTION_1:
@@ -135,13 +135,13 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_InsufficientSleepConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_InsufficientSleepConfessionForgiven);
                                                 ChangePlayerStaminaAndFatigue(10, 0);
                                                 break;
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_InsufficientSleepConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_InsufficientSleepConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -150,7 +150,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_OverworkingHarvestSpritesConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_OverworkingHarvestSpritesConfessionForgiven);
                                                 AddNpcFriendship(ENTITY_STAID, 2);
                                                 AddNpcFriendship(ENTITY_NAPPY, 2);
                                                 AddNpcFriendship(ENTITY_BOLD, 2);
@@ -162,7 +162,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_OverworkingHarvestSpritesConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_OverworkingHarvestSpritesConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -172,7 +172,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_HarvestGoddessMarriageConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_HarvestGoddessMarriageConfessionForgiven);
                                                 VarSet(VAR_HARVEST_GODDESS_MARRIAGE_BLESSING_RECEIVED, TRUE);
                                                 break;
                                             case 1:
@@ -184,7 +184,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                             case 7:
                                             case 8:
                                             case 9:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_HarvestGoddessMarriageConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_HarvestGoddessMarriageConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -192,7 +192,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                 break;
                             case 1:
                             case 2:
-                                var_0 = TalkChoice3(gText_LocationInteraction_ChurchConfessional_ChoiceConfessNeglectingAnimals, gText_LocationInteraction_ChurchConfessional_ChoiceWorkedUntilCollapsed, gText_LocationInteraction_ChurchConfessional_ChoiceTownspeopleDislikePlayer);
+                                var_0 = Show3TalkChoices(gText_LocationInteraction_ChurchConfessional_ChoiceConfessNeglectingAnimals, gText_LocationInteraction_ChurchConfessional_ChoiceWorkedUntilCollapsed, gText_LocationInteraction_ChurchConfessional_ChoiceTownspeopleDislikePlayer);
                                 switch (var_0)
                                 {
                                     case CHOICE_OPTION_1:
@@ -200,13 +200,13 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_NeglectingAnimalsConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_NeglectingAnimalsConfessionForgiven);
                                                 AddAffectionToAllFarmAnimals(5);
                                                 break;
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_NeglectingAnimalsConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_NeglectingAnimalsConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -215,13 +215,13 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_WorkingUntilCollapseConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_WorkingUntilCollapseConfessionForgiven);
                                                 ChangePlayerStaminaAndFatigue(10, 0);
                                                 break;
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_WorkingUntilCollapseConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_WorkingUntilCollapseConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -230,7 +230,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_ForgivesPoorRelationsAndImprovesFriendship);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ForgivesPoorRelationsAndImprovesFriendship);
                                                 AddNpcFriendship(ENTITY_LILLIA, 2);
                                                 AddNpcFriendship(ENTITY_RICK, 2);
                                                 AddNpcFriendship(ENTITY_POPURI, 2);
@@ -269,7 +269,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_PoorRelationsConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_PoorRelationsConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -277,7 +277,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                 break;
                             case 3:
                             case 4:
-                                var_0 = TalkChoice3(gText_LocationInteraction_ChurchConfessional_ChoiceConfessAnimalCruelty, gText_LocationInteraction_ChurchConfessional_ChoiceConfessSleepingLate, gText_LocationInteraction_ChurchConfessional_ChoiceConfessLittering);
+                                var_0 = Show3TalkChoices(gText_LocationInteraction_ChurchConfessional_ChoiceConfessAnimalCruelty, gText_LocationInteraction_ChurchConfessional_ChoiceConfessSleepingLate, gText_LocationInteraction_ChurchConfessional_ChoiceConfessLittering);
                                 switch (var_0)
                                 {
                                     case CHOICE_OPTION_1:
@@ -285,13 +285,13 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_AnimalCrueltyConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_AnimalCrueltyConfessionForgiven);
                                                 AddAffectionToAllFarmAnimals(5);
                                                 break;
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_AnimalCrueltyConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_AnimalCrueltyConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -300,13 +300,13 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_ForgivesSleepingLateAndReducesFatigue);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ForgivesSleepingLateAndReducesFatigue);
                                                 ChangePlayerStaminaAndFatigue(0, mary_negated_int(-2));
                                                 break;
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_SleepingLateConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_SleepingLateConfessionRejected);
                                                 break;
                                         }
                                         break;
@@ -315,7 +315,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         switch (var_1)
                                         {
                                             case 0:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_LitteringConfessionForgiven);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_LitteringConfessionForgiven);
                                                 AddNpcFriendship(ENTITY_LILLIA, 2);
                                                 AddNpcFriendship(ENTITY_RICK, 2);
                                                 AddNpcFriendship(ENTITY_POPURI, 2);
@@ -354,55 +354,55 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                             case 1:
                                             case 2:
                                             case 3:
-                                                TalkMessage(gText_LocationInteraction_ChurchConfessional_LitteringConfessionRejected);
+                                                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_LitteringConfessionRejected);
                                                 break;
                                         }
                                         break;
                                 }
                                 break;
                         }
-                        TalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionSessionComplete);
+                        ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionSessionComplete);
                         VarSet(VAR_CHURCH_CONFESSION_USED_TODAY, TRUE);
                         var_2 = FALSE;
                     }
                     break;
                 case CHOICE_OPTION_3:
-                    TalkMessage(gText_LocationInteraction_ChurchConfessional_Greeting);
+                    ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_Greeting);
                     var_2 = FALSE;
                     break;
             }
         }
         while (var_2 == TRUE);
-        TalkMessage(gText_LocationInteraction_ChurchConfessional_Farewell);
-        TalkClose();
+        ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_Farewell);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         if (IsPlayerHoldingNothing() == TRUE)
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
         }
         else
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
         }
         MoveEntityYTo(ENTITY_PLAYER, Y(64), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_PLAYER);
         if (IsPlayerHoldingNothing() == TRUE)
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         }
         else
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         }
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         CloseDoor(DOOR_CHURCH_CONFESSIONAL);
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionalClosed);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ConfessionalClosed);
+        CloseTalkWindow();
     }
     if (var_7)
     {
@@ -411,24 +411,24 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
             case ITEM_TOOL_HOE_BLESSED:
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                     ShowPlayerHoldingTool(ITEM_TOOL_HOE_BLESSED);
                     WaitFrames(90);
                 }
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_ChurchConfessional_CursedHoePurified);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_CursedHoePurified);
+                CloseTalkWindow();
                 break;
             case ITEM_TOOL_WATERING_CAN_BLESSED:
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                     ShowPlayerHoldingTool(ITEM_TOOL_WATERING_CAN_BLESSED);
                     WaitFrames(90);
                 }
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_ChurchConfessional_CursedWateringCanPurified);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_CursedWateringCanPurified);
+                CloseTalkWindow();
                 break;
         }
     }

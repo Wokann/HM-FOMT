@@ -15,9 +15,9 @@ void EventScript_0458_LocationInteraction_InspectBarnFeedStorageEmptyNotice(void
     {
         if (VarGet(VAR_BARN_STORED_FODDER) == 0)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectBarnFeedStorageEmptyNotice);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectBarnFeedStorageEmptyNotice);
+            CloseTalkWindow();
         }
         else
         {

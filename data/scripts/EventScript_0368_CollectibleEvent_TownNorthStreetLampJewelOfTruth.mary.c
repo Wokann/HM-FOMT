@@ -8,8 +8,8 @@ void EventScript_0368_CollectibleEvent_TownNorthStreetLampJewelOfTruth(void)
 {
     if (VarGet(VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED) == TRUE)
     {
-        TalkOpen();
-        TalkMessageInstant(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
     }
     else
     {
@@ -18,22 +18,22 @@ void EventScript_0368_CollectibleEvent_TownNorthStreetLampJewelOfTruth(void)
             if (IsPlayerHoldingNothing() == TRUE)
             {
                 SetPlayerHeldArticle(ITEM_ARTICLE_JEWEL_OF_TRUTH);
-                TalkOpen();
-                TalkMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_JewelFound);
+                OpenTalkWindow();
+                ShowTalkMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_JewelFound);
                 VarSet(VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED, TRUE);
                 VarSet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT, VarGet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT) + 1);
             }
             else
             {
-                TalkOpen();
-                TalkMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_InventoryFull);
+                OpenTalkWindow();
+                ShowTalkMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_InventoryFull);
             }
         }
         else
         {
-            TalkOpen();
-            TalkMessageInstant(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
 }

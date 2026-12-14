@@ -7,15 +7,15 @@
 void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3;
-    SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
     var_3 = GetEntityFacing(ENTITY_BARLEY);
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_BARLEY);
     if (HasMetNpc(ENTITY_BARLEY) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_BARLEY);
     }
     else
@@ -346,7 +346,7 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_BARLEY))
             {
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_BirthdayGiftResponse);
+                ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_BirthdayGiftResponse);
             }
             else
             {
@@ -354,43 +354,43 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -478,10 +478,10 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_BARLEY) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_BARLEY) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TeachesIceCreamRecipeAfterAcceptedGift);
+                ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TeachesIceCreamRecipeAfterAcceptedGift);
                 VarSet(VAR_RECIPE_LEARNED_FROM_BARLEY, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -496,7 +496,7 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_BlueFeatherAsksAboutPlayersChosenPartner);
+                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_BlueFeatherAsksAboutPlayersChosenPartner);
                         break;
                 }
             }
@@ -505,40 +505,40 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                 if (VarGet(VAR_GAMECUBE_LINK_BARLEY_DIALOGUE_PENDING) == TRUE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyReport);
+                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyReport);
                     VarSet(VAR_GAMECUBE_LINK_BARLEY_DIALOGUE_PENDING, FALSE);
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_BARLEY))
+                    switch (GetEntityMapId(ENTITY_BARLEY))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                         case MAP_SOUTH_SIDE_TOWN:
                             if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_MONDAY && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 8 && VarGet(VAR_HOUR) < 13))
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayMorningGoingToVisitThomas);
+                                ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayMorningGoingToVisitThomas);
                             }
                             else
                             {
                                 if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_MONDAY && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayAfternoonGoingToHotSpring);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayAfternoonGoingToHotSpring);
                                 }
                                 else
                                 {
                                     if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_MONDAY && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 19))
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayEveningRefreshedAfterHotSpring);
+                                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayEveningRefreshedAfterHotSpring);
                                     }
                                     else
                                     {
                                         if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_MONDAY && !(VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY) && (VarGet(VAR_HOUR) >= 8 && VarGet(VAR_HOUR) < 16))
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                            TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownRainyMondayDisappointedHotSpringTripCancelled);
+                                            ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownRainyMondayDisappointedHotSpringTripCancelled);
                                         }
                                         else
                                         {
@@ -551,12 +551,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyLowFriendshipFirstConversationQuestionsVisit);
+                                                            ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyLowFriendshipFirstConversationQuestionsVisit);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyLowFriendshipRepeatConversationExplainsHousehold);
+                                                            ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyLowFriendshipRepeatConversationExplainsHousehold);
                                                         }
                                                     }
                                                     else
@@ -564,12 +564,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyHighFriendshipFirstConversationChecksAnimalsDaily);
+                                                            ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyHighFriendshipFirstConversationChecksAnimalsDaily);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyHighFriendshipRepeatConversationPraisesDogs);
+                                                            ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyHighFriendshipRepeatConversationPraisesDogs);
                                                         }
                                                     }
                                                 }
@@ -578,12 +578,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownBadWeatherFirstConversationChecksAnimalShelter);
+                                                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownBadWeatherFirstConversationChecksAnimalShelter);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownBadWeatherRepeatConversationWarnsPlayerAgainstCold);
+                                                        ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_TownBadWeatherRepeatConversationWarnsPlayerAgainstCold);
                                                     }
                                                 }
                                             }
@@ -598,12 +598,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseLowFriendshipFirstConversationWelcomesVisit);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseLowFriendshipFirstConversationWelcomesVisit);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseLowFriendshipRepeatConversationInvitesReturn);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseLowFriendshipRepeatConversationInvitesReturn);
                                 }
                             }
                             else
@@ -611,12 +611,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseHighFriendshipFirstConversationAsksAboutFarm);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseHighFriendshipFirstConversationAsksAboutFarm);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseHighFriendshipRepeatConversationEncouragesPlayer);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseHighFriendshipRepeatConversationEncouragesPlayer);
                                 }
                             }
                             break;
@@ -626,12 +626,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseLowFriendshipFirstConversationPraisesThomasWork);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseLowFriendshipFirstConversationPraisesThomasWork);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseLowFriendshipRepeatConversationRecallsThomasFather);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseLowFriendshipRepeatConversationRecallsThomasFather);
                                 }
                             }
                             else
@@ -639,12 +639,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipFirstConversationAsksAboutSaibaraAndEllen);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipFirstConversationAsksAboutSaibaraAndEllen);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipRepeatConversationEncouragesFriendships);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipRepeatConversationEncouragesFriendships);
                                 }
                             }
                             break;
@@ -654,12 +654,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversationInvitesPlayerToHotSpring);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversationInvitesPlayerToHotSpring);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipRepeatConversationExplainsMayDislikesHotSpring);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipRepeatConversationExplainsMayDislikesHotSpring);
                                 }
                             }
                             else
@@ -667,12 +667,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversationEnjoysHotSpring);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversationEnjoysHotSpring);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipRepeatConversationValuesHotSpring);
+                                    ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipRepeatConversationValuesHotSpring);
                                 }
                             }
                             break;
@@ -680,12 +680,12 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_BARLEY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseUpstairsFirstConversationCommentsOnLateBedtimes);
+                                ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseUpstairsFirstConversationCommentsOnLateBedtimes);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                TalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseUpstairsRepeatConversationSaysGoodNight);
+                                ShowTalkMessage(gText_NPCEvent_Barley_DialogueAndGiftResponses_YodelHouseUpstairsRepeatConversationSaysGoodNight);
                             }
                             break;
                     }
@@ -694,6 +694,6 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_BARLEY, var_3);
 }

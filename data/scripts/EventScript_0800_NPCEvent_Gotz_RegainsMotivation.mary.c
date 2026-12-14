@@ -8,58 +8,58 @@ void EventScript_0800_NPCEvent_Gotz_RegainsMotivation(void)
 {
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_GOTZ, X(120), Y(80), FACING_DOWN);
-    SetEntityAnim(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
+    SetEntityAnimation(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PanCameraTo(X(120), Y(100), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(100), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
     SetTalkNameplateCharacter(ENTITY_GOTZ);
-    TalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzGreetsPlayer);
+    ShowTalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzGreetsPlayer);
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
-    TalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzAnnouncesReturnToWork);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+    ShowTalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzAnnouncesReturnToWork);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
     WaitFrames(60);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
     SetTalkNameplateCharacter(ENTITY_GOTZ);
-    TalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzOffersToHandleExpansion);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzOffersToHandleExpansion);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_GOTZ, FACING_RIGHT);
-    SetEntityAnim(ENTITY_GOTZ, ANIMATION_GOTZ_WALK);
+    SetEntityAnimation(ENTITY_GOTZ, ANIMATION_GOTZ_WALK);
     MoveEntityXTo(ENTITY_GOTZ, X(168), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_DOWN);
@@ -69,7 +69,7 @@ void EventScript_0800_NPCEvent_Gotz_RegainsMotivation(void)
     MoveEntityXTo(ENTITY_GOTZ, X(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_DOWN);
-    SetEntityAnim(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
+    SetEntityAnimation(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
     MarkNpcSpokenTo(ENTITY_GOTZ);
     VarSet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_GOTZ_WORK_SUSPENDED, FALSE);

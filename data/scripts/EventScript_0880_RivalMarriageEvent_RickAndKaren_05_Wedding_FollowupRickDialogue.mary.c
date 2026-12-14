@@ -13,22 +13,22 @@ void EventScript_0880_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupRickDia
     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
     {
         SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_WEDDING);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupRickDialogue_RickReflectsOnMarryingChildhoodFriend);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupRickDialogue_RickReflectsOnMarryingChildhoodFriend);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_RICK, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_RICK);
     }
     else
     {
         SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_WEDDING);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupRickDialogue_RickSaysHeAlwaysLovedBeingWithKaren);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupRickDialogue_RickSaysHeAlwaysLovedBeingWithKaren);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_RICK, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_RICK);
     }

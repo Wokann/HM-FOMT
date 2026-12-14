@@ -6,7 +6,7 @@
 
 void EventScript_0149_LocationInteraction_InspectZackHouseKitchen(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectZackHouseKitchen);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectZackHouseKitchen);
+    CloseTalkWindow();
 }

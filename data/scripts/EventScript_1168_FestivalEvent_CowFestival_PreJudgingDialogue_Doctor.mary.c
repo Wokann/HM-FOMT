@@ -13,19 +13,19 @@ void EventScript_1168_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor(void)
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_YouShouldDrinkMilkEverydayYou);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_YouShouldDrinkMilkEverydayYou);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoYouThinkYouHaveA);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoYouThinkYouHaveA);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOCTOR) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOCTOR, 5);

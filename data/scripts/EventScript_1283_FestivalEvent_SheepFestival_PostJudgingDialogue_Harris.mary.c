@@ -13,29 +13,29 @@ void EventScript_1283_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris(voi
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris_AllTheSheepHereSeemSo);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris_AllTheSheepHereSeemSo);
     }
     else
     {
         if (VarGet(VAR_SHEEP_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
             SetTalkNameplateCharacter(ENTITY_HARRIS);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris_WinningIsSuchAGreatAccomplishment);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris_WinningIsSuchAGreatAccomplishment);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
             SetTalkNameplateCharacter(ENTITY_HARRIS);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris_AllTheSheepThisYearHave);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Harris_AllTheSheepThisYearHave);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_HARRIS) == FALSE)
     {
         AddNpcFriendship(ENTITY_HARRIS, 5);

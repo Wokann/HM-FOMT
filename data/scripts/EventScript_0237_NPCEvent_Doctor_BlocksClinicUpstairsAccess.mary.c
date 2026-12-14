@@ -34,11 +34,11 @@ void EventScript_0237_NPCEvent_Doctor_BlocksClinicUpstairsAccess(void)
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
             SetTalkNameplateCharacter(ENTITY_DOCTOR);
-            TalkMessage(gText_NPCEvent_Doctor_BlocksClinicUpstairsAccess);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_Doctor_BlocksClinicUpstairsAccess);
+            CloseTalkWindow();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             PanCameraTo(X(GetEntityX(ENTITY_PLAYER)), Y(GetEntityY(ENTITY_PLAYER) + 2), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
             WaitForEntityMovement(ENTITY_PLAYER);

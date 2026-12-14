@@ -19,7 +19,7 @@ void EventScript_0530_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard(v
         }
         else
         {
-            if (GetEntityMap(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F)
+            if (GetEntityMapId(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F)
             {
                 if (GetNpcFriendship(ENTITY_BARLEY) <= 100)
                 {
@@ -49,7 +49,7 @@ void EventScript_0530_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard(v
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_YODEL_RANCH_HOUSE_1F, X(168), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(168), Y(208), FACING_UP);
@@ -57,9 +57,9 @@ void EventScript_0530_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard(v
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

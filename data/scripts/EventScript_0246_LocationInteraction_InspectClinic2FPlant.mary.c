@@ -6,7 +6,7 @@
 
 void EventScript_0246_LocationInteraction_InspectClinic2FPlant(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectClinic2FPlant);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectClinic2FPlant);
+    CloseTalkWindow();
 }

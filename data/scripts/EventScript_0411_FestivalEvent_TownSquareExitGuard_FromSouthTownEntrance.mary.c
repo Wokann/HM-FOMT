@@ -18,11 +18,11 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
         {
             if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalCompetitionNotStartedExitWarning);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalCompetitionNotStartedExitWarning);
+                CloseTalkWindow();
                 var_7 = 0;
             }
             else
@@ -43,9 +43,9 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                 ClearEntityEventScript(ENTITY_RICK);
                 ClearEntityEventScript(ENTITY_LILLIA);
                 DisableScriptedNpcControl();
-                TalkOpen();
-                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalDepartureMealPlanning);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalDepartureMealPlanning);
+                CloseTalkWindow();
                 PlacePlayerAtFarmhouseBed();
                 SetGameTime(12, 0);
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -56,11 +56,11 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
         {
             if (VarGet(VAR_COOKING_FESTIVAL_COMPLETED) == FESTIVAL_PHASE_INITIAL)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalJudgingNotStartedExitWarning);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CookingFestivalJudgingNotStartedExitWarning);
+                CloseTalkWindow();
                 var_7 = 0;
             }
             else
@@ -83,9 +83,9 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                         ClearEntityEventScript(ENTITY_ANNA);
                         ClearEntityEventScript(ENTITY_MANNA);
                         DisableScriptedNpcControl();
-                        TalkOpen();
-                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
+                        CloseTalkWindow();
                         PlacePlayerAtFarmhouseBed();
                         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         return;
@@ -111,22 +111,22 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                 {
                     if (VarGet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                     {
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
+                        CloseTalkWindow();
                         var_7 = 0;
                     }
                     else
                     {
                         if (VarGet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                         {
-                            TalkOpen();
+                            OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-                            TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
-                            TalkClose();
+                            ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
+                            CloseTalkWindow();
                             var_7 = 0;
                         }
                         else
@@ -135,19 +135,19 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                             {
                                 if (!(var_2 == 18 && var_3 == 1))
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_HorseRaceStillInProgressExitWarning);
-                                    TalkClose();
+                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_HorseRaceStillInProgressExitWarning);
+                                    CloseTalkWindow();
                                     var_7 = 0;
                                 }
                                 else
                                 {
                                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    TalkOpen();
-                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
-                                    TalkClose();
+                                    OpenTalkWindow();
+                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
+                                    CloseTalkWindow();
                                     DisableScriptedNpcControl();
                                     VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                     ClearContestAnimal(ANIMAL_KIND_HORSE);
@@ -168,7 +168,7 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                     ClearEntityEventScript(ENTITY_ANN);
                                     ClearEntityEventScript(ENTITY_ZACK);
                                     PlacePlayerAtFarmhouseBed();
-                                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     return;
                                 }
@@ -179,19 +179,19 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                 {
                                     if (!(var_2 == 18 && var_3 == 1))
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                                         SetTalkNameplateCharacter(ENTITY_RICK);
-                                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_ChickenFestivalStillInProgressExitWarning);
-                                        TalkClose();
+                                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_ChickenFestivalStillInProgressExitWarning);
+                                        CloseTalkWindow();
                                         var_7 = 0;
                                     }
                                     else
                                     {
                                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                        TalkOpen();
-                                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
-                                        TalkClose();
+                                        OpenTalkWindow();
+                                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
+                                        CloseTalkWindow();
                                         DisableScriptedNpcControl();
                                         VarSet(VAR_CHICKEN_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                         ClearContestAnimal(ANIMAL_KIND_CHICKEN);
@@ -204,7 +204,7 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                         ClearEntityEventScript(ENTITY_POPURI);
                                         ClearEntityEventScript(ENTITY_DOUG);
                                         PlacePlayerAtFarmhouseBed();
-                                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                         return;
                                     }
@@ -215,19 +215,19 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                     {
                                         if (!(var_2 == 18 && var_3 == 1))
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                                             SetTalkNameplateCharacter(ENTITY_BARLEY);
-                                            TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CowFestivalStillInProgressExitWarning);
-                                            TalkClose();
+                                            ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_CowFestivalStillInProgressExitWarning);
+                                            CloseTalkWindow();
                                             var_7 = 0;
                                         }
                                         else
                                         {
                                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            TalkOpen();
-                                            TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
-                                            TalkClose();
+                                            OpenTalkWindow();
+                                            ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
+                                            CloseTalkWindow();
                                             DisableScriptedNpcControl();
                                             VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
                                             ClearContestAnimal(ANIMAL_KIND_COW);
@@ -243,14 +243,14 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                             ClearEntityEventScript(ENTITY_DOCTOR);
                                             ClearEntityEventScript(ENTITY_ELLI);
                                             ClearEntityEventScript(ENTITY_CARTER);
-                                            HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
-                                            HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
-                                            HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
+                                            MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
+                                            MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
+                                            MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                             ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
                                             ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
                                             ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                             PlacePlayerAtFarmhouseBed();
-                                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             return;
                                         }
@@ -261,19 +261,19 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                         {
                                             if (!(var_2 == 18 && var_3 == 1))
                                             {
-                                                TalkOpen();
+                                                OpenTalkWindow();
                                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_HorseRaceStillInProgressExitWarning);
-                                                TalkClose();
+                                                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_HorseRaceStillInProgressExitWarning);
+                                                CloseTalkWindow();
                                                 var_7 = 0;
                                             }
                                             else
                                             {
                                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                TalkOpen();
-                                                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
-                                                TalkClose();
+                                                OpenTalkWindow();
+                                                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
+                                                CloseTalkWindow();
                                                 DisableScriptedNpcControl();
                                                 VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                                 ClearContestAnimal(ANIMAL_KIND_HORSE);
@@ -294,7 +294,7 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                                 ClearEntityEventScript(ENTITY_HARRIS);
                                                 ClearEntityEventScript(ENTITY_DUKE);
                                                 PlacePlayerAtFarmhouseBed();
-                                                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                 return;
                                             }
@@ -305,19 +305,19 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                             {
                                                 if (!(var_2 == 18 && var_3 == 1))
                                                 {
-                                                    TalkOpen();
+                                                    OpenTalkWindow();
                                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BARLEY);
-                                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_SheepFestivalStillInProgressExitWarning);
-                                                    TalkClose();
+                                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_SheepFestivalStillInProgressExitWarning);
+                                                    CloseTalkWindow();
                                                     var_7 = 0;
                                                 }
                                                 else
                                                 {
                                                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                    TalkOpen();
-                                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
-                                                    TalkClose();
+                                                    OpenTalkWindow();
+                                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance_PlayerReturnsToWorkAfterFestival);
+                                                    CloseTalkWindow();
                                                     DisableScriptedNpcControl();
                                                     VarSet(VAR_SHEEP_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                                     ClearContestAnimal(ANIMAL_KIND_SHEEP);
@@ -332,14 +332,14 @@ void EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance(vo
                                                     ClearEntityEventScript(ENTITY_GOTZ);
                                                     ClearEntityEventScript(ENTITY_GRAY);
                                                     ClearEntityEventScript(ENTITY_JEFF);
-                                                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
-                                                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
-                                                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
+                                                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
+                                                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
+                                                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                                     ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
                                                     ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
                                                     ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                                     PlacePlayerAtFarmhouseBed();
-                                                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                                     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                     return;
                                                 }

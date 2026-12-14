@@ -11,12 +11,12 @@ void EventScript_1311_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Sasha(voi
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_SASHA);
-    TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Sasha);
+    ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Sasha);
     ClearTalkPortrait();
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
         AddNpcFriendship(ENTITY_SASHA, 5);

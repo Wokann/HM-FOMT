@@ -7,14 +7,14 @@ void EventScript_1247_FestivalEvent_FallHorseRace_Competition(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
     SetGameTime(18, 1);
     SetEntityPosition(ENTITY_THOMAS, X(85), Y(91), FACING_DOWN);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT) == FESTIVAL_HORSE_RACE_RESULT_WON)
     {

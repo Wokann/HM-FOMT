@@ -8,32 +8,32 @@ void EventScript_0806_NPCEvent_Zack_GivesFishingRod(void)
 {
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_ZACK, X(215), Y(115), FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     if (VarGet(VAR_WON_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
         SetEntityPosition(ENTITY_WON, X(191), Y(141), FACING_LEFT);
-        SetEntityAnim(ENTITY_WON, ANIMATION_WON_IDLE);
+        SetEntityAnimation(ENTITY_WON, ANIMATION_WON_IDLE);
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackPondersUnusedFishingRod);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackPondersUnusedFishingRod);
+    CloseTalkWindow();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(111), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -42,28 +42,28 @@ void EventScript_0806_NPCEvent_Zack_GivesFishingRod(void)
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(30);
-    StartEntityEffect(ENTITY_ZACK, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_ZACK, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackGreetsPlayerAtRightTime);
-    TalkClose();
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowTalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackGreetsPlayerAtRightTime);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackOffersFriendsFishingRod);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackOffersFriendsFishingRod);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ZACK);
     if (GetPlayerHeldToolId() == mary_negated_int(ITEM_TOOL_NOT_PRESENT))
     {
@@ -73,11 +73,11 @@ void EventScript_0806_NPCEvent_Zack_GivesFishingRod(void)
     {
         AddToolToRucksack(ITEM_TOOL_FISHING_ROD_IRON, 1);
     }
-    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
     ShowPlayerHoldingTool(ITEM_TOOL_FISHING_ROD_IRON);
-    TalkOpen();
-    TalkMessage(gText_NPCEvent_Zack_GivesFishingRod_PlayerReceivesFishingRod);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_NPCEvent_Zack_GivesFishingRod_PlayerReceivesFishingRod);
+    CloseTalkWindow();
     PanCameraTo(X(169), Y(111), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
     WaitForCameraMovement();
     MarkNpcSpokenTo(ENTITY_ZACK);

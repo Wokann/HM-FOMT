@@ -6,7 +6,7 @@
 
 void EventScript_0182_LocationInteraction_InspectEllenHouseChair(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseChair);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectEllenHouseChair);
+    CloseTalkWindow();
 }

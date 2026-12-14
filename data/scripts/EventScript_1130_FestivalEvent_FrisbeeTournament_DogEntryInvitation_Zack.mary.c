@@ -9,123 +9,123 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
     int var_0;
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_ZACK, X(228), Y(145), FACING_UP);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (VarGet(VAR_DOG_GROWTH_STAGE) == ANIMAL_PET_GROWTH_STAGE_YOUNG)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ZACK);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement);
 #elif defined(REGION_DE)
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_Shared_FestivalAnnouncementAndAdultDogInvitation);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_Shared_FestivalAnnouncementAndAdultDogInvitation);
 #endif
         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyIneligibleExplanation);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyIneligibleExplanation);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
-        SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+        SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
         MoveEntityXTo(ENTITY_ZACK, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_ZACK);
         SetEntityFacing(ENTITY_ZACK, FACING_UP);
         MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_ZACK);
-        HideEntity(ENTITY_ZACK);
+        MoveEntityOffMap(ENTITY_ZACK);
         VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
         VarSet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ZACK);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation);
 #elif defined(REGION_DE)
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_Shared_FestivalAnnouncementAndAdultDogInvitation);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_Shared_FestivalAnnouncementAndAdultDogInvitation);
 #endif
-        TalkClose();
-        TalkOpen();
-        var_0 = TalkChoice2(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog, gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_DontCompete);
+        CloseTalkWindow();
+        OpenTalkWindow();
+        var_0 = Show2TalkChoices(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog, gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_DontCompete);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
-                TalkClose();
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 }
                 else
                 {
                     if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
                     {
                         UsePlayerHeldItem();
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                 }
-                HideEntity(ENTITY_FARM_DOG);
+                MoveEntityOffMap(ENTITY_FARM_DOG);
                 VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, TRUE);
                 SetContestAnimal(ANIMAL_KIND_DOG, ANIMAL_SLOT_1);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(212), Y(145), FACING_UP);
                 SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_SMALL_ANIMAL);
-                SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_IDLE);
-                StopEntityEffect(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_IDLE);
+                HideEntityEmote(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_ZACK);
-                TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_InThatCaseIllTakeHim);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_InThatCaseIllTakeHim);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
-                SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+                SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
                 MoveEntityXTo(ENTITY_ZACK, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ZACK);
-                SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+                SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
                 SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
                 SetEntityFacing(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, FACING_RIGHT);
-                SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_WALK);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_WALK);
                 MoveEntityXTo(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(305), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-                SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_IDLE);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_IDLE);
                 WaitFrames(30);
                 SetEntityFacing(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, FACING_UP);
                 SetEntityFacing(ENTITY_ZACK, FACING_UP);
-                SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+                SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
                 MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
-                SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_WALK);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_WALK);
                 MoveEntityYTo(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ZACK);
                 WaitForEntityMovement(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-                SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
-                SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_IDLE);
+                SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_DOG_IDLE);
                 SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
                 SetEntityFacing(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, FACING_UP);
-                HideEntity(ENTITY_ZACK);
-                HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+                MoveEntityOffMap(ENTITY_ZACK);
+                MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
                 VarSet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
                 break;
             case CHOICE_OPTION_2:
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_ZACK);
-                TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_IfYouHaveTheTimeCome);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_IfYouHaveTheTimeCome);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
-                SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+                SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
                 MoveEntityXTo(ENTITY_ZACK, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ZACK);
                 SetEntityFacing(ENTITY_ZACK, FACING_UP);
                 MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ZACK);
-                HideEntity(ENTITY_ZACK);
+                MoveEntityOffMap(ENTITY_ZACK);
                 VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
                 VarSet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
                 break;

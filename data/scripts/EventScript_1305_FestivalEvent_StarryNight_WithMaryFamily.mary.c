@@ -12,68 +12,68 @@ void EventScript_1305_FestivalEvent_StarryNight_WithMaryFamily(void)
     CreateEventIcon(EVENT_ICON_SLOT_1, X(128), Y(112), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_FRUIT_JUICE));
     SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
     SetEntityPosition(ENTITY_MARY, X(84), Y(128), FACING_RIGHT);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     SetEntityPosition(ENTITY_ANNA, X(112), Y(96), FACING_DOWN);
-    SetEntityAnim(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
+    SetEntityAnimation(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
     SetEntityPosition(ENTITY_BASIL, X(128), Y(96), FACING_DOWN);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(160), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityFacing(ENTITY_MARY, FACING_DOWN);
     WaitFrames(10);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_ThanksForComing);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_ThanksForComing);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANNA);
     SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_HelloComeOnIn);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_HelloComeOnIn);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_BASIL);
     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_MaryInvitedYouEhIHope);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_MaryInvitedYouEhIHope);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ANNA, FACING_RIGHT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANNA);
     SetTalkPortrait(TALK_PORTRAIT_ANNA_ANGRY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_MaryStopsBasilBoringPlayer);
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_MaryStopsBasilBoringPlayer);
     SetTalkNameplateCharacter(ENTITY_ANNA);
     SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_InThatCaseIWantTo);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_InThatCaseIWantTo);
+    CloseTalkWindow();
     AddMarriageCandidateLove(ENTITY_MARY, 2000);
     AddNpcFriendship(ENTITY_MARY, 30);
     AddNpcFriendship(ENTITY_BASIL, 30);
     AddNpcFriendship(ENTITY_ANNA, 30);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_SpendingTheStarryNightFestivalWith);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_SpendingTheStarryNightFestivalWith);
+    CloseTalkWindow();
     RemoveEventIcon(EVENT_ICON_SLOT_0);
     RemoveEventIcon(EVENT_ICON_SLOT_1);
     VarSet(VAR_STARRY_NIGHT_MARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_NONE);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

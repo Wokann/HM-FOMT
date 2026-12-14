@@ -10,11 +10,11 @@ void EventScript_0027_LoveEvent_Karen_03_BlueHeart_RetrieveFamilyWine_FollowupSa
     {
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_SASHA);
-    TalkMessage(gText_LoveEvent_Karen_03_BlueHeart_RetrieveFamilyWine_FollowupSashaDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Karen_03_BlueHeart_RetrieveFamilyWine_FollowupSashaDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
     MarkNpcSpokenTo(ENTITY_SASHA);
 }

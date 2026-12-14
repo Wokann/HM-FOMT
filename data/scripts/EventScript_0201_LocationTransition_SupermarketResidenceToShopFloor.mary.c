@@ -15,7 +15,7 @@ void EventScript_0201_LocationTransition_SupermarketResidenceToShopFloor(void)
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_SUPERMARKET, X(100), Y(64));
         SetEntityPosition(ENTITY_PLAYER, X(100), Y(64), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

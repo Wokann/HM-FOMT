@@ -6,11 +6,11 @@
 
 void EventScript_0539_LocationInteraction_InspectTownCottageDesk(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
-    TalkMessage(gText_LocationInteraction_InspectTownCottageDesk);
+    ShowTalkMessage(gText_LocationInteraction_InspectTownCottageDesk);
 #elif defined(REGION_US) || defined(REGION_EU)
-    TalkMessageInstant(gText_LocationInteraction_InspectTownCottageDesk);
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectTownCottageDesk);
 #endif
-    TalkClose();
+    CloseTalkWindow();
 }

@@ -8,18 +8,18 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
 {
     int var_0, var_1, var_2;
     var_1 = 0;
-    TalkOpen();
+    OpenTalkWindow();
     do
     {
         SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_MainMenuPrompt);
-        var_0 = TalkChoice5(gText_DebugEvent_CharacterAffectionEditor_EditMarriageCandidateLove, gText_DebugEvent_CharacterAffectionEditor_EditNpcFriendship, gText_DebugEvent_CharacterAffectionEditor_RunDebugEvent1, gText_DebugEvent_CharacterAffectionEditor_RunDebugEvent2, gText_DebugEvent_CharacterAffectionEditor_Exit);
+        var_0 = Show5TalkChoices(gText_DebugEvent_CharacterAffectionEditor_EditMarriageCandidateLove, gText_DebugEvent_CharacterAffectionEditor_EditNpcFriendship, gText_DebugEvent_CharacterAffectionEditor_RunDebugEvent1, gText_DebugEvent_CharacterAffectionEditor_RunDebugEvent2, gText_DebugEvent_CharacterAffectionEditor_Exit);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
                 do
                 {
                     SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_EditMarriageCandidateLove);
-                    var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_Popuri, gText_DebugEvent_CharacterAffectionEditor_Ann, gText_DebugEvent_CharacterAffectionEditor_Elli, gText_DebugEvent_CharacterAffectionEditor_Mary, gText_DebugEvent_CharacterAffectionEditor_Karen, gText_DebugEvent_CharacterAffectionEditor_HGoddess);
+                    var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_Popuri, gText_DebugEvent_CharacterAffectionEditor_Ann, gText_DebugEvent_CharacterAffectionEditor_Elli, gText_DebugEvent_CharacterAffectionEditor_Mary, gText_DebugEvent_CharacterAffectionEditor_Karen, gText_DebugEvent_CharacterAffectionEditor_HGoddess);
                     switch (var_0)
                     {
                         case CHOICE_OPTION_1:
@@ -27,8 +27,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_POPURI);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_POPURI));
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_PopurisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_POPURI));
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_PopurisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
@@ -64,8 +64,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_ANN);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ANN));
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_AnnsLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ANN));
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AnnsLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
@@ -101,11 +101,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_ELLI);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ELLI));
+                                SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ELLI));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
                                 {
@@ -142,11 +142,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_MARY);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_MARY));
+                                SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_MARY));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
                                 {
@@ -183,11 +183,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_KAREN);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_KAREN));
+                                SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_KAREN));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
                                 {
@@ -224,11 +224,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS));
+                                SetTextVariableToNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
+                                var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000_2, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #endif
                                 switch (var_0)
                                 {
@@ -272,7 +272,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                     {
                         case 0:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator01Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Lillia, gText_DebugEvent_CharacterAffectionEditor_Rick, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Popuri, gText_DebugEvent_CharacterAffectionEditor_Kai);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Lillia, gText_DebugEvent_CharacterAffectionEditor_Rick, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Popuri, gText_DebugEvent_CharacterAffectionEditor_Kai);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -284,8 +284,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_LILLIA);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_LILLIA));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_LilliasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_LILLIA));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_LilliasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -314,8 +314,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_RICK);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_RICK));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_RicksAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_RICK));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_RicksAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -348,8 +348,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_POPURI);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_POPURI));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_PopurisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_POPURI));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_PopurisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -378,8 +378,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_KAI);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_KAI));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_KaisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_KAI));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KaisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -407,7 +407,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 1:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator02Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Doctor, gText_DebugEvent_CharacterAffectionEditor_Elli, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Stu, gText_DebugEvent_CharacterAffectionEditor_Ellen);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Doctor, gText_DebugEvent_CharacterAffectionEditor_Elli, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Stu, gText_DebugEvent_CharacterAffectionEditor_Ellen);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -419,8 +419,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_DOCTOR);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_DOCTOR));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_DoctorsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_DOCTOR));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_DoctorsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -449,8 +449,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_ELLI);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ELLI));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_EllisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ELLI));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -483,8 +483,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_STU);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_STU));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_StusAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_STU));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_StusAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -513,8 +513,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_ELLEN);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ELLEN));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_EllensAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ELLEN));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllensAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -542,7 +542,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 2:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator03Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Karen, gText_DebugEvent_CharacterAffectionEditor_Jeff, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Sasha, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Karen, gText_DebugEvent_CharacterAffectionEditor_Jeff, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Sasha, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -554,8 +554,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_KAREN);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_KAREN));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_KarensAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_KAREN));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KarensAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -584,8 +584,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_JEFF);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_JEFF));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_JeffsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_JEFF));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_JeffsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -618,8 +618,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_SASHA);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_SASHA));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_SashasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_SASHA));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_SashasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -651,7 +651,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 3:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator04Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Barley, gText_DebugEvent_CharacterAffectionEditor_May, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Saibara, gText_DebugEvent_CharacterAffectionEditor_Gray);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Barley, gText_DebugEvent_CharacterAffectionEditor_May, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Saibara, gText_DebugEvent_CharacterAffectionEditor_Gray);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -663,8 +663,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_BARLEY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_BARLEY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_BarleysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_BARLEY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_BarleysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -693,8 +693,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_MAY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_MAY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_MaysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_MAY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MaysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -727,8 +727,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_SAIBARA);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_SAIBARA));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_SaibarasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_SAIBARA));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_SaibarasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -757,8 +757,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_GRAY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_GRAY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GraysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_GRAY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GraysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -786,7 +786,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 4:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator05Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Duke, gText_DebugEvent_CharacterAffectionEditor_Manna, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Thomas, gText_DebugEvent_CharacterAffectionEditor_Harris);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Duke, gText_DebugEvent_CharacterAffectionEditor_Manna, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Thomas, gText_DebugEvent_CharacterAffectionEditor_Harris);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -798,8 +798,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_DUKE);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_DUKE));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_DukesAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_DUKE));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_DukesAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -828,8 +828,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_MANNA);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_MANNA));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_MannasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_MANNA));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MannasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -862,8 +862,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_THOMAS);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_THOMAS));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_ThomassAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_THOMAS));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ThomassAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -892,8 +892,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_HARRIS);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_HARRIS));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_HarrissAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_HARRIS));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_HarrissAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -921,7 +921,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 5:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator06Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Basil, gText_DebugEvent_CharacterAffectionEditor_Anna, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Mary, gText_DebugEvent_CharacterAffectionEditor_Carter);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Basil, gText_DebugEvent_CharacterAffectionEditor_Anna, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Mary, gText_DebugEvent_CharacterAffectionEditor_Carter);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -933,8 +933,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_BASIL);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_BASIL));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_BasilsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_BASIL));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_BasilsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -963,8 +963,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_ANNA);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ANNA));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_AnnasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ANNA));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AnnasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -997,8 +997,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_MARY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_MARY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_MarysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_MARY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MarysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1027,8 +1027,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_CARTER);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CARTER));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_CartersAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CARTER));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_CartersAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1056,7 +1056,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 6:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator07Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Doug, gText_DebugEvent_CharacterAffectionEditor_Ann, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Cliff, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Doug, gText_DebugEvent_CharacterAffectionEditor_Ann, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Cliff, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -1068,8 +1068,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_DOUG);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_DOUG));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_DougsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_DOUG));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_DougsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1098,8 +1098,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_ANN);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ANN));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_AnnsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ANN));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AnnsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1132,8 +1132,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_CLIFF);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CLIFF));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_CliffsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CLIFF));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_CliffsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1165,7 +1165,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 7:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator08Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Won, gText_DebugEvent_CharacterAffectionEditor_Gourmet, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Gotz, gText_DebugEvent_CharacterAffectionEditor_Zack);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Won, gText_DebugEvent_CharacterAffectionEditor_Gourmet, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Gotz, gText_DebugEvent_CharacterAffectionEditor_Zack);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -1177,8 +1177,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_WON);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_WON));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_WonsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_WON));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_WonsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1207,8 +1207,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_GOURMET);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_GOURMET));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GourmetsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_GOURMET));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GourmetsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1241,8 +1241,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_GOTZ);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_GOTZ));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GotzsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_GOTZ));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GotzsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1271,8 +1271,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_ZACK);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ZACK));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_ZacksAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_ZACK));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ZacksAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1300,7 +1300,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 8:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator09Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_HGoddess, gText_DebugEvent_CharacterAffectionEditor_Staid, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Nappy, gText_DebugEvent_CharacterAffectionEditor_Bold);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_HGoddess, gText_DebugEvent_CharacterAffectionEditor_Staid, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Nappy, gText_DebugEvent_CharacterAffectionEditor_Bold);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -1312,8 +1312,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_HARVEST_GODDESS));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GoddessAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_HARVEST_GODDESS));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GoddessAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1342,8 +1342,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_STAID);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_STAID));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_StaidsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_STAID));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_StaidsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1376,8 +1376,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_NAPPY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_NappysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_NAPPY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_NappysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1406,8 +1406,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_BOLD);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_BOLD));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_BoldsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_BOLD));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_BoldsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1435,7 +1435,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 9:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator10Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Chef, gText_DebugEvent_CharacterAffectionEditor_Aqua, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Hoggy, gText_DebugEvent_CharacterAffectionEditor_Timid);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Chef, gText_DebugEvent_CharacterAffectionEditor_Aqua, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Hoggy, gText_DebugEvent_CharacterAffectionEditor_Timid);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -1447,8 +1447,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_CHEF);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CHEF));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_ChefsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CHEF));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ChefsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1477,8 +1477,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_AQUA);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_AQUA));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_AquasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_AQUA));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AquasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1511,8 +1511,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_HOGGY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_HoggysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_HOGGY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_HoggysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1541,8 +1541,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_TIMID);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_TIMID));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_TimidsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_TIMID));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_TimidsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1570,7 +1570,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             break;
                         case 10:
                             SetTalkNameplateText(gText_DebugEvent_CharacterAffectionEditor_PageIndicator11Of11);
-                            var_0 = TalkChoice6(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Van, gText_DebugEvent_CharacterAffectionEditor_LouOrRuby, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Child, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                            var_0 = Show6TalkChoices(gText_DebugEvent_CharacterAffectionEditor_PreviousPage, gText_DebugEvent_CharacterAffectionEditor_Van, gText_DebugEvent_CharacterAffectionEditor_LouOrRuby, gText_DebugEvent_CharacterAffectionEditor_NextPage, gText_DebugEvent_CharacterAffectionEditor_Child, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                             switch (var_0)
                             {
                                 case CHOICE_OPTION_1:
@@ -1582,8 +1582,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_VAN);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_VAN));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_VansAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_VAN));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_VansAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1612,8 +1612,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_LOU_OR_RUBY);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_LOU_OR_RUBY));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_LouOrRubysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_LOU_OR_RUBY));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_LouOrRubysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1646,8 +1646,8 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                     SetTalkNameplateCharacter(ENTITY_CHILD);
                                     do
                                     {
-                                        SetTextVariableNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CHILD));
-                                        var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_ChildsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
+                                        SetTextVariableToNumber(TEXT_VARIABLE_1, GetNpcFriendship(ENTITY_CHILD));
+                                        var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ChildsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
                                             case PROMPT_CHOICE_OPTION_1:
@@ -1683,12 +1683,12 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                 var_2 = 0;
                 break;
             case CHOICE_OPTION_3:
-                TalkClose();
-                CallScript(EventScript_0424_DebugEvent_HarvestGoddessAndSpritesProcession);
+                CloseTalkWindow();
+                JumpToScript(EventScript_0424_DebugEvent_HarvestGoddessAndSpritesProcession);
                 break;
             case CHOICE_OPTION_4:
-                TalkClose();
-                CallScript(EventScript_0423_TutorialEvent_Shopping_BuyItemsAtStoreCounter);
+                CloseTalkWindow();
+                JumpToScript(EventScript_0423_TutorialEvent_Shopping_BuyItemsAtStoreCounter);
                 break;
             case CHOICE_OPTION_5:
                 var_2 = 10;
@@ -1696,5 +1696,5 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
         }
     }
     while (var_2 == 0);
-    TalkClose();
+    CloseTalkWindow();
 }

@@ -26,7 +26,7 @@ void EventScript_0153_LocationTransition_ExitSeasideLodge(void)
         }
         ChangeMap(MAP_MINERAL_BEACH, X(212), Y(120));
         SetEntityPosition(ENTITY_PLAYER, X(212), Y(120), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

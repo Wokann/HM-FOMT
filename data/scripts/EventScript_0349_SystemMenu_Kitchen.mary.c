@@ -7,14 +7,14 @@
 void EventScript_0349_SystemMenu_Kitchen(void)
 {
     int var_0;
-    TalkOpen();
+    OpenTalkWindow();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        var_0 = TalkChoice3(gText_SystemMenu_Kitchen_MenuCook, gText_SystemMenu_Kitchen_MenuViewRecipes, gText_SystemMenu_Kitchen_Exit);
+        var_0 = Show3TalkChoices(gText_SystemMenu_Kitchen_MenuCook, gText_SystemMenu_Kitchen_MenuViewRecipes, gText_SystemMenu_Kitchen_Exit);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
-                TalkClose();
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 OpenCookingMenu();
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -22,14 +22,14 @@ void EventScript_0349_SystemMenu_Kitchen(void)
             case CHOICE_OPTION_2:
                 if (GetKnownRecipeCount())
                 {
-                    TalkClose();
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     OpenRecipeList();
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 }
                 else
                 {
-                    TalkMessage(gText_SystemMenu_Kitchen_YouHaventMadeAnything);
+                    ShowTalkMessage(gText_SystemMenu_Kitchen_YouHaventMadeAnything);
                 }
                 break;
             case CHOICE_OPTION_3:
@@ -38,7 +38,7 @@ void EventScript_0349_SystemMenu_Kitchen(void)
     }
     else
     {
-        TalkMessage(gText_SystemMenu_Kitchen_HoldingItemPreventsCooking);
+        ShowTalkMessage(gText_SystemMenu_Kitchen_HoldingItemPreventsCooking);
     }
-    TalkClose();
+    CloseTalkWindow();
 }

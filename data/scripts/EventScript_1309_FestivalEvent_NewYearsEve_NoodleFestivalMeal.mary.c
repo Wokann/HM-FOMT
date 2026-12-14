@@ -9,62 +9,62 @@ void EventScript_1309_FestivalEvent_NewYearsEve_NoodleFestivalMeal(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
         SetPlayerHeldFood(ITEM_FOOD_BUCKWHEAT_NOODLES);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasStartsMeal);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasStartsMeal);
+        CloseTalkWindow();
         ClearPlayerHeldItem();
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_EAT);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_EAT);
         WaitFrames(30);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-        PlaySong(AUDIO_START, AUDIO_SFX_EAT);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_EAT);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasStartsMeal);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasStartsMeal);
+        CloseTalkWindow();
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasOffersLeftoverBuckwheatFlour);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasOffersLeftoverBuckwheatFlour);
+    CloseTalkWindow();
     if (IsPlayerHoldingNothing() == FALSE && GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-        TalkOpen();
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasNotesNoInventorySpace);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasNotesNoInventorySpace);
+        CloseTalkWindow();
         WaitFrames(20);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
-        TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_PlayerLeavesWithoutLeftoverBuckwheatFlour);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_PlayerLeavesWithoutLeftoverBuckwheatFlour);
+        CloseTalkWindow();
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
         WaitFrames(20);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
         SetPlayerHeldFood(ITEM_FOOD_BUCKWHEAT_FLOUR);
         AddFoodToRucksack(ITEM_FOOD_BUCKWHEAT_FLOUR, 8);
         WaitFrames(20);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
-        TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_PlayerReceivesLeftoverBuckwheatFlour);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_PlayerReceivesLeftoverBuckwheatFlour);
+        CloseTalkWindow();
     }
     ClearEntityEventScript(ENTITY_THOMAS);
     ClearEntityEventScript(ENTITY_GOTZ);
@@ -82,5 +82,5 @@ void EventScript_1309_FestivalEvent_NewYearsEve_NoodleFestivalMeal(void)
     RemoveEventIcon(EVENT_ICON_SLOT_5);
     DisableScriptedNpcControl();
     VarSet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

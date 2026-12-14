@@ -28,7 +28,7 @@ void EventScript_0440_LocationTransition_ExitKaiRestaurantWithEventStateCleanup(
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_MINERAL_BEACH, X(84), Y(120));
         SetEntityPosition(ENTITY_PLAYER, X(84), Y(120), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

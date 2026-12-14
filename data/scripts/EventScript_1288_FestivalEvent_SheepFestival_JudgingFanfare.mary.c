@@ -4,5 +4,5 @@
 
 void EventScript_1288_FestivalEvent_SheepFestival_JudgingFanfare(void)
 {
-    PlaySong(AUDIO_START, AUDIO_SFX_SHEEP_BLEAT);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SHEEP_BLEAT);
 }

@@ -11,17 +11,17 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
     {
         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_TYPHOON)
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_TyphoonBlocksOutdoorTravel);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_TyphoonBlocksOutdoorTravel);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
             }
             MoveEntityYTo(ENTITY_PLAYER, Y(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
@@ -29,17 +29,17 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
         }
         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SNOWSTORM)
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlocksOutdoorTravel);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlocksOutdoorTravel);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
             }
             MoveEntityYTo(ENTITY_PLAYER, Y(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
@@ -47,71 +47,71 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
         }
         if (VarGet(VAR_POPURI_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             SetTalkNameplateCharacter(ENTITY_POPURI);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
-            TalkClose();
+            ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
+            CloseTalkWindow();
             return;
         }
         else
         {
             if (VarGet(VAR_ANN_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_ANN);
                 ShowTalkHeartIndicator(ENTITY_ANN);
-                TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
-                TalkClose();
+                ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
+                CloseTalkWindow();
                 return;
             }
             else
             {
                 if (VarGet(VAR_ELLI_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                 {
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_ELLI);
                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                    TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
-                    TalkClose();
+                    ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
+                    CloseTalkWindow();
                     return;
                 }
                 else
                 {
                     if (VarGet(VAR_KAREN_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                     {
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_KAREN);
                         ShowTalkHeartIndicator(ENTITY_KAREN);
-                        TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
-                        TalkClose();
+                        ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
+                        CloseTalkWindow();
                         return;
                     }
                     else
                     {
                         if (VarGet(VAR_MARY_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                         {
-                            TalkOpen();
+                            OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_MARY);
                             ShowTalkHeartIndicator(ENTITY_MARY);
-                            TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
-                            TalkClose();
+                            ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
+                            CloseTalkWindow();
                             return;
                         }
                         else
                         {
                             if (VarGet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                             {
-                                TalkOpen();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
-                                TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_PlayerWhereAreYouGoing);
-                                TalkClose();
+                                ShowTalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_PlayerWhereAreYouGoing);
+                                CloseTalkWindow();
                                 return;
                             }
                             else
@@ -253,7 +253,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_FARM, X(228), Y(120));
         SetEntityPosition(ENTITY_PLAYER, X(228), Y(120), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         var_1 = VarGet(VAR_SEASON);
         var_2 = VarGet(VAR_DAY);
         var_4 = VarGet(VAR_HOUR);
@@ -263,93 +263,93 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
         if (VarGet(VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SPRING && var_2 == DAY_17 && (var_4 >= 6 && var_4 < 12))
         {
             VarSet(VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-            CallScript(EventScript_1079_FestivalEvent_HorseRace_EntryInvitation);
+            JumpToScript(EventScript_1079_FestivalEvent_HorseRace_EntryInvitation);
         }
         else
         {
             if (VarGet(VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SPRING && var_2 == DAY_21 && (var_4 >= 6 && var_4 < 12))
             {
                 VarSet(VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                CallScript(EventScript_1099_FestivalEvent_CookingFestival_Invitation);
+                JumpToScript(EventScript_1099_FestivalEvent_CookingFestival_Invitation);
             }
             else
             {
                 if (VarGet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SPRING && var_2 == DAY_30 && (var_4 >= 6 && var_4 < 12))
                 {
                     VarSet(VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                    CallScript(EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack);
+                    JumpToScript(EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack);
                 }
                 else
                 {
                     if (VarGet(VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SUMMER && var_2 == DAY_06 && (var_4 >= 6 && var_4 < 12))
                     {
                         VarSet(VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                        CallScript(EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation);
+                        JumpToScript(EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation);
                     }
                     else
                     {
                         if (VarGet(VAR_COW_FESTIVAL_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_SUMMER && var_2 == DAY_19 && (var_4 >= 6 && var_4 < 12))
                         {
                             VarSet(VAR_COW_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                            CallScript(EventScript_1164_FestivalEvent_CowFestival_Invitation);
+                            JumpToScript(EventScript_1164_FestivalEvent_CowFestival_Invitation);
                         }
                         else
                         {
                             if (VarGet(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_FALL && var_2 == DAY_02 && (var_4 >= 6 && var_4 < 12))
                             {
                                 VarSet(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                                CallScript(EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter);
+                                JumpToScript(EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter);
                             }
                             else
                             {
                                 if (VarGet(VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_FALL && var_2 == DAY_08 && (var_4 >= 6 && var_4 < 12))
                                 {
                                     VarSet(VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                                    CallScript(EventScript_1216_FestivalEvent_HarvestFestival_Invitation);
+                                    JumpToScript(EventScript_1216_FestivalEvent_HarvestFestival_Invitation);
                                 }
                                 else
                                 {
                                     if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_FALL && var_2 == DAY_17 && (var_4 >= 6 && var_4 < 12))
                                     {
                                         VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                                        CallScript(EventScript_1245_FestivalEvent_FallHorseRace_Invitation);
+                                        JumpToScript(EventScript_1245_FestivalEvent_FallHorseRace_Invitation);
                                     }
                                     else
                                     {
                                         if (VarGet(VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE) == FESTIVAL_INVITATION_NOT_TRIGGERED && var_1 == SEASON_FALL && var_2 == DAY_20 && (var_4 >= 6 && var_4 < 12))
                                         {
                                             VarSet(VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
-                                            CallScript(EventScript_1265_FestivalEvent_SheepFestival_Invitation);
+                                            JumpToScript(EventScript_1265_FestivalEvent_SheepFestival_Invitation);
                                         }
                                         else
                                         {
                                             if (var_6 == 1 && VarGet(VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && var_2 == DAY_02 && (var_4 >= 6 && var_4 < 12))
                                             {
-                                                CallScript(EventScript_0737_FarmEvent_FarmIntroduction_ShippingTutorial);
+                                                JumpToScript(EventScript_0737_FarmEvent_FarmIntroduction_ShippingTutorial);
                                             }
                                             else
                                             {
                                                 if (var_6 == 1 && VarGet(VAR_WON_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && var_2 == DAY_03 && (var_4 >= 6 && var_4 < 12))
                                                 {
-                                                    CallScript(EventScript_0810_NPCEvent_Won_Introduction);
+                                                    JumpToScript(EventScript_0810_NPCEvent_Won_Introduction);
                                                 }
                                                 else
                                                 {
                                                     if (var_6 >= 2 && VarGet(VAR_KAI_RETURN_GREETING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_2 == DAY_01 && HasMetNpc(ENTITY_KAI) == TRUE && (var_4 >= 6 && var_4 < 12))
                                                     {
-                                                        CallScript(EventScript_0797_NPCEvent_Kai_ReturnGreeting);
+                                                        JumpToScript(EventScript_0797_NPCEvent_Kai_ReturnGreeting);
                                                     }
                                                     else
                                                     {
                                                         if (var_6 >= 2 && VarGet(VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_FALL && var_2 == DAY_01 && HasMetNpc(ENTITY_KAI) == TRUE && (var_4 >= 6 && var_4 < 12))
                                                         {
-                                                            CallScript(EventScript_0798_NPCEvent_Kai_LeavesAfterSummer);
+                                                            JumpToScript(EventScript_0798_NPCEvent_Kai_LeavesAfterSummer);
                                                         }
                                                         else
                                                         {
                                                             if (var_6 == 1 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_FALL && var_2 == DAY_14 && (var_4 >= 6 && var_4 < 12))
                                                             {
-                                                                CallScript(EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation);
+                                                                JumpToScript(EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation);
                                                             }
                                                             else
                                                             {
@@ -357,7 +357,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                 {
                                                                     if (VarGet(VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                                     {
-                                                                        CallScript(EventScript_0819_NPCEvent_TownResidents_GoldenLumberAngerConfrontation);
+                                                                        JumpToScript(EventScript_0819_NPCEvent_TownResidents_GoldenLumberAngerConfrontation);
                                                                     }
                                                                 }
                                                                 else
@@ -365,7 +365,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                     if (VarGet(VAR_POPURI_BLACK_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && (var_4 >= 6 && var_4 < 12) && var_5 == WEATHER_SUNNY && !(var_3 == DAY_OF_WEEK_SUNDAY) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_PURPLE_MIN && IsPlayerHoldingNothing() == TRUE)
                                                                     {
                                                                         VarSet(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                                                        CallScript(EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm);
+                                                                        JumpToScript(EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm);
                                                                     }
                                                                     else
                                                                     {
@@ -378,54 +378,54 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                                     switch (GetPendingTVShoppingItem())
                                                                                     {
                                                                                         case TV_SHOPPING_ITEM_CLOCK:
-                                                                                            CallScript(EventScript_0588_TV_Shopping_DeliveryClock);
+                                                                                            JumpToScript(EventScript_0588_TV_Shopping_DeliveryClock);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_MIRROR:
-                                                                                            CallScript(EventScript_0587_TV_Shopping_DeliveryMirror);
+                                                                                            JumpToScript(EventScript_0587_TV_Shopping_DeliveryMirror);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_REFRIGERATOR:
-                                                                                            CallScript(EventScript_0573_TV_Shopping_DeliveryRefrigerator);
+                                                                                            JumpToScript(EventScript_0573_TV_Shopping_DeliveryRefrigerator);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_SHELF:
-                                                                                            CallScript(EventScript_0574_TV_Shopping_DeliveryShelf);
+                                                                                            JumpToScript(EventScript_0574_TV_Shopping_DeliveryShelf);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_KITCHEN:
-                                                                                            CallScript(EventScript_0575_TV_Shopping_DeliveryKitchen);
+                                                                                            JumpToScript(EventScript_0575_TV_Shopping_DeliveryKitchen);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_CARPET:
-                                                                                            CallScript(EventScript_0576_TV_Shopping_DeliveryCarpet);
+                                                                                            JumpToScript(EventScript_0576_TV_Shopping_DeliveryCarpet);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_LARGE_BED:
-                                                                                            CallScript(EventScript_0577_TV_Shopping_DeliveryLargeBed);
+                                                                                            JumpToScript(EventScript_0577_TV_Shopping_DeliveryLargeBed);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_KNIFE:
-                                                                                            CallScript(EventScript_0578_TV_Shopping_DeliveryKnife);
+                                                                                            JumpToScript(EventScript_0578_TV_Shopping_DeliveryKnife);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_FRYING_PAN:
-                                                                                            CallScript(EventScript_0579_TV_Shopping_DeliveryFryingPan);
+                                                                                            JumpToScript(EventScript_0579_TV_Shopping_DeliveryFryingPan);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_POT:
-                                                                                            CallScript(EventScript_0580_TV_Shopping_DeliveryPot);
+                                                                                            JumpToScript(EventScript_0580_TV_Shopping_DeliveryPot);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_MIXER:
-                                                                                            CallScript(EventScript_0581_TV_Shopping_DeliveryMixer);
+                                                                                            JumpToScript(EventScript_0581_TV_Shopping_DeliveryMixer);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_WHISK:
-                                                                                            CallScript(EventScript_0582_TV_Shopping_DeliveryWhisk);
+                                                                                            JumpToScript(EventScript_0582_TV_Shopping_DeliveryWhisk);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_ROLLING_PIN:
-                                                                                            CallScript(EventScript_0583_TV_Shopping_DeliveryRollingPin);
+                                                                                            JumpToScript(EventScript_0583_TV_Shopping_DeliveryRollingPin);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_OVEN:
-                                                                                            CallScript(EventScript_0584_TV_Shopping_DeliveryOven);
+                                                                                            JumpToScript(EventScript_0584_TV_Shopping_DeliveryOven);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_SEASONING_SET:
-                                                                                            CallScript(EventScript_0585_TV_Shopping_DeliverySeasoningSet);
+                                                                                            JumpToScript(EventScript_0585_TV_Shopping_DeliverySeasoningSet);
                                                                                             break;
                                                                                         case TV_SHOPPING_ITEM_POWER_BERRY:
                                                                                             if (IsPlayerHoldingNothing() == TRUE)
                                                                                             {
-                                                                                                CallScript(EventScript_0586_TV_Shopping_DeliveryPowerBerry);
+                                                                                                JumpToScript(EventScript_0586_TV_Shopping_DeliveryPowerBerry);
                                                                                             }
                                                                                             break;
                                                                                     }
@@ -436,43 +436,43 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                         {
                                                                             if (VarGet(VAR_VAN_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GAMECUBE_LINK_VAN_INTRODUCTION_AVAILABLE) == TRUE && var_3 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
                                                                             {
-                                                                                CallScript(EventScript_0813_NPCEvent_Van_Introduction);
+                                                                                JumpToScript(EventScript_0813_NPCEvent_Van_Introduction);
                                                                             }
                                                                             else
                                                                             {
                                                                                 if (VarGet(VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE) == TRUE && var_3 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
                                                                                 {
-                                                                                    CallScript(EventScript_0814_NPCEvent_LouOrRuby_Introduction);
+                                                                                    JumpToScript(EventScript_0814_NPCEvent_LouOrRuby_Introduction);
                                                                                 }
                                                                                 else
                                                                                 {
                                                                                     if (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_WINTER && var_2 == DAY_02 && (var_4 >= 6 && var_4 < 12))
                                                                                     {
-                                                                                        CallScript(EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice);
+                                                                                        JumpToScript(EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice);
                                                                                     }
                                                                                     else
                                                                                     {
-                                                                                        if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && var_5 == WEATHER_SUNNY && HasMetNpc(ENTITY_HARRIS) == TRUE && GetEntityMap(ENTITY_THOMAS) != MAP_FARM && GetNpcFriendship(ENTITY_HARRIS) >= 200 && (var_4 >= 19 && var_4 < 21))
+                                                                                        if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && var_5 == WEATHER_SUNNY && HasMetNpc(ENTITY_HARRIS) == TRUE && GetEntityMapId(ENTITY_THOMAS) != MAP_FARM && GetNpcFriendship(ENTITY_HARRIS) >= 200 && (var_4 >= 19 && var_4 < 21))
                                                                                         {
-                                                                                            CallScript(EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice);
+                                                                                            JumpToScript(EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice);
                                                                                         }
                                                                                         else
                                                                                         {
-                                                                                            if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE) == HARRIS_AJA_LETTER_ADVICE_TELL_HER_FEELINGS && VarGet(VAR_DAYS_SINCE_HARRIS_AJA_LETTER_ADVICE) == 20 && GetEntityMap(ENTITY_THOMAS) != MAP_FARM && var_5 == WEATHER_SUNNY && (var_4 >= 19 && var_4 < 21))
+                                                                                            if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE) == HARRIS_AJA_LETTER_ADVICE_TELL_HER_FEELINGS && VarGet(VAR_DAYS_SINCE_HARRIS_AJA_LETTER_ADVICE) == 20 && GetEntityMapId(ENTITY_THOMAS) != MAP_FARM && var_5 == WEATHER_SUNNY && (var_4 >= 19 && var_4 < 21))
                                                                                             {
-                                                                                                CallScript(EventScript_0741_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue);
+                                                                                                JumpToScript(EventScript_0741_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue);
                                                                                             }
                                                                                             else
                                                                                             {
                                                                                                 if (VarGet(VAR_WON_APPLE_CHALLENGE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_2 == DAY_04 && (var_4 >= 6 && var_4 < 12) && WasNpcSpokenToToday(ENTITY_WON) == FALSE && IsPlayerHoldingNothing() == TRUE && GetMoney() >= 500)
                                                                                                 {
-                                                                                                    CallScript(EventScript_0811_NPCEvent_Won_AppleChallenge);
+                                                                                                    JumpToScript(EventScript_0811_NPCEvent_Won_AppleChallenge);
                                                                                                 }
                                                                                                 else
                                                                                                 {
                                                                                                     if (VarGet(VAR_WON_VASE_PURCHASE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_2 == DAY_11 && (var_4 >= 6 && var_4 < 12) && WasNpcSpokenToToday(ENTITY_WON) == FALSE && VarGet(VAR_HAS_VASE) == FALSE && GetMoney() >= 5000)
                                                                                                     {
-                                                                                                        CallScript(EventScript_0812_NPCEvent_Won_VasePurchase);
+                                                                                                        JumpToScript(EventScript_0812_NPCEvent_Won_VasePurchase);
                                                                                                     }
                                                                                                     else
                                                                                                     {
@@ -480,25 +480,25 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                                                         {
                                                                                                             if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && HasMetNpc(ENTITY_BARLEY) == TRUE && var_1 == SEASON_SPRING && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
                                                                                                             {
-                                                                                                                CallScript(EventScript_0005_FarmEvent_Foal_OfferToPlayer);
+                                                                                                                JumpToScript(EventScript_0005_FarmEvent_Foal_OfferToPlayer);
                                                                                                             }
                                                                                                             else
                                                                                                             {
                                                                                                                 if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HORSE_GROWTH_STAGE) == ANIMAL_PET_GROWTH_STAGE_ADULT && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
                                                                                                                 {
-                                                                                                                    CallScript(EventScript_0006_FarmEvent_Horse_CareEvaluation);
+                                                                                                                    JumpToScript(EventScript_0006_FarmEvent_Horse_CareEvaluation);
                                                                                                                 }
                                                                                                                 else
                                                                                                                 {
                                                                                                                     if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_DAYS_SINCE_FAILED_HORSE_YEAR_EVALUATION) == 120 && VarGet(VAR_HAS_HORSE) == FALSE && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
                                                                                                                     {
-                                                                                                                        CallScript(EventScript_0007_FarmEvent_Foal_MoveIntoStable);
+                                                                                                                        JumpToScript(EventScript_0007_FarmEvent_Foal_MoveIntoStable);
                                                                                                                     }
                                                                                                                     else
                                                                                                                     {
                                                                                                                         if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE) == ACHIEVEMENT_EVENT_COMPLETED && VarGet(VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (var_4 >= 6 && var_4 < 12))
                                                                                                                         {
-                                                                                                                            CallScript(EventScript_0809_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongratulations);
+                                                                                                                            JumpToScript(EventScript_0809_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongratulations);
                                                                                                                         }
                                                                                                                     }
                                                                                                                 }

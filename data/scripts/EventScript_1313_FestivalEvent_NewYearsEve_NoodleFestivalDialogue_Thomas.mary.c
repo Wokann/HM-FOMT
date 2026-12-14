@@ -11,11 +11,11 @@ void EventScript_1313_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Thomas(vo
         MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Thomas);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Thomas);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

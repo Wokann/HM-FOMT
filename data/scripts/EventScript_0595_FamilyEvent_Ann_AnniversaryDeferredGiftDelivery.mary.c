@@ -7,21 +7,21 @@
 void EventScript_0595_FamilyEvent_Ann_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     ShowTalkHeartIndicator(ENTITY_ANN);
     SetTalkNameplateCharacter(ENTITY_ANN);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-        TalkMessage(gText_FamilyEvent_Ann_AnniversaryDeferredGiftDelivery_GiftDelivery);
-        TalkClose();
-        SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_GESTURE);
+        ShowTalkMessage(gText_FamilyEvent_Ann_AnniversaryDeferredGiftDelivery_GiftDelivery);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_GESTURE);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+        SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
         VarSet(VAR_ANN_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         DisableScriptedNpcControl();
@@ -38,8 +38,8 @@ void EventScript_0595_FamilyEvent_Ann_AnniversaryDeferredGiftDelivery(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-        TalkMessage(gText_FamilyEvent_Ann_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_Ann_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
+        CloseTalkWindow();
     }
     MarkNpcSpokenTo(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_DOWN);

@@ -11,121 +11,121 @@ void EventScript_0354_LocationInteraction_FarmhouseStockingGiftCollection(void)
         switch (VarGet(VAR_STOCKING_ARTICLE_ID))
         {
             case ITEM_ARTICLE_NONE:
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_NothingInStocking);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_NothingInStocking);
+                CloseTalkWindow();
                 break;
             case ITEM_ARTICLE_MYSTRILE:
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
+                CloseTalkWindow();
                 if (IsPlayerHoldingNothing())
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
                     SetPlayerHeldWrappedArticle(ITEM_ARTICLE_MYSTRILE);
                     WaitFrames(30);
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsMystrile);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsMystrile);
+                    CloseTalkWindow();
                     VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
+                    CloseTalkWindow();
                 }
                 break;
             case ITEM_ARTICLE_ORICHALC:
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
+                CloseTalkWindow();
                 if (IsPlayerHoldingNothing())
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
                     SetPlayerHeldWrappedArticle(ITEM_ARTICLE_ORICHALC);
                     WaitFrames(30);
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsOrichalc);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsOrichalc);
+                    CloseTalkWindow();
                     VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
+                    CloseTalkWindow();
                 }
                 break;
             case ITEM_ARTICLE_MOON_STONE:
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
+                CloseTalkWindow();
                 if (IsPlayerHoldingNothing())
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
                     SetPlayerHeldWrappedArticle(ITEM_ARTICLE_MOON_STONE);
                     WaitFrames(30);
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsAMoonStone);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsAMoonStone);
+                    CloseTalkWindow();
                     VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
+                    CloseTalkWindow();
                 }
                 break;
             case ITEM_ARTICLE_SAND_ROSE:
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
+                CloseTalkWindow();
                 if (IsPlayerHoldingNothing())
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
                     SetPlayerHeldWrappedArticle(ITEM_ARTICLE_SAND_ROSE);
                     WaitFrames(30);
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsSandRose);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsSandRose);
+                    CloseTalkWindow();
                     VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
+                    CloseTalkWindow();
                 }
                 break;
             case ITEM_ARTICLE_ALEXANDRITE:
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_PresentFoundInside);
+                CloseTalkWindow();
                 if (IsPlayerHoldingNothing())
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
                     SetPlayerHeldWrappedArticle(ITEM_ARTICLE_ALEXANDRITE);
                     WaitFrames(30);
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsAlexandrite);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_ItsAlexandrite);
+                    CloseTalkWindow();
                     VarSet(VAR_STOCKING_ARTICLE_ID, ITEM_ARTICLE_NONE);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_MustEmptyHandsBeforeTakingGift);
+                    CloseTalkWindow();
                 }
                 break;
         }
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_StockingHook);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_FarmhouseStockingGiftCollection_StockingHook);
+        CloseTalkWindow();
     }
 }

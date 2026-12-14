@@ -6,7 +6,7 @@
 
 void EventScript_0148_LocationInteraction_InspectZackHouseBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectZackHouseBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectZackHouseBookshelf);
+    CloseTalkWindow();
 }

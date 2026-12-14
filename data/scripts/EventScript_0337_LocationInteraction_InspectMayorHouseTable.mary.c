@@ -6,7 +6,7 @@
 
 void EventScript_0337_LocationInteraction_InspectMayorHouseTable(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectMayorHouseTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectMayorHouseTable);
+    CloseTalkWindow();
 }

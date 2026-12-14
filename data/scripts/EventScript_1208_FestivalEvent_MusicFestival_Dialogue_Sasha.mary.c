@@ -11,11 +11,11 @@ void EventScript_1208_FestivalEvent_MusicFestival_Dialogue_Sasha(void)
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_SASHA);
-    TalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_Sasha);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_Sasha);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
         AddNpcFriendship(ENTITY_SASHA, 5);

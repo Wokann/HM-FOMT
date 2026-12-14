@@ -9,131 +9,131 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
     int var_0;
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     MarkNpcSpokenTo(ENTITY_POPURI);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
     ShowTalkHeartIndicator(ENTITY_POPURI);
-    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_AreYouDoneWithWork);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_Yes, gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_No);
+    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_AreYouDoneWithWork);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_Yes, gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_No);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YouDoKnowWhatDayIt);
-            TalkClose();
-            TalkOpen();
-            var_0 = TalkChoice3(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_MyBirthday, gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YourBirthday, gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_BabySBirthday);
+            ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YouDoKnowWhatDayIt);
+            CloseTalkWindow();
+            OpenTalkWindow();
+            var_0 = Show3TalkChoices(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_MyBirthday, gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YourBirthday, gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_BabySBirthday);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
                     AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
                     AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS);
-                    TalkClose();
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                     RemoveEventIcon(EVENT_ICON_SLOT_1);
-                    TalkOpen();
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater);
+                    CloseTalkWindow();
                     DisableScriptedNpcControl();
                     ClearEntityEventScript(ENTITY_POPURI);
                     ClearEntityEventScript(ENTITY_CHILD);
                     VarSet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
                     AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
                     AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS);
-                    TalkClose();
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                     RemoveEventIcon(EVENT_ICON_SLOT_1);
-                    TalkOpen();
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater);
+                    CloseTalkWindow();
                     DisableScriptedNpcControl();
                     ClearEntityEventScript(ENTITY_POPURI);
                     ClearEntityEventScript(ENTITY_CHILD);
                     VarSet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
                     AddMarriageCandidateLove(ENTITY_POPURI, 3000);
                     AddNpcFriendship(ENTITY_CHILD, 20);
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_OfCourseItIsWhatYou);
-                    TalkClose();
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_OfCourseItIsWhatYou);
+                    CloseTalkWindow();
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
                     if (IsPlayerHoldingNothing())
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                     WaitFrames(60);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HeSeemsToBeGettingBigger);
-                    TalkClose();
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HeSeemsToBeGettingBigger);
+                    CloseTalkWindow();
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
                     if (IsPlayerHoldingNothing())
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                     WaitFrames(60);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                     RemoveEventIcon(EVENT_ICON_SLOT_1);
-                    TalkOpen();
-                    TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IHadSoMuchFunToday);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IHadSoMuchFunToday);
+                    CloseTalkWindow();
                     DisableScriptedNpcControl();
                     ClearEntityEventScript(ENTITY_POPURI);
                     ClearEntityEventScript(ENTITY_CHILD);
                     VarSet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
             }
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HurryUpAndFinishTodayIs);
-            TalkClose();
+            ShowTalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HurryUpAndFinishTodayIs);
+            CloseTalkWindow();
             break;
     }
     SetEntityFacing(ENTITY_POPURI, FACING_DOWN);

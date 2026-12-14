@@ -7,20 +7,20 @@
 void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3, var_4;
-    SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+    SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     var_4 = GetEntityFacing(ENTITY_CARTER);
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_03)
     {
         VarSet(VAR_MUSIC_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-        CallScript(EventScript_1204_FestivalEvent_MusicFestival_EntryCheck_Carter);
+        JumpToScript(EventScript_1204_FestivalEvent_MusicFestival_EntryCheck_Carter);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CARTER);
     if (HasMetNpc(ENTITY_CARTER) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_CARTER);
     }
     else
@@ -351,7 +351,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CARTER))
             {
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_BirthdayGiftResponse);
+                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_BirthdayGiftResponse);
             }
             else
             {
@@ -359,43 +359,43 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -483,10 +483,10 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_CARTER) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_CARTER) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_RecipeTeachingStrawberryMilk);
+                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_RecipeTeachingStrawberryMilk);
                 VarSet(VAR_RECIPE_LEARNED_FROM_CARTER, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -501,7 +501,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
@@ -510,7 +510,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                 if (VarGet(VAR_GAMECUBE_LINK_CARTER_DIALOGUE_PENDING) == TRUE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkGeneralUpdateDialogue);
+                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkGeneralUpdateDialogue);
                     VarSet(VAR_GAMECUBE_LINK_CARTER_DIALOGUE_PENDING, FALSE);
                 }
                 else
@@ -518,13 +518,13 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                     if (VarGet(VAR_YEAR) == 1 && VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB) == FALSE && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobAdvicePrompt);
-                        var_3 = TalkChoice2(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobChoiceTellAboutJob, gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobChoiceDoNotTell);
+                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobAdvicePrompt);
+                        var_3 = Show2TalkChoices(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobChoiceTellAboutJob, gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobChoiceDoNotTell);
                         switch (var_3)
                         {
                             case CHOICE_OPTION_1:
                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobRecommendsCliff);
+                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobRecommendsCliff);
                                 VarSet(VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB, TRUE);
                                 break;
                             case CHOICE_OPTION_2:
@@ -533,7 +533,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                     }
                     else
                     {
-                        switch (GetEntityMap(ENTITY_CARTER))
+                        switch (GetEntityMapId(ENTITY_CARTER))
                         {
                             case MAP_NORTH_SIDE_TOWN:
                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 10)
@@ -543,12 +543,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendship0To100FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendship0To100FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendship0To100RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendship0To100RepeatConversation);
                                         }
                                     }
                                     else
@@ -558,12 +558,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendshipAbove100FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendshipAbove100FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendshipAbove100RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendshipAbove100RepeatConversation);
                                             }
                                         }
                                     }
@@ -577,12 +577,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyRepeatConversation);
                                             }
                                         }
                                         else
@@ -590,12 +590,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyRepeatConversation);
                                             }
                                         }
                                     }
@@ -605,28 +605,28 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 16)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingPrompt);
-                                    var_3 = TalkChoice2(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceListen, gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceDecline);
+                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingPrompt);
+                                    var_3 = Show2TalkChoices(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceListen, gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingChoiceDecline);
                                     switch (var_3)
                                     {
                                         case CHOICE_OPTION_1:
                                             if (GetNpcFriendship(ENTITY_CARTER) <= 100)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
-                                                TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryIntroduction);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
+                                                ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryIntroduction);
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-                                                TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryBody);
+                                                ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryBody);
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretationPrompt);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretationPrompt);
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryInterpretation);
 #if defined(BUGFIX) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryConclusion);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_FatherSonStoryConclusion);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #elif defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #endif
                                             }
                                             else
@@ -635,39 +635,39 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryTransition);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryTransition);
 #elif defined(REGION_DE)
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #endif
-                                                    TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryPremise);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryPremise);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                    TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMirrorQuestion);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMirrorQuestion);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
-                                                    TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryHypotheticalTruth);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryHypotheticalTruth);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                    TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMirrorLie);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMirrorLie);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMoralQuestion);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_SnowWhiteStoryMoralQuestion);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #elif defined(REGION_DE)
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryIntroduction);
 #endif
-                                                    TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryPremise);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryPremise);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-                                                    TalkMessageSlow(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryBody);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryBody);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryScream);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryScream);
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryClosing);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ScaryStoryClosing);
                                                 }
                                             }
                                             break;
@@ -684,12 +684,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesRepeatConversation);
                                             }
                                         }
                                         else
@@ -699,12 +699,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentRepeatConversation);
                                                 }
                                             }
                                             else
@@ -712,12 +712,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentRepeatConversation);
                                                 }
                                             }
                                         }
@@ -731,12 +731,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningTuesdayFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningTuesdayFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningTuesdayRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningTuesdayRepeatConversation);
                                                 }
                                             }
                                             else
@@ -746,14 +746,14 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayFirstConversationPart1);
+                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayFirstConversationPart1);
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayFirstConversationPart2);
+                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayFirstConversationPart2);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                        TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -763,14 +763,14 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100FirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100FirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100RepeatConversationPart1);
+                                                            ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100RepeatConversationPart1);
                                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                                                            TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100RepeatConversationPart2);
+                                                            ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100RepeatConversationPart2);
                                                         }
                                                     }
                                                     else
@@ -780,14 +780,14 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100FirstConversationPart1);
+                                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100FirstConversationPart1);
                                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100FirstConversationPart2);
+                                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100FirstConversationPart2);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                                                                TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100RepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100RepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -804,6 +804,6 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_CARTER, var_4);
 }

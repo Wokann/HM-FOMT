@@ -62,65 +62,65 @@ void EventScript_0370_LocationTransition_EnterChurchWithEventDispatch(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_CHURCH, X(184), Y(320));
             SetEntityPosition(ENTITY_PLAYER, X(184), Y(320), FACING_UP);
             if (VarGet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_RICK_KAREN_WEDDING_MISSED) == TRUE)
             {
-                CallScript(EventScript_0879_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice);
+                JumpToScript(EventScript_0879_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice);
             }
             else
             {
                 if (VarGet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_POPURI_KAI_WEDDING_MISSED) == TRUE)
                 {
-                    CallScript(EventScript_0899_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice);
+                    JumpToScript(EventScript_0899_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice);
                 }
                 else
                 {
                     if (VarGet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ANN_CLIFF_WEDDING_MISSED) == TRUE)
                     {
-                        CallScript(EventScript_0919_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceChoice);
+                        JumpToScript(EventScript_0919_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceChoice);
                     }
                     else
                     {
                         if (VarGet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_MARY_GRAY_WEDDING_MISSED) == TRUE)
                         {
-                            CallScript(EventScript_0937_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceChoice);
+                            JumpToScript(EventScript_0937_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceChoice);
                         }
                         else
                         {
                             if (VarGet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE) == TRUE || VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED) == TRUE)
                             {
-                                CallScript(EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice);
+                                JumpToScript(EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice);
                             }
                             else
                             {
                                 if (VarGet(VAR_POPURI_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_SUMMER) && var_3 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_BLUE_MIN && IsPlayerHoldingNothing() == TRUE && (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_LARGE || VarGet(VAR_HAS_SHELF) == TRUE))
                                 {
                                     VarSet(VAR_POPURI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                    CallScript(EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren);
+                                    JumpToScript(EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren);
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_FALL) && !(var_3 == DAY_OF_WEEK_SATURDAY) && (var_4 >= 11 && var_4 < 16) && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_GREEN_MIN && GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
+                                    if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_FALL) && !(var_3 == DAY_OF_WEEK_SATURDAY) && (var_4 >= 11 && var_4 < 16) && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_GREEN_MIN && GetEntityMapId(ENTITY_CLIFF) == MAP_CHURCH)
                                     {
                                         VarSet(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                        CallScript(EventScript_0908_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest);
+                                        JumpToScript(EventScript_0908_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest);
                                     }
                                     else
                                     {
                                         if (VarGet(VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 == DAY_OF_WEEK_WEDNESDAY && (var_4 >= 16 && var_4 < 22) && HasMetNpc(ENTITY_CARTER) == TRUE && GetNpcFriendship(ENTITY_CARTER) >= 100)
                                         {
                                             VarSet(VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                            CallScript(EventScript_0777_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune);
+                                            JumpToScript(EventScript_0777_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune);
                                         }
                                         else
                                         {
                                             if (VarGet(VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_FALL && (var_3 == DAY_OF_WEEK_MONDAY || var_3 == DAY_OF_WEEK_WEDNESDAY) && (var_4 >= 16 && var_4 < 22) && HasMetNpc(ENTITY_CARTER) == TRUE && GetNpcFriendship(ENTITY_CARTER) >= 200)
                                             {
                                                 VarSet(VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                                CallScript(EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice);
+                                                JumpToScript(EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice);
                                             }
                                         }
                                     }
@@ -134,9 +134,9 @@ void EventScript_0370_LocationTransition_EnterChurchWithEventDispatch(void)
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterChurchWithEventDispatch_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterChurchWithEventDispatch_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

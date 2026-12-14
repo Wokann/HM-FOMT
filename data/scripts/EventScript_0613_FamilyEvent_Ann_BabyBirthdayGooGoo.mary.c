@@ -7,11 +7,11 @@
 void EventScript_0613_FamilyEvent_Ann_BabyBirthdayGooGoo(void)
 {
     SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
     SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-    TalkMessage(gText_FamilyEvent_Ann_BabyBirthdayGooGoo);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Ann_BabyBirthdayGooGoo);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_CHILD);
     SetEntityFacing(ENTITY_CHILD, FACING_DOWN);
 }

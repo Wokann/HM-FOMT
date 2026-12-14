@@ -12,22 +12,22 @@ void EventScript_0023_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupS
     if (VarGet(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE) == KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS)
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSasha_FavorableChoice);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSasha_FavorableChoice);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     else
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSasha_UnfavorableChoice);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSasha_UnfavorableChoice);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_SASHA);
     }

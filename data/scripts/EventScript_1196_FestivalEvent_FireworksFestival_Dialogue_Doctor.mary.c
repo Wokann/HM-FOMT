@@ -11,11 +11,11 @@ void EventScript_1196_FestivalEvent_FireworksFestival_Dialogue_Doctor(void)
         MarkNpcSpokenTo(ENTITY_DOCTOR);
     }
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Doctor);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Doctor);
+    CloseTalkWindow();
     if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOCTOR, 5);
@@ -25,7 +25,7 @@ void EventScript_1196_FestivalEvent_FireworksFestival_Dialogue_Doctor(void)
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+        JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
     }
     SetEntityFacing(ENTITY_DOCTOR, FACING_RIGHT);
 }

@@ -11,11 +11,11 @@ void EventScript_1117_FestivalEvent_CookingFestival_PostJudgingDialogue_Zack(voi
         MarkNpcSpokenTo(ENTITY_ZACK);
     }
     SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_FestivalEvent_CookingFestival_PostJudgingDialogue_Zack);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_CookingFestival_PostJudgingDialogue_Zack);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_ZACK) == FALSE)
     {
         AddNpcFriendship(ENTITY_ZACK, 5);

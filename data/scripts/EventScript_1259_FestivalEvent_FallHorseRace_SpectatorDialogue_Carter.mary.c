@@ -13,19 +13,19 @@ void EventScript_1259_FestivalEvent_FallHorseRace_SpectatorDialogue_Carter(void)
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
         SetTalkNameplateCharacter(ENTITY_CARTER);
-        TalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Carter_ItMustFeelSoGreatTo);
+        ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Carter_ItMustFeelSoGreatTo);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
         SetTalkNameplateCharacter(ENTITY_CARTER);
-        TalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Carter_IHearYouAreRacingIll);
+        ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Carter_IHearYouAreRacingIll);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_CARTER) == FALSE)
     {
         AddNpcFriendship(ENTITY_CARTER, 5);

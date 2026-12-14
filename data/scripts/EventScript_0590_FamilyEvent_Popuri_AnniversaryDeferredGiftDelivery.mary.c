@@ -7,21 +7,21 @@
 void EventScript_0590_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     ShowTalkHeartIndicator(ENTITY_POPURI);
     SetTalkNameplateCharacter(ENTITY_POPURI);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-        TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_GiftDelivery);
-        TalkClose();
-        SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+        ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_GiftDelivery);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+        SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
         VarSet(VAR_POPURI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         DisableScriptedNpcControl();
@@ -38,8 +38,8 @@ void EventScript_0590_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
+        CloseTalkWindow();
     }
     MarkNpcSpokenTo(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, FACING_DOWN);

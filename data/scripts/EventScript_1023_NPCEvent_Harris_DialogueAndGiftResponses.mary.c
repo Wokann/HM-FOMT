@@ -7,15 +7,15 @@
 void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3;
-    SetEntityAnim(ENTITY_HARRIS, ANIMATION_HARRIS_IDLE);
+    SetEntityAnimation(ENTITY_HARRIS, ANIMATION_HARRIS_IDLE);
     var_3 = GetEntityFacing(ENTITY_HARRIS);
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARRIS);
     if (HasMetNpc(ENTITY_HARRIS) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_HARRIS);
     }
     else
@@ -346,7 +346,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_HARRIS))
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_BirthdayGiftResponse);
+                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_BirthdayGiftResponse);
             }
             else
             {
@@ -354,43 +354,43 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_ANGRY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -478,10 +478,10 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_HARRIS) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_HARRIS) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRice);
+                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRice);
                 VarSet(VAR_RECIPE_LEARNED_FROM_HARRIS, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -496,13 +496,13 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
             else
             {
-                switch (GetEntityMap(ENTITY_HARRIS))
+                switch (GetEntityMapId(ENTITY_HARRIS))
                 {
                     case MAP_FOREST:
                     case MAP_NORTH_SIDE_TOWN:
@@ -513,12 +513,12 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
                             }
                         }
                         else
@@ -528,12 +528,12 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyRepeatConversation);
                                 }
                             }
                             else
@@ -543,12 +543,12 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-                                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100RepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100RepeatConversation);
                                     }
                                 }
                                 else
@@ -557,15 +557,15 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
 #if defined(REGION_JP)
-                                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-                                        TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendshipAbove100RepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendshipAbove100RepeatConversation);
                                     }
                                 }
                             }
@@ -575,24 +575,24 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                            TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                            TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatConversation);
+                            ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatConversation);
                         }
                         break;
                     case MAP_INN_1F:
                         if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                            TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                            TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_InnRepeatConversation);
+                            ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_InnRepeatConversation);
                         }
                         break;
                     case MAP_GOTZ_HOUSE:
@@ -601,12 +601,12 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To100FirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To100FirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To100RepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To100RepeatConversation);
                             }
                         }
                         else
@@ -615,18 +615,18 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation_2);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18SunnyOrGotzHouseFriendshipAbove100FirstConversation_2);
 #endif
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation_2);
+                                ShowTalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation_2);
 #endif
                             }
                         }
@@ -636,6 +636,6 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_HARRIS, var_3);
 }

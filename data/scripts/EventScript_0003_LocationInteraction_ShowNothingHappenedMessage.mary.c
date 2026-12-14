@@ -6,7 +6,7 @@
 
 void EventScript_0003_LocationInteraction_ShowNothingHappenedMessage(void)
 {
-    TalkOpen();
-    TalkMessage(gText_LocationInteraction_ShowNothingHappenedMessage);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LocationInteraction_ShowNothingHappenedMessage);
+    CloseTalkWindow();
 }

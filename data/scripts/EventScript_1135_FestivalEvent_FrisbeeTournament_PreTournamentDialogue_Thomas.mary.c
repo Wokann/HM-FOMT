@@ -11,20 +11,20 @@ void EventScript_1135_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Thom
         MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Thomas_NoPlayerEntryComment);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Thomas_NoPlayerEntryComment);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Thomas_EncouragesPlayerEntry);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Thomas_EncouragesPlayerEntry);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

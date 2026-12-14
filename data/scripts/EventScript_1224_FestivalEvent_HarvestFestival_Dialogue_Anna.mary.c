@@ -15,20 +15,20 @@ void EventScript_1224_FestivalEvent_HarvestFestival_Dialogue_Anna(void)
     {
         AddNpcFriendship(ENTITY_ANNA, 5);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANNA);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Anna_CommentsAfterAcceptedPlayerContribution);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Anna_CommentsAfterAcceptedPlayerContribution);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ANNA);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Anna_CommentsWithoutAcceptedPlayerContribution);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Anna_CommentsWithoutAcceptedPlayerContribution);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ANNA);
     }
     SetEntityFacing(ENTITY_ANNA, FACING_DOWN);

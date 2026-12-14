@@ -7,12 +7,12 @@
 void EventScript_0669_FamilyEvent_Ann_ChildFirstSteps_FollowupAnnDialogue(void)
 {
     SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_FollowupAnnDialogue_AnnPlansFamilyMountainHike);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_FollowupAnnDialogue_AnnPlansFamilyMountainHike);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
 }

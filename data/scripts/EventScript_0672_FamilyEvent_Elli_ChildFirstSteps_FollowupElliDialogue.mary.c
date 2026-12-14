@@ -7,12 +7,12 @@
 void EventScript_0672_FamilyEvent_Elli_ChildFirstSteps_FollowupElliDialogue(void)
 {
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_FamilyEvent_Elli_ChildFirstSteps_FollowupElliDialogue_ElliCallsChildATreasure);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Elli_ChildFirstSteps_FollowupElliDialogue_ElliCallsChildATreasure);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ELLI);
     SetEntityFacing(ENTITY_ELLI, FACING_LEFT);
 }

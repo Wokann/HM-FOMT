@@ -10,12 +10,12 @@ void EventScript_0058_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction_FollowupM
     {
     }
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MARY);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction_FollowupMaryDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction_FollowupMaryDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_MARY, FACING_LEFT);
     MarkNpcSpokenTo(ENTITY_MARY);
 }

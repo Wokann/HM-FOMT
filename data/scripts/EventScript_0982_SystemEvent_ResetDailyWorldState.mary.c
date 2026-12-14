@@ -531,7 +531,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         {
             if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (HasReceivedLetter(LETTER_CHILD_BIRTH_KAI_AND_POPURI) == FALSE)
+                if (IsLetterRead(LETTER_CHILD_BIRTH_KAI_AND_POPURI) == FALSE)
                 {
                     if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
                     {
@@ -544,7 +544,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         {
             if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (HasReceivedLetter(LETTER_CHILD_BIRTH_CLIFF_AND_ANN) == FALSE)
+                if (IsLetterRead(LETTER_CHILD_BIRTH_CLIFF_AND_ANN) == FALSE)
                 {
                     if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
                     {
@@ -557,7 +557,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         {
             if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (HasReceivedLetter(LETTER_CHILD_BIRTH_RICK_AND_KAREN) == FALSE)
+                if (IsLetterRead(LETTER_CHILD_BIRTH_RICK_AND_KAREN) == FALSE)
                 {
                     if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
                     {
@@ -570,7 +570,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         {
             if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (HasReceivedLetter(LETTER_CHILD_BIRTH_DOCTOR_AND_ELLI) == FALSE)
+                if (IsLetterRead(LETTER_CHILD_BIRTH_DOCTOR_AND_ELLI) == FALSE)
                 {
                     if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
                     {
@@ -583,7 +583,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         {
             if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (HasReceivedLetter(LETTER_CHILD_BIRTH_MARY_AND_GRAY) == FALSE)
+                if (IsLetterRead(LETTER_CHILD_BIRTH_MARY_AND_GRAY) == FALSE)
                 {
                     if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
                     {
@@ -594,71 +594,71 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         }
         if (HasMetNpc(ENTITY_THOMAS) == TRUE && HasMetNpc(ENTITY_HARRIS) == TRUE)
         {
-            if (HasReceivedLetter(LETTER_CHILD_BIRTH_THOMAS_AND_HARRIS) == FALSE)
+            if (IsLetterRead(LETTER_CHILD_BIRTH_THOMAS_AND_HARRIS) == FALSE)
             {
                 DeliverLetter(LETTER_CHILD_BIRTH_THOMAS_AND_HARRIS);
             }
         }
     }
-    if (GetAmountShipped(PRODUCT_TURNIP) >= 100 && GetAmountShipped(PRODUCT_POTATO) >= 100 && GetAmountShipped(PRODUCT_CUCUMBER) >= 100)
+    if (GetProductShipmentCount(PRODUCT_TURNIP) >= 100 && GetProductShipmentCount(PRODUCT_POTATO) >= 100 && GetProductShipmentCount(PRODUCT_CUCUMBER) >= 100)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_STRAWBERRY_SEEDS) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_STRAWBERRY_SEEDS) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_STRAWBERRY_SEEDS);
         }
     }
-    if (GetAmountShipped(PRODUCT_TOMATO) >= 100 && GetAmountShipped(PRODUCT_CORN) >= 100 && GetAmountShipped(PRODUCT_ONION) >= 100)
+    if (GetProductShipmentCount(PRODUCT_TOMATO) >= 100 && GetProductShipmentCount(PRODUCT_CORN) >= 100 && GetProductShipmentCount(PRODUCT_ONION) >= 100)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_PUMPKIN_SEEDS) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_PUMPKIN_SEEDS) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_PUMPKIN_SEEDS);
         }
     }
-    if (GetAmountShipped(PRODUCT_EGGPLANT) >= 100 && GetAmountShipped(PRODUCT_CARROT) >= 100 && GetAmountShipped(PRODUCT_SWEET_POTATO) >= 100)
+    if (GetProductShipmentCount(PRODUCT_EGGPLANT) >= 100 && GetProductShipmentCount(PRODUCT_CARROT) >= 100 && GetProductShipmentCount(PRODUCT_SWEET_POTATO) >= 100)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_SPINACH_SEEDS) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_SPINACH_SEEDS) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_SPINACH_SEEDS);
         }
     }
     if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS) >= LOVE_HEART_ORANGE_MIN)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_BLUE_FEATHER) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_BLUE_FEATHER) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_BLUE_FEATHER);
         }
     }
-    if (GetAmountShipped(PRODUCT_BLUE_GRASS) >= 50)
+    if (GetProductShipmentCount(PRODUCT_BLUE_GRASS) >= 50)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_BODIGIZER_XL) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_BODIGIZER_XL) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_BODIGIZER_XL);
         }
     }
-    if (GetAmountShipped(PRODUCT_GREEN_GRASS) >= 50)
+    if (GetProductShipmentCount(PRODUCT_GREEN_GRASS) >= 50)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_TURBOJOLT_XL) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_TURBOJOLT_XL) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_TURBOJOLT_XL);
         }
     }
     if ((GetCowCount() >= 1 || GetSheepCount() >= 1 || VarGet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_HAS_HORSE) == TRUE) && PlayerOwnsTool(ITEM_TOOL_BRUSH) == FALSE)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_BRUSH) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_BRUSH) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_BRUSH);
         }
     }
     if (GetCowCount() >= 1 && PlayerOwnsTool(ITEM_TOOL_MILKER) == FALSE)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_MILKER) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_MILKER) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_MILKER);
         }
     }
     if (GetSheepCount() >= 1 && PlayerOwnsTool(ITEM_TOOL_CLIPPER_OR_CLIPPERS) == FALSE)
     {
-        if (HasReceivedLetter(LETTER_SHOP_NEWS_CLIPPERS) == FALSE)
+        if (IsLetterRead(LETTER_SHOP_NEWS_CLIPPERS) == FALSE)
         {
             DeliverLetter(LETTER_SHOP_NEWS_CLIPPERS);
         }
@@ -667,7 +667,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     {
         if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            if (HasReceivedLetter(LETTER_LIBRARY_DAY_OFF_CHANGE) == FALSE)
+            if (IsLetterRead(LETTER_LIBRARY_DAY_OFF_CHANGE) == FALSE)
             {
                 DeliverLetter(LETTER_LIBRARY_DAY_OFF_CHANGE);
             }
@@ -683,7 +683,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
-        if (HasReceivedLetter(LETTER_STAFF_CREDITS) == FALSE)
+        if (IsLetterRead(LETTER_STAFF_CREDITS) == FALSE)
         {
             DeliverLetter(LETTER_STAFF_CREDITS);
         }
@@ -1285,8 +1285,8 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         VarSet(VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         if (!(VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WEDDING_SEASON) == var_1 && VarGet(VAR_WEDDING_DAY) == var_2 || VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WEDDING_SEASON) == var_1 && VarGet(VAR_WEDDING_DAY) == var_2 || VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WEDDING_SEASON) == var_1 && VarGet(VAR_WEDDING_DAY) == var_2 || VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WEDDING_SEASON) == var_1 && VarGet(VAR_WEDDING_DAY) == var_2 || VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_WEDDING_SEASON) == var_1 && VarGet(VAR_WEDDING_DAY) == var_2 || VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_WEDDING_SEASON) == var_1 && VarGet(VAR_WEDDING_DAY) == var_2))
         {
-            CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+            JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
         }
     }
-    CallScript(EventScript_0983_SystemEvent_ScheduleDailyEvents);
+    JumpToScript(EventScript_0983_SystemEvent_ScheduleDailyEvents);
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0397_LocationInteraction_InspectAjaWinery2FPlant(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery2FPlant);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWinery2FPlant);
+    CloseTalkWindow();
 }

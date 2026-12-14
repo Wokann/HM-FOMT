@@ -10,13 +10,13 @@ void EventScript_0166_LocationTransition_ExitFarmWithHeldAnimalRestriction(void)
     {
         if (IsPlayerRidingHorse() == TRUE)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOutsideWhileRiding);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOutsideWhileRiding);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             SetEntityFacing(ENTITY_FARM_HORSE, FACING_UP);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RIDING_HORSE_WALK);
-            SetEntityAnim(ENTITY_FARM_HORSE, ANIMATION_FARM_HORSE_WALK);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RIDING_HORSE_WALK);
+            SetEntityAnimation(ENTITY_FARM_HORSE, ANIMATION_FARM_HORSE_WALK);
             MoveEntityYTo(ENTITY_PLAYER, Y(688), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             MoveEntityYTo(ENTITY_FARM_HORSE, Y(688), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
@@ -26,11 +26,11 @@ void EventScript_0166_LocationTransition_ExitFarmWithHeldAnimalRestriction(void)
         {
             if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_CHICKEN)
             {
-                TalkOpen();
-                TalkMessageInstant(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOusideWhileHolding);
-                TalkClose();
+                OpenTalkWindow();
+                ShowInstantTalkMessage(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOusideWhileHolding);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_PLAYER, FACING_UP);
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
                 MoveEntityYTo(ENTITY_PLAYER, Y(688), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_PLAYER);
                 return;

@@ -8,111 +8,111 @@ void EventScript_0777_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune(void)
 {
     ChangeMap(MAP_CHURCH, X(183), Y(125));
     SetEntityPosition(ENTITY_CARTER, X(183), Y(103), FACING_DOWN);
-    SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+    SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     SetEntityPosition(ENTITY_ZACK, X(161), Y(243), FACING_UP);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     SetEntityPosition(ENTITY_PLAYER, X(183), Y(243), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(125), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterAsksPlayerToHearAboutDream);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterAsksPlayerToHearAboutDream);
+    CloseTalkWindow();
     WaitFrames(30);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     WaitFrames(30);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterDescribesHearingVoiceWhileDozingInConfessional);
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterDescribesHearingVoiceWhileDozingInConfessional);
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterSaysVoicePredictedGoodFortune);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterSaysVoicePredictedGoodFortune);
+    CloseTalkWindow();
     WaitFrames(60 * 2);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackCallsForCarter);
-    TalkClose();
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackCallsForCarter);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
     MoveEntityYTo(ENTITY_ZACK, Y(103), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
     WaitFrames(30);
     SetEntityFacing(ENTITY_CARTER, FACING_LEFT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterAsksWhyZackCameLate);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterAsksWhyZackCameLate);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackSaysCartersWantedItemWasFound);
-    TalkClose();
-    StartEntityEffect(ENTITY_CARTER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackSaysCartersWantedItemWasFound);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_CARTER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterReactsToItemBeingFound);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterReactsToItemBeingFound);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackExplainsDifficultyFindingItem);
-    TalkClose();
-    StartEntityEffect(ENTITY_CARTER, ENTITY_EMOTE_HAPPY, FALSE);
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackExplainsDifficultyFindingItem);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_CARTER, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterThanksZack);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterThanksZack);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackAsksCarterToCollectItem);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_ZackAsksCarterToCollectItem);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
     MoveEntityYTo(ENTITY_ZACK, Y(243), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
-    HideEntity(ENTITY_ZACK);
-    TalkOpen();
+    MoveEntityOffMap(ENTITY_ZACK);
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterCreditsDreamForGoodFortune);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_CarterCreditsDreamForGoodFortune);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_CARTER);
     EnableScriptedNpcControl();
     VarSet(VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);

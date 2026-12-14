@@ -10,72 +10,72 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
     EnableScriptedNpcControl();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_DOUG, X(174), Y(136), FACING_RIGHT);
-    SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
     SetEntityPosition(ENTITY_DUKE, X(194), Y(136), FACING_LEFT);
-    SetEntityAnim(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
+    SetEntityAnimation(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
     SetEntityPosition(ENTITY_ANN, X(184), Y(120), FACING_DOWN);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityPosition(ENTITY_THOMAS, X(80), Y(224), FACING_RIGHT);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     SetEntityPosition(ENTITY_HARRIS, X(16), Y(184), FACING_RIGHT);
-    SetEntityAnim(ENTITY_HARRIS, ANIMATION_HARRIS_IDLE);
+    SetEntityAnimation(ENTITY_HARRIS, ANIMATION_HARRIS_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    StartEntityEffect(ENTITY_DOUG, ENTITY_EMOTE_ANGRY, TRUE);
-    StartEntityEffect(ENTITY_DUKE, ENTITY_EMOTE_ANGRY, TRUE);
-    StartEntityEffect(ENTITY_ANN, ENTITY_EMOTE_THINKING, TRUE);
+    ShowEntityEmote(ENTITY_DOUG, ENTITY_EMOTE_ANGRY, TRUE);
+    ShowEntityEmote(ENTITY_DUKE, ENTITY_EMOTE_ANGRY, TRUE);
+    ShowEntityEmote(ENTITY_ANN, ENTITY_EMOTE_THINKING, TRUE);
     PanCameraTo(X(184), Y(128), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();
     MoveEntityYTo(ENTITY_PLAYER, Y(272), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
     SetTalkNameplateCharacter(ENTITY_ANN);
-    TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnPleadsWithDougAndDukeToStop);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnPleadsWithDougAndDukeToStop);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsAnnToStayOut);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsAnnToStayOut);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
     SetTalkNameplateCharacter(ENTITY_DUKE);
-    TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeTellsAnnNotToIntervene);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeTellsAnnNotToIntervene);
+    CloseTalkWindow();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(196), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
     }
     MoveEntityXTo(ENTITY_PLAYER, X(136), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -85,50 +85,50 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    StopEntityEffect(ENTITY_ANN);
+    HideEntityEmote(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
     SetTalkNameplateCharacter(ENTITY_ANN);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
         ShowTalkHeartIndicator(ENTITY_POPURI);
     }
-    TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnAsksPlayerToStopFight);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_NPCEvent_DougAndDuke_ArgumentChoice_ChoiceInterveneToStopFight, gText_NPCEvent_DougAndDuke_ArgumentChoice_ChoiceDoNotIntervene);
+    ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnAsksPlayerToStopFight);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_NPCEvent_DougAndDuke_ArgumentChoice_ChoiceInterveneToStopFight, gText_NPCEvent_DougAndDuke_ArgumentChoice_ChoiceDoNotIntervene);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
             SetTalkNameplateCharacter(ENTITY_ANN);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
                 ShowTalkHeartIndicator(ENTITY_POPURI);
             }
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerForIntervening);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerForIntervening);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
             MoveEntityXTo(ENTITY_ANN, X(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
             }
             MoveEntityXTo(ENTITY_PLAYER, X(184), ENTITY_MOVE_SPEED_3_PIXELS_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
-            SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
+            SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
             SetEntityFacing(ENTITY_ANN, FACING_DOWN);
             MoveEntityYTo(ENTITY_PLAYER, Y(128), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
@@ -137,89 +137,89 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             WaitForEntityMovement(ENTITY_PLAYER);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
             SetTalkNameplateCharacter(ENTITY_DOUG);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsPlayerFightIsNoneOfTheirBusiness);
-            TalkClose();
-            TalkOpen();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsPlayerFightIsNoneOfTheirBusiness);
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
             SetTalkNameplateCharacter(ENTITY_DUKE);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeOrdersPlayerOutOfWay);
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeOrdersPlayerOutOfWay);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
             WaitFrames(60);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
             SetTalkNameplateCharacter(ENTITY_DOUG);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougAsksWhatFightWasAbout);
-            StopEntityEffect(ENTITY_DOUG);
-            StopEntityEffect(ENTITY_DUKE);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeTriesToRecallCause);
-            TalkClose();
-            StartEntityEffect(ENTITY_DOUG, ENTITY_EMOTE_QUESTION, FALSE);
-            StartEntityEffect(ENTITY_DUKE, ENTITY_EMOTE_QUESTION, FALSE);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougAsksWhatFightWasAbout);
+            HideEntityEmote(ENTITY_DOUG);
+            HideEntityEmote(ENTITY_DUKE);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeTriesToRecallCause);
+            CloseTalkWindow();
+            ShowEntityEmote(ENTITY_DOUG, ENTITY_EMOTE_QUESTION, FALSE);
+            ShowEntityEmote(ENTITY_DUKE, ENTITY_EMOTE_QUESTION, FALSE);
             WaitFrames(60);
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
             SetTalkNameplateCharacter(ENTITY_DOUG);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougCannotRememberCause);
-            TalkClose();
-            TalkOpen();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougCannotRememberCause);
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
             SetTalkNameplateCharacter(ENTITY_DUKE);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeCannotRememberWhyHeWasAngry);
-            TalkClose();
-            StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeCannotRememberWhyHeWasAngry);
+            CloseTalkWindow();
+            ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
             WaitFrames(60);
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
             SetTalkNameplateCharacter(ENTITY_ANN);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnScoldsDougAndDukeForForgettingCause);
-            TalkClose();
-            TalkOpen();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnScoldsDougAndDukeForForgettingCause);
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
             SetTalkNameplateCharacter(ENTITY_DOUG);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougApologizesAndPromisesToStopFighting);
-            TalkClose();
-            TalkOpen();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougApologizesAndPromisesToStopFighting);
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
             SetTalkNameplateCharacter(ENTITY_DUKE);
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeConfirmsFightEnded);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeConfirmsFightEnded);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ANN);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
                 ShowTalkHeartIndicator(ENTITY_POPURI);
             }
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerAndPromisesToWatchDoug);
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerAndPromisesToWatchDoug);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(30);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
             AddMarriageCandidateLove(ENTITY_ANN, 3000);
             AddNpcFriendship(ENTITY_THOMAS, 20);
@@ -229,18 +229,18 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             VarSet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE, DOUG_DUKE_ARGUMENT_STOP_FIGHT);
             break;
         case CHOICE_OPTION_2:
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
             SetTalkNameplateCharacter(ENTITY_ANN);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
                 ShowTalkHeartIndicator(ENTITY_POPURI);
             }
-            TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnRebukesPlayerForRefusingHelp);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnRebukesPlayerForRefusingHelp);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_ANN, FACING_DOWN);
-            StopEntityEffect(ENTITY_DOUG);
-            StopEntityEffect(ENTITY_DUKE);
+            HideEntityEmote(ENTITY_DOUG);
+            HideEntityEmote(ENTITY_DUKE);
             AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));

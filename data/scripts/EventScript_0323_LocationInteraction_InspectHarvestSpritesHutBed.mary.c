@@ -6,7 +6,7 @@
 
 void EventScript_0323_LocationInteraction_InspectHarvestSpritesHutBed(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectHarvestSpritesHutBed);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectHarvestSpritesHutBed);
+    CloseTalkWindow();
 }

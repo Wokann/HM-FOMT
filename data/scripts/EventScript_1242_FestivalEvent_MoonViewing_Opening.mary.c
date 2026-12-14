@@ -47,14 +47,14 @@ void EventScript_1242_FestivalEvent_MoonViewing_Opening(void)
     SetEntityPosition(ENTITY_PLAYER, X(236), Y(428), FACING_UP);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(var_0, X(254), Y(244), FACING_UP);
-    SetEntityAnim(var_0, var_1);
+    SetEntityAnimation(var_0, var_1);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PanCameraTo(X(236), Y(428), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
     WaitForCameraMovement();

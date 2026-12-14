@@ -7,21 +7,21 @@
 void EventScript_0790_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue(void)
 {
     SetEntityFacing(ENTITY_DUKE, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_DUKE);
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
         SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
-        TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_StoppedFight_DukeApologizesForJoiningFight);
+        ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_StoppedFight_DukeApologizesForJoiningFight);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
-        TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_NotIntervened_DukeWarnsPlayerAwayFromDoug);
+        ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_NotIntervened_DukeWarnsPlayerAwayFromDoug);
         SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
-        TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_NotIntervened_DukeChallengesDougToSettleFight);
+        ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_NotIntervened_DukeChallengesDougToSettleFight);
     }
-    TalkClose();
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_DUKE);
     SetEntityFacing(ENTITY_DUKE, FACING_LEFT);
     return;

@@ -13,19 +13,19 @@ void EventScript_1094_FestivalEvent_SpringHorseRace_SpectatorDialogue_Harris(voi
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Harris_MeIJustLikeLookingAt);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Harris_MeIJustLikeLookingAt);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Harris_LooksLikeItsAboutToStart);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Harris_LooksLikeItsAboutToStart);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_HARRIS) == FALSE)
     {
         AddNpcFriendship(ENTITY_HARRIS, 5);

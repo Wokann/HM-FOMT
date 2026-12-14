@@ -13,22 +13,22 @@ void EventScript_1176_FestivalEvent_CowFestival_StartJudgingChoice_Barley(void)
         MarkNpcSpokenTo(ENTITY_BARLEY);
     }
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BARLEY);
-    TalkMessage(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_WereReadyToBeginTheJudging);
-    TalkClose();
-    TalkOpen();
-    var_1 = TalkChoice2(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_ImReady, gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_PleaseWait);
+    ShowTalkMessage(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_WereReadyToBeginTheJudging);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_1 = Show2TalkChoices(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_ImReady, gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_PleaseWait);
     switch (var_1)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_BARLEY);
-            TalkMessage(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_LetsStartThen);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_LetsStartThen);
+            CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
             {
@@ -42,20 +42,20 @@ void EventScript_1176_FestivalEvent_CowFestival_StartJudgingChoice_Barley(void)
             }
             if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
             {
-                CallScript(EventScript_1190_FestivalEvent_CowFestival_PlayerVictory);
+                JumpToScript(EventScript_1190_FestivalEvent_CowFestival_PlayerVictory);
             }
             else
             {
-                CallScript(EventScript_1177_FestivalEvent_CowFestival_PostJudgingSceneSetup);
+                JumpToScript(EventScript_1177_FestivalEvent_CowFestival_PostJudgingSceneSetup);
             }
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_BARLEY);
-            TalkMessage(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_LetMeKnowWhenYoureReady);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_StartJudgingChoice_Barley_LetMeKnowWhenYoureReady);
+            CloseTalkWindow();
             if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
             {
                 AddNpcFriendship(ENTITY_BARLEY, 5);

@@ -6,7 +6,7 @@
 
 void EventScript_0233_LocationInteraction_InspectClinic1FChair(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectClinic1FChair);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectClinic1FChair);
+    CloseTalkWindow();
 }

@@ -7,21 +7,21 @@
 void EventScript_0599_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     ShowTalkHeartIndicator(ENTITY_ELLI);
     SetTalkNameplateCharacter(ENTITY_ELLI);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-        TalkMessage(gText_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery_GiftDelivery);
-        TalkClose();
-        SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_GESTURE);
+        ShowTalkMessage(gText_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery_GiftDelivery);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_GESTURE);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+        SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
         VarSet(VAR_ELLI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         DisableScriptedNpcControl();
@@ -38,8 +38,8 @@ void EventScript_0599_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-        TalkMessage(gText_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
+        CloseTalkWindow();
     }
     MarkNpcSpokenTo(ENTITY_ELLI);
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);

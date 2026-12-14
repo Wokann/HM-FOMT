@@ -12,14 +12,14 @@ void EventScript_0692_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance(void)
     SetEntityPosition(ENTITY_PLAYER, X(24), Y(280), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_THOMAS, X(48), Y(280), FACING_LEFT);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     var_0 = VarGet(VAR_SEASON);
     var_1 = VarGet(VAR_DAY);
@@ -27,11 +27,11 @@ void EventScript_0692_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance(void)
     VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_01)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_THOMAS);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        TalkMessage(gText_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer);
+        CloseTalkWindow();
         VarSet(VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_ROSE_SQUARE, X(456), Y(128));

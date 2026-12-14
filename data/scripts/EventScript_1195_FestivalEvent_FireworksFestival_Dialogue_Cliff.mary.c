@@ -11,11 +11,11 @@ void EventScript_1195_FestivalEvent_FireworksFestival_Dialogue_Cliff(void)
         MarkNpcSpokenTo(ENTITY_CLIFF);
     }
     SetEntityFacing(ENTITY_CLIFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CLIFF);
-    TalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Cliff);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Cliff);
+    CloseTalkWindow();
     if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
     {
         AddNpcFriendship(ENTITY_CLIFF, 5);
@@ -25,7 +25,7 @@ void EventScript_1195_FestivalEvent_FireworksFestival_Dialogue_Cliff(void)
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+        JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
     }
     SetEntityFacing(ENTITY_CLIFF, FACING_RIGHT);
 }

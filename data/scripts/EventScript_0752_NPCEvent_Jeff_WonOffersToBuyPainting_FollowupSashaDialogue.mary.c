@@ -9,11 +9,11 @@ void EventScript_0752_NPCEvent_Jeff_WonOffersToBuyPainting_FollowupSashaDialogue
     if (VarGet(VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_NPCEvent_Jeff_WonOffersToBuyPainting_FollowupSashaDialogue_SashaPraisesJeffsPaintingTalent);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Jeff_WonOffersToBuyPainting_FollowupSashaDialogue_SashaPraisesJeffsPaintingTalent);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_SASHA);
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
     }

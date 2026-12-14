@@ -6,7 +6,7 @@
 
 void EventScript_0095_LocationInteraction_InspectStraw(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectStraw);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectStraw);
+    CloseTalkWindow();
 }

@@ -6,8 +6,8 @@
 
 void EventScript_0012_FarmEvent_Dog_IntroduceToHannah(void)
 {
-    TalkOpen();
-    TalkMessage(gText_FarmEvent_Dog_IntroduceToHannah);
-    TalkClose();
-    PlaySong(AUDIO_START, AUDIO_SFX_DOG_BARK);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FarmEvent_Dog_IntroduceToHannah);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_DOG_BARK);
 }

@@ -11,32 +11,32 @@ void EventScript_0721_NPCEvent_Manna_FlattersJeff(void)
     SetEntityPosition(ENTITY_PLAYER, X(228), Y(152), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_JEFF, X(228), Y(112), FACING_DOWN);
-    SetEntityAnim(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
+    SetEntityAnimation(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffGreetsPlayerAtCounter);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffGreetsPlayerAtCounter);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(30);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_MANNA, X(144), Y(288), FACING_UP);
-    SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_WALK);
+    SetEntityAnimation(ENTITY_MANNA, ANIMATION_MANNA_WALK);
     MoveEntityYTo(ENTITY_MANNA, Y(208), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
@@ -46,92 +46,92 @@ void EventScript_0721_NPCEvent_Manna_FlattersJeff(void)
     MoveEntityYTo(ENTITY_MANNA, Y(152), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
-    SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
-    TalkOpen();
+    SetEntityAnimation(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaGreetsPlayer);
-    TalkClose();
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaGreetsPlayer);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaExplainsShoppingAndDinnerErrand);
-    TalkClose();
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaExplainsShoppingAndDinnerErrand);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_MANNA, FACING_UP);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaOrdersRiceBallAndCurryPowder);
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaOrdersRiceBallAndCurryPowder);
 #elif defined(REGION_DE)
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaOrdersRiceBallAndCurryPowder);
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaOrdersRiceBallAndCurryPowder);
 #endif
-    TalkClose();
-    TalkOpen();
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffAsksMannaToWaitForHerOrder);
-    TalkClose();
-    StartEntityEffect(ENTITY_MANNA, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffAsksMannaToWaitForHerOrder);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_MANNA, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaComplimentsJeffsAppearance);
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaComplimentsJeffsAppearance);
 #elif defined(REGION_DE)
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaComplimentsJeffsAppearance);
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaComplimentsJeffsAppearance);
 #endif
-    TalkClose();
-    TalkOpen();
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_ANGRY);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffReactsInSurprise);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffReactsInSurprise);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaInsistsJeffLooksFit);
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaInsistsJeffLooksFit);
 #elif defined(REGION_DE)
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaInsistsJeffLooksFit);
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaInsistsJeffLooksFit);
 #endif
-    TalkClose();
-    StartEntityEffect(ENTITY_JEFF, ENTITY_EMOTE_HAPPY, FALSE);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_JEFF, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_ANGRY);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffAcceptsCompliment);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffAcceptsCompliment);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaFlirtsAndAsksPrice);
-    TalkClose();
-    TalkOpen();
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaFlirtsAndAsksPrice);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffOffersHalfPrice);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffOffersHalfPrice);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaThanksJeffAndComparesDuke);
-    TalkClose();
-    TalkOpen();
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaThanksJeffAndComparesDuke);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffIsFlatteredByMannasPraise);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffIsFlatteredByMannasPraise);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_NPCEvent_Manna_FlattersJeff_MannaRevealsFlatteryDiscountStrategy);
-    TalkClose();
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
+    ShowSlowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaRevealsFlatteryDiscountStrategy);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_MANNA);
     EnableScriptedNpcControl();

@@ -7,13 +7,13 @@
 void EventScript_0356_TV_ChannelDispatcher(void)
 {
     int var_0, var_1;
-    TalkOpen();
+    OpenTalkWindow();
     if ((VarGet(VAR_HOUR) == 4 || VarGet(VAR_HOUR) == 16) && VarGet(VAR_MINUTE) == 44)
     {
         SetTelevisionProgram(TELEVISION_PROGRAM_NO_SIGNAL);
 #if defined(BUGFIX) || defined(REGION_JP)
         // Transfer to the hidden program, which closes the TV on completion.
-        CallScript(EventScript_1032_TV_4AMHiddenBroadcast);
+        JumpToScript(EventScript_1032_TV_4AMHiddenBroadcast);
 #endif
     }
     else
@@ -97,22 +97,22 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                 mary_switch_compact (VarGet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT))
                 {
                     case 0:
-                        CallScript(EventScript_1057_TV_WeatherChannelForecast);
+                        JumpToScript(EventScript_1057_TV_WeatherChannelForecast);
                         break;
                     case 3:
                         SetTelevisionProgram(TELEVISION_PROGRAM_CALENDAR);
-                        CallScript(EventScript_1049_TV_Calendar_Program);
+                        JumpToScript(EventScript_1049_TV_Calendar_Program);
                         break;
                     case 1:
                         if (VarGet(VAR_HOUR) < 12)
                         {
                             SetTelevisionProgram(TELEVISION_PROGRAM_LIFE_ON_THE_FARM_ADVANCED);
-                            CallScript(EventScript_1043_TV_LifeOnTheFarm_Advanced);
+                            JumpToScript(EventScript_1043_TV_LifeOnTheFarm_Advanced);
                         }
                         else
                         {
                             SetTelevisionProgram(TELEVISION_PROGRAM_LIFE_ON_THE_FARM_BEGINNER);
-                            CallScript(EventScript_1044_TV_LifeOnTheFarm_Beginner);
+                            JumpToScript(EventScript_1044_TV_LifeOnTheFarm_Beginner);
                         }
                         break;
                     case 2:
@@ -122,11 +122,11 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                             switch (var_0)
                             {
                                 case 0:
-                                    CallScript(EventScript_1052_TV_NewYearSpecial_Programs);
+                                    JumpToScript(EventScript_1052_TV_NewYearSpecial_Programs);
                                     break;
                                 case 1:
                                     SetTelevisionProgram(TELEVISION_PROGRAM_HARVEST_GODDESS_GAME);
-                                    CallScript(EventScript_1041_TV_HarvestGoddessNumberGuessing);
+                                    JumpToScript(EventScript_1041_TV_HarvestGoddessNumberGuessing);
                                     break;
                             }
                         }
@@ -134,7 +134,7 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                         {
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && (VarGet(VAR_DAY) == DAY_29 || VarGet(VAR_DAY) == DAY_30))
                             {
-                                CallScript(EventScript_1052_TV_NewYearSpecial_Programs);
+                                JumpToScript(EventScript_1052_TV_NewYearSpecial_Programs);
                             }
                             else
                             {
@@ -142,30 +142,30 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                                 {
                                     case DAY_OF_WEEK_SUNDAY:
                                         SetTelevisionProgram(TELEVISION_PROGRAM_MY_DEAR_PRINCESS);
-                                        CallScript(EventScript_1034_TV_MyDearPrincess);
+                                        JumpToScript(EventScript_1034_TV_MyDearPrincess);
                                         break;
                                     case DAY_OF_WEEK_MONDAY:
                                         SetTelevisionProgram(TELEVISION_PROGRAM_FISHING_HOUR);
-                                        CallScript(EventScript_1038_TV_FishingHour);
+                                        JumpToScript(EventScript_1038_TV_FishingHour);
                                         break;
                                     case DAY_OF_WEEK_TUESDAY:
                                         SetTelevisionProgram(TELEVISION_PROGRAM_DUELING_CHEFS);
-                                        CallScript(EventScript_1035_TV_DuelingChefs);
+                                        JumpToScript(EventScript_1035_TV_DuelingChefs);
                                         break;
                                     case DAY_OF_WEEK_WEDNESDAY:
                                         SetTelevisionProgram(TELEVISION_PROGRAM_AARON_CHANGES);
-                                        CallScript(EventScript_1045_TV_AaronChanges);
+                                        JumpToScript(EventScript_1045_TV_AaronChanges);
                                         break;
                                     case DAY_OF_WEEK_THURSDAY:
                                         SetTelevisionProgram(TELEVISION_PROGRAM_STAR_LILY_BANDIT_GIRL);
-                                        CallScript(EventScript_1054_TV_StarLilyBanditGirl);
+                                        JumpToScript(EventScript_1054_TV_StarLilyBanditGirl);
                                         break;
                                     case DAY_OF_WEEK_FRIDAY:
                                         SetTelevisionProgram(TELEVISION_PROGRAM_MECHABOT_ULTROR);
-                                        CallScript(EventScript_1046_TV_MechabotUltror);
+                                        JumpToScript(EventScript_1046_TV_MechabotUltror);
                                         break;
                                     case DAY_OF_WEEK_SATURDAY:
-                                        CallScript(EventScript_1051_TV_Shopping_ProductBroadcasts);
+                                        JumpToScript(EventScript_1051_TV_Shopping_ProductBroadcasts);
                                         break;
                                 }
                             }
@@ -176,7 +176,7 @@ void EventScript_0356_TV_ChannelDispatcher(void)
         }
     }
     EndTelevisionProgram();
-    TalkClose();
+    CloseTalkWindow();
     switch (var_1)
     {
         case TELEVISION_INPUT_UP_WEATHER:
@@ -184,7 +184,7 @@ void EventScript_0356_TV_ChannelDispatcher(void)
         case TELEVISION_INPUT_RIGHT_NEWS:
         case TELEVISION_INPUT_LEFT_VARIETY:
             VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_1);
-            CallScript(EventScript_0540_TV_EntertainmentChannel);
+            JumpToScript(EventScript_0540_TV_EntertainmentChannel);
             break;
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:

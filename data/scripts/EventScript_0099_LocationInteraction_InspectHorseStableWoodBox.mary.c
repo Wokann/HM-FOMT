@@ -6,7 +6,7 @@
 
 void EventScript_0099_LocationInteraction_InspectHorseStableWoodBox(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectHorseStableWoodBox);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectHorseStableWoodBox);
+    CloseTalkWindow();
 }

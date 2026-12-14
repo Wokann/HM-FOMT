@@ -6,7 +6,7 @@
 
 void EventScript_0227_LocationInteraction_InspectMountainAndBeachCottageTable(void)
 {
-    TalkOpen();
-    TalkMessage(gText_LocationInteraction_InspectMountainAndBeachCottageTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LocationInteraction_InspectMountainAndBeachCottageTable);
+    CloseTalkWindow();
 }

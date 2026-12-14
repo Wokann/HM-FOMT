@@ -6,7 +6,7 @@
 
 void EventScript_0355_LocationInteraction_InspectFarmhouseTable(void)
 {
-    TalkOpen();
-    TalkMessage(gText_LocationInteraction_InspectFarmhouseTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LocationInteraction_InspectFarmhouseTable);
+    CloseTalkWindow();
 }

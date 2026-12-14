@@ -12,14 +12,14 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
     SetEntityPosition(ENTITY_PLAYER, X(265), Y(138), FACING_UP);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_POPURI, X(265), Y(114), FACING_DOWN);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
     if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
         if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
@@ -27,39 +27,39 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
             SetEntityPosition(ENTITY_CHILD, X(292), Y(84), FACING_DOWN);
             if (VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
             {
-                SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
+                SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
             }
             else
             {
-                SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_PRE_WALKING_IDLE);
+                SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_PRE_WALKING_IDLE);
             }
         }
         else
         {
             SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
-            SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
+            SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
     ShowTalkHeartIndicator(ENTITY_POPURI);
-    TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_OpeningQuestion);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice3(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_SpouseBirthdayChoice, gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_WeddingAnniversaryChoice, gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_PlayerBirthdayChoice);
+    ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_OpeningQuestion);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show3TalkChoices(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_SpouseBirthdayChoice, gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_WeddingAnniversaryChoice, gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_PlayerBirthdayChoice);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
             AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_IncorrectSpouseBirthdayResponse);
-            TalkClose();
+            ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_IncorrectSpouseBirthdayResponse);
+            CloseTalkWindow();
             VarSet(VAR_POPURI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_FARMHOUSE, X(327), Y(112));
@@ -68,28 +68,28 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
             break;
         case CHOICE_OPTION_2:
             AddMarriageCandidateLove(ENTITY_POPURI, 3000);
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse);
-            TalkClose();
-            TalkOpen();
+            ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse);
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_POPURI);
             ShowTalkHeartIndicator(ENTITY_POPURI);
             if (IsPlayerHoldingNothing())
             {
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_ImmediateGiftDelivery);
-                TalkClose();
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+                ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_ImmediateGiftDelivery);
+                CloseTalkWindow();
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
                 WaitFrames(60);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-                PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
                 SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                 VarSet(VAR_POPURI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 WaitFrames(60);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -100,8 +100,8 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt);
-                TalkClose();
+                ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt);
+                CloseTalkWindow();
                 EnableScriptedNpcControl();
                 SetEntityEventScript(ENTITY_POPURI, EventScript_0590_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery);
                 if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
@@ -113,13 +113,13 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
             break;
         case CHOICE_OPTION_3:
             AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse);
-            TalkClose();
+            ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse);
+            CloseTalkWindow();
             VarSet(VAR_POPURI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_FARMHOUSE, X(327), Y(112));

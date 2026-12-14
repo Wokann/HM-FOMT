@@ -6,7 +6,7 @@
 
 void EventScript_0161_LocationInteraction_InspectWaterDrawingSpot(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectWaterDrawingSpot);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectWaterDrawingSpot);
+    CloseTalkWindow();
 }

@@ -11,93 +11,93 @@ void EventScript_0953_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfes
     SetEntityPosition(ENTITY_PLAYER, X(24), Y(280), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_ELLI, X(240), Y(348), FACING_RIGHT);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     SetEntityPosition(ENTITY_DOCTOR, X(240), Y(312), FACING_RIGHT);
-    SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
-    if (GetEntityMap(ENTITY_KAREN) == MAP_MINERAL_BEACH)
+    SetEntityAnimation(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
+    if (GetEntityMapId(ENTITY_KAREN) == MAP_MINERAL_BEACH)
     {
-        HideEntity(ENTITY_KAREN);
+        MoveEntityOffMap(ENTITY_KAREN);
     }
-    if (GetEntityMap(ENTITY_KAI) == MAP_MINERAL_BEACH)
+    if (GetEntityMapId(ENTITY_KAI) == MAP_MINERAL_BEACH)
     {
-        HideEntity(ENTITY_KAI);
+        MoveEntityOffMap(ENTITY_KAI);
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     SetEntityFacing(ENTITY_ELLI, FACING_UP);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhyDoctorCalledHerToTheBeach);
-    TalkClose();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhyDoctorCalledHerToTheBeach);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_DOCTOR, FACING_DOWN);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorHesitatesToSpeak);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorHesitatesToSpeak);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliPromptsDoctor);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliPromptsDoctor);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorSaysHeHasNeverDoneThisBefore);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorSaysHeHasNeverDoneThisBefore);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhatDoctorMeans);
-    TalkClose();
-    StartEntityEffect(ENTITY_ELLI, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhatDoctorMeans);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_ELLI, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorAsksAboutEllensLegs);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorAsksAboutEllensLegs);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliExplainsDailyMassageAndHopeForEllensRecovery);
-    TalkClose();
-    StartEntityEffect(ENTITY_DOCTOR, ENTITY_EMOTE_THINKING, FALSE);
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliExplainsDailyMassageAndHopeForEllensRecovery);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_DOCTOR, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorConfessesHeFellInLoveWithEllisStrength);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorConfessesHeFellInLoveWithEllisStrength);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhatDoctorJustSaid);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhatDoctorJustSaid);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorAsksElliToStayAndRunTheClinicWithHim);
-    TalkClose();
-    StartEntityEffect(ENTITY_ELLI, ENTITY_EMOTE_HEART, FALSE);
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorAsksElliToStayAndRunTheClinicWithHim);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_ELLI, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhetherDoctorReallyMeansHer);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_ElliAsksWhetherDoctorReallyMeansHer);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorSaysOnlyElliWillDo);
-    TalkClose();
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_DoctorSaysOnlyElliWillDo);
+    CloseTalkWindow();
     PanCameraTo(X(24), Y(280), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();
     EnableScriptedNpcControl();

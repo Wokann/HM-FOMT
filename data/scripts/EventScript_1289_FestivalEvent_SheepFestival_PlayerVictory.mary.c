@@ -12,37 +12,37 @@ void EventScript_1289_FestivalEvent_SheepFestival_PlayerVictory(void)
     ChangeMap(MAP_ROSE_SQUARE, X(220), Y(94));
     StopBGM();
     SetEntityPosition(ENTITY_BARLEY, X(220), Y(76), FACING_DOWN);
-    SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
     SetEntityPosition(ENTITY_PLAYER, X(220), Y(94), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
-    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
-    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
+    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
+    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
+    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(200), Y(98), FACING_UP);
     SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_LIVESTOCK);
-    SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_SHEEP_IDLE);
-    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_SHEEP_IDLE);
+    if (GetEntityMapId(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
     WaitFrames(60 * 4);
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_ANIMAL_FESTIVAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
     SetTalkNameplateCharacter(ENTITY_BARLEY);
-    TalkMessage(gText_FestivalEvent_SheepFestival_PlayerVictory_BarleyAnnouncesPlayersWinningSheep);
-    TalkClose();
-    PlaySong(AUDIO_START, AUDIO_SFX_VICTORY);
+    ShowTalkMessage(gText_FestivalEvent_SheepFestival_PlayerVictory_BarleyAnnouncesPlayersWinningSheep);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_VICTORY);
     WaitFrames(60 * 4);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     AddNpcFriendship(ENTITY_RICK, 20);
@@ -55,6 +55,6 @@ void EventScript_1289_FestivalEvent_SheepFestival_PlayerVictory(void)
     AddNpcFriendship(ENTITY_ANNA, 20);
     AddNpcFriendship(ENTITY_HARRIS, 20);
     AddNpcFriendship(ENTITY_GOTZ, 20);
-    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-    CallScript(EventScript_1277_FestivalEvent_SheepFestival_ClosingAnnouncement);
+    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+    JumpToScript(EventScript_1277_FestivalEvent_SheepFestival_ClosingAnnouncement);
 }

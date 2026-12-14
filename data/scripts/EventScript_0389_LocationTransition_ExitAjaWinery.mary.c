@@ -16,7 +16,7 @@ void EventScript_0389_LocationTransition_ExitAjaWinery(void)
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_NORTH_SIDE_TOWN, X(232), Y(488));
         SetEntityPosition(ENTITY_PLAYER, X(232), Y(488), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

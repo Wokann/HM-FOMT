@@ -17,36 +17,36 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
         AddNpcFriendship(ENTITY_CARTER, 5);
     }
     MarkNpcSpokenTo(ENTITY_CARTER);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CARTER);
     if (VarGet(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED) == TRUE)
     {
         if (IsPlayerHoldingNothing())
         {
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-            TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_ImLookingForwardToHearingYou);
-            TalkClose();
-            TalkOpen();
-            var_0 = TalkChoice2(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_ImReady, gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WaitAMinute);
+            ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_ImLookingForwardToHearingYou);
+            CloseTalkWindow();
+            OpenTalkWindow();
+            var_0 = Show2TalkChoices(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_ImReady, gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WaitAMinute);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_CARTER);
                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                    TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_CarterStartsPerformance);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_CarterStartsPerformance);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    CallScript(EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath);
+                    JumpToScript(EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath);
                     break;
                 case CHOICE_OPTION_2:
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_CARTER);
                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                    TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WhatsWrongWhenYouDoGet);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WhatsWrongWhenYouDoGet);
+                    CloseTalkWindow();
                     break;
             }
         }
@@ -54,37 +54,37 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
         {
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
             SetTalkNameplateCharacter(ENTITY_CARTER);
-            TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_YouCantPlayTheOcarinaIf);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_YouCantPlayTheOcarinaIf);
+            CloseTalkWindow();
         }
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
         SetTalkNameplateCharacter(ENTITY_CARTER);
-        TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_YouArentPerformingWithUsThis);
-        TalkClose();
-        TalkOpen();
-        var_0 = TalkChoice2(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_ImReady, gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WaitAMinute);
+        ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_YouArentPerformingWithUsThis);
+        CloseTalkWindow();
+        OpenTalkWindow();
+        var_0 = Show2TalkChoices(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_ImReady, gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WaitAMinute);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_CARTER);
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_CarterStartsPerformance);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_CarterStartsPerformance);
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                CallScript(EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath);
+                JumpToScript(EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath);
                 break;
             case CHOICE_OPTION_2:
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_CARTER);
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WhatsWrongWhenYouDoGet);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WhatsWrongWhenYouDoGet);
+                CloseTalkWindow();
                 break;
         }
     }

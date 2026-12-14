@@ -13,29 +13,29 @@ void EventScript_1287_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley(voi
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley_TheWinningSheepThisYearHad);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley_TheWinningSheepThisYearHad);
     }
     else
     {
         if (VarGet(VAR_SHEEP_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
             SetTalkNameplateCharacter(ENTITY_BARLEY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley_EvenIGotExcitedThisYear);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley_EvenIGotExcitedThisYear);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_BARLEY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley_ItsTooBadForYouDont);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Barley_ItsTooBadForYouDont);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
     {
         AddNpcFriendship(ENTITY_BARLEY, 5);

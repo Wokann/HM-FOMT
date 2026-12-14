@@ -10,11 +10,11 @@ void EventScript_0047_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal_FollowupDou
     {
     }
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal_FollowupDougDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal_FollowupDougDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_DOUG, FACING_LEFT);
     MarkNpcSpokenTo(ENTITY_DOUG);
 }

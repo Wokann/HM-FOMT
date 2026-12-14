@@ -6,7 +6,7 @@
 
 void EventScript_0512_LocationInteraction_InspectBlacksmithBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBlacksmithBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBlacksmithBookshelf);
+    CloseTalkWindow();
 }

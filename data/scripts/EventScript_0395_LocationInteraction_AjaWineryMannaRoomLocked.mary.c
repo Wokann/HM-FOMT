@@ -17,13 +17,13 @@ void EventScript_0395_LocationInteraction_AjaWineryMannaRoomLocked(void)
     }
     if (var_0 == TRUE)
     {
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         OpenDoor(DOOR_AJA_WINERY_MANNA_ROOM);
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_AjaWineryMannaRoomLocked);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_AjaWineryMannaRoomLocked);
+        CloseTalkWindow();
     }
 }

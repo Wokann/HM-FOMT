@@ -10,7 +10,7 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
     VarSet(VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     var_0 = GetEntityFacing(ENTITY_ELLI);
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     if (IsPlayerHoldingNothing())
     {
@@ -18,13 +18,13 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
         {
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-            TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ThisIsFromMeIHope);
-            TalkClose();
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_GESTURE);
+            ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ThisIsFromMeIHope);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_GESTURE);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
-            PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
             if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
@@ -38,21 +38,21 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, TRUE);
             AddMarriageCandidateLove(ENTITY_ELLI, 1000);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ELLI)) != X(340))
             {
                 SetEntityFacing(ENTITY_ELLI, FACING_RIGHT);
-                SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WALK);
+                SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_WALK);
                 MoveEntityXTo(ENTITY_ELLI, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ELLI);
-                SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+                SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
             }
             SetEntityFacing(ENTITY_ELLI, FACING_UP);
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WALK);
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_WALK);
             MoveEntityYTo(ENTITY_ELLI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_ELLI);
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
-            HideEntity(ENTITY_ELLI);
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+            MoveEntityOffMap(ENTITY_ELLI);
             VarSet(VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             RefreshAllNpcSchedules();
         }
@@ -60,13 +60,13 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
         {
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-            TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ThisIsForTheCookiesYou);
-            TalkClose();
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_GESTURE);
+            ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ThisIsForTheCookiesYou);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_GESTURE);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
-            PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
             if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
@@ -81,21 +81,21 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, FALSE);
             AddMarriageCandidateLove(ENTITY_ELLI, 1000);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ELLI)) != X(340))
             {
                 SetEntityFacing(ENTITY_ELLI, FACING_RIGHT);
-                SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WALK);
+                SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_WALK);
                 MoveEntityXTo(ENTITY_ELLI, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_ELLI);
-                SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+                SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
             }
             SetEntityFacing(ENTITY_ELLI, FACING_UP);
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WALK);
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_WALK);
             MoveEntityYTo(ENTITY_ELLI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_ELLI);
-            SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
-            HideEntity(ENTITY_ELLI);
+            SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+            MoveEntityOffMap(ENTITY_ELLI);
             VarSet(VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             RefreshAllNpcSchedules();
         }
@@ -104,8 +104,8 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
         ShowTalkHeartIndicator(ENTITY_ELLI);
-        TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ICameToGiveYouSomething);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ICameToGiveYouSomething);
+        CloseTalkWindow();
         VarSet(VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_ELLI, var_0);

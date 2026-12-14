@@ -10,18 +10,18 @@ void EventScript_0478_ShopEvent_Supermarket_RiceBallPurchase(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_ShopEvent_Supermarket_RiceBallPurchase_WelcomeRiceBallsAre100GEach);
+        ShowTalkMessage(gText_ShopEvent_Supermarket_RiceBallPurchase_WelcomeRiceBallsAre100GEach);
         if (GetMoney() >= 100)
         {
-            if (CanReceiveFood(ITEM_FOOD_RICE_BALL) == TRUE)
+            if (CanStoreFood(ITEM_FOOD_RICE_BALL) == TRUE)
             {
-                TalkClose();
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 OpenSupermarketPurchase(SUPERMARKET_ITEM_RICE_BALL);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -30,19 +30,19 @@ void EventScript_0478_ShopEvent_Supermarket_RiceBallPurchase(void)
             {
                 ClearTalkNameplate();
                 ClearTalkPortrait();
-                TalkMessage(gText_ShopEvent_Supermarket_RiceBallPurchase_TooBadButYourHandsAre);
+                ShowTalkMessage(gText_ShopEvent_Supermarket_RiceBallPurchase_TooBadButYourHandsAre);
             }
         }
         else
         {
             ClearTalkNameplate();
             ClearTalkPortrait();
-            TalkMessage(gText_ShopEvent_Supermarket_RiceBallPurchase_TooBadButYouDontHave);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_RiceBallPurchase_TooBadButYouDontHave);
         }
     }
     else
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

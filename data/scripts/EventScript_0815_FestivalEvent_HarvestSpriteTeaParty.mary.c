@@ -10,76 +10,76 @@ void EventScript_0815_FestivalEvent_HarvestSpriteTeaParty(void)
     SetEntityPosition(ENTITY_PLAYER, X(172), Y(123), FACING_DOWN);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_STAID, X(147), Y(mary_negated_int(-8)), FACING_LEFT);
-    SetEntityAnim(ENTITY_STAID, ANIMATION_STAID_TEA_PARTY);
+    SetEntityAnimation(ENTITY_STAID, ANIMATION_STAID_TEA_PARTY);
     SetEntityPosition(ENTITY_NAPPY, X(107), Y(mary_negated_int(-25)), FACING_DOWN);
-    SetEntityAnim(ENTITY_NAPPY, ANIMATION_NAPPY_TEA_PARTY);
+    SetEntityAnimation(ENTITY_NAPPY, ANIMATION_NAPPY_TEA_PARTY);
     SetEntityPosition(ENTITY_BOLD, X(128), Y(6), FACING_UP);
-    SetEntityAnim(ENTITY_BOLD, ANIMATION_BOLD_TEA_PARTY);
+    SetEntityAnimation(ENTITY_BOLD, ANIMATION_BOLD_TEA_PARTY);
     SetEntityPosition(ENTITY_CHEF, X(93), Y(mary_negated_int(-8)), FACING_RIGHT);
-    SetEntityAnim(ENTITY_CHEF, ANIMATION_CHEF_TEA_PARTY);
+    SetEntityAnimation(ENTITY_CHEF, ANIMATION_CHEF_TEA_PARTY);
     SetEntityPosition(ENTITY_AQUA, X(112), Y(6), FACING_UP);
-    SetEntityAnim(ENTITY_AQUA, ANIMATION_AQUA_TEA_PARTY);
+    SetEntityAnimation(ENTITY_AQUA, ANIMATION_AQUA_TEA_PARTY);
     SetEntityPosition(ENTITY_HOGGY, X(119), Y(mary_negated_int(-25)), FACING_DOWN);
-    SetEntityAnim(ENTITY_HOGGY, ANIMATION_HOGGY_TEA_PARTY);
+    SetEntityAnimation(ENTITY_HOGGY, ANIMATION_HOGGY_TEA_PARTY);
     SetEntityPosition(ENTITY_TIMID, X(131), Y(mary_negated_int(-25)), FACING_DOWN);
-    SetEntityAnim(ENTITY_TIMID, ANIMATION_TIMID_TEA_PARTY);
+    SetEntityAnimation(ENTITY_TIMID, ANIMATION_TIMID_TEA_PARTY);
     SetEntitySpritePriority(ENTITY_HOGGY, ENTITY_SPRITE_PRIORITY_HIGH);
     SetEntitySpritePriority(ENTITY_TIMID, ENTITY_SPRITE_PRIORITY_HIGH);
     SetEntitySpritePriority(ENTITY_NAPPY, ENTITY_SPRITE_PRIORITY_HIGH);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CHEF);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_ChefAsksIfEveryoneIsReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_ChefAsksIfEveryoneIsReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_STAID_NORMAL);
     SetTalkNameplateCharacter(ENTITY_STAID);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_NAPPY);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BOLD);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_AQUA);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_HOGGY);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
     SetTalkNameplateCharacter(ENTITY_TIMID);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_SpritesConfirmTheyAreReady);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CHEF);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_ChefStartsTeaParty);
-    TalkClose();
-    PlaySong(AUDIO_START, AUDIO_SFX_DRINK);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_DRINK);
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_ChefStartsTeaParty);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_DRINK);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_DRINK);
     ClearPlayerHeldItem();
     WaitFrames(72);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     WaitFrames(60);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     SetEntitySpritePriority(ENTITY_HOGGY, ENTITY_SPRITE_PRIORITY_LOW);
@@ -89,50 +89,50 @@ void EventScript_0815_FestivalEvent_HarvestSpriteTeaParty(void)
     SetEntityPosition(ENTITY_PLAYER, X(121), Y(165), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_STAID, X(91), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_STAID, ANIMATION_STAID_IDLE);
+    SetEntityAnimation(ENTITY_STAID, ANIMATION_STAID_IDLE);
     SetEntityPosition(ENTITY_NAPPY, X(101), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_NAPPY, ANIMATION_NAPPY_IDLE);
+    SetEntityAnimation(ENTITY_NAPPY, ANIMATION_NAPPY_IDLE);
     SetEntityPosition(ENTITY_BOLD, X(111), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_BOLD, ANIMATION_BOLD_IDLE);
+    SetEntityAnimation(ENTITY_BOLD, ANIMATION_BOLD_IDLE);
     SetEntityPosition(ENTITY_CHEF, X(121), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_CHEF, ANIMATION_CHEF_IDLE);
+    SetEntityAnimation(ENTITY_CHEF, ANIMATION_CHEF_IDLE);
     SetEntityPosition(ENTITY_AQUA, X(131), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_AQUA, ANIMATION_AQUA_IDLE);
+    SetEntityAnimation(ENTITY_AQUA, ANIMATION_AQUA_IDLE);
     SetEntityPosition(ENTITY_HOGGY, X(141), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_HOGGY, ANIMATION_HOGGY_IDLE);
+    SetEntityAnimation(ENTITY_HOGGY, ANIMATION_HOGGY_IDLE);
     SetEntityPosition(ENTITY_TIMID, X(151), Y(140), FACING_DOWN);
-    SetEntityAnim(ENTITY_TIMID, ANIMATION_TIMID_IDLE);
+    SetEntityAnimation(ENTITY_TIMID, ANIMATION_TIMID_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_STAID_NORMAL);
     SetTalkNameplateCharacter(ENTITY_STAID);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_StaidAnnouncesTeaPartyEnded);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_StaidAnnouncesTeaPartyEnded);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BOLD);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_BoldCallsPlayerTheirGuest);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_BoldCallsPlayerTheirGuest);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_AQUA);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_AquaPresentsRelaxTeaLeaves);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_AquaPresentsRelaxTeaLeaves);
+    CloseTalkWindow();
     WaitFrames(60);
-    PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldFood(ITEM_FOOD_RELAX_TEA_LEAVES);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
     SetTalkNameplateCharacter(ENTITY_TIMID);
-    TalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_TimidInvitesPlayerNextYear);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_HarvestSpriteTeaParty_TimidInvitesPlayerNextYear);
+    CloseTalkWindow();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     AddNpcFriendship(ENTITY_STAID, 10);
     AddNpcFriendship(ENTITY_NAPPY, 10);
@@ -152,11 +152,11 @@ void EventScript_0815_FestivalEvent_HarvestSpriteTeaParty(void)
     SetEntityPosition(ENTITY_PLAYER, X(372), Y(312), FACING_DOWN);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetGameTime(18, 1);
     VarSet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

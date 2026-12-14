@@ -13,22 +13,22 @@ void EventScript_0902_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaD
     if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
     {
         SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_LILLIA);
-        TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaReflectsOnPopuriBecomingABride);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaReflectsOnPopuriBecomingABride);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_LILLIA, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_LILLIA);
     }
     else
     {
         SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
         SetTalkNameplateCharacter(ENTITY_LILLIA);
-        TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaWishesRodWereHomeForWedding);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue_LilliaWishesRodWereHomeForWedding);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_LILLIA, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_LILLIA);
     }

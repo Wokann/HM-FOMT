@@ -19,17 +19,17 @@ void EventScript_0224_CollectibleEvent_MountainCottageCalendarJewelOfTruth(void)
             if (IsPlayerHoldingNothing() == TRUE)
             {
                 SetPlayerHeldArticle(ITEM_ARTICLE_JEWEL_OF_TRUTH);
-                TalkOpen();
-                TalkMessage(gText_CollectibleEvent_MountainCottageCalendarJewelOfTruth_JewelFound);
+                OpenTalkWindow();
+                ShowTalkMessage(gText_CollectibleEvent_MountainCottageCalendarJewelOfTruth_JewelFound);
                 VarSet(VAR_JEWEL_OF_TRUTH_FROM_CALENDAR_COLLECTED, TRUE);
-                TalkClose();
+                CloseTalkWindow();
                 VarSet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT, VarGet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT) + 1);
             }
             else
             {
-                TalkOpen();
-                TalkMessage(gText_CollectibleEvent_MountainCottageCalendarJewelOfTruth_InventoryFull);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_CollectibleEvent_MountainCottageCalendarJewelOfTruth_InventoryFull);
+                CloseTalkWindow();
             }
         }
         else

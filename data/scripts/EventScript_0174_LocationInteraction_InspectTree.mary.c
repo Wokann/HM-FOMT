@@ -6,7 +6,7 @@
 
 void EventScript_0174_LocationInteraction_InspectTree(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectTree);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectTree);
+    CloseTalkWindow();
 }

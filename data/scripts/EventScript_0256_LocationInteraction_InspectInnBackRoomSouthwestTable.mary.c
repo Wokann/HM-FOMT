@@ -6,7 +6,7 @@
 
 void EventScript_0256_LocationInteraction_InspectInnBackRoomSouthwestTable(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomSouthwestTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInnBackRoomSouthwestTable);
+    CloseTalkWindow();
 }

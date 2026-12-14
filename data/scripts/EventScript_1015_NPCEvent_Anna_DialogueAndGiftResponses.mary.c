@@ -7,15 +7,15 @@
 void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2;
-    SetEntityAnim(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
+    SetEntityAnimation(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
     var_2 = GetEntityFacing(ENTITY_ANNA);
     SetEntityFacing(ENTITY_ANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANNA);
     if (HasMetNpc(ENTITY_ANNA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_ANNA);
     }
     else
@@ -345,7 +345,7 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_ANNA))
             {
                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
+                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
             }
             else
             {
@@ -353,43 +353,43 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_ANGRY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -474,7 +474,7 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                 var_1 = var_1 + var_1 / 4;
             }
             AddNpcFriendship(ENTITY_ANNA, var_1);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -489,13 +489,13 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
             else
             {
-                switch (GetEntityMap(ENTITY_ANNA))
+                switch (GetEntityMapId(ENTITY_ANNA))
                 {
                     case MAP_BASIL_HOUSE_1F:
                         if (VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
@@ -503,12 +503,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FRepeatConversation);
                             }
                         }
                         else
@@ -518,12 +518,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipRepeatConversation);
                                 }
                             }
                             else
@@ -531,12 +531,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipRepeatConversation);
                                 }
                             }
                         }
@@ -547,12 +547,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation);
                             }
                         }
                         else
@@ -560,14 +560,14 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversationPart1);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversationPart1);
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversationPart2);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyRepeatConversationPart2);
                             }
                         }
                         break;
@@ -575,19 +575,19 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                         if (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                            TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownEveningConversation);
+                            ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownEveningConversation);
                         }
                         else
                         {
                             if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_MONDAY))
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDaytimeConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDaytimeConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation);
                             }
                         }
                         break;
@@ -597,12 +597,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketLowFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketLowFriendshipRepeatConversation);
                             }
                         }
                         else
@@ -610,12 +610,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketHighFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_SupermarketHighFriendshipRepeatConversation);
                             }
                         }
                         break;
@@ -623,12 +623,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                         if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
-                            TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_RoseSquareFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_RoseSquareFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                            TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_RoseSquareRepeatConversation);
+                            ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_RoseSquareRepeatConversation);
                         }
                         break;
                     case MAP_MOTHERS_HILL_MIDDLE:
@@ -637,12 +637,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipRepeatConversation);
                             }
                         }
                         else
@@ -650,12 +650,12 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Anna_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipRepeatConversation);
                             }
                         }
                         break;
@@ -664,6 +664,6 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ANNA, var_2);
 }

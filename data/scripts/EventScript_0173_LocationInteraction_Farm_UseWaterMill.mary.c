@@ -32,7 +32,7 @@ void EventScript_0173_LocationInteraction_Farm_UseWaterMill(void)
                     else
                     {
                         UsePlayerHeldItem();
-                        PlaySong(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
+                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
                         WaitFrames(10);
                         VarSet(VAR_COOP_STORED_CHICKEN_FEED, VarGet(VAR_COOP_STORED_CHICKEN_FEED) + 30);
                         return;

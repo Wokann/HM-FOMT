@@ -53,13 +53,13 @@ void EventScript_0240_LocationInteraction_ClinicElliRoomLocked(void)
     }
     if (var_0 == TRUE)
     {
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         OpenDoor(DOOR_CLINIC_ELLI_ROOM);
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_ClinicElliRoomLocked);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_ClinicElliRoomLocked);
+        CloseTalkWindow();
     }
 }

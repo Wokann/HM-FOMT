@@ -11,12 +11,12 @@ void EventScript_0823_AchievementEvent_Pedometer_100000Steps(void)
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
-    TalkOpen();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-    TalkMessage(gText_AchievementEvent_Pedometer_100000Steps);
-    TalkClose();
+    ShowTalkMessage(gText_AchievementEvent_Pedometer_100000Steps);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE, ACHIEVEMENT_EVENT_COMPLETED);

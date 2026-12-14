@@ -13,5 +13,5 @@ void EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay(void)
     SetGameTime(6, 0);
     PreservePlayerLocationForNextDay();
 #endif
-    CallScript(EventScript_0980_SystemEvent_AdvanceToNextDay);
+    JumpToScript(EventScript_0980_SystemEvent_AdvanceToNextDay);
 }

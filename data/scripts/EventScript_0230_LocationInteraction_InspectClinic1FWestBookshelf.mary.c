@@ -6,7 +6,7 @@
 
 void EventScript_0230_LocationInteraction_InspectClinic1FWestBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectClinic1FWestBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectClinic1FWestBookshelf);
+    CloseTalkWindow();
 }

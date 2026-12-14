@@ -16,7 +16,7 @@ void EventScript_0357_SystemMenu_OpenToolChestWithRareOuchMessage(void)
     var_0 = RandomIntInclusive(0, 65535);
     if (var_0 == 0)
     {
-        TalkOpen();
-        TalkMessage(gText_SystemMenu_OpenToolChestWithRareOuchMessage);
+        OpenTalkWindow();
+        ShowTalkMessage(gText_SystemMenu_OpenToolChestWithRareOuchMessage);
     }
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0497_LocationInteraction_InspectChurchNorthSideOfMineralTown(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectChurchNorthSideOfMineralTown);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectChurchNorthSideOfMineralTown);
+    CloseTalkWindow();
 }

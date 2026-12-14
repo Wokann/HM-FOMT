@@ -6,7 +6,7 @@
 
 void EventScript_0973_SystemEvent_BasketFull(void)
 {
-    TalkOpen();
-    TalkMessage(gText_SystemEvent_BasketFull);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_SystemEvent_BasketFull);
+    CloseTalkWindow();
 }

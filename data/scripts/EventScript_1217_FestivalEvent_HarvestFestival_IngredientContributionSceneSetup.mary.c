@@ -6,36 +6,36 @@ void EventScript_1217_FestivalEvent_HarvestFestival_IngredientContributionSceneS
 {
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
     SetEntityPosition(ENTITY_MANNA, X(60), Y(392), FACING_RIGHT);
-    SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
+    SetEntityAnimation(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
     SetEntityPosition(ENTITY_ANNA, X(78), Y(368), FACING_DOWN);
-    SetEntityAnim(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
+    SetEntityAnimation(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
     SetEntityPosition(ENTITY_MARY, X(262), Y(280), FACING_UP);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     SetEntityPosition(ENTITY_THOMAS, X(222), Y(232), FACING_DOWN);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     SetEntityPosition(ENTITY_SASHA, X(100), Y(392), FACING_LEFT);
-    SetEntityAnim(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
+    SetEntityAnimation(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
     SetEntityPosition(ENTITY_KAREN, X(150), Y(200), FACING_RIGHT);
-    SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
+    SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
     SetEntityPosition(ENTITY_ELLI, X(158), Y(160), FACING_DOWN);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     SetEntityPosition(ENTITY_CARTER, X(362), Y(84), FACING_DOWN);
-    SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+    SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     SetEntityPosition(ENTITY_DOUG, X(286), Y(248), FACING_LEFT);
-    SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
     SetEntityPosition(ENTITY_ANN, X(286), Y(200), FACING_DOWN);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityPosition(ENTITY_GOTZ, X(354), Y(160), FACING_LEFT);
-    SetEntityAnim(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
-    if (GetEntityMap(ENTITY_BASKET) == MAP_ROSE_SQUARE)
+    SetEntityAnimation(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
+    if (GetEntityMapId(ENTITY_BASKET) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BASKET, X(416 + 16), Y(133), FACING_DOWN);
     }
-    if (GetEntityMap(ENTITY_BALL) == MAP_ROSE_SQUARE)
+    if (GetEntityMapId(ENTITY_BALL) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BALL, X(416 + 32), Y(133), FACING_DOWN);
     }
-    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    if (GetEntityMapId(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }

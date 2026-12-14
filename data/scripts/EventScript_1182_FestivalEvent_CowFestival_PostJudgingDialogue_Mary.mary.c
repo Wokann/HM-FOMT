@@ -11,7 +11,7 @@ void EventScript_1182_FestivalEvent_CowFestival_PostJudgingDialogue_Mary(void)
         MarkNpcSpokenTo(ENTITY_MARY);
     }
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
@@ -20,22 +20,22 @@ void EventScript_1182_FestivalEvent_CowFestival_PostJudgingDialogue_Mary(void)
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-        TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_CowsLoveBeingBrushedYouKnow);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_CowsLoveBeingBrushedYouKnow);
     }
     else
     {
         if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_CongratulationsOnWinning);
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_CongratulationsOnWinning);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_DontBeHardOnYourselfAll);
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Mary_DontBeHardOnYourselfAll);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MARY) == FALSE)
     {
         AddNpcFriendship(ENTITY_MARY, 5);

@@ -6,7 +6,7 @@
 
 void EventScript_0244_LocationInteraction_InspectClinic2FSofa(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectClinic2FSofa);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectClinic2FSofa);
+    CloseTalkWindow();
 }

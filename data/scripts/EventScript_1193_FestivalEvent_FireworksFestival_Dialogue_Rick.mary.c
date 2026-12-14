@@ -11,11 +11,11 @@ void EventScript_1193_FestivalEvent_FireworksFestival_Dialogue_Rick(void)
         MarkNpcSpokenTo(ENTITY_RICK);
     }
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
     SetTalkNameplateCharacter(ENTITY_RICK);
-    TalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Rick);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Rick);
+    CloseTalkWindow();
     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
     {
         AddNpcFriendship(ENTITY_RICK, 5);
@@ -25,7 +25,7 @@ void EventScript_1193_FestivalEvent_FireworksFestival_Dialogue_Rick(void)
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+        JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
     }
     SetEntityFacing(ENTITY_RICK, FACING_RIGHT);
 }

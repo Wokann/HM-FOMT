@@ -9,181 +9,181 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     int var_0;
     if (VarGet(VAR_POPURI_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
         SetTalkNameplateCharacter(ENTITY_POPURI);
         ShowTalkHeartIndicator(ENTITY_POPURI);
-        TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
-        TalkClose();
+        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+        CloseTalkWindow();
         return;
     }
     else
     {
         if (VarGet(VAR_ANN_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ANN);
             ShowTalkHeartIndicator(ENTITY_ANN);
-            TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
-            TalkClose();
+            ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+            CloseTalkWindow();
             return;
         }
         else
         {
             if (VarGet(VAR_ELLI_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_ELLI);
                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
-                TalkClose();
+                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                CloseTalkWindow();
                 return;
             }
             else
             {
                 if (VarGet(VAR_KAREN_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                 {
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_KAREN);
                     ShowTalkHeartIndicator(ENTITY_KAREN);
-                    TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
-                    TalkClose();
+                    ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                    CloseTalkWindow();
                     return;
                 }
                 else
                 {
                     if (VarGet(VAR_MARY_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                     {
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
-                        TalkClose();
+                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                        CloseTalkWindow();
                         return;
                     }
                     else
                     {
                         if (VarGet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                         {
-                            TalkOpen();
+                            OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
-                            TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
-                            TalkClose();
+                            ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                            CloseTalkWindow();
                             return;
                         }
                         else
                         {
                             if (VarGet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_POPURI_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                             {
-                                TalkOpen();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_POPURI);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
 #elif defined(REGION_DE)
-                                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
+                                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
 #endif
-                                TalkClose();
+                                CloseTalkWindow();
                                 return;
                             }
                             else
                             {
                                 if (VarGet(VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
                                     SetTalkNameplateCharacter(ENTITY_ANN);
                                     ShowTalkHeartIndicator(ENTITY_ANN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                    TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                                    ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                    TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                                    ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
 #elif defined(REGION_DE)
-                                    TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
+                                    ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
 #endif
-                                    TalkClose();
+                                    CloseTalkWindow();
                                     return;
                                 }
                                 else
                                 {
                                     if (VarGet(VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ELLI_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                         SetTalkNameplateCharacter(ENTITY_ELLI);
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                        TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                        TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
 #elif defined(REGION_DE)
-                                        TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
+                                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
 #endif
-                                        TalkClose();
+                                        CloseTalkWindow();
                                         return;
                                     }
                                     else
                                     {
                                         if (VarGet(VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAREN_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_KAREN);
                                             ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                            TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                                            ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                            TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                                            ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
 #elif defined(REGION_DE)
-                                            TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
+                                            ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
 #endif
-                                            TalkClose();
+                                            CloseTalkWindow();
                                             return;
                                         }
                                         else
                                         {
                                             if (VarGet(VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_MARY_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                             {
-                                                TalkOpen();
+                                                OpenTalkWindow();
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                                 SetTalkNameplateCharacter(ENTITY_MARY);
                                                 ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
+                                                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                                                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
 #elif defined(REGION_DE)
-                                                TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
+                                                ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing_2);
 #endif
-                                                TalkClose();
+                                                CloseTalkWindow();
                                                 return;
                                             }
                                             else
                                             {
                                                 if (VarGet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                 {
-                                                    TalkOpen();
+                                                    OpenTalkWindow();
                                                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
-                                                    TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
-                                                    TalkClose();
+                                                    ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
+                                                    CloseTalkWindow();
                                                     return;
                                                 }
                                                 else
                                                 {
                                                     if (VarGet(VAR_HARVEST_GODDESS_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                     {
-                                                        TalkOpen();
-                                                        TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantTakeYourEyesOff);
-                                                        TalkClose();
+                                                        OpenTalkWindow();
+                                                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantTakeYourEyesOff);
+                                                        CloseTalkWindow();
                                                         return;
                                                     }
                                                 }
@@ -198,22 +198,22 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
             }
         }
     }
-    TalkOpen();
-    var_0 = TalkPromptChoice2(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_ChoiceTakeBath, gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Yes, gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_No);
-    TalkClose();
+    OpenTalkWindow();
+    var_0 = ShowTalkPromptWith2Choices(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_ChoiceTakeBath, gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Yes, gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_No);
+    CloseTalkWindow();
     if (var_0 == PROMPT_CHOICE_OPTION_2)
     {
         return;
     }
-    PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
     OpenDoor(DOOR_FARMHOUSE_BATHROOM);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityXTo(ENTITY_PLAYER, X(20), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -221,22 +221,22 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
     ChangePlayerStaminaAndFatigue(20, mary_negated_int(-20));
-    PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(10);
-    PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(10);
-    PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(120);
-    PlaySong(AUDIO_START, AUDIO_SFX_THROWN_ITEM_LANDS);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROWN_ITEM_LANDS);
     WaitFrames(60);
     if (VarGet(VAR_HOUR) == 5 && VarGet(VAR_MINUTE) >= 30)
     {
@@ -244,7 +244,7 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
         SetGameTime(6, 0);
         ClearPreservedPlayerLocation();
         ChangePlayerStaminaAndFatigue(0, 10);
-        CallScript(EventScript_0980_SystemEvent_AdvanceToNextDay);
+        JumpToScript(EventScript_0980_SystemEvent_AdvanceToNextDay);
     }
     else
     {
@@ -265,15 +265,15 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
         }
     }
     SetEntityPosition(ENTITY_PLAYER, X(20), Y(52), FACING_DOWN);
-    PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(64), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);

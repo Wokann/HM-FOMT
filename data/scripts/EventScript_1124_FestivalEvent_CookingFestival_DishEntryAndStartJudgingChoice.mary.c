@@ -134,26 +134,26 @@ void EventScript_1124_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoi
         AddNpcFriendship(ENTITY_THOMAS, 5);
     }
     MarkNpcSpokenTo(ENTITY_THOMAS);
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_HaveYouBroughtADishPlayer);
-        TalkClose();
-        TalkOpen();
-        var_0 = TalkChoice2(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_IHave, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_IHaveNot);
+        ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_HaveYouBroughtADishPlayer);
+        CloseTalkWindow();
+        OpenTalkWindow();
+        var_0 = Show2TalkChoices(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_IHave, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_IHaveNot);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 if (IsPlayerHoldingNothing())
                 {
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_ISeeYouDontHaveAnything);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_ISeeYouDontHaveAnything);
+                    CloseTalkWindow();
                 }
                 else
                 {
@@ -163,30 +163,30 @@ void EventScript_1124_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoi
                         VarSet(VAR_COOKING_FESTIVAL_PLAYER_DISH_RATING, GetCookingFestivalDishRating());
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_PlaceYourDishAlongWithEverybody);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_PlaceYourDishAlongWithEverybody);
+                        CloseTalkWindow();
                         UsePlayerHeldItem();
-                        TalkOpen();
-                        var_0 = TalkChoice2(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_Yes, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_No);
+                        OpenTalkWindow();
+                        var_0 = Show2TalkChoices(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_Yes, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_No);
                         switch (var_0)
                         {
                             case CHOICE_OPTION_1:
-                                TalkClose();
-                                TalkOpen();
+                                CloseTalkWindow();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_LetTheJudgingBeginGourmetGo);
-                                TalkClose();
+                                ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_LetTheJudgingBeginGourmetGo);
+                                CloseTalkWindow();
                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                CallScript(EventScript_1128_FestivalEvent_CookingFestival_Judging);
+                                JumpToScript(EventScript_1128_FestivalEvent_CookingFestival_Judging);
                                 break;
                             case CHOICE_OPTION_2:
-                                TalkClose();
-                                TalkOpen();
+                                CloseTalkWindow();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WellWhenYoureReadyJustLet);
-                                TalkClose();
+                                ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WellWhenYoureReadyJustLet);
+                                CloseTalkWindow();
                                 break;
                         }
                     }
@@ -194,39 +194,39 @@ void EventScript_1124_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoi
                     {
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_ISeeYouDontHaveAnything);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_ISeeYouDontHaveAnything);
+                        CloseTalkWindow();
                     }
                 }
                 break;
             case CHOICE_OPTION_2:
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WedLikeToBeginTheJudging);
-                TalkClose();
-                TalkOpen();
-                var_0 = TalkChoice2(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_Yes, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_No);
+                ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WedLikeToBeginTheJudging);
+                CloseTalkWindow();
+                OpenTalkWindow();
+                var_0 = Show2TalkChoices(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_Yes, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_No);
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_LetTheJudgingBeginGourmetGo);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_LetTheJudgingBeginGourmetGo);
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                        CallScript(EventScript_1128_FestivalEvent_CookingFestival_Judging);
+                        JumpToScript(EventScript_1128_FestivalEvent_CookingFestival_Judging);
                         break;
                     case CHOICE_OPTION_2:
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WellWhenYoureReadyJustLet);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WellWhenYoureReadyJustLet);
+                        CloseTalkWindow();
                         break;
                 }
                 break;
@@ -236,41 +236,41 @@ void EventScript_1124_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoi
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_CanWeBeginTheJudgingNow);
-        TalkClose();
-        TalkOpen();
-        var_0 = TalkChoice2(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_Yes, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_No);
+        ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_CanWeBeginTheJudgingNow);
+        CloseTalkWindow();
+        OpenTalkWindow();
+        var_0 = Show2TalkChoices(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_Yes, gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_No);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
                 if (IsPlayerHoldingNothing())
                 {
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_LetTheJudgingBeginGourmetGo);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_LetTheJudgingBeginGourmetGo);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    CallScript(EventScript_1128_FestivalEvent_CookingFestival_Judging);
+                    JumpToScript(EventScript_1128_FestivalEvent_CookingFestival_Judging);
                 }
                 else
                 {
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WeCantBeginTheJudgingIf);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WeCantBeginTheJudgingIf);
+                    CloseTalkWindow();
                 }
                 break;
             case CHOICE_OPTION_2:
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WellWhenYoureReadyJustLet);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_WellWhenYoureReadyJustLet);
+                CloseTalkWindow();
                 break;
         }
     }

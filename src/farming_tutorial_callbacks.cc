@@ -71,7 +71,7 @@ inline int FarmingTutorialScene::OnCall(int id)
 {
     i32 position;
     switch (id) {
-    case ScriptCall::TalkOpen: {
+    case ScriptCall::OpenTalkWindow: {
         if (!talk_window.Get()) {
             if (!world_hidden)
                 MakeTutorialWindow<1>(talk_window);
@@ -84,14 +84,14 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkClose: {
+    case ScriptCall::CloseTalkWindow: {
         if (UiStateOwner * window = talk_window.Get()) {
             CloseUiWindow(window);
             script_state = 3;
         }
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkMessageSlow: {
+    case ScriptCall::ShowSlowTalkMessage: {
         u32 index = stack.Top();
         stack.Pop();
         char const * text = TutorialString(*this, index);
@@ -101,7 +101,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkMessageInstant: {
+    case ScriptCall::ShowInstantTalkMessage: {
         u32 index = stack.Top();
         stack.Pop();
         char const * text = TutorialString(*this, index);
@@ -111,7 +111,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkMessage: {
+    case ScriptCall::ShowTalkMessage: {
         u32 index = stack.Top();
         stack.Pop();
         char const * text = TutorialString(*this, index);
@@ -121,7 +121,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         }
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkPromptChoice2: {
+    case ScriptCall::ShowTalkPromptWith2Choices: {
         u32 second = stack.Top();
         stack.Pop();
         u32 first = stack.Top();
@@ -135,7 +135,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkPromptChoice3: {
+    case ScriptCall::ShowTalkPromptWith3Choices: {
         u32 third = stack.Top();
         stack.Pop();
         u32 second = stack.Top();
@@ -152,7 +152,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkPromptChoice4: {
+    case ScriptCall::ShowTalkPromptWith4Choices: {
         u32 fourth = stack.Top();
         stack.Pop();
         u32 third = stack.Top();
@@ -172,7 +172,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkChoice2: {
+    case ScriptCall::Show2TalkChoices: {
         u32 second = stack.Top();
         stack.Pop();
         u32 first = stack.Top();
@@ -183,7 +183,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkChoice3: {
+    case ScriptCall::Show3TalkChoices: {
         u32 third = stack.Top();
         stack.Pop();
         u32 second = stack.Top();
@@ -197,7 +197,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkChoice4: {
+    case ScriptCall::Show4TalkChoices: {
         u32 fourth = stack.Top();
         stack.Pop();
         u32 third = stack.Top();
@@ -214,7 +214,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkChoice5: {
+    case ScriptCall::Show5TalkChoices: {
         u32 fifth = stack.Top();
         stack.Pop();
         u32 fourth = stack.Top();
@@ -234,7 +234,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 7;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::TalkChoice6: {
+    case ScriptCall::Show6TalkChoices: {
         u32 sixth = stack.Top();
         stack.Pop();
         u32 fifth = stack.Top();
@@ -421,7 +421,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         music_player_0.Stop();
         break;
     }
-    case ScriptCall::PlaySong: {
+    case ScriptCall::PlaySoundSequence: {
         u32 song = stack.Top();
         stack.Pop();
         u32 mode = stack.Top();
@@ -430,7 +430,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         StartSceneSong(player, mode, song);
         break;
     }
-    case ScriptCall::StopAllSongs: {
+    case ScriptCall::StopAllSoundSequences: {
         StopAllHardwareMusicPlayers();
         break;
     }
@@ -569,7 +569,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             script_state = 9;
         return SCRIPT_YIELD;
     }
-    case ScriptCall::SetEntityAnim: {
+    case ScriptCall::SetEntityAnimation: {
         u32 animation = stack.Top();
         stack.Pop();
         u32 entity_id = stack.Top();
@@ -583,7 +583,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         stack.Pop();
         break;
     }
-    case ScriptCall::HideEntity: {
+    case ScriptCall::MoveEntityOffMap: {
         u32 entity_id = stack.Top();
         stack.Pop();
         AActorEntity * actor = static_cast<AActorEntity *>(game_object->GetEntity(entity_id));
@@ -591,7 +591,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             actor->SetMap(MAP_NONE);
         break;
     }
-    case ScriptCall::StartEntityEffect: {
+    case ScriptCall::ShowEntityEmote: {
         u32 persistent = stack.Top();
         stack.Pop();
         u32 effect = stack.Top();
@@ -603,7 +603,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             StartActorSpriteEffect(*actor, effect, persistent != 0);
         break;
     }
-    case ScriptCall::StopEntityEffect: {
+    case ScriptCall::HideEntityEmote: {
         u32 entity_id = stack.Top();
         stack.Pop();
         AActorEntity * actor = static_cast<AActorEntity *>(game_object->GetEntity(entity_id));
@@ -611,7 +611,7 @@ inline int FarmingTutorialScene::OnCall(int id)
             StopActorSpriteEffect(*actor);
         break;
     }
-    case ScriptCall::CallScript: {
+    case ScriptCall::JumpToScript: {
         u32 script_id = stack.Top();
         stack.Pop();
         Load(gMaryScriptTable[script_id]);

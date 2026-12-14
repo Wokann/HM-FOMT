@@ -6,7 +6,7 @@
 
 void EventScript_0515_LocationInteraction_InspectBlacksmithHammer(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBlacksmithHammer);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBlacksmithHammer);
+    CloseTalkWindow();
 }

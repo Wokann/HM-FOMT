@@ -6,7 +6,7 @@
 
 void EventScript_0243_LocationInteraction_InspectDesk(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectDesk);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectDesk);
+    CloseTalkWindow();
 }

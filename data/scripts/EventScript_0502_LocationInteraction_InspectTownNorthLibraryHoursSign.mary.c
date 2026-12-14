@@ -6,14 +6,14 @@
 
 void EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectTownNorthLibraryHoursSign_InspectTownNorthLibraryHoursAfterMaryMarriage);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectTownNorthLibraryHoursSign_InspectTownNorthLibraryHoursAfterMaryMarriage);
     }
     else
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectTownNorthLibraryHoursSign_InspectTownNorthLibraryHoursBeforeMaryMarriage);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectTownNorthLibraryHoursSign_InspectTownNorthLibraryHoursBeforeMaryMarriage);
     }
-    TalkClose();
+    CloseTalkWindow();
 }

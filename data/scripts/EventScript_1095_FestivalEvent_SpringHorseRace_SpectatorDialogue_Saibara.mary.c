@@ -13,19 +13,19 @@ void EventScript_1095_FestivalEvent_SpringHorseRace_SpectatorDialogue_Saibara(vo
     SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_SAIBARA);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Saibara_NoPlayerEntryComment);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Saibara_NoPlayerEntryComment);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_SAIBARA);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Saibara_EncouragesPlayerEntry);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Saibara_EncouragesPlayerEntry);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_SAIBARA) == FALSE)
     {
         AddNpcFriendship(ENTITY_SAIBARA, 5);

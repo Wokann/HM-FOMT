@@ -19,7 +19,7 @@ void EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard(void)
         }
         else
         {
-            if (GetEntityMap(ENTITY_THOMAS) == MAP_MAYOR_HOUSE)
+            if (GetEntityMapId(ENTITY_THOMAS) == MAP_MAYOR_HOUSE)
             {
                 if (GetNpcFriendship(ENTITY_THOMAS) <= 100)
                 {
@@ -49,7 +49,7 @@ void EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_MAYOR_HOUSE, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
@@ -57,9 +57,9 @@ void EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard(void)
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterMayorHouseWithAccessGuard_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterMayorHouseWithAccessGuard_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

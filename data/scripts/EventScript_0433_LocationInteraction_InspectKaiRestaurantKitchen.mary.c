@@ -6,7 +6,7 @@
 
 void EventScript_0433_LocationInteraction_InspectKaiRestaurantKitchen(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectKaiRestaurantKitchen);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectKaiRestaurantKitchen);
+    CloseTalkWindow();
 }

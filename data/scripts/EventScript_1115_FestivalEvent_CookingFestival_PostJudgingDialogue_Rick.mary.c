@@ -11,11 +11,11 @@ void EventScript_1115_FestivalEvent_CookingFestival_PostJudgingDialogue_Rick(voi
         MarkNpcSpokenTo(ENTITY_RICK);
     }
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
     SetTalkNameplateCharacter(ENTITY_RICK);
-    TalkMessage(gText_FestivalEvent_CookingFestival_PostJudgingDialogue_Rick);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_CookingFestival_PostJudgingDialogue_Rick);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_RICK) == FALSE)
     {
         AddNpcFriendship(ENTITY_RICK, 5);

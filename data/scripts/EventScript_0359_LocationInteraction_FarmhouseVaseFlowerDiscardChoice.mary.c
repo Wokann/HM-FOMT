@@ -26,18 +26,18 @@ void EventScript_0359_LocationInteraction_FarmhouseVaseFlowerDiscardChoice(void)
     {
         if (IsPlayerHeldItemWrapped() == TRUE)
         {
-            TalkOpen();
-            TalkMessage(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_VaseInspection);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_VaseInspection);
+            CloseTalkWindow();
             return;
         }
         else
         {
             if (GetVaseArticleId() != mary_negated_int(ITEM_ARTICLE_NOT_PRESENT))
             {
-                TalkOpen();
-                var_0 = TalkPromptChoice2(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_ConfirmDiscardFlowers, gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_Yes, gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_No);
-                TalkClose();
+                OpenTalkWindow();
+                var_0 = ShowTalkPromptWith2Choices(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_ConfirmDiscardFlowers, gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_Yes, gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_No);
+                CloseTalkWindow();
                 switch (var_0)
                 {
                     case PROMPT_CHOICE_OPTION_1:
@@ -58,8 +58,8 @@ void EventScript_0359_LocationInteraction_FarmhouseVaseFlowerDiscardChoice(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_VaseInspection);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_VaseInspection);
+        CloseTalkWindow();
     }
 }

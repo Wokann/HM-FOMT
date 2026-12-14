@@ -685,11 +685,11 @@ void EventScript_1051_TV_Shopping_ProductBroadcasts(void)
             break;
         case 16:
             SetTelevisionProgram(TELEVISION_PROGRAM_ST_EMERALD_ACADEMY);
-            CallScript(EventScript_1055_TV_StEmeraldAcademy);
+            JumpToScript(EventScript_1055_TV_StEmeraldAcademy);
             break;
     }
     EndTelevisionProgram();
-    TalkClose();
+    CloseTalkWindow();
     switch (var_0)
     {
         case TELEVISION_INPUT_UP_WEATHER:
@@ -697,7 +697,7 @@ void EventScript_1051_TV_Shopping_ProductBroadcasts(void)
         case TELEVISION_INPUT_RIGHT_NEWS:
         case TELEVISION_INPUT_LEFT_VARIETY:
             VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_0);
-            CallScript(EventScript_0356_TV_ChannelDispatcher);
+            JumpToScript(EventScript_0356_TV_ChannelDispatcher);
             break;
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:

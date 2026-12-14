@@ -10,11 +10,11 @@ void EventScript_0067_LoveEvent_Elli_01_BlackHeart_MeetElliAndStu_FollowupDoctor
     {
     }
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_LoveEvent_Elli_01_BlackHeart_MeetElliAndStu_FollowupDoctorDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Elli_01_BlackHeart_MeetElliAndStu_FollowupDoctorDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_DOCTOR, FACING_DOWN);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
 }

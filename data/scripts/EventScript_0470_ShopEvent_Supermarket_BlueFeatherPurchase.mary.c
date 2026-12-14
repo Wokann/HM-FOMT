@@ -11,26 +11,26 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         if (PlayerOwnsTool(ITEM_TOOL_BLUE_FEATHER) != TRUE)
         {
             MarkNpcSpokenTo(ENTITY_JEFF);
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
             SetTalkNameplateCharacter(ENTITY_JEFF);
-            TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_WelcomeWouldYouLikeToBuy);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_WelcomeWouldYouLikeToBuy);
             if (GetMoney() >= 1000)
             {
-                var_0 = TalkPromptChoice2(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TheBlueFeatherIs1000G, gText_ShopEvent_Supermarket_BlueFeatherPurchase_Buy, gText_ShopEvent_Supermarket_BlueFeatherPurchase_DontBuy);
+                var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TheBlueFeatherIs1000G, gText_ShopEvent_Supermarket_BlueFeatherPurchase_Buy, gText_ShopEvent_Supermarket_BlueFeatherPurchase_DontBuy);
                 switch (var_0)
                 {
                     case PROMPT_CHOICE_OPTION_1:
                         if (GetPlayerHeldToolStackCount() == mary_negated_int(ITEM_TOOL_STACK_NOT_PRESENT))
                         {
                             SetPlayerHeldTool(ITEM_TOOL_BLUE_FEATHER, 1);
-                            TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ThankYouVeryMuch);
-                            TalkClose();
+                            ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ThankYouVeryMuch);
+                            CloseTalkWindow();
                             RedrawBlueFeatherShelfAfterPurchase();
                             if (IsPlayerHoldingNothing() == TRUE)
                             {
@@ -42,8 +42,8 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                             if (GetFirstFreeRucksackToolSlot() != mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
                             {
                                 AddToolToRucksack(ITEM_TOOL_BLUE_FEATHER, 1);
-                                TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ThankYouVeryMuch);
-                                TalkClose();
+                                ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ThankYouVeryMuch);
+                                CloseTalkWindow();
                                 RedrawBlueFeatherShelfAfterPurchase();
                                 if (IsPlayerHoldingNothing() == TRUE)
                                 {
@@ -54,33 +54,33 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                             {
                                 ClearTalkNameplate();
                                 ClearTalkPortrait();
-                                TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TooBadButYourHandsAre);
+                                ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TooBadButYourHandsAre);
                             }
                         }
                         break;
                     case PROMPT_CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                        TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ReallyAreYouSure);
+                        ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ReallyAreYouSure);
                         break;
                 }
             }
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TooBadButYouDontHave);
+                ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_TooBadButYouDontHave);
             }
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
             SetTalkNameplateCharacter(ENTITY_JEFF);
-            TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ButYouAlreadyHaveABlue);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ButYouAlreadyHaveABlue);
         }
     }
     else
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

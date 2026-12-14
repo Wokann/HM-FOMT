@@ -7,19 +7,19 @@
 void EventScript_0802_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupHarrisDialogue(void)
 {
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARRIS);
     if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-        TalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupHarrisDialogue_HarrisExplainsGotzPatrolsAfterFamilyDeaths);
+        ShowTalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupHarrisDialogue_HarrisExplainsGotzPatrolsAfterFamilyDeaths);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-        TalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupHarrisDialogue_HarrisExpressesGratitudeToGotz);
+        ShowTalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupHarrisDialogue_HarrisExpressesGratitudeToGotz);
     }
-    TalkClose();
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_HARRIS);
     SetEntityFacing(ENTITY_HARRIS, FACING_RIGHT);
     return;

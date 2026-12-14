@@ -6,7 +6,7 @@
 
 void EventScript_0516_LocationInteraction_InspectBlacksmithShovel(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBlacksmithShovel);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBlacksmithShovel);
+    CloseTalkWindow();
 }

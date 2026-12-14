@@ -10,12 +10,12 @@ void EventScript_0843_AchievementEvent_SpringMine_ReachedB200(void)
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
-    TalkOpen();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-    TalkMessage(gText_AchievementEvent_SpringMine_ReachedB200);
-    TalkClose();
+    ShowTalkMessage(gText_AchievementEvent_SpringMine_ReachedB200);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B200_STATE, ACHIEVEMENT_EVENT_COMPLETED);

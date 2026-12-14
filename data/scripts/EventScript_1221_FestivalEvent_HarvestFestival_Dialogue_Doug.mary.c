@@ -15,20 +15,20 @@ void EventScript_1221_FestivalEvent_HarvestFestival_Dialogue_Doug(void)
     {
         AddNpcFriendship(ENTITY_DOUG, 5);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_DOUG);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Doug_ThatsStrangeITastedItA);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Doug_ThatsStrangeITastedItA);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_DOUG);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Doug_MmmAnythingIMakeIsBound);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Doug_MmmAnythingIMakeIsBound);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_DOUG);
     }
     SetEntityFacing(ENTITY_DOUG, FACING_LEFT);

@@ -44,22 +44,22 @@ void EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
     }
     if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_MAY);
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-        TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_TodayIsThePumpkinFestivalYou);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_TodayIsThePumpkinFestivalYou);
+        CloseTalkWindow();
         VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_MAY);
         if (IsPlayerHoldingNothing())
         {
             SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-            TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_ImWaiting);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_ImWaiting);
+            CloseTalkWindow();
             VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         }
         else
@@ -68,31 +68,31 @@ void EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
             {
                 AddNpcFriendship(ENTITY_MAY, 20);
                 SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_MayThanksPlayerAndLeaves);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_MayThanksPlayerAndLeaves);
+                CloseTalkWindow();
                 UsePlayerHeldItem();
                 if (X(GetEntityX(ENTITY_MAY)) != X(340))
                 {
                     SetEntityFacing(ENTITY_MAY, FACING_RIGHT);
-                    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_WALK);
+                    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
                     MoveEntityXTo(ENTITY_MAY, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                     WaitForEntityMovement(ENTITY_MAY);
-                    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
+                    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
                 }
                 SetEntityFacing(ENTITY_MAY, FACING_UP);
-                SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_WALK);
+                SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
                 MoveEntityYTo(ENTITY_MAY, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_MAY);
-                SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
-                HideEntity(ENTITY_MAY);
+                SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
+                MoveEntityOffMap(ENTITY_MAY);
                 VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 RefreshAllNpcSchedules();
             }
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_ThisIsntATreat);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_ThisIsntATreat);
+                CloseTalkWindow();
                 VarSet(VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
             }
         }

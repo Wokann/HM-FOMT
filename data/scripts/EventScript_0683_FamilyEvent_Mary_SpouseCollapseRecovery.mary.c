@@ -11,42 +11,42 @@ void EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery(void)
     SetEntityPosition(ENTITY_PLAYER, X(448), Y(100), FACING_UP);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_MARY, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IN_BED);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IN_BED_AWAKE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IN_BED_AWAKE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_SpouseCollapseRecovery_MaryAttributesCollapseToFarmLifeInexperience);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+    ShowTalkMessage(gText_FamilyEvent_Mary_SpouseCollapseRecovery_MaryAttributesCollapseToFarmLifeInexperience);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_SpouseCollapseRecovery_MaryPlansToRecoverWithMedicineAndRest);
-    TalkClose();
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_SETTLE_IN_BED);
+    ShowTalkMessage(gText_FamilyEvent_Mary_SpouseCollapseRecovery_MaryPlansToRecoverWithMedicineAndRest);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_MARY);
     AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));

@@ -6,7 +6,7 @@
 
 void EventScript_0501_LocationInteraction_InspectInnBusinessHoursSign(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInnBusinessHoursSign);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInnBusinessHoursSign);
+    CloseTalkWindow();
 }

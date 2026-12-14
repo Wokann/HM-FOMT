@@ -10,12 +10,12 @@ void EventScript_0031_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupKa
     {
     }
     SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
     SetTalkNameplateCharacter(ENTITY_KAREN);
     ShowTalkHeartIndicator(ENTITY_KAREN);
-    TalkMessage(gText_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupKarenDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupKarenDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_KAREN, FACING_DOWN);
     MarkNpcSpokenTo(ENTITY_KAREN);
 }

@@ -15,7 +15,7 @@ void EventScript_1226_FestivalEvent_HarvestFestival_Dialogue_Elli(void)
     {
         AddNpcFriendship(ENTITY_ELLI, 5);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
@@ -24,15 +24,15 @@ void EventScript_1226_FestivalEvent_HarvestFestival_Dialogue_Elli(void)
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Elli_CommentsAfterAcceptedPlayerContribution);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Elli_CommentsAfterAcceptedPlayerContribution);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ELLI);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Elli_CommentsWithoutAcceptedPlayerContribution);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Elli_CommentsWithoutAcceptedPlayerContribution);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ELLI);
     }
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);

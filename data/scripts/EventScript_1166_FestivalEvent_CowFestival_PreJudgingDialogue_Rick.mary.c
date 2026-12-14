@@ -13,19 +13,19 @@ void EventScript_1166_FestivalEvent_CowFestival_PreJudgingDialogue_Rick(void)
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_AllTheCowsHereAreSuch);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_AllTheCowsHereAreSuch);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_YoureEnteringACowFromPlace1);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_YoureEnteringACowFromPlace1);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_RICK) == FALSE)
     {
         AddNpcFriendship(ENTITY_RICK, 5);

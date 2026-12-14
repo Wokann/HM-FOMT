@@ -4,5 +4,5 @@
 
 void EventScript_1189_FestivalEvent_CowFestival_JudgingFanfare(void)
 {
-    PlaySong(AUDIO_START, AUDIO_SFX_COW_MOO);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_COW_MOO);
 }

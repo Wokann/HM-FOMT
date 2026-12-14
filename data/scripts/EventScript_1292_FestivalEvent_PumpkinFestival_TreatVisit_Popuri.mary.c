@@ -44,20 +44,20 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
     }
     if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_POPURI);
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_IThinkItsUnfairThatOnly);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_IThinkItsUnfairThatOnly);
+        CloseTalkWindow();
         VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         if (IsPlayerHoldingNothing())
         {
             SetTalkNameplateCharacter(ENTITY_POPURI);
@@ -66,8 +66,8 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
             {
                 ShowTalkHeartIndicator(ENTITY_POPURI);
             }
-            TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriAsksForCandy);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriAsksForCandy);
+            CloseTalkWindow();
             VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         }
         else
@@ -81,23 +81,23 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
                 {
                     ShowTalkHeartIndicator(ENTITY_POPURI);
                 }
-                TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriThanksPlayerForCandy);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriThanksPlayerForCandy);
+                CloseTalkWindow();
                 UsePlayerHeldItem();
                 if (X(GetEntityX(ENTITY_POPURI)) != X(340))
                 {
                     SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
-                    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+                    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
                     MoveEntityXTo(ENTITY_POPURI, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                     WaitForEntityMovement(ENTITY_POPURI);
-                    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+                    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
                 }
                 SetEntityFacing(ENTITY_POPURI, FACING_UP);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
                 MoveEntityYTo(ENTITY_POPURI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_POPURI);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-                HideEntity(ENTITY_POPURI);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+                MoveEntityOffMap(ENTITY_POPURI);
                 VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 RefreshAllNpcSchedules();
             }
@@ -109,8 +109,8 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
                 {
                     ShowTalkHeartIndicator(ENTITY_POPURI);
                 }
-                TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_AreYouTryingToTrickMe);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_AreYouTryingToTrickMe);
+                CloseTalkWindow();
                 VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
             }
         }

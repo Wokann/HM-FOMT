@@ -13,19 +13,19 @@ void EventScript_1150_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_ILikeToWatchFromHere);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_ILikeToWatchFromHere);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_GoodLuckPlayer);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_GoodLuckPlayer);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

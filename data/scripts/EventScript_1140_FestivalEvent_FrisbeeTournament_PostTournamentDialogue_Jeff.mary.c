@@ -11,29 +11,29 @@ void EventScript_1140_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jef
         MarkNpcSpokenTo(ENTITY_JEFF);
     }
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == TRUE)
     {
         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_NOT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
             SetTalkNameplateCharacter(ENTITY_JEFF);
-            TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_YouDidAGreatJobI);
+            ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_YouDidAGreatJobI);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
             SetTalkNameplateCharacter(ENTITY_JEFF);
-            TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_CongratulationsYouAndDogWereFantastic);
+            ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_CongratulationsYouAndDogWereFantastic);
         }
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_JeffPraisesDogs);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff_JeffPraisesDogs);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_JEFF) == FALSE)
     {
         AddNpcFriendship(ENTITY_JEFF, 5);

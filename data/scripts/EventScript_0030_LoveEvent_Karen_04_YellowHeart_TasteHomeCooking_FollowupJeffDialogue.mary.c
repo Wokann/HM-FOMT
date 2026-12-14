@@ -10,11 +10,11 @@ void EventScript_0030_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupJe
     {
     }
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_HURT);
     SetTalkNameplateCharacter(ENTITY_JEFF);
-    TalkMessage(gText_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupJeffDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupJeffDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_JEFF, FACING_UP);
     MarkNpcSpokenTo(ENTITY_JEFF);
 }

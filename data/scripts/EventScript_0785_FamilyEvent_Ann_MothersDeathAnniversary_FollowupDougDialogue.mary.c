@@ -9,11 +9,11 @@ void EventScript_0785_FamilyEvent_Ann_MothersDeathAnniversary_FollowupDougDialog
     if (VarGet(VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
         SetTalkNameplateCharacter(ENTITY_DOUG);
-        TalkMessage(gText_FamilyEvent_Ann_MothersDeathAnniversary_Followup_DougReflectsOnLateWife);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_Ann_MothersDeathAnniversary_Followup_DougReflectsOnLateWife);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_DOUG);
         SetEntityFacing(ENTITY_DOUG, FACING_UP);
     }

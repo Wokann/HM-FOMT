@@ -7,7 +7,7 @@
 void EventScript_0788_NPCEvent_DougAndDuke_Argument_FollowupAnnDialogue(void)
 {
     SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
@@ -16,14 +16,14 @@ void EventScript_0788_NPCEvent_DougAndDuke_Argument_FollowupAnnDialogue(void)
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-        TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupAnnDialogue_StoppedFight_AnnExasperatedByForgottenCause);
+        ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupAnnDialogue_StoppedFight_AnnExasperatedByForgottenCause);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-        TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupAnnDialogue_NotIntervened_AnnContinuesPleadingWithDoug);
+        ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupAnnDialogue_NotIntervened_AnnContinuesPleadingWithDoug);
     }
-    TalkClose();
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_DOWN);
     return;

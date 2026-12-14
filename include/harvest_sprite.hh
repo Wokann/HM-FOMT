@@ -69,7 +69,7 @@ struct HarvestSprite : public Npc
     u32 GetMinigameExp(Task task) const;
     void AddTaskExp(Task task, int amount);
     void StartTask(Task task, int days);
-    void method_0809E6EC(void);
+    void EndTaskAfterToday(void);
     void SetPlayedMinigame(Task task, bool succeeded);
     void TaskDayUpdate(void);
     void DayUpdate(void);

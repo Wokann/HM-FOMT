@@ -11,107 +11,107 @@ void EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery(void)
     SetEntityPosition(ENTITY_PLAYER, X(300), Y(94), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_MARY, X(333), Y(94), FACING_LEFT);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     VarSet(VAR_MARY_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryFeelsIllAndSuspectsOverreading);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryFeelsIllAndSuspectsOverreading);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_HAPPY, FALSE);
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryThanksPlayerForConcern);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryThanksPlayerForConcern);
+    CloseTalkWindow();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ChangeMap(MAP_MINERAL_CLINIC_1F, X(228), Y(148));
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_LOVE_EVENT);
     SetEntityPosition(ENTITY_PLAYER, X(228), Y(124), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_MARY, X(228), Y(148), FACING_RIGHT);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     SetEntityPosition(ENTITY_DOCTOR, X(262), Y(148), FACING_LEFT);
-    SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
+    SetEntityAnimation(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
     SetEntityPosition(ENTITY_ELLI, X(262), Y(124), FACING_LEFT);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_DoctorExplainsMaryIsPregnant);
-    TalkClose();
-    StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_QUESTION, FALSE);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_DoctorExplainsMaryIsPregnant);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_DoctorCongratulatesPlayerAndMary);
-    TalkClose();
-    StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_HEART, FALSE);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_DoctorCongratulatesPlayerAndMary);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_HEART, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_ElliCongratulatesMary);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_ElliCongratulatesMary);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryRespondsToCongratulations);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryRespondsToCongratulations);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_MARY, FACING_UP);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryProcessesSuddenPregnancyNews);
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryProcessesSuddenPregnancyNews);
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryLooksForwardToTellingParents);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryLooksForwardToTellingParents);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(30);
     MarkNpcSpokenTo(ENTITY_MARY);
@@ -122,13 +122,13 @@ void EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery(void)
     AddNpcFriendship(ENTITY_ELLI, 20);
     VarSet(VAR_MARY_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
 #if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_PlayerReflectsOnFatherhoodAndLoveForMary);
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_PlayerReflectsOnFatherhoodAndLoveForMary);
 #elif defined(REGION_DE)
-    TalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryLooksForwardToTellingParents);
+    ShowTalkMessage(gText_FamilyEvent_Mary_PregnancyDiscovery_MaryLooksForwardToTellingParents);
 #endif
-    TalkClose();
+    CloseTalkWindow();
     PlacePlayerAtFarmhouseBed();
     SetGameTime(17, 0);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

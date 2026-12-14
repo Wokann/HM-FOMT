@@ -11,11 +11,11 @@ void EventScript_1231_FestivalEvent_HarvestFestival_PreCookingDialogue_Sasha(voi
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
     SetTalkNameplateCharacter(ENTITY_SASHA);
-    TalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Sasha);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Sasha);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
         AddNpcFriendship(ENTITY_SASHA, 5);

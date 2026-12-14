@@ -11,107 +11,107 @@ void EventScript_0657_FamilyEvent_Karen_PregnancyDiscovery(void)
     SetEntityPosition(ENTITY_PLAYER, X(300), Y(94), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_KAREN, X(333), Y(94), FACING_LEFT);
-    SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
+    SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     VarSet(VAR_KAREN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
     ShowTalkHeartIndicator(ENTITY_KAREN);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenMistakesNauseaForHangoverAndRequestsClinicVisit);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenMistakesNauseaForHangoverAndRequestsClinicVisit);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    StartEntityEffect(ENTITY_KAREN, ENTITY_EMOTE_HAPPY, FALSE);
+    ShowEntityEmote(ENTITY_KAREN, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
     ShowTalkHeartIndicator(ENTITY_KAREN);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenThanksPlayerForConcern);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenThanksPlayerForConcern);
+    CloseTalkWindow();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ChangeMap(MAP_MINERAL_CLINIC_1F, X(228), Y(148));
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_LOVE_EVENT);
     SetEntityPosition(ENTITY_PLAYER, X(228), Y(124), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_KAREN, X(228), Y(148), FACING_RIGHT);
-    SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
+    SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
     SetEntityPosition(ENTITY_DOCTOR, X(262), Y(148), FACING_LEFT);
-    SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
+    SetEntityAnimation(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
     SetEntityPosition(ENTITY_ELLI, X(262), Y(124), FACING_LEFT);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_DoctorExplainsKarenIsPregnant);
-    TalkClose();
-    StartEntityEffect(ENTITY_KAREN, ENTITY_EMOTE_QUESTION, FALSE);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_DoctorExplainsKarenIsPregnant);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_KAREN, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_DoctorCongratulatesPlayerAndKaren);
-    TalkClose();
-    StartEntityEffect(ENTITY_KAREN, ENTITY_EMOTE_HEART, FALSE);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_DoctorCongratulatesPlayerAndKaren);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_KAREN, ENTITY_EMOTE_HEART, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ELLI);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_ElliCongratulatesKaren);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_ElliCongratulatesKaren);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenRespondsToCongratulations);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenRespondsToCongratulations);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_KAREN, FACING_UP);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
     ShowTalkHeartIndicator(ENTITY_KAREN);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenRealizesNauseaWasPregnancyAndStopsDrinking);
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenRealizesNauseaWasPregnancyAndStopsDrinking);
     SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
     ShowTalkHeartIndicator(ENTITY_KAREN);
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenAnticipatesJeffsReactionAndReturnsHome);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_KarenAnticipatesJeffsReactionAndReturnsHome);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(30);
     MarkNpcSpokenTo(ENTITY_KAREN);
@@ -122,9 +122,9 @@ void EventScript_0657_FamilyEvent_Karen_PregnancyDiscovery(void)
     AddNpcFriendship(ENTITY_ELLI, 20);
     VarSet(VAR_KAREN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_PlayerReflectsOnFatherhood);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FamilyEvent_Karen_PregnancyDiscovery_PlayerReflectsOnFatherhood);
+    CloseTalkWindow();
     PlacePlayerAtFarmhouseBed();
     SetGameTime(17, 0);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

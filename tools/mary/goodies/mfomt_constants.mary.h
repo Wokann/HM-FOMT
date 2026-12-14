@@ -47,11 +47,11 @@
  * contain 2,636 entries (0-2635). Numbered names are deliberate: the
  * physical slots are proven, while per-animation official English meanings
  * are not yet independently established. Community catalog labels may replace
- * numbered names only after independent verification. SetEntityAnim consumes a direction-
+ * numbered names only after independent verification. SetEntityAnimation consumes a direction-
  * group base; the native actor adds its current facing (down 0, up 1, left 2,
  * right 3) before looking up the physical table. Consequently, base+1 through
  * base+3 remain numbered physical slots: exposing them as ordinary
- * SetEntityAnim inputs would make the runtime add facing a second time.
+ * SetEntityAnimation inputs would make the runtime add facing a second time.
  *
  * 完整的角色动画物理 ID 域。每张连续动画记录表都恰好在相应 ROM 的帧结构
  * 数组起点结束：FoMT-US 0x0858BA2C-0x0858E20C 与 FoMT-JP
@@ -59,9 +59,9 @@
  * 0x08522C4C-0x0852557C 与 MFoMT-JP 0x0852455C-0x08526E8C
  * 各有 2636 项（0-2635）。编号名称是有意采用的中性名称：物理槽已经证实，
  * 但每项动画的官方英文语义尚未逐项独立确认；社区目录名称只能在独立核实后
- * 替换编号名。SetEntityAnim 接收随朝向变化的动画组起点，原生 actor 会先加上
+ * 替换编号名。SetEntityAnimation 接收随朝向变化的动画组起点，原生 actor 会先加上
  * 当前朝向（下 0、上 1、左 2、右 3），再查询物理表。因此，起点后的
- * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnim
+ * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnimation
  * 输入，运行时会再次叠加朝向。 */
 enum AnimationId
 {
@@ -3922,15 +3922,15 @@ enum TelevisionInput
     TELEVISION_INPUT_TURN_OFF = 5,
 };
 
-/* One-based result domain returned by TalkPromptChoice2 through
- * TalkPromptChoice4. The native menu builder stores ordinal values 1 through
+/* One-based result domain returned by ShowTalkPromptWith2Choices through
+ * ShowTalkPromptWith4Choices. The native menu builder stores ordinal values 1 through
  * N in the visible menu entries; selecting an entry returns that stored value,
  * rather than exposing the cursor's zero-based array index. These handlers
  * combine a prompt with the choices and return 1 for the first visible option,
  * up to 4 for the fourth. Forced UI teardown is not a visible menu choice and
  * is outside this successful-selection domain.
  *
- * TalkPromptChoice2 至 TalkPromptChoice4 返回的从 1 开始结果域。这组处理
+ * ShowTalkPromptWith2Choices 至 ShowTalkPromptWith4Choices 返回的从 1 开始结果域。这组处理
  * 函数会把提示与选项组合显示；原生菜单构造器把 1 至 N 的序号值存入各可见
  * 菜单项，选择时返回该项携带的值，而不是暴露光标的从 0 开始数组下标。因此
  * 1 表示第一项，依次到 4 表示第四项。强制销毁 UI 不属于可见菜单选项，也不在
@@ -3943,14 +3943,14 @@ enum PromptChoiceResult
     PROMPT_CHOICE_OPTION_4 = 4,
 };
 
-/* One-based result domain returned by TalkChoice2 through TalkChoice6.
+/* One-based result domain returned by Show2TalkChoices through Show6TalkChoices.
  * The native menu builder stores ordinals 1 through N in its visible entries,
  * and the four vanilla script sets consistently branch on 1 for the first
  * visible option, up to 6 for the sixth. No direct choice dispatch treats
  * zero as the first option. Forced UI teardown is outside this successful
  * selection domain.
  *
- * TalkChoice2 至 TalkChoice6 返回的从 1 开始结果域。原生菜单构造器把 1 至 N
+ * Show2TalkChoices 至 Show6TalkChoices 返回的从 1 开始结果域。原生菜单构造器把 1 至 N
  * 的序号存入可见菜单项，四套原版脚本也稳定以 1 表示第一项、依次到 6 表示
  * 第六项；没有直接选项分派把 0 作为第一项。强制销毁 UI 不属于此成功选择
  * 结果域。 */
@@ -4629,7 +4629,7 @@ enum ChickenCoopIncubatorIndex
     CHICKEN_COOP_INCUBATOR_NORTH = 1,
 };
 
-/* Complete chicken-record slot domain shared by GetHeldChickenSlot and
+/* Complete chicken-record slot domain shared by GetPlayerHeldChickenSlot and
  * chicken-selection interfaces. The native held-item getter accepts only kind
  * 3 and IDs 0-7; every other held-object state returns -1. Selection interfaces
  * use the same -1 value for no selection or cancellation, so the sentinel is
@@ -4637,7 +4637,7 @@ enum ChickenCoopIncubatorIndex
  * The numbered symbols are one-based for human readability, while their values
  * remain the engine's zero-based indices.
  *
- * GetHeldChickenSlot 与选鸡界面共用的完整鸡记录槽位域。原生手持物读取
+ * GetPlayerHeldChickenSlot 与选鸡界面共用的完整鸡记录槽位域。原生手持物读取
  * 函数仅接受类别 3 及 ID 0-7；其他所有手持物状态均返回 -1。选择界面也以同一
  * -1 表示未选择或取消，因此哨兵有意命名为 ANIMAL_CHICKEN_SLOT_NONE，而不只描述某个
  * 调用者。符号为便于阅读采用从 1 开始的编号，实际值仍保持引擎使用的从 0
@@ -5062,7 +5062,7 @@ enum FestivalFireworksPartner
  * GAMECUBE_LINK_LEVEL is the Harvest Goddess mediated GBA/GameCube link
  * progress accumulator (capped at 138 in FoMT and 158 in MFoMT).
  * SHARED_CALLED_SCRIPT_ARGUMENT is the explicit integer channel used to pass
- * context through argument-free CallScript calls; it is transient plumbing,
+ * context through argument-free JumpToScript calls; it is transient plumbing,
  * not a persistent story flag.
  * Starry Night is modeled separately. FoMT has five invitation and five
  * candidate-household event fields plus the married farmhouse event. Its next
@@ -5282,7 +5282,7 @@ enum FestivalFireworksPartner
  * 两个更靠后的运行时字段在男女版使用不同编号但保持相同语义：
  * GAMECUBE_LINK_LEVEL 是由女神界面维护的 GBA/GameCube 联动进度累计值（FoMT
  * 上限 138，MFoMT 上限 158）；SHARED_CALLED_SCRIPT_ARGUMENT 是无参数
- * CallScript 调用之间显式传递整数上下文的临时通道，不是持久剧情 Flag。
+ * JumpToScript 调用之间显式传递整数上下文的临时通道，不是持久剧情 Flag。
  * 星夜祭也按男女版分别建模：FoMT 有五个邀请状态、五个候选人家庭事件状态，
  * 以及一个婚后自宅事件；随后依次是 Thomas 冬 25 日袜子送礼事件及其离场路线
  * 标记、除夕荞麦面祭事件和元旦日出事件。MFoMT 有十个邀请状态、五个女性朋友
@@ -6658,11 +6658,11 @@ enum MaryPurpleHeartResponse
 };
 
 /* Ann's blue-heart event stores the literal selected answer, not a universal
- * favorable/unfavorable polarity. Values follow the ordered TalkChoice2
+ * favorable/unfavorable polarity. Values follow the ordered Show2TalkChoices
  * branches confirmed in both FoMT regions.
  *
  * Ann 蓝心事件保存玩家选择的实际回答，而不是统一的有利／不利极性。数值顺序
- * 已由 FoMT 的 US/JP 两版 TalkChoice2 分支共同确认。 */
+ * 已由 FoMT 的 US/JP 两版 Show2TalkChoices 分支共同确认。 */
 enum AnnBlueHeartResponse
 {
     ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC = 0,
@@ -6805,11 +6805,11 @@ enum CliffYellowHeartDougFollowupState
 };
 
 /* Popuri's yellow-heart event stores which side the player chose during the
- * family argument. The three values come directly from the ordered TalkChoice3
+ * family argument. The three values come directly from the ordered Show3TalkChoices
  * branches and their subsequent dialogue in both FoMT regions.
  *
  * Popuri 黄心事件保存玩家在家庭争执中支持的一方。三个值直接来自 FoMT
- * 两个地区版本中 TalkChoice3 的选项顺序及其后续对话。 */
+ * 两个地区版本中 Show3TalkChoices 的选项顺序及其后续对话。 */
 enum PopuriYellowHeartChoice
 {
     POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI = 0,
@@ -6818,10 +6818,10 @@ enum PopuriYellowHeartChoice
 };
 
 /* Kai's purple-heart event stores the player's answer about current crops.
- * The values match the ordered TalkChoice3 branches in both MFoMT regions.
+ * The values match the ordered Show3TalkChoices branches in both MFoMT regions.
  *
  * Kai 紫心事件保存玩家对当前种植作物的回答。各值对应 MFoMT 两个地区版本
- * 中 TalkChoice3 的选项顺序。 */
+ * 中 Show3TalkChoices 的选项顺序。 */
 enum KaiPurpleHeartChoice
 {
     KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS = 0,
@@ -9612,8 +9612,8 @@ mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 
  * FESTIVAL_ANIMAL_* 判别顺序。 */
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(WasAnimalSpokenToToday, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(MarkAnimalSpokenTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
@@ -9625,10 +9625,10 @@ mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_CHICKEN, 
 mary_callable_parameter_type_when(SetContestAnimal, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(WasAnimalSpokenToToday, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(WasAnimalSpokenToToday, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(MarkAnimalSpokenTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(MarkAnimalSpokenTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);

@@ -7,19 +7,19 @@
 void EventScript_0803_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupGotzDialogue(void)
 {
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_GOTZ);
     if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-        TalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupGotzDialogue_GotzWarnsPlayerToBeCarefulOnMountain);
+        ShowTalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupGotzDialogue_GotzWarnsPlayerToBeCarefulOnMountain);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_AFRAID);
-        TalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupGotzDialogue_GotzFallsSilentRememberingFamily);
+        ShowTalkMessage(gText_NPCEvent_GotzAndHarris_PatrolDiscussion_FollowupGotzDialogue_GotzFallsSilentRememberingFamily);
     }
-    TalkClose();
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_LEFT);
     return;

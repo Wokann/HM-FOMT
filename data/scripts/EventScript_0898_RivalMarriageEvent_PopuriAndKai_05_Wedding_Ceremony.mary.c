@@ -12,94 +12,94 @@ void EventScript_0898_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony(void)
     SetEntityPosition(ENTITY_PLAYER, X(228), Y(120), FACING_DOWN);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_KAI, X(228), Y(160), FACING_UP);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_KAI);
-    TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_WeddingAnnouncement);
+    ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_WeddingAnnouncement);
     SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
     SetTalkNameplateCharacter(ENTITY_KAI);
-    TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_WeddingInvitationAndCoupleDetails);
-    TalkClose();
+    ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_WeddingInvitationAndCoupleDetails);
+    CloseTalkWindow();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     StopBGM();
     ChangeMap(MAP_CHURCH, X(184), Y(160));
     SetEntityPosition(ENTITY_POPURI, X(200), Y(152), FACING_DOWN);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_IDLE);
     SetEntityPosition(ENTITY_KAI, X(168), Y(152), FACING_DOWN);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
     SetEntityPosition(ENTITY_CARTER, X(184), Y(120), FACING_DOWN);
-    SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+    SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     SetEntityPosition(ENTITY_PLAYER, X(104), Y(195), FACING_RIGHT);
     PreparePlayerForScriptedAnimation();
     SetEntityPosition(ENTITY_LILLIA, X(264), Y(155), FACING_LEFT);
-    SetEntityAnim(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
+    SetEntityAnimation(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
     SetEntityPosition(ENTITY_KAREN, X(296), Y(195), FACING_LEFT);
-    SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
+    SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
     SetEntityPosition(ENTITY_RICK, X(264), Y(195), FACING_LEFT);
-    SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
-    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
+    SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_IDLE);
+    if (GetEntityMapId(ENTITY_CLIFF) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_CLIFF);
+        MoveEntityOffMap(ENTITY_CLIFF);
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_JEFF);
+        MoveEntityOffMap(ENTITY_JEFF);
     }
-    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_DOCTOR) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_DOCTOR);
+        MoveEntityOffMap(ENTITY_DOCTOR);
     }
-    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_DUKE) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_DUKE);
+        MoveEntityOffMap(ENTITY_DUKE);
     }
-    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_MANNA) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_MANNA);
+        MoveEntityOffMap(ENTITY_MANNA);
     }
-    StopAllSongs();
+    StopAllSoundSequences();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
     WaitFrames(60 * 3);
-    PlaySong(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
     WaitFrames(60 * 3);
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_WEDDING);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_CarterInvitesWeddingKiss);
-    TalkClose();
+    ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_CarterInvitesWeddingKiss);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_KAI, FACING_RIGHT);
     SetEntityFacing(ENTITY_POPURI, FACING_LEFT);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_WALK);
     MoveEntityXTo(ENTITY_KAI, X(184), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_KAI);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_KISS);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_KISS);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_KISS);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_KISS);
     WaitFrames(90);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_IDLE);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_WALK);
     MoveEntityXTo(ENTITY_KAI, X(168), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_KAI);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_IDLE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_KAI, FACING_DOWN);
     SetEntityFacing(ENTITY_POPURI, FACING_DOWN);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_WEDDING_WALK);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WEDDING_WALK);
     MoveEntityYTo(ENTITY_KAI, Y(179), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     MoveEntityYTo(ENTITY_POPURI, Y(179), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_KAI);
@@ -116,10 +116,10 @@ void EventScript_0898_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony(void)
     MoveEntityYTo(ENTITY_POPURI, Y(272), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitFrames(60 * 3);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_GuestsToastNewlyweds);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony_GuestsToastNewlyweds);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_KAI);
     VarSet(VAR_POPURI_KAI_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

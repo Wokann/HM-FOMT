@@ -13,19 +13,19 @@ void EventScript_1097_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley(voi
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley_IWaitForThisDayThe);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley_IWaitForThisDayThe);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley_SoYoureCompetingJustRelaxAnd);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Barley_SoYoureCompetingJustRelaxAnd);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
     {
         AddNpcFriendship(ENTITY_BARLEY, 5);

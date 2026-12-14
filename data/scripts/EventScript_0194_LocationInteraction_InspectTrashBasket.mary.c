@@ -6,7 +6,7 @@
 
 void EventScript_0194_LocationInteraction_InspectTrashBasket(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectTrashBasket);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectTrashBasket);
+    CloseTalkWindow();
 }

@@ -17,8 +17,8 @@ void EventScript_0001_FarmEvent_Livestock_PregnancyNotice(void)
     {
         SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_SHEEP, var_0);
     }
-    TalkOpen();
-    TalkMessage(gText_FarmEvent_Livestock_PregnancyNotice);
-    TalkClose();
-    StartEntityEffect(var_1, ENTITY_EMOTE_HEART, FALSE);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FarmEvent_Livestock_PregnancyNotice);
+    CloseTalkWindow();
+    ShowEntityEmote(var_1, ENTITY_EMOTE_HEART, FALSE);
 }

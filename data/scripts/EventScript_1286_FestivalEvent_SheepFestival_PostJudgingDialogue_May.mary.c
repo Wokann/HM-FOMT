@@ -13,29 +13,29 @@ void EventScript_1286_FestivalEvent_SheepFestival_PostJudgingDialogue_May(void)
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MAY_ANGRY);
         SetTalkNameplateCharacter(ENTITY_MAY);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_IWantedToEnterMySheep);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_IWantedToEnterMySheep);
     }
     else
     {
         if (VarGet(VAR_SHEEP_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
             SetTalkNameplateCharacter(ENTITY_MAY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_ImSoGladYouWonPlayer);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_ImSoGladYouWonPlayer);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
             SetTalkNameplateCharacter(ENTITY_MAY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_DontFeelBadPlayer);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_DontFeelBadPlayer);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MAY) == FALSE)
     {
         AddNpcFriendship(ENTITY_MAY, 5);

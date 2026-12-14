@@ -42,11 +42,11 @@ enum MaryPurpleHeartResponse
 };
 
 /* Ann's blue-heart event stores the literal selected answer, not a universal
- * favorable/unfavorable polarity. Values follow the ordered TalkChoice2
+ * favorable/unfavorable polarity. Values follow the ordered Show2TalkChoices
  * branches confirmed in both FoMT regions.
  *
  * Ann 蓝心事件保存玩家选择的实际回答，而不是统一的有利／不利极性。数值顺序
- * 已由 FoMT 的 US/JP 两版 TalkChoice2 分支共同确认。 */
+ * 已由 FoMT 的 US/JP 两版 Show2TalkChoices 分支共同确认。 */
 enum AnnBlueHeartResponse
 {
     ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC = 0,
@@ -189,11 +189,11 @@ enum CliffYellowHeartDougFollowupState
 };
 
 /* Popuri's yellow-heart event stores which side the player chose during the
- * family argument. The three values come directly from the ordered TalkChoice3
+ * family argument. The three values come directly from the ordered Show3TalkChoices
  * branches and their subsequent dialogue in both FoMT regions.
  *
  * Popuri 黄心事件保存玩家在家庭争执中支持的一方。三个值直接来自 FoMT
- * 两个地区版本中 TalkChoice3 的选项顺序及其后续对话。 */
+ * 两个地区版本中 Show3TalkChoices 的选项顺序及其后续对话。 */
 enum PopuriYellowHeartChoice
 {
     POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI = 0,
@@ -202,10 +202,10 @@ enum PopuriYellowHeartChoice
 };
 
 /* Kai's purple-heart event stores the player's answer about current crops.
- * The values match the ordered TalkChoice3 branches in both MFoMT regions.
+ * The values match the ordered Show3TalkChoices branches in both MFoMT regions.
  *
  * Kai 紫心事件保存玩家对当前种植作物的回答。各值对应 MFoMT 两个地区版本
- * 中 TalkChoice3 的选项顺序。 */
+ * 中 Show3TalkChoices 的选项顺序。 */
 enum KaiPurpleHeartChoice
 {
     KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS = 0,

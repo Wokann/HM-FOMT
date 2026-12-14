@@ -13,22 +13,22 @@ void EventScript_0940_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupAnnaDial
     if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
     {
         SetEntityFacing(ENTITY_ANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_ANNA);
-        TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupAnnaDialogue_AnnaHadThoughtMaryUninterestedInRomance);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupAnnaDialogue_AnnaHadThoughtMaryUninterestedInRomance);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ANNA, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_ANNA);
     }
     else
     {
         SetEntityFacing(ENTITY_ANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ANNA);
-        TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupAnnaDialogue_AnnaIsRelievedMaryFoundRomanticInterest);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupAnnaDialogue_AnnaIsRelievedMaryFoundRomanticInterest);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ANNA, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_ANNA);
     }

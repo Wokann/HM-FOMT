@@ -6,7 +6,7 @@
 
 void EventScript_0432_LocationInteraction_InspectKaiRestaurantChair(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectKaiRestaurantChair);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectKaiRestaurantChair);
+    CloseTalkWindow();
 }

@@ -10,7 +10,7 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
     VarSet(VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     var_0 = GetEntityFacing(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     if (IsPlayerHoldingNothing())
     {
@@ -18,13 +18,13 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
         {
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ThisIsFromMeIHope);
-            TalkClose();
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+            ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ThisIsFromMeIHope);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
-            PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
             if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
@@ -38,21 +38,21 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, TRUE);
             AddMarriageCandidateLove(ENTITY_POPURI, 1000);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_POPURI)) != X(340))
             {
                 SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
                 MoveEntityXTo(ENTITY_POPURI, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_POPURI);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             }
             SetEntityFacing(ENTITY_POPURI, FACING_UP);
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
             MoveEntityYTo(ENTITY_POPURI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_POPURI);
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-            HideEntity(ENTITY_POPURI);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+            MoveEntityOffMap(ENTITY_POPURI);
             VarSet(VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             RefreshAllNpcSchedules();
         }
@@ -60,13 +60,13 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
         {
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
-            TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ThisIsForTheCookiesYou);
-            TalkClose();
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+            ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ThisIsForTheCookiesYou);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
-            PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
             if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
@@ -81,21 +81,21 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, FALSE);
             AddMarriageCandidateLove(ENTITY_POPURI, 1000);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_POPURI)) != X(340))
             {
                 SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
                 MoveEntityXTo(ENTITY_POPURI, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_POPURI);
-                SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             }
             SetEntityFacing(ENTITY_POPURI, FACING_UP);
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
             MoveEntityYTo(ENTITY_POPURI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_POPURI);
-            SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-            HideEntity(ENTITY_POPURI);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+            MoveEntityOffMap(ENTITY_POPURI);
             VarSet(VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             RefreshAllNpcSchedules();
         }
@@ -104,8 +104,8 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
         ShowTalkHeartIndicator(ENTITY_POPURI);
-        TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ICameToGiveYouSomething);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ICameToGiveYouSomething);
+        CloseTalkWindow();
         VarSet(VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_POPURI, var_0);

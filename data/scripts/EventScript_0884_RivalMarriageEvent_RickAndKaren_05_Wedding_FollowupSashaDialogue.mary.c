@@ -13,22 +13,22 @@ void EventScript_0884_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupSashaDi
     if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupSashaDialogue_SashaSaysJeffHasCriedSinceWedding);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupSashaDialogue_SashaSaysJeffHasCriedSinceWedding);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_SASHA, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     else
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupSashaDialogue_SashaRecallsJeffCryingOverChildhoodMarriagePromise);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_FollowupSashaDialogue_SashaRecallsJeffCryingOverChildhoodMarriagePromise);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_SASHA, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_SASHA);
     }

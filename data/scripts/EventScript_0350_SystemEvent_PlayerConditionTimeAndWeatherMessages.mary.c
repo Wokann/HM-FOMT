@@ -8,17 +8,17 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
 {
     if (!(VarGet(VAR_HOUR) == 0 && VarGet(VAR_MINUTE) == 0))
     {
-        TalkOpen();
+        OpenTalkWindow();
     }
     if (VarGet(VAR_PLAYER_FATIGUE) >= 80)
     {
         switch (RandomIntInclusive(0, 1))
         {
             case 0:
-                TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_HighFatigueRestAdvice);
+                ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_HighFatigueRestAdvice);
                 break;
             case 1:
-                TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_HighFatigueFoodRecoveryAdvice);
+                ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_HighFatigueFoodRecoveryAdvice);
                 break;
         }
     }
@@ -36,17 +36,17 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                             case 0:
                                 SetEntityPosition(ENTITY_KAPPA, X(GetEntityX(ENTITY_PLAYER)), Y(GetEntityY(ENTITY_PLAYER) - 16), FACING_LEFT);
                                 WaitFrames(1);
-                                HideEntity(ENTITY_KAPPA);
-                                PlaySong(AUDIO_START, AUDIO_SFX_KAPPA_SURPRISE);
+                                MoveEntityOffMap(ENTITY_KAPPA);
+                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_KAPPA_SURPRISE);
                                 WaitFrames(5);
-                                StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+                                ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
                                 MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 4), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                                 WaitFrames(60);
                                 break;
                             case 1:
-                                PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
                                 WaitFrames(5);
-                                StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+                                ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
                                 MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 4), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                                 WaitFrames(20);
                                 SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
@@ -64,8 +64,8 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                             case 5:
                             case 6:
                             case 7:
-                                TalkOpen();
-                                TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice);
+                                OpenTalkWindow();
+                                ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice);
                                 break;
                         }
                     }
@@ -76,31 +76,31 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                             case 0:
                                 if (VarGet(VAR_HOUR) >= 4 && VarGet(VAR_HOUR) <= 6)
                                 {
-                                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_PredawnSleepAdvice);
+                                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_PredawnSleepAdvice);
                                 }
                                 else
                                 {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || (defined(BUGFIX) && defined(REGION_DE))
-                                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice);
+                                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice_2);
+                                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateNightBedtimeAdvice_2);
 #endif
                                 }
                                 break;
                             case 1:
                                 if (VarGet(VAR_HOUR) >= 22)
                                 {
-                                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NightTimeLabel);
+                                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NightTimeLabel);
                                 }
                                 else
                                 {
                                     if (VarGet(VAR_HOUR) <= 3)
                                     {
-                                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_MidnightTimeLabel);
+                                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_MidnightTimeLabel);
                                     }
                                     else
                                     {
-                                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_PredawnSleepAdvice);
+                                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_PredawnSleepAdvice);
                                     }
                                 }
                                 break;
@@ -114,10 +114,10 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                         switch (RandomIntInclusive(0, 1))
                         {
                             case 0:
-                                TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_MorningMotivation);
+                                ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_MorningMotivation);
                                 break;
                             case 1:
-                                TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_MorningTimeLabel);
+                                ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_MorningTimeLabel);
                                 break;
                         }
                     }
@@ -128,10 +128,10 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                             switch (RandomIntInclusive(0, 1))
                             {
                                 case 0:
-                                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NoonWorkContinuationAdvice);
+                                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NoonWorkContinuationAdvice);
                                     break;
                                 case 1:
-                                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NoonTimeLabel);
+                                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NoonTimeLabel);
                                     break;
                             }
                         }
@@ -142,10 +142,10 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                                 switch (RandomIntInclusive(0, 1))
                                 {
                                     case 0:
-                                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_EveningWorkContinuationAdvice);
+                                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_EveningWorkContinuationAdvice);
                                         break;
                                     case 1:
-                                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_EveningTimeLabel);
+                                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_EveningTimeLabel);
                                         break;
                                 }
                             }
@@ -156,10 +156,10 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                                     switch (RandomIntInclusive(0, 1))
                                     {
                                         case 0:
-                                            TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_DuskFinishWorkAdvice);
+                                            ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_DuskFinishWorkAdvice);
                                             break;
                                         case 1:
-                                            TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_DuskTimeLabel);
+                                            ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_DuskTimeLabel);
                                             break;
                                     }
                                 }
@@ -168,10 +168,10 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                                     switch (RandomIntInclusive(0, 1))
                                     {
                                         case 0:
-                                            TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NightQuitWorkAdvice);
+                                            ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NightQuitWorkAdvice);
                                             break;
                                         case 1:
-                                            TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NightTimeLabel);
+                                            ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_NightTimeLabel);
                                             break;
                                     }
                                 }
@@ -184,21 +184,21 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
             case WEATHER_SNOW:
                 if (VarGet(VAR_HOUR) < 6 || VarGet(VAR_HOUR) >= 22)
                 {
-                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateBadWeatherFatigueWarning);
+                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_LateBadWeatherFatigueWarning);
                 }
                 else
                 {
-                    TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_BadWeatherToolUseFatigueWarning);
+                    ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_BadWeatherToolUseFatigueWarning);
                 }
                 break;
             case WEATHER_TYPHOON:
                 switch (RandomIntInclusive(0, 1))
                 {
                     case 0:
-                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_TyphoonStayIndoorsAdvice);
+                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_TyphoonStayIndoorsAdvice);
                         break;
                     case 1:
-                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_StormWindHouseConcern);
+                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_StormWindHouseConcern);
                         break;
                 }
                 break;
@@ -206,14 +206,14 @@ void EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages(void)
                 switch (RandomIntInclusive(0, 1))
                 {
                     case 0:
-                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_SnowstormStayIndoorsAdvice);
+                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_SnowstormStayIndoorsAdvice);
                         break;
                     case 1:
-                        TalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_StormWindHouseConcern);
+                        ShowTalkMessage(gText_SystemEvent_PlayerConditionTimeAndWeatherMessages_StormWindHouseConcern);
                         break;
                 }
                 break;
         }
     }
-    TalkClose();
+    CloseTalkWindow();
 }

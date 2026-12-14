@@ -11,37 +11,37 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_WelcomeWantToBuyARucksack);
+        ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_WelcomeWantToBuyARucksack);
         if (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_SMALL)
         {
             if (GetMoney() >= 3000)
             {
-                var_0 = TalkPromptChoice2(gText_ShopEvent_Rucksack_PurchaseChoice_SmallRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
+                var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Rucksack_PurchaseChoice_SmallRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
                 switch (var_0)
                 {
                     case PROMPT_CHOICE_OPTION_1:
-                        TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
+                        ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
                         SubtractMoney(3000);
                         RedrawRucksackShelfAfterPurchase();
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
                         UpgradeRucksack();
                         break;
                     case PROMPT_CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                        TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
+                        ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
                         break;
                 }
             }
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucksack);
+                ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForSmallRucksack);
             }
         }
         else
@@ -50,22 +50,22 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
             {
                 if (GetMoney() >= 5000)
                 {
-                    var_0 = TalkPromptChoice2(gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
+                    var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
                     switch (var_0)
                     {
                         case PROMPT_CHOICE_OPTION_1:
-                            TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
+                            ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
                             SubtractMoney(5000);
                             RedrawRucksackShelfAfterPurchase();
-                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
+                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
                             UpgradeRucksack();
                             break;
                         case PROMPT_CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                            TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
+                            ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2);
+                            ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation_2);
 #endif
                             break;
                     }
@@ -73,13 +73,13 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                    TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForLargeRucksack);
+                    ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_InsufficientGoldForLargeRucksack);
                 }
             }
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_WereAllOutOfRucksacks);
+                ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_WereAllOutOfRucksacks);
             }
         }
     }
@@ -87,5 +87,5 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

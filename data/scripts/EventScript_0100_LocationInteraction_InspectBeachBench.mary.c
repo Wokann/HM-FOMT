@@ -6,7 +6,7 @@
 
 void EventScript_0100_LocationInteraction_InspectBeachBench(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBeachBench);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBeachBench);
+    CloseTalkWindow();
 }

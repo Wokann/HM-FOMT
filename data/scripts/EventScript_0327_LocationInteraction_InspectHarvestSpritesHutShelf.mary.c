@@ -6,7 +6,7 @@
 
 void EventScript_0327_LocationInteraction_InspectHarvestSpritesHutShelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectHarvestSpritesHutShelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectHarvestSpritesHutShelf);
+    CloseTalkWindow();
 }

@@ -9,11 +9,11 @@
  * contain 2,636 entries (0-2635). Numbered names are deliberate: the
  * physical slots are proven, while per-animation official English meanings
  * are not yet independently established. Community catalog labels may replace
- * numbered names only after independent verification. SetEntityAnim consumes a direction-
+ * numbered names only after independent verification. SetEntityAnimation consumes a direction-
  * group base; the native actor adds its current facing (down 0, up 1, left 2,
  * right 3) before looking up the physical table. Consequently, base+1 through
  * base+3 remain numbered physical slots: exposing them as ordinary
- * SetEntityAnim inputs would make the runtime add facing a second time.
+ * SetEntityAnimation inputs would make the runtime add facing a second time.
  *
  * 完整的角色动画物理 ID 域。每张连续动画记录表都恰好在相应 ROM 的帧结构
  * 数组起点结束：FoMT-US 0x0858BA2C-0x0858E20C 与 FoMT-JP
@@ -21,9 +21,9 @@
  * 0x08522C4C-0x0852557C 与 MFoMT-JP 0x0852455C-0x08526E8C
  * 各有 2636 项（0-2635）。编号名称是有意采用的中性名称：物理槽已经证实，
  * 但每项动画的官方英文语义尚未逐项独立确认；社区目录名称只能在独立核实后
- * 替换编号名。SetEntityAnim 接收随朝向变化的动画组起点，原生 actor 会先加上
+ * 替换编号名。SetEntityAnimation 接收随朝向变化的动画组起点，原生 actor 会先加上
  * 当前朝向（下 0、上 1、左 2、右 3），再查询物理表。因此，起点后的
- * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnim
+ * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnimation
  * 输入，运行时会再次叠加朝向。 */
 enum AnimationId
 {

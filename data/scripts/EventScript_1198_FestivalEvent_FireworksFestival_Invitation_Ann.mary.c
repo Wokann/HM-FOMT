@@ -17,7 +17,7 @@ void EventScript_1198_FestivalEvent_FireworksFestival_Invitation_Ann(void)
         AddNpcFriendship(ENTITY_ANN, 5);
     }
     MarkNpcSpokenTo(ENTITY_ANN);
-    TalkOpen();
+    OpenTalkWindow();
     var_1 = VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED;
     var_2 = VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED;
     var_3 = VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE;
@@ -30,8 +30,8 @@ void EventScript_1198_FestivalEvent_FireworksFestival_Invitation_Ann(void)
         {
             ShowTalkHeartIndicator(ENTITY_ANN);
         }
-        TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_ILoveFireworksMoreThanAnything);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_ILoveFireworksMoreThanAnything);
+        CloseTalkWindow();
     }
     else
     {
@@ -40,26 +40,26 @@ void EventScript_1198_FestivalEvent_FireworksFestival_Invitation_Ann(void)
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ANN);
             ShowTalkHeartIndicator(ENTITY_ANN);
-            TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_ILoveFireworksMoreThanAnything);
-            TalkClose();
-            TalkOpen();
-            var_0 = TalkPromptChoice2(gText_FestivalEvent_FireworksFestival_Invitation_Ann_InviteToTheFireworks, gText_FestivalEvent_FireworksFestival_Invitation_Ann_Invite, gText_FestivalEvent_FireworksFestival_Invitation_Ann_DontInvite);
+            ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_ILoveFireworksMoreThanAnything);
+            CloseTalkWindow();
+            OpenTalkWindow();
+            var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_FireworksFestival_Invitation_Ann_InviteToTheFireworks, gText_FestivalEvent_FireworksFestival_Invitation_Ann_Invite, gText_FestivalEvent_FireworksFestival_Invitation_Ann_DontInvite);
             switch (var_0)
             {
                 case PROMPT_CHOICE_OPTION_1:
                     VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_ANN);
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_ANN);
                     ShowTalkHeartIndicator(ENTITY_ANN);
-                    TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_OfCourseSitDownTheyreAbout);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_OfCourseSitDownTheyreAbout);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+                    JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
                     break;
                 case PROMPT_CHOICE_OPTION_2:
-                    TalkClose();
+                    CloseTalkWindow();
                     break;
             }
         }
@@ -71,10 +71,10 @@ void EventScript_1198_FestivalEvent_FireworksFestival_Invitation_Ann(void)
                 SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_ANN);
                 ShowTalkHeartIndicator(ENTITY_ANN);
-                TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_OhHiPlayerWeMightAs);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Ann_OhHiPlayerWeMightAs);
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+                JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
             }
         }
     }
@@ -82,7 +82,7 @@ void EventScript_1198_FestivalEvent_FireworksFestival_Invitation_Ann(void)
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+        JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
     }
     SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
 }

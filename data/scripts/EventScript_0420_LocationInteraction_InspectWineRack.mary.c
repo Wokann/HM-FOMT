@@ -6,7 +6,7 @@
 
 void EventScript_0420_LocationInteraction_InspectWineRack(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectWineRack);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectWineRack);
+    CloseTalkWindow();
 }

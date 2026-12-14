@@ -727,8 +727,8 @@ mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 
  * FESTIVAL_ANIMAL_* 判别顺序。 */
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(WasAnimalSpokenToToday, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(MarkAnimalSpokenTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(IsAnimalSick, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
@@ -740,10 +740,10 @@ mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_CHICKEN, 
 mary_callable_parameter_type_when(SetContestAnimal, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(WasAnimalSpokenToToday, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(WasAnimalSpokenToToday, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(MarkAnimalSpokenTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(MarkAnimalSpokenTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);

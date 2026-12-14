@@ -13,11 +13,11 @@ void EventScript_0807_NPCEvent_Zack_GivesFishingRod_FollowupZackDialogue(void)
     if (VarGet(VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ZACK);
-        TalkMessage(gText_NPCEvent_Zack_GivesFishingRod_FollowupZackDialogue_ZackEncouragesPlayerToCatchFish);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Zack_GivesFishingRod_FollowupZackDialogue_ZackEncouragesPlayerToCatchFish);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_ZACK);
     }

@@ -13,19 +13,19 @@ void EventScript_1171_FestivalEvent_CowFestival_PreJudgingDialogue_Thomas(void)
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Thomas_WhichCowDoYouLikeBest);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Thomas_WhichCowDoYouLikeBest);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Thomas_ImGladYouEnteredWhoDo);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Thomas_ImGladYouEnteredWhoDo);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

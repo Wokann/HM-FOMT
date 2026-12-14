@@ -6,10 +6,10 @@
 
 void EventScript_0403_SystemMenu_FestivalCalendar(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
     if (HasGoldenLumberOnFarm())
     {
-        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_GoldenLumberWarning);
+        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_GoldenLumberWarning);
     }
     else
     {
@@ -19,7 +19,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                 switch (VarGet(VAR_DAY))
                 {
                     case DAY_01:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_NewYearFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_NewYearFestivalListing);
                         break;
                     case DAY_02:
                     case DAY_03:
@@ -38,13 +38,13 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_16:
                     case DAY_17:
                     case DAY_18:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_SpringHorseRaceListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_SpringHorseRaceListing);
                         break;
                     case DAY_19:
                     case DAY_20:
                     case DAY_21:
                     case DAY_22:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_CookingFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_CookingFestivalListing);
                         break;
                     case DAY_23:
                     case DAY_24:
@@ -54,7 +54,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_28:
                     case DAY_29:
                     case DAY_30:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_BeachDayListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_BeachDayListing);
                         break;
                 }
                 break;
@@ -68,7 +68,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_05:
                     case DAY_06:
                     case DAY_07:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_ChickenFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_ChickenFestivalListing);
                         break;
                     case DAY_08:
                     case DAY_09:
@@ -83,13 +83,13 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_18:
                     case DAY_19:
                     case DAY_20:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_CowFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_CowFestivalListing);
                         break;
                     case DAY_21:
                     case DAY_22:
                     case DAY_23:
                     case DAY_24:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_FireworksFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_FireworksFestivalListing);
                         break;
                     case DAY_25:
                     case DAY_26:
@@ -97,7 +97,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_28:
                     case DAY_29:
                     case DAY_30:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_MusicFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_MusicFestivalListing);
                         break;
                 }
                 break;
@@ -107,7 +107,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_01:
                     case DAY_02:
                     case DAY_03:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_MusicFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_MusicFestivalListing);
                         break;
                     case DAY_04:
                     case DAY_05:
@@ -115,7 +115,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_07:
                     case DAY_08:
                     case DAY_09:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_HarvestFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_HarvestFestivalListing);
                         break;
                     case DAY_10:
                     case DAY_11:
@@ -126,12 +126,12 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_16:
                     case DAY_17:
                     case DAY_18:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_FallHorseRaceListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_FallHorseRaceListing);
                         break;
                     case DAY_19:
                     case DAY_20:
                     case DAY_21:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_SheepFestivalListing);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_SheepFestivalListing);
                         break;
                     case DAY_22:
                     case DAY_23:
@@ -143,9 +143,9 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_29:
                     case DAY_30:
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_YearEndEventsFallPreview);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsFallPreview);
 #elif defined(REGION_US) || defined(REGION_EU)
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview);
 #endif
                         break;
                 }
@@ -179,11 +179,11 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_24:
                     case DAY_25:
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_YearEndEventsEarlyWinter);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsEarlyWinter);
 #elif defined(REGION_DE)
-                        TalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsEarlyWinter);
+                        ShowTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsEarlyWinter);
 #elif defined(REGION_US) || defined(REGION_EU)
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndEventsFallOrWinterPreview);
 #endif
                         break;
                     case DAY_26:
@@ -191,11 +191,11 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                     case DAY_28:
                     case DAY_29:
                     case DAY_30:
-                        TalkMessageInstant(gText_SystemMenu_FestivalCalendar_YearEndAndNewYearEventsLateWinter);
+                        ShowInstantTalkMessage(gText_SystemMenu_FestivalCalendar_YearEndAndNewYearEventsLateWinter);
                         break;
                 }
                 break;
         }
     }
-    TalkClose();
+    CloseTalkWindow();
 }

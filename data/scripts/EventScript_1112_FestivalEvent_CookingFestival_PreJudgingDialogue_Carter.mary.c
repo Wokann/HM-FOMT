@@ -11,11 +11,11 @@ void EventScript_1112_FestivalEvent_CookingFestival_PreJudgingDialogue_Carter(vo
         MarkNpcSpokenTo(ENTITY_CARTER);
     }
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Carter);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Carter);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_CARTER) == FALSE)
     {
         AddNpcFriendship(ENTITY_CARTER, 5);

@@ -6,7 +6,7 @@
 
 void EventScript_0514_LocationInteraction_InspectBlacksmithSmeltingFurnace(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBlacksmithSmeltingFurnace);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBlacksmithSmeltingFurnace);
+    CloseTalkWindow();
 }

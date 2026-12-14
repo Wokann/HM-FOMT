@@ -6,7 +6,7 @@
 
 void EventScript_0164_LocationInteraction_InspectWaterMill(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectWaterMill);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectWaterMill);
+    CloseTalkWindow();
 }

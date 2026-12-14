@@ -62,11 +62,11 @@ void EventScript_0143_LocationTransition_ExitChurchWithEventStateCleanupAndMusic
                                 if (VarGet(VAR_MUSIC_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
                                 {
                                     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
                                     SetTalkNameplateCharacter(ENTITY_CARTER);
-                                    TalkMessage(gText_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard_CarterBlocksExitDuringMusicFestival);
-                                    TalkClose();
+                                    ShowTalkMessage(gText_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard_CarterBlocksExitDuringMusicFestival);
+                                    CloseTalkWindow();
                                     var_0 = 0;
                                 }
                                 else
@@ -89,7 +89,7 @@ void EventScript_0143_LocationTransition_ExitChurchWithEventStateCleanupAndMusic
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(1232), Y(168));
             SetEntityPosition(ENTITY_PLAYER, X(1232), Y(168), FACING_DOWN);
-            PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         }
         else

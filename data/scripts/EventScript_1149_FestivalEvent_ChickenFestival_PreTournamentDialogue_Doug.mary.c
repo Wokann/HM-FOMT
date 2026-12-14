@@ -13,19 +13,19 @@ void EventScript_1149_FestivalEvent_ChickenFestival_PreTournamentDialogue_Doug(v
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
         SetTalkNameplateCharacter(ENTITY_DOUG);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Doug_ILookForwardToThisEvery);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Doug_ILookForwardToThisEvery);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOUG);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Doug_IfYoureGoingToEnterYou);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Doug_IfYoureGoingToEnterYou);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOUG) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOUG, 5);

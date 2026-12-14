@@ -11,11 +11,11 @@ void EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
         if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE) == POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI)
         {
             SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SupportPopuri);
-            TalkClose();
+            ShowTalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SupportPopuri);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_RICK, FACING_LEFT);
             MarkNpcSpokenTo(ENTITY_RICK);
         }
@@ -24,22 +24,22 @@ void EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
             if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE) == POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK)
             {
                 SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_RICK);
-                TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SupportRick);
-                TalkClose();
+                ShowTalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SupportRick);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_RICK, FACING_LEFT);
                 MarkNpcSpokenTo(ENTITY_RICK);
             }
             else
             {
                 SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_RICK);
-                TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SympathizeWithLillia);
-                TalkClose();
+                ShowTalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SympathizeWithLillia);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_RICK, FACING_UP);
                 MarkNpcSpokenTo(ENTITY_RICK);
             }

@@ -6,7 +6,7 @@
 
 void EventScript_0094_LocationInteraction_InspectBucket(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBucket);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBucket);
+    CloseTalkWindow();
 }

@@ -13,29 +13,29 @@ void EventScript_1284_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray(void)
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_GRAY_AFRAID);
         SetTalkNameplateCharacter(ENTITY_GRAY);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_YaaawnIllSureSleepWellTonight);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_YaaawnIllSureSleepWellTonight);
     }
     else
     {
         if (VarGet(VAR_SHEEP_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
             SetTalkNameplateCharacter(ENTITY_GRAY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_IHeardYouWonThatsGreat);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_IHeardYouWonThatsGreat);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_GRAY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_DontSweatItPlayer);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_DontSweatItPlayer);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_GRAY) == FALSE)
     {
         AddNpcFriendship(ENTITY_GRAY, 5);

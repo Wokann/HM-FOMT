@@ -7,19 +7,19 @@
 void EventScript_1059_SystemMenu_SelectAnimalCategory(void)
 {
     int var_0;
-    TalkOpen();
-    var_0 = TalkPromptChoice4(gText_SystemMenu_SelectAnimalCategory_Prompt, gText_SystemMenu_SelectAnimalCategory_ChoiceChickens, gText_SystemMenu_SelectAnimalCategory_ChoiceCows, gText_SystemMenu_SelectAnimalCategory_Sheep, gText_SystemMenu_SelectAnimalCategory_ChoiceCancel);
-    TalkClose();
+    OpenTalkWindow();
+    var_0 = ShowTalkPromptWith4Choices(gText_SystemMenu_SelectAnimalCategory_Prompt, gText_SystemMenu_SelectAnimalCategory_ChoiceChickens, gText_SystemMenu_SelectAnimalCategory_ChoiceCows, gText_SystemMenu_SelectAnimalCategory_Sheep, gText_SystemMenu_SelectAnimalCategory_ChoiceCancel);
+    CloseTalkWindow();
     switch (var_0)
     {
         case PROMPT_CHOICE_OPTION_1:
-            CallScript(EventScript_1061_TutorialEvent_ChickenCareInstructions);
+            JumpToScript(EventScript_1061_TutorialEvent_ChickenCareInstructions);
             break;
         case PROMPT_CHOICE_OPTION_2:
-            CallScript(EventScript_1060_TutorialEvent_CowCareInstructions);
+            JumpToScript(EventScript_1060_TutorialEvent_CowCareInstructions);
             break;
         case PROMPT_CHOICE_OPTION_3:
-            CallScript(EventScript_1062_TutorialEvent_SheepCareInstructions);
+            JumpToScript(EventScript_1062_TutorialEvent_SheepCareInstructions);
             break;
     }
     return;

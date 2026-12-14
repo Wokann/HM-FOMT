@@ -8,17 +8,17 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
 {
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+        CloseTalkWindow();
     }
     else
     {
         if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_BASKET || GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+            CloseTalkWindow();
         }
         else
         {
@@ -26,22 +26,22 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
             {
                 if (!CanDiscardPlayerHeldArticle())
                 {
-                    TalkOpen();
-                    TalkMessageInstant(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowInstantTalkMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+                    CloseTalkWindow();
                 }
                 else
                 {
-                    PlaySong(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
                     UsePlayerHeldItem();
-                    PlaySong(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
                 }
             }
             else
             {
-                PlaySong(AUDIO_START, AUDIO_SFX_THROW_ITEM);
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROW_ITEM);
                 UsePlayerHeldItem();
-                PlaySong(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
             }
         }
     }

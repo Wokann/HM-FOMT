@@ -15,62 +15,62 @@ void EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
         SetPlayerHeldFood(ITEM_FOOD_RICE_CAKE);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasStartsMeal);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasStartsMeal);
+        CloseTalkWindow();
         ClearPlayerHeldItem();
-        PlaySong(AUDIO_START, AUDIO_SFX_EAT);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_EAT);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_EAT);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_EAT);
         WaitFrames(30);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasStartsMeal);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasStartsMeal);
+        CloseTalkWindow();
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasOffersLeftoverRiceCakes);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasOffersLeftoverRiceCakes);
+    CloseTalkWindow();
     if (IsPlayerHoldingNothing() == FALSE && GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-        TalkOpen();
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasNotesNoInventorySpace);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasNotesNoInventorySpace);
+        CloseTalkWindow();
         WaitFrames(20);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
-        TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_PlayerLeavesWithoutLeftoverRiceCakes);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_PlayerLeavesWithoutLeftoverRiceCakes);
+        CloseTalkWindow();
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
         WaitFrames(20);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
         SetPlayerHeldFood(ITEM_FOOD_RICE_CAKE);
         AddFoodToRucksack(ITEM_FOOD_RICE_CAKE, 8);
         WaitFrames(20);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
-        TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_PlayerReceivesLeftoverRiceCakes);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_PlayerReceivesLeftoverRiceCakes);
+        CloseTalkWindow();
     }
     ClearEntityEventScript(ENTITY_THOMAS);
     ClearEntityEventScript(ENTITY_ANN);
@@ -92,5 +92,5 @@ void EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal(void)
     RemoveEventIcon(EVENT_ICON_SLOT_5);
     DisableScriptedNpcControl();
     VarSet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

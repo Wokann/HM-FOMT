@@ -12,41 +12,41 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
         if (VarGet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
             SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_RiceCakeFestivalStartPrompt);
+            ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_RiceCakeFestivalStartPrompt);
             if (IsPlayerHoldingNothing() == FALSE)
             {
-                TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotParticipateInRiceCakeFestival);
+                ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotParticipateInRiceCakeFestival);
             }
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-            var_0 = TalkChoice2(gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice, gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice);
+            var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice, gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            var_0 = TalkChoice2(gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartRiceCakeFestival, gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeRiceCakeFestival);
+            var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartRiceCakeFestival, gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeRiceCakeFestival);
 #endif
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasStartsRiceCakeFestival);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasStartsRiceCakeFestival);
+                    CloseTalkWindow();
                     MarkNpcSpokenTo(ENTITY_THOMAS);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    CallScript(EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal);
+                    JumpToScript(EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal);
                     break;
                 case CHOICE_OPTION_2:
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartRiceCakeFestival);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartRiceCakeFestival);
+                    CloseTalkWindow();
                     MarkNpcSpokenTo(ENTITY_THOMAS);
                     SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                     break;
@@ -57,41 +57,41 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
             if (VarGet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
             {
                 SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_NewYearsEveNoodleFestivalStartPrompt);
+                ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_NewYearsEveNoodleFestivalStartPrompt);
                 if (IsPlayerHoldingNothing() == FALSE)
                 {
-                    TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotEatAtNoodleFestival);
+                    ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_HoldingItemCannotEatAtNoodleFestival);
                 }
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                var_0 = TalkChoice2(gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice, gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice);
+                var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalStartChoice, gText_FestivalEvent_NewYearCelebration_StartChoice_Shared_RiceCakeAndNoodleFestivalWaitChoice);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                var_0 = TalkChoice2(gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartNoodleFestivalMeal, gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeNoodleFestivalMeal);
+                var_0 = Show2TalkChoices(gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceStartNoodleFestivalMeal, gText_FestivalEvent_NewYearCelebration_StartChoice_ChoiceWaitBeforeNoodleFestivalMeal);
 #endif
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasStartsNoodleFestivalMeal);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasStartsNoodleFestivalMeal);
+                        CloseTalkWindow();
                         MarkNpcSpokenTo(ENTITY_THOMAS);
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                        CallScript(EventScript_1309_FestivalEvent_NewYearsEve_NoodleFestivalMeal);
+                        JumpToScript(EventScript_1309_FestivalEvent_NewYearsEve_NoodleFestivalMeal);
                         break;
                     case CHOICE_OPTION_2:
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartNoodleFestivalMeal);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartNoodleFestivalMeal);
+                        CloseTalkWindow();
                         MarkNpcSpokenTo(ENTITY_THOMAS);
                         SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                         break;
@@ -101,8 +101,8 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessageInstant(gText_FestivalEvent_NewYearCelebration_StartChoice_LongTableDescription);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_LongTableDescription);
+        CloseTalkWindow();
     }
 }

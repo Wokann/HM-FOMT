@@ -10,18 +10,18 @@ void EventScript_0156_LocationInteraction_InspectEmptyLumberStorage(void)
     var_0 = VarGet(VAR_STORED_LUMBER);
     if (IsPlayerRidingHorse())
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectEmptyLumberStorage_Label);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectEmptyLumberStorage_Label);
+        CloseTalkWindow();
         return;
     }
     if (IsPlayerHoldingNothing())
     {
         if (var_0 == 0)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectEmptyLumberStorage_TheresNoLumberInTheWoodbin);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectEmptyLumberStorage_TheresNoLumberInTheWoodbin);
+            CloseTalkWindow();
         }
         else
         {
@@ -45,9 +45,9 @@ void EventScript_0156_LocationInteraction_InspectEmptyLumberStorage(void)
         }
         else
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectEmptyLumberStorage_Label);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectEmptyLumberStorage_Label);
+            CloseTalkWindow();
         }
     }
 }

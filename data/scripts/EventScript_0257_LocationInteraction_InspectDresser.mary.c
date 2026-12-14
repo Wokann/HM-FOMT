@@ -6,7 +6,7 @@
 
 void EventScript_0257_LocationInteraction_InspectDresser(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectDresser);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectDresser);
+    CloseTalkWindow();
 }

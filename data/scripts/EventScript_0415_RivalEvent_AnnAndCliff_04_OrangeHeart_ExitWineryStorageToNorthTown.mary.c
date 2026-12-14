@@ -16,7 +16,7 @@ void EventScript_0415_RivalEvent_AnnAndCliff_04_OrangeHeart_ExitWineryStorageToN
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_NORTH_SIDE_TOWN, X(316), Y(464));
         SetEntityPosition(ENTITY_PLAYER, X(316), Y(464), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

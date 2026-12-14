@@ -6,7 +6,7 @@
 
 void EventScript_0253_LocationInteraction_InspectLiquorShelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLiquorShelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLiquorShelf);
+    CloseTalkWindow();
 }

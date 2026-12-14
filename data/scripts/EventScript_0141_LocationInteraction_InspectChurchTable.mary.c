@@ -6,7 +6,7 @@
 
 void EventScript_0141_LocationInteraction_InspectChurchTable(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectChurchTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectChurchTable);
+    CloseTalkWindow();
 }

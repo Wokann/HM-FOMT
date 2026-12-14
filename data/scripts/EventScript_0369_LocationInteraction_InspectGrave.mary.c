@@ -6,7 +6,7 @@
 
 void EventScript_0369_LocationInteraction_InspectGrave(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectGrave);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectGrave);
+    CloseTalkWindow();
 }

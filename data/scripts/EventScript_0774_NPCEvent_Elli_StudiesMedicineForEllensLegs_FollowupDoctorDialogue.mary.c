@@ -9,11 +9,11 @@ void EventScript_0774_NPCEvent_Elli_StudiesMedicineForEllensLegs_FollowupDoctorD
     if (VarGet(VAR_ELLI_STUDIES_MEDICINE_FOR_ELLENS_LEGS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_Doctor_Followup_DoctorBelievesElliWillSucceed);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_Doctor_Followup_DoctorBelievesElliWillSucceed);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_DOCTOR);
         SetEntityFacing(ENTITY_DOCTOR, FACING_LEFT);
     }

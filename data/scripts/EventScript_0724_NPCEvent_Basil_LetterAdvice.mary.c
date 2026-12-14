@@ -10,58 +10,58 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
     EnableScriptedNpcControl();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_BASIL, X(32), Y(80), FACING_DOWN);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PanCameraTo(X(48), Y(80), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
-    StartEntityEffect(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
+    ShowEntityEmote(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_BASIL, FACING_RIGHT);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_WALK);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_WALK);
     MoveEntityXTo(ENTITY_BASIL, X(56), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    StartEntityEffect(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    ShowEntityEmote(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(10);
     SetEntityFacing(ENTITY_BASIL, FACING_LEFT);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_WALK);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_WALK);
     MoveEntityXTo(ENTITY_BASIL, X(32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    StartEntityEffect(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    ShowEntityEmote(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(10);
     SetEntityFacing(ENTITY_BASIL, FACING_RIGHT);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_WALK);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_WALK);
     MoveEntityXTo(ENTITY_BASIL, X(56), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    StartEntityEffect(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    ShowEntityEmote(ENTITY_BASIL, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(10);
     SetEntityFacing(ENTITY_BASIL, FACING_LEFT);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_WALK);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_WALK);
     MoveEntityXTo(ENTITY_BASIL, X(32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    StartEntityEffect(ENTITY_BASIL, ENTITY_EMOTE_THINKING, TRUE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    ShowEntityEmote(ENTITY_BASIL, ENTITY_EMOTE_THINKING, TRUE);
     SetEntityFacing(ENTITY_BASIL, FACING_UP);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilPacesWhileWorried);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilPacesWhileWorried);
+    CloseTalkWindow();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(80), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -70,66 +70,66 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityFacing(ENTITY_BASIL, FACING_LEFT);
-    StartEntityEffect(ENTITY_BASIL, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_BASIL, ENTITY_EMOTE_EXCLAMATION, FALSE);
     MoveEntityXTo(ENTITY_BASIL, X(24), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
     SetEntityFacing(ENTITY_BASIL, FACING_RIGHT);
     WaitFrames(50);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilGreetsPlayerAndIntroducesDilemma);
-    TalkClose();
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilGreetsPlayerAndIntroducesDilemma);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilExplainsPoisonMushroomMisreading);
+    ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilExplainsPoisonMushroomMisreading);
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-    TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilExplainsReadersComplaintLetter);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_NPCEvent_Basil_LetterAdvice_ChoiceExplainTheWritersMistake, gText_NPCEvent_Basil_LetterAdvice_ChoiceRecommendApologizing);
+    ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilExplainsReadersComplaintLetter);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_NPCEvent_Basil_LetterAdvice_ChoiceExplainTheWritersMistake, gText_NPCEvent_Basil_LetterAdvice_ChoiceRecommendApologizing);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
             SetTalkNameplateCharacter(ENTITY_BASIL);
-            TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilAgreesToExplainReadersError);
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilAgreesToExplainReadersError);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(30);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
             SetTalkNameplateCharacter(ENTITY_BASIL);
-            TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilThanksPlayerAndPreparesReply);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilThanksPlayerAndPreparesReply);
+            CloseTalkWindow();
             AddNpcFriendship(ENTITY_BASIL, 20);
             VarSet(VAR_BASIL_LETTER_ADVICE_CHOICE, BASIL_LETTER_ADVICE_EXPLAIN_ERROR);
             break;
         case CHOICE_OPTION_2:
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
             SetTalkNameplateCharacter(ENTITY_BASIL);
-            TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilLosesConfidenceAfterApologyAdvice);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilLosesConfidenceAfterApologyAdvice);
+            CloseTalkWindow();
             AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
             VarSet(VAR_BASIL_LETTER_ADVICE_CHOICE, BASIL_LETTER_ADVICE_APOLOGIZE);
             break;

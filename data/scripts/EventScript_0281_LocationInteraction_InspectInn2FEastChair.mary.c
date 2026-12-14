@@ -6,7 +6,7 @@
 
 void EventScript_0281_LocationInteraction_InspectInn2FEastChair(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInn2FEastChair);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInn2FEastChair);
+    CloseTalkWindow();
 }

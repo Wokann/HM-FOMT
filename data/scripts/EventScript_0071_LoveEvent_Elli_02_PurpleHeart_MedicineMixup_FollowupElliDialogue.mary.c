@@ -10,12 +10,12 @@ void EventScript_0071_LoveEvent_Elli_02_PurpleHeart_MedicineMixup_FollowupElliDi
     {
     }
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLI);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_LoveEvent_Elli_02_PurpleHeart_MedicineMixup_FollowupElliDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Elli_02_PurpleHeart_MedicineMixup_FollowupElliDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
     MarkNpcSpokenTo(ENTITY_ELLI);
 }

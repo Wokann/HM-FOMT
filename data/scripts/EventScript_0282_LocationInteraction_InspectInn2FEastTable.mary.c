@@ -6,7 +6,7 @@
 
 void EventScript_0282_LocationInteraction_InspectInn2FEastTable(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInn2FEastTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInn2FEastTable);
+    CloseTalkWindow();
 }

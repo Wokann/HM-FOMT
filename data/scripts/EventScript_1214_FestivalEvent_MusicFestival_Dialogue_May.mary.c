@@ -11,11 +11,11 @@ void EventScript_1214_FestivalEvent_MusicFestival_Dialogue_May(void)
         MarkNpcSpokenTo(ENTITY_MAY);
     }
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MAY);
-    TalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_May);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_May);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MAY) == FALSE)
     {
         AddNpcFriendship(ENTITY_MAY, 5);

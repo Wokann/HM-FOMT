@@ -7,30 +7,30 @@
 void EventScript_0851_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_HARVEST_GODDESS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-        TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery_GiftDelivery);
-        TalkClose();
-        SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_HAND_OVER_ITEM);
+        ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery_GiftDelivery);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_HAND_OVER_ITEM);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+        SetEntityAnimation(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
-        PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_HARVEST_GODDESS)), Y(GetEntityY(ENTITY_HARVEST_GODDESS) + 2), FACING_DOWN);
         SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_DISABLED);
-        SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_HARVEST_GODDESS_APPEAR_DISAPPEAR_EFFECT);
+        SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_HARVEST_GODDESS_APPEAR_DISAPPEAR_EFFECT);
         FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
         FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-        HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-        HideEntity(ENTITY_HARVEST_GODDESS);
+        MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+        MoveEntityOffMap(ENTITY_HARVEST_GODDESS);
         WaitFrames(30);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         WaitFrames(60);
@@ -49,8 +49,8 @@ void EventScript_0851_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-        TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery_HandsOccupiedReminder);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery_HandsOccupiedReminder);
+        CloseTalkWindow();
     }
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     SetEntityFacing(ENTITY_HARVEST_GODDESS, FACING_DOWN);

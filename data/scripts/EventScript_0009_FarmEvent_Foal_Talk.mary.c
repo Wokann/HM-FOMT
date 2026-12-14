@@ -7,15 +7,15 @@
 void EventScript_0009_FarmEvent_Foal_Talk(void)
 {
     int var_0;
-    var_0 = HasAnimalBeenTalkedTo(ANIMAL_KIND_HORSE, ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO);
-    TalkOpen();
-    TalkMessage(gText_FarmEvent_Foal_Talk);
-    TalkClose();
-    PlaySong(AUDIO_START, AUDIO_SFX_FOAL_NEIGH);
+    var_0 = WasAnimalSpokenToToday(ANIMAL_KIND_HORSE, ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FarmEvent_Foal_Talk);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_FOAL_NEIGH);
     if (!var_0)
     {
-        StartEntityEffect(ENTITY_FARM_HORSE, ENTITY_EMOTE_HEART, FALSE);
-        SetAnimalTalkedTo(ANIMAL_KIND_HORSE, ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO);
+        ShowEntityEmote(ENTITY_FARM_HORSE, ENTITY_EMOTE_HEART, FALSE);
+        MarkAnimalSpokenTo(ANIMAL_KIND_HORSE, ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO);
         AddAnimalAffection(ANIMAL_KIND_HORSE, ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO, 1);
     }
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0304_LocationInteraction_InspectLibrary1FLadder(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLibrary1FLadder);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLibrary1FLadder);
+    CloseTalkWindow();
 }

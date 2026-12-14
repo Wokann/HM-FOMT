@@ -6,14 +6,14 @@
 
 void EventScript_0150_LocationInteraction_InspectZackHouseLilliaPhoto(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
     if (HasMetNpc(ENTITY_LILLIA) == FALSE)
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectZackHouseLilliaPhoto_UnidentifiedBeforeMeetingLillia);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectZackHouseLilliaPhoto_UnidentifiedBeforeMeetingLillia);
     }
     else
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectZackHouseLilliaPhoto_IdentifiesLilliaAfterMeeting);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectZackHouseLilliaPhoto_IdentifiesLilliaAfterMeeting);
     }
-    TalkClose();
+    CloseTalkWindow();
 }

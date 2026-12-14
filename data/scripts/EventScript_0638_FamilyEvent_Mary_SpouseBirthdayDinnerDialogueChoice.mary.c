@@ -9,211 +9,211 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
     int var_0;
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     MarkNpcSpokenTo(ENTITY_MARY);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_Yes, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_No);
+    ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_Yes, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_No);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             ShowTalkHeartIndicator(ENTITY_MARY);
-            TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_DoesThisRemindYouOfSomething);
-            TalkClose();
-            TalkOpen();
+            ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_DoesThisRemindYouOfSomething);
+            CloseTalkWindow();
+            OpenTalkWindow();
             if (VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
             {
-                var_0 = TalkChoice3(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_OurAnniversary, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_YourBirthday);
+                var_0 = Show3TalkChoices(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_OurAnniversary, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_YourBirthday);
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
                         AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_OurAnniversaryHuhInThatCase);
-                        TalkClose();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_OurAnniversaryHuhInThatCase);
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
-                        TalkOpen();
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
+                        CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_MARY);
                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                        JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
                         AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer);
-                        TalkClose();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer);
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
-                        TalkOpen();
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
+                        CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_MARY);
                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                        JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
                         AddMarriageCandidateLove(ENTITY_MARY, 3000);
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ThatsRightTodayImAYear);
-                        TalkClose();
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ThatsRightTodayImAYear);
+                        CloseTalkWindow();
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                         WaitFrames(60);
                         if (IsPlayerHoldingNothing())
                         {
-                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                         }
                         else
                         {
-                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                         }
                         WaitFrames(60);
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday);
-                        TalkClose();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday);
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
-                        TalkOpen();
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFunToday);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFunToday);
+                        CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_MARY);
                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                        JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }
             }
             else
             {
-                var_0 = TalkChoice3(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_YourBirthday, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_BabySBirthday);
+                var_0 = Show3TalkChoices(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_MyBirthday, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_YourBirthday, gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_BabySBirthday);
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
                         AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
                         AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                         ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer);
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer_2);
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer_2);
 #endif
-                        TalkClose();
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
-                        TalkOpen();
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
+                        CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_MARY);
                         ClearEntityEventScript(ENTITY_CHILD);
                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                        JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
                         AddMarriageCandidateLove(ENTITY_MARY, 3000);
                         AddNpcFriendship(ENTITY_CHILD, 20);
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ThatsRightTodayImAYear);
-                        TalkClose();
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ThatsRightTodayImAYear);
+                        CloseTalkWindow();
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                         WaitFrames(60);
                         if (IsPlayerHoldingNothing())
                         {
-                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                         }
                         else
                         {
-                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                         }
                         WaitFrames(60);
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday);
-                        TalkClose();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday);
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
-                        TalkOpen();
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFunToday);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFunToday);
+                        CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_MARY);
                         ClearEntityEventScript(ENTITY_CHILD);
                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                        JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
                         AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
                         AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
-                        TalkClose();
-                        TalkOpen();
+                        CloseTalkWindow();
+                        OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
                         ShowTalkHeartIndicator(ENTITY_MARY);
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherDoesn);
-                        TalkClose();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherDoesn);
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         RemoveEventIcon(EVENT_ICON_SLOT_0);
                         RemoveEventIcon(EVENT_ICON_SLOT_1);
-                        TalkOpen();
-                        TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IdBetterApologizeLater);
+                        CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_MARY);
                         ClearEntityEventScript(ENTITY_CHILD);
                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                        JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }
             }
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             ShowTalkHeartIndicator(ENTITY_MARY);
-            TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs);
-            TalkClose();
+            ShowTalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs);
+            CloseTalkWindow();
             break;
     }
     SetEntityFacing(ENTITY_MARY, FACING_DOWN);

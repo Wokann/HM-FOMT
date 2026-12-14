@@ -20,14 +20,14 @@ void EventScript_0513_LocationInteraction_SaibaraPrivateRoomDoor(void)
     }
     if (var_0 == TRUE)
     {
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         OpenDoor(DOOR_SAIBARA_PRIVATE_ROOM);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-        TalkMessage(gText_LocationInteraction_SaibaraPrivateRoomDoor);
-        TalkClose();
+        ShowTalkMessage(gText_LocationInteraction_SaibaraPrivateRoomDoor);
+        CloseTalkWindow();
     }
 }

@@ -10,18 +10,18 @@ void EventScript_0476_ShopEvent_Supermarket_OilPurchase(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_ShopEvent_Supermarket_OilPurchase_WelcomeOilCosts50GEachHow);
+        ShowTalkMessage(gText_ShopEvent_Supermarket_OilPurchase_WelcomeOilCosts50GEachHow);
         if (GetMoney() >= 50)
         {
-            if (CanReceiveFood(ITEM_FOOD_OIL) == TRUE)
+            if (CanStoreFood(ITEM_FOOD_OIL) == TRUE)
             {
-                TalkClose();
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 OpenSupermarketPurchase(SUPERMARKET_ITEM_OIL);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -30,19 +30,19 @@ void EventScript_0476_ShopEvent_Supermarket_OilPurchase(void)
             {
                 ClearTalkNameplate();
                 ClearTalkPortrait();
-                TalkMessage(gText_ShopEvent_Supermarket_OilPurchase_TooBadButYourHandsAre);
+                ShowTalkMessage(gText_ShopEvent_Supermarket_OilPurchase_TooBadButYourHandsAre);
             }
         }
         else
         {
             ClearTalkNameplate();
             ClearTalkPortrait();
-            TalkMessage(gText_ShopEvent_Supermarket_OilPurchase_TooBadButYouDontHave);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_OilPurchase_TooBadButYouDontHave);
         }
     }
     else
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

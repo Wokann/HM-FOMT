@@ -7,15 +7,15 @@
 void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, unused_3, var_4;
-    SetEntityAnim(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
+    SetEntityAnimation(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
     var_4 = GetEntityFacing(ENTITY_SASHA);
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_SASHA);
     if (HasMetNpc(ENTITY_SASHA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     else
@@ -348,7 +348,7 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_SASHA))
             {
                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
+                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
             }
             else
             {
@@ -356,43 +356,43 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -480,10 +480,10 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_SASHA) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_SASHA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_RecipeTeachingChocolateCookies);
+                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_RecipeTeachingChocolateCookies);
                 VarSet(VAR_RECIPE_LEARNED_FROM_SASHA, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -498,13 +498,13 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
             else
             {
-                switch (GetEntityMap(ENTITY_SASHA))
+                switch (GetEntityMapId(ENTITY_SASHA))
                 {
                     case MAP_SUPERMARKET_BACK_ROOM:
                         if (VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
@@ -512,12 +512,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornRepeatConversation);
                             }
                         }
                         else
@@ -527,12 +527,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomSunnyFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomSunnyFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomSunnyRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomSunnyRepeatConversation);
                                 }
                             }
                             else
@@ -540,12 +540,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomBadWeatherFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomBadWeatherFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomBadWeatherRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketBackRoomBadWeatherRepeatConversation);
                                 }
                             }
                         }
@@ -556,12 +556,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketLowFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketLowFriendshipRepeatConversation);
                             }
                         }
                         else
@@ -571,12 +571,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketMediumFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketMediumFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketMediumFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketMediumFriendshipRepeatConversation);
                                 }
                             }
                             else
@@ -584,12 +584,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketHighFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketHighFriendshipRepeatConversation);
                                 }
                             }
                         }
@@ -599,12 +599,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 16)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                            TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownDaytimeConversation);
+                            ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownDaytimeConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
-                            TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEveningConversation);
+                            ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEveningConversation);
                         }
                         break;
                     case MAP_YODEL_RANCH_HOUSE_1F:
@@ -613,12 +613,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipRepeatConversation);
                             }
                         }
                         else
@@ -626,12 +626,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchHighFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchHighFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchHighFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchHighFriendshipRepeatConversation);
                             }
                         }
                         break;
@@ -641,14 +641,14 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversationPart1);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversationPart1);
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversationPart2);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversationPart2);
                             }
                         }
                         else
@@ -656,12 +656,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmHighFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmHighFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_ANGRY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmHighFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmHighFriendshipRepeatConversation);
                             }
                         }
                         break;
@@ -671,12 +671,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseLowFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseLowFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseLowFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseLowFriendshipRepeatConversation);
                             }
                         }
                         else
@@ -684,12 +684,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseHighFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseHighFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                                TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseHighFriendshipRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_EllenHouseHighFriendshipRepeatConversation);
                             }
                         }
                         break;
@@ -697,12 +697,12 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
                         if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-                            TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_RoseSquareFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_RoseSquareFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-                            TalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_RoseSquareRepeatConversation);
+                            ShowTalkMessage(gText_NPCEvent_Sasha_DialogueAndGiftResponses_RoseSquareRepeatConversation);
                         }
                         break;
                 }
@@ -710,6 +710,6 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_SASHA, var_4);
 }

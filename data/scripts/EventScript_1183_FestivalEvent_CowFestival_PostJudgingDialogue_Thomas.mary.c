@@ -13,29 +13,29 @@ void EventScript_1183_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas(void)
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_ItsAlwaysGoodToSeeAll);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_ItsAlwaysGoodToSeeAll);
     }
     else
     {
         if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_PraisesPlayersWinningCow);
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_PraisesPlayersWinningCow);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_IThoughtYouShouldHaveWon);
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_IThoughtYouShouldHaveWon);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

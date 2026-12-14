@@ -6,7 +6,7 @@
 
 void EventScript_0429_LocationInteraction_InspectBeachHousePlant(void)
 {
-    TalkOpen();
-    TalkMessage(gText_LocationInteraction_InspectBeachHousePlant);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LocationInteraction_InspectBeachHousePlant);
+    CloseTalkWindow();
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0538_LocationInteraction_InspectMirror(void)
 {
-    TalkOpen();
-    TalkMessage(gText_LocationInteraction_InspectMirror);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LocationInteraction_InspectMirror);
+    CloseTalkWindow();
 }

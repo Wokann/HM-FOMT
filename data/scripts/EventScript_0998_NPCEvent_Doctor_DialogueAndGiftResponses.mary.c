@@ -7,15 +7,15 @@
 void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, unused_3, var_4;
-    SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
+    SetEntityAnimation(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
     var_4 = GetEntityFacing(ENTITY_DOCTOR);
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
     if (HasMetNpc(ENTITY_DOCTOR) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_DOCTOR);
     }
     else
@@ -346,7 +346,7 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_DOCTOR))
             {
                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_BirthdayGiftResponse);
+                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_BirthdayGiftResponse);
             }
             else
             {
@@ -354,43 +354,43 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AnyMarriageStateFavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AnyMarriageStateFavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse);
                         break;
                 }
             }
@@ -478,10 +478,10 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_DOCTOR) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_DOCTOR) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RecipeTeachingMixedJuice);
+                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RecipeTeachingMixedJuice);
                 VarSet(VAR_RECIPE_LEARNED_FROM_DOCTOR, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -496,7 +496,7 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
@@ -505,12 +505,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                 if (GetNpcFriendship(ENTITY_DOCTOR) > 250 && VarGet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_DOCTOR_FORGET_ME_NOT_VALLEY_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyDoctorDialogue);
+                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyDoctorDialogue);
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_DOCTOR_FORGET_ME_NOT_VALLEY_DIALOGUE);
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_DOCTOR))
+                    switch (GetEntityMapId(ENTITY_DOCTOR))
                     {
                         case MAP_MINERAL_CLINIC_1F:
                             if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
@@ -518,12 +518,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicRepeatConversation);
                                 }
                             }
                             else
@@ -533,12 +533,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1ClinicFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1ClinicFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1ClinicRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1ClinicRepeatConversation);
                                     }
                                 }
                                 else
@@ -548,12 +548,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicRepeatConversation);
                                         }
                                     }
                                     else
@@ -563,12 +563,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-                                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent2ClinicFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent2ClinicFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent2ClinicRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent2ClinicRepeatConversation);
                                             }
                                         }
                                         else
@@ -578,12 +578,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent3ClinicFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent3ClinicFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-                                                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent3ClinicRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent3ClinicRepeatConversation);
                                                 }
                                             }
                                             else
@@ -593,12 +593,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalCourtshipCompletedBeforeWeddingFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalCourtshipCompletedBeforeWeddingFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalCourtshipCompletedBeforeWeddingRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalCourtshipCompletedBeforeWeddingRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -606,12 +606,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalWeddingTransitionFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalWeddingTransitionFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-                                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalWeddingTransitionRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalWeddingTransitionRepeatConversation);
                                                     }
                                                 }
                                             }
@@ -626,12 +626,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_BLUSHING);
-                                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicSecondFloorFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicSecondFloorFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicSecondFloorRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicSecondFloorRepeatConversation);
                                 }
                             }
                             else
@@ -641,12 +641,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_BLUSHING);
-                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseClinicSecondFloorFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseClinicSecondFloorFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseClinicSecondFloorRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_RivalSpouseClinicSecondFloorRepeatConversation);
                                     }
                                 }
                                 else
@@ -654,12 +654,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicSecondFloorFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicSecondFloorFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicSecondFloorRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_UnmarriedClinicSecondFloorRepeatConversation);
                                     }
                                 }
                             }
@@ -668,12 +668,12 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_LibraryBasilFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_LibraryBasilFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_LibraryBasilRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_LibraryBasilRepeatConversation);
                             }
                             break;
                         case MAP_MOTHERS_HILL_MIDDLE:
@@ -682,24 +682,24 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_OutdoorHerbGatheringFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_OutdoorHerbGatheringFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_OutdoorHerbGatheringRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_OutdoorHerbGatheringRepeatConversation);
                             }
                             break;
                         case MAP_CHURCH:
                             if (WasNpcSpokenToJustNow(ENTITY_DOCTOR) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChurchCarterFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChurchCarterFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-                                TalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChurchCarterRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Doctor_DialogueAndGiftResponses_ChurchCarterRepeatConversation);
                             }
                             break;
                     }
@@ -708,6 +708,6 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_DOCTOR, var_4);
 }

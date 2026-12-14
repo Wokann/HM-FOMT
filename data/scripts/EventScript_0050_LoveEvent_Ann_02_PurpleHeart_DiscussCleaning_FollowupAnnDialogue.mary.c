@@ -12,24 +12,24 @@ void EventScript_0050_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning_FollowupAnnDi
     if (VarGet(VAR_ANN_PURPLE_HEART_EVENT_CHOICE) == ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING)
     {
         SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
         SetTalkNameplateCharacter(ENTITY_ANN);
         ShowTalkHeartIndicator(ENTITY_ANN);
-        TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_LikeCleaningResponse_FollowupAnnCompletingChores);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_LikeCleaningResponse_FollowupAnnCompletingChores);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_ANN);
     }
     else
     {
         SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
         SetTalkNameplateCharacter(ENTITY_ANN);
         ShowTalkHeartIndicator(ENTITY_ANN);
-        TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_HateCleaningResponse_FollowupAnnAsksAboutChores);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_HateCleaningResponse_FollowupAnnAsksAboutChores);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_ANN);
     }

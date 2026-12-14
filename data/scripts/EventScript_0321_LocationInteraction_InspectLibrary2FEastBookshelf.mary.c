@@ -14,8 +14,8 @@ void EventScript_0321_LocationInteraction_InspectLibrary2FEastBookshelf(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_InspectLibrary2FEastBookshelf);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_InspectLibrary2FEastBookshelf);
+        CloseTalkWindow();
     }
 }

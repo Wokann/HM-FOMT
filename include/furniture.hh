@@ -80,9 +80,9 @@ struct FarmMailbox
     void DeliverLetter(u32 letter_id);
     void MarkLetterRead(u32 letter_id);
     bool IsLetterWaiting(u32 letter_id) const;
-    bool HasReceivedLetter(u32 letter_id) const;
+    bool IsLetterRead(u32 letter_id) const;
     u32 GetWaitingLetterCount() const;
-    u32 GetSavedLetterCount() const;
+    u32 GetReadLetterCount() const;
 
     /* +00 */ BitArray<60> waiting_letters;
     /* +08 */ BitArray<60> read_letters;

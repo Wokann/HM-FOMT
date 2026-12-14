@@ -13,22 +13,22 @@ void EventScript_0900_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupRickDia
     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
     {
         SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupRickDialogue_RickAdmitsUncertaintyAboutMarriage);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupRickDialogue_RickAdmitsUncertaintyAboutMarriage);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_RICK, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_RICK);
     }
     else
     {
         SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupRickDialogue_RickAcceptsMarriageIfPopuriIsHappy);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupRickDialogue_RickAcceptsMarriageIfPopuriIsHappy);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_RICK, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_RICK);
     }

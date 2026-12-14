@@ -7,11 +7,11 @@
 void EventScript_0700_NPCEvent_Lillia_ReadsRodsLetter_FollowupRickDialogue(void)
 {
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_RICK);
     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-    TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_RickWantsRodToReturnHome);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_RickWantsRodToReturnHome);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, FACING_DOWN);
     return;

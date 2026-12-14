@@ -9,17 +9,17 @@ void EventScript_0747_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupE
     if (VarGet(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_ELLI);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
             ShowTalkHeartIndicator(ENTITY_ELLI);
         }
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-        TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupElliDialogue_ElliRemembersGrandfathersShyness);
+        ShowTalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupElliDialogue_ElliRemembersGrandfathersShyness);
         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-        TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupElliDialogue_ElliIsGladDiscoveryMadeEllenHappy);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupElliDialogue_ElliIsGladDiscoveryMadeEllenHappy);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ELLI);
         SetEntityFacing(ENTITY_ELLI, FACING_LEFT);
     }

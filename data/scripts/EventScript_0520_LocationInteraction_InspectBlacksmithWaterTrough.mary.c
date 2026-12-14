@@ -6,7 +6,7 @@
 
 void EventScript_0520_LocationInteraction_InspectBlacksmithWaterTrough(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBlacksmithWaterTrough);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBlacksmithWaterTrough);
+    CloseTalkWindow();
 }

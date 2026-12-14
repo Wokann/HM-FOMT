@@ -7,31 +7,31 @@
 void EventScript_0705_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick(void)
 {
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_RickEnjoysMarriedLife);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_RickEnjoysMarriedLife);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
         SetTalkNameplateCharacter(ENTITY_KAREN);
-        TalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_KarenTellsRickToStop);
+        ShowTalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_KarenTellsRickToStop);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_RickExpressesHappinessMarryingKaren);
+        ShowTalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_RickExpressesHappinessMarryingKaren);
         SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
         SetTalkNameplateCharacter(ENTITY_KAREN);
-        TalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_KarenAsksRickNotToEmbarrassHerBeforePlayer);
+        ShowTalkMessage(gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithRick_KarenAsksRickNotToEmbarrassHerBeforePlayer);
     }
-    TalkClose();
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_RICK);
     MarkNpcSpokenTo(ENTITY_KAREN);
     SetEntityFacing(ENTITY_RICK, FACING_LEFT);

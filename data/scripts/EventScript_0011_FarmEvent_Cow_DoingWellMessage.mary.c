@@ -6,8 +6,8 @@
 
 void EventScript_0011_FarmEvent_Cow_DoingWellMessage(void)
 {
-    TalkOpen();
-    TalkMessage(gText_FarmEvent_Cow_DoingWellMessage);
-    TalkClose();
-    PlaySong(AUDIO_START, AUDIO_SFX_COW_MOO);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FarmEvent_Cow_DoingWellMessage);
+    CloseTalkWindow();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_COW_MOO);
 }

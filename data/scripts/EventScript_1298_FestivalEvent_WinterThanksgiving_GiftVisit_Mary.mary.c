@@ -11,7 +11,7 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
     var_0 = GetEntityFacing(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     MarkNpcSpokenTo(ENTITY_MARY);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     if (IsPlayerHoldingNothing())
     {
@@ -19,13 +19,13 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_MARY);
-            TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ThisIsFromMeIHope);
-            TalkClose();
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_GESTURE);
+            ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ThisIsFromMeIHope);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_GESTURE);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
-            PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
             if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
@@ -39,21 +39,21 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, TRUE);
             AddMarriageCandidateLove(ENTITY_MARY, 1000);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_MARY)) != X(340))
             {
                 SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
-                SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_WALK);
+                SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
                 MoveEntityXTo(ENTITY_MARY, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_MARY);
-                SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+                SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
             }
             SetEntityFacing(ENTITY_MARY, FACING_UP);
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_WALK);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
             MoveEntityYTo(ENTITY_MARY, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_MARY);
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
-            HideEntity(ENTITY_MARY);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+            MoveEntityOffMap(ENTITY_MARY);
             VarSet(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             RefreshAllNpcSchedules();
         }
@@ -61,13 +61,13 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_MARY);
-            TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ThisIsForTheCookiesYou);
-            TalkClose();
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_GESTURE);
+            ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ThisIsForTheCookiesYou);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_GESTURE);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
-            PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
             if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
@@ -82,21 +82,21 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, FALSE);
             AddMarriageCandidateLove(ENTITY_MARY, 1000);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_MARY)) != X(340))
             {
                 SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
-                SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_WALK);
+                SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
                 MoveEntityXTo(ENTITY_MARY, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_MARY);
-                SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+                SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
             }
             SetEntityFacing(ENTITY_MARY, FACING_UP);
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_WALK);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
             MoveEntityYTo(ENTITY_MARY, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_MARY);
-            SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
-            HideEntity(ENTITY_MARY);
+            SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+            MoveEntityOffMap(ENTITY_MARY);
             VarSet(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             RefreshAllNpcSchedules();
         }
@@ -105,8 +105,8 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
         ShowTalkHeartIndicator(ENTITY_MARY);
-        TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ICameToGiveYouSomething);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ICameToGiveYouSomething);
+        CloseTalkWindow();
         VarSet(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_MARY, var_0);

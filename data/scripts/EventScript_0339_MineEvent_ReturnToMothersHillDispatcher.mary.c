@@ -6,6 +6,6 @@ void EventScript_0339_MineEvent_ReturnToMothersHillDispatcher(void)
 {
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_DOWN)
     {
-        CallScript(EventScript_0977_LocationTransition_ReturnToMothersHillWithRivalEventDispatch);
+        JumpToScript(EventScript_0977_LocationTransition_ReturnToMothersHillWithRivalEventDispatch);
     }
 }

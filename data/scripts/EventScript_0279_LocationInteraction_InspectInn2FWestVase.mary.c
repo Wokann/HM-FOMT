@@ -6,7 +6,7 @@
 
 void EventScript_0279_LocationInteraction_InspectInn2FWestVase(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInn2FWestVase);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInn2FWestVase);
+    CloseTalkWindow();
 }

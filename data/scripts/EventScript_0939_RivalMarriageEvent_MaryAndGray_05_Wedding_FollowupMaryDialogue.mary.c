@@ -13,22 +13,22 @@ void EventScript_0939_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupMaryDial
     if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
     {
         SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MARY_WEDDING);
         SetTalkNameplateCharacter(ENTITY_MARY);
-        TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupMaryDialogue_MaryDescribesGrayAsBluntAndHonestUnlikeAnyoneSheKnew);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupMaryDialogue_MaryDescribesGrayAsBluntAndHonestUnlikeAnyoneSheKnew);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_MARY, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_MARY);
     }
     else
     {
         SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MARY_WEDDING);
         SetTalkNameplateCharacter(ENTITY_MARY);
-        TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupMaryDialogue_MaryValuesGraysGentlenessAndWasHappyHeProposed);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupMaryDialogue_MaryValuesGraysGentlenessAndWasHappyHeProposed);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_MARY, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_MARY);
     }

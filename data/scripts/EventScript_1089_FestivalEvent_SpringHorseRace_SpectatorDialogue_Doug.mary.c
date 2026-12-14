@@ -13,19 +13,19 @@ void EventScript_1089_FestivalEvent_SpringHorseRace_SpectatorDialogue_Doug(void)
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
         SetTalkNameplateCharacter(ENTITY_DOUG);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Doug_IAlwaysGetExcitedAboutThe);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Doug_IAlwaysGetExcitedAboutThe);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
         SetTalkNameplateCharacter(ENTITY_DOUG);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Doug_IfYoureGoingToCompeteYou);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Doug_IfYoureGoingToCompeteYou);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOUG) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOUG, 5);

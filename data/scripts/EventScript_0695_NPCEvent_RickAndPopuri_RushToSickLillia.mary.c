@@ -8,45 +8,45 @@ void EventScript_0695_NPCEvent_RickAndPopuri_RushToSickLillia(void)
 {
     EnableScriptedNpcControl();
     ChangeMap(MAP_POULTRY_FARM_HOUSE_1F, X(192), Y(80));
-    HideEntity(ENTITY_POPURI);
-    HideEntity(ENTITY_RICK);
+    MoveEntityOffMap(ENTITY_POPURI);
+    MoveEntityOffMap(ENTITY_RICK);
     SetEntityPosition(ENTITY_PLAYER, X(192), Y(80), FACING_RIGHT);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_LILLIA, X(216), Y(80), FACING_LEFT);
-    SetEntityAnim(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
+    SetEntityAnimation(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
     SetTalkNameplateCharacter(ENTITY_LILLIA);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaClosesStoreDueToIllness);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaClosesStoreDueToIllness);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
     WaitFrames(60);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(60);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
     SetTalkNameplateCharacter(ENTITY_LILLIA);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaSaysChildrenRushedAway);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaSaysChildrenRushedAway);
+    CloseTalkWindow();
     SetEntityPosition(ENTITY_RICK, X(120), Y(224), FACING_UP);
-    SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_WALK);
+    SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_WALK);
     MoveEntityYTo(ENTITY_RICK, Y(152), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, FACING_RIGHT);
@@ -61,31 +61,31 @@ void EventScript_0695_NPCEvent_RickAndPopuri_RushToSickLillia(void)
     WaitForEntityMovement(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, FACING_UP);
     SetEntityFacing(ENTITY_LILLIA, FACING_DOWN);
-    SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
-    TalkOpen();
+    SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_IDLE);
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
     SetTalkNameplateCharacter(ENTITY_RICK);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_RickArrivesBreathless);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_RickArrivesBreathless);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_LILLIA);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaAsksWhereRickRan);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaAsksWhereRickRan);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_RICK);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_RickExplainsBuyingMedicineAtClinic);
-    TalkClose();
-    StartEntityEffect(ENTITY_LILLIA, ENTITY_EMOTE_HAPPY, FALSE);
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_RickExplainsBuyingMedicineAtClinic);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_LILLIA, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_LILLIA);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaThanksRickForThoughtfulness);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaThanksRickForThoughtfulness);
+    CloseTalkWindow();
     SetEntityPosition(ENTITY_POPURI, X(120), Y(224), FACING_UP);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WALK);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WALK);
     MoveEntityYTo(ENTITY_POPURI, Y(152), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
@@ -102,36 +102,36 @@ void EventScript_0695_NPCEvent_RickAndPopuri_RushToSickLillia(void)
     MoveEntityXTo(ENTITY_RICK, X(226), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, FACING_UP);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-    TalkOpen();
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
     SetTalkNameplateCharacter(ENTITY_POPURI);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_PopuriArrivesWithMedicine);
-    TalkClose();
-    StartEntityEffect(ENTITY_RICK, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_PopuriArrivesWithMedicine);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_RICK, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
     SetTalkNameplateCharacter(ENTITY_RICK);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_RickRealizesPopuriAlsoWentForMedicine);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_RickRealizesPopuriAlsoWentForMedicine);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
     SetTalkNameplateCharacter(ENTITY_POPURI);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_PopuriNotesTheyBothBoughtMedicine);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_PopuriNotesTheyBothBoughtMedicine);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_POPURI, FACING_UP);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_LILLIA);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaThanksChildrenForConcern);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaThanksChildrenForConcern);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
     SetTalkNameplateCharacter(ENTITY_POPURI);
-    TalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_PopuriUrgesLilliaToRest);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_RickAndPopuri_RushToSickLillia_PopuriUrgesLilliaToRest);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_LILLIA);
     VarSet(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     VarSet(VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE, TRUE);

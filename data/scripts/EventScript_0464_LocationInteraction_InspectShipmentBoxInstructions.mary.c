@@ -8,15 +8,15 @@ void EventScript_0464_LocationInteraction_InspectShipmentBoxInstructions(void)
 {
     if (IsPlayerHoldingNothing())
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectShipmentBoxInstructions);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectShipmentBoxInstructions);
+        CloseTalkWindow();
     }
     else
     {
         if (TryShipPlayerHeldItem())
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_SHIPMENT_DEPOSIT);
             StartShipmentBoxDepositAnimation();
         }
     }

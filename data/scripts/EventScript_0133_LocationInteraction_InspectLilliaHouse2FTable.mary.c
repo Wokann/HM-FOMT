@@ -6,7 +6,7 @@
 
 void EventScript_0133_LocationInteraction_InspectLilliaHouse2FTable(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLilliaHouse2FTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLilliaHouse2FTable);
+    CloseTalkWindow();
 }

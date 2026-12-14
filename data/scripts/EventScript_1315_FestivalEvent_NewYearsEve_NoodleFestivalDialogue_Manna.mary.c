@@ -11,12 +11,12 @@ void EventScript_1315_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Manna(voi
         MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Manna);
+    ShowSlowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Manna);
     ClearTalkPortrait();
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MANNA) == FALSE)
     {
         AddNpcFriendship(ENTITY_MANNA, 5);

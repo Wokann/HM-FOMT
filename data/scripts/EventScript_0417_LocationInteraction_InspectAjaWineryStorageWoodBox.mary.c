@@ -6,7 +6,7 @@
 
 void EventScript_0417_LocationInteraction_InspectAjaWineryStorageWoodBox(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectAjaWineryStorageWoodBox);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWineryStorageWoodBox);
+    CloseTalkWindow();
 }

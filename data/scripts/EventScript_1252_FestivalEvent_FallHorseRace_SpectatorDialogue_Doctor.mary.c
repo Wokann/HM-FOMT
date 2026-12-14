@@ -13,19 +13,19 @@ void EventScript_1252_FestivalEvent_FallHorseRace_SpectatorDialogue_Doctor(void)
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        TalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Doctor_LilliaSaidSheWantedToCome);
+        ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Doctor_LilliaSaidSheWantedToCome);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        TalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Doctor_PleaseTryNotToHurtYourselves);
+        ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Doctor_PleaseTryNotToHurtYourselves);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOCTOR) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOCTOR, 5);

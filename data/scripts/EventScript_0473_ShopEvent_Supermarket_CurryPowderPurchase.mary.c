@@ -10,18 +10,18 @@ void EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt);
+        ShowTalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_CurryPowderPriceAndQuantityPrompt);
         if (GetMoney() >= 50)
         {
-            if (CanReceiveFood(ITEM_FOOD_CURRY_POWDER) == TRUE)
+            if (CanStoreFood(ITEM_FOOD_CURRY_POWDER) == TRUE)
             {
-                TalkClose();
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 OpenSupermarketPurchase(SUPERMARKET_ITEM_CURRY_POWDER);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -30,19 +30,19 @@ void EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase(void)
             {
                 ClearTalkNameplate();
                 ClearTalkPortrait();
-                TalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYourHandsAre);
+                ShowTalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYourHandsAre);
             }
         }
         else
         {
             ClearTalkNameplate();
             ClearTalkPortrait();
-            TalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYouDontHave);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_CurryPowderPurchase_TooBadButYouDontHave);
         }
     }
     else
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

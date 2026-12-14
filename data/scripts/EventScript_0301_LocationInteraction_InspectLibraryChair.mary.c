@@ -6,7 +6,7 @@
 
 void EventScript_0301_LocationInteraction_InspectLibraryChair(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLibraryChair);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLibraryChair);
+    CloseTalkWindow();
 }

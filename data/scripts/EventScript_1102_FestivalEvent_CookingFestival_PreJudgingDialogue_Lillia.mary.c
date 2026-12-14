@@ -11,11 +11,11 @@ void EventScript_1102_FestivalEvent_CookingFestival_PreJudgingDialogue_Lillia(vo
         MarkNpcSpokenTo(ENTITY_LILLIA);
     }
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
     SetTalkNameplateCharacter(ENTITY_LILLIA);
-    TalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Lillia);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Lillia);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_LILLIA) == FALSE)
     {
         AddNpcFriendship(ENTITY_LILLIA, 5);

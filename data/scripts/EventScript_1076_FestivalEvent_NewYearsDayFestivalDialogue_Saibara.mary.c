@@ -11,12 +11,12 @@ void EventScript_1076_FestivalEvent_NewYearsDayFestivalDialogue_Saibara(void)
         MarkNpcSpokenTo(ENTITY_SAIBARA);
     }
     SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_SAIBARA);
-    TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Saibara);
+    ShowTalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Saibara);
     ClearTalkPortrait();
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_SAIBARA) == FALSE)
     {
         AddNpcFriendship(ENTITY_SAIBARA, 5);

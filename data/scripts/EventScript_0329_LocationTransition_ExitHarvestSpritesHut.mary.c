@@ -9,7 +9,7 @@ void EventScript_0329_LocationTransition_ExitHarvestSpritesHut(void)
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_BEHIND_CHURCH, X(372), Y(312));
         SetEntityPosition(ENTITY_PLAYER, X(372), Y(312), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

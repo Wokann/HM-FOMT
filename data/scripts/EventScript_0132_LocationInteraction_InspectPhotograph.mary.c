@@ -6,7 +6,7 @@
 
 void EventScript_0132_LocationInteraction_InspectPhotograph(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectPhotograph);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectPhotograph);
+    CloseTalkWindow();
 }

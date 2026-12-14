@@ -15,20 +15,20 @@ void EventScript_1225_FestivalEvent_HarvestFestival_Dialogue_Thomas(void)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Thomas_CommentsAfterAcceptedPlayerContribution);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Thomas_CommentsAfterAcceptedPlayerContribution);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Thomas_CommentsWithoutAcceptedPlayerContribution);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Thomas_CommentsWithoutAcceptedPlayerContribution);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);

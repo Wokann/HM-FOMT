@@ -13,19 +13,19 @@ void EventScript_1272_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris(void
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris_LookingAtTheseSheepJustPuts);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris_LookingAtTheseSheepJustPuts);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris_IllBePrayingForYourSheep);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris_IllBePrayingForYourSheep);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_HARRIS) == FALSE)
     {
         AddNpcFriendship(ENTITY_HARRIS, 5);

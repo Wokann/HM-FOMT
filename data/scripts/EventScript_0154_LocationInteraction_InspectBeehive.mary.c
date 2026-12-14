@@ -13,8 +13,8 @@ void EventScript_0154_LocationInteraction_InspectBeehive(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectBeehive);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectBeehive);
+        CloseTalkWindow();
     }
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0109_LocationInteraction_InspectTimber(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectTimber);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectTimber);
+    CloseTalkWindow();
 }

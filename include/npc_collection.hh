@@ -126,7 +126,7 @@ struct NpcCollection
     u32 GetLibrarySecondFloorVisitCount() const;
 
     // Checks IDs 1-42 at >=250, excluding Cliff, Kai, Gourmet, Van and Child.
-    bool HasRequiredFriendshipLevels() const;
+    bool HasRequiredVillagerFriendship() const;
     void CreateChild(GameDate const & date);
     void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
 

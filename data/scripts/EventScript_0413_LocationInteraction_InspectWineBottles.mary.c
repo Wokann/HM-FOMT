@@ -6,7 +6,7 @@
 
 void EventScript_0413_LocationInteraction_InspectWineBottles(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectWineBottles);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectWineBottles);
+    CloseTalkWindow();
 }

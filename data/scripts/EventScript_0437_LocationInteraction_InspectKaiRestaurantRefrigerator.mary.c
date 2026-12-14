@@ -6,7 +6,7 @@
 
 void EventScript_0437_LocationInteraction_InspectKaiRestaurantRefrigerator(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectKaiRestaurantRefrigerator);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectKaiRestaurantRefrigerator);
+    CloseTalkWindow();
 }

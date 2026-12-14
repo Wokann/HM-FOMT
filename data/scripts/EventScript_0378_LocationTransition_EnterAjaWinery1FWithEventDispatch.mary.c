@@ -28,7 +28,7 @@ void EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
             }
             else
             {
-                if (GetEntityMap(ENTITY_MANNA) == MAP_AJA_WINERY_1F)
+                if (GetEntityMapId(ENTITY_MANNA) == MAP_AJA_WINERY_1F)
                 {
                     if (GetNpcFriendship(ENTITY_MANNA) <= 100)
                     {
@@ -59,29 +59,29 @@ void EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_AJA_WINERY_1F, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
             if (var_6 == 1 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_FALL && var_2 == DAY_15 && (var_3 >= 10 && var_3 < 15))
             {
-                CallScript(EventScript_0717_NPCEvent_Cliff_PermanentWineryJob);
+                JumpToScript(EventScript_0717_NPCEvent_Cliff_PermanentWineryJob);
             }
             else
             {
                 if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 20 && var_3 < 22) && HasMetNpc(ENTITY_DUKE) == TRUE && HasMetNpc(ENTITY_MANNA) == TRUE && GetNpcFriendship(ENTITY_DUKE) >= 100 && GetNpcFriendship(ENTITY_MANNA) > 200)
                 {
                     VarSet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                    CallScript(EventScript_0718_NPCEvent_DukeAndManna_MissingJuiceArgument);
+                    JumpToScript(EventScript_0718_NPCEvent_DukeAndManna_MissingJuiceArgument);
                 }
             }
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterAjaWinery1FWithEventDispatch_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterAjaWinery1FWithEventDispatch_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

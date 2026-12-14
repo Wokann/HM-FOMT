@@ -6,7 +6,7 @@
 
 void EventScript_0564_LocationInteraction_InspectYodelRanchHouse2FBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectYodelRanchHouse2FBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectYodelRanchHouse2FBookshelf);
+    CloseTalkWindow();
 }

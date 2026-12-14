@@ -11,37 +11,37 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
     SetEntityPosition(ENTITY_PLAYER, X(92), Y(153), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_MANNA, X(92), Y(124), FACING_DOWN);
-    SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
+    SetEntityAnimation(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_AskToHelpAtWineryUntilFive);
+    ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_AskToHelpAtWineryUntilFive);
 #elif defined(REGION_DE)
-    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_AskToHelpAtWineryUntilFive);
+    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_AskToHelpAtWineryUntilFive);
 #endif
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_NPCEvent_Cliff_PermanentWineryJob_ChoiceAcceptWineryHelp, gText_NPCEvent_Cliff_PermanentWineryJob_ChoiceDeclineWineryHelp);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_NPCEvent_Cliff_PermanentWineryJob_ChoiceAcceptWineryHelp, gText_NPCEvent_Cliff_PermanentWineryJob_ChoiceDeclineWineryHelp);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
             if (IsPlayerHoldingNothing() == FALSE)
             {
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_MANNA);
-                TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_CannotWorkWhileHoldingItem);
-                TalkClose();
+                ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CannotWorkWhileHoldingItem);
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangeMap(MAP_NORTH_SIDE_TOWN, X(232), Y(488));
                 SetEntityPosition(ENTITY_PLAYER, X(232), Y(488), FACING_DOWN);
@@ -50,70 +50,70 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
             }
             else
             {
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_MANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_GoodLuckWithWineryWork);
+                ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_GoodLuckWithWineryWork);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
+                ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
 #endif
-                TalkClose();
+                CloseTalkWindow();
                 VarSet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangeMap(MAP_NORTH_SIDE_TOWN, X(348), Y(483));
                 if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
                 {
                     SetEntityPosition(ENTITY_CLIFF, X(329), Y(474), FACING_RIGHT);
-                    SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
+                    SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
                 }
                 SetEntityPosition(ENTITY_PLAYER, X(348), Y(483), FACING_RIGHT);
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 }
                 else
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                 }
                 SetEntityPosition(ENTITY_DUKE, X(371), Y(483), FACING_LEFT);
-                SetEntityAnim(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
+                SetEntityAnimation(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_DUKE);
                 if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
                 {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
+                    ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
 #endif
-                    TalkClose();
+                    CloseTalkWindow();
                 }
                 else
                 {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_BothOfYouKeepUpTheGoodWork);
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_BothOfYouKeepUpTheGoodWork);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_BothOfYouKeepUpTheGoodWork);
+                    ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_BothOfYouKeepUpTheGoodWork);
 #endif
-                    TalkClose();
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    CloseTalkWindow();
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     WaitFrames(30);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_CLIFF);
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeTellsPlayerToKeepWorking);
-                    TalkClose();
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeTellsPlayerToKeepWorking);
+                    CloseTalkWindow();
                     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
                     WaitFrames(30);
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 }
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangeMap(MAP_NORTH_SIDE_TOWN, X(232), Y(508));
@@ -126,11 +126,11 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                     SetEntityPosition(ENTITY_PLAYER, X(232), Y(508), FACING_UP);
                     if (IsPlayerHoldingNothing() == TRUE)
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                 }
                 else
@@ -138,123 +138,123 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                     SetEntityPosition(ENTITY_PLAYER, X(217), Y(508), FACING_UP);
                     if (IsPlayerHoldingNothing() == TRUE)
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                     SetEntityPosition(ENTITY_CLIFF, X(241), Y(508), FACING_UP);
-                    SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
+                    SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
                 }
                 SetEntityPosition(ENTITY_MANNA, X(217), Y(487), FACING_DOWN);
-                SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
+                SetEntityAnimation(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
                 SetEntityPosition(ENTITY_DUKE, X(243), Y(487), FACING_DOWN);
-                SetEntityAnim(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
+                SetEntityAnimation(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_DUKE);
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_WagesDeposited);
-                TalkClose();
-                TalkOpen();
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_WagesDeposited);
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_MANNA);
-                TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_ThanksForHelpOffersGrapeJuice);
-                TalkClose();
+                ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_ThanksForHelpOffersGrapeJuice);
+                CloseTalkWindow();
                 SetPlayerHeldFood(ITEM_FOOD_WINE);
                 WaitFrames(60);
-                PlaySong(AUDIO_START, AUDIO_SFX_DRINK);
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_DRINK);
                 ClearPlayerHeldItem();
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_DRINK);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_DRINK);
                 WaitFrames(72);
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 WaitFrames(30);
                 SetPlayerHeldFood(ITEM_FOOD_CHEESE_S);
                 WaitFrames(60);
-                PlaySong(AUDIO_START, AUDIO_SFX_EAT);
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_EAT);
                 ClearPlayerHeldItem();
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_EAT);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_EAT);
                 WaitFrames(24);
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 WaitFrames(30);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_DUKE);
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeExplainsHarvestedGrapesBecomeWine);
-                TalkClose();
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeExplainsHarvestedGrapesBecomeWine);
+                CloseTalkWindow();
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                 WaitFrames(60);
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 WaitFrames(30);
                 if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
                 {
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    HideEntity(ENTITY_DUKE);
-                    HideEntity(ENTITY_MANNA);
+                    MoveEntityOffMap(ENTITY_DUKE);
+                    MoveEntityOffMap(ENTITY_MANNA);
                     ChangeMap(MAP_NORTH_SIDE_TOWN, X(232), Y(508));
                     SetEntityPosition(ENTITY_PLAYER, X(232), Y(508), FACING_DOWN);
                     if (IsPlayerHoldingNothing() == TRUE)
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                 }
                 else
                 {
                     WaitFrames(60);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_DUKE);
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_PlayerOffersCliffPermanentJob);
-                    TalkClose();
-                    StartEntityEffect(ENTITY_CLIFF, ENTITY_EMOTE_EXCLAMATION, FALSE);
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_PlayerOffersCliffPermanentJob);
+                    CloseTalkWindow();
+                    ShowEntityEmote(ENTITY_CLIFF, ENTITY_EMOTE_EXCLAMATION, FALSE);
                     WaitFrames(60);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_CLIFF);
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CliffAsksIfJobOfferIsSerious);
-                    TalkClose();
-                    TalkOpen();
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CliffAsksIfJobOfferIsSerious);
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_MANNA);
-                    TalkMessageSlow(gText_NPCEvent_Cliff_PermanentWineryJob_WineryNeedsHelpAfterAjaLeft);
-                    TalkClose();
-                    StartEntityEffect(ENTITY_CLIFF, ENTITY_EMOTE_EXCLAMATION, FALSE);
+                    ShowSlowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_WineryNeedsHelpAfterAjaLeft);
+                    CloseTalkWindow();
+                    ShowEntityEmote(ENTITY_CLIFF, ENTITY_EMOTE_EXCLAMATION, FALSE);
                     WaitFrames(60);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_CLIFF);
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CliffAcceptsPermanentJob);
-                    TalkClose();
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CliffAcceptsPermanentJob);
+                    CloseTalkWindow();
                     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
                     SetEntityFacing(ENTITY_CLIFF, FACING_LEFT);
                     WaitFrames(30);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_CLIFF);
-                    TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CliffThanksPlayerForWineryOpportunity);
-                    TalkClose();
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_CliffThanksPlayerForWineryOpportunity);
+                    CloseTalkWindow();
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     WaitFrames(30);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                    HideEntity(ENTITY_DUKE);
-                    HideEntity(ENTITY_MANNA);
-                    HideEntity(ENTITY_CLIFF);
+                    MoveEntityOffMap(ENTITY_DUKE);
+                    MoveEntityOffMap(ENTITY_MANNA);
+                    MoveEntityOffMap(ENTITY_CLIFF);
                     ChangeMap(MAP_NORTH_SIDE_TOWN, X(217), Y(508));
                     SetEntityPosition(ENTITY_PLAYER, X(217), Y(508), FACING_DOWN);
                     if (IsPlayerHoldingNothing() == TRUE)
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                     AddNpcFriendship(ENTITY_CLIFF, 20);
                 }
@@ -262,55 +262,55 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
             }
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
+            CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(231), Y(484));
             if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
             {
                 SetEntityPosition(ENTITY_CLIFF, X(330), Y(472), FACING_RIGHT);
-                SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
+                SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
             }
             SetEntityPosition(ENTITY_PLAYER, X(231), Y(484), FACING_DOWN);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
             SetEntityPosition(ENTITY_DUKE, X(316), Y(483), FACING_RIGHT);
-            SetEntityAnim(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
+            SetEntityAnimation(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             WaitFrames(30);
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             MoveEntityXTo(ENTITY_PLAYER, X(262), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             SetEntityFacing(ENTITY_DUKE, FACING_LEFT);
             if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
             {
                 SetEntityFacing(ENTITY_CLIFF, FACING_LEFT);
             }
             WaitFrames(30);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             WaitFrames(30);
             if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_DUKE);
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeSaysNoNeedToApologizeAndReturnsToWork);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeSaysNoNeedToApologizeAndReturnsToWork);
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                TalkOpen();
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeReturnsEveryoneToWork);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeReturnsEveryoneToWork);
+                CloseTalkWindow();
                 PlacePlayerAtFarmhouseBed();
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 SetGameTime(17, 0);
                 AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
                 AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-10));
@@ -318,22 +318,22 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
             }
             else
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_DUKE);
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeThanksPlayerForInvitingCliff);
-                TalkClose();
-                TalkOpen();
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_DukeThanksPlayerForInvitingCliff);
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_CLIFF);
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_PlayerContinuesWineryWork);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_PlayerContinuesWineryWork);
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                TalkOpen();
-                TalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_InspiredByCliffsWineryWork);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_InspiredByCliffsWineryWork);
+                CloseTalkWindow();
                 PlacePlayerAtFarmhouseBed();
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 SetGameTime(17, 0);
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             }

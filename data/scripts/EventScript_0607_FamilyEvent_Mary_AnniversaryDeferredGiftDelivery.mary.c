@@ -7,21 +7,21 @@
 void EventScript_0607_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     ShowTalkHeartIndicator(ENTITY_MARY);
     SetTalkNameplateCharacter(ENTITY_MARY);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-        TalkMessage(gText_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery_GiftDelivery);
-        TalkClose();
-        SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_GESTURE);
+        ShowTalkMessage(gText_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery_GiftDelivery);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_GESTURE);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+        SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
         VarSet(VAR_MARY_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         DisableScriptedNpcControl();
@@ -38,8 +38,8 @@ void EventScript_0607_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-        TalkMessage(gText_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
+        CloseTalkWindow();
     }
     MarkNpcSpokenTo(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, FACING_DOWN);

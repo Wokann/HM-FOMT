@@ -12,24 +12,24 @@ void EventScript_0060_LoveEvent_Mary_02_PurpleHeart_FindMissingBook_FollowupMary
     if (VarGet(VAR_MARY_PURPLE_HEART_EVENT_CHOICE) == MARY_PURPLE_HEART_RESPONSE_HELP_FIND_BOOK)
     {
         SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MARY);
         ShowTalkHeartIndicator(ENTITY_MARY);
-        TalkMessage(gText_LoveEvent_Mary_02_PurpleHeart_HelpResponse_FollowupMaryContinuesWriting);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Mary_02_PurpleHeart_HelpResponse_FollowupMaryContinuesWriting);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_MARY, FACING_LEFT);
         MarkNpcSpokenTo(ENTITY_MARY);
     }
     else
     {
         SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
         SetTalkNameplateCharacter(ENTITY_MARY);
         ShowTalkHeartIndicator(ENTITY_MARY);
-        TalkMessage(gText_LoveEvent_Mary_02_PurpleHeart_RefusalResponse_FollowupMaryStillSearching);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Mary_02_PurpleHeart_RefusalResponse_FollowupMaryStillSearching);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_MARY, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_MARY);
     }

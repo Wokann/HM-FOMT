@@ -11,42 +11,42 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     SetEntityPosition(ENTITY_PLAYER, X(448), Y(100), FACING_UP);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_POPURI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IN_BED);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_POPURI);
-    TalkMessage(gText_FamilyEvent_Popuri_SpouseCollapseRecovery_PopuriAdmitsOverworkCausedCollapse);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+    ShowTalkMessage(gText_FamilyEvent_Popuri_SpouseCollapseRecovery_PopuriAdmitsOverworkCausedCollapse);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_POPURI);
-    TalkMessage(gText_FamilyEvent_Popuri_SpouseCollapseRecovery_PopuriPlansToSleepAndRecover);
-    TalkClose();
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_SETTLE_IN_BED);
+    ShowTalkMessage(gText_FamilyEvent_Popuri_SpouseCollapseRecovery_PopuriPlansToSleepAndRecover);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_POPURI);
     AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));

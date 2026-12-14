@@ -6,7 +6,7 @@
 
 void EventScript_0269_LocationInteraction_InspectInn1FShelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInn1FShelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInn1FShelf);
+    CloseTalkWindow();
 }

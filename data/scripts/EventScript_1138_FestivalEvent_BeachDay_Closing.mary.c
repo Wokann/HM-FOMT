@@ -10,28 +10,28 @@ void EventScript_1138_FestivalEvent_BeachDay_Closing(void)
     SetGameTime(18, 1);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_THOMAS, X(245), Y(178), FACING_RIGHT);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     SetEntityPosition(ENTITY_JEFF, X(128), Y(301), FACING_RIGHT);
-    SetEntityAnim(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
+    SetEntityAnimation(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
     SetEntityPosition(ENTITY_SASHA, X(128), Y(260), FACING_RIGHT);
-    SetEntityAnim(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
+    SetEntityAnimation(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
     SetEntityPosition(ENTITY_KAI, X(211), Y(318), FACING_RIGHT);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_IDLE);
     SetEntityPosition(ENTITY_POPURI, X(231), Y(349), FACING_RIGHT);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
     SetEntityPosition(ENTITY_ZACK, X(205), Y(131), FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_FestivalEvent_BeachDay_Closing);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FestivalEvent_BeachDay_Closing);
+    CloseTalkWindow();
     SetEntityEventScript(ENTITY_THOMAS, EventScript_1142_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas);
     SetEntityEventScript(ENTITY_JEFF, EventScript_1140_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Jeff);
     SetEntityEventScript(ENTITY_SASHA, EventScript_1141_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Sasha);

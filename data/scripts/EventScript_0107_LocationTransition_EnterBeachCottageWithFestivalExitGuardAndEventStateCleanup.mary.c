@@ -15,11 +15,11 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
     {
         if (VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_RickBlocksExitBeforeFireworksFestival);
-            TalkClose();
+            ShowTalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_RickBlocksExitBeforeFireworksFestival);
+            CloseTalkWindow();
             return;
         }
         else
@@ -65,17 +65,17 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
         {
             if (!(var_2 == 18 && var_3 == 1))
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_ZACK);
-                TalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_ZackBlocksExitBeforeBeachDayFestival);
-                TalkClose();
+                ShowTalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_ZackBlocksExitBeforeBeachDayFestival);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
                 return;
             }
             else
             {
-                PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
                 {
@@ -86,9 +86,9 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                     AddNpcFriendship(ENTITY_POPURI, 20);
                     AddNpcFriendship(ENTITY_ZACK, 20);
                 }
-                TalkOpen();
-                TalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_BeachDayFestivalConcludesAndReturnsPlayerToWork);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_BeachDayFestivalConcludesAndReturnsPlayerToWork);
+                CloseTalkWindow();
                 DisableScriptedNpcControl();
                 VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                 ClearContestAnimal(ANIMAL_KIND_DOG);
@@ -105,7 +105,7 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 return;
             }
         }
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_BEACH_HOUSE, X(120), Y(208));
         SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);

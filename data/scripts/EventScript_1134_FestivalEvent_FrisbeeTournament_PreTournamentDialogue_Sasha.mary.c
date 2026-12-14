@@ -11,20 +11,20 @@ void EventScript_1134_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sash
         MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_ICantBelieveDogsCanLearn);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_ICantBelieveDogsCanLearn);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_GoodLuckPlayer);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_GoodLuckPlayer);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
         AddNpcFriendship(ENTITY_SASHA, 5);

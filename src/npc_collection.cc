@@ -124,7 +124,7 @@ char const * NpcCollection::GetCharacterName(u32 character_id) const
     if (!valid)
         return gText_CharacterName_Empty;
     switch (character_id) {
-    case 0x23:
+    case ENTITY_CHILD:
         return child.GetName();
     case 0:
     default:
@@ -140,7 +140,7 @@ char const * NpcCollection::GetCharacterName(u32 character_id) const
     if (!valid)
         return gText_CharacterName_Empty;
     switch (character_id) {
-    case 0x23:
+    case ENTITY_CHILD:
         return child.GetName();
     case 0:
     default:
@@ -352,26 +352,24 @@ bool NpcCollection::IsMarried() const
     return GetSpouseCharacterId() != 0;
 }
 
-#if defined(REGION_JP)
-
-bool NpcCollection::HasRequiredFriendshipLevels() const
+bool NpcCollection::HasRequiredVillagerFriendship() const
 {
     bool result = true;
 
-    for (u32 id = 1; id <= 0x2A; id++)
+    for (u32 id = ENTITY_LILLIA; id <= ENTITY_TIMID; id++)
     {
         switch (id)
         {
-        case 0x17:
-        case 0x1A:
-        case 0x1E:
-        case 0x20:
-        case 0x23:
+        case ENTITY_CLIFF:
+        case ENTITY_KAI:
+        case ENTITY_GOURMET:
+        case ENTITY_KAPPA:
+        case ENTITY_CHILD:
             break;
         default:
             Npc const * npc = GetNpc(id);
 
-            if (npc != nullptr && npc->GetFriendship() <= 0xF9)
+            if (npc != nullptr && npc->GetFriendship() < 250)
                 result = false;
             break;
         }
@@ -432,89 +430,6 @@ void NpcCollection::CreateChild(GameDate const & date)
         child = Child(date, ActorLocation(Location(MAP_FARMHOUSE, 100, 100), FACING_DOWN));
     }
 }
-
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-
-bool NpcCollection::HasRequiredFriendshipLevels() const
-{
-    bool result = true;
-
-    for (u32 id = 1; id <= 0x2A; id++)
-    {
-        switch (id)
-        {
-        case 0x17:
-        case 0x1A:
-        case 0x1E:
-        case 0x20:
-        case 0x23:
-            break;
-        default:
-            Npc const * npc = GetNpc(id);
-
-            if (npc != nullptr && npc->GetFriendship() <= 0xF9)
-                result = false;
-            break;
-        }
-    }
-
-    return result;
-}
-
-u32 NpcCollection::GetPaidInnOrderCount() const
-{
-    return paid_inn_order_count;
-}
-
-u32 NpcCollection::GetUnk00_6() const
-{
-    return unk_00_6;
-}
-
-u32 NpcCollection::GetLibrarySecondFloorVisitCount() const
-{
-    return library_second_floor_visit_count;
-}
-
-ActorLocation const * NpcCollection::GetSouthTownNpcLocation1(u32 slot) const
-{
-    switch (slot) {
-    case 0:
-    default: return &locations.south_town_1_0;
-    case 1: return &locations.south_town_1_1;
-    case 2: return &locations.south_town_1_2;
-    }
-}
-
-ActorLocation const * NpcCollection::GetSouthTownNpcLocation2(u32 slot) const
-{
-    switch (slot) {
-    case 0:
-    default: return &locations.south_town_2_0;
-    case 1: return &locations.south_town_2_1;
-    case 2: return &locations.south_town_2_2;
-    }
-}
-
-ActorLocation const * NpcCollection::GetYodelRanchHouseNpcLocation() const
-{
-    return &locations.yodel_ranch_house;
-}
-
-ActorLocation const * NpcCollection::GetInnSecondFloorNpcLocation() const
-{
-    return &locations.inn_second_floor;
-}
-
-void NpcCollection::CreateChild(GameDate const & date)
-{
-    if (!has_child) {
-        has_child = true;
-        child = Child(date, ActorLocation(Location(MAP_FARMHOUSE, 100, 100), FACING_DOWN));
-    }
-}
-
-#endif
 
 Npc * NpcCollection::GetNpc(u32 character_id)
 {

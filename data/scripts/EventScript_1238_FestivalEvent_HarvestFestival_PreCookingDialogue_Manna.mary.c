@@ -11,11 +11,11 @@ void EventScript_1238_FestivalEvent_HarvestFestival_PreCookingDialogue_Manna(voi
         MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MANNA);
-    TalkMessageSlow(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Manna);
-    TalkClose();
+    ShowSlowTalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Manna);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MANNA) == FALSE)
     {
         AddNpcFriendship(ENTITY_MANNA, 5);

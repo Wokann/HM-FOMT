@@ -11,72 +11,72 @@ void EventScript_0667_FamilyEvent_Ann_ChildFirstSteps(void)
     SetEntityPosition(ENTITY_PLAYER, X(332), Y(124), FACING_RIGHT);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_ANN, X(360), Y(124), FACING_LEFT);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityPosition(ENTITY_CHILD, X(180), Y(124), FACING_RIGHT);
-    SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
+    SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnRevealsSurprise);
-    TalkClose();
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnRevealsSurprise);
+    CloseTalkWindow();
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnCallsChildToShowPlayer);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnCallsChildToShowPlayer);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
     SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_ChildBabblesBeforeWalking);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_ChildBabblesBeforeWalking);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
     WaitFrames(60);
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_FIRST_STEPS_WALK);
+    SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_FIRST_STEPS_WALK);
     MoveEntityXTo(ENTITY_CHILD, X(245), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_CHILD);
-    SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
+    SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnCelebratesFirstSteps);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnCelebratesFirstSteps);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnSaysChildStartedWalkingThatMorning);
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnSaysChildStartedWalkingThatMorning);
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnLooksForwardToWatchingChildGrow);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_AnnLooksForwardToWatchingChildGrow);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ANN);
     MarkNpcSpokenTo(ENTITY_CHILD);
     AddMarriageCandidateLove(ENTITY_ANN, 3000);

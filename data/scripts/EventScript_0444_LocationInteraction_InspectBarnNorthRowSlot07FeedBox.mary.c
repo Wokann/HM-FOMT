@@ -19,8 +19,8 @@ void EventScript_0444_LocationInteraction_InspectBarnNorthRowSlot07FeedBox(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectBarnNorthRowSlot07FeedBox);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectBarnNorthRowSlot07FeedBox);
+        CloseTalkWindow();
     }
 }

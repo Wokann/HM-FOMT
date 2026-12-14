@@ -9,88 +9,88 @@ void EventScript_0055_LoveEvent_Ann_Wedding(void)
     ChangeMap(MAP_CHURCH, X(184), Y(160));
     SetEntityPosition(ENTITY_PLAYER, X(168), Y(152), FACING_DOWN);
     PreparePlayerForScriptedAnimation();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
     SetEntityPosition(ENTITY_ANN, X(200), Y(152), FACING_DOWN);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_WEDDING_IDLE);
     SetEntityPosition(ENTITY_CARTER, X(184), Y(120), FACING_DOWN);
-    SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+    SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     SetEntityPosition(ENTITY_THOMAS, X(104), Y(155), FACING_RIGHT);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     SetEntityPosition(ENTITY_MAY, X(264), Y(195), FACING_LEFT);
-    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
     SetEntityPosition(ENTITY_STU, X(104), Y(195), FACING_RIGHT);
-    SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
+    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
     SetEntityPosition(ENTITY_DOUG, X(264), Y(155), FACING_LEFT);
-    SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
-    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    if (GetEntityMapId(ENTITY_CLIFF) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_CLIFF);
+        MoveEntityOffMap(ENTITY_CLIFF);
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_JEFF);
+        MoveEntityOffMap(ENTITY_JEFF);
     }
-    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_DOCTOR) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_DOCTOR);
+        MoveEntityOffMap(ENTITY_DOCTOR);
     }
-    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_DUKE) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_DUKE);
+        MoveEntityOffMap(ENTITY_DUKE);
     }
-    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_MANNA) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_MANNA);
+        MoveEntityOffMap(ENTITY_MANNA);
     }
-    if (GetEntityMap(ENTITY_POPURI) == MAP_CHURCH)
+    if (GetEntityMapId(ENTITY_POPURI) == MAP_CHURCH)
     {
-        HideEntity(ENTITY_POPURI);
+        MoveEntityOffMap(ENTITY_POPURI);
     }
-    StopAllSongs();
+    StopAllSoundSequences();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
     WaitFrames(60 * 3);
-    PlaySong(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
     WaitFrames(60 * 3);
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_WEDDING);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_LoveEvent_Ann_Wedding_CarterPronouncesMarriage);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Ann_Wedding_CarterPronouncesMarriage);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
-    StartEntityEffect(ENTITY_ANN, ENTITY_EMOTE_HEART, FALSE);
+    ShowEntityEmote(ENTITY_ANN, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_WEDDING);
     SetTalkNameplateCharacter(ENTITY_ANN);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_LoveEvent_Ann_Wedding_AnnPromisesHerBest);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
+    ShowTalkMessage(gText_LoveEvent_Ann_Wedding_AnnPromisesHerBest);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
     MoveEntityXTo(ENTITY_PLAYER, X(184), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_KISS);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WEDDING_KISS);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_KISS);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_WEDDING_KISS);
     WaitFrames(90);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WEDDING_IDLE);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
     MoveEntityXTo(ENTITY_PLAYER, X(168), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_IDLE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     SetEntityFacing(ENTITY_ANN, FACING_DOWN);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_LoveEvent_Ann_Wedding_CarterBlessesCouple);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WEDDING_WALK);
+    ShowTalkMessage(gText_LoveEvent_Ann_Wedding_CarterBlessesCouple);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_WEDDING_WALK);
     MoveEntityYTo(ENTITY_PLAYER, Y(179), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     MoveEntityYTo(ENTITY_ANN, Y(179), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -99,18 +99,18 @@ void EventScript_0055_LoveEvent_Ann_Wedding(void)
     SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
     MoveEntityYTo(ENTITY_PLAYER, Y(280), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     MoveEntityYTo(ENTITY_ANN, Y(280), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
-    SetEntityAnim(ENTITY_STU, ANIMATION_STU_WALK);
-    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_WALK);
+    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_WALK);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
     MoveEntityXTo(ENTITY_STU, X(168), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     MoveEntityXTo(ENTITY_MAY, X(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_STU);
     WaitForEntityMovement(ENTITY_MAY);
-    SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
-    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
     SetEntityFacing(ENTITY_STU, FACING_DOWN);
     SetEntityFacing(ENTITY_MAY, FACING_DOWN);
-    SetEntityAnim(ENTITY_STU, ANIMATION_STU_WALK);
-    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_WALK);
+    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_WALK);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_WALK);
     MoveEntityYTo(ENTITY_STU, Y(280), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     MoveEntityYTo(ENTITY_MAY, Y(280), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_STU);
@@ -130,5 +130,5 @@ void EventScript_0055_LoveEvent_Ann_Wedding(void)
     VarSet(VAR_ANN_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     RunStaffCredits();
-    CallScript(EventScript_0056_LoveEvent_Ann_NicknameChoice);
+    JumpToScript(EventScript_0056_LoveEvent_Ann_NicknameChoice);
 }

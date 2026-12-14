@@ -13,19 +13,19 @@ void EventScript_1274_FestivalEvent_SheepFestival_PreJudgingDialogue_Gotz(void)
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
         SetTalkNameplateCharacter(ENTITY_GOTZ);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Gotz_NoPlayerEntryComment);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Gotz_NoPlayerEntryComment);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
         SetTalkNameplateCharacter(ENTITY_GOTZ);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Gotz_CommentsOnPlayersEnteredSheep);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Gotz_CommentsOnPlayersEnteredSheep);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_GOTZ) == FALSE)
     {
         AddNpcFriendship(ENTITY_GOTZ, 5);

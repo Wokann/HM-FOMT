@@ -15,20 +15,20 @@ void EventScript_1228_FestivalEvent_HarvestFestival_Dialogue_Carter(void)
     {
         AddNpcFriendship(ENTITY_CARTER, 5);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CARTER);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Carter_ThisKindOfThingIsWhat);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Carter_ThisKindOfThingIsWhat);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_CARTER);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Carter_ItsFunWhenYouEatWith);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Carter_ItsFunWhenYouEatWith);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_CARTER);
     }
     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);

@@ -10,17 +10,17 @@ void EventScript_0541_LocationTransition_EnterSouthSideTownWithWeatherCheck(void
     {
         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_TYPHOON)
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterSouthSideTownWithWeatherCheck_TyphoonBlocksOutdoorTravel);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterSouthSideTownWithWeatherCheck_TyphoonBlocksOutdoorTravel);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
             }
             MoveEntityYTo(ENTITY_PLAYER, Y(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
@@ -28,17 +28,17 @@ void EventScript_0541_LocationTransition_EnterSouthSideTownWithWeatherCheck(void
         }
         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SNOWSTORM)
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterSouthSideTownWithWeatherCheck_SnowstormBlocksOutdoorTravel);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterSouthSideTownWithWeatherCheck_SnowstormBlocksOutdoorTravel);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
             }
             MoveEntityYTo(ENTITY_PLAYER, Y(200), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
@@ -47,7 +47,7 @@ void EventScript_0541_LocationTransition_EnterSouthSideTownWithWeatherCheck(void
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_SOUTH_SIDE_TOWN, X(548), Y(106));
         SetEntityPosition(ENTITY_PLAYER, X(548), Y(106), FACING_DOWN);
-        PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
 }

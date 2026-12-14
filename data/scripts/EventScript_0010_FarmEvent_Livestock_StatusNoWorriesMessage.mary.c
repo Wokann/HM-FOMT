@@ -6,7 +6,7 @@
 
 void EventScript_0010_FarmEvent_Livestock_StatusNoWorriesMessage(void)
 {
-    TalkOpen();
-    TalkMessage(gText_FarmEvent_Livestock_StatusNoWorriesMessage);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FarmEvent_Livestock_StatusNoWorriesMessage);
+    CloseTalkWindow();
 }

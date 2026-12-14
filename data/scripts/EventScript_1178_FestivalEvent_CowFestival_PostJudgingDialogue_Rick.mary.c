@@ -13,29 +13,29 @@ void EventScript_1178_FestivalEvent_CowFestival_PostJudgingDialogue_Rick(void)
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
         SetTalkNameplateCharacter(ENTITY_RICK);
-        TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Rick_IThoughtThatCowWouldWin);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Rick_IThoughtThatCowWouldWin);
     }
     else
     {
         if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Rick_YourCowHadGoodTeethToo);
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Rick_YourCowHadGoodTeethToo);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Rick_ItWasTooBadThisYear);
+            ShowTalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Rick_ItWasTooBadThisYear);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_RICK) == FALSE)
     {
         AddNpcFriendship(ENTITY_RICK, 5);

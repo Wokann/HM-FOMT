@@ -27,7 +27,7 @@ void EventScript_0108_LocationTransition_EnterKaiRestaurantWithEventDispatch(voi
             }
             else
             {
-                if (GetEntityMap(ENTITY_KAI) == MAP_KAI_RESTAURANT)
+                if (GetEntityMapId(ENTITY_KAI) == MAP_KAI_RESTAURANT)
                 {
                     if (var_3 >= 11 && var_3 < 13 || var_3 >= 17 && var_3 < 19)
                     {
@@ -38,28 +38,28 @@ void EventScript_0108_LocationTransition_EnterKaiRestaurantWithEventDispatch(voi
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_KAI_RESTAURANT, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
             if (VarGet(VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_5 == WEATHER_SUNNY && (var_3 >= 17 && var_3 < 19) && (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
                 VarSet(VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                CallScript(EventScript_0707_NPCEvent_Popuri_AsksKaiForNecklace);
+                JumpToScript(EventScript_0707_NPCEvent_Popuri_AsksKaiForNecklace);
             }
             else
             {
                 if (VarGet(VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && (var_3 >= 11 && var_3 < 13) && GetNpcFriendship(ENTITY_GRAY) >= 100 && GetNpcFriendship(ENTITY_KAI) >= 100 && HasMetNpc(ENTITY_GRAY) == TRUE && HasMetNpc(ENTITY_KAI) == TRUE)
                 {
                     VarSet(VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                    CallScript(EventScript_0714_NPCEvent_GrayAndKai_KaiCooksForGray);
+                    JumpToScript(EventScript_0714_NPCEvent_GrayAndKai_KaiCooksForGray);
                 }
                 else
                 {
                     if (VarGet(VAR_POPURI_BRINGS_CUSTOMERS_TO_KAIS_BEACH_CAFE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_5 == WEATHER_SUNNY && (var_3 >= 17 && var_3 < 19) && GetNpcFriendship(ENTITY_KAI) >= 100 && (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE) && HasMetNpc(ENTITY_POPURI) == TRUE && HasMetNpc(ENTITY_KAI) == TRUE)
                     {
                         VarSet(VAR_POPURI_BRINGS_CUSTOMERS_TO_KAIS_BEACH_CAFE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                        CallScript(EventScript_0795_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe);
+                        JumpToScript(EventScript_0795_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe);
                     }
                 }
             }
@@ -67,9 +67,9 @@ void EventScript_0108_LocationTransition_EnterKaiRestaurantWithEventDispatch(voi
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterKaiRestaurantWithEventDispatch_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterKaiRestaurantWithEventDispatch_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

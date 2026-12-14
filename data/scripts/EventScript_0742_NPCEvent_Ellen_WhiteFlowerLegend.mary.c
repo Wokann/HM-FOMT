@@ -8,31 +8,31 @@ void EventScript_0742_NPCEvent_Ellen_WhiteFlowerLegend(void)
 {
     ChangeMap(MAP_ELLEN_HOUSE, X(128), Y(119));
     SetEntityPosition(ENTITY_ELLEN, X(128), Y(96), FACING_DOWN);
-    SetEntityAnim(ENTITY_ELLEN, ANIMATION_ELLEN_IDLE);
+    SetEntityAnimation(ENTITY_ELLEN, ANIMATION_ELLEN_IDLE);
     SetEntityPosition(ENTITY_BASIL, X(128), Y(250), FACING_UP);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
     SetEntityPosition(ENTITY_PLAYER, X(128), Y(119), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ELLEN);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenGreetsPlayer);
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenGreetsPlayer);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExpectsBasilToVisit);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExpectsBasilToVisit);
+    CloseTalkWindow();
     WaitFrames(60);
-    PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_WALK);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_WALK);
     MoveEntityYTo(ENTITY_BASIL, Y(153), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
     SetEntityFacing(ENTITY_BASIL, FACING_RIGHT);
@@ -44,85 +44,85 @@ void EventScript_0742_NPCEvent_Ellen_WhiteFlowerLegend(void)
     WaitForEntityMovement(ENTITY_BASIL);
     SetEntityFacing(ENTITY_BASIL, FACING_LEFT);
     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    TalkOpen();
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ELLEN);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenWelcomesBasil);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenWelcomesBasil);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilThanksEllenForHelpingHisResearch);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilThanksEllenForHelpingHisResearch);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_BASIL, FACING_DOWN);
     WaitFrames(30);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilGreetsPlayer);
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilGreetsPlayer);
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilInvitesPlayerToHearRarePlantStory);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilInvitesPlayerToHearRarePlantStory);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilChecksPlayerIsReady);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilChecksPlayerIsReady);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_BASIL, FACING_LEFT);
     WaitFrames(30);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilTellsEllenHeIsReady);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilTellsEllenHeIsReady);
+    CloseTalkWindow();
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLEN);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenRecallsSummerNightWhiteFlowerStory);
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenRecallsSummerNightWhiteFlowerStory);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExplainsNoLivingWitnessRemains);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExplainsNoLivingWitnessRemains);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilResolvesToFindWhiteFlower);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilResolvesToFindWhiteFlower);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_BASIL, FACING_DOWN);
     WaitFrames(30);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilAsksPlayerToBringFlowerToEllen);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilAsksPlayerToBringFlowerToEllen);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BASIL);
-    TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilLeavesToResearchFlower);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilLeavesToResearchFlower);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_BASIL);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_WALK);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_WALK);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     MoveEntityYTo(ENTITY_BASIL, Y(153), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
@@ -133,9 +133,9 @@ void EventScript_0742_NPCEvent_Ellen_WhiteFlowerLegend(void)
     SetEntityFacing(ENTITY_BASIL, FACING_DOWN);
     MoveEntityYTo(ENTITY_BASIL, Y(224), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_BASIL);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-    HideEntity(ENTITY_BASIL);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+    MoveEntityOffMap(ENTITY_BASIL);
     MarkNpcSpokenTo(ENTITY_ELLEN);
     MarkNpcSpokenTo(ENTITY_BASIL);
     EnableScriptedNpcControl();

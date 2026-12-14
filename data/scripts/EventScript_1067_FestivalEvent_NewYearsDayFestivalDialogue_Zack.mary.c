@@ -11,12 +11,12 @@ void EventScript_1067_FestivalEvent_NewYearsDayFestivalDialogue_Zack(void)
         MarkNpcSpokenTo(ENTITY_ZACK);
     }
     SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Zack);
+    ShowTalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Zack);
     ClearTalkPortrait();
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_ZACK) == FALSE)
     {
         AddNpcFriendship(ENTITY_ZACK, 5);

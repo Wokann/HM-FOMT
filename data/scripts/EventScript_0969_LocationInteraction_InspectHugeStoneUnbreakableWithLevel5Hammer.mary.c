@@ -6,7 +6,7 @@
 
 void EventScript_0969_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer);
+    CloseTalkWindow();
 }

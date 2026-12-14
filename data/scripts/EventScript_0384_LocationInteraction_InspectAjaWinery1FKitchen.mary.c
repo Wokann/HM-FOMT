@@ -6,7 +6,7 @@
 
 void EventScript_0384_LocationInteraction_InspectAjaWinery1FKitchen(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery1FKitchen);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWinery1FKitchen);
+    CloseTalkWindow();
 }

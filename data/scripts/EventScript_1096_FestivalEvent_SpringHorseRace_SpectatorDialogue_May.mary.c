@@ -13,19 +13,19 @@ void EventScript_1096_FestivalEvent_SpringHorseRace_SpectatorDialogue_May(void)
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MAY);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_ThereAreSoManyPrettyHorses);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_ThereAreSoManyPrettyHorses);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_MAY);
-        TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_HorseIsGoingToRunToo);
+        ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_HorseIsGoingToRunToo);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MAY) == FALSE)
     {
         AddNpcFriendship(ENTITY_MAY, 5);

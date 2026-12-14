@@ -11,11 +11,11 @@ void EventScript_1232_FestivalEvent_HarvestFestival_PreCookingDialogue_Doug(void
         MarkNpcSpokenTo(ENTITY_DOUG);
     }
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Doug);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Doug);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOUG) == FALSE)
     {
         AddNpcFriendship(ENTITY_DOUG, 5);

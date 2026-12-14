@@ -12,12 +12,12 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        TalkOpen();
+        OpenTalkWindow();
         VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAsksToSeeRequestedItem);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAsksToSeeRequestedItem);
+        CloseTalkWindow();
         return;
     }
     else
@@ -167,188 +167,188 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
         {
             case THOMAS_RANDOM_ITEM_DELIVERY_UNRELATED_ITEM:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsUnrelatedItem);
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsUnrelatedItem);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
                 {
                     case THOMAS_RANDOM_ITEM_REQUEST_DIAMOND:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsDiamondRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsDiamondRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_BRACELET:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBraceletRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBraceletRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_GREEN_PEPPER:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsGreenPepperRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsGreenPepperRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_GOLDEN_EGG:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsGoldenEggRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsGoldenEggRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBlackGrassRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBlackGrassRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_WHITE_GRASS:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsWhiteGrassRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsWhiteGrassRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_TRUFFLE:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsTruffleRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsTruffleRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_MOON_STONE:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsMoonStoneRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsMoonStoneRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_AEPFE_APPLE:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsAEPFEAppleRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsAEPFEAppleRequest);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_RICE_CAKE:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsRiceCakeRequest);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsRiceCakeRequest);
                         break;
                 }
-                TalkClose();
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_EXACT_MATCH:
                 UsePlayerHeldItem();
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-                TalkOpen();
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAcceptsItemAndPreparesToShowNeighboringMayor);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAcceptsItemAndPreparesToShowNeighboringMayor);
+                CloseTalkWindow();
                 SetPlayerHeldArticle(ITEM_ARTICLE_GOLDEN_LUMBER);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasExplainsGoldenLumberRewardAndWarning);
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasExplainsGoldenLumberRewardAndWarning);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasThanksPlayerAgain);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasThanksPlayerAgain);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 AddNpcFriendship(ENTITY_THOMAS, 30);
                 if (X(GetEntityX(ENTITY_THOMAS)) != X(340))
                 {
                     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
-                    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
+                    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
                     MoveEntityXTo(ENTITY_THOMAS, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                     WaitForEntityMovement(ENTITY_THOMAS);
-                    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+                    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
                 }
                 SetEntityFacing(ENTITY_THOMAS, FACING_UP);
-                SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
+                SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
                 MoveEntityYTo(ENTITY_THOMAS, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_THOMAS);
-                SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
-                HideEntity(ENTITY_THOMAS);
+                SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+                MoveEntityOffMap(ENTITY_THOMAS);
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_COMPLETED);
                 RefreshAllNpcSchedules();
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_PINK_DIAMOND:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsPinkDiamond);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsPinkDiamond);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_OTHER_JEWELRY:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOtherJewelry);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOtherJewelry);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_NON_GOLDEN_EGG:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOrdinaryEgg);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOrdinaryEgg);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_EGG_DISH:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsEggDish);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsEggDish);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_WRONG_GRASS:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsWrongGrass);
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsWrongGrass);
                 switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
                 {
                     case THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBlackGrassRequestAfterWrongGrass);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsBlackGrassRequestAfterWrongGrass);
                         break;
                     case THOMAS_RANDOM_ITEM_REQUEST_WHITE_GRASS:
-                        TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsWhiteGrassRequestAfterWrongGrass);
+                        ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRepeatsWhiteGrassRequestAfterWrongGrass);
                         break;
                 }
-                TalkClose();
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_TRUFFLE_RICE:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsTruffleRice);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsTruffleRice);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_MUSHROOM:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsMushroomForTruffle);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsMushroomForTruffle);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_REGULAR_APPLE:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsRegularAppleForAEPFEApple);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsRegularAppleForAEPFEApple);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_OTHER_SPECIAL_APPLE:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsSUGDWOrHMSGBAppleForAEPFEApple);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsSUGDWOrHMSGBAppleForAEPFEApple);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_COOKED_APPLE:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsCookedAppleForAEPFEApple);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsCookedAppleForAEPFEApple);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
             case THOMAS_RANDOM_ITEM_DELIVERY_ROASTED_RICE_CAKE:
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsRoastedRiceCake);
-                TalkClose();
+                ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsRoastedRiceCake);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 break;
         }

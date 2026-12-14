@@ -11,7 +11,7 @@ void EventScript_0362_LocationTransition_EnterHarvestSpritesHutWithAccessGuard(v
     {
         var_0 = FALSE;
         var_1 = VarGet(VAR_HOUR);
-        if (GetEntityMap(ENTITY_STAID) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_NAPPY) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_BOLD) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_CHEF) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_AQUA) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_HOGGY) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_TIMID) != MAP_HARVEST_SPRITES_HUT)
+        if (GetEntityMapId(ENTITY_STAID) != MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_NAPPY) != MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_BOLD) != MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_CHEF) != MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_AQUA) != MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_HOGGY) != MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_TIMID) != MAP_HARVEST_SPRITES_HUT)
         {
             var_0 = FALSE;
         }
@@ -24,7 +24,7 @@ void EventScript_0362_LocationTransition_EnterHarvestSpritesHutWithAccessGuard(v
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_HARVEST_SPRITES_HUT, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
@@ -32,9 +32,9 @@ void EventScript_0362_LocationTransition_EnterHarvestSpritesHutWithAccessGuard(v
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterHarvestSpritesHutWithAccessGuard_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterHarvestSpritesHutWithAccessGuard_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

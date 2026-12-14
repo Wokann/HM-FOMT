@@ -27,7 +27,7 @@ void EventScript_0105_LocationTransition_EnterZackHouseWithEventDispatch(void)
             }
             else
             {
-                if (GetEntityMap(ENTITY_ZACK) == MAP_ZACK_HOUSE)
+                if (GetEntityMapId(ENTITY_ZACK) == MAP_ZACK_HOUSE)
                 {
                     if (GetNpcFriendship(ENTITY_ZACK) <= 100)
                     {
@@ -58,21 +58,21 @@ void EventScript_0105_LocationTransition_EnterZackHouseWithEventDispatch(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_ZACK_HOUSE, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-            if (VarGet(VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && (var_3 >= 10 && var_3 < 15) && (var_2 >= DAY_10 && var_2 <= DAY_17) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_POPURI) == TRUE && HasMetNpc(ENTITY_ZACK) == TRUE && HasMetNpc(ENTITY_WON) == TRUE && GetEntityMap(ENTITY_ZACK) == MAP_ZACK_HOUSE && GetEntityMap(ENTITY_WON) == MAP_ZACK_HOUSE)
+            if (VarGet(VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && (var_3 >= 10 && var_3 < 15) && (var_2 >= DAY_10 && var_2 <= DAY_17) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_POPURI) == TRUE && HasMetNpc(ENTITY_ZACK) == TRUE && HasMetNpc(ENTITY_WON) == TRUE && GetEntityMapId(ENTITY_ZACK) == MAP_ZACK_HOUSE && GetEntityMapId(ENTITY_WON) == MAP_ZACK_HOUSE)
             {
                 VarSet(VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                CallScript(EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift);
+                JumpToScript(EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift);
             }
             else
             {
-                if (VarGet(VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_4 == DAY_OF_WEEK_SUNDAY || var_4 == DAY_OF_WEEK_TUESDAY) && var_5 == WEATHER_SUNNY && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_KAREN) == TRUE && HasMetNpc(ENTITY_ZACK) == TRUE && HasMetNpc(ENTITY_WON) == TRUE && GetEntityMap(ENTITY_ZACK) == MAP_ZACK_HOUSE && GetEntityMap(ENTITY_WON) == MAP_ZACK_HOUSE)
+                if (VarGet(VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_4 == DAY_OF_WEEK_SUNDAY || var_4 == DAY_OF_WEEK_TUESDAY) && var_5 == WEATHER_SUNNY && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_KAREN) == TRUE && HasMetNpc(ENTITY_ZACK) == TRUE && HasMetNpc(ENTITY_WON) == TRUE && GetEntityMapId(ENTITY_ZACK) == MAP_ZACK_HOUSE && GetEntityMapId(ENTITY_WON) == MAP_ZACK_HOUSE)
                 {
                     VarSet(VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                    CallScript(EventScript_0764_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse);
+                    JumpToScript(EventScript_0764_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse);
                 }
                 else
                 {
@@ -81,7 +81,7 @@ void EventScript_0105_LocationTransition_EnterZackHouseWithEventDispatch(void)
                         if (VarGet(VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && HasMetNpc(ENTITY_ZACK) == TRUE)
                         {
                             VarSet(VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                            CallScript(EventScript_0806_NPCEvent_Zack_GivesFishingRod);
+                            JumpToScript(EventScript_0806_NPCEvent_Zack_GivesFishingRod);
                         }
                     }
                 }
@@ -90,9 +90,9 @@ void EventScript_0105_LocationTransition_EnterZackHouseWithEventDispatch(void)
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterZackHouseWithEventDispatch_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterZackHouseWithEventDispatch_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

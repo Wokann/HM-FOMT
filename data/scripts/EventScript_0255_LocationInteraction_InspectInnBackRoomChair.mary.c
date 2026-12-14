@@ -6,7 +6,7 @@
 
 void EventScript_0255_LocationInteraction_InspectInnBackRoomChair(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomChair);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInnBackRoomChair);
+    CloseTalkWindow();
 }

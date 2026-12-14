@@ -6,7 +6,7 @@
 
 void EventScript_0103_LocationInteraction_InspectBoat(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBoat);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBoat);
+    CloseTalkWindow();
 }

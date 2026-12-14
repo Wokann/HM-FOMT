@@ -11,12 +11,12 @@ void EventScript_1072_FestivalEvent_NewYearsDayFestivalDialogue_Stu(void)
         MarkNpcSpokenTo(ENTITY_STU);
     }
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
     SetTalkNameplateCharacter(ENTITY_STU);
-    TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Stu);
+    ShowTalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Stu);
     ClearTalkPortrait();
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_STU) == FALSE)
     {
         AddNpcFriendship(ENTITY_STU, 5);

@@ -6,8 +6,8 @@
 
 void EventScript_0461_LocationInteraction_InspectBarnStoredFodderAmount(void)
 {
-    TalkOpen();
-    SetTextVariableNumberFieldWidth(TEXT_VARIABLE_1, VarGet(VAR_BARN_STORED_FODDER), 3);
-    TalkMessageInstant(gText_LocationInteraction_InspectBarnStoredFodderAmount);
-    TalkClose();
+    OpenTalkWindow();
+    SetTextVariableToFixedWidthNumber(TEXT_VARIABLE_1, VarGet(VAR_BARN_STORED_FODDER), 3);
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBarnStoredFodderAmount);
+    CloseTalkWindow();
 }

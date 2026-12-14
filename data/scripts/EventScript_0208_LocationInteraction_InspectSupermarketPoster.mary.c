@@ -6,7 +6,7 @@
 
 void EventScript_0208_LocationInteraction_InspectSupermarketPoster(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectSupermarketPoster);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectSupermarketPoster);
+    CloseTalkWindow();
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0554_LocationInteraction_InspectYodelRanchHouse1FKitchen(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectYodelRanchHouse1FKitchen);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectYodelRanchHouse1FKitchen);
+    CloseTalkWindow();
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0002_FarmEvent_Livestock_SicknessRecoveryNotice(void)
 {
-    TalkOpen();
-    TalkMessage(gText_FarmEvent_Livestock_SicknessRecoveryNotice);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FarmEvent_Livestock_SicknessRecoveryNotice);
+    CloseTalkWindow();
 }

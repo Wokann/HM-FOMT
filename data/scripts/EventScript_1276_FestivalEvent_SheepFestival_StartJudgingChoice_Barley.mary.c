@@ -13,22 +13,22 @@ void EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley(void
         MarkNpcSpokenTo(ENTITY_BARLEY);
     }
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BARLEY);
-    TalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_ItsTimeForTheJudgingTo);
-    TalkClose();
-    TalkOpen();
-    var_1 = TalkChoice2(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_ImReady, gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_WaitAMinute);
+    ShowTalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_ItsTimeForTheJudgingTo);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_1 = Show2TalkChoices(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_ImReady, gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_WaitAMinute);
     switch (var_1)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_BARLEY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_LetsStartThen);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_LetsStartThen);
+            CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
             {
@@ -42,20 +42,20 @@ void EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley(void
             }
             if (VarGet(VAR_SHEEP_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
             {
-                CallScript(EventScript_1289_FestivalEvent_SheepFestival_PlayerVictory);
+                JumpToScript(EventScript_1289_FestivalEvent_SheepFestival_PlayerVictory);
             }
             else
             {
-                CallScript(EventScript_1277_FestivalEvent_SheepFestival_ClosingAnnouncement);
+                JumpToScript(EventScript_1277_FestivalEvent_SheepFestival_ClosingAnnouncement);
             }
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_BARLEY);
-            TalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_JustLetMeKnowWhenYoure);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_JustLetMeKnowWhenYoure);
+            CloseTalkWindow();
             if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
             {
                 AddNpcFriendship(ENTITY_BARLEY, 5);

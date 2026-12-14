@@ -9,11 +9,11 @@ void EventScript_0778_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_Follo
     if (VarGet(VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
         SetTalkNameplateCharacter(ENTITY_CARTER);
-        TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_Followup_CarterKeepsWantedItemSecret);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_Followup_CarterKeepsWantedItemSecret);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_CARTER);
         SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
     }

@@ -6,7 +6,7 @@
 
 void EventScript_0145_LocationInteraction_InspectZackHouseBarrel(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectZackHouseBarrel);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectZackHouseBarrel);
+    CloseTalkWindow();
 }

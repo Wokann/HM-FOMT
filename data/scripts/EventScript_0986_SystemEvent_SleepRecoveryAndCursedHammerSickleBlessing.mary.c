@@ -55,14 +55,14 @@ void EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing(voi
             PlacePlayerAtFarmhouseBed();
             break;
     }
-    PlaySong(AUDIO_START, AUDIO_SFX_TIME_PASSES);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_TIME_PASSES);
     PreparePlayerForScriptedAnimation();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (var_0)
     {
-        TalkOpen();
-        TalkMessage(gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_Overslept);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_Overslept);
+        CloseTalkWindow();
     }
     if (IsToolCursed(ITEM_TOOL_HAMMER_CURSED) && GetPlayerHeldToolId() == ITEM_TOOL_HAMMER_CURSED)
     {
@@ -71,11 +71,11 @@ void EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing(voi
             ClearPlayerHeldTool();
             SetPlayerHeldTool(ITEM_TOOL_HAMMER_BLESSED, 1);
             ShowPlayerHoldingTool(ITEM_TOOL_HAMMER_BLESSED);
-            PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
             WaitFrames(50);
-            TalkOpen();
-            TalkMessage(gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_HammerCurseLifted);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_HammerCurseLifted);
+            CloseTalkWindow();
         }
     }
     if (IsToolCursed(ITEM_TOOL_SICKLE_CURSED) && GetPlayerHeldToolId() == ITEM_TOOL_SICKLE_CURSED)
@@ -85,11 +85,11 @@ void EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing(voi
             ClearPlayerHeldTool();
             SetPlayerHeldTool(ITEM_TOOL_SICKLE_BLESSED, 1);
             ShowPlayerHoldingTool(ITEM_TOOL_SICKLE_BLESSED);
-            PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
             WaitFrames(50);
-            TalkOpen();
-            TalkMessage(gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_SickleCurseLifted);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_SickleCurseLifted);
+            CloseTalkWindow();
         }
     }
     EatRandomMeal();

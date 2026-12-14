@@ -16,7 +16,7 @@ void EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch(void)
         var_4 = VarGet(VAR_DAY_OF_WEEK);
         var_5 = VarGet(VAR_WEATHER_TODAY);
         var_6 = VarGet(VAR_YEAR);
-        if (GetEntityMap(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
+        if (GetEntityMapId(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
         {
             if (GetNpcFriendship(ENTITY_GOTZ) <= 100)
             {
@@ -45,28 +45,28 @@ void EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_GOTZ_HOUSE, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-            if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 3 && var_5 == WEATHER_SUNNY && var_1 == SEASON_SUMMER && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(ENTITY_GOTZ) < 100 && HasMetNpc(ENTITY_GOTZ) == TRUE && GetEntityMap(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
+            if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 3 && var_5 == WEATHER_SUNNY && var_1 == SEASON_SUMMER && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(ENTITY_GOTZ) < 100 && HasMetNpc(ENTITY_GOTZ) == TRUE && GetEntityMapId(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
             {
                 VarSet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                CallScript(EventScript_0799_NPCEvent_Gotz_LosesMotivation);
+                JumpToScript(EventScript_0799_NPCEvent_Gotz_LosesMotivation);
             }
             else
             {
-                if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GOTZ_WORK_SUSPENDED) == TRUE && VarGet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 != SEASON_SUMMER && var_5 == WEATHER_SUNNY && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(ENTITY_GOTZ) >= 150 && GetEntityMap(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
+                if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GOTZ_WORK_SUSPENDED) == TRUE && VarGet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 != SEASON_SUMMER && var_5 == WEATHER_SUNNY && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(ENTITY_GOTZ) >= 150 && GetEntityMapId(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
                 {
                     VarSet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                    CallScript(EventScript_0800_NPCEvent_Gotz_RegainsMotivation);
+                    JumpToScript(EventScript_0800_NPCEvent_Gotz_RegainsMotivation);
                 }
                 else
                 {
-                    if (VarGet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_SUNDAY && (var_3 >= 10 && var_3 < 13) && GetNpcFriendship(ENTITY_GOTZ) >= 200 && HasMetNpc(ENTITY_GOTZ) == TRUE && HasMetNpc(ENTITY_HARRIS) == TRUE && GetEntityMap(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && GetEntityMap(ENTITY_HARRIS) == MAP_GOTZ_HOUSE)
+                    if (VarGet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_SUNDAY && (var_3 >= 10 && var_3 < 13) && GetNpcFriendship(ENTITY_GOTZ) >= 200 && HasMetNpc(ENTITY_GOTZ) == TRUE && HasMetNpc(ENTITY_HARRIS) == TRUE && GetEntityMapId(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && GetEntityMapId(ENTITY_HARRIS) == MAP_GOTZ_HOUSE)
                     {
                         VarSet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                        CallScript(EventScript_0801_NPCEvent_GotzAndHarris_PatrolDiscussion);
+                        JumpToScript(EventScript_0801_NPCEvent_GotzAndHarris_PatrolDiscussion);
                     }
                 }
             }
@@ -74,9 +74,9 @@ void EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch(void)
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterGotzHouseWithEventDispatch_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterGotzHouseWithEventDispatch_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

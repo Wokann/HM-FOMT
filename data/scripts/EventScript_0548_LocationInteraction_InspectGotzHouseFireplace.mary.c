@@ -6,7 +6,7 @@
 
 void EventScript_0548_LocationInteraction_InspectGotzHouseFireplace(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectGotzHouseFireplace);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectGotzHouseFireplace);
+    CloseTalkWindow();
 }

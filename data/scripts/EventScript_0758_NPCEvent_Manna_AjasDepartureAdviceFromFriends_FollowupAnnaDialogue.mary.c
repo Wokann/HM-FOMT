@@ -13,20 +13,20 @@ void EventScript_0758_NPCEvent_Manna_AjasDepartureAdviceFromFriends_FollowupAnna
     if (VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_ANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         if (WasNpcSpokenToJustNow(ENTITY_ANNA) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ANNA);
-            TalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Anna_Followup_AnnaUnderstandsAjasDifficultAge);
+            ShowTalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Anna_Followup_AnnaUnderstandsAjasDifficultAge);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
             SetTalkNameplateCharacter(ENTITY_ANNA);
-            TalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Anna_Followup_AnnaUnderstandsMannasLongingAsAMother);
+            ShowTalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Anna_Followup_AnnaUnderstandsMannasLongingAsAMother);
         }
-        TalkClose();
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_ANNA);
         SetEntityFacing(ENTITY_ANNA, FACING_LEFT);
     }

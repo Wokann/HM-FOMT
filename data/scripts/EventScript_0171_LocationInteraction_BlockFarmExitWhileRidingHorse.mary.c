@@ -10,12 +10,12 @@ void EventScript_0171_LocationInteraction_BlockFarmExitWhileRidingHorse(void)
     {
         if (IsPlayerRidingHorse() == TRUE)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_BlockFarmExitWhileRidingHorse);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_BlockFarmExitWhileRidingHorse);
+            CloseTalkWindow();
             return;
         }
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_BARN, X(184), Y(272));
         SetEntityPosition(ENTITY_PLAYER, X(184), Y(272), FACING_UP);

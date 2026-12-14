@@ -24,36 +24,36 @@ void EventScript_0984_FarmEvent_Livestock_NewBirthAndNaming(void)
     }
     if (var_2 != FALSE)
     {
-        TalkOpen();
-        TalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_BirthExpectedSoon);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_BirthExpectedSoon);
+        CloseTalkWindow();
         for (var_0 = 0; var_0 < GetIncubatorCapacity(); ++var_0)
         {
             if (IsEggReadyToHatch(var_0))
             {
-                var_1 = AttemptEggHatch(var_0);
+                var_1 = TryHatchEgg(var_0);
                 ChangeMap(MAP_CHICKEN_COOP, X(59), Y(153));
                 var_3 = GetEntityX(ENTITY_ANIMAL_CHICKEN_SLOT_1 + var_1);
                 var_4 = GetEntityY(ENTITY_ANIMAL_CHICKEN_SLOT_1 + var_1);
-                HideEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + var_1);
+                MoveEntityOffMap(ENTITY_ANIMAL_CHICKEN_SLOT_1 + var_1);
                 SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(var_3), Y(var_4), FACING_RIGHT);
-                SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_CHICK_IDLE);
+                SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_CHICK_IDLE);
                 SetEntityPosition(ENTITY_PLAYER, X(var_3 + 17), Y(var_4), FACING_LEFT);
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 }
                 else
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                 }
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                TalkOpen();
-                TalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewChick);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewChick);
+                CloseTalkWindow();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 OpenNameEntry(NAME_ENTRY_CHICKEN, var_1);
-                HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+                MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
                 SetEntityPosition(ENTITY_ANIMAL_CHICKEN_SLOT_1 + var_1, X(var_3), Y(var_4), FACING_RIGHT);
             }
         }
@@ -61,42 +61,42 @@ void EventScript_0984_FarmEvent_Livestock_NewBirthAndNaming(void)
         {
             if (IsBarnAnimalReadyToGiveBirth(var_0))
             {
-                var_1 = AttemptBarnAnimalBirth(var_0);
+                var_1 = TryDeliverBarnAnimal(var_0);
                 var_3 = GetEntityX(ENTITY_BARN_ANIMAL_SLOT_1 + var_1);
                 var_4 = GetEntityY(ENTITY_BARN_ANIMAL_SLOT_1 + var_1);
                 ChangeMap(MAP_BARN, X(var_3 + 26), Y(var_4));
                 SetEntityPosition(ENTITY_PLAYER, X(var_3 + 26), Y(var_4), FACING_LEFT);
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 }
                 else
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                 }
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 if (IsCowAtBarnSlot(var_1))
                 {
-                    TalkOpen();
-                    TalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewCalf);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewCalf);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     OpenNameEntry(NAME_ENTRY_COW, var_1);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewLamb);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PromptNameNewLamb);
+                    CloseTalkWindow();
                     OpenNameEntry(NAME_ENTRY_SHEEP, var_1);
                 }
             }
         }
         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
-        TalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PlayerWelcomesNewAnimal);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FarmEvent_Livestock_NewBirthAndNaming_PlayerWelcomesNewAnimal);
+        CloseTalkWindow();
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
-    CallScript(EventScript_0985_FarmEvent_Livestock_DeathConsequences);
+    JumpToScript(EventScript_0985_FarmEvent_Livestock_DeathConsequences);
 }

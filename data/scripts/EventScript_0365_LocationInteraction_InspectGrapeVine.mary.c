@@ -6,7 +6,7 @@
 
 void EventScript_0365_LocationInteraction_InspectGrapeVine(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectGrapeVine);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectGrapeVine);
+    CloseTalkWindow();
 }

@@ -7,11 +7,11 @@
 void EventScript_0734_RivalMarriageEvent_MaryAndGray_06_BookSuccessAndHealthConcern_FollowupMaryDialogue(void)
 {
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
     SetTalkNameplateCharacter(ENTITY_MARY);
-    TalkMessage(gText_RivalMarriageEvent_MaryAndGray_06_BookSuccessAndHealthConcern_FollowupMaryDialogue_MaryReflectsOnGraysConcern);
-    TalkClose();
+    ShowTalkMessage(gText_RivalMarriageEvent_MaryAndGray_06_BookSuccessAndHealthConcern_FollowupMaryDialogue_MaryReflectsOnGraysConcern);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
     return;

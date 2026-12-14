@@ -11,20 +11,20 @@ void EventScript_1318_FestivalEvent_NewYearSunrise_Opening(void)
     if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
     {
         SetEntityPosition(ENTITY_CLIFF, X(161), Y(402), FACING_UP);
-        SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
+        SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
     }
     SetEntityPosition(ENTITY_DOUG, X(273), Y(268), FACING_UP);
-    SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
     SetEntityPosition(ENTITY_ANNA, X(298), Y(388), FACING_UP);
-    SetEntityAnim(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
+    SetEntityAnimation(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
     SetEntityPosition(ENTITY_BASIL, X(258), Y(410), FACING_UP);
-    SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
+    SetEntityAnimation(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
     SetEntityPosition(ENTITY_MARY, X(282), Y(428), FACING_UP);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     SetEntityPosition(ENTITY_SAIBARA, X(191), Y(303), FACING_UP);
-    SetEntityAnim(ENTITY_SAIBARA, ANIMATION_SAIBARA_IDLE);
+    SetEntityAnimation(ENTITY_SAIBARA, ANIMATION_SAIBARA_IDLE);
     SetEntityPosition(ENTITY_GRAY, X(281), Y(319), FACING_UP);
-    SetEntityAnim(ENTITY_GRAY, ANIMATION_GRAY_IDLE);
+    SetEntityAnimation(ENTITY_GRAY, ANIMATION_GRAY_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_CLIFF, EventScript_1320_FestivalEvent_NewYearSunrise_FestivalDialogue_Cliff);

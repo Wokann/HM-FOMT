@@ -6,8 +6,8 @@
 
 void EventScript_0221_LocationInteraction_InspectChickenFeedStockpile(void)
 {
-    TalkOpen();
-    SetTextVariableNumberFieldWidth(TEXT_VARIABLE_1, VarGet(VAR_COOP_STORED_CHICKEN_FEED), 3);
-    TalkMessageInstant(gText_LocationInteraction_InspectChickenFeedStockpile_StockAmount);
-    TalkClose();
+    OpenTalkWindow();
+    SetTextVariableToFixedWidthNumber(TEXT_VARIABLE_1, VarGet(VAR_COOP_STORED_CHICKEN_FEED), 3);
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectChickenFeedStockpile_StockAmount);
+    CloseTalkWindow();
 }

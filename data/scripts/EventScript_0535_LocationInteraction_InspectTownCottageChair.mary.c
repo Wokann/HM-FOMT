@@ -6,11 +6,11 @@
 
 void EventScript_0535_LocationInteraction_InspectTownCottageChair(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
-    TalkMessage(gText_LocationInteraction_InspectTownCottageChair);
+    ShowTalkMessage(gText_LocationInteraction_InspectTownCottageChair);
 #elif defined(REGION_US) || defined(REGION_EU)
-    TalkMessageInstant(gText_LocationInteraction_InspectTownCottageChair);
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectTownCottageChair);
 #endif
-    TalkClose();
+    CloseTalkWindow();
 }

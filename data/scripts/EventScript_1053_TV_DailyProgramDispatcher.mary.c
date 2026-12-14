@@ -14,19 +14,19 @@ void EventScript_1053_TV_DailyProgramDispatcher(void)
             switch (VarGet(VAR_DAY))
             {
                 case DAY_01:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
                 case DAY_02:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
                 case DAY_03:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
                 case DAY_04:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
                 case DAY_05:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
                 case DAY_06:
                 case DAY_07:
@@ -96,16 +96,16 @@ void EventScript_1053_TV_DailyProgramDispatcher(void)
                     var_0 = ShowTelevisionMessage(gText_TV_DailyProgramDispatcher_ProgramUnavailable);
                     break;
                 case DAY_29:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
                 case DAY_30:
-                    CallScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
+                    JumpToScript(EventScript_1050_TV_HarvestGoddessMathQuiz);
                     break;
             }
             break;
     }
     EndTelevisionProgram();
-    TalkClose();
+    CloseTalkWindow();
     switch (var_0)
     {
         case TELEVISION_INPUT_UP_WEATHER:
@@ -113,7 +113,7 @@ void EventScript_1053_TV_DailyProgramDispatcher(void)
         case TELEVISION_INPUT_RIGHT_NEWS:
         case TELEVISION_INPUT_LEFT_VARIETY:
             VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_0);
-            CallScript(EventScript_0540_TV_EntertainmentChannel);
+            JumpToScript(EventScript_0540_TV_EntertainmentChannel);
             break;
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:

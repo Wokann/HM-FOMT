@@ -6,7 +6,7 @@
 
 void EventScript_0363_LocationInteraction_InspectTownAndFarmBuildingBarrel(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectTownAndFarmBuildingBarrel);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectTownAndFarmBuildingBarrel);
+    CloseTalkWindow();
 }

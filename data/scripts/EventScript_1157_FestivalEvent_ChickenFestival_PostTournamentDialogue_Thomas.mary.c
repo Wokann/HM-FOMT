@@ -16,29 +16,29 @@ void EventScript_1157_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thoma
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasFunYouShouldHave);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasFunYouShouldHave);
     }
     else
     {
         if (VarGet(VAR_CHICKEN_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasAGreatMatchBring);
+            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasAGreatMatchBring);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasAGreatBout);
+            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thomas_ThatWasAGreatBout);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

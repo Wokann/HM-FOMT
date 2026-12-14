@@ -13,22 +13,22 @@ void EventScript_0905_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupKaiDial
     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
     {
         SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_KAI_WEDDING);
         SetTalkNameplateCharacter(ENTITY_KAI);
-        TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupKaiDialogue_KaiApologizesForPrivateWeddingAndInvitesCelebration);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupKaiDialogue_KaiApologizesForPrivateWeddingAndInvitesCelebration);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_KAI, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_KAI);
     }
     else
     {
         SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_KAI_WEDDING);
         SetTalkNameplateCharacter(ENTITY_KAI);
-        TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupKaiDialogue_KaiRepeatPostWeddingConversationAboutPopuriAndRick);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupKaiDialogue_KaiRepeatPostWeddingConversationAboutPopuriAndRick);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_KAI, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_KAI);
     }

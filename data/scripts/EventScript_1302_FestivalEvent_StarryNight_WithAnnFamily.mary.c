@@ -12,59 +12,59 @@ void EventScript_1302_FestivalEvent_StarryNight_WithAnnFamily(void)
     CreateEventIcon(EVENT_ICON_SLOT_1, X(120), Y(240), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_GRAPE_JUICE));
     SetEntityPosition(ENTITY_PLAYER, X(184), Y(320), FACING_UP);
     SetEntityPosition(ENTITY_ANN, X(96), Y(272), FACING_UP);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityPosition(ENTITY_DOUG, X(96), Y(224), FACING_DOWN);
-    SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(272), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
     SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
     SetEntityFacing(ENTITY_DOUG, FACING_RIGHT);
     WaitFrames(10);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_ThanksForComingWeWereJust);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_ThanksForComingWeWereJust);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_DOUG);
     SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_YouCanComeOverAnyTime);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_YouCanComeOverAnyTime);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
     ShowTalkHeartIndicator(ENTITY_ANN);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_DadIfYouKeepTalkingLike);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_DadIfYouKeepTalkingLike);
+    CloseTalkWindow();
     AddMarriageCandidateLove(ENTITY_ANN, 2000);
     AddNpcFriendship(ENTITY_ANN, 30);
     AddNpcFriendship(ENTITY_DOUG, 30);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_SpendingStarryNightFestivalWithAnns);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_SpendingStarryNightFestivalWithAnns);
+    CloseTalkWindow();
     RemoveEventIcon(EVENT_ICON_SLOT_0);
     RemoveEventIcon(EVENT_ICON_SLOT_1);
     VarSet(VAR_STARRY_NIGHT_ANN_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_NONE);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

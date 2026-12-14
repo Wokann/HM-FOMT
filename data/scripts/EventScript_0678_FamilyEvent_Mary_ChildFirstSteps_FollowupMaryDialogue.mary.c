@@ -7,12 +7,12 @@
 void EventScript_0678_FamilyEvent_Mary_ChildFirstSteps_FollowupMaryDialogue(void)
 {
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     ShowTalkHeartIndicator(ENTITY_MARY);
-    TalkMessage(gText_FamilyEvent_Mary_ChildFirstSteps_FollowupMaryDialogue_MaryPlansToTellFamily);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Mary_ChildFirstSteps_FollowupMaryDialogue_MaryPlansToTellFamily);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, FACING_LEFT);
 }

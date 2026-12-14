@@ -7,24 +7,24 @@
 void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2;
-    SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
+    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
     var_2 = GetEntityFacing(ENTITY_STU);
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_30)
     {
-        switch (GetEntityMap(ENTITY_STU))
+        switch (GetEntityMapId(ENTITY_STU))
         {
             case MAP_FARM:
-                CallScript(EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu);
+                JumpToScript(EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu);
                 break;
         }
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_STU);
     if (HasMetNpc(ENTITY_STU) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_STU);
     }
     else
@@ -354,9 +354,9 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_STU))
             {
                 SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart1);
+                ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart1);
                 SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart2);
+                ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart2);
             }
             else
             {
@@ -364,51 +364,51 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedGiftResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
 #endif
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NeutralGiftResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_LikedOrNeutralGiftResponse);
 #endif
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_STU_ANGRY);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -493,7 +493,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                 var_1 = var_1 + var_1 / 4;
             }
             AddNpcFriendship(ENTITY_STU, var_1);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -508,13 +508,13 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
             else
             {
-                switch (GetEntityMap(ENTITY_STU))
+                switch (GetEntityMapId(ENTITY_STU))
                 {
                     case MAP_ELLEN_HOUSE:
                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
@@ -525,15 +525,15 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                    TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship0To100FirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship0To100FirstConversation);
 #elif defined(REGION_DE)
-                                    TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting);
+                                    ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting);
 #endif
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship0To100RepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship0To100RepeatConversation);
                                 }
                             }
                             else
@@ -543,12 +543,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship101To200FirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship101To200FirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship101To200RepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship101To200RepeatConversation);
                                     }
                                 }
                                 else
@@ -556,12 +556,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendshipAbove200FirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendshipAbove200FirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendshipAbove200RepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendshipAbove200RepeatConversation);
                                     }
                                 }
                             }
@@ -577,12 +577,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonSunnyNonMondayOrWednesdayFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonSunnyNonMondayOrWednesdayFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                                            TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonSunnyNonMondayOrWednesdayRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonSunnyNonMondayOrWednesdayRepeatConversation);
                                         }
                                     }
                                     else
@@ -590,12 +590,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                                            TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonNonSunnyNonMondayOrWednesdayFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonNonSunnyNonMondayOrWednesdayFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                                            TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonNonSunnyNonMondayOrWednesdayRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonNonSunnyNonMondayOrWednesdayRepeatConversation);
                                         }
                                     }
                                 }
@@ -604,12 +604,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayRepeatConversation);
                                     }
                                 }
                             }
@@ -619,15 +619,15 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                    TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightFirstConversation);
 #elif defined(REGION_DE)
-                                    TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting);
+                                    ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Shared_EllenHouseMorningOrOutsideGreeting);
 #endif
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseEveningOrNightRepeatConversation);
                                 }
                             }
                         }
@@ -636,12 +636,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                            TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-                            TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownRepeatConversation);
+                            ShowTalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownRepeatConversation);
                         }
                         break;
                 }
@@ -649,6 +649,6 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_STU, var_2);
 }

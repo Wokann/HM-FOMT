@@ -4,5 +4,5 @@
 
 void EventScript_0980_SystemEvent_AdvanceToNextDay(void)
 {
-    CallScript(EventScript_0982_SystemEvent_ResetDailyWorldState);
+    JumpToScript(EventScript_0982_SystemEvent_ResetDailyWorldState);
 }

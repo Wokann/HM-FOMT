@@ -11,7 +11,7 @@ void EventScript_1139_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Pop
         MarkNpcSpokenTo(ENTITY_POPURI);
     }
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == TRUE)
     {
         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_NOT_WON)
@@ -22,7 +22,7 @@ void EventScript_1139_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Pop
             {
                 ShowTalkHeartIndicator(ENTITY_POPURI);
             }
-            TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Popuri_YouAlmostMadeItDidntYou);
+            ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Popuri_YouAlmostMadeItDidntYou);
         }
         else
         {
@@ -32,7 +32,7 @@ void EventScript_1139_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Pop
             {
                 ShowTalkHeartIndicator(ENTITY_POPURI);
             }
-            TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Popuri_PopuriPraisesPerformance);
+            ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Popuri_PopuriPraisesPerformance);
         }
     }
     else
@@ -43,9 +43,9 @@ void EventScript_1139_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Pop
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Popuri_TheDogsWereAllSoCute);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Popuri_TheDogsWereAllSoCute);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)
     {
         AddNpcFriendship(ENTITY_POPURI, 5);

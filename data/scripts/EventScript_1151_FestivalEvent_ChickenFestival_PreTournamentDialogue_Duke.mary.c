@@ -13,19 +13,19 @@ void EventScript_1151_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke(v
     SetEntityFacing(ENTITY_DUKE, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DUKE);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_HiTherePlayerItsAnElimination);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_HiTherePlayerItsAnElimination);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
         SetTalkNameplateCharacter(ENTITY_DUKE);
-        TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_GoodLuck);
+        ShowTalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_GoodLuck);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DUKE) == FALSE)
     {
         AddNpcFriendship(ENTITY_DUKE, 5);

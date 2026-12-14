@@ -6,7 +6,7 @@
 
 void EventScript_0396_LocationInteraction_InspectAjaWinery2FMountainPainting(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery2FMountainPainting);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWinery2FMountainPainting);
+    CloseTalkWindow();
 }

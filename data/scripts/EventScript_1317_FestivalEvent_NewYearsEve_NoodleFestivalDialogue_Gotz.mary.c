@@ -11,12 +11,12 @@ void EventScript_1317_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Gotz(void
         MarkNpcSpokenTo(ENTITY_GOTZ);
     }
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
     SetTalkNameplateCharacter(ENTITY_GOTZ);
-    TalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Gotz);
+    ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Gotz);
     ClearTalkPortrait();
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_GOTZ) == FALSE)
     {
         AddNpcFriendship(ENTITY_GOTZ, 5);

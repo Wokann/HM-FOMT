@@ -7,11 +7,11 @@
 void EventScript_0916_RivalEvent_AnnAndCliff_04_OrangeHeart_WineryProposalAdvice_FollowupCliffDialogue(void)
 {
     SetEntityFacing(ENTITY_CLIFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
     SetTalkNameplateCharacter(ENTITY_CLIFF);
-    TalkMessage(gText_RivalEvent_AnnAndCliff_04_OrangeHeart_WineryProposalAdvice_FollowupCliffDialogue_CliffThinksAboutAnn);
-    TalkClose();
+    ShowTalkMessage(gText_RivalEvent_AnnAndCliff_04_OrangeHeart_WineryProposalAdvice_FollowupCliffDialogue_CliffThinksAboutAnn);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_CLIFF, FACING_DOWN);
     MarkNpcSpokenTo(ENTITY_CLIFF);
 }

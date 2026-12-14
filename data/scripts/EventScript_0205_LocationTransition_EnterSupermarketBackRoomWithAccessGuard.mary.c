@@ -18,14 +18,14 @@ void EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
         {
             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (GetEntityMap(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
+                if (GetEntityMapId(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
                 {
                     var_0 = TRUE;
                 }
             }
             else
             {
-                if (GetEntityMap(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
+                if (GetEntityMapId(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
                 {
                     if (GetNpcFriendship(ENTITY_SASHA) <= 100)
                     {
@@ -43,7 +43,7 @@ void EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             OpenDoor(DOOR_SUPERMARKET_BACK_ROOM);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_SUPERMARKET_BACK_ROOM, X(92), Y(320));
@@ -52,9 +52,9 @@ void EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterSupermarketBackRoomWithAccessGuard_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterSupermarketBackRoomWithAccessGuard_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

@@ -13,27 +13,27 @@ void EventScript_1167_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri(void)
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
         SetTalkNameplateCharacter(ENTITY_POPURI);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri_NoPlayerEntryComment);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri_NoPlayerEntryComment);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
         SetTalkNameplateCharacter(ENTITY_POPURI);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri_EncouragesPlayerEntry);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri_EncouragesPlayerEntry);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)
     {
         AddNpcFriendship(ENTITY_POPURI, 5);

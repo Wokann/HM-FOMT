@@ -44,22 +44,22 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
     }
     if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_STU);
         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-        TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_TodayIsThePumpkinFestivalYou);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_TodayIsThePumpkinFestivalYou);
+        CloseTalkWindow();
         VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         if (IsPlayerHoldingNothing())
         {
             SetTalkNameplateCharacter(ENTITY_STU);
             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-            TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_HurryUpAndGiveMeSome);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_HurryUpAndGiveMeSome);
+            CloseTalkWindow();
             VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         }
         else
@@ -69,23 +69,23 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
                 AddNpcFriendship(ENTITY_STU, 20);
                 SetTalkNameplateCharacter(ENTITY_STU);
                 SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-                TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_StuThanksPlayerAndLeaves);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_StuThanksPlayerAndLeaves);
+                CloseTalkWindow();
                 UsePlayerHeldItem();
                 if (X(GetEntityX(ENTITY_STU)) != X(340))
                 {
                     SetEntityFacing(ENTITY_STU, FACING_RIGHT);
-                    SetEntityAnim(ENTITY_STU, ANIMATION_STU_WALK);
+                    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_WALK);
                     MoveEntityXTo(ENTITY_STU, X(340), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                     WaitForEntityMovement(ENTITY_STU);
-                    SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
+                    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
                 }
                 SetEntityFacing(ENTITY_STU, FACING_UP);
-                SetEntityAnim(ENTITY_STU, ANIMATION_STU_WALK);
+                SetEntityAnimation(ENTITY_STU, ANIMATION_STU_WALK);
                 MoveEntityYTo(ENTITY_STU, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                 WaitForEntityMovement(ENTITY_STU);
-                SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
-                HideEntity(ENTITY_STU);
+                SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
+                MoveEntityOffMap(ENTITY_STU);
                 VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 RefreshAllNpcSchedules();
             }
@@ -93,8 +93,8 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
             {
                 SetTalkNameplateCharacter(ENTITY_STU);
                 SetTalkPortrait(TALK_PORTRAIT_STU_ANGRY);
-                TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_YouCantFoolMeThisIsnt);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_YouCantFoolMeThisIsnt);
+                CloseTalkWindow();
                 VarSet(VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
             }
         }

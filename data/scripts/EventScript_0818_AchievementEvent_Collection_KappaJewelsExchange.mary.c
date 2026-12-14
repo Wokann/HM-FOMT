@@ -17,7 +17,7 @@ void EventScript_0818_AchievementEvent_Collection_KappaJewelsExchange(void)
     {
         SetEntityPosition(ENTITY_KAPPA, X(GetEntityX(ENTITY_PLAYER) + 16), Y(GetEntityY(ENTITY_PLAYER)), FACING_DOWN);
     }
-    SetEntityAnim(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
+    SetEntityAnimation(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
     if (X(GetEntityX(ENTITY_PLAYER)) > X(160))
     {
@@ -31,20 +31,20 @@ void EventScript_0818_AchievementEvent_Collection_KappaJewelsExchange(void)
         WaitFrames(10);
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
-    TalkMessage(gText_AchievementEvent_Collection_KappaJewelsExchange_KappaExchangesJewelsForKappaGem);
-    TalkClose();
+    ShowTalkMessage(gText_AchievementEvent_Collection_KappaJewelsExchange_KappaExchangesJewelsForKappaGem);
+    CloseTalkWindow();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
-    HideEntity(ENTITY_KAPPA);
+    MoveEntityOffMap(ENTITY_KAPPA);
     UsePlayerHeldItem();
     RemoveAllOwnedArticles(ITEM_ARTICLE_KAPPA_JEWEL);
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
     ShowPlayerHoldingTool(ITEM_TOOL_GEM_KAPPA);
     WaitFrames(50);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     if (GetPlayerHeldToolStackCount() == mary_negated_int(ITEM_TOOL_STACK_NOT_PRESENT))
     {
         SetPlayerHeldTool(ITEM_TOOL_GEM_KAPPA, 1);

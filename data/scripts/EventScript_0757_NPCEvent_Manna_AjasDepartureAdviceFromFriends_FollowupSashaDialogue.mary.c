@@ -13,20 +13,20 @@ void EventScript_0757_NPCEvent_Manna_AjasDepartureAdviceFromFriends_FollowupSash
     if (VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
             SetTalkNameplateCharacter(ENTITY_SASHA);
-            TalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Sasha_Followup_AjaLeftAfterArgumentWithDuke);
+            ShowTalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Sasha_Followup_AjaLeftAfterArgumentWithDuke);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
             SetTalkNameplateCharacter(ENTITY_SASHA);
-            TalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Sasha_Followup_SashaPlansToCallAja);
+            ShowTalkMessage(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Sasha_Followup_SashaPlansToCallAja);
         }
-        TalkClose();
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_SASHA);
         SetEntityFacing(ENTITY_SASHA, FACING_DOWN);
     }

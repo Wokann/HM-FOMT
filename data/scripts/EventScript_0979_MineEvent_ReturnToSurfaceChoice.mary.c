@@ -7,13 +7,13 @@
 void EventScript_0979_MineEvent_ReturnToSurfaceChoice(void)
 {
     int var_0;
-    TalkOpen();
-    var_0 = TalkPromptChoice2(gText_MineEvent_ReturnToSurfaceChoice_ChoiceReturnToSurface, gText_MineEvent_ReturnToSurfaceChoice_Yes, gText_MineEvent_ReturnToSurfaceChoice_No);
-    TalkClose();
+    OpenTalkWindow();
+    var_0 = ShowTalkPromptWith2Choices(gText_MineEvent_ReturnToSurfaceChoice_ChoiceReturnToSurface, gText_MineEvent_ReturnToSurfaceChoice_Yes, gText_MineEvent_ReturnToSurfaceChoice_No);
+    CloseTalkWindow();
     switch (var_0)
     {
         case PROMPT_CHOICE_OPTION_1:
-            CallScript(EventScript_0977_LocationTransition_ReturnToMothersHillWithRivalEventDispatch);
+            JumpToScript(EventScript_0977_LocationTransition_ReturnToMothersHillWithRivalEventDispatch);
             break;
         case PROMPT_CHOICE_OPTION_2:
             break;

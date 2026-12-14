@@ -11,12 +11,12 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
     {
         if (IsPlayerRidingHorse() == TRUE)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationTransition_EnterFarmhouseSecondExtensionWithDailyEventDispatch);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationTransition_EnterFarmhouseSecondExtensionWithDailyEventDispatch);
+            CloseTalkWindow();
             return;
         }
-        if (IsFireplaceLitAtLocation(MAP_FARMHOUSE))
+        if (IsFireplaceLitOnMap(MAP_FARMHOUSE))
         {
             switch (VarGet(VAR_SEASON))
             {
@@ -35,7 +35,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
             }
         }
         VarSet(VAR_ENTERED_FARMHOUSE_TODAY, TRUE);
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_FARMHOUSE, X(304), Y(208));
         SetEntityPosition(ENTITY_PLAYER, X(304), Y(208), FACING_UP);
@@ -49,7 +49,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                 if (var_2 >= 12 && var_2 < 18)
                 {
                     VarSet(VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                    CallScript(EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration);
+                    JumpToScript(EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration);
                 }
             }
         }
@@ -62,7 +62,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                     if (var_2 >= 12 && var_2 < 18)
                     {
                         VarSet(VAR_STARRY_NIGHT_FARMHOUSE_SPOUSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                        CallScript(EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild);
+                        JumpToScript(EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild);
                     }
                 }
             }
@@ -73,21 +73,21 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                     if (VarGet(VAR_CHILD_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_CHILD_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                     {
                         VarSet(VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                        CallScript(EventScript_0609_FamilyEvent_Popuri_BabyBirthday);
+                        JumpToScript(EventScript_0609_FamilyEvent_Popuri_BabyBirthday);
                     }
                     else
                     {
                         if (IsCharacterBirthdayToday(ENTITY_POPURI) == TRUE && (VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                         {
                             VarSet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                            CallScript(EventScript_0624_FamilyEvent_Popuri_SpouseBirthdayDinner);
+                            JumpToScript(EventScript_0624_FamilyEvent_Popuri_SpouseBirthdayDinner);
                         }
                         else
                         {
                             if (VarGet(VAR_PLAYER_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_PLAYER_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                             {
                                 VarSet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                CallScript(EventScript_0639_FamilyEvent_Popuri_PlayerBirthdayDinner);
+                                JumpToScript(EventScript_0639_FamilyEvent_Popuri_PlayerBirthdayDinner);
                             }
                             else
                             {
@@ -112,21 +112,21 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                         if (VarGet(VAR_CHILD_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_CHILD_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                         {
                             VarSet(VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                            CallScript(EventScript_0612_FamilyEvent_Ann_BabyBirthday);
+                            JumpToScript(EventScript_0612_FamilyEvent_Ann_BabyBirthday);
                         }
                         else
                         {
                             if (IsCharacterBirthdayToday(ENTITY_ANN) == TRUE && (VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                             {
                                 VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                CallScript(EventScript_0627_FamilyEvent_Ann_SpouseBirthdayDinner);
+                                JumpToScript(EventScript_0627_FamilyEvent_Ann_SpouseBirthdayDinner);
                             }
                             else
                             {
                                 if (VarGet(VAR_PLAYER_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_PLAYER_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                 {
                                     VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                    CallScript(EventScript_0642_FamilyEvent_Ann_PlayerBirthdayDinner);
+                                    JumpToScript(EventScript_0642_FamilyEvent_Ann_PlayerBirthdayDinner);
                                 }
                                 else
                                 {
@@ -151,21 +151,21 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                             if (VarGet(VAR_CHILD_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_CHILD_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                             {
                                 VarSet(VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                CallScript(EventScript_0615_FamilyEvent_Elli_BabyBirthday);
+                                JumpToScript(EventScript_0615_FamilyEvent_Elli_BabyBirthday);
                             }
                             else
                             {
                                 if (IsCharacterBirthdayToday(ENTITY_ELLI) == TRUE && (VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                 {
                                     VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                    CallScript(EventScript_0630_FamilyEvent_Elli_SpouseBirthdayDinner);
+                                    JumpToScript(EventScript_0630_FamilyEvent_Elli_SpouseBirthdayDinner);
                                 }
                                 else
                                 {
                                     if (VarGet(VAR_PLAYER_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_PLAYER_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                     {
                                         VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                        CallScript(EventScript_0645_FamilyEvent_Elli_PlayerBirthdayDinner);
+                                        JumpToScript(EventScript_0645_FamilyEvent_Elli_PlayerBirthdayDinner);
                                     }
                                     else
                                     {
@@ -190,21 +190,21 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                                 if (VarGet(VAR_CHILD_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_CHILD_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                 {
                                     VarSet(VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                    CallScript(EventScript_0618_FamilyEvent_Karen_BabyBirthday);
+                                    JumpToScript(EventScript_0618_FamilyEvent_Karen_BabyBirthday);
                                 }
                                 else
                                 {
                                     if (IsCharacterBirthdayToday(ENTITY_KAREN) == TRUE && (VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                     {
                                         VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                        CallScript(EventScript_0633_FamilyEvent_Karen_SpouseBirthdayDinner);
+                                        JumpToScript(EventScript_0633_FamilyEvent_Karen_SpouseBirthdayDinner);
                                     }
                                     else
                                     {
                                         if (VarGet(VAR_PLAYER_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_PLAYER_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                         {
                                             VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                            CallScript(EventScript_0648_FamilyEvent_Karen_PlayerBirthdayDinner);
+                                            JumpToScript(EventScript_0648_FamilyEvent_Karen_PlayerBirthdayDinner);
                                         }
                                         else
                                         {
@@ -229,20 +229,20 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                                     if (VarGet(VAR_CHILD_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_CHILD_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                     {
                                         VarSet(VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                        CallScript(EventScript_0621_FamilyEvent_Mary_BabyBirthday);
+                                        JumpToScript(EventScript_0621_FamilyEvent_Mary_BabyBirthday);
                                     }
                                     else
                                     {
                                         if (IsCharacterBirthdayToday(ENTITY_MARY) == TRUE && (VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                         {
                                             VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                            CallScript(EventScript_0636_FamilyEvent_Mary_SpouseBirthdayDinner);
+                                            JumpToScript(EventScript_0636_FamilyEvent_Mary_SpouseBirthdayDinner);
                                         }
                                     }
                                     if (VarGet(VAR_PLAYER_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_PLAYER_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                     {
                                         VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                        CallScript(EventScript_0651_FamilyEvent_Mary_PlayerBirthdayDinner);
+                                        JumpToScript(EventScript_0651_FamilyEvent_Mary_PlayerBirthdayDinner);
                                     }
                                     else
                                     {
@@ -265,20 +265,20 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                                         if (VarGet(VAR_CHILD_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_CHILD_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                         {
                                             VarSet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                            CallScript(EventScript_0853_FamilyEvent_HarvestGoddess_ChildBirthday);
+                                            JumpToScript(EventScript_0853_FamilyEvent_HarvestGoddess_ChildBirthday);
                                         }
                                         else
                                         {
                                             if (IsCharacterBirthdayToday(ENTITY_HARVEST_GODDESS) == TRUE && (VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                             {
                                                 VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                                CallScript(EventScript_0856_FamilyEvent_HarvestGoddess_Evening);
+                                                JumpToScript(EventScript_0856_FamilyEvent_HarvestGoddess_Evening);
                                             }
                                         }
                                         if (VarGet(VAR_PLAYER_BIRTHDAY_SEASON) == var_0 && VarGet(VAR_PLAYER_BIRTHDAY_DAY) == var_1 && (VarGet(VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                         {
                                             VarSet(VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                            CallScript(EventScript_0859_FamilyEvent_HarvestGoddess_PlayerBirthday);
+                                            JumpToScript(EventScript_0859_FamilyEvent_HarvestGoddess_PlayerBirthday);
                                         }
                                         else
                                         {

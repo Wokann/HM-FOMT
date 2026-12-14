@@ -11,42 +11,42 @@ void EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery(void)
     SetEntityPosition(ENTITY_PLAYER, X(448), Y(100), FACING_UP);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_ELLI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IN_BED);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IN_BED_AWAKE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IN_BED_AWAKE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_FamilyEvent_Elli_SpouseCollapseRecovery_ElliBlamesPoorHealthManagement);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+    ShowTalkMessage(gText_FamilyEvent_Elli_SpouseCollapseRecovery_ElliBlamesPoorHealthManagement);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
     WaitFrames(60);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_FamilyEvent_Elli_SpouseCollapseRecovery_ElliPlansToRestForDay);
-    TalkClose();
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_SETTLE_IN_BED);
+    ShowTalkMessage(gText_FamilyEvent_Elli_SpouseCollapseRecovery_ElliPlansToRestForDay);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_ELLI);
     AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));

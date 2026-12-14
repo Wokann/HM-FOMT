@@ -12,69 +12,69 @@ void EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter(void)
     SetEntityPosition(ENTITY_PLAYER, X(228), Y(120), FACING_DOWN);
     if (IsPlayerHoldingNothing())
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_CARTER, X(228), Y(145), FACING_UP);
-    SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+    SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     SetTalkNameplateCharacter(ENTITY_CARTER);
-    TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_WereHavingTheMusicFestivalTomorrow);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_FestivalEvent_MusicFestival_Invitation_Carter_IdLoveTo, gText_FestivalEvent_MusicFestival_Invitation_Carter_ChoiceDeclineBecauseBusy);
+    ShowTalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_WereHavingTheMusicFestivalTomorrow);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_FestivalEvent_MusicFestival_Invitation_Carter_IdLoveTo, gText_FestivalEvent_MusicFestival_Invitation_Carter_ChoiceDeclineBecauseBusy);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
             SetTalkNameplateCharacter(ENTITY_CARTER);
-            TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_InThatCaseYouCanPlay);
+            ShowTalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_InThatCaseYouCanPlay);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
             SetTalkNameplateCharacter(ENTITY_CARTER);
-            TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_DontBeLateTomorrow);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_DontBeLateTomorrow);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_WALK);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             MoveEntityXTo(ENTITY_CARTER, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_CARTER);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
             SetEntityFacing(ENTITY_CARTER, FACING_UP);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_WALK);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
             MoveEntityYTo(ENTITY_CARTER, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_CARTER);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
-            HideEntity(ENTITY_CARTER);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+            MoveEntityOffMap(ENTITY_CARTER);
             MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, TRUE);
             VarSet(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
             SetTalkNameplateCharacter(ENTITY_CARTER);
-            TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_YoullBeAbleToHearKarens);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_YoullBeAbleToHearKarens);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_WALK);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             MoveEntityXTo(ENTITY_CARTER, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_CARTER);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
             SetEntityFacing(ENTITY_CARTER, FACING_UP);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_WALK);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
             MoveEntityYTo(ENTITY_CARTER, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_CARTER);
-            SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
-            HideEntity(ENTITY_CARTER);
+            SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+            MoveEntityOffMap(ENTITY_CARTER);
             MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, FALSE);
             VarSet(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);

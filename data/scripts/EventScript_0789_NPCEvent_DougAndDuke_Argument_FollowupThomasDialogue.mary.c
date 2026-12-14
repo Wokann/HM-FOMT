@@ -7,19 +7,19 @@
 void EventScript_0789_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue(void)
 {
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
         if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-            TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_FirstTalk_ThomasRelievedMealCanResume);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_FirstTalk_ThomasRelievedMealCanResume);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-            TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_RepeatTalk_ThomasThanksPlayer);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_RepeatTalk_ThomasThanksPlayer);
         }
     }
     else
@@ -27,15 +27,15 @@ void EventScript_0789_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue(void)
         if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-            TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_FirstTalk_ThomasWondersWhatCausedFight);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_FirstTalk_ThomasWondersWhatCausedFight);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-            TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_RepeatTalk_ThomasSaysFightRuinedMeal);
+            ShowTalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_RepeatTalk_ThomasSaysFightRuinedMeal);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_THOMAS);
     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
     return;

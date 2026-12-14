@@ -30,15 +30,15 @@ void EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             OpenDoor(DOOR_CHURCH_BACK);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
             }
             MoveEntityXTo(ENTITY_PLAYER, X(308), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
@@ -46,11 +46,11 @@ void EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard(void)
             WaitForEntityMovement(ENTITY_PLAYER);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             }
             else
             {
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_BEHIND_CHURCH, X(252), Y(368));
@@ -59,9 +59,9 @@ void EventScript_0136_LocationTransition_EnterBehindChurchWithAccessGuard(void)
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterBehindChurchWithAccessGuard_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterBehindChurchWithAccessGuard_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

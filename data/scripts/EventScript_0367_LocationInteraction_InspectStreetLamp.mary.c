@@ -6,7 +6,7 @@
 
 void EventScript_0367_LocationInteraction_InspectStreetLamp(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectStreetLamp);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectStreetLamp);
+    CloseTalkWindow();
 }

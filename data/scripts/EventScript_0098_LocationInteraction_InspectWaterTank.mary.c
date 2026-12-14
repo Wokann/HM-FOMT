@@ -12,8 +12,8 @@ void EventScript_0098_LocationInteraction_InspectWaterTank(void)
     }
     if (VarGet(VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED) == TRUE)
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectWaterTank_Label);
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectWaterTank_Label);
     }
     else
     {
@@ -22,22 +22,22 @@ void EventScript_0098_LocationInteraction_InspectWaterTank(void)
             if (IsPlayerHoldingNothing() == TRUE)
             {
                 SetPlayerHeldArticle(ITEM_ARTICLE_JEWEL_OF_TRUTH);
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_InspectWaterTank_JewelOfTruthFound);
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_InspectWaterTank_JewelOfTruthFound);
                 VarSet(VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED, TRUE);
                 VarSet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT, VarGet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT) + 1);
             }
             else
             {
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_InspectWaterTank_JewelOfTruthFoundButHandsFull);
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_InspectWaterTank_JewelOfTruthFoundButHandsFull);
             }
         }
         else
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectWaterTank_Label);
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectWaterTank_Label);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
 }

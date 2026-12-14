@@ -9,38 +9,38 @@ void EventScript_0737_FarmEvent_FarmIntroduction_ShippingTutorial(void)
     int var_0;
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_THOMAS, X(228), Y(145), FACING_UP);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsBasicControls);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsBasicControls);
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasOffersDetailedTutorial);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ChoiceOpenDetailedTutorial, gText_FarmEvent_FarmIntroduction_ShippingTutorial_ChoiceSkipDetailedTutorial);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasOffersDetailedTutorial);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ChoiceOpenDetailedTutorial, gText_FarmEvent_FarmIntroduction_ShippingTutorial_ChoiceSkipDetailedTutorial);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasOpensTutorialTopicMenu);
-            TalkClose();
+            ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasOpensTutorialTopicMenu);
+            CloseTalkWindow();
             do
             {
-                TalkOpen();
-                var_0 = TalkChoice4(gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuCrops, gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuAnimals, gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuUsefulTips, gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuQuit);
-                TalkClose();
+                OpenTalkWindow();
+                var_0 = Show4TalkChoices(gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuCrops, gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuAnimals, gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuUsefulTips, gText_FarmEvent_FarmIntroduction_ShippingTutorial_MenuQuit);
+                CloseTalkWindow();
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
@@ -61,107 +61,107 @@ void EventScript_0737_FarmEvent_FarmIntroduction_ShippingTutorial(void)
                 }
             }
             while (var_0 != CHOICE_OPTION_4);
-            TalkOpen();
+            OpenTalkWindow();
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
             SetTalkNameplateCharacter(ENTITY_THOMAS);
-            TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsTutorialCanBeReviewedLater);
+            ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsTutorialCanBeReviewedLater);
             break;
     }
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasAdvisesEarningMoney);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasAdvisesEarningMoney);
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasSuggestsExploringNearbyFarms);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasSuggestsExploringNearbyFarms);
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsPedometerGift);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsPedometerGift);
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasDeparts);
-    TalkClose();
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasDeparts);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
     MoveEntityXTo(ENTITY_THOMAS, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_THOMAS);
     SetEntityFacing(ENTITY_THOMAS, FACING_UP);
     MoveEntityYTo(ENTITY_THOMAS, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_THOMAS);
-    HideEntity(ENTITY_THOMAS);
+    MoveEntityOffMap(ENTITY_THOMAS);
     SetEntityPosition(ENTITY_ZACK, X(319), Y(0), FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
     MoveEntityYTo(ENTITY_ZACK, Y(145), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
     MoveEntityXTo(ENTITY_ZACK, X(228), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_UP);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackIntroducesShippingService);
-    TalkClose();
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackIntroducesShippingService);
+    CloseTalkWindow();
     PanCameraTo(X(228), Y(201), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
     MoveEntityYTo(ENTITY_ZACK, Y(171), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
     MoveEntityXTo(ENTITY_ZACK, X(257), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(171), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitForCameraMovement();
     WaitFrames(30);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackExplainsShippingBinAndPickupTime);
-    TalkClose();
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackExplainsShippingBinAndPickupTime);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackExplainsFestivalDayClosures);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackExplainsFestivalDayClosures);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackPausesAfterJoke);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackPausesAfterJoke);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackPointsOutBarnAndCoopShippingBins);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackPointsOutBarnAndCoopShippingBins);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackListsShippableProducts);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackListsShippableProducts);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackWarnsAgainstOverwork);
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackWarnsAgainstOverwork);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    TalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackRepeatsFivePmPickupAndDeparts);
-    TalkClose();
+    ShowTalkMessage(gText_FarmEvent_FarmIntroduction_ShippingTutorial_ZackRepeatsFivePmPickupAndDeparts);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ZACK, FACING_UP);
     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
     MoveEntityYTo(ENTITY_ZACK, Y(145), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
@@ -170,7 +170,7 @@ void EventScript_0737_FarmEvent_FarmIntroduction_ShippingTutorial(void)
     SetEntityFacing(ENTITY_ZACK, FACING_UP);
     MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
-    HideEntity(ENTITY_ZACK);
+    MoveEntityOffMap(ENTITY_ZACK);
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     PanCameraTo(X(228), Y(171), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
     WaitForCameraMovement();

@@ -21,17 +21,17 @@ void EventScript_0322_CollectibleEvent_Library2FBookshelfJewelOfTruth(void)
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
                     SetPlayerHeldArticle(ITEM_ARTICLE_JEWEL_OF_TRUTH);
-                    TalkOpen();
-                    TalkMessage(gText_CollectibleEvent_Library2FBookshelfJewelOfTruth_JewelFound);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_CollectibleEvent_Library2FBookshelfJewelOfTruth_JewelFound);
+                    CloseTalkWindow();
                     VarSet(VAR_JEWEL_OF_TRUTH_FROM_BOOKSHELF_COLLECTED, TRUE);
                     VarSet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT, VarGet(VAR_JEWELS_OF_TRUTH_FOUND_COUNT) + 1);
                 }
                 else
                 {
-                    TalkOpen();
-                    TalkMessage(gText_CollectibleEvent_Library2FBookshelfJewelOfTruth_InventoryFull);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_CollectibleEvent_Library2FBookshelfJewelOfTruth_InventoryFull);
+                    CloseTalkWindow();
                 }
             }
             else
@@ -44,8 +44,8 @@ void EventScript_0322_CollectibleEvent_Library2FBookshelfJewelOfTruth(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_CollectibleEvent_Library2FBookshelfJewelOfTruth_AfterCollection);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_CollectibleEvent_Library2FBookshelfJewelOfTruth_AfterCollection);
+        CloseTalkWindow();
     }
 }

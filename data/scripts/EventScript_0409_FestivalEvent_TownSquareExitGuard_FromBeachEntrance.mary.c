@@ -19,11 +19,11 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
         {
             if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalCompetitionNotStartedExitWarning);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalCompetitionNotStartedExitWarning);
+                CloseTalkWindow();
                 var_7 = 0;
             }
             else
@@ -44,9 +44,9 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                 ClearEntityEventScript(ENTITY_RICK);
                 ClearEntityEventScript(ENTITY_LILLIA);
                 DisableScriptedNpcControl();
-                TalkOpen();
-                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalDepartureMealPlanning);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalDepartureMealPlanning);
+                CloseTalkWindow();
                 PlacePlayerAtFarmhouseBed();
                 SetGameTime(12, 0);
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -57,11 +57,11 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
         {
             if (VarGet(VAR_COOKING_FESTIVAL_COMPLETED) == FESTIVAL_PHASE_INITIAL)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalJudgingNotStartedExitWarning);
-                TalkClose();
+                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalJudgingNotStartedExitWarning);
+                CloseTalkWindow();
                 var_7 = 0;
             }
             else
@@ -84,9 +84,9 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                         ClearEntityEventScript(ENTITY_ANNA);
                         ClearEntityEventScript(ENTITY_MANNA);
                         DisableScriptedNpcControl();
-                        TalkOpen();
-                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
-                        TalkClose();
+                        OpenTalkWindow();
+                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
+                        CloseTalkWindow();
                         PlacePlayerAtFarmhouseBed();
                         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         return;
@@ -112,22 +112,22 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                 {
                     if (VarGet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                     {
-                        TalkOpen();
+                        OpenTalkWindow();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                         SetTalkNameplateCharacter(ENTITY_THOMAS);
-                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
-                        TalkClose();
+                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
+                        CloseTalkWindow();
                         var_7 = 0;
                     }
                     else
                     {
                         if (VarGet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                         {
-                            TalkOpen();
+                            OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                             SetTalkNameplateCharacter(ENTITY_THOMAS);
-                            TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
-                            TalkClose();
+                            ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
+                            CloseTalkWindow();
                             var_7 = 0;
                         }
                         else
@@ -136,19 +136,19 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                             {
                                 if (!(var_2 == 18 && var_3 == 1))
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning);
-                                    TalkClose();
+                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning);
+                                    CloseTalkWindow();
                                     var_7 = 0;
                                 }
                                 else
                                 {
                                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                    TalkOpen();
-                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
-                                    TalkClose();
+                                    OpenTalkWindow();
+                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
+                                    CloseTalkWindow();
                                     DisableScriptedNpcControl();
                                     VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                     ClearContestAnimal(ANIMAL_KIND_HORSE);
@@ -169,7 +169,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                     ClearEntityEventScript(ENTITY_ANN);
                                     ClearEntityEventScript(ENTITY_ZACK);
                                     PlacePlayerAtFarmhouseBed();
-                                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     return;
                                 }
@@ -180,19 +180,19 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                 {
                                     if (!(var_2 == 18 && var_3 == 1))
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                                         SetTalkNameplateCharacter(ENTITY_RICK);
-                                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_ChickenFestivalStillInProgressExitWarning);
-                                        TalkClose();
+                                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_ChickenFestivalStillInProgressExitWarning);
+                                        CloseTalkWindow();
                                         var_7 = 0;
                                     }
                                     else
                                     {
                                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                        TalkOpen();
-                                        TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
-                                        TalkClose();
+                                        OpenTalkWindow();
+                                        ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
+                                        CloseTalkWindow();
                                         DisableScriptedNpcControl();
                                         VarSet(VAR_CHICKEN_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                         ClearContestAnimal(ANIMAL_KIND_CHICKEN);
@@ -205,7 +205,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                         ClearEntityEventScript(ENTITY_POPURI);
                                         ClearEntityEventScript(ENTITY_DOUG);
                                         PlacePlayerAtFarmhouseBed();
-                                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                         return;
                                     }
@@ -216,19 +216,19 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                     {
                                         if (!(var_2 == 18 && var_3 == 1))
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                                             SetTalkNameplateCharacter(ENTITY_BARLEY);
-                                            TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CowFestivalStillInProgressExitWarning);
-                                            TalkClose();
+                                            ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CowFestivalStillInProgressExitWarning);
+                                            CloseTalkWindow();
                                             var_7 = 0;
                                         }
                                         else
                                         {
                                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            TalkOpen();
-                                            TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
-                                            TalkClose();
+                                            OpenTalkWindow();
+                                            ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
+                                            CloseTalkWindow();
                                             DisableScriptedNpcControl();
                                             VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_ADVANCED);
                                             ClearContestAnimal(ANIMAL_KIND_COW);
@@ -244,14 +244,14 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                             ClearEntityEventScript(ENTITY_DOCTOR);
                                             ClearEntityEventScript(ENTITY_ELLI);
                                             ClearEntityEventScript(ENTITY_CARTER);
-                                            HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
-                                            HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
-                                            HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
+                                            MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
+                                            MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
+                                            MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                             ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
                                             ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
                                             ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                             PlacePlayerAtFarmhouseBed();
-                                            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             return;
                                         }
@@ -262,19 +262,19 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                         {
                                             if (!(var_2 == 18 && var_3 == 1))
                                             {
-                                                TalkOpen();
+                                                OpenTalkWindow();
                                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                                                 SetTalkNameplateCharacter(ENTITY_THOMAS);
-                                                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning);
-                                                TalkClose();
+                                                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning);
+                                                CloseTalkWindow();
                                                 var_7 = 0;
                                             }
                                             else
                                             {
                                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                TalkOpen();
-                                                TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
-                                                TalkClose();
+                                                OpenTalkWindow();
+                                                ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
+                                                CloseTalkWindow();
                                                 DisableScriptedNpcControl();
                                                 VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                                 ClearContestAnimal(ANIMAL_KIND_HORSE);
@@ -295,7 +295,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                                 ClearEntityEventScript(ENTITY_HARRIS);
                                                 ClearEntityEventScript(ENTITY_DUKE);
                                                 PlacePlayerAtFarmhouseBed();
-                                                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                 return;
                                             }
@@ -306,19 +306,19 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                             {
                                                 if (!(var_2 == 18 && var_3 == 1))
                                                 {
-                                                    TalkOpen();
+                                                    OpenTalkWindow();
                                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_BARLEY);
-                                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_SheepFestivalStillInProgressExitWarning);
-                                                    TalkClose();
+                                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_SheepFestivalStillInProgressExitWarning);
+                                                    CloseTalkWindow();
                                                     var_7 = 0;
                                                 }
                                                 else
                                                 {
                                                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                                    TalkOpen();
-                                                    TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
-                                                    TalkClose();
+                                                    OpenTalkWindow();
+                                                    ShowTalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival);
+                                                    CloseTalkWindow();
                                                     DisableScriptedNpcControl();
                                                     VarSet(VAR_SHEEP_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                                     ClearContestAnimal(ANIMAL_KIND_SHEEP);
@@ -333,14 +333,14 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                                     ClearEntityEventScript(ENTITY_GOTZ);
                                                     ClearEntityEventScript(ENTITY_GRAY);
                                                     ClearEntityEventScript(ENTITY_JEFF);
-                                                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
-                                                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
-                                                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
+                                                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
+                                                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
+                                                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                                     ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1);
                                                     ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2);
                                                     ClearEntityEventScript(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3);
                                                     PlacePlayerAtFarmhouseBed();
-                                                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                                     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                                     return;
                                                 }
@@ -380,12 +380,12 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             {
                 if (var_2 >= 6 && var_2 < 10)
                 {
-                    CallScript(EventScript_0692_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance);
+                    JumpToScript(EventScript_0692_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance);
                 }
                 if (var_2 >= 10 && var_2 < 18)
                 {
                     VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                    CallScript(EventScript_1131_FestivalEvent_FrisbeeTournament_Opening);
+                    JumpToScript(EventScript_1131_FestivalEvent_FrisbeeTournament_Opening);
                 }
             }
             else
@@ -395,57 +395,57 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                     if (var_2 >= 18 && var_2 < 21)
                     {
                         VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                        CallScript(EventScript_1191_FestivalEvent_FireworksFestival_Opening);
+                        JumpToScript(EventScript_1191_FestivalEvent_FireworksFestival_Opening);
                     }
                 }
                 else
                 {
-                    if (VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 18) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetEntityMap(ENTITY_POPURI) != MAP_MINERAL_BEACH && GetEntityMap(ENTITY_KAI) != MAP_MINERAL_BEACH && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && IsPlayerHoldingNothing() == TRUE)
+                    if (VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 18) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetEntityMapId(ENTITY_POPURI) != MAP_MINERAL_BEACH && GetEntityMapId(ENTITY_KAI) != MAP_MINERAL_BEACH && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && IsPlayerHoldingNothing() == TRUE)
                     {
                         VarSet(VAR_ELLI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                        CallScript(EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu);
+                        JumpToScript(EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu);
                     }
                     else
                     {
-                        if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_PURPLE_MIN && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityMap(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityMap(ENTITY_KAI) == MAP_MINERAL_BEACH && HasMetNpc(ENTITY_POPURI) == TRUE && HasMetNpc(ENTITY_KAI) == TRUE)
+                        if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_PURPLE_MIN && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityMapId(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityMapId(ENTITY_KAI) == MAP_MINERAL_BEACH && HasMetNpc(ENTITY_POPURI) == TRUE && HasMetNpc(ENTITY_KAI) == TRUE)
                         {
                             VarSet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                            CallScript(EventScript_0886_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia);
+                            JumpToScript(EventScript_0886_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia);
                         }
                         else
                         {
-                            if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && (var_4 == DAY_OF_WEEK_TUESDAY || var_4 == DAY_OF_WEEK_THURSDAY || var_4 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 19) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                            if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && (var_4 == DAY_OF_WEEK_TUESDAY || var_4 == DAY_OF_WEEK_THURSDAY || var_4 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 19) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                             {
                                 VarSet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                CallScript(EventScript_0889_RivalEvent_PopuriAndKai_02_BlueHeart_RicksConfrontation);
+                                JumpToScript(EventScript_0889_RivalEvent_PopuriAndKai_02_BlueHeart_RicksConfrontation);
                             }
                             else
                             {
-                                if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 2 && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityMap(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityMap(ENTITY_KAI) == MAP_MINERAL_BEACH)
+                                if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 2 && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityMapId(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityMapId(ENTITY_KAI) == MAP_MINERAL_BEACH)
                                 {
                                     VarSet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                    CallScript(EventScript_0891_RivalEvent_PopuriAndKai_03_GreenHeart_FamilyDepartureConflict);
+                                    JumpToScript(EventScript_0891_RivalEvent_PopuriAndKai_03_GreenHeart_FamilyDepartureConflict);
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 4 && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 19 && var_2 < 22) && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                                    if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 4 && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 19 && var_2 < 22) && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                                     {
                                         VarSet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                        CallScript(EventScript_0953_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession);
+                                        JumpToScript(EventScript_0953_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession);
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) != EVENT_LIFECYCLE_COMPLETED && var_0 == SEASON_SUMMER && var_4 != DAY_OF_WEEK_SUNDAY && (var_2 >= 13 && var_2 < 17) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                                        if (VarGet(VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) != EVENT_LIFECYCLE_COMPLETED && var_0 == SEASON_SUMMER && var_4 != DAY_OF_WEEK_SUNDAY && (var_2 >= 13 && var_2 < 17) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                                         {
                                             VarSet(VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                            CallScript(EventScript_0703_NPCEvent_Rick_ConfrontsKaiAboutPopuri);
+                                            JumpToScript(EventScript_0703_NPCEvent_Rick_ConfrontsKaiAboutPopuri);
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && var_6 == 1 && var_0 == SEASON_WINTER && var_1 == DAY_29 && (var_2 >= 6 && var_2 < 12) && GetEntityMap(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                                            if (VarGet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && var_6 == 1 && var_0 == SEASON_WINTER && var_1 == DAY_29 && (var_2 >= 6 && var_2 < 12) && GetEntityMapId(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                                             {
                                                 VarSet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                                CallScript(EventScript_0783_NPCEvent_Cliff_LeavesMineralTown);
+                                                JumpToScript(EventScript_0783_NPCEvent_Cliff_LeavesMineralTown);
                                             }
                                         }
                                     }

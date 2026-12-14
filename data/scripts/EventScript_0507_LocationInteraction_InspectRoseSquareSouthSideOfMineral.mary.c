@@ -6,7 +6,7 @@
 
 void EventScript_0507_LocationInteraction_InspectRoseSquareSouthSideOfMineral(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectRoseSquareSouthSideOfMineral);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectRoseSquareSouthSideOfMineral);
+    CloseTalkWindow();
 }

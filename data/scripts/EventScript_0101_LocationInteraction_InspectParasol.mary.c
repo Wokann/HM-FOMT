@@ -6,7 +6,7 @@
 
 void EventScript_0101_LocationInteraction_InspectParasol(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectParasol);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectParasol);
+    CloseTalkWindow();
 }

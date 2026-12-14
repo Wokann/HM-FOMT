@@ -7,29 +7,29 @@ void EventScript_1131_FestivalEvent_FrisbeeTournament_Opening(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_THOMAS, X(245), Y(178), FACING_RIGHT);
-    SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     SetEntityPosition(ENTITY_JEFF, X(128), Y(301), FACING_RIGHT);
-    SetEntityAnim(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
+    SetEntityAnimation(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
     SetEntityPosition(ENTITY_SASHA, X(128), Y(260), FACING_RIGHT);
-    SetEntityAnim(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
+    SetEntityAnimation(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
     SetEntityPosition(ENTITY_KAI, X(211), Y(318), FACING_RIGHT);
-    SetEntityAnim(ENTITY_KAI, ANIMATION_KAI_IDLE);
+    SetEntityAnimation(ENTITY_KAI, ANIMATION_KAI_IDLE);
     SetEntityPosition(ENTITY_POPURI, X(231), Y(349), FACING_RIGHT);
-    SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
     SetEntityPosition(ENTITY_ZACK, X(205), Y(131), FACING_DOWN);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
-    if (GetEntityMap(ENTITY_BASKET) == MAP_MINERAL_BEACH)
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    if (GetEntityMapId(ENTITY_BASKET) == MAP_MINERAL_BEACH)
     {
         SetEntityPosition(ENTITY_BASKET, X(119), Y(405), FACING_DOWN);
     }
-    if (GetEntityMap(ENTITY_BALL) == MAP_MINERAL_BEACH)
+    if (GetEntityMapId(ENTITY_BALL) == MAP_MINERAL_BEACH)
     {
         SetEntityPosition(ENTITY_BALL, X(119 + 16), Y(405), FACING_DOWN);
     }

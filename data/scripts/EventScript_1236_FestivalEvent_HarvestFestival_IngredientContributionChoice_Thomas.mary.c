@@ -17,36 +17,36 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
         AddNpcFriendship(ENTITY_THOMAS, 5);
     }
     MarkNpcSpokenTo(ENTITY_THOMAS);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-        TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
 #elif defined(REGION_DE)
-        TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
 #endif
-        TalkClose();
+        CloseTalkWindow();
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AsksWhetherPlayerBroughtIngredient);
-        TalkClose();
-        TalkOpen();
-        var_1 = TalkChoice2(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_ConfirmContributionChoice, gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_DeclineContributionChoice);
+        ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AsksWhetherPlayerBroughtIngredient);
+        CloseTalkWindow();
+        OpenTalkWindow();
+        var_1 = Show2TalkChoices(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_ConfirmContributionChoice, gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_DeclineContributionChoice);
         switch (var_1)
         {
             case CHOICE_OPTION_1:
                 if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_FOOD)
                 {
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AcceptsHeldFoodContribution);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AcceptsHeldFoodContribution);
+                    CloseTalkWindow();
                     switch (GetPlayerHeldItemKind())
                     {
                         case HELD_ITEM_KIND_FOOD:
@@ -231,29 +231,29 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
                     }
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     UsePlayerHeldItem();
-                    CallScript(EventScript_1241_FestivalEvent_HarvestFestival_CookingSequence);
+                    JumpToScript(EventScript_1241_FestivalEvent_HarvestFestival_CookingSequence);
                 }
                 else
                 {
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                     SetTalkNameplateCharacter(ENTITY_THOMAS);
-                    TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_RejectsNonFoodContribution);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_RejectsNonFoodContribution);
+                    CloseTalkWindow();
                 }
                 break;
             case CHOICE_OPTION_2:
-                TalkClose();
-                TalkOpen();
+                CloseTalkWindow();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_THOMAS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
+                ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
 #elif defined(REGION_DE)
-                TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse_2);
+                ShowTalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse_2);
 #endif
-                TalkClose();
+                CloseTalkWindow();
                 break;
         }
     }

@@ -11,39 +11,39 @@ void EventScript_0477_ShopEvent_Supermarket_GiftWrappingChoice(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_WelcomeWrappingWillBe100GHow);
+        ShowTalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_WelcomeWrappingWillBe100GHow);
         if (GetMoney() >= 100)
         {
-            var_0 = TalkChoice2(gText_ShopEvent_Supermarket_GiftWrappingChoice_Yes, gText_ShopEvent_Supermarket_GiftWrappingChoice_No);
+            var_0 = Show2TalkChoices(gText_ShopEvent_Supermarket_GiftWrappingChoice_Yes, gText_ShopEvent_Supermarket_GiftWrappingChoice_No);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    TalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_WhatDoYouWantToWrap);
-                    TalkClose();
+                    ShowTalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_WhatDoYouWantToWrap);
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     OpenGiftWrappingMenu();
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     break;
                 case CHOICE_OPTION_2:
-                    TalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_ISuggestWrappingYourPresentBye);
+                    ShowTalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_ISuggestWrappingYourPresentBye);
                     break;
             }
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-            TalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_UmSorryButYouDontHave);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_GiftWrappingChoice_UmSorryButYouDontHave);
         }
     }
     else
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

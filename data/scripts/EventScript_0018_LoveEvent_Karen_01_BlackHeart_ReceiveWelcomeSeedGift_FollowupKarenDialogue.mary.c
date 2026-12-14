@@ -10,12 +10,12 @@ void EventScript_0018_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_Follo
     {
     }
     SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
     SetTalkNameplateCharacter(ENTITY_KAREN);
     ShowTalkHeartIndicator(ENTITY_KAREN);
-    TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupKarenDialogue);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupKarenDialogue);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_KAREN, FACING_DOWN);
     MarkNpcSpokenTo(ENTITY_KAREN);
 }

@@ -6,11 +6,11 @@
 
 void EventScript_0346_LocationInteraction_InspectUpgradedFarmhouseChair(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-    TalkMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
+    ShowTalkMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    TalkMessageInstant(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
 #endif
-    TalkClose();
+    CloseTalkWindow();
 }

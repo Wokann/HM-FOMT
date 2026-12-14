@@ -15,22 +15,22 @@ void EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice(void)
         {
             MarkNpcSpokenTo(ENTITY_ZACK);
             SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ZACK);
-            TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackAsksIfPlayerIsReady);
-            TalkClose();
-            TalkOpen();
-            var_0 = TalkChoice2(gText_FestivalEvent_FrisbeeTournament_StartChoice_StartNowChoice, gText_FestivalEvent_FrisbeeTournament_StartChoice_WaitChoice);
+            ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackAsksIfPlayerIsReady);
+            CloseTalkWindow();
+            OpenTalkWindow();
+            var_0 = Show2TalkChoices(gText_FestivalEvent_FrisbeeTournament_StartChoice_StartNowChoice, gText_FestivalEvent_FrisbeeTournament_StartChoice_WaitChoice);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_ZACK);
-                    TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackStartsTournament);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackStartsTournament);
+                    CloseTalkWindow();
                     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == TRUE)
@@ -38,33 +38,33 @@ void EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice(void)
                         VarSet(VAR_FRISBEE_TOURNAMENT_RESULT, RunFrisbeeGame(FESTIVAL_FRISBEE_MODE_CONTEST));
                         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
                         {
-                            CallScript(EventScript_1145_FestivalEvent_DogFrisbeeTournament_PlayerVictory);
+                            JumpToScript(EventScript_1145_FestivalEvent_DogFrisbeeTournament_PlayerVictory);
                         }
                     }
-                    CallScript(EventScript_1138_FestivalEvent_BeachDay_Closing);
+                    JumpToScript(EventScript_1138_FestivalEvent_BeachDay_Closing);
                     break;
                 case CHOICE_OPTION_2:
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_ZACK);
-                    TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackInvitesPlayerToReturnWhenReady);
-                    TalkClose();
+                    ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackInvitesPlayerToReturnWhenReady);
+                    CloseTalkWindow();
                     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
                     break;
             }
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_Counter);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_Counter);
+            CloseTalkWindow();
         }
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_Counter);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_Counter);
+        CloseTalkWindow();
     }
 }

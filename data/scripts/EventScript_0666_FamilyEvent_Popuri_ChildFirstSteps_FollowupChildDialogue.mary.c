@@ -7,11 +7,11 @@
 void EventScript_0666_FamilyEvent_Popuri_ChildFirstSteps_FollowupChildDialogue(void)
 {
     SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
     SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-    TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerDaDa);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerDaDa);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_CHILD);
     SetEntityFacing(ENTITY_CHILD, FACING_RIGHT);
 }

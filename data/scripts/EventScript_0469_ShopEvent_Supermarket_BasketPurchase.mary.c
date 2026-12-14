@@ -11,24 +11,24 @@ void EventScript_0469_ShopEvent_Supermarket_BasketPurchase(void)
     {
         return;
     }
-    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMapId(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        if (PlayerHasBasket() == FALSE)
+        if (PlayerOwnsBasket() == FALSE)
         {
-            TalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_WelcomeWantToBuyABasket);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_WelcomeWantToBuyABasket);
             if (GetMoney() >= 5000)
             {
-                var_0 = TalkPromptChoice2(gText_ShopEvent_Supermarket_BasketPurchase_BasketPrice, gText_ShopEvent_Supermarket_BasketPurchase_Buy, gText_ShopEvent_Supermarket_BasketPurchase_DontBuy);
+                var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Supermarket_BasketPurchase_BasketPrice, gText_ShopEvent_Supermarket_BasketPurchase_Buy, gText_ShopEvent_Supermarket_BasketPurchase_DontBuy);
                 switch (var_0)
                 {
                     case PROMPT_CHOICE_OPTION_1:
                         if (IsPlayerHoldingNothing() == TRUE)
                         {
-                            TalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ThankYouVeryMuch);
+                            ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ThankYouVeryMuch);
                             GivePlayerBasket();
                             SubtractMoney(5000);
                         }
@@ -36,29 +36,29 @@ void EventScript_0469_ShopEvent_Supermarket_BasketPurchase(void)
                         {
                             ClearTalkNameplate();
                             ClearTalkPortrait();
-                            TalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_YouAreAlreadyHoldingTooMuch);
+                            ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_YouAreAlreadyHoldingTooMuch);
                         }
                         break;
                     case PROMPT_CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                        TalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ReallyAreYouSure);
+                        ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ReallyAreYouSure);
                         break;
                 }
             }
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-                TalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_UmSorryButYouDontHave);
+                ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_UmSorryButYouDontHave);
             }
         }
         else
         {
-            TalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ButYouAlreadyHaveABasket);
+            ShowTalkMessage(gText_ShopEvent_Supermarket_BasketPurchase_ButYouAlreadyHaveABasket);
         }
     }
     else
     {
         return;
     }
-    TalkClose();
+    CloseTalkWindow();
 }

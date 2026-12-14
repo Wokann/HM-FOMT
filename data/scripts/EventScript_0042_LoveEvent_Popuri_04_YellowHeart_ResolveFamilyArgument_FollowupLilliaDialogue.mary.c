@@ -11,22 +11,22 @@ void EventScript_0042_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
         if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE) == POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI || VarGet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE) == POPURI_YELLOW_HEART_CHOICE_SYMPATHIZE_WITH_LILLIA)
         {
             SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
             SetTalkNameplateCharacter(ENTITY_LILLIA);
-            TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_ArgumentResolved);
-            TalkClose();
+            ShowTalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_ArgumentResolved);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_LILLIA, FACING_DOWN);
             MarkNpcSpokenTo(ENTITY_LILLIA);
         }
         else
         {
             SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
             SetTalkNameplateCharacter(ENTITY_LILLIA);
-            TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_SupportRickConcern);
-            TalkClose();
+            ShowTalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_SupportRickConcern);
+            CloseTalkWindow();
             SetEntityFacing(ENTITY_LILLIA, FACING_DOWN);
             MarkNpcSpokenTo(ENTITY_LILLIA);
         }

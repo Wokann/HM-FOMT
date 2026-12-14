@@ -13,11 +13,11 @@ void EventScript_0768_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_Followu
         {
             MarkNpcSpokenTo(ENTITY_DOCTOR);
         }
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        TalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_FollowupDoctorDialogue_DoctorRemainsLostInThought);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_FollowupDoctorDialogue_DoctorRemainsLostInThought);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_DOCTOR);
         SetEntityFacing(ENTITY_DOCTOR, FACING_UP);
     }

@@ -7,11 +7,11 @@
 void EventScript_0722_NPCEvent_Manna_FlattersJeff_FollowupJeffDialogue(void)
 {
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_JEFF);
     SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
-    TalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffAdmiresMannasFlattery);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Manna_FlattersJeff_JeffAdmiresMannasFlattery);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_JEFF);
     SetEntityFacing(ENTITY_JEFF, FACING_DOWN);
     return;

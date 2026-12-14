@@ -154,25 +154,25 @@ struct GameScene : AScene {
     i32 GetEntityY(u32 id);
     void SetEntityFacing(u32 id, u32 facing);
     u32 GetEntityFacing(u32 id);
-    u32 GetEntityMap(u32 id);
+    u32 GetEntityMapId(u32 id);
     void SetEntitySpritePriority(u32 id, u32 priority);
     void MoveEntityXTo(u32 id, u32 target, i32 speed_q16);
     void MoveEntityYTo(u32 id, u32 target, i32 speed_q16);
     void WaitForEntityMovement(u32 id);
-    void SetEntityAnim(u32 id, u32 animation);
+    void SetEntityAnimation(u32 id, u32 animation);
     void IgnoreScriptArgument(i32 unused_value);
-    void HideEntity(u32 id);
-    void OffsetEntityPosition(u32 id, i32 delta_x, i32 delta_y);
-    void StartEntityEffect(u32 id, u32 effect, u32 persistent);
-    void StopEntityEffect(u32 id);
+    void MoveEntityOffMap(u32 id);
+    void ShowHarvestSpriteEffectAtOffset(u32 id, i32 delta_x, i32 delta_y);
+    void ShowEntityEmote(u32 id, u32 effect, u32 persistent);
+    void HideEntityEmote(u32 id);
     void SetEntityAuxRenderProfile(u32 id, u32 profile);
     void ChangeMap(u32 map, i32 x, i32 y);
     void PanCameraTo(i32 x, i32 y, u32 speed);
     void WaitForCameraMovement();
     void PlayBGM(i32 mode, u32 sequence, GameSceneBgmSettings const & settings);
     void StopBGM();
-    void PlaySong(i32 mode, u32 sequence);
-    void StopAllSongs();
+    void PlaySoundSequence(i32 mode, u32 sequence);
+    void StopAllSoundSequences();
     void OpenSupermarketShop();
     void OpenSupermarketPurchase(i32 item);
     void OpenBeachCafeShop();
@@ -180,7 +180,7 @@ struct GameScene : AScene {
     void OpenWineryShop();
     void OpenInnShop();
     void OpenPoultryFarmShop();
-    void OpenSpecialMerchantShop();
+    void OpenVanShop();
     void OpenGiftWrappingMenu();
     void ShowReferencePage(i32 page_id);
     void OpenBookList();
@@ -209,10 +209,10 @@ struct GameScene : AScene {
     void OpenCarpenterShop();
     void OpenBlacksmithShop();
     void OpenClinicShop();
-    void TalkOpen();
-    void TalkResetUi();
-    void TalkClose();
-    void TalkMessage(char const * text, u32 rate);
+    void OpenTalkWindow();
+    void ClearTalkWindowAndHud();
+    void CloseTalkWindow();
+    void ShowTalkMessage(char const * text, u32 rate);
     void TalkTelevisionMessage(char const * text);
     void TalkSetNameplateCharacter(u32 id);
     void TalkSetNameplateText(char const * text);
@@ -221,15 +221,15 @@ struct GameScene : AScene {
     void TalkClearPortrait();
     void TalkShowHeartIndicator(u32 id);
     void TalkHideHeartIndicator();
-    void TalkPromptChoices(char const * prompt, char const * first, char const * second,
+    void ShowTalkPromptChoices(char const * prompt, char const * first, char const * second,
         char const * third, char const * fourth);
-    void TalkChoices(char const * first, char const * second, char const * third,
+    void ShowTalkChoices(char const * first, char const * second, char const * third,
         char const * fourth, char const * fifth, char const * sixth);
     void FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_hook);
     void TextVariableSetNumber(u32 slot, i32 value);
     void TextVariableSetString(u32 slot, char const * text);
     void TextVariableSetNumberFieldWidth(u32 slot, i32 value, u32 width);
-    void CallScript(i32 script_id, i32 context_value);
+    void JumpToScript(i32 script_id, i32 context_value);
     void QueueScript(GameSceneScriptRequest const & request, i32 queue_kind);
     void WaitFrames(i32 frames);
     // The native command borrows the script VM's packed hour/minute value.

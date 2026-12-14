@@ -12,66 +12,66 @@ void EventScript_1303_FestivalEvent_StarryNight_WithElliFamily(void)
     CreateEventIcon(EVENT_ICON_SLOT_1, X(80), Y(120), EVENT_ICON_LAYER_HIGH_PRIORITY, GetFoodIconId(ITEM_FOOD_MILK_L));
     SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
     SetEntityPosition(ENTITY_ELLI, X(104), Y(120), FACING_LEFT);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     SetEntityPosition(ENTITY_ELLEN, X(80), Y(100), FACING_DOWN);
-    SetEntityAnim(ENTITY_ELLEN, ANIMATION_ELLEN_IDLE);
+    SetEntityAnimation(ENTITY_ELLEN, ANIMATION_ELLEN_IDLE);
     SetEntityPosition(ENTITY_STU, X(64), Y(100), FACING_DOWN);
-    SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
+    SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(160), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
     WaitFrames(10);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_HiThereGoodTimingWeWere);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_HiThereGoodTimingWeWere);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLEN);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_ImSoGladWeHaveCompany);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_ImSoGladWeHaveCompany);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_STU);
     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_TheDoctorAlwaysEatsAtThe);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_TheDoctorAlwaysEatsAtThe);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ELLI, FACING_LEFT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_StuWillYouShutYourBig);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_StuWillYouShutYourBig);
+    CloseTalkWindow();
     AddMarriageCandidateLove(ENTITY_ELLI, 2000);
     AddNpcFriendship(ENTITY_ELLI, 30);
     AddNpcFriendship(ENTITY_STU, 30);
     AddNpcFriendship(ENTITY_ELLEN, 30);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_SpendingTheStarryNightFestivalWith);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_SpendingTheStarryNightFestivalWith);
+    CloseTalkWindow();
     RemoveEventIcon(EVENT_ICON_SLOT_0);
     RemoveEventIcon(EVENT_ICON_SLOT_1);
     VarSet(VAR_STARRY_NIGHT_ELLI_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_NONE);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

@@ -38,14 +38,14 @@ void EventScript_0351_LocationInteraction_RecordPlayer(void)
         {
             if (IsPlayerHeldItemWrapped() == TRUE)
             {
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_RecordPlayer_RecordPlayer);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_RecordPlayer_RecordPlayer);
+                CloseTalkWindow();
                 return;
             }
             else
             {
-                if (RecordPlayerHasAlbum())
+                if (IsAlbumInRecordPlayer())
                 {
                     UsePlayerHeldItem();
                     var_1 = SwapRecordPlayerAlbum(var_1);
@@ -60,23 +60,23 @@ void EventScript_0351_LocationInteraction_RecordPlayer(void)
         }
         else
         {
-            if (IsPlayerHoldingNothing() && RecordPlayerHasAlbum())
+            if (IsPlayerHoldingNothing() && IsAlbumInRecordPlayer())
             {
                 var_1 = RemoveRecordPlayerAlbum();
                 SetPlayerHeldArticle(var_1);
             }
             else
             {
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_RecordPlayer_RecordPlayer);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_RecordPlayer_RecordPlayer);
+                CloseTalkWindow();
             }
         }
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_LocationInteraction_RecordPlayer_Table);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_RecordPlayer_Table);
+        CloseTalkWindow();
     }
 }

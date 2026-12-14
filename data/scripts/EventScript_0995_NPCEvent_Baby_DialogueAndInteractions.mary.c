@@ -9,15 +9,15 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
     int var_0, var_1, var_2;
     if (VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
     {
-        SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_PRE_WALKING_IDLE);
+        SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_PRE_WALKING_IDLE);
     }
     else
     {
-        SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
+        SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
     }
     var_2 = GetEntityFacing(ENTITY_CHILD);
     SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
     if (IsPlayerHoldingNothing())
     {
@@ -668,7 +668,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
             {
                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableGiftWithChildNearbyResponse);
+                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableGiftWithChildNearbyResponse);
             }
             else
             {
@@ -676,44 +676,44 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavoriteGiftOrHighFriendshipRepeatResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavoriteGiftOrHighFriendshipRepeatResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
 #elif defined(REGION_DE)
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
 #endif
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantNeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantNeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_ANGRY);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantUnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantUnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantAccessoryOrCosmeticResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantAccessoryOrCosmeticResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantPerfumeResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantPerfumeResponse);
                         break;
                 }
             }
@@ -800,11 +800,11 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableGiftWithChildNearbyResponse);
 #elif defined(REGION_US) || defined(REGION_EU)
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
 #elif defined(REGION_DE)
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
 #endif
                     }
                     else
@@ -814,60 +814,60 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                             case NPC_INTERACTION_FAVORITE_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavoriteGiftResponse);
 #elif defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
 #endif
                                 break;
                             case NPC_INTERACTION_LIKED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildLikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildLikedGiftResponse);
                                 break;
                             case NPC_INTERACTION_NEUTRAL_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildNeutralGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildNeutralGiftResponse);
                                 break;
                             case NPC_INTERACTION_DISLIKED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_ANGRY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildDislikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildDislikedGiftResponse);
                                 break;
                             case NPC_INTERACTION_HATED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
 #endif
                                 break;
                             case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildFavorableAnimalResponse);
 #elif defined(REGION_US) || defined(REGION_EU)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
 #elif defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
 #endif
                                 break;
                             case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnfavorableAnimalResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildHatedGiftOrUnfavorableAnimalResponse);
 #endif
                                 break;
                             case NPC_INTERACTION_ACCESSORY:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildAccessoryOrCosmeticGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildAccessoryOrCosmeticGiftResponse);
                                 break;
                             case NPC_INTERACTION_COSMETIC:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildAccessoryOrCosmeticGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildAccessoryOrCosmeticGiftResponse);
                                 break;
                             case NPC_INTERACTION_PERFUME:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildPerfumeResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildPerfumeResponse);
                                 break;
                         }
                     }
@@ -877,7 +877,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                     if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
                     {
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                        TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavorableGiftWithChildNearbyResponse);
+                        ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavorableGiftWithChildNearbyResponse);
                     }
                     else
                     {
@@ -885,40 +885,40 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         {
                             case NPC_INTERACTION_FAVORITE_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavoriteGiftResponse);
                                 break;
                             case NPC_INTERACTION_LIKED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildLikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildLikedGiftResponse);
                                 break;
                             case NPC_INTERACTION_NEUTRAL_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildNeutralGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildNeutralGiftResponse);
                                 break;
                             case NPC_INTERACTION_DISLIKED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_ANGRY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildDislikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildDislikedGiftResponse);
                                 break;
                             case NPC_INTERACTION_HATED_GIFT:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildHatedGiftResponse);
                                 break;
                             case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavorableAnimalResponse);
                                 break;
                             case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildUnfavorableAnimalResponse);
                                 break;
                             case NPC_INTERACTION_ACCESSORY:
                             case NPC_INTERACTION_COSMETIC:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildAccessoryOrCosmeticResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildAccessoryOrCosmeticResponse);
                                 break;
                             case NPC_INTERACTION_PERFUME:
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildPerfumeResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildPerfumeResponse);
                                 break;
                         }
                     }
@@ -1006,7 +1006,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
             var_1 = var_1 + var_1 / 4;
         }
         AddNpcFriendship(ENTITY_CHILD, var_1);
-        TalkClose();
+        CloseTalkWindow();
         if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
         {
             UsePlayerHeldItem();
@@ -1015,7 +1015,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
     }
     else
     {
-        switch (GetEntityMap(ENTITY_CHILD))
+        switch (GetEntityMapId(ENTITY_CHILD))
         {
             case MAP_FARMHOUSE:
                 if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
@@ -1025,15 +1025,15 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                            TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
+                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse_2);
+                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse_2);
 #endif
                         }
                     }
@@ -1045,18 +1045,18 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse_2);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse_2);
 #endif
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipRepeatOrYoungChildLikedGiftOrFavorableAnimalResponse);
 #elif defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
 #endif
                             }
                         }
@@ -1065,15 +1065,15 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                             if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHighFriendshipFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHighFriendshipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavoriteGiftOrHighFriendshipRepeatResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavoriteGiftOrHighFriendshipRepeatResponse);
 #elif defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_Shared_InfantMediumFriendshipOrYoungChildFavoriteOrLikedResponse);
 #endif
                             }
                         }
@@ -1086,12 +1086,12 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnder200DaysFirstConversation);
+                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnder200DaysFirstConversation);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnder200DaysRepeatConversation);
+                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnder200DaysRepeatConversation);
                         }
                     }
                     else
@@ -1101,12 +1101,12 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                             if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChild200To254DaysFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChild200To254DaysFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_INDIGNATED);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChild200To254DaysRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChild200To254DaysRepeatConversation);
                             }
                         }
                         else
@@ -1114,12 +1114,12 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                             if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
-                                TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildRepeatConversation);
                             }
                         }
                     }
@@ -1128,6 +1128,6 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
         }
         MarkNpcSpokenTo(ENTITY_CHILD);
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_CHILD, var_2);
 }

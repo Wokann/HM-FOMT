@@ -11,7 +11,7 @@ void EventScript_1132_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popu
         MarkNpcSpokenTo(ENTITY_POPURI);
     }
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
@@ -20,7 +20,7 @@ void EventScript_1132_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popu
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popuri_AllTheDogsAreSoCute);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popuri_AllTheDogsAreSoCute);
     }
     else
     {
@@ -30,9 +30,9 @@ void EventScript_1132_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popu
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popuri_SoYoureGoingToCompeteGood);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Popuri_SoYoureGoingToCompeteGood);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)
     {
         AddNpcFriendship(ENTITY_POPURI, 5);

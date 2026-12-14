@@ -34,14 +34,14 @@ void EventScript_0259_LocationInteraction_InnDougRoomLocked(void)
         }
         if (var_0 == TRUE)
         {
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             OpenDoor(DOOR_INN_DOUG_ROOM);
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationInteraction_InnDougRoomLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationInteraction_InnDougRoomLocked);
+            CloseTalkWindow();
         }
     }
 }

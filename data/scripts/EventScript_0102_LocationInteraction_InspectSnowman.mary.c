@@ -6,21 +6,21 @@
 
 void EventScript_0102_LocationInteraction_InspectSnowman(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_SEASON) == SEASON_WINTER)
     {
         if (VarGet(VAR_DAY) == DAY_01 && VarGet(VAR_HOUR) < 6)
         {
-            TalkMessageInstant(gText_LocationInteraction_InspectSnowman_Plants);
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectSnowman_Plants);
         }
         else
         {
-            TalkMessageInstant(gText_LocationInteraction_InspectSnowman_Snowman);
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectSnowman_Snowman);
         }
     }
     else
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectSnowman_Plants);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectSnowman_Plants);
     }
-    TalkClose();
+    CloseTalkWindow();
 }

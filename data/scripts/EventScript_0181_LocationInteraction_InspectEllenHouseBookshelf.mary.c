@@ -6,7 +6,7 @@
 
 void EventScript_0181_LocationInteraction_InspectEllenHouseBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectEllenHouseBookshelf);
+    CloseTalkWindow();
 }

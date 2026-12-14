@@ -6,7 +6,7 @@
 
 void EventScript_0503_LocationInteraction_InspectAjaWineryBusinessHoursSign(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectAjaWineryBusinessHoursSign);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWineryBusinessHoursSign);
+    CloseTalkWindow();
 }

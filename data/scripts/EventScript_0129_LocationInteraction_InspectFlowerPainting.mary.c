@@ -6,7 +6,7 @@
 
 void EventScript_0129_LocationInteraction_InspectFlowerPainting(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectFlowerPainting);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectFlowerPainting);
+    CloseTalkWindow();
 }

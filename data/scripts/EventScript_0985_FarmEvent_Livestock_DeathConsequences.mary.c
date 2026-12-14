@@ -7,13 +7,13 @@
 void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8;
-    var_0 = CountAnimalsByLifeState(ANIMAL_KIND_COW, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
-    var_1 = CountAnimalsByLifeState(ANIMAL_KIND_SHEEP, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
-    var_2 = CountAnimalsByLifeState(ANIMAL_KIND_CHICKEN, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
+    var_0 = CountLivestockByLifeState(ANIMAL_KIND_COW, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
+    var_1 = CountLivestockByLifeState(ANIMAL_KIND_SHEEP, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
+    var_2 = CountLivestockByLifeState(ANIMAL_KIND_CHICKEN, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
     var_3 = var_0 + var_1 + var_2;
-    var_4 = CountAnimalsByLifeState(ANIMAL_KIND_COW, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
-    var_5 = CountAnimalsByLifeState(ANIMAL_KIND_SHEEP, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
-    var_6 = CountAnimalsByLifeState(ANIMAL_KIND_CHICKEN, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
+    var_4 = CountLivestockByLifeState(ANIMAL_KIND_COW, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
+    var_5 = CountLivestockByLifeState(ANIMAL_KIND_SHEEP, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
+    var_6 = CountLivestockByLifeState(ANIMAL_KIND_CHICKEN, LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT);
     var_7 = var_4 + var_5 + var_6;
     var_8 = var_3 + var_7;
     if (var_8 != 0)
@@ -22,37 +22,37 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
         PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_SADNESS);
         SetEntityPosition(ENTITY_PLAYER, X(1095), Y(163), FACING_UP);
         PreparePlayerForScriptedAnimation();
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         SetEntityPosition(ENTITY_CARTER, X(1095), Y(140), FACING_DOWN);
-        SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
+        SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
         if (var_2 || var_6)
         {
             SetEntityPosition(ENTITY_RICK, X(1077), Y(163), FACING_UP);
-            SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
+            SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_IDLE);
         }
         if (var_0 || var_4 || var_1 || var_5)
         {
             SetEntityPosition(ENTITY_BARLEY, X(1115), Y(163), FACING_UP);
-            SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+            SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
         }
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         WaitFrames(30);
         if (var_7)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
             SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowLivestockNeglectDeathSummary();
-            TalkClose();
+            CloseTalkWindow();
             if (var_6)
             {
                 SetEntityFacing(ENTITY_RICK, FACING_RIGHT);
                 SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_RICK);
-                TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayer);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayer);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_RICK, FACING_UP);
                 SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             }
@@ -61,11 +61,11 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
             {
                 SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
                 SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickWarnsAnimalsDependOnPlayer);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickWarnsAnimalsDependOnPlayer);
+                CloseTalkWindow();
                 SetEntityFacing(ENTITY_BARLEY, FACING_UP);
                 SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             }
@@ -126,32 +126,32 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
         }
         if (var_3)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
             SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowNaturalLivestockDeathSummary();
-            TalkClose();
+            CloseTalkWindow();
             if (var_2)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_RICK);
-                TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_CarterExplainsDeathIsInevitable);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_CarterExplainsDeathIsInevitable);
+                CloseTalkWindow();
             }
             WaitFrames(30);
             if (var_0 || var_1)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_CarterEncouragesPlayer);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Livestock_DeathConsequences_CarterEncouragesPlayer);
+                CloseTalkWindow();
             }
             RemoveNaturallyDeadLivestock();
         }
         WaitFrames(30);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
-    CallScript(EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing);
+    JumpToScript(EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing);
 }

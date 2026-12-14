@@ -9,14 +9,14 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
     int var_0, var_1, var_2, var_3, var_4;
     var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
     var_3 = 0;
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     if (WasNpcSpokenToToday(ENTITY_HARVEST_GODDESS) == TRUE)
     {
         var_4 = ShowTelevisionMessage(gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction);
         EndTelevisionProgram();
-        TalkClose();
+        CloseTalkWindow();
         switch (var_4)
         {
             case TELEVISION_INPUT_UP_WEATHER:
@@ -24,7 +24,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
             case TELEVISION_INPUT_RIGHT_NEWS:
             case TELEVISION_INPUT_LEFT_VARIETY:
                 VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_4);
-                CallScript(EventScript_0540_TV_EntertainmentChannel);
+                JumpToScript(EventScript_0540_TV_EntertainmentChannel);
                 break;
             case TELEVISION_INPUT_ADVANCE_TEXT:
             case TELEVISION_INPUT_TURN_OFF:
@@ -36,7 +36,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
     else
     {
         var_4 = ShowTelevisionMessage(gText_TV_HarvestGoddessRockPaperScissors_Instructions);
-        TalkClose();
+        CloseTalkWindow();
         switch (var_4)
         {
             case TELEVISION_INPUT_UP_WEATHER:
@@ -44,13 +44,13 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
             case TELEVISION_INPUT_RIGHT_NEWS:
             case TELEVISION_INPUT_LEFT_VARIETY:
                 VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_4);
-                CallScript(EventScript_0540_TV_EntertainmentChannel);
+                JumpToScript(EventScript_0540_TV_EntertainmentChannel);
                 break;
             case TELEVISION_INPUT_TURN_OFF:
                 break;
             mary_dead_jump:
         }
-        TalkOpen();
+        OpenTalkWindow();
         do
         {
             switch (var_2)
@@ -58,35 +58,35 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                 case HARVEST_GODDESS_GAME_ROUND_WIN:
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown);
 #elif defined(REGION_DE)
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_Shared_PlayerAndGoddessCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_Shared_PlayerAndGoddessCountdown);
 #endif
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_DRAW:
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_DrawReplayCountdown);
 #elif defined(REGION_DE)
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_Shared_PlayerAndGoddessCountdown);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_Shared_PlayerAndGoddessCountdown);
 #endif
                     break;
             }
 #if defined(REGION_JP)
-            var_0 = TalkChoice3(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
+            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
 #elif defined(REGION_US) || defined(REGION_EU)
     // Match each displayed choice to the existing result branch; leave the game rules unchanged.
 #ifdef BUGFIX
-            var_0 = TalkChoice3(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
+            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
 #else
-            var_0 = TalkChoice3(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors);
+            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors);
 #endif
 #elif defined(REGION_DE)
     // Match each displayed choice to the existing result branch; leave the game rules unchanged.
 #ifdef BUGFIX
-            var_0 = TalkChoice3(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
+            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
 #else
-            var_0 = TalkChoice3(gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
+            var_0 = Show3TalkChoices(gText_TV_HarvestGoddessRockPaperScissors_ChoiceScissors, gText_TV_HarvestGoddessRockPaperScissors_ChoiceRock, gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper);
 #endif
 #endif
             switch (var_0)
@@ -96,18 +96,18 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     switch (var_1)
                     {
                         case 0:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_DRAW;
                             break;
                         case 1:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
                             break;
                         case 2:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_LOSS;
                             break;
                     }
@@ -117,18 +117,18 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     switch (var_1)
                     {
                         case 0:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_LOSS;
                             break;
                         case 1:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_DRAW;
                             break;
                         case 2:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
                             break;
                     }
@@ -138,18 +138,18 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     switch (var_1)
                     {
                         case 0:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
                             break;
                         case 1:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_LOSS;
                             break;
                         case 2:
-                            TalkOpen();
-                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw);
+                            OpenTalkWindow();
+                            ShowInstantTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_DRAW;
                             break;
                     }
@@ -158,11 +158,11 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
             switch (var_2)
             {
                 case HARVEST_GODDESS_GAME_ROUND_WIN:
-                    PlaySong(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
                     WaitFrames(30);
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RoundWin);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RoundWin);
                     if (var_3 != 100)
                     {
                         var_3 = var_3 + 1;
@@ -171,50 +171,50 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                 case HARVEST_GODDESS_GAME_ROUND_DRAW:
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayAgainPrompt);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayAgainPrompt);
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_LOSS:
-                    PlaySong(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
                     WaitFrames(30);
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RoundLoss);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RoundLoss);
                     break;
             }
         }
         while (var_2 == HARVEST_GODDESS_GAME_ROUND_WIN || var_2 == HARVEST_GODDESS_GAME_ROUND_DRAW);
         if (var_3 == 0)
         {
-            TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SessionEnded);
+            ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SessionEnded);
         }
         else
         {
             if (var_3 == 1)
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SeriesTied);
+                ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SeriesTied);
             }
             else
             {
                 if (var_3 == 100)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_GoddessLosesSeries);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_GoddessLosesSeries);
                 }
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                    SetTextVariableNumber(TEXT_VARIABLE_1, var_3);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_WinningStreakAnnouncement);
+                    SetTextVariableToNumber(TEXT_VARIABLE_1, var_3);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_WinningStreakAnnouncement);
                 }
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RewardGranted);
-                    TalkClose();
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RewardGranted);
+                    CloseTalkWindow();
                     if (var_3 == 100)
                     {
-                        PlaySong(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
+                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
                         SetPlayerHeldArticle(ITEM_ARTICLE_LOTTERY);
                         WaitFrames(330);
                     }
@@ -222,7 +222,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     {
                         if (var_3 >= 90)
                         {
-                            PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                            PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                             SetPlayerHeldArticle(ITEM_ARTICLE_ALBUM_11);
                             WaitFrames(240);
                         }
@@ -230,7 +230,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                         {
                             if (var_3 >= 80)
                             {
-                                PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                                 SetPlayerHeldArticle(ITEM_ARTICLE_ALBUM_12);
                                 WaitFrames(240);
                             }
@@ -238,7 +238,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                             {
                                 if (var_3 >= 70)
                                 {
-                                    PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                                     SetPlayerHeldArticle(ITEM_ARTICLE_ALBUM_13);
                                     WaitFrames(240);
                                 }
@@ -246,7 +246,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                 {
                                     if (var_3 >= 60)
                                     {
-                                        PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                                         SetPlayerHeldArticle(ITEM_ARTICLE_ALBUM_14);
                                         WaitFrames(240);
                                     }
@@ -254,7 +254,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                     {
                                         if (var_3 >= 50)
                                         {
-                                            PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                                            PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                                             SetPlayerHeldArticle(ITEM_ARTICLE_ALBUM_15);
                                             WaitFrames(240);
                                         }
@@ -262,7 +262,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                         {
                                             if (var_3 >= 40)
                                             {
-                                                PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                 SetPlayerHeldArticle(ITEM_ARTICLE_MYTHIC_STONE);
                                                 WaitFrames(120);
                                             }
@@ -270,7 +270,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                             {
                                                 if (var_3 >= 30)
                                                 {
-                                                    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                     SetPlayerHeldArticle(ITEM_ARTICLE_PINK_DIAMOND);
                                                     WaitFrames(120);
                                                 }
@@ -278,7 +278,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                                 {
                                                     if (var_3 >= 20)
                                                     {
-                                                        PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                         SetPlayerHeldArticle(ITEM_ARTICLE_ALEXANDRITE);
                                                         WaitFrames(120);
                                                     }
@@ -286,7 +286,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                                     {
                                                         if (var_3 >= 10)
                                                         {
-                                                            PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                             SetPlayerHeldFood(ITEM_FOOD_ELLI_LEAVES);
                                                             WaitFrames(120);
                                                         }
@@ -294,7 +294,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                                         {
                                                             if (var_3 >= 3)
                                                             {
-                                                                PlaySong(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
+                                                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
                                                                 var_1 = RandomIntInclusive(0, 1);
                                                                 switch (var_1)
                                                                 {
@@ -309,7 +309,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                                                             }
                                                             else
                                                             {
-                                                                PlaySong(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
+                                                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
                                                                 SetPlayerHeldFood(ITEM_FOOD_WHITE_GRASS);
                                                                 WaitFrames(60);
                                                             }
@@ -327,16 +327,16 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                    TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RewardPostponedInventoryFull);
+                    ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RewardPostponedInventoryFull);
                 }
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SessionEndedAfterReward);
+                ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SessionEndedAfterReward);
             }
         }
     }
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     EndTelevisionProgram();
-    TalkClose();
+    CloseTalkWindow();
 }

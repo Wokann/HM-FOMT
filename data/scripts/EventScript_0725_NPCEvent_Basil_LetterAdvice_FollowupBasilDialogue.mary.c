@@ -7,20 +7,20 @@
 void EventScript_0725_NPCEvent_Basil_LetterAdvice_FollowupBasilDialogue(void)
 {
     SetEntityFacing(ENTITY_BASIL, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_BASIL);
     if (VarGet(VAR_BASIL_LETTER_ADVICE_CHOICE) == BASIL_LETTER_ADVICE_EXPLAIN_ERROR)
     {
         SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
-        TalkMessage(gText_NPCEvent_Basil_LetterAdvice_FollowupBasilDialogue_BasilReaffirmsConfidenceAndPlansReply);
+        ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_FollowupBasilDialogue_BasilReaffirmsConfidenceAndPlansReply);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
-        TalkMessage(gText_NPCEvent_Basil_LetterAdvice_FollowupBasilDialogue_BasilAsksToBeLeftAlone);
+        ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_FollowupBasilDialogue_BasilAsksToBeLeftAlone);
     }
     MarkNpcSpokenTo(ENTITY_BASIL);
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_BASIL, FACING_UP);
     return;
 }

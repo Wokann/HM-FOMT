@@ -6,7 +6,7 @@
 
 void EventScript_0491_LocationInteraction_InspectHotSpringEggSign(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectHotSpringEggSign);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectHotSpringEggSign);
+    CloseTalkWindow();
 }

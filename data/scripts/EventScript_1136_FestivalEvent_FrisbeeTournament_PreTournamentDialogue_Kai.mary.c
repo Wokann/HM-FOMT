@@ -11,20 +11,20 @@ void EventScript_1136_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai(
         MarkNpcSpokenTo(ENTITY_KAI);
     }
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
         SetTalkNameplateCharacter(ENTITY_KAI);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai_IWasWonderingWhatAllThe);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai_IWasWonderingWhatAllThe);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
         SetTalkNameplateCharacter(ENTITY_KAI);
-        TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai_YoureCompetingTooIllBeWatching);
+        ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai_YoureCompetingTooIllBeWatching);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_KAI) == FALSE)
     {
         AddNpcFriendship(ENTITY_KAI, 5);

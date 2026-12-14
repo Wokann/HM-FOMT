@@ -7,15 +7,15 @@
 void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3;
-    SetEntityAnim(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
+    SetEntityAnimation(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
     var_3 = GetEntityFacing(ENTITY_LILLIA);
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_LILLIA);
     if (HasMetNpc(ENTITY_LILLIA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_LILLIA);
     }
     else
@@ -348,7 +348,7 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_LILLIA))
             {
                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_BirthdayGiftResponse);
+                ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_BirthdayGiftResponse);
             }
             else
             {
@@ -356,43 +356,43 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_ANGRY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -480,10 +480,10 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_LILLIA) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_LILLIA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_TeachesRecipeAfterAcceptedGift);
+                ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_TeachesRecipeAfterAcceptedGift);
                 VarSet(VAR_RECIPE_LEARNED_FROM_LILLIA, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -498,7 +498,7 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_CommentsOnBlueFeatherAndRodsProposal);
+                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_CommentsOnBlueFeatherAndRodsProposal);
                         break;
                 }
             }
@@ -507,23 +507,23 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                 if (GetNpcFriendship(ENTITY_LILLIA) > 250 && VarGet(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_LILLIA_ROD_LETTER_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_RodsLetter_FollowupLilliaDialogue);
+                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_RodsLetter_FollowupLilliaDialogue);
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_LILLIA_ROD_LETTER_DIALOGUE);
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_LILLIA))
+                    switch (GetEntityMapId(ENTITY_LILLIA))
                     {
                         case MAP_POULTRY_FARM_HOUSE_2F:
                             if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmUpstairsRestingFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmUpstairsRestingFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmUpstairsRestingRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmUpstairsRestingRepeatConversation);
                             }
                             break;
                         case MAP_POULTRY_FARM_HOUSE_1F:
@@ -532,12 +532,12 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosureFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosureFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosureRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosureRepeatConversation);
                                 }
                             }
                             else
@@ -547,12 +547,12 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-                                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthRepeatConversation);
                                     }
                                 }
                                 else
@@ -562,12 +562,12 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendshipFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendshipFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_LILLIA_ANGRY);
-                                            TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversation);
                                         }
                                     }
                                     else
@@ -575,12 +575,12 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmHighFriendshipFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmHighFriendshipFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmHighFriendshipRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmHighFriendshipRepeatConversation);
                                         }
                                     }
                                 }
@@ -589,7 +589,7 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                         case MAP_NORTH_SIDE_TOWN:
                         case MAP_SOUTH_SIDE_TOWN:
                             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                            TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_TownOutdoorFreshAirConversation);
+                            ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_TownOutdoorFreshAirConversation);
                             break;
                         case MAP_MINERAL_CLINIC_1F:
                             if (GetNpcFriendship(ENTITY_LILLIA) <= 100)
@@ -597,12 +597,12 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipRepeatConversation);
                                 }
                             }
                             else
@@ -610,12 +610,12 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
-                                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipRepeatConversation);
                                 }
                             }
                             break;
@@ -625,6 +625,6 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_LILLIA, var_3);
 }

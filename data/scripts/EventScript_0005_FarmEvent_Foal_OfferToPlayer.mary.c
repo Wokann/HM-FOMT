@@ -11,22 +11,22 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
     CreateFarmHorse(FALSE, ANIMAL_HORSE_AGE_STAGE_FOAL, MAP_FARM, X(207), Y(145));
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_BARLEY, X(228), Y(145), FACING_UP);
-    SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+    SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
     SetEntityPosition(ENTITY_FARM_HORSE, X(207), Y(145), FACING_UP);
-    SetEntityAnim(ENTITY_FARM_HORSE, ANIMATION_FOAL_IDLE);
+    SetEntityAnimation(ENTITY_FARM_HORSE, ANIMATION_FOAL_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
     SetTalkNameplateCharacter(ENTITY_BARLEY);
-    TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_RequestIntroduction);
-    TalkClose();
+    ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_RequestIntroduction);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
     WaitFrames(60);
     SetEntityFacing(ENTITY_BARLEY, FACING_UP);
@@ -35,30 +35,30 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
         switch (var_2)
         {
             case 0:
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_ExplainsFoalNeedsHome);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_ExplainsFoalNeedsHome);
+                CloseTalkWindow();
                 break;
             case 1:
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclineRetry);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclineRetry);
+                CloseTalkWindow();
                 break;
             case 2:
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
                 SetTalkNameplateCharacter(ENTITY_BARLEY);
-                TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_FinalConfirmation);
-                TalkClose();
+                ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_FinalConfirmation);
+                CloseTalkWindow();
                 break;
         }
-        TalkOpen();
-        var_0 = TalkChoice2(gText_FarmEvent_Foal_OfferToPlayer_ChoiceAccept, gText_FarmEvent_Foal_OfferToPlayer_ChoiceDecline);
-        TalkClose();
+        OpenTalkWindow();
+        var_0 = Show2TalkChoices(gText_FarmEvent_Foal_OfferToPlayer_ChoiceAccept, gText_FarmEvent_Foal_OfferToPlayer_ChoiceDecline);
+        CloseTalkWindow();
         switch (var_0)
         {
             case CHOICE_OPTION_1:
@@ -73,87 +73,87 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
     while (var_1 != FALSE && var_2 < 3);
     if (var_1 != FALSE)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_ANGRY);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclinedResponse);
-        TalkClose();
+        ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclinedResponse);
+        CloseTalkWindow();
         AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-10));
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
         SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         MoveEntityXTo(ENTITY_BARLEY, X(337), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_BARLEY);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
         SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
         SetEntityFacing(ENTITY_FARM_HORSE, FACING_RIGHT);
-        SetEntityAnim(ENTITY_FARM_HORSE, ANIMATION_FOAL_WALK);
+        SetEntityAnimation(ENTITY_FARM_HORSE, ANIMATION_FOAL_WALK);
         MoveEntityXTo(ENTITY_FARM_HORSE, X(305), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_FARM_HORSE);
-        SetEntityAnim(ENTITY_FARM_HORSE, ANIMATION_FOAL_IDLE);
+        SetEntityAnimation(ENTITY_FARM_HORSE, ANIMATION_FOAL_IDLE);
         WaitFrames(30);
         SetEntityFacing(ENTITY_FARM_HORSE, FACING_UP);
         SetEntityFacing(ENTITY_BARLEY, FACING_UP);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         MoveEntityYTo(ENTITY_BARLEY, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
-        SetEntityAnim(ENTITY_FARM_HORSE, ANIMATION_FOAL_WALK);
+        SetEntityAnimation(ENTITY_FARM_HORSE, ANIMATION_FOAL_WALK);
         MoveEntityYTo(ENTITY_FARM_HORSE, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_BARLEY);
         WaitForEntityMovement(ENTITY_FARM_HORSE);
-        HideEntity(ENTITY_BARLEY);
-        HideEntity(ENTITY_FARM_HORSE);
+        MoveEntityOffMap(ENTITY_BARLEY);
+        MoveEntityOffMap(ENTITY_FARM_HORSE);
         RemoveFarmHorse(FALSE, 0);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_AcceptedThanks);
-        TalkClose();
+        ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_AcceptedThanks);
+        CloseTalkWindow();
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         OpenNameEntry(NAME_ENTRY_HORSE, NAME_ENTRY_SINGLETON_SLOT);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_HorseCareInstructions);
-        TalkClose();
+        ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_HorseCareInstructions);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
         WaitFrames(30);
         SetEntityFacing(ENTITY_BARLEY, FACING_UP);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_MovesFoalToStable);
-        TalkClose();
+        ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_MovesFoalToStable);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
         SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         SetEntityFacing(ENTITY_FARM_HORSE, FACING_RIGHT);
-        SetEntityAnim(ENTITY_FARM_HORSE, ANIMATION_FOAL_WALK);
+        SetEntityAnimation(ENTITY_FARM_HORSE, ANIMATION_FOAL_WALK);
         MoveEntityXTo(ENTITY_BARLEY, X(500), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         MoveEntityXTo(ENTITY_FARM_HORSE, X(500), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_BARLEY);
         WaitForEntityMovement(ENTITY_FARM_HORSE);
         RelocateEntityToMap(ENTITY_FARM_HORSE, MAP_HORSE_STABLE, X(84), Y(124));
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
         SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         MoveEntityXTo(ENTITY_BARLEY, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_BARLEY);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
-        TalkOpen();
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_BARLEY);
-        TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_PromisesToCheckOnFoal);
-        TalkClose();
+        ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_PromisesToCheckOnFoal);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_BARLEY, FACING_UP);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         MoveEntityYTo(ENTITY_BARLEY, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
         WaitForEntityMovement(ENTITY_BARLEY);
-        SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
-        HideEntity(ENTITY_BARLEY);
+        SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
+        MoveEntityOffMap(ENTITY_BARLEY);
         AddNpcFriendship(ENTITY_BARLEY, 10);
     }
     VarSet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

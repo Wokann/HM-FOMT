@@ -9,22 +9,22 @@ void EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery(vo
     if (VarGet(VAR_CLIFF_COLLAPSES_IN_SNOW_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS && GetPlayerHeldArticleId() == ITEM_ARTICLE_PHOTO)
     {
         UsePlayerHeldItem();
-        SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_REACT);
+        SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_REACT);
         WaitFrames(60);
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_COLLAPSED);
         SetTalkNameplateCharacter(ENTITY_CLIFF);
-        TalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffRecognizesFamilyPhoto);
+        ShowTalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffRecognizesFamilyPhoto);
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-        TalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffLearnsPlayerReturnedPhotoThroughAnn);
+        ShowTalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffLearnsPlayerReturnedPhotoThroughAnn);
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
-        TalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffExplainsLeavingFamilyAndRegret);
+        ShowTalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffExplainsLeavingFamilyAndRegret);
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
-        TalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffApologizesAndThanksPlayerForPhoto);
-        TalkClose();
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
+        ShowTalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffApologizesAndThanksPlayerForPhoto);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_IDLE);
+        SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_IDLE);
         WaitFrames(60);
         AddNpcFriendship(ENTITY_CLIFF, 20);
         MarkNpcSpokenTo(ENTITY_CLIFF);
@@ -33,15 +33,15 @@ void EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery(vo
     {
         if (VarGet(VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffIsSleepingWell);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffIsSleepingWell);
+            CloseTalkWindow();
         }
         else
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_Bed);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_Bed);
+            CloseTalkWindow();
         }
     }
 }

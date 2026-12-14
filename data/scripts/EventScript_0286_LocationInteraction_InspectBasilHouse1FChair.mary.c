@@ -6,11 +6,11 @@
 
 void EventScript_0286_LocationInteraction_InspectBasilHouse1FChair(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkMessageInstant(gText_LocationInteraction_InspectBasilHouse1FChair);
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
 #elif defined(REGION_DE)
-    TalkMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
+    ShowTalkMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
 #endif
-    TalkClose();
+    CloseTalkWindow();
 }

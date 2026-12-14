@@ -7,10 +7,10 @@
 void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
 {
     int var_0, var_1, var_2, var_3;
-    SetEntityAnim(ENTITY_LOU_OR_RUBY, ANIMATION_LOU_OR_RUBY_IDLE);
+    SetEntityAnimation(ENTITY_LOU_OR_RUBY, ANIMATION_LOU_OR_RUBY_IDLE);
     var_3 = GetEntityFacing(ENTITY_LOU_OR_RUBY);
     SetEntityFacing(ENTITY_LOU_OR_RUBY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_LOU_OR_RUBY);
     if (IsPlayerHoldingNothing() || (VarGet(VAR_ANN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS))
     {
@@ -331,7 +331,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
         if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_LOU_OR_RUBY))
         {
             SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-            TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_BirthdayGiftAcknowledgement);
+            ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_BirthdayGiftAcknowledgement);
         }
         else
         {
@@ -339,43 +339,43 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
             {
                 case NPC_INTERACTION_FAVORITE_GIFT:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_FavoriteGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_FavoriteGiftResponse);
                     break;
                 case NPC_INTERACTION_LIKED_GIFT:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_LikedGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_LikedGiftResponse);
                     break;
                 case NPC_INTERACTION_NEUTRAL_GIFT:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_NeutralGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_NeutralGiftResponse);
                     break;
                 case NPC_INTERACTION_DISLIKED_GIFT:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_AFRAID);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_DislikedGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_DislikedGiftResponse);
                     break;
                 case NPC_INTERACTION_HATED_GIFT:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_ANGRY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_HatedGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_HatedGiftResponse);
                     break;
                 case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_FavorableAnimalResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_FavorableAnimalResponse);
                     break;
                 case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_ANGRY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_UnfavorableAnimalResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_UnfavorableAnimalResponse);
                     break;
                 case NPC_INTERACTION_ACCESSORY:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_AccessoryGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_AccessoryGiftResponse);
                     break;
                 case NPC_INTERACTION_COSMETIC:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_CosmeticGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_CosmeticGiftResponse);
                     break;
                 case NPC_INTERACTION_PERFUME:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_PerfumeGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_PerfumeGiftResponse);
                     break;
             }
         }
@@ -460,7 +460,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
             var_2 = var_2 + var_2 / 4;
         }
         AddNpcFriendship(ENTITY_LOU_OR_RUBY, var_2);
-        TalkClose();
+        CloseTalkWindow();
         if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
         {
             UsePlayerHeldItem();
@@ -475,7 +475,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
             {
                 case ITEM_TOOL_BLUE_FEATHER:
                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_CommentsOnBlueFeather);
+                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_CommentsOnBlueFeather);
                     break;
             }
         }
@@ -484,7 +484,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
             if (VarGet(VAR_GAMECUBE_LINK_LOU_OR_RUBY_DIALOGUE_PENDING) == TRUE)
             {
                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
-                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeLinkIntroductionDialogue);
+                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeLinkIntroductionDialogue);
                 VarSet(VAR_GAMECUBE_LINK_LOU_OR_RUBY_DIALOGUE_PENDING, FALSE);
             }
             else
@@ -496,15 +496,15 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                     {
                         case 0:
                             SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                            TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardOffersHandyRecipe);
+                            ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardOffersHandyRecipe);
                             break;
                         case 1:
                             SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                            TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardSuggestsRecipe);
+                            ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardSuggestsRecipe);
                             break;
                         case 2:
                             SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                            TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardEncouragesTryingRecipe);
+                            ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardEncouragesTryingRecipe);
                             break;
                     }
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_LOU_OR_RUBY_RECIPE_PROGRESS);
@@ -515,43 +515,43 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                         {
                             case 0:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe01WildGrapeJuice);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe01WildGrapeJuice);
                                 break;
                             case 1:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe02CornFlakes);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe02CornFlakes);
                                 break;
                             case 2:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe03BuckwheatChips);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe03BuckwheatChips);
                                 break;
                             case 3:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe04MountainStew);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe04MountainStew);
                                 break;
                             case 4:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe05ToastedRiceCake);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe05ToastedRiceCake);
                                 break;
                             case 5:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe06BakedCorn);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe06BakedCorn);
                                 break;
                             case 6:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe07TurbojoltXL);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe07TurbojoltXL);
                                 break;
                             case 7:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe08VegetableJuice);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe08VegetableJuice);
                                 break;
                             case 8:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe09CurryBread);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe09CurryBread);
                                 break;
                             case 9:
                                 SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe10BakedApple);
+                                ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipe10BakedApple);
                                 break;
                         }
                         VarSet(VAR_GAMECUBE_LINK_LOU_OR_RUBY_RECIPES_LEARNED, VarGet(VAR_GAMECUBE_LINK_LOU_OR_RUBY_RECIPES_LEARNED) + 1);
@@ -560,7 +560,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_LOU_OR_RUBY))
+                    switch (GetEntityMapId(ENTITY_LOU_OR_RUBY))
                     {
                         case MAP_INN_2F:
                             if (GetNpcFriendship(ENTITY_LOU_OR_RUBY) <= 100)
@@ -568,12 +568,12 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_LOU_OR_RUBY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipRepeatConversation);
                                 }
                             }
                             else
@@ -583,12 +583,12 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_LOU_OR_RUBY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
-                                        TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                        TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipRepeatConversation);
                                     }
                                 }
                                 else
@@ -596,12 +596,12 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_LOU_OR_RUBY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
-                                        TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-                                        TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipRepeatConversation);
                                     }
                                 }
                             }
@@ -624,6 +624,6 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_LOU_OR_RUBY, var_3);
 }

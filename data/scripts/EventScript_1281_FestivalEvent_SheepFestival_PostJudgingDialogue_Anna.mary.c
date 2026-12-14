@@ -13,29 +13,29 @@ void EventScript_1281_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna(void)
     SetEntityFacing(ENTITY_ANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_ANNA);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_JustLookingAtSheepMakesMe);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_JustLookingAtSheepMakesMe);
     }
     else
     {
         if (VarGet(VAR_SHEEP_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
             SetTalkNameplateCharacter(ENTITY_ANNA);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_CongratulationsIBetThatSheepOf);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_CongratulationsIBetThatSheepOf);
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_AFRAID);
             SetTalkNameplateCharacter(ENTITY_ANNA);
-            TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_AndIThoughtYourSheepWas);
+            ShowTalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_AndIThoughtYourSheepWas);
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_ANNA) == FALSE)
     {
         AddNpcFriendship(ENTITY_ANNA, 5);

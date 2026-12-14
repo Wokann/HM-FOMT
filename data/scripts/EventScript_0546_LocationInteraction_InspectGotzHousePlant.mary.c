@@ -6,7 +6,7 @@
 
 void EventScript_0546_LocationInteraction_InspectGotzHousePlant(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectGotzHousePlant);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectGotzHousePlant);
+    CloseTalkWindow();
 }

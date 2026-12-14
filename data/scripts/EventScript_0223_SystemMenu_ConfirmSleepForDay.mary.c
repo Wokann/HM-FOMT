@@ -9,39 +9,39 @@ void EventScript_0223_SystemMenu_ConfirmSleepForDay(void)
     int var_0;
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_RIGHT)
     {
-        TalkOpen();
-        var_0 = TalkPromptChoice2(gText_SystemMenu_ConfirmSleepForDay_GoToBedForTheDay, gText_SystemMenu_ConfirmSleepForDay_Yes, gText_SystemMenu_ConfirmSleepForDay_No);
-        TalkClose();
+        OpenTalkWindow();
+        var_0 = ShowTalkPromptWith2Choices(gText_SystemMenu_ConfirmSleepForDay_GoToBedForTheDay, gText_SystemMenu_ConfirmSleepForDay_Yes, gText_SystemMenu_ConfirmSleepForDay_No);
+        CloseTalkWindow();
         switch (var_0)
         {
             case PROMPT_CHOICE_OPTION_1:
                 PreparePlayerForScriptedAnimation();
                 if (Y(GetEntityY(ENTITY_PLAYER)) != Y(76))
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
                     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
                     MoveEntityYTo(ENTITY_PLAYER, Y(76), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                     WaitForEntityMovement(ENTITY_PLAYER);
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
                 }
                 if (X(GetEntityX(ENTITY_PLAYER)) != X(193))
                 {
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
                     MoveEntityXTo(ENTITY_PLAYER, X(193), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
                     WaitForEntityMovement(ENTITY_PLAYER);
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 }
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_HIGH_JUMP);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_HIGH_JUMP);
                 WaitFrames(12);
                 MoveEntityXToQ16(ENTITY_PLAYER, X(GetEntityX(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME);
                 WaitFrames(32);
                 SetEntityPosition(ENTITY_PLAYER, X(200), Y(mary_negated_int(-46)), FACING_DOWN);
-                SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
+                SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
                 WaitFrames(30);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangePlayerStaminaAndFatigue(50, mary_negated_int(-5));
-                CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                 break;
             case PROMPT_CHOICE_OPTION_2:
                 break;
@@ -49,8 +49,8 @@ void EventScript_0223_SystemMenu_ConfirmSleepForDay(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessage(gText_SystemMenu_ConfirmSleepForDay_MustExamineBedFromLeft);
-        TalkClose();
+        OpenTalkWindow();
+        ShowTalkMessage(gText_SystemMenu_ConfirmSleepForDay_MustExamineBedFromLeft);
+        CloseTalkWindow();
     }
 }

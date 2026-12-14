@@ -6,7 +6,7 @@
 
 void EventScript_0266_LocationInteraction_InspectInnBackRoomBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectInnBackRoomBookshelf);
+    CloseTalkWindow();
 }

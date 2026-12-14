@@ -6,7 +6,7 @@
 
 void EventScript_0135_LocationInteraction_InspectDrawers(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectDrawers);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectDrawers);
+    CloseTalkWindow();
 }

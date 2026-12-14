@@ -6,7 +6,7 @@
 
 void EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectClinicBusinessHoursSign);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectClinicBusinessHoursSign);
+    CloseTalkWindow();
 }

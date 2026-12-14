@@ -13,19 +13,19 @@ void EventScript_1268_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff(void)
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff_NoPlayerEntryComment);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff_NoPlayerEntryComment);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
-        TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff_CommentsOnPlayersEnteredSheep);
+        ShowTalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff_CommentsOnPlayersEnteredSheep);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_JEFF) == FALSE)
     {
         AddNpcFriendship(ENTITY_JEFF, 5);

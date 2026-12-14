@@ -12,22 +12,22 @@ void EventScript_1147_FestivalEvent_ChickenFestival_Opening(void)
         MarkNpcSpokenTo(ENTITY_RICK);
     }
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
     SetTalkNameplateCharacter(ENTITY_RICK);
-    TalkMessage(gText_FestivalEvent_ChickenFestival_Opening_MayWeBeginTheChickenFestival);
-    TalkClose();
-    TalkOpen();
-    var_1 = TalkChoice2(gText_FestivalEvent_ChickenFestival_Opening_ChoiceStartFestival, gText_FestivalEvent_ChickenFestival_Opening_NotYet);
+    ShowTalkMessage(gText_FestivalEvent_ChickenFestival_Opening_MayWeBeginTheChickenFestival);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_1 = Show2TalkChoices(gText_FestivalEvent_ChickenFestival_Opening_ChoiceStartFestival, gText_FestivalEvent_ChickenFestival_Opening_NotYet);
     switch (var_1)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_FestivalEvent_ChickenFestival_Opening_LetsStartThen);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_Opening_LetsStartThen);
+            CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)
             {
@@ -37,28 +37,28 @@ void EventScript_1147_FestivalEvent_ChickenFestival_Opening(void)
             SetEntityFacing(ENTITY_RICK, FACING_LEFT);
             if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
             {
-                CallScript(EventScript_1162_FestivalEvent_ChickenFestival_Closing);
+                JumpToScript(EventScript_1162_FestivalEvent_ChickenFestival_Closing);
             }
             else
             {
                 VarSet(VAR_CHICKEN_FESTIVAL_RESULT, RunChickenFestivalContest());
                 if (VarGet(VAR_CHICKEN_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
                 {
-                    CallScript(EventScript_1163_FestivalEvent_ChickenFestival_PlayerVictory);
+                    JumpToScript(EventScript_1163_FestivalEvent_ChickenFestival_PlayerVictory);
                 }
                 else
                 {
-                    CallScript(EventScript_1162_FestivalEvent_ChickenFestival_Closing);
+                    JumpToScript(EventScript_1162_FestivalEvent_ChickenFestival_Closing);
                 }
             }
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_FestivalEvent_ChickenFestival_Opening_LetMeKnowWhenYoureReady);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_ChickenFestival_Opening_LetMeKnowWhenYoureReady);
+            CloseTalkWindow();
             break;
     }
     if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)

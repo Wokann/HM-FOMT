@@ -7,37 +7,37 @@
 void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
-    if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityMap(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMap(ENTITY_POPURI) == MAP_FARMHOUSE)
+    if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityMapId(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMapId(ENTITY_POPURI) == MAP_FARMHOUSE)
     {
-        SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_WITH_NEWBORN);
+        SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WITH_NEWBORN);
         var_5 = FALSE;
     }
     else
     {
-        SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
+        SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
         var_5 = TRUE;
     }
     var_4 = GetEntityFacing(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_14)
     {
-        switch (GetEntityMap(ENTITY_POPURI))
+        switch (GetEntityMapId(ENTITY_POPURI))
         {
             case MAP_FARM:
-                CallScript(EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri);
+                JumpToScript(EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri);
                 break;
         }
     }
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_30)
     {
-        switch (GetEntityMap(ENTITY_POPURI))
+        switch (GetEntityMapId(ENTITY_POPURI))
         {
             case MAP_FARM:
-                CallScript(EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri);
+                JumpToScript(EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri);
                 break;
         }
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     if (HasMetNpc(ENTITY_POPURI) == FALSE)
     {
@@ -46,7 +46,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
         {
             ShowTalkHeartIndicator(ENTITY_POPURI);
         }
-        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriIntroducesHerselfToPlayer);
+        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriIntroducesHerselfToPlayer);
         MarkNpcSpokenTo(ENTITY_POPURI);
     }
     else
@@ -397,7 +397,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse);
                 }
                 else
                 {
@@ -406,7 +406,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                     {
                         ShowTalkHeartIndicator(ENTITY_POPURI);
                     }
-                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
                 }
             }
             else
@@ -417,14 +417,14 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                     }
                     else
                     {
                         if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                         }
                         else
                         {
@@ -433,7 +433,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
                             }
-                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
                         }
                     }
                 }
@@ -446,7 +446,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             else
                             {
@@ -455,7 +455,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_FAVORITE_GIFT:
@@ -463,7 +463,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
                             }
                             else
                             {
@@ -472,7 +472,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_LIKED_GIFT:
@@ -480,7 +480,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
                             }
                             else
                             {
@@ -489,7 +489,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_NEUTRAL_GIFT:
@@ -497,7 +497,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
                             }
                             else
                             {
@@ -506,7 +506,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_DISLIKED_GIFT:
@@ -514,7 +514,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
                             }
                             else
                             {
@@ -523,7 +523,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_HATED_GIFT:
@@ -531,7 +531,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
                             }
                             else
                             {
@@ -540,7 +540,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
@@ -548,7 +548,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
                             }
                             else
                             {
@@ -557,7 +557,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
                             }
                             break;
                         case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
@@ -565,7 +565,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
                             }
                             else
                             {
@@ -574,7 +574,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                             }
                             break;
                         case NPC_INTERACTION_ACCESSORY:
@@ -582,14 +582,14 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
                             }
                             else
                             {
                                 if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse);
                                 }
                                 else
                                 {
@@ -598,7 +598,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
                                 }
                             }
                             break;
@@ -607,7 +607,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
                             }
                             else
                             {
@@ -615,9 +615,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse);
 #endif
                                 }
                                 else
@@ -627,7 +627,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
                                 }
                             }
                             break;
@@ -636,14 +636,14 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
                             }
                             else
                             {
                                 if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePerfumeGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePerfumeGiftResponse);
                                 }
                                 else
                                 {
@@ -652,7 +652,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
                                 }
                             }
                             break;
@@ -660,7 +660,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingRivalSpouseGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingRivalSpouseGiftResponse);
                                 VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, TRUE);
                             }
                             else
@@ -669,7 +669,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
                                     VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, TRUE);
                                 }
                                 else
@@ -681,7 +681,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         {
                                             ShowTalkHeartIndicator(ENTITY_POPURI);
                                         }
-                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
+                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
                                         VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, TRUE);
                                     }
                                     else
@@ -693,7 +693,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
                                             }
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
                                             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, FALSE);
                                             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, TRUE);
                                         }
@@ -858,7 +858,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
             }
             AddNpcFriendship(ENTITY_POPURI, var_1);
             AddMarriageCandidateLove(ENTITY_POPURI, var_2);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_THANKSGIVING_GIFT)
             {
                 UsePlayerHeldItem();
@@ -876,18 +876,18 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriAcceptsBlueFeatherProposalAndAsksToGoToFarmhouse);
-                            TalkClose();
+                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriAcceptsBlueFeatherProposalAndAsksToGoToFarmhouse);
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             VarSet(VAR_POPURI_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                            CallScript(EventScript_0043_LoveEvent_Popuri_ProposalAccepted);
+                            JumpToScript(EventScript_0043_LoveEvent_Popuri_ProposalAccepted);
                         }
                         else
                         {
                             if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherAfterMarriageToKai);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherAfterMarriageToKai);
                             }
                             else
                             {
@@ -896,7 +896,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherProposal);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherProposal);
                             }
                         }
                         break;
@@ -908,35 +908,35 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriInvitesPlayerToStarryNightFestival);
-                    var_3 = TalkChoice2(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation, gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation);
+                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriInvitesPlayerToStarryNightFestival);
+                    var_3 = Show2TalkChoices(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation, gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation);
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriConfirmsAcceptedStarryNightInvitation);
+                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriConfirmsAcceptedStarryNightInvitation);
                             VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_POPURI_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRespondsToDeclinedStarryNightInvitation);
+                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRespondsToDeclinedStarryNightInvitation);
                             VarSet(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED, TRUE);
                             break;
                     }
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_POPURI))
+                    switch (GetEntityMapId(ENTITY_POPURI))
                     {
                         case MAP_FARMHOUSE:
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FarmhouseStarryNightSpousePartyInvitation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FarmhouseStarryNightSpousePartyInvitation);
                             }
                             else
                             {
@@ -948,13 +948,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage01FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage01FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage01RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage01RepeatConversation);
                                         }
                                     }
                                     else
@@ -965,13 +965,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage02FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage02FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage02RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage02RepeatConversation);
                                             }
                                         }
                                         else
@@ -982,13 +982,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage03FirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage03FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage03RepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage03RepeatConversation);
                                                 }
                                             }
                                             else
@@ -999,13 +999,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentRepeatConversation);
                                                     }
                                                 }
                                             }
@@ -1024,16 +1024,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(REGION_DE)
 #ifndef BUGFIX
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageFirstConversationUntranslatedEnglishLeadIn);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageFirstConversationUntranslatedEnglishLeadIn);
 #endif
 #endif
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageRepeatConversation);
                                             }
                                         }
                                         else
@@ -1044,13 +1044,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageRepeatConversation);
                                                 }
                                             }
                                             else
@@ -1061,13 +1061,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1078,13 +1078,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1095,13 +1095,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageRepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -1117,13 +1117,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
@@ -1136,13 +1136,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1153,13 +1153,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
                                                         }
                                                     }
                                                 }
@@ -1174,13 +1174,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1191,13 +1191,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -1212,13 +1212,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
                                                             }
                                                         }
                                                         else
@@ -1229,13 +1229,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
                                                                 }
                                                             }
                                                         }
@@ -1250,13 +1250,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
                                                                 }
                                                             }
                                                             else
@@ -1267,13 +1267,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
                                                                     }
                                                                 }
                                                             }
@@ -1297,13 +1297,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyRepeatConversation);
                                         }
                                     }
                                 }
@@ -1317,13 +1317,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthRepeatConversation);
                                             }
                                         }
                                     }
@@ -1336,16 +1336,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence_2);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence_2);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmBelowGreenHeartRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
@@ -1356,13 +1356,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartRepeatConversation);
                                                 }
                                             }
                                             else
@@ -1373,13 +1373,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1390,13 +1390,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1407,13 +1407,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartRepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -1432,12 +1432,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayRepeatConversation);
                                         }
                                     }
                                     else
@@ -1447,12 +1447,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmRainyDayFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmRainyDayFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmRainyDayRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmRainyDayRepeatConversation);
                                             }
                                         }
                                         else
@@ -1463,15 +1463,15 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
 #elif defined(REGION_DE)
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
 #endif
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship000To024RepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship000To024RepeatConversation);
                                                 }
                                             }
                                             else
@@ -1481,12 +1481,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049FirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049FirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049RepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049RepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1496,12 +1496,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074FirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074FirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074RepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074RepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1512,15 +1512,15 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
 #elif defined(REGION_DE)
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
 #endif
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship075To099RepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship075To099RepeatConversation);
                                                             }
                                                         }
                                                         else
@@ -1530,12 +1530,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149FirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149FirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149RepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149RepeatConversation);
                                                                 }
                                                             }
                                                             else
@@ -1546,12 +1546,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199FirstConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199FirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199RepeatConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199RepeatConversation);
                                                                     }
                                                                 }
                                                                 else
@@ -1561,12 +1561,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusFirstConversation);
+                                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusFirstConversation);
                                                                         }
                                                                         else
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusRepeatConversation);
+                                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusRepeatConversation);
                                                                         }
                                                                     }
                                                                 }
@@ -1588,15 +1588,15 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship000To099RepeatConversation);
                                             }
                                         }
                                         else
@@ -1606,12 +1606,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199RepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199RepeatConversation);
                                                 }
                                             }
                                             else
@@ -1622,15 +1622,15 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2);
 #endif
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation);
                                                     }
                                                 }
                                             }
@@ -1644,15 +1644,15 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeFirstConversationBeforeWedding);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeFirstConversationBeforeWedding);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWishesFatherCouldAttendWedding);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWishesFatherCouldAttendWedding);
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWondersWhatFatherWouldThinkOfPlayer);
+                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWondersWhatFatherWouldThinkOfPlayer);
                                             }
                                         }
                                         else
@@ -1663,13 +1663,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartRepeatConversation);
                                                 }
                                             }
                                             else
@@ -1680,13 +1680,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1697,13 +1697,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1714,13 +1714,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRepeatConversation);
                                                             }
                                                         }
                                                         else
@@ -1731,13 +1731,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartFirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                                                     ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartRepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartRepeatConversation);
                                                                 }
                                                             }
                                                             else
@@ -1748,13 +1748,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartFirstConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                                         ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                        TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartRepeatConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartRepeatConversation);
                                                                     }
                                                                 }
                                                                 else
@@ -1765,13 +1765,13 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation);
+                                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation);
                                                                         }
                                                                         else
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                                             ShowTalkHeartIndicator(ENTITY_POPURI);
-                                                                            TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartRepeatConversation);
+                                                                            ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartRepeatConversation);
                                                                         }
                                                                     }
                                                                 }
@@ -1793,7 +1793,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomFirstConversation);
                             }
                             else
                             {
@@ -1802,7 +1802,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomRepeatConversation);
                             }
                             break;
                         case MAP_CHURCH:
@@ -1813,7 +1813,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChurchFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChurchFirstConversation);
                             }
                             else
                             {
@@ -1822,7 +1822,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChurchRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChurchRepeatConversation);
                             }
                             break;
                         case MAP_MOTHERS_HILL_MIDDLE:
@@ -1836,7 +1836,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_TownOutdoorRouteFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_TownOutdoorRouteFirstConversation);
                             }
                             else
                             {
@@ -1845,7 +1845,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
-                                TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_TownOutdoorRouteRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_TownOutdoorRouteRepeatConversation);
                             }
                             break;
                         case MAP_MINERAL_BEACH:
@@ -1854,12 +1854,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseMineralBeachFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseMineralBeachFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseMineralBeachRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseMineralBeachRepeatConversation);
                                 }
                             }
                             else
@@ -1871,7 +1871,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedMineralBeachFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedMineralBeachFirstConversation);
                                 }
                                 else
                                 {
@@ -1880,7 +1880,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedMineralBeachRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedMineralBeachRepeatConversation);
                                 }
                             }
                             break;
@@ -1898,6 +1898,6 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_POPURI, var_4);
 }

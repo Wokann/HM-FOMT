@@ -403,7 +403,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             } else {
                 UpdateWorldTimeOfDayPalettes(*this, hour, minute, 0);
                 if (hour == 20 && minute == 0) {
-                    scene->PlaySong(0, AUDIO_SEQUENCE_158);
+                    scene->PlaySoundSequence(0, AUDIO_SEQUENCE_158);
                     UpdateWorldBackgroundAudio(*this);
                 } else if (hour == 0 && minute == 0) {
                     player->ChangeStaminaAndFatigue(0, 3);
@@ -2281,7 +2281,7 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
             if (entry.State() == 1 && tile_x == entry.tile.x && tile_y == entry.tile.y) {
                 u8 const phase = entry.status.phase;
                 if (phase != 2) {
-                    world.scene->PlaySong(0, 192);
+                    world.scene->PlaySoundSequence(0, 192);
                     entry.status.phase = 2;
                     entry.sprite->SetAnimation(ANIMATION_ID_2163);
                     func_0800EEF8(world.save->farmer);

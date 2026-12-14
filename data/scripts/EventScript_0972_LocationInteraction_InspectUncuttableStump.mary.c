@@ -6,7 +6,7 @@
 
 void EventScript_0972_LocationInteraction_InspectUncuttableStump(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectUncuttableStump);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectUncuttableStump);
+    CloseTalkWindow();
 }

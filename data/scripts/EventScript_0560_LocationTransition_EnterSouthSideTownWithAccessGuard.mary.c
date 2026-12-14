@@ -20,14 +20,14 @@ void EventScript_0560_LocationTransition_EnterSouthSideTownWithAccessGuard(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_SOUTH_SIDE_TOWN, X(944), Y(232));
             SetEntityPosition(ENTITY_PLAYER, X(944), Y(232), FACING_DOWN);
-            PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationTransition_EnterSouthSideTownWithAccessGuard_DoorIsLocked);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationTransition_EnterSouthSideTownWithAccessGuard_DoorIsLocked);
+            CloseTalkWindow();
         }
     }
 }

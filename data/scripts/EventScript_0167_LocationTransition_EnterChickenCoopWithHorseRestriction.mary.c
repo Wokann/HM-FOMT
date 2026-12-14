@@ -10,12 +10,12 @@ void EventScript_0167_LocationTransition_EnterChickenCoopWithHorseRestriction(vo
     {
         if (IsPlayerRidingHorse() == TRUE)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationTransition_EnterChickenCoopWithHorseRestriction);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationTransition_EnterChickenCoopWithHorseRestriction);
+            CloseTalkWindow();
             return;
         }
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_CHICKEN_COOP, X(120), Y(208));
         SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);

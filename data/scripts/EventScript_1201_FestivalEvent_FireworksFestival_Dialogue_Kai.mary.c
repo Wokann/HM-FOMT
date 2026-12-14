@@ -11,11 +11,11 @@ void EventScript_1201_FestivalEvent_FireworksFestival_Dialogue_Kai(void)
         MarkNpcSpokenTo(ENTITY_KAI);
     }
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_KAI);
-    TalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Kai);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Kai);
+    CloseTalkWindow();
     if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
     {
         AddNpcFriendship(ENTITY_KAI, 5);
@@ -25,7 +25,7 @@ void EventScript_1201_FestivalEvent_FireworksFestival_Dialogue_Kai(void)
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        CallScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
+        JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
     }
     SetEntityFacing(ENTITY_KAI, FACING_RIGHT);
 }

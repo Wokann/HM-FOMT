@@ -92,7 +92,7 @@ void HarvestSprite::StartTask(HarvestSprite::Task task, int days)
     work_days_left = days;
 }
 
-void HarvestSprite::method_0809E6EC()
+void HarvestSprite::EndTaskAfterToday()
 {
     work_days_left = 1;
 }

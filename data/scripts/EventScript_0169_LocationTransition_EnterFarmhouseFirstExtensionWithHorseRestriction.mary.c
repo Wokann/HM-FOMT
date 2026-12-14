@@ -10,13 +10,13 @@ void EventScript_0169_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRe
     {
         if (IsPlayerRidingHorse() == TRUE)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRestriction);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRestriction);
+            CloseTalkWindow();
             return;
         }
         VarSet(VAR_ENTERED_FARMHOUSE_TODAY, TRUE);
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_FARMHOUSE, X(240), Y(208));
         SetEntityPosition(ENTITY_PLAYER, X(240), Y(208), FACING_UP);

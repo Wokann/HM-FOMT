@@ -6,14 +6,14 @@
 
 void EventScript_0509_LocationInteraction_InspectPlayerCottageSign(void)
 {
-    TalkOpen();
+    OpenTalkWindow();
     if (VarGet(VAR_HAS_TOWN_COTTAGE) == TRUE)
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectPlayerCottageSign_CottageSign);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectPlayerCottageSign_CottageSign);
     }
     else
     {
-        TalkMessageInstant(gText_LocationInteraction_InspectPlayerCottageSign_EmptyLotSign);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectPlayerCottageSign_EmptyLotSign);
     }
-    TalkClose();
+    CloseTalkWindow();
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0295_LocationInteraction_InspectBasilHouse2FBookshelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBasilHouse2FBookshelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBasilHouse2FBookshelf);
+    CloseTalkWindow();
 }

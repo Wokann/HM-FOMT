@@ -10,14 +10,14 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
     var_6 = FALSE;
     var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
     var_3 = 0;
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     if (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS) >= 5)
     {
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
         var_7 = ShowTelevisionMessage(gText_TV_HarvestGoddessNumberGuessing_DailySessionEnded);
         EndTelevisionProgram();
-        TalkClose();
+        CloseTalkWindow();
         switch (var_7)
         {
             case TELEVISION_INPUT_UP_WEATHER:
@@ -25,7 +25,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             case TELEVISION_INPUT_RIGHT_NEWS:
             case TELEVISION_INPUT_LEFT_VARIETY:
                 VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_7);
-                CallScript(EventScript_0356_TV_ChannelDispatcher);
+                JumpToScript(EventScript_0356_TV_ChannelDispatcher);
                 break;
             case TELEVISION_INPUT_TURN_OFF:
                 break;
@@ -36,7 +36,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
     {
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         var_7 = ShowTelevisionMessage(gText_TV_HarvestGoddessNumberGuessing_Instructions);
-        TalkClose();
+        CloseTalkWindow();
         switch (var_7)
         {
             case TELEVISION_INPUT_UP_WEATHER:
@@ -44,7 +44,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             case TELEVISION_INPUT_RIGHT_NEWS:
             case TELEVISION_INPUT_LEFT_VARIETY:
                 VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_7);
-                CallScript(EventScript_0356_TV_ChannelDispatcher);
+                JumpToScript(EventScript_0356_TV_ChannelDispatcher);
                 break;
             case TELEVISION_INPUT_TURN_OFF:
                 break;
@@ -54,24 +54,24 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
         {
             if (var_6 == FALSE)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 var_4 = RandomIntInclusive(0, 9);
-                SetTextVariableNumber(TEXT_VARIABLE_2, var_4);
-                TalkMessageInstant(gText_TV_HarvestGoddessNumberGuessing_NumberDisplay);
-                var_0 = TalkPromptChoice2(gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
+                SetTextVariableToNumber(TEXT_VARIABLE_2, var_4);
+                ShowInstantTalkMessage(gText_TV_HarvestGoddessNumberGuessing_NumberDisplay);
+                var_0 = ShowTalkPromptWith2Choices(gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
                 var_6 = TRUE;
             }
             else
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 var_4 = var_1;
-                SetTextVariableNumber(TEXT_VARIABLE_2, var_4);
+                SetTextVariableToNumber(TEXT_VARIABLE_2, var_4);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                var_0 = TalkPromptChoice2(gText_TV_HarvestGoddessNumberGuessing_SubsequentComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
+                var_0 = ShowTalkPromptWith2Choices(gText_TV_HarvestGoddessNumberGuessing_SubsequentComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                var_0 = TalkPromptChoice2(gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
+                var_0 = ShowTalkPromptWith2Choices(gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
 #endif
             }
             switch (var_0)
@@ -83,17 +83,17 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                     var_5 = FALSE;
                     break;
             }
-            TalkOpen();
+            OpenTalkWindow();
             var_1 = RandomIntInclusive(0, 9);
-            SetTextVariableNumber(TEXT_VARIABLE_1, var_1);
-            SetTextVariableNumber(TEXT_VARIABLE_2, var_4);
-            TalkMessageInstant(gText_TV_HarvestGoddessNumberGuessing_NextNumberDisplay);
+            SetTextVariableToNumber(TEXT_VARIABLE_1, var_1);
+            SetTextVariableToNumber(TEXT_VARIABLE_2, var_4);
+            ShowInstantTalkMessage(gText_TV_HarvestGoddessNumberGuessing_NextNumberDisplay);
             if (var_5 == TRUE)
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                TalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectHigherResult);
+                ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectHigherResult);
                 switch (var_1)
                 {
                     case 0:
@@ -306,10 +306,10 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             }
             else
             {
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                TalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectLowerResult);
+                ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectLowerResult);
                 switch (var_1)
                 {
                     case 0:
@@ -523,9 +523,9 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             switch (var_2)
             {
                 case HARVEST_GODDESS_GAME_ROUND_WIN:
-                    PlaySong(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectContinuePrompt);
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectContinuePrompt);
                     if (var_3 != 100)
                     {
                         var_3 = var_3 + 1;
@@ -533,48 +533,48 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_DRAW:
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_EqualContinuePrompt);
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_EqualContinuePrompt);
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_LOSS:
-                    PlaySong(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_IncorrectGameOver);
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_IncorrectGameOver);
                     break;
             }
         }
         while (var_2 == HARVEST_GODDESS_GAME_ROUND_WIN || var_2 == HARVEST_GODDESS_GAME_ROUND_DRAW);
         if (var_3 == 0)
         {
-            TalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEnded);
+            ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEnded);
         }
         else
         {
             if (var_3 == 1)
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                TalkMessage(gText_TV_HarvestGoddessNumberGuessing_SingleWinSessionEnded);
+                ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_SingleWinSessionEnded);
             }
             else
             {
                 if (var_3 == 100)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_TenWinsAnnouncement);
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_TenWinsAnnouncement);
                 }
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    SetTextVariableNumber(TEXT_VARIABLE_1, var_3);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_WinningStreakAnnouncement);
+                    SetTextVariableToNumber(TEXT_VARIABLE_1, var_3);
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_WinningStreakAnnouncement);
                 }
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_RewardGranted);
-                    TalkClose();
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_RewardGranted);
+                    CloseTalkWindow();
                     if (var_3 == 100)
                     {
-                        PlaySong(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
+                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_CEREMONIAL_CHIME);
                         SetPlayerHeldArticle(ITEM_ARTICLE_BOOK);
                         WaitFrames(330);
                     }
@@ -582,7 +582,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                     {
                         if (var_3 >= 90)
                         {
-                            PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                            PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                             SetPlayerHeldArticle(ITEM_ARTICLE_LITHOGRAPH);
                             WaitFrames(240);
                         }
@@ -590,7 +590,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                         {
                             if (var_3 >= 80)
                             {
-                                PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
+                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_SUCCESS);
                                 SetPlayerHeldArticle(ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE);
                                 WaitFrames(240);
                             }
@@ -598,7 +598,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                             {
                                 if (var_3 >= 70)
                                 {
-                                    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                     SetPlayerHeldArticle(ITEM_ARTICLE_PIRATE_TREASURE);
                                     WaitFrames(120);
                                 }
@@ -606,7 +606,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                 {
                                     if (var_3 >= 60)
                                     {
-                                        PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                         SetPlayerHeldArticle(ITEM_ARTICLE_FOSSIL_OF_FISH);
                                         WaitFrames(120);
                                     }
@@ -614,7 +614,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                     {
                                         if (var_3 >= 50)
                                         {
-                                            PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                             SetPlayerHeldArticle(ITEM_ARTICLE_GOLDEN_LUMBER);
                                             WaitFrames(120);
                                         }
@@ -622,7 +622,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                         {
                                             if (var_3 >= 40)
                                             {
-                                                PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                 SetPlayerHeldArticle(ITEM_ARTICLE_DRESS);
                                                 WaitFrames(120);
                                             }
@@ -630,7 +630,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                             {
                                                 if (var_3 >= 30)
                                                 {
-                                                    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                     SetPlayerHeldArticle(ITEM_ARTICLE_PERFUME);
                                                     WaitFrames(120);
                                                 }
@@ -638,7 +638,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                                 {
                                                     if (var_3 >= 25)
                                                     {
-                                                        PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                         SetPlayerHeldArticle(ITEM_ARTICLE_FACIAL_PACK);
                                                         WaitFrames(120);
                                                     }
@@ -646,7 +646,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                                     {
                                                         if (var_3 >= 20)
                                                         {
-                                                            PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                             SetPlayerHeldArticle(ITEM_ARTICLE_SKIN_LOTION);
                                                             WaitFrames(120);
                                                         }
@@ -654,7 +654,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                                         {
                                                             if (var_3 >= 15)
                                                             {
-                                                                PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                                PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                                 SetPlayerHeldArticle(ITEM_ARTICLE_SUNBLOCK);
                                                                 WaitFrames(120);
                                                             }
@@ -662,7 +662,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                                             {
                                                                 if (var_3 >= 10)
                                                                 {
-                                                                    PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                                                                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                                                                     SetPlayerHeldFood(ITEM_FOOD_RELAX_TEA_LEAVES);
                                                                     WaitFrames(120);
                                                                 }
@@ -670,7 +670,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                                                 {
                                                                     if (var_3 >= 3)
                                                                     {
-                                                                        PlaySong(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
+                                                                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
                                                                         var_1 = RandomIntInclusive(0, 1);
                                                                         switch (var_1)
                                                                         {
@@ -685,7 +685,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                                                                     }
                                                                     else
                                                                     {
-                                                                        PlaySong(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
+                                                                        PlaySoundSequence(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
                                                                         var_1 = RandomIntInclusive(0, 8);
                                                                         switch (var_1)
                                                                         {
@@ -735,20 +735,20 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                    TalkMessage(gText_TV_HarvestGoddessNumberGuessing_RewardPostponedInventoryFull);
+                    ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_RewardPostponedInventoryFull);
                 }
-                TalkOpen();
+                OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEndedAfterReward);
+                ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEndedAfterReward);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                TalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEnded);
+                ShowTalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEnded);
 #endif
             }
         }
         VarSet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS, VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS) + 1);
     }
     EndTelevisionProgram();
-    TalkClose();
+    CloseTalkWindow();
 }

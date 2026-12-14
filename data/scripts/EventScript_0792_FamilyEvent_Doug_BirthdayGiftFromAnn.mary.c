@@ -11,22 +11,22 @@ void EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn(void)
     SetEntityPosition(ENTITY_PLAYER, X(103), Y(224), FACING_UP);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_DOUG, X(48), Y(80), FACING_UP);
-    SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
+    SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(80), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -35,91 +35,91 @@ void EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn(void)
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityFacing(ENTITY_DOUG, FACING_RIGHT);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksPlayerToReturnLaterWhileBusy);
-    TalkClose();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksPlayerToReturnLaterWhileBusy);
+    CloseTalkWindow();
     SetEntityPosition(ENTITY_ANN, X(36), Y(224), FACING_UP);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WALK);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_WALK);
     MoveEntityYTo(ENTITY_ANN, Y(100), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
     MoveEntityXTo(ENTITY_ANN, X(48), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_UP);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnCallsForDoug);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnCallsForDoug);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksWhyAnnLeftStore);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksWhyAnnLeftStore);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnSaysSheHasPresentForDoug);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnSaysSheHasPresentForDoug);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksAboutPresent);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksAboutPresent);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnGivesPresent);
-    TalkClose();
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_GESTURE);
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnGivesPresent);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_GESTURE);
     WaitFrames(30);
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
-    StartEntityEffect(ENTITY_DOUG, ENTITY_EMOTE_QUESTION, FALSE);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    ShowEntityEmote(ENTITY_DOUG, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksReasonForPresent);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougAsksReasonForPresent);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
     SetTalkNameplateCharacter(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnRemindsDougOfHisBirthday);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnRemindsDougOfHisBirthday);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougRemembersBirthdayAndThanksAnn);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougRemembersBirthdayAndThanksAnn);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
     SetTalkNameplateCharacter(ENTITY_ANN);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnReturnsToStore);
-    TalkClose();
-    TalkOpen();
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_AnnReturnsToStore);
+    CloseTalkWindow();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
     SetTalkNameplateCharacter(ENTITY_DOUG);
-    TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougThanksAnn);
-    TalkClose();
-    SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WALK);
+    ShowTalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_DougThanksAnn);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_WALK);
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
     MoveEntityXTo(ENTITY_ANN, X(36), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_DOWN);
     MoveEntityYTo(ENTITY_ANN, Y(224), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ANN);
-    HideEntity(ENTITY_ANN);
+    MoveEntityOffMap(ENTITY_ANN);
     MarkNpcSpokenTo(ENTITY_DOUG);
     EnableScriptedNpcControl();
     VarSet(VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);

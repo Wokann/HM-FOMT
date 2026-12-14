@@ -13,22 +13,22 @@ void EventScript_0962_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupHarris
     if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
     {
         SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupHarrisDialogue_HarrisSaysHeAndDoctorAreSameAgeAndChildhoodFriends);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupHarrisDialogue_HarrisSaysHeAndDoctorAreSameAgeAndChildhoodFriends);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_HARRIS, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_HARRIS);
     }
     else
     {
         SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_HARRIS);
-        TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupHarrisDialogue_HarrisRecallsTheirSharedDreamToHelpMineralTown);
-        TalkClose();
+        ShowTalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupHarrisDialogue_HarrisRecallsTheirSharedDreamToHelpMineralTown);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_HARRIS, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_HARRIS);
     }

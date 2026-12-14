@@ -7,15 +7,15 @@
 void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2;
-    SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
+    SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_IDLE);
     var_2 = GetEntityFacing(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_RICK);
     if (HasMetNpc(ENTITY_RICK) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAndFamilyToNewFarmer);
+        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAndFamilyToNewFarmer);
         MarkNpcSpokenTo(ENTITY_RICK);
     }
     else
@@ -343,7 +343,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_RICK))
             {
                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
+                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
             }
             else
             {
@@ -351,43 +351,43 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_BLUSHING);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseAccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseCosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpousePerfumeGiftResponse);
                         break;
                 }
             }
@@ -472,7 +472,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                 var_1 = var_1 + var_1 / 4;
             }
             AddNpcFriendship(ENTITY_RICK, var_1);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -487,7 +487,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickCongratulatesPlayerOnBlueFeatherMarriagePlans);
+                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickCongratulatesPlayerOnBlueFeatherMarriagePlans);
                         break;
                 }
             }
@@ -496,12 +496,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                 if (VarGet(VAR_GAMECUBE_LINK_RICK_DIALOGUE_PENDING) == TRUE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_GameCubeLinkedFarmRumor);
+                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_GameCubeLinkedFarmRumor);
                     VarSet(VAR_GAMECUBE_LINK_RICK_DIALOGUE_PENDING, FALSE);
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_RICK))
+                    switch (GetEntityMapId(ENTITY_RICK))
                     {
                         case MAP_SOUTH_SIDE_TOWN:
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
@@ -509,12 +509,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksHowKarenIsAfterHerMarriageToPlayer);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksHowKarenIsAfterHerMarriageToPlayer);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToVisitKarenAtPlayersFarm);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToVisitKarenAtPlayersFarm);
                                 }
                             }
                             else
@@ -524,12 +524,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInvitesPlayerToPoultryFarmStore);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInvitesPlayerToPoultryFarmStore);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesKarenAtSupermarket);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesKarenAtSupermarket);
                                     }
                                 }
                                 else
@@ -539,12 +539,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickComplainsAboutDailyChickenFeedingWork);
+                                            ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickComplainsAboutDailyChickenFeedingWork);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
-                                            TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickExpectsWorkToEaseWhenRodReturns);
+                                            ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickExpectsWorkToEaseWhenRodReturns);
                                         }
                                     }
                                     else
@@ -554,12 +554,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysKarenHasBeenHisBestFriendSinceChildhood);
+                                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysKarenHasBeenHisBestFriendSinceChildhood);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRemembersCarefreeChildhoodWithKaren);
+                                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRemembersCarefreeChildhoodWithKaren);
                                             }
                                         }
                                         else
@@ -569,12 +569,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-                                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHim);
+                                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHim);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToKeepFeelingsForKarenSecret);
+                                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToKeepFeelingsForKarenSecret);
                                                 }
                                             }
                                             else
@@ -584,12 +584,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-                                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuiet);
+                                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuiet);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHim);
+                                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysOnlyKarenUnderstandsHim);
                                                     }
                                                 }
                                                 else
@@ -599,12 +599,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                                                            TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                                            TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageRepeatConversation);
                                                         }
                                                     }
                                                 }
@@ -620,12 +620,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageNorthSideTownSundayFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageNorthSideTownSundayFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageNorthSideTownSundayRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageNorthSideTownSundayRepeatConversation);
                                 }
                             }
                             else
@@ -633,19 +633,19 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_HOUR) >= 19)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownEveningConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownEveningConversation);
                                 }
                                 else
                                 {
                                     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeRepeatConversation);
                                     }
                                 }
                             }
@@ -656,12 +656,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriRepeatConversation);
                                 }
                             }
                             else
@@ -671,12 +671,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02FirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02FirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02RepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02RepeatConversation);
                                     }
                                 }
                                 else
@@ -688,12 +688,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopurisSummerVisitFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopurisSummerVisitFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopurisSummerVisitRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopurisSummerVisitRepeatConversation);
                                             }
                                         }
                                         else
@@ -701,12 +701,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDiscussesMarriedPopurisLettersOutsideSummerFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDiscussesMarriedPopurisLettersOutsideSummerFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-                                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDiscussesMarriedPopurisLettersOutsideSummerRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDiscussesMarriedPopurisLettersOutsideSummerRepeatConversation);
                                             }
                                         }
                                     }
@@ -715,12 +715,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                            TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDislikesKaiBeforePopurisMarriageFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDislikesKaiBeforePopurisMarriageFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                            TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDislikesKaiBeforePopurisMarriageRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDislikesKaiBeforePopurisMarriageRepeatConversation);
                                         }
                                     }
                                 }
@@ -732,12 +732,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FBadWeatherFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FBadWeatherFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FBadWeatherRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FBadWeatherRepeatConversation);
                                 }
                             }
                             else
@@ -747,12 +747,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FClearWeatherFirstConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FClearWeatherFirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                                        TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FClearWeatherRepeatConversation);
+                                        ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FClearWeatherRepeatConversation);
                                     }
                                 }
                             }
@@ -761,36 +761,36 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRoseSquareFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRoseSquareFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRoseSquareRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRoseSquareRepeatConversation);
                             }
                             break;
                         case MAP_INN_1F:
                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInn1FFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInn1FFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInn1FRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInn1FRepeatConversation);
                             }
                             break;
                         case MAP_BLACKSMITH:
                             if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                                TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithRepeatConversation);
                             }
                             break;
                     }
@@ -799,6 +799,6 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_RICK, var_2);
 }

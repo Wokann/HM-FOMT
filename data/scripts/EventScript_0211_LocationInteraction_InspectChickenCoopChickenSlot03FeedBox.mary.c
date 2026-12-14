@@ -19,8 +19,8 @@ void EventScript_0211_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox
     }
     else
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectChickenCoopChickenSlot03FeedBox);
+        CloseTalkWindow();
     }
 }

@@ -6,7 +6,7 @@
 
 void EventScript_0180_LocationInteraction_InspectEllenHouseBed(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseBed);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectEllenHouseBed);
+    CloseTalkWindow();
 }

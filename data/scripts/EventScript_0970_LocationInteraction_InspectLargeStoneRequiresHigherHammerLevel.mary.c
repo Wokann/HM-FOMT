@@ -6,7 +6,7 @@
 
 void EventScript_0970_LocationInteraction_InspectLargeStoneRequiresHigherHammerLevel(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLargeStoneRequiresHigherHammerLevel);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLargeStoneRequiresHigherHammerLevel);
+    CloseTalkWindow();
 }

@@ -12,36 +12,36 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_LOVE_EVENT);
     SetEntityPosition(ENTITY_PLAYER, X(303), Y(148), FACING_RIGHT);
     PreparePlayerForScriptedAnimation();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityPosition(ENTITY_ELLI, X(331), Y(148), FACING_LEFT);
-    SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+    SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
     SetTalkNameplateCharacter(ENTITY_ELLI);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_LoveEvent_Elli_Nickname_ElliIntroducesNicknameChoice);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice4(gText_LoveEvent_Elli_Nickname_ChoiceUsePlayerName, gText_LoveEvent_Elli_Nickname_ChoiceHoney, gText_LoveEvent_Elli_Nickname_ChoiceDarling, gText_LoveEvent_Elli_Nickname_ChoiceCustomNickname);
+    ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliIntroducesNicknameChoice);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show4TalkChoices(gText_LoveEvent_Elli_Nickname_ChoiceUsePlayerName, gText_LoveEvent_Elli_Nickname_ChoiceHoney, gText_LoveEvent_Elli_Nickname_ChoiceDarling, gText_LoveEvent_Elli_Nickname_ChoiceCustomNickname);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_PlayerNameNicknameValue);
-            TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
@@ -49,72 +49,72 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             // Store the selected nickname before confirming it, as in JP and DE.
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_ChoiceHoney);
 #endif
-            TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             break;
         case CHOICE_OPTION_3:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_ChoiceDarling);
-            TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             break;
         case CHOICE_OPTION_4:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
-            TalkMessage(gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname);
-            TalkClose();
+            ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname);
+            CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             OpenNameEntry(NAME_ENTRY_SPOUSE_NICKNAME, NAME_ENTRY_SINGLETON_SLOT);
             PreparePlayerForScriptedAnimation();
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-            TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2);
+            ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
+            ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
 #endif
-            TalkClose();
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             break;
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
     SetTalkNameplateCharacter(ENTITY_ELLI);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(60);
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    TalkOpen();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ELLI);
     ShowTalkHeartIndicator(ENTITY_ELLI);
-    TalkMessage(gText_LoveEvent_Elli_Nickname_ElliThanksPlayerForPermission);
-    TalkClose();
+    ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliThanksPlayerForPermission);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ELLI);
     VarSet(VAR_ELLI_NICKNAME_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_LoveEvent_Elli_Nickname_ElliAnticipatesNewLife);
-    TalkClose();
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LoveEvent_Elli_Nickname_ElliAnticipatesNewLife);
+    CloseTalkWindow();
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

@@ -17,24 +17,24 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
     {
         if (VarGet(VAR_YEAR) <= 3)
         {
-            TalkOpen();
-            var_0 = TalkChoice3(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_Exit);
+            OpenTalkWindow();
+            var_0 = Show3TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_Exit);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    TalkClose();
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     ShowReferencePage(REFERENCE_PAGE_ACQUIRING_A_KITCHEN);
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     break;
                 case CHOICE_OPTION_2:
-                    TalkClose();
+                    CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     ShowReferencePage(REFERENCE_PAGE_COOKBOOK_1);
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     break;
                 case CHOICE_OPTION_3:
-                    TalkClose();
+                    CloseTalkWindow();
                     return;
                 mary_dead_jump:
             }
@@ -43,36 +43,36 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
         {
             if (VarGet(VAR_YEAR) <= 5)
             {
-                TalkOpen();
+                OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                var_0 = TalkChoice4(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_Exit);
+                var_0 = Show4TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_Exit);
 #elif defined(REGION_US) || defined(REGION_EU)
-                var_0 = TalkChoice4(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1_2, gText_SystemMenu_RecipeBook_MenuPage2_2, gText_SystemMenu_RecipeBook_Exit);
+                var_0 = Show4TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1_2, gText_SystemMenu_RecipeBook_MenuPage2_2, gText_SystemMenu_RecipeBook_Exit);
 #elif defined(REGION_DE)
-                var_0 = TalkChoice4(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_Exit);
+                var_0 = Show4TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_Exit);
 #endif
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        TalkClose();
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         ShowReferencePage(REFERENCE_PAGE_ACQUIRING_A_KITCHEN);
                         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         break;
                     case CHOICE_OPTION_2:
-                        TalkClose();
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         ShowReferencePage(REFERENCE_PAGE_COOKBOOK_1);
                         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         break;
                     case CHOICE_OPTION_3:
-                        TalkClose();
+                        CloseTalkWindow();
                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         ShowReferencePage(REFERENCE_PAGE_COOKBOOK_2);
                         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         break;
                     case CHOICE_OPTION_4:
-                        TalkClose();
+                        CloseTalkWindow();
                         return;
                     mary_dead_jump:
                 }
@@ -81,88 +81,88 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
             {
                 if (VarGet(VAR_YEAR) <= 10)
                 {
-                    TalkOpen();
+                    OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                    var_0 = TalkChoice5(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_Exit);
+                    var_0 = Show5TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_Exit);
 #elif defined(REGION_US) || defined(REGION_EU)
-                    var_0 = TalkChoice5(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1_2, gText_SystemMenu_RecipeBook_MenuPage2_2, gText_SystemMenu_RecipeBook_MenuPage3_2, gText_SystemMenu_RecipeBook_Exit);
+                    var_0 = Show5TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1_2, gText_SystemMenu_RecipeBook_MenuPage2_2, gText_SystemMenu_RecipeBook_MenuPage3_2, gText_SystemMenu_RecipeBook_Exit);
 #elif defined(REGION_DE)
-                    var_0 = TalkChoice5(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_Exit);
+                    var_0 = Show5TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_Exit);
 #endif
                     switch (var_0)
                     {
                         case CHOICE_OPTION_1:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_ACQUIRING_A_KITCHEN);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_2:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_1);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_3:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_2);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_4:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_3);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_5:
-                            TalkClose();
+                            CloseTalkWindow();
                             return;
                         mary_dead_jump:
                     }
                 }
                 else
                 {
-                    TalkOpen();
+                    OpenTalkWindow();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                    var_0 = TalkChoice6(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_MenuPage4, gText_SystemMenu_RecipeBook_Exit);
+                    var_0 = Show6TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_MenuPage4, gText_SystemMenu_RecipeBook_Exit);
 #elif defined(REGION_DE)
-                    var_0 = TalkChoice6(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_MenuPage4, gText_SystemMenu_RecipeBook_Exit);
+                    var_0 = Show6TalkChoices(gText_SystemMenu_RecipeBook_KitchenAcquisitionOption_2, gText_SystemMenu_RecipeBook_MenuPage1, gText_SystemMenu_RecipeBook_MenuPage2, gText_SystemMenu_RecipeBook_MenuPage3, gText_SystemMenu_RecipeBook_MenuPage4, gText_SystemMenu_RecipeBook_Exit);
 #endif
                     switch (var_0)
                     {
                         case CHOICE_OPTION_1:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_ACQUIRING_A_KITCHEN);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_2:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_1);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_3:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_2);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_4:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_3);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_5:
-                            TalkClose();
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             ShowReferencePage(REFERENCE_PAGE_COOKBOOK_4);
                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             break;
                         case CHOICE_OPTION_6:
-                            TalkClose();
+                            CloseTalkWindow();
                             return;
                         mary_dead_jump:
                     }

@@ -20,9 +20,9 @@ void EventScript_0492_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
     }
     else
     {
-        TalkOpen();
-        TalkMessageInstant(gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Instructions);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Instructions);
+        CloseTalkWindow();
         if (var_1 != SEASON_WINTER && var_3 >= 6 && var_3 < 17 && var_4 == WEATHER_SUNNY && VarGet(VAR_DOG_GROWTH_STAGE) == ANIMAL_PET_GROWTH_STAGE_ADULT && VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) != FESTIVAL_PHASE_INITIAL && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) != EVENT_LIFECYCLE_IN_PROGRESS)
         {
             var_6 = FALSE;
@@ -38,7 +38,7 @@ void EventScript_0492_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
                 }
             }
             var_7 = FALSE;
-            if (GetEntityMap(ENTITY_FARM_DOG) == MAP_MINERAL_BEACH || !IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
+            if (GetEntityMapId(ENTITY_FARM_DOG) == MAP_MINERAL_BEACH || !IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
             {
                 var_7 = TRUE;
             }
@@ -49,9 +49,9 @@ void EventScript_0492_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
         }
         if (var_5 == FALSE)
         {
-            TalkOpen();
-            var_0 = TalkPromptChoice2(gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Option, gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Accept, gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Decline);
-            TalkClose();
+            OpenTalkWindow();
+            var_0 = ShowTalkPromptWith2Choices(gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Option, gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Accept, gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Decline);
+            CloseTalkWindow();
             switch (var_0)
             {
                 case PROMPT_CHOICE_OPTION_1:

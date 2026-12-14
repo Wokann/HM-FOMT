@@ -16,11 +16,11 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
     {
         if (VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
             SetTalkNameplateCharacter(ENTITY_RICK);
-            TalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_WhereAreYouGoingTheFireworks);
-            TalkClose();
+            ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_WhereAreYouGoingTheFireworks);
+            CloseTalkWindow();
             var_5 = 0;
         }
         else
@@ -64,11 +64,11 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                             {
                                 if (!(var_2 == 18 && var_3 == 1))
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
                                     SetTalkNameplateCharacter(ENTITY_ZACK);
-                                    TalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_ZackBlocksExitBeforeBeachDayFestival);
-                                    TalkClose();
+                                    ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_ZackBlocksExitBeforeBeachDayFestival);
+                                    CloseTalkWindow();
                                     var_5 = 0;
                                 }
                                 else
@@ -83,9 +83,9 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                         AddNpcFriendship(ENTITY_POPURI, 20);
                                         AddNpcFriendship(ENTITY_ZACK, 20);
                                     }
-                                    TalkOpen();
-                                    TalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_BeachDayFestivalConcludesAndReturnsPlayerToWork);
-                                    TalkClose();
+                                    OpenTalkWindow();
+                                    ShowTalkMessage(gText_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch_BeachDayFestivalConcludesAndReturnsPlayerToWork);
+                                    CloseTalkWindow();
                                     DisableScriptedNpcControl();
                                     VarSet(VAR_BEACH_DAY_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
                                     ClearContestAnimal(ANIMAL_KIND_DOG);
@@ -97,7 +97,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                     ClearEntityEventScript(ENTITY_POPURI);
                                     ClearEntityEventScript(ENTITY_ZACK);
                                     PlacePlayerAtFarmhouseBed();
-                                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                                     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                     return;
                                 }
@@ -119,14 +119,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
             {
                 if (var_2 >= 6 && var_2 < 18)
                 {
-                    CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                    JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                 }
                 else
                 {
                     if (var_2 >= 18)
                     {
                         VarSet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                        CallScript(EventScript_1065_FestivalEvent_NewYearsDayRiceCakeFestival_Opening);
+                        JumpToScript(EventScript_1065_FestivalEvent_NewYearsDayRiceCakeFestival_Opening);
                     }
                 }
             }
@@ -136,14 +136,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                 {
                     if (var_2 >= 6 && var_2 < 10)
                     {
-                        CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                        JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                     }
                     else
                     {
                         if (var_2 >= 10 && var_2 < 18)
                         {
                             VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                            CallScript(EventScript_1080_FestivalEvent_SpringHorseRace_Opening);
+                            JumpToScript(EventScript_1080_FestivalEvent_SpringHorseRace_Opening);
                         }
                     }
                 }
@@ -155,14 +155,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                         {
                             if (var_2 >= 6 && var_2 < 10)
                             {
-                                CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                             }
                             else
                             {
                                 if (var_2 >= 10 && var_2 < 12)
                                 {
                                     VarSet(VAR_COOKING_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                                    CallScript(EventScript_1100_FestivalEvent_CookingFestival_Opening);
+                                    JumpToScript(EventScript_1100_FestivalEvent_CookingFestival_Opening);
                                 }
                             }
                         }
@@ -196,7 +196,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                     }
                                 }
                                 VarSet(VAR_COOKING_FESTIVAL_COMPLETED, FESTIVAL_PHASE_INITIAL);
-                                CallScript(EventScript_1114_FestivalEvent_CookingFestival_JudgingSceneSetup);
+                                JumpToScript(EventScript_1114_FestivalEvent_CookingFestival_JudgingSceneSetup);
                             }
                         }
                     }
@@ -206,7 +206,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                         {
                             if (var_2 >= 6 && var_2 < 10)
                             {
-                                CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                                 return;
                             }
                             else
@@ -214,7 +214,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                 if (var_2 >= 10 && var_2 < 18)
                                 {
                                     VarSet(VAR_CHICKEN_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                                    CallScript(EventScript_1161_FestivalEvent_ChickenFestival_OpeningScene);
+                                    JumpToScript(EventScript_1161_FestivalEvent_ChickenFestival_OpeningScene);
                                 }
                             }
                         }
@@ -224,14 +224,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                             {
                                 if (var_2 >= 6 && var_2 < 10)
                                 {
-                                    CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                    JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                                 }
                                 else
                                 {
                                     if (var_2 >= 10 && var_2 < 18)
                                     {
                                         VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_INITIAL);
-                                        CallScript(EventScript_1165_FestivalEvent_CowFestival_Opening);
+                                        JumpToScript(EventScript_1165_FestivalEvent_CowFestival_Opening);
                                     }
                                 }
                             }
@@ -241,14 +241,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                 {
                                     if (var_2 >= 6 && var_2 < 10)
                                     {
-                                        CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                        JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                                     }
                                     else
                                     {
                                         if (var_2 >= 10 && var_2 < 18)
                                         {
                                             VarSet(VAR_HARVEST_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                                            CallScript(EventScript_1217_FestivalEvent_HarvestFestival_IngredientContributionSceneSetup);
+                                            JumpToScript(EventScript_1217_FestivalEvent_HarvestFestival_IngredientContributionSceneSetup);
                                         }
                                     }
                                 }
@@ -258,14 +258,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                     {
                                         if (var_2 >= 6 && var_2 < 10)
                                         {
-                                            CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                            JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                                         }
                                         else
                                         {
                                             if (var_2 >= 10 && var_2 < 18)
                                             {
                                                 VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                                                CallScript(EventScript_1246_FestivalEvent_FallHorseRace_Opening);
+                                                JumpToScript(EventScript_1246_FestivalEvent_FallHorseRace_Opening);
                                             }
                                         }
                                     }
@@ -275,14 +275,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                         {
                                             if (var_2 >= 6 && var_2 < 10)
                                             {
-                                                CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                                JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                                             }
                                             else
                                             {
                                                 if (var_2 >= 10 && var_2 < 18)
                                                 {
                                                     VarSet(VAR_SHEEP_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
-                                                    CallScript(EventScript_1266_FestivalEvent_SheepFestival_Opening);
+                                                    JumpToScript(EventScript_1266_FestivalEvent_SheepFestival_Opening);
                                                 }
                                             }
                                         }
@@ -292,14 +292,14 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                             {
                                                 if (var_2 >= 6 && var_2 < 18)
                                                 {
-                                                    CallScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
+                                                    JumpToScript(EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance);
                                                 }
                                                 else
                                                 {
                                                     if (var_2 >= 18)
                                                     {
                                                         VarSet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                                                        CallScript(EventScript_1308_FestivalEvent_NewYearsEve_NoodleFestivalOpening);
+                                                        JumpToScript(EventScript_1308_FestivalEvent_NewYearsEve_NoodleFestivalOpening);
                                                     }
                                                 }
                                             }

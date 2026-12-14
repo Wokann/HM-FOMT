@@ -9,11 +9,11 @@ void EventScript_0755_NPCEvent_JeffAndSasha_StoreCreditLesson_FollowupSashaDialo
     if (VarGet(VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_SASHA);
-        TalkMessage(gText_NPCEvent_JeffAndSasha_StoreCreditLesson_Sasha_Followup_SashaHopesLessonCuresJeffsCreditHabit);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_JeffAndSasha_StoreCreditLesson_Sasha_Followup_SashaHopesLessonCuresJeffsCreditHabit);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_SASHA);
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
     }

@@ -7,28 +7,28 @@
 void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
-    if (VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityMap(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMap(ENTITY_ELLI) == MAP_FARMHOUSE)
+    if (VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityMapId(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMapId(ENTITY_ELLI) == MAP_FARMHOUSE)
     {
-        SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WITH_NEWBORN);
+        SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_WITH_NEWBORN);
         var_5 = FALSE;
     }
     else
     {
-        SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
+        SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
         var_5 = TRUE;
     }
     var_4 = GetEntityFacing(ENTITY_ELLI);
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_14)
     {
-        switch (GetEntityMap(ENTITY_ELLI))
+        switch (GetEntityMapId(ENTITY_ELLI))
         {
             case MAP_FARM:
-                CallScript(EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli);
+                JumpToScript(EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli);
                 break;
         }
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ELLI);
     if (HasMetNpc(ENTITY_ELLI) == FALSE)
     {
@@ -37,7 +37,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
         {
             ShowTalkHeartIndicator(ENTITY_ELLI);
         }
-        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_ELLI);
     }
     else
@@ -383,7 +383,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse);
                 }
                 else
                 {
@@ -392,7 +392,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                     {
                         ShowTalkHeartIndicator(ENTITY_ELLI);
                     }
-                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
                 }
             }
             else
@@ -403,14 +403,14 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                     }
                     else
                     {
                         if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                         }
                         else
                         {
@@ -419,7 +419,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
                             }
-                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
                         }
                     }
                 }
@@ -432,7 +432,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             else
                             {
@@ -441,7 +441,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_FAVORITE_GIFT:
@@ -449,7 +449,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
                             }
                             else
                             {
@@ -458,7 +458,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_LIKED_GIFT:
@@ -466,7 +466,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
                             }
                             else
                             {
@@ -475,7 +475,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_NEUTRAL_GIFT:
@@ -483,7 +483,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
                             }
                             else
                             {
@@ -492,7 +492,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_AnyMarriageStateNeutralGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_DISLIKED_GIFT:
@@ -500,7 +500,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
                             }
                             else
                             {
@@ -509,7 +509,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_HATED_GIFT:
@@ -517,7 +517,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
                             }
                             else
                             {
@@ -526,7 +526,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                             }
                             break;
                         case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
@@ -534,7 +534,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
                             }
                             else
                             {
@@ -543,7 +543,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
                             }
                             break;
                         case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
@@ -551,7 +551,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
                             }
                             else
                             {
@@ -560,7 +560,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                             }
                             break;
                         case NPC_INTERACTION_ACCESSORY:
@@ -568,14 +568,14 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
                             }
                             else
                             {
                                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseAccessoryGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseAccessoryGiftResponse);
                                 }
                                 else
                                 {
@@ -584,7 +584,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
                                 }
                             }
                             break;
@@ -593,14 +593,14 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
                             }
                             else
                             {
                                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse);
                                 }
                                 else
                                 {
@@ -609,7 +609,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
                                 }
                             }
                             break;
@@ -618,14 +618,14 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
                             }
                             else
                             {
                                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpousePerfumeGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpousePerfumeGiftResponse);
                                 }
                                 else
                                 {
@@ -634,7 +634,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
                                 }
                             }
                             break;
@@ -642,7 +642,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingRivalSpouseGiftResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingRivalSpouseGiftResponse);
                                 VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                             }
                             else
@@ -651,7 +651,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
                                     VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                                 }
                                 else
@@ -663,7 +663,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         {
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
                                         }
-                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
+                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
                                         VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                                     }
                                     else
@@ -675,7 +675,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
                                             }
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
                                             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, FALSE);
                                             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                                         }
@@ -840,7 +840,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
             }
             AddNpcFriendship(ENTITY_ELLI, var_1);
             AddMarriageCandidateLove(ENTITY_ELLI, var_2);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_THANKSGIVING_GIFT)
             {
                 UsePlayerHeldItem();
@@ -858,18 +858,18 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_BlueFeatherProposalAccepted);
-                            TalkClose();
+                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_BlueFeatherProposalAccepted);
+                            CloseTalkWindow();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                             VarSet(VAR_ELLI_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-                            CallScript(EventScript_0077_LoveEvent_Elli_ProposalAccepted);
+                            JumpToScript(EventScript_0077_LoveEvent_Elli_ProposalAccepted);
                         }
                         else
                         {
                             if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseCommentsOnBlueFeather);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseCommentsOnBlueFeather);
                             }
                             else
                             {
@@ -878,7 +878,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_BlueFeatherProposalRequirementsNotMetResponse);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_BlueFeatherProposalRequirementsNotMetResponse);
                             }
                         }
                         break;
@@ -890,35 +890,35 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitation);
-                    var_3 = TalkChoice2(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationChoiceAccept, gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline);
+                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitation);
+                    var_3 = Show2TalkChoices(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationChoiceAccept, gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline);
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationAccepted);
+                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationAccepted);
                             VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_ELLI_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationDeclined);
+                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationDeclined);
                             VarSet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED, TRUE);
                             break;
                     }
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_ELLI))
+                    switch (GetEntityMapId(ENTITY_ELLI))
                     {
                         case MAP_FARMHOUSE:
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder);
                             }
                             else
                             {
@@ -930,13 +930,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage1FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage1FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage1RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage1RepeatConversation);
                                         }
                                     }
                                     else
@@ -947,13 +947,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage2FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage2FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage2RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage2RepeatConversation);
                                             }
                                         }
                                         else
@@ -964,13 +964,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage3FirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage3FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage3RepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage3RepeatConversation);
                                                 }
                                             }
                                             else
@@ -981,13 +981,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentRepeatConversation);
                                                     }
                                                 }
                                             }
@@ -1004,13 +1004,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewbornFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewbornFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewbornRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewbornRepeatConversation);
                                             }
                                         }
                                         else
@@ -1021,13 +1021,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildGrowingFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildGrowingFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildGrowingRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildGrowingRepeatConversation);
                                                 }
                                             }
                                             else
@@ -1038,13 +1038,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1055,13 +1055,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1072,13 +1072,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterRepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -1094,13 +1094,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
@@ -1113,13 +1113,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseSharedGreenOrYellowHeartMorningFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseSharedGreenOrYellowHeartMorningFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1130,13 +1130,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
                                                         }
                                                     }
                                                 }
@@ -1151,13 +1151,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseSharedGreenOrYellowHeartMorningFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseSharedGreenOrYellowHeartMorningFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1168,13 +1168,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -1189,13 +1189,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
                                                             }
                                                         }
                                                         else
@@ -1206,13 +1206,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
                                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
                                                                 }
                                                             }
                                                         }
@@ -1227,13 +1227,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
                                                                 }
                                                             }
                                                             else
@@ -1244,13 +1244,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
                                                                     }
                                                                 }
                                                             }
@@ -1274,13 +1274,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyFirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyRepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyRepeatConversation);
                                         }
                                     }
                                 }
@@ -1294,13 +1294,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthRepeatConversation);
                                             }
                                         }
                                     }
@@ -1312,13 +1312,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicBelowGreenHeartFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicBelowGreenHeartFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicBelowGreenHeartRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
@@ -1329,13 +1329,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicGreenHeartFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicGreenHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicGreenHeartRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicGreenHeartRepeatConversation);
                                                 }
                                             }
                                             else
@@ -1346,13 +1346,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicYellowHeartFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicYellowHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicYellowHeartRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicYellowHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1363,13 +1363,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1380,13 +1380,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartRepeatConversation);
                                                             }
                                                         }
                                                     }
@@ -1405,12 +1405,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship0To24RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship0To24RepeatConversation);
                                         }
                                     }
                                     else
@@ -1420,12 +1420,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship25To49FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship25To49FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship25To49RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship25To49RepeatConversation);
                                             }
                                         }
                                         else
@@ -1435,12 +1435,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship50To74RepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship50To74RepeatConversation);
                                                 }
                                             }
                                             else
@@ -1450,12 +1450,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship75To99RepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship75To99RepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1465,12 +1465,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship100To149RepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship100To149RepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1480,12 +1480,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship150To199FirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship150To199FirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship150To199RepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship150To199RepeatConversation);
                                                             }
                                                         }
                                                         else
@@ -1495,12 +1495,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtLeast200FirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtLeast200FirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtLeast200RepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtLeast200RepeatConversation);
                                                                 }
                                                             }
                                                         }
@@ -1519,12 +1519,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99RepeatConversation);
                                             }
                                         }
                                         else
@@ -1534,12 +1534,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199RepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199RepeatConversation);
                                                 }
                                             }
                                             else
@@ -1549,12 +1549,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200FirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200FirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200RepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200RepeatConversation);
                                                     }
                                                 }
                                             }
@@ -1568,13 +1568,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerFianceeClinicFirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerFianceeClinicFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerFianceeClinicRepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerFianceeClinicRepeatConversation);
                                             }
                                         }
                                         else
@@ -1585,13 +1585,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlackHeartFirstConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlackHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlackHeartRepeatConversation);
+                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlackHeartRepeatConversation);
                                                 }
                                             }
                                             else
@@ -1602,13 +1602,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedPurpleOrBlueHeartFirstConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedPurpleOrBlueHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicPurpleHeartRepeatConversation);
+                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicPurpleHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
@@ -1619,13 +1619,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedPurpleOrBlueHeartFirstConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedPurpleOrBlueHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlueHeartRepeatConversation);
+                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlueHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
@@ -1636,13 +1636,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicGreenHeartFirstConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicGreenHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicGreenHeartRepeatConversation);
+                                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicGreenHeartRepeatConversation);
                                                             }
                                                         }
                                                         else
@@ -1653,13 +1653,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartFirstConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartRepeatConversation);
+                                                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartRepeatConversation);
                                                                 }
                                                             }
                                                             else
@@ -1670,13 +1670,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartFirstConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartRepeatConversation);
+                                                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartRepeatConversation);
                                                                     }
                                                                 }
                                                                 else
@@ -1687,13 +1687,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartFirstConversation);
+                                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartFirstConversation);
                                                                         }
                                                                         else
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartRepeatConversation);
+                                                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartRepeatConversation);
                                                                         }
                                                                     }
                                                                 }
@@ -1719,13 +1719,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9RepeatConversation);
                                         }
                                     }
                                     else
@@ -1734,15 +1734,15 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9RepeatConversationPart1);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9RepeatConversationPart1);
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9RepeatConversationPart2);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9RepeatConversationPart2);
                                         }
                                     }
                                 }
@@ -1752,7 +1752,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
-                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FSharedRivalSpouse9To19OrNonRival13To16Conversation);
+                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FSharedRivalSpouse9To19OrNonRival13To16Conversation);
                                     }
                                     else
                                     {
@@ -1762,15 +1762,15 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19FirstConversationPart1);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19FirstConversationPart1);
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19FirstConversationPart2);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19FirstConversationPart2);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19RepeatConversation);
                                             }
                                         }
                                         else
@@ -1779,13 +1779,13 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDayOutside6To19FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDayOutside6To19FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDayOutside6To19RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDayOutside6To19RepeatConversation);
                                             }
                                         }
                                     }
@@ -1804,7 +1804,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
                                             }
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19FirstConversation);
                                         }
                                         else
                                         {
@@ -1813,7 +1813,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
                                             }
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19RepeatConversation);
                                         }
                                     }
                                     else
@@ -1825,7 +1825,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
                                             }
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19FirstConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19FirstConversation);
                                         }
                                         else
                                         {
@@ -1834,7 +1834,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             {
                                                 ShowTalkHeartIndicator(ENTITY_ELLI);
                                             }
-                                            TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19RepeatConversation);
+                                            ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19RepeatConversation);
                                         }
                                     }
                                 }
@@ -1847,7 +1847,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         {
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
                                         }
-                                        TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FSharedRivalSpouse9To19OrNonRival13To16Conversation);
+                                        ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FSharedRivalSpouse9To19OrNonRival13To16Conversation);
                                     }
                                     else
                                     {
@@ -1860,7 +1860,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                                 }
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19FirstConversation);
                                             }
                                             else
                                             {
@@ -1869,7 +1869,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                                 }
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19RepeatConversation);
                                             }
                                         }
                                         else
@@ -1881,7 +1881,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                                 }
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19FirstConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19FirstConversation);
                                             }
                                             else
                                             {
@@ -1890,7 +1890,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 {
                                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                                 }
-                                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19RepeatConversation);
+                                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19RepeatConversation);
                                             }
                                         }
                                     }
@@ -1903,12 +1903,12 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseRivalSpouseFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseRivalSpouseFirstConversation);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseRivalSpouseRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseRivalSpouseRepeatConversation);
                                 }
                             }
                             else
@@ -1920,7 +1920,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseNonRivalFirstConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseNonRivalFirstConversation);
                                 }
                                 else
                                 {
@@ -1929,7 +1929,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     {
                                         ShowTalkHeartIndicator(ENTITY_ELLI);
                                     }
-                                    TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseNonRivalRepeatConversation);
+                                    ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_EllenHouseNonRivalRepeatConversation);
                                 }
                             }
                             break;
@@ -1941,7 +1941,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SupermarketFirstConversation);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SupermarketFirstConversation);
                             }
                             else
                             {
@@ -1950,7 +1950,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                 {
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                 }
-                                TalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SupermarketRepeatConversation);
+                                ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SupermarketRepeatConversation);
                             }
                             break;
                     }
@@ -1967,6 +1967,6 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ELLI, var_4);
 }

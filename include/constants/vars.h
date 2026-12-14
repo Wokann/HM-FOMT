@@ -128,7 +128,7 @@
  * GAMECUBE_LINK_LEVEL is the Harvest Goddess mediated GBA/GameCube link
  * progress accumulator (capped at 138 in FoMT and 158 in MFoMT).
  * SHARED_CALLED_SCRIPT_ARGUMENT is the explicit integer channel used to pass
- * context through argument-free CallScript calls; it is transient plumbing,
+ * context through argument-free JumpToScript calls; it is transient plumbing,
  * not a persistent story flag.
  * Starry Night is modeled separately. FoMT has five invitation and five
  * candidate-household event fields plus the married farmhouse event. Its next
@@ -348,7 +348,7 @@
  * 两个更靠后的运行时字段在男女版使用不同编号但保持相同语义：
  * GAMECUBE_LINK_LEVEL 是由女神界面维护的 GBA/GameCube 联动进度累计值（FoMT
  * 上限 138，MFoMT 上限 158）；SHARED_CALLED_SCRIPT_ARGUMENT 是无参数
- * CallScript 调用之间显式传递整数上下文的临时通道，不是持久剧情 Flag。
+ * JumpToScript 调用之间显式传递整数上下文的临时通道，不是持久剧情 Flag。
  * 星夜祭也按男女版分别建模：FoMT 有五个邀请状态、五个候选人家庭事件状态，
  * 以及一个婚后自宅事件；随后依次是 Thomas 冬 25 日袜子送礼事件及其离场路线
  * 标记、除夕荞麦面祭事件和元旦日出事件。MFoMT 有十个邀请状态、五个女性朋友

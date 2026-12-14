@@ -215,7 +215,7 @@ u32 GameScene::GetEntityFacing(u32 id)
     return entity != nullptr ? entity->facing : 0;
 }
 
-u32 GameScene::GetEntityMap(u32 id)
+u32 GameScene::GetEntityMapId(u32 id)
 {
     AEntity * entity = state->game_object->GetEntity(id);
     u32 map = MAP_NONE;
@@ -254,7 +254,7 @@ void GameScene::WaitForEntityMovement(u32 id)
         current->script_state = 0x16;
 }
 
-void GameScene::SetEntityAnim(u32 id, u32 animation)
+void GameScene::SetEntityAnimation(u32 id, u32 animation)
 {
     AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(id));
     if (entity != nullptr && entity->anim_id != animation)
@@ -265,14 +265,14 @@ void GameScene::IgnoreScriptArgument(i32)
 {
 }
 
-void GameScene::HideEntity(u32 id)
+void GameScene::MoveEntityOffMap(u32 id)
 {
     AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(id));
     if (entity != nullptr)
         entity->PutOutOfTown();
 }
 
-void GameScene::OffsetEntityPosition(u32 id, i32 delta_x, i32 delta_y)
+void GameScene::ShowHarvestSpriteEffectAtOffset(u32 id, i32 delta_x, i32 delta_y)
 {
     AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(id));
     if (entity != nullptr) {
@@ -287,14 +287,14 @@ void GameScene::OffsetEntityPosition(u32 id, i32 delta_x, i32 delta_y)
     }
 }
 
-void GameScene::StartEntityEffect(u32 id, u32 effect, u32 persistent)
+void GameScene::ShowEntityEmote(u32 id, u32 effect, u32 persistent)
 {
     AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(id));
     if (entity != nullptr)
         StartActorSpriteEffect(*entity, effect, persistent != 0);
 }
 
-void GameScene::StopEntityEffect(u32 id)
+void GameScene::HideEntityEmote(u32 id)
 {
     AActorEntity * entity = static_cast<AActorEntity *>(state->game_object->GetEntity(id));
     if (entity != nullptr)
@@ -339,13 +339,13 @@ void GameScene::StopBGM()
     state->bgm_player.Stop();
 }
 
-void GameScene::PlaySong(i32 mode, u32 sequence)
+void GameScene::PlaySoundSequence(i32 mode, u32 sequence)
 {
     HardwareMusicPlayerSlot * player = state->song_players.FindAvailable();
     StartSceneSong(player, mode, static_cast<u16>(sequence));
 }
 
-void GameScene::StopAllSongs()
+void GameScene::StopAllSoundSequences()
 {
     StopAllHardwareMusicPlayers();
 }
@@ -363,7 +363,7 @@ template<u32 Portrait> static inline void CreateGameTalkWindow(GameSceneTalkWind
     InstallGameTalkWindow(owner,
         new UiStateOwner(0, 31, 0, Portrait, ObjTileCollection(), ObjPaletteCollection()));
 }
-void GameScene::TalkOpen()
+void GameScene::OpenTalkWindow()
 {
     GameSceneState * current = state;
     current->time_window = nullptr;
@@ -380,7 +380,7 @@ void GameScene::TalkOpen()
     }
 }
 
-void GameScene::TalkResetUi()
+void GameScene::ClearTalkWindowAndHud()
 {
     GameSceneState * current = state;
     current->time_window = nullptr;
@@ -389,7 +389,7 @@ void GameScene::TalkResetUi()
     current->display.registers.control.dispcnt &= ~DISPCNT_BG0_ON;
 }
 
-void GameScene::TalkClose()
+void GameScene::CloseTalkWindow()
 {
     GameSceneState * current = state;
     if (UiStateOwner * window = current->talk_window.Get()) {
@@ -401,7 +401,7 @@ void GameScene::TalkClose()
     }
 }
 
-void GameScene::TalkMessage(char const * text, u32 rate)
+void GameScene::ShowTalkMessage(char const * text, u32 rate)
 {
     GameSceneState * current = state;
     if (UiStateOwner * window = current->talk_window.Get()) {
@@ -491,7 +491,7 @@ void GameScene::TalkHideHeartIndicator()
         window->HideHeartIndicator();
 }
 
-void GameScene::TalkPromptChoices(char const * prompt, char const * first, char const * second,
+void GameScene::ShowTalkPromptChoices(char const * prompt, char const * first, char const * second,
     char const * third, char const * fourth)
 {
     GameSceneState * current = state;
@@ -517,7 +517,7 @@ void GameScene::TalkPromptChoices(char const * prompt, char const * first, char 
     }
 }
 
-void GameScene::TalkChoices(char const * first, char const * second, char const * third,
+void GameScene::ShowTalkChoices(char const * first, char const * second, char const * third,
     char const * fourth, char const * fifth, char const * sixth)
 {
     GameSceneState * current = state;
@@ -629,7 +629,7 @@ void GameScene::TextVariableSetNumberFieldWidth(u32 slot, i32 value, u32 width)
     current->text_variables->Set(slot, text);
 }
 
-void GameScene::CallScript(i32 script_id, i32 context_value)
+void GameScene::JumpToScript(i32 script_id, i32 context_value)
 {
     GameSceneState * current = state;
     GameSceneScriptController * controller =
@@ -757,7 +757,7 @@ void GameScene::OpenPoultryFarmShop()
     current->script_state = 0x18;
 }
 
-void GameScene::OpenSpecialMerchantShop()
+void GameScene::OpenVanShop()
 {
     GameSceneState * current = state;
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SPECIAL_MERCHANT_SHOP);

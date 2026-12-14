@@ -6,7 +6,7 @@
 
 void EventScript_0340_LocationInteraction_InspectWineryBasementStairs(void)
 {
-    TalkOpen();
-    TalkMessage(gText_LocationInteraction_InspectWineryBasementStairs);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_LocationInteraction_InspectWineryBasementStairs);
+    CloseTalkWindow();
 }

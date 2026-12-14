@@ -22,37 +22,37 @@ struct ScriptCall {
         /* 0x00A */ MoveEntityYTo,
         /* 0x00B */ MoveEntityYToQ16,
         /* 0x00C */ WaitForEntityMovement,
-        /* 0x00D */ SetEntityAnim,
+        /* 0x00D */ SetEntityAnimation,
         /* 0x00E */ IgnoreScriptArgument,
-        /* 0x00F */ HideEntity,
+        /* 0x00F */ MoveEntityOffMap,
         /* 0x010 */ SetEntityAuxRenderProfile,
-        /* 0x011 */ StartEntityEffect,
-        /* 0x012 */ StopEntityEffect,
+        /* 0x011 */ ShowEntityEmote,
+        /* 0x012 */ HideEntityEmote,
         /* 0x013 */ GetOppositeFacing,
-        /* 0x014 */ GetEntityMap,
-        /* 0x015 */ OffsetEntityPosition,
+        /* 0x014 */ GetEntityMapId,
+        /* 0x015 */ ShowHarvestSpriteEffectAtOffset,
         /* 0x016 */ ChangeMap,
         /* 0x017 */ PanCameraTo,
         /* 0x018 */ WaitForCameraMovement,
         /* 0x019 */ PlayBGM,
         /* 0x01A */ StopBGM,
-        /* 0x01B */ PlaySong,
-        /* 0x01C */ StopAllSongs,
+        /* 0x01B */ PlaySoundSequence,
+        /* 0x01C */ StopAllSoundSequences,
         /* 0x01D */ FadeOutBGM,
-        /* 0x01E */ ResetTalkUi,
-        /* 0x01F */ TalkOpen,
-        /* 0x020 */ TalkClose,
-        /* 0x021 */ TalkMessage,
-        /* 0x022 */ TalkMessageSlow,
-        /* 0x023 */ TalkMessageInstant,
-        /* 0x024 */ TalkPromptChoice2,
-        /* 0x025 */ TalkPromptChoice3,
-        /* 0x026 */ TalkPromptChoice4,
-        /* 0x027 */ TalkChoice2,
-        /* 0x028 */ TalkChoice3,
-        /* 0x029 */ TalkChoice4,
-        /* 0x02A */ TalkChoice5,
-        /* 0x02B */ TalkChoice6,
+        /* 0x01E */ ClearTalkWindowAndHud,
+        /* 0x01F */ OpenTalkWindow,
+        /* 0x020 */ CloseTalkWindow,
+        /* 0x021 */ ShowTalkMessage,
+        /* 0x022 */ ShowSlowTalkMessage,
+        /* 0x023 */ ShowInstantTalkMessage,
+        /* 0x024 */ ShowTalkPromptWith2Choices,
+        /* 0x025 */ ShowTalkPromptWith3Choices,
+        /* 0x026 */ ShowTalkPromptWith4Choices,
+        /* 0x027 */ Show2TalkChoices,
+        /* 0x028 */ Show3TalkChoices,
+        /* 0x029 */ Show4TalkChoices,
+        /* 0x02A */ Show5TalkChoices,
+        /* 0x02B */ Show6TalkChoices,
         /* 0x02C */ SetTalkNameplateCharacter,
         /* 0x02D */ SetTalkNameplateText,
         /* 0x02E */ ClearTalkNameplate,
@@ -64,10 +64,10 @@ struct ScriptCall {
         /* 0x034 */ FadeInScreen,
         /* 0x035 */ FadeInScreenWithoutSceneHook,
         /* 0x036 */ WaitFrames,
-        /* 0x037 */ CallScript,
-        /* 0x038 */ SetTextVariableNumber,
-        /* 0x039 */ SetTextVariableNumberFieldWidth,
-        /* 0x03A */ SetTextVariableString,
+        /* 0x037 */ JumpToScript,
+        /* 0x038 */ SetTextVariableToNumber,
+        /* 0x039 */ SetTextVariableToFixedWidthNumber,
+        /* 0x03A */ SetTextVariableToString,
         /* 0x03B */ RandomU15,
         /* 0x03C */ RandomIntInclusive,
         /* 0x03D */ VarGet,
@@ -77,7 +77,7 @@ struct ScriptCall {
         /* 0x041 */ IsPlayerHeldItemWrapped,
         /* 0x042 */ GetPlayerHeldFoodId,
         /* 0x043 */ GetPlayerHeldArticleId,
-        /* 0x044 */ GetHeldChickenSlot,
+        /* 0x044 */ GetPlayerHeldChickenSlot,
         /* 0x045 */ UsePlayerHeldItem,
         /* 0x046 */ ClearPlayerHeldItem,
         /* 0x047 */ SetPlayerHeldFood,
@@ -120,11 +120,11 @@ struct ScriptCall {
         /* 0x06C */ GetPresentedItemKind,
         /* 0x06D */ GetPresentedItemId,
         /* 0x06E */ IsPresentedItemGiftWrapped,
-        /* 0x06F */ CanReceiveTool,
-        /* 0x070 */ CanReceiveFood,
-        /* 0x071 */ CanReceiveArticle,
+        /* 0x06F */ CanStoreTool,
+        /* 0x070 */ CanStoreFood,
+        /* 0x071 */ CanStoreArticle,
         /* 0x072 */ GivePlayerBasket,
-        /* 0x073 */ PlayerHasBasket,
+        /* 0x073 */ PlayerOwnsBasket,
         /* 0x074 */ UpgradeRucksack,
         /* 0x075 */ GetRucksackUpgradeLevel,
         /* 0x076 */ SetPlayerActorUpdateSuspended,
@@ -159,7 +159,7 @@ struct ScriptCall {
         /* 0x093 */ OpenWineryShop,
         /* 0x094 */ OpenInnShop,
         /* 0x095 */ OpenPoultryFarmShop,
-        /* 0x096 */ OpenSpecialMerchantShop,
+        /* 0x096 */ OpenVanShop,
         /* 0x097 */ OpenGiftWrappingMenu,
         /* 0x098 */ ShowReferencePage,
         /* 0x099 */ OpenBookList,
@@ -185,11 +185,11 @@ struct ScriptCall {
         /* 0x0AD */ RestoreAfterCookingMenu,
         /* 0x0AE */ PrepareRecipeMenuTransition,
         /* 0x0AF */ RestoreAfterRecipeMenu,
-        /* 0x0B0 */ RecordPlayerHasAlbum,
+        /* 0x0B0 */ IsAlbumInRecordPlayer,
         /* 0x0B1 */ SwapRecordPlayerAlbum,
         /* 0x0B2 */ RemoveRecordPlayerAlbum,
-        /* 0x0B3 */ LightFireplaceAtLocation,
-        /* 0x0B4 */ IsFireplaceLitAtLocation,
+        /* 0x0B3 */ LightFireplaceOnMap,
+        /* 0x0B4 */ IsFireplaceLitOnMap,
         /* 0x0B5 */ SetVaseArticleId,
         /* 0x0B6 */ GetVaseArticleId,
         /* 0x0B7 */ IsChickenFeedTroughFilled,
@@ -198,13 +198,13 @@ struct ScriptCall {
         /* 0x0BA */ IsIncubatorOccupied,
         /* 0x0BB */ GetIncubatorCapacity,
         /* 0x0BC */ IsEggReadyToHatch,
-        /* 0x0BD */ AttemptEggHatch,
+        /* 0x0BD */ TryHatchEgg,
         /* 0x0BE */ IsBarnFeedTroughFilled,
         /* 0x0BF */ FillBarnFeedTrough,
         /* 0x0C0 */ StartShipmentBoxDepositAnimation,
         /* 0x0C1 */ GetPregnancyStallCapacity,
         /* 0x0C2 */ IsBarnAnimalReadyToGiveBirth,
-        /* 0x0C3 */ AttemptBarnAnimalBirth,
+        /* 0x0C3 */ TryDeliverBarnAnimal,
         /* 0x0C4 */ BuildMountainCottage,
         /* 0x0C5 */ BuildSeasideCottage,
         /* 0x0C6 */ HasGoldenLumberOnFarm,
@@ -218,7 +218,7 @@ struct ScriptCall {
         /* 0x0CE */ HasHarvestSpritePlayedMinigameToday,
         /* 0x0CF */ HasHarvestSpriteMinigameExperience,
         /* 0x0D0 */ StartHarvestSpriteTask,
-        /* 0x0D1 */ ScheduleHarvestSpriteTaskToEndAfterToday,
+        /* 0x0D1 */ EndHarvestSpriteTaskAfterToday,
         /* 0x0D2 */ IsHarvestSpriteDailyWorkComplete,
         /* 0x0D3 */ RunHarvestSpriteAnimalCareMinigame,
         /* 0x0D4 */ RunHarvestSpriteHarvestingMinigame,
@@ -255,11 +255,11 @@ struct ScriptCall {
         /* 0x0F3 */ CollectBlacksmithOrder,
         /* 0x0F4 */ SetGameTime,
         /* 0x0F5 */ IsLetterWaiting,
-        /* 0x0F6 */ HasReceivedLetter,
+        /* 0x0F6 */ IsLetterRead,
         /* 0x0F7 */ DeliverLetter,
         /* 0x0F8 */ MarkLetterRead,
         /* 0x0F9 */ GetWaitingLetterCount,
-        /* 0x0FA */ GetSavedLetterCount,
+        /* 0x0FA */ GetReadLetterCount,
         /* 0x0FB */ ShowTelevisionMessage,
         /* 0x0FC */ SetTelevisionProgram,
         /* 0x0FD */ EndTelevisionProgram,
@@ -269,8 +269,8 @@ struct ScriptCall {
         /* 0x101 */ RemoveFarmHorse,
         /* 0x102 */ SetTextVariableToAnimalName,
         /* 0x103 */ GetInteractingAnimalIndex,
-        /* 0x104 */ HasAnimalBeenTalkedTo,
-        /* 0x105 */ SetAnimalTalkedTo,
+        /* 0x104 */ WasAnimalSpokenToToday,
+        /* 0x105 */ MarkAnimalSpokenTo,
         /* 0x106 */ AddAnimalAffection,
         /* 0x107 */ IsAnimalUnhappy,
         /* 0x108 */ IsAnimalSick,
@@ -280,7 +280,7 @@ struct ScriptCall {
         /* 0x10C */ GetAnimalAffection,
         /* 0x10D */ GetAnimalGrowthStage,
         /* 0x10E */ IsSheepSheared,
-        /* 0x10F */ CountAnimalsByLifeState,
+        /* 0x10F */ CountLivestockByLifeState,
         /* 0x110 */ ShowLivestockNeglectDeathSummary,
         /* 0x111 */ RemoveLivestockDeadFromNeglect,
         /* 0x112 */ ShowNaturalLivestockDeathSummary,
@@ -293,9 +293,9 @@ struct ScriptCall {
         /* 0x119 */ ClearContestAnimal,
         /* 0x11A */ GetContestAnimalIndex,
         /* 0x11B */ SetTextVariableToCaughtFishName,
-        /* 0x11C */ GetCaughtFishSize,
-        /* 0x11D */ IsCaughtFishMaximumSize,
-        /* 0x11E */ IsCaughtFishKing,
+        /* 0x11C */ GetCaughtFishSizeInCentimeters,
+        /* 0x11D */ IsCaughtFishAtMaximumSize,
+        /* 0x11E */ IsKingFishCatch,
         /* 0x11F */ SelectMoonViewingPartner,
         /* 0x120 */ GetCookingFestivalDishRating,
         /* 0x121 */ SelectThomasStockingGift,
@@ -309,7 +309,7 @@ struct ScriptCall {
         /* 0x129 */ CureAllSickLivestock,
         /* 0x12A */ AddAffectionToAllFarmAnimals,
         /* 0x12B */ EnableShootingStarShippingBonus,
-        /* 0x12C */ GetAmountShipped,
+        /* 0x12C */ GetProductShipmentCount,
         /* 0x12D */ CreatePlayerChildEntity,
         /* 0x12E */ RelocateEntityToMap,
         /* 0x12F */ CreateNewYearSunriseEffect,
@@ -321,7 +321,7 @@ struct ScriptCall {
         /* 0x135 */ DescendMineFloor,
         /* 0x136 */ IsToolCursed,
         /* 0x137 */ AdvanceCursedToolEquippedDays,
-        /* 0x138 */ AttemptChurchCursedToolRemoval,
+        /* 0x138 */ TryRemoveCursedToolAtChurch,
         /* 0x139 */ CreateEventIcon,
         /* 0x13A */ RemoveEventIcon,
         /* 0x13B */ GetFoodIconId,
@@ -572,7 +572,7 @@ void WaitForEntityMovement(EntityId entity_id);
  * Parameters: entity_id is the runtime map entity ID; animation_id is the
  * group's base ID in the target-specific ANIMATION_ID_* domain, not an
  * already direction-adjusted frame/animation ID. AActorEntity::SetAnim stores
- * the base and refreshes base + current facing. SetEntityAnim skips this call
+ * the base and refreshes base + current facing. SetEntityAnimation skips this call
  * when the entity is absent or already has that base, so repeating it does
  * not restart the animation. SetEntityFacing changes the directional offset.
  * Native SetAnim entries are FoMT-US 0x080321B0, FoMT-JP 0x08031F44,
@@ -584,13 +584,13 @@ void WaitForEntityMovement(EntityId entity_id);
  * 参数：entity_id 为运行时地图实体 ID；animation_id 是目标版本 ANIMATION_ID_*
  * 域内的动画组起点，不是已经加过朝向偏移的动画编号或帧编号。
  * AActorEntity::SetAnim 保存组起点，再刷新“起点 + 当前朝向”。实体不存在或
- * 已经使用该组时，SetEntityAnim 不调用刷新，因此重复设置不会重启动画；
+ * 已经使用该组时，SetEntityAnimation 不调用刷新，因此重复设置不会重启动画；
  * SetEntityFacing 则改变朝向偏移。四版 SetAnim 原生入口依次为 0x080321B0、
  * 0x08031F44、0x0803256C、0x080323E0，其函数体逐字节一致。
  * 并非任意物理 ANIMATION_ID_* 都适合作为组起点；编译器原样保留输入整数，
  * 不会擅自将其对齐到某个动画组。
  */
-void SetEntityAnim(EntityId entity_id, AnimationId animation_id);
+void SetEntityAnimation(EntityId entity_id, AnimationId animation_id);
 
 /*
  * Compatibility no-op at callable slot 0x00E. The VM consumes one integer.
@@ -619,7 +619,7 @@ void IgnoreScriptArgument(int unused_value);
  * 参数：entity_id 使用运行时场景实体编号域。本操作不会销毁实体；后续位置或
  * 地图操作仍可让它再次出现。
  */
-void HideEntity(EntityId entity_id);
+void MoveEntityOffMap(EntityId entity_id);
 
 /*
  * Selects the auxiliary render component used by a temporary event entity.
@@ -650,7 +650,7 @@ void SetEntityAuxRenderProfile(EntityId entity_id, EntityAuxRenderProfile render
  * The ordinary form clears on the animator's first wrap notification (bit 2),
  * not after a fixed frame count. Persistent mode skips that automatic clear;
  * it does not override the animation's timing. A zero-duration frame or a
- * stopped animator can prevent wrapping, so use StopEntityEffect when explicit
+ * stopped animator can prevent wrapping, so use HideEntityEmote when explicit
  * cleanup is required. FoMT-US reads this status at 0x08032670; the matching
  * JP/MFoMT paths and animation stepper bodies are byte-identical.
  *
@@ -660,27 +660,27 @@ void SetEntityAuxRenderProfile(EntityId entity_id, EntityAuxRenderProfile render
  * 持续形式。
  * 普通形式在动画器首次发出回绕通知（第 2 位）时清除，并非经过固定帧数后清除。
  * 持续模式跳过此自动清除，但不覆盖动画本身的时序。零时长帧或停止的动画器
- * 可能不会发生回绕；需要明确清理时应调用 StopEntityEffect。FoMT-US 在
+ * 可能不会发生回绕；需要明确清理时应调用 HideEntityEmote。FoMT-US 在
  * 0x08032670 检查该状态，其余三版对应路径和动画步进函数体均逐字节一致。
  */
-void StartEntityEffect(EntityId entity_id, EntityEmoteId effect_id, Bool persistent);
+void ShowEntityEmote(EntityId entity_id, EntityEmoteId effect_id, Bool persistent);
 
 /*
  * Stops and clears the auxiliary visual effect attached to an entity.
  * Parameter: entity_id selects the same runtime entity domain used by
- * StartEntityEffect. The independently decompiled FoMT-US, FoMT-JP,
+ * ShowEntityEmote. The independently decompiled FoMT-US, FoMT-JP,
  * MFoMT-US, and MFoMT-JP slot-0x012 handlers all resolve the entity and clear
  * bits 0-1 at offset 0x8A of its visual controller. They neither poll nor
  * suspend the script, so the `Wait_For_Animation` label in FOMT Studio's
  * reference CSV is not the native behavior.
  *
  * 停止并清除附加在实体上的视觉效果。
- * 参数：entity_id 与 StartEntityEffect 使用相同的运行时实体编号域。对 FoMT-US、
+ * 参数：entity_id 与 ShowEntityEmote 使用相同的运行时实体编号域。对 FoMT-US、
  * FoMT-JP、MFoMT-US、MFoMT-JP 的 0x012 槽 handler 独立反编译后，四者都会解析
  * 实体并清除其视觉控制器偏移 0x8A 的第 0-1 位；它们既不轮询状态，也不暂停
  * 脚本。因此 FOMT Studio 参考 CSV 中的 `Wait_For_Animation` 标签并非原生行为。
  */
-void StopEntityEffect(EntityId entity_id);
+void HideEntityEmote(EntityId entity_id);
 
 /*
  * Converts a facing direction to its opposite direction.
@@ -713,33 +713,15 @@ FacingDirection GetOppositeFacing(FacingDirection facing);
  * 0x0234，MFoMT 为 0x023A）。脱离地图／隐藏的实体也可以具有该值，因此它
  * 不是“实体不存在”的唯一标志。
  */
-MapId GetEntityMap(EntityId entity_id);
+MapId GetEntityMapId(EntityId entity_id);
 
-/*
- * Moves a live scene entity relative to its current position.
- * Parameters:
- * entity_id selects the runtime entity; delta_x and delta_y are signed
- * map-space offsets added to its current coordinates. This is distinct from
- * SetEntityPosition, whose coordinates are absolute. The four native leaves
- * (FoMT-US 0x0801223C, FoMT-JP 0x0801210C, MFoMT-US 0x0801232C, and MFoMT-JP
- * 0x080121D0) resolve the entity, read its current signed X and Y fields at
- * offsets 0x0A and 0x0E, add delta_x and delta_y, and pass the resulting
- * coordinates to the entity-position updater. Matching FoMT/MFoMT US/JP
- * wedding scripts use it to shift participants by one tile. A FoMT debug
- * procession passes player-coordinate expressions as deltas; that unusual
- * call site does not change the native relative-coordinate contract.
+/* Starts the Harvest Sprite's current effect at its position plus the signed
+ * offsets. The controller sets the animation, position and 60-frame timer.
+ * The actor's own position is unchanged.
  *
- * 按当前位置相对移动运行时场景实体。
- * 参数：entity_id 选择运行时实体；delta_x、delta_y 是分别加到当前坐标上的
- * 有符号地图空间偏移量。本函数不同于使用绝对坐标的 SetEntityPosition。
- * 四版原生叶函数（FoMT-US 0x0801223C、FoMT-JP 0x0801210C、MFoMT-US
- * 0x0801232C、MFoMT-JP 0x080121D0）都会解析实体，读取其偏移 0x0A、0x0E 的
- * 当前有符号 X、Y 字段，分别加上 delta_x、delta_y，再把结果交给实体位置更新
- * 函数。FoMT/MFoMT 的 US/JP 对应婚礼脚本都会用它把参与者平移一格。FoMT 的
- * 调试游行脚本把玩家坐标表达式作为偏移量传入；这一特殊调用点不会改变原生函数
- * 的相对坐标契约。
- */
-void OffsetEntityPosition(EntityId entity_id, MapSpaceX delta_x, MapSpaceY delta_y);
+ * 按小精灵当前坐标加上有符号偏移播放对应特效，设置动画、位置和 60 帧计时。
+ * 小精灵本身的坐标不变。 */
+void ShowHarvestSpriteEffectAtOffset(EntityId sprite_id, MapSpaceX delta_x, MapSpaceY delta_y);
 
 /*
  * Changes the active field map and installs the destination coordinates in
@@ -818,24 +800,24 @@ void WaitForCameraMovement(void);
  * AUDIO_START_OR_CONTINUE; song_id is the m4a song-table sequence ID.
  * The native wrapper truncates song_id to 16 bits. It then applies the
  * event handler's neutral volume, pitch, pan, and modulation settings to
- * this player; it does not allocate from the PlaySong player pool.
+ * this player; it does not allocate from the PlaySoundSequence player pool.
  *
  * 通过事件状态中的专用 BGM 播放器播放背景音乐。
  * 参数：start_mode 选择 AUDIO_START、AUDIO_START_WEAK 或
  * AUDIO_START_OR_CONTINUE；song_id 为 m4a 曲目表中的序列 ID。
  * 原生 wrapper 会将 song_id 截断为 16 位，随后把事件 handler 提供的中性
- * 音量、音高、声像及调制参数应用到该播放器；它不会从 PlaySong 播放器池分配。
+ * 音量、音高、声像及调制参数应用到该播放器；它不会从 PlaySoundSequence 播放器池分配。
  */
 void PlayBGM(AudioStartMode start_mode, AudioSequenceId song_id);
 
 /*
  * Stops the event state's dedicated background-music player immediately.
- * It does not stop the independent PlaySong pool; use StopAllSongs for the
+ * It does not stop the independent PlaySoundSequence pool; use StopAllSoundSequences for the
  * global five-player stop operation.
  * Parameters: none.
  *
- * 立即停止事件状态中的专用背景音乐播放器。它不会停止独立的 PlaySong
- * 播放器池；若需执行全局五播放器停止操作，应使用 StopAllSongs。
+ * 立即停止事件状态中的专用背景音乐播放器。它不会停止独立的 PlaySoundSequence
+ * 播放器池；若需执行全局五播放器停止操作，应使用 StopAllSoundSequences。
  * 参数：无。
  */
 void StopBGM(void);
@@ -846,7 +828,7 @@ void StopBGM(void);
  * Parameters: start_mode selects AUDIO_START,
  * AUDIO_START_WEAK, or AUDIO_START_OR_CONTINUE; sequence_id is the m4a
  * song-table sequence ID.
- * The native PlaySong handler keeps only the low 16 bits of sequence_id.
+ * The native PlaySoundSequence handler keeps only the low 16 bits of sequence_id.
  * This truncation is not a song-table bounds check; use a sequence present
  * in the selected ROM. Mary-C preserves the original integer in bytecode.
  * The handler chooses the first stopped player in its pool. If none is
@@ -856,26 +838,26 @@ void StopBGM(void);
  * 通过事件可用的 MusicPlayer 播放歌曲或音效序列。
  * 参数：start_mode 选择 AUDIO_START、AUDIO_START_WEAK 或
  * AUDIO_START_OR_CONTINUE；sequence_id 为 m4a 曲目表中的序列 ID。
- * 原生 PlaySong handler 只保留 sequence_id 的低 16 位。这不是曲目表边界
+ * 原生 PlaySoundSequence handler 只保留 sequence_id 的低 16 位。这不是曲目表边界
  * 检查，仍应使用目标 ROM 中实际存在的序列。Mary-C 在字节码中保留原始整数。
  * handler 优先选择池中第一个已停止的播放器；若全都未停止，则对最后一个
  * 播放器执行所选启动模式。没有请求队列，也不会自动等待播放器空闲。
  */
-void PlaySong(AudioStartMode start_mode, AudioSequenceId sequence_id);
+void PlaySoundSequence(AudioStartMode start_mode, AudioSequenceId sequence_id);
 
 /*
  * Stops all active songs or sound sequences.
  * This calls the global m4a player-table stop operation, not just the event
- * PlaySong pool. It can stop background music as well; use StopBGM when only
+ * PlaySoundSequence pool. It can stop background music as well; use StopBGM when only
  * the dedicated background-music player should be stopped.
  * Parameters: none.
  *
  * 停止所有正在播放的歌曲或声音序列。
- * 本函数调用全局 m4a 播放器表的停止操作，不只处理事件 PlaySong 播放器池，
+ * 本函数调用全局 m4a 播放器表的停止操作，不只处理事件 PlaySoundSequence 播放器池，
  * 因而也可能停止背景音乐。若只需停止专用背景音乐播放器，应使用 StopBGM。
  * 参数：无。
  */
-void StopAllSongs(void);
+void StopAllSoundSequences(void);
 
 /*
  * Fades out the current background music.
@@ -905,49 +887,49 @@ void FadeOutBGM(void);
 /*
  * Destroys and clears the talk UI's auxiliary components and active text
  * window, then clears the corresponding active-state bit. This is a stronger
- * reset than TalkClose(). The four vanilla script sets contain no direct
+ * reset than CloseTalkWindow(). The four vanilla script sets contain no direct
  * call to this callable, but selected VarSet event-state transitions invoke
  * the same native cleanup internally; absence of a script call does not mean
  * this cleanup is unused. Parameters: none.
  *
  * 销毁并清空对话界面的辅助组件及当前文本窗口，同时清除对应的活动状态位。
- * 本操作比 TalkClose() 更彻底。四套原版脚本均无对此 callable 的直接调用，
+ * 本操作比 CloseTalkWindow() 更彻底。四套原版脚本均无对此 callable 的直接调用，
  * 但部分 VarSet 事件状态变化会在内部调用相同的原生清理函数，不能据此认定
  * 该清理逻辑未使用。参数：无。
  */
-void ResetTalkUi(void);
+void ClearTalkWindowAndHud(void);
 
 /*
  * Opens the dialogue window. The native routine first destroys and clears the
  * pause-menu page selector/header plus the composite Time Window HUD.
  * It creates the text window only when none
  * exists, otherwise it reuses the existing object and
- * requests its opening state. Call this before TalkMessage or TalkChoiceN.
- * Unlike ResetTalkUi, it does not destroy or null an existing text window.
+ * requests its opening state. Call this before ShowTalkMessage or TalkChoiceN.
+ * Unlike ClearTalkWindowAndHud, it does not destroy or null an existing text window.
  * Parameters: none.
  *
  * 打开对话框。原生函数会先销毁并清空暂停菜单页签选择／标题组件，以及一个与
  * Time Window HUD；仅在
  * 文本窗口不存在时创建新对象，否则复用现有对象并请求进入打开状态。应在
- * TalkMessage 或 TalkChoiceN 之前调用。与 ResetTalkUi 不同，本函数不会销毁
+ * ShowTalkMessage 或 TalkChoiceN 之前调用。与 ClearTalkWindowAndHud 不同，本函数不会销毁
  * 或置空已有文本窗口。
  * 参数：无。
  */
-void TalkOpen(void);
+void OpenTalkWindow(void);
 
 /*
- * Closes the dialogue window opened by TalkOpen.
+ * Closes the dialogue window opened by OpenTalkWindow.
  * With no text-window object, the native close routine does nothing. Otherwise
  * it requests the closing state and clears internal window flags; unlike
- * ResetTalkUi, this routine does not destroy and null the window object.
+ * ClearTalkWindowAndHud, this routine does not destroy and null the window object.
  * Parameters: none.
  *
- * 关闭由 TalkOpen 打开的对话框。
+ * 关闭由 OpenTalkWindow 打开的对话框。
  * 没有文本窗口对象时，原生关闭函数不执行操作；否则请求进入关闭状态并清理
- * 窗口内部标志。与 ResetTalkUi 不同，该函数不会销毁并置空窗口对象。
+ * 窗口内部标志。与 ClearTalkWindowAndHud 不同，该函数不会销毁并置空窗口对象。
  * 参数：无。
  */
-void TalkClose(void);
+void CloseTalkWindow(void);
 
 /*
  * Submits a message segment to the open dialogue window using the native
@@ -958,18 +940,18 @@ void TalkClose(void);
  * 0x10。
  * 参数：message 为当前脚本 mary_text_table 中的文本符号。
  */
-void TalkMessage(const char *message);
+void ShowTalkMessage(const char *message);
 
 /*
  * Submits a message segment using the engine's slower native text-rate value
- * 0x0040, then requests the same dialogue state 0x10 as TalkMessage.
+ * 0x0040, then requests the same dialogue state 0x10 as ShowTalkMessage.
  * Parameter: message is a text symbol from the current script's mary_text_table.
  *
- * 以引擎较慢的原生文本速率值 0x0040 提交文本段，随后请求与 TalkMessage 相同的
+ * 以引擎较慢的原生文本速率值 0x0040 提交文本段，随后请求与 ShowTalkMessage 相同的
  * 对话状态 0x10。
  * 参数：message 为当前脚本 mary_text_table 中的文本符号。
  */
-void TalkMessageSlow(const char *message);
+void ShowSlowTalkMessage(const char *message);
 
 /*
  * Submits an immediately completed text segment to the currently open
@@ -986,7 +968,7 @@ void TalkMessageSlow(const char *message);
  * 参数：message 为当前脚本中的文本符号。日期后再追加按条件选择的时间字符串
  * 等组合显示会使用本函数。
  */
-void TalkMessageInstant(const char *message);
+void ShowInstantTalkMessage(const char *message);
 
 /*
  * Displays a prompt followed by two choices.
@@ -997,7 +979,7 @@ void TalkMessageInstant(const char *message);
  * 参数：prompt 为前置提示；option_1、option_2 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 或 2）。
  */
-PromptChoiceResult TalkPromptChoice2(
+PromptChoiceResult ShowTalkPromptWith2Choices(
     const char *prompt,
     const char *option_1,
     const char *option_2
@@ -1012,7 +994,7 @@ PromptChoiceResult TalkPromptChoice2(
  * 参数：prompt 为前置提示；option_1 至 option_3 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 至 3）。
  */
-PromptChoiceResult TalkPromptChoice3(
+PromptChoiceResult ShowTalkPromptWith3Choices(
     const char *prompt,
     const char *option_1,
     const char *option_2,
@@ -1028,7 +1010,7 @@ PromptChoiceResult TalkPromptChoice3(
  * 参数：prompt 为前置提示；option_1 至 option_4 按顺序显示。
  * 返回值：从 1 开始的选项编号（1 至 4）。
  */
-PromptChoiceResult TalkPromptChoice4(
+PromptChoiceResult ShowTalkPromptWith4Choices(
     const char *prompt,
     const char *option_1,
     const char *option_2,
@@ -1045,7 +1027,7 @@ PromptChoiceResult TalkPromptChoice4(
  * 参数：choice_1、choice_2 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 2）。
  */
-ChoiceResult TalkChoice2(const char *choice_1, const char *choice_2);
+ChoiceResult Show2TalkChoices(const char *choice_1, const char *choice_2);
 
 /*
  * Displays three choices.
@@ -1056,7 +1038,7 @@ ChoiceResult TalkChoice2(const char *choice_1, const char *choice_2);
  * 参数：choice_1 至 choice_3 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 3）。
  */
-ChoiceResult TalkChoice3(const char *choice_1, const char *choice_2, const char *choice_3);
+ChoiceResult Show3TalkChoices(const char *choice_1, const char *choice_2, const char *choice_3);
 
 /*
  * Displays four choices.
@@ -1067,7 +1049,7 @@ ChoiceResult TalkChoice3(const char *choice_1, const char *choice_2, const char 
  * 参数：choice_1 至 choice_4 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 4）。
  */
-ChoiceResult TalkChoice4(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4);
+ChoiceResult Show4TalkChoices(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4);
 
 /*
  * Displays five choices.
@@ -1078,7 +1060,7 @@ ChoiceResult TalkChoice4(const char *choice_1, const char *choice_2, const char 
  * 参数：choice_1 至 choice_5 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 5）。
  */
-ChoiceResult TalkChoice5(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5);
+ChoiceResult Show5TalkChoices(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5);
 
 /*
  * Displays six choices.
@@ -1089,7 +1071,7 @@ ChoiceResult TalkChoice5(const char *choice_1, const char *choice_2, const char 
  * 参数：choice_1 至 choice_6 为按显示顺序排列的文本符号。
  * 返回值：从 1 开始的选项编号（1 至 6）。
  */
-ChoiceResult TalkChoice6(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5, const char *choice_6);
+ChoiceResult Show6TalkChoices(const char *choice_1, const char *choice_2, const char *choice_3, const char *choice_4, const char *choice_5, const char *choice_6);
 
 /*
  * Displays a character's localized name in the talk-window nameplate.
@@ -1253,25 +1235,11 @@ void FadeInScreenWithoutSceneHook(
  */
 void WaitFrames(int frame_count);
 
-/*
- * Calls another slot in the selected ROM's ordered script table.
- * Parameter: script_id is a SCRIPT_* symbol from fomt_scripts.mary.h or the
- * exact numeric script-table ID. Both forms compile to the same integer.
- * The native lookup does not bounds-check script_id before reading
- * script_table[script_id], so it must name a valid slot for the selected
- * target. The resolved RIFF/script is handed to the current event runner,
- * which changes its state to 2. This is a Mary VM operation, not a normal C
- * ABI function call: it accepts no user arguments and returns no value.
+/* Loads another script into the current interpreter. There is no return
+ * to the calling script. The scene passes zero as the new event context.
  *
- * 调用所选 ROM 有序脚本表中的另一个槽位。
- * 参数：script_id 为 fomt_scripts.mary.h 中的 SCRIPT_* 符号或精确数字脚本 ID；
- * 两种形式编译为同一个整数。
- * 原生查表在读取 script_table[script_id] 前不会检查上界，因此该值必须是所选
- * 目标中的有效槽位。解析出的 RIFF／脚本会交给当前事件运行器，并把运行状态
- * 改为 2。这是 Mary VM 操作，不是普通 C ABI 函数调用：不能传入用户参数，
- * 也没有返回值。
- */
-void CallScript(ScriptId script_id);
+ * 在当前解释器中换入指定脚本，不返回原脚本。场景将新事件的上下文设为零。 */
+void JumpToScript(ScriptId script_id);
 
 /*
  * Writes a numeric value into a numbered text-substitution slot.
@@ -1280,16 +1248,16 @@ void CallScript(ScriptId script_id);
  * bounds check. value is the signed integer formatted by the text engine.
  * This callable is slot 0x038 in FoMT and 0x039 in MFoMT. It formats through
  * the regional width-zero formatter, then uses the same byte-limited setter
- * as SetTextVariableString.
+ * as SetTextVariableToString.
  *
  * 将数值写入编号文本替换槽。
  * 参数：variable_index 选择 {VarN} 目标，必须是 TEXT_VARIABLE_1 至
  * TEXT_VARIABLE_4；原生 setter 不做越界检查。value 为文本引擎格式化的
  * 有符号整数。
  * 本 callable 在 FoMT 为槽 0x038，在 MFoMT 为槽 0x039。它先通过地区对应的
- * 零宽度格式化器生成文本，再使用与 SetTextVariableString 相同的字节限长 setter。
+ * 零宽度格式化器生成文本，再使用与 SetTextVariableToString 相同的字节限长 setter。
  */
-void SetTextVariableNumber(TextVariableSlot variable_index, int value);
+void SetTextVariableToNumber(TextVariableSlot variable_index, int value);
 
 /*
  * Stores a decimal number in a text substitution slot and formats it to a
@@ -1319,7 +1287,7 @@ void SetTextVariableNumber(TextVariableSlot variable_index, int value);
  * 不检查目标槽是否越界。原版脚本中，日期使用宽度 2，库存数量使用宽度 3。
  * 本 callable 在 FoMT 为槽 0x039，在 MFoMT 为槽 0x03A。
  */
-void SetTextVariableNumberFieldWidth(
+void SetTextVariableToFixedWidthNumber(
     TextVariableSlot variable_index,
     int value,
     int field_width
@@ -1349,7 +1317,7 @@ void SetTextVariableNumberFieldWidth(
  * 第二个文本引用显示成了整数表索引。本 callable 在 FoMT 为 0x03A，在 MFoMT
  * 为 0x03B。
  */
-void SetTextVariableString(TextVariableSlot variable_index, const char *text);
+void SetTextVariableToString(TextVariableSlot variable_index, const char *text);
 
 /* Returns the engine PRNG's nonnegative 15-bit sample.
  * Parameters: none.
@@ -1419,7 +1387,7 @@ int VarGet(VarId var_id);
  * changes: 1 registers the ID in a deduplicated list
  * of at most three entries, while 0 and 2 remove it without reordering the
  * remaining entries. Registration can also invoke the same context-object
- * cleanup as ResetTalkUi (physical callable slot 0x01E in all four targets).
+ * cleanup as ClearTalkWindowAndHud (physical callable slot 0x01E in all four targets).
  * These effects are ID-dependent, not a universal rule for every VAR_*.
  *
  * 写入编号游戏状态变量。
@@ -1438,7 +1406,7 @@ int VarGet(VarId var_id);
  * 不能通过 VarSet 选择提交的料理。
  * 部分事件状态 ID 在实际存储值变化后还会执行后处理：1 将 ID 登记到最多三个成员的
  * 去重列表，0 或 2 则移除该 ID，保留其余成员顺序。登记还可能调用与
- * ResetTalkUi（四版物理 callable 槽 0x01E）相同的上下文对象清理。
+ * ClearTalkWindowAndHud（四版物理 callable 槽 0x01E）相同的上下文对象清理。
  * 这些副作用取决于 ID，并非所有 VAR_* 的统一规则。
  */
 void VarSet(VarId var_id, int value);
@@ -1522,7 +1490,7 @@ ItemArticleId GetPlayerHeldArticleId(void);
  * 返回值：手持有效鸡记录时为 ANIMAL_CHICKEN_SLOT_1 至 ANIMAL_CHICKEN_SLOT_8；当前手持物
  * 不是有效鸡记录时为 ANIMAL_CHICKEN_SLOT_NONE。
  */
-AnimalChickenSlotIndex GetHeldChickenSlot(void);
+AnimalChickenSlotIndex GetPlayerHeldChickenSlot(void);
 
 /*
  * Runs the player's normal context-sensitive action for the current held
@@ -2173,7 +2141,7 @@ Bool IsPresentedItemGiftWrapped(void);
  * 参数：tool_id 为 ITEM_TOOL_* 或精确原始工具 ID。
  * 返回值：至少一个适用位置能够容纳时为非零；所有适用位置均已满时为零。
  */
-Bool CanReceiveTool(ItemToolId tool_id);
+Bool CanStoreTool(ItemToolId tool_id);
 
 /*
  * Tests whether a food item can be received without being lost.
@@ -2189,7 +2157,7 @@ Bool CanReceiveTool(ItemToolId tool_id);
  * 非零；所有适用存放位置均已满时为零。商店脚本会在检查价格之后、交付商品
  * 之前调用它。
  */
-Bool CanReceiveFood(ItemFoodId food_id);
+Bool CanStoreFood(ItemFoodId food_id);
 
 /* Tests whether the empty held-item slot, an unlocked rucksack item slot, or
  * the shelf can accept an article.
@@ -2201,7 +2169,7 @@ Bool CanReceiveFood(ItemFoodId food_id);
  * 参数：article_id 为 ITEM_ARTICLE_* 或精确原始物品 ID。
  * 返回值：至少一个适用位置能够容纳时为非零；所有适用位置均已满时为零。
  */
-Bool CanReceiveArticle(ItemArticleId article_id);
+Bool CanStoreArticle(ItemArticleId article_id);
 
 /*
  * Gives the basket to the player.
@@ -2221,7 +2189,7 @@ void GivePlayerBasket(void);
  * 参数：无。
  * 返回值：拥有时为非零，否则为零。
  */
-Bool PlayerHasBasket(void);
+Bool PlayerOwnsBasket(void);
 
 /*
  * Advances the rucksack to its next capacity tier.
@@ -2640,7 +2608,7 @@ void OpenPoultryFarmShop(void);
  * 不同目标间存在差异，此处有意使用中性的功能名称。
  * 参数：无。
  */
-void OpenSpecialMerchantShop(void);
+void OpenVanShop(void);
 
 /*
  * Opens the supermarket gift-wrapping item-selection interface and waits until
@@ -2946,7 +2914,7 @@ void RestoreAfterRecipeMenu(void);
  * 返回值：唱片机的一位 has_album 字段置位时为非零，否则为零。该状态与 Van
  * 商店的唱片解锁库存无关；唱片机交互脚本会在选择或播放音乐前调用本函数。
  */
-Bool RecordPlayerHasAlbum(void);
+Bool IsAlbumInRecordPlayer(void);
 
 /*
  * Inserts an album article into the farmhouse record player and returns the
@@ -3003,7 +2971,7 @@ ItemArticleId RemoveRecordPlayerAlbum(void);
  * 扩建等级大于 1 时接受点燃操作，否则无效果；农舍每日更新会清除其点燃标志。
  * 参数：map_id 为上述三个受支持的 MapId 之一。
  */
-void LightFireplaceAtLocation(MapId map_id);
+void LightFireplaceOnMap(MapId map_id);
 
 /*
  * Tests whether the fireplace associated with a map is lit. All four native
@@ -3018,7 +2986,7 @@ void LightFireplaceAtLocation(MapId map_id);
  * 参数：map_id 为上述三个受支持的 MapId 之一。
  * 返回值：已点燃时为 TRUE；未点燃或 map_id 不受支持时为 FALSE。
  */
-Bool IsFireplaceLitAtLocation(MapId map_id);
+Bool IsFireplaceLitOnMap(MapId map_id);
 
 /*
  * Places an article in the farmhouse vase and initializes its vase lifespan.
@@ -3175,7 +3143,7 @@ Bool IsEggReadyToHatch(ChickenCoopIncubatorIndex incubator_index);
  * 四个版本都在构造小鸡后、插入列表前增加 rand() % 10 的好感度（0-9 点）。
  * 构造时好感度初始化为零，因此这也是小鸡的初始总好感度，不是事件状态编号。
  */
-AnimalChickenSlotIndex AttemptEggHatch(ChickenCoopIncubatorIndex incubator_index);
+AnimalChickenSlotIndex TryHatchEgg(ChickenCoopIncubatorIndex incubator_index);
 
 /*
  * Tests whether a barn feed trough is already filled.
@@ -3326,7 +3294,7 @@ Bool IsBarnAnimalReadyToGiveBirth(BarnPregnancyStallIndex pregnancy_stall_index)
  * 实现。这里记录的是原版实际数据流，不能把它当成可移植的初始化规则，也不
  * 能由编译器擅自修复。
  */
-AnimalSlotIndex AttemptBarnAnimalBirth(BarnPregnancyStallIndex pregnancy_stall_index);
+AnimalSlotIndex TryDeliverBarnAnimal(BarnPregnancyStallIndex pregnancy_stall_index);
 
 /*
  * Permanently unlocks the mountain cottage awarded by the fiftieth wedding
@@ -3522,7 +3490,7 @@ void StartHarvestSpriteTask(
  * 无法解析为小矮人的 ID 不产生操作。
  * 参数：sprite_id 为小矮人的 ENTITY_* ID。
  */
-void ScheduleHarvestSpriteTaskToEndAfterToday(EntityId sprite_id);
+void EndHarvestSpriteTaskAfterToday(EntityId sprite_id);
 
 /*
  * Tests whether the selected Harvest Sprite's runtime entity has completed or
@@ -4050,7 +4018,7 @@ Bool IsLetterWaiting(LetterId letter_id);
  * 参数：letter_id 为所选目标的 LETTER_* 值。
  * 返回值：信件已标记为已读时为 TRUE，否则为 FALSE。
  */
-Bool HasReceivedLetter(LetterId letter_id);
+Bool IsLetterRead(LetterId letter_id);
 
 /*
  * Delivers a letter by setting its pending/unread bit. Repeating the call is
@@ -4092,11 +4060,11 @@ int GetWaitingLetterCount(void);
  * 参数：无。
  * 返回值：FoMT 为 0-60，MFoMT 为 0-113。
  */
-int GetSavedLetterCount(void);
+int GetReadLetterCount(void);
 
 /*
  * Displays one television-program text through the television viewer and waits
- * for its navigation action. Unlike TalkMessage, this operation returns the
+ * for its navigation action. Unlike ShowTalkMessage, this operation returns the
  * viewer action used by the caller to change channels or leave the program.
  * Parameters: message is a string from the current script's mary_text_table.
  * Return value: a TelevisionInput value. Directional results select a
@@ -4107,7 +4075,7 @@ int GetSavedLetterCount(void);
  * All four native leaves submit the text with rate 0x40 and request viewer
  * state 0x11, rather than using the ordinary dialogue-window state.
  *
- * 通过电视观看界面显示一段节目文本，并等待导航操作。它与 TalkMessage 不同，
+ * 通过电视观看界面显示一段节目文本，并等待导航操作。它与 ShowTalkMessage 不同，
  * 会返回供调用脚本切换频道或退出节目使用的观看界面操作值。
  * 参数：message 为当前脚本 mary_text_table 中的字符串。
  * 返回值：TelevisionInput。方向键结果用于选择频道；
@@ -4313,13 +4281,13 @@ AnimalSlotIndex GetInteractingAnimalIndex(void);
  * 牛羊共享畜棚名册，鸡另用鸡舍名册，马和狗忽略槽位。动物解析失败时返回零。
  * 返回值：记录字节 0x19 第 4 位的规范化布尔值；当日已经交谈时为 TRUE。
  */
-Bool HasAnimalBeenTalkedTo(AnimalKind animal_kind, AnimalSlotIndex animal_index);
+Bool WasAnimalSpokenToToday(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Sets the selected animal's daily talked-to flag.
  * Parameters: animal_kind is ANIMAL_KIND_*; animal_index is the zero-based
  * roster slot (cows/sheep share the barn roster; chickens use the coop roster).
- * Pair this with HasAnimalBeenTalkedTo around the completed interaction.
+ * Pair this with WasAnimalSpokenToToday around the completed interaction.
  * Idempotent: only sets the talked bit; it does not open dialogue or increase
  * affection. Vanilla interaction scripts call AddAnimalAffection separately.
  * Failed animal resolution performs no write; horse/dog ignore the index. The
@@ -4328,12 +4296,12 @@ Bool HasAnimalBeenTalkedTo(AnimalKind animal_kind, AnimalSlotIndex animal_index)
  * 设置指定动物的当日已交谈标志。
  * 参数：animal_kind 为 ANIMAL_KIND_*；animal_index 为从 0 开始的名册槽位，
  * 牛羊共享畜棚名册，鸡另用鸡舍名册。
- * 应与 HasAnimalBeenTalkedTo 配合，在交互完成时设置。
+ * 应与 WasAnimalSpokenToToday 配合，在交互完成时设置。
  * 重复调用不会重复产生效果：只设置已交谈位，不打开对话，也不增加好感度。
  * 原版交互脚本另外调用 AddAnimalAffection。动物解析失败时不写入；马和狗
  * 忽略槽位参数。原生 setter 只设置记录字节 0x19 的第 4 位并保留其余位。
  */
-void SetAnimalTalkedTo(AnimalKind animal_kind, AnimalSlotIndex animal_index);
+void MarkAnimalSpokenTo(AnimalKind animal_kind, AnimalSlotIndex animal_index);
 
 /*
  * Adds a signed amount to the selected animal's affection.
@@ -4543,7 +4511,7 @@ Bool IsSheepSheared(AnimalSlotIndex sheep_index);
  * 返回值：在当前畜棚或鸡舍容量内，非空且保存状态完全匹配的记录数量。马、狗及
  * 无效类别返回零。动物死亡汇总事件会在清理相应记录前读取两种死亡状态。
  */
-int CountAnimalsByLifeState(
+int CountLivestockByLifeState(
     AnimalKind animal_kind,
     LivestockLifeState life_state);
 
@@ -4709,12 +4677,12 @@ AnimalSlotIndex GetContestAnimalIndex(AnimalKind animal_kind);
  * slot.
  * Parameters: text_variable is zero-based, so 0 supplies {Var1}, 1
  * supplies {Var2}, and so on. Call after a catch has populated the current-fish
- * event state; GetCaughtFishSize and the two fish-property tests read that same
+ * event state; GetCaughtFishSizeInCentimeters and the two fish-property tests read that same
  * state.
  *
  * 将当前捕获鱼种的本地化名称写入编号文本变量槽。
  * 参数：text_variable 从 0 开始，因此 0 对应 {Var1}、1 对应 {Var2}，依此类推。
- * 应在捕获结果已经写入当前鱼事件状态后调用；GetCaughtFishSize 及两个鱼属性判断
+ * 应在捕获结果已经写入当前鱼事件状态后调用；GetCaughtFishSizeInCentimeters 及两个鱼属性判断
  * 函数读取同一状态。
  */
 void SetTextVariableToCaughtFishName(TextVariableSlot text_variable);
@@ -4731,7 +4699,7 @@ void SetTextVariableToCaughtFishName(TextVariableSlot text_variable);
  * 返回值：以整厘米为单位的当前捕获尺寸。四套原版奖励脚本都会除以 100，分别
  * 得到米数和剩余厘米数；US／JP 文本也独立显示 m／cm 单位。
  */
-int GetCaughtFishSize(void);
+int GetCaughtFishSizeInCentimeters(void);
 
 /*
  * Tests whether the current catch is a maximum-size record.
@@ -4742,7 +4710,7 @@ int GetCaughtFishSize(void);
  * 参数：无。
  * 返回值：属于最大尺寸纪录时为非零，否则为零。
  */
-Bool IsCaughtFishMaximumSize(void);
+Bool IsCaughtFishAtMaximumSize(void);
 
 /*
  * Tests whether the current catch belongs to the special Fish King group.
@@ -4756,7 +4724,7 @@ Bool IsCaughtFishMaximumSize(void);
  * 返回值：属于鱼王时为非零，否则为零。FoMT-US 的奖励对话称其为 “River King”，
  * MFoMT-US 则写作 “king fish”；中性的 callable 名称有意兼容两套官方文本。
  */
-Bool IsCaughtFishKing(void);
+Bool IsKingFishCatch(void);
 
 /*
  * Selects the partner index used by the upcoming Moon-Viewing Festival.
@@ -5051,7 +5019,7 @@ void EnableShootingStarShippingBonus(void);
  * 返回值：显示标志已启用时返回该表项的 31 位累计出货量，否则返回零。出货时
  * 存储计数会在 1,000,000,000 饱和。
  */
-int GetAmountShipped(ProductId product_id);
+int GetProductShipmentCount(ProductId product_id);
 
 /*
  * Initializes the player's child record when needed, then creates and enables
@@ -5279,7 +5247,7 @@ Bool AdvanceCursedToolEquippedDays(ItemToolId tool_id);
  * 返回值：本次访问恰好完成锄头或洒水壶解除时为 TRUE；重置、无变化及尚未完成
  * 路径均为 FALSE。
  */
-Bool AttemptChurchCursedToolRemoval(ItemToolId tool_id);
+Bool TryRemoveCursedToolAtChurch(ItemToolId tool_id);
 
 /*
  * Creates a temporary event icon in an event-local scene slot. Coordinates

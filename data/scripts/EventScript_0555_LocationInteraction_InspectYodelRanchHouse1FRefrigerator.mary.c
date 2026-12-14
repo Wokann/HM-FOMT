@@ -6,7 +6,7 @@
 
 void EventScript_0555_LocationInteraction_InspectYodelRanchHouse1FRefrigerator(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectYodelRanchHouse1FRefrigerator);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectYodelRanchHouse1FRefrigerator);
+    CloseTalkWindow();
 }

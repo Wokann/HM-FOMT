@@ -19,8 +19,8 @@ void EventScript_0460_LocationInteraction_InspectBarnSouthPregnantAnimalFeedBox(
     }
     else
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectBarnSouthPregnantAnimalFeedBox);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectBarnSouthPregnantAnimalFeedBox);
+        CloseTalkWindow();
     }
 }

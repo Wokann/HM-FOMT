@@ -7,16 +7,16 @@
 void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
 {
     int var_0, var_1, unused_2, var_3, var_4, var_5, var_6;
-    SetEntityAnim(ENTITY_NAPPY, ANIMATION_NAPPY_IDLE);
-    StopEntityEffect(ENTITY_NAPPY);
+    SetEntityAnimation(ENTITY_NAPPY, ANIMATION_NAPPY_IDLE);
+    HideEntityEmote(ENTITY_NAPPY);
     var_5 = GetEntityFacing(ENTITY_NAPPY);
     SetEntityFacing(ENTITY_NAPPY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_NAPPY);
     if (HasMetNpc(ENTITY_NAPPY) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_Introduction);
+        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_Introduction);
         MarkNpcSpokenTo(ENTITY_NAPPY);
     }
     else
@@ -346,7 +346,7 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                     }
                     break;
                 case HELD_ITEM_KIND_CHICKEN:
-                    var_6 = GetHeldChickenSlot();
+                    var_6 = GetPlayerHeldChickenSlot();
                     if (GetAnimalGrowthStage(ANIMAL_KIND_CHICKEN, var_6) == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                     {
                         var_0 = HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL;
@@ -365,39 +365,39 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                 if (VarGet(VAR_SEASON) != SEASON_SPRING)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring);
+                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring);
                 }
                 else
                 {
-                    if (GetEntityMap(ENTITY_NAPPY) == MAP_HARVEST_SPRITES_HUT)
+                    if (GetEntityMapId(ENTITY_NAPPY) == MAP_HARVEST_SPRITES_HUT)
                     {
                         if (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 17)
                         {
-                            if (GetEntityMap(ENTITY_STAID) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_BOLD) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_CHEF) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_AQUA) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_HOGGY) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_TIMID) == MAP_HARVEST_SPRITES_HUT)
+                            if (GetEntityMapId(ENTITY_STAID) == MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_BOLD) == MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_CHEF) == MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_AQUA) == MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_HOGGY) == MAP_HARVEST_SPRITES_HUT && GetEntityMapId(ENTITY_TIMID) == MAP_HARVEST_SPRITES_HUT)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyStartsWithInvitation);
-                                TalkClose();
+                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyStartsWithInvitation);
+                                CloseTalkWindow();
                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                 UsePlayerHeldItem();
-                                CallScript(EventScript_0815_FestivalEvent_HarvestSpriteTeaParty);
+                                JumpToScript(EventScript_0815_FestivalEvent_HarvestSpriteTeaParty);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableMissingSprites);
+                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableMissingSprites);
                             }
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutside10To17);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutside10To17);
                         }
                     }
                     else
                     {
                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutsideHut);
+                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TeaPartyUnavailableOutsideHut);
                     }
                 }
             }
@@ -406,7 +406,7 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                 if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_NAPPY))
                 {
                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_BirthdayGiftResponse);
+                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_BirthdayGiftResponse);
                 }
                 else
                 {
@@ -414,43 +414,43 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                     {
                         case HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_FavoriteGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_FavoriteGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_LIKED_GIFT:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_LikedGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_LikedGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NeutralGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NeutralGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DislikedGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DislikedGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_HATED_GIFT:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HatedGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HatedGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_YoungAnimalResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_YoungAnimalResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_ADULT_ANIMAL:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AdultAnimalResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AdultAnimalResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_ACCESSORY:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AccessoryGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AccessoryGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_COSMETIC:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_CosmeticGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_CosmeticGiftResponse);
                             break;
                         case HARVEST_SPRITE_INTERACTION_PERFUME:
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_PerfumeGiftResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_PerfumeGiftResponse);
                             break;
                     }
                 }
@@ -536,7 +536,7 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                 var_1 = var_1 + var_1 / 4;
             }
             AddNpcFriendship(ENTITY_NAPPY, var_1);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_HATED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_ACCESSORY || var_0 == HARVEST_SPRITE_INTERACTION_COSMETIC || var_0 == HARVEST_SPRITE_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -551,18 +551,18 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_BlueFeatherResponse);
+                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_BlueFeatherResponse);
                         break;
                 }
             }
             else
             {
-                if (GetEntityMap(ENTITY_NAPPY) == MAP_HARVEST_SPRITES_HUT)
+                if (GetEntityMapId(ENTITY_NAPPY) == MAP_HARVEST_SPRITES_HUT)
                 {
                     if (VarGet(VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING) == TRUE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_GameCubeLinkForgetMeNotValleyHarvestSpritesDialogue);
+                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_GameCubeLinkForgetMeNotValleyHarvestSpritesDialogue);
                         VarSet(VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING, FALSE);
                     }
                     else
@@ -574,26 +574,26 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                 if (GetNpcFriendship(ENTITY_NAPPY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship000To050FirstConversationAnticipatesTeaParty);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship000To050FirstConversationAnticipatesTeaParty);
                                 }
                                 else
                                 {
                                     if (GetNpcFriendship(ENTITY_NAPPY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship051To100FirstConversationExplainsTeaPartyWithFriends);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship051To100FirstConversationExplainsTeaPartyWithFriends);
                                     }
                                     else
                                     {
                                         if (GetNpcFriendship(ENTITY_NAPPY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty);
                                         }
                                     }
                                 }
@@ -603,26 +603,26 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                 if (GetNpcFriendship(ENTITY_NAPPY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationAnticipatesTeaParty);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationAnticipatesTeaParty);
                                 }
                                 else
                                 {
                                     if (GetNpcFriendship(ENTITY_NAPPY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship051To100RepeatConversationExplainsTeaPartyInvitations);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship051To100RepeatConversationExplainsTeaPartyInvitations);
                                     }
                                     else
                                     {
                                         if (GetNpcFriendship(ENTITY_NAPPY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship101To150RepeatConversationDescribesDecorationRole);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship101To150RepeatConversationDescribesDecorationRole);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship151PlusRepeatConversationWishesForYearRoundSpring);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship151PlusRepeatConversationWishesForYearRoundSpring);
                                         }
                                     }
                                 }
@@ -635,26 +635,26 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                 if (GetNpcFriendship(ENTITY_NAPPY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationWelcomesPlayer);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationWelcomesPlayer);
                                 }
                                 else
                                 {
                                     if (GetNpcFriendship(ENTITY_NAPPY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationWelcomesPlayerWhileBored);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationWelcomesPlayerWhileBored);
                                     }
                                     else
                                     {
                                         if (GetNpcFriendship(ENTITY_NAPPY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationInvitesPlayerToPlay);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationInvitesPlayerToPlay);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationHappyPlayerVisited);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationHappyPlayerVisited);
                                         }
                                     }
                                 }
@@ -664,115 +664,115 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                 if (GetNpcFriendship(ENTITY_NAPPY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationDislikesUnfriendlyPeople);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationDislikesUnfriendlyPeople);
                                 }
                                 else
                                 {
                                     if (GetNpcFriendship(ENTITY_NAPPY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationPrefersPlayingToWorking);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationPrefersPlayingToWorking);
                                     }
                                     else
                                     {
                                         if (GetNpcFriendship(ENTITY_NAPPY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationAsksWhatToPlay);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationAsksWhatToPlay);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationCallsPlayerFavoritePlayPartner);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationCallsPlayerFavoritePlayPartner);
                                         }
                                     }
                                 }
                             }
                         }
                     }
-                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_InteractionPrompt);
-                    TalkClose();
-                    TalkOpen();
-                    var_3 = TalkChoice3(gText_NPCEvent_Nappy_DialogueAndWorkChoices_RequestHelpChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_PlayMinigameChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestChoice);
+                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_InteractionPrompt);
+                    CloseTalkWindow();
+                    OpenTalkWindow();
+                    var_3 = Show3TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_RequestHelpChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_PlayMinigameChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestChoice);
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
                             if (GetHarvestSpriteWorkDaysLeft(ENTITY_NAPPY) != 0)
                             {
-                                TalkClose();
-                                TalkOpen();
+                                CloseTalkWindow();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptTaskStartsTomorrow);
+                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptTaskStartsTomorrow);
                             }
                             else
                             {
                                 if (GetNpcFriendship(ENTITY_NAPPY) <= 74)
                                 {
-                                    TalkClose();
-                                    TalkOpen();
+                                    CloseTalkWindow();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_Friendship0To74InsufficientForTask);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_Friendship0To74InsufficientForTask);
                                 }
                                 else
                                 {
-                                    TalkClose();
-                                    TalkOpen();
+                                    CloseTalkWindow();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskSelectionPrompt);
-                                    TalkClose();
-                                    TalkOpen();
-                                    var_3 = TalkChoice4(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_ExitTaskSelectionChoice);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskSelectionPrompt);
+                                    CloseTalkWindow();
+                                    OpenTalkWindow();
+                                    var_3 = Show4TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_ExitTaskSelectionChoice);
                                     switch (var_3)
                                     {
                                         case CHOICE_OPTION_1:
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringDurationPrompt);
-                                            TalkClose();
-                                            TalkOpen();
-                                            var_3 = TalkChoice3(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringDurationPrompt);
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
+                                            var_3 = Show3TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
                                             switch (var_3)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptWateringFor1Day);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptWateringFor1Day);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptWateringFor3Days);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptWateringFor3Days);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptWateringFor1Week);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptWateringFor1Week);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
                                         case CHOICE_OPTION_2:
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestDurationPrompt);
-                                            TalkClose();
-                                            TalkOpen();
-                                            var_3 = TalkChoice3(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestDurationPrompt);
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
+                                            var_3 = Show3TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
                                             switch (var_3)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
 #elif defined(REGION_DE)
 #ifdef BUGFIX
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
 #else
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
 #endif
 #endif
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
@@ -780,16 +780,16 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
 #elif defined(REGION_DE)
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
 #endif
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
@@ -797,28 +797,28 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                             break;
                                         case CHOICE_OPTION_3:
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareDurationPrompt);
-                                            TalkClose();
-                                            TalkOpen();
-                                            var_3 = TalkChoice3(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareDurationPrompt);
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
+                                            var_3 = Show3TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1DayChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration3DaysChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskDuration1WeekChoice);
                                             switch (var_3)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
+                                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
                                                     StartHarvestSpriteTask(ENTITY_NAPPY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
@@ -826,7 +826,7 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                                         case CHOICE_OPTION_4:
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DeclineTaskResponse);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DeclineTaskResponse);
                                             break;
                                     }
                                 }
@@ -835,146 +835,146 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                         case CHOICE_OPTION_2:
                             if (HasHarvestSpritePlayedMinigameToday(ENTITY_NAPPY) == TRUE)
                             {
-                                TalkClose();
-                                TalkOpen();
+                                CloseTalkWindow();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_MinigameAlreadyPlayedToday);
+                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_MinigameAlreadyPlayedToday);
                             }
                             else
                             {
                                 if (GetNpcFriendship(ENTITY_NAPPY) <= 74)
                                 {
-                                    TalkClose();
-                                    TalkOpen();
+                                    CloseTalkWindow();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_Friendship0To74InsufficientForMinigame);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_Friendship0To74InsufficientForMinigame);
                                 }
                                 else
                                 {
-                                    TalkClose();
-                                    TalkOpen();
+                                    CloseTalkWindow();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_MinigameSelectionPrompt);
-                                    TalkClose();
-                                    TalkOpen();
-                                    var_3 = TalkChoice4(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_ExitTaskSelectionChoice);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_MinigameSelectionPrompt);
+                                    CloseTalkWindow();
+                                    OpenTalkWindow();
+                                    var_3 = Show4TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareTaskChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_ExitTaskSelectionChoice);
                                     switch (var_3)
                                     {
                                         case CHOICE_OPTION_1:
-                                            TalkClose();
-                                            TalkOpen();
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameIntroduction);
-                                            TalkClose();
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameIntroduction);
+                                            CloseTalkWindow();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             var_4 = RunHarvestSpriteWateringMinigame(ENTITY_NAPPY);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameWinImprovement);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameWinImprovement);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameLossConcern);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringMinigameLossConcern);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
-                                            TalkClose();
+                                            CloseTalkWindow();
                                             break;
                                         case CHOICE_OPTION_2:
-                                            TalkClose();
-                                            TalkOpen();
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameIntroduction);
-                                            TalkClose();
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameIntroduction);
+                                            CloseTalkWindow();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             var_4 = RunHarvestSpriteHarvestingMinigame(ENTITY_NAPPY);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameWinImprovement);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameWinImprovement);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameLossConcern);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingMinigameLossConcern);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
-                                            TalkClose();
+                                            CloseTalkWindow();
                                             break;
                                         case CHOICE_OPTION_3:
-                                            TalkClose();
-                                            TalkOpen();
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameIntroduction);
-                                            TalkClose();
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameIntroduction);
+                                            CloseTalkWindow();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             var_4 = RunHarvestSpriteAnimalCareMinigame(ENTITY_NAPPY);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameWinImprovement);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesWinImprovement);
 #endif
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameLossConcern);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareMinigameLossConcern);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
+                                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AllMinigamesLossConcern);
 #endif
                                             }
-                                            TalkClose();
+                                            CloseTalkWindow();
                                             break;
                                         case CHOICE_OPTION_4:
-                                            TalkClose();
-                                            TalkOpen();
+                                            CloseTalkWindow();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DeclineMinigame);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DeclineMinigame);
                                             break;
                                     }
                                 }
                             }
                             break;
                         case CHOICE_OPTION_3:
-                            TalkClose();
-                            TalkOpen();
+                            CloseTalkWindow();
+                            OpenTalkWindow();
                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestResponse);
+                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_NoRequestResponse);
                             break;
                     }
                 }
@@ -984,7 +984,7 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_NAPPY);
-                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DailyWorkAlreadyCompleted);
+                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_DailyWorkAlreadyCompleted);
                     }
                     else
                     {
@@ -993,35 +993,35 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                             case HARVEST_SPRITE_TASK_HARVEST:
                                 if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
                                     if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                         SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
                                         if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying);
                                         }
                                         else
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience151PlusExpert);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_HarvestingExperience151PlusExpert);
                                         }
                                     }
                                 }
@@ -1029,35 +1029,35 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                             case HARVEST_SPRITE_TASK_WATER:
                                 if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
                                     if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                         SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
                                         if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringExperience101To150Enjoying);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringExperience101To150Enjoying);
                                         }
                                         else
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringExperience151PlusExpert);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_WateringExperience151PlusExpert);
                                         }
                                     }
                                 }
@@ -1065,35 +1065,35 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                             case HARVEST_SPRITE_TASK_ANIMALS:
                                 if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
-                                    TalkOpen();
+                                    OpenTalkWindow();
                                     SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                     SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                    TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
+                                    ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
                                     if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
-                                        TalkOpen();
+                                        OpenTalkWindow();
                                         SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                         SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                        TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving);
+                                        ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
                                         if (GetHarvestSpriteTaskExperience(ENTITY_NAPPY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareExperience101To150Enjoying);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareExperience101To150Enjoying);
                                         }
                                         else
                                         {
-                                            TalkOpen();
+                                            OpenTalkWindow();
                                             SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                             SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                            TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareExperience151PlusExpert);
+                                            ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_AnimalCareExperience151PlusExpert);
                                         }
                                     }
                                 }
@@ -1102,25 +1102,25 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
                     }
                     if (GetHarvestSpriteWorkDaysLeft(ENTITY_NAPPY) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
                     {
-                        TalkClose();
-                        TalkOpen();
-                        var_3 = TalkChoice2(gText_NPCEvent_Nappy_DialogueAndWorkChoices_ContinueWorkChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_EndWorkAfterTodayChoice);
+                        CloseTalkWindow();
+                        OpenTalkWindow();
+                        var_3 = Show2TalkChoices(gText_NPCEvent_Nappy_DialogueAndWorkChoices_ContinueWorkChoice, gText_NPCEvent_Nappy_DialogueAndWorkChoices_EndWorkAfterTodayChoice);
                         switch (var_3)
                         {
                             case CHOICE_OPTION_1:
-                                TalkClose();
-                                TalkOpen();
+                                CloseTalkWindow();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_ConfirmContinueWork);
+                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_ConfirmContinueWork);
                                 break;
                             case CHOICE_OPTION_2:
-                                TalkClose();
-                                TalkOpen();
+                                CloseTalkWindow();
+                                OpenTalkWindow();
                                 SetTalkPortrait(TALK_PORTRAIT_NAPPY_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_NAPPY);
-                                TalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_ConfirmEndWorkAfterToday);
-                                ScheduleHarvestSpriteTaskToEndAfterToday(ENTITY_NAPPY);
+                                ShowTalkMessage(gText_NPCEvent_Nappy_DialogueAndWorkChoices_ConfirmEndWorkAfterToday);
+                                EndHarvestSpriteTaskAfterToday(ENTITY_NAPPY);
                                 break;
                         }
                     }
@@ -1129,6 +1129,6 @@ void EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_NAPPY, var_5);
 }

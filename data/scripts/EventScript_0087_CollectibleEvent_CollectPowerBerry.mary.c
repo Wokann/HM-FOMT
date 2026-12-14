@@ -10,26 +10,26 @@ void EventScript_0087_CollectibleEvent_CollectPowerBerry(void)
     {
         if (VarGet(VAR_COLLECT_POWER_BERRY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
         {
-            TalkOpen();
-            TalkMessage(gText_CollectibleEvent_CollectPowerBerry_YouFoundAPowerBerry);
+            OpenTalkWindow();
+            ShowTalkMessage(gText_CollectibleEvent_CollectPowerBerry_YouFoundAPowerBerry);
             if (IsPlayerHoldingNothing() == TRUE)
             {
-                TalkClose();
-                PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+                CloseTalkWindow();
+                PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
                 ObtainPowerBerry();
                 VarSet(VAR_COLLECT_POWER_BERRY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             }
             else
             {
-                TalkMessage(gText_CollectibleEvent_CollectPowerBerry_ButYourHandsAreAlreadyFull);
-                TalkClose();
+                ShowTalkMessage(gText_CollectibleEvent_CollectPowerBerry_ButYourHandsAreAlreadyFull);
+                CloseTalkWindow();
             }
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_CollectibleEvent_CollectPowerBerry_AlreadyCollected);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_CollectibleEvent_CollectPowerBerry_AlreadyCollected);
+            CloseTalkWindow();
         }
     }
 }

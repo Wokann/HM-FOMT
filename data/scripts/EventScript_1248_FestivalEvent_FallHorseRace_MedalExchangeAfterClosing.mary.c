@@ -11,11 +11,11 @@ void EventScript_1248_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing(void
         MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
     SetTalkNameplateCharacter(ENTITY_THOMAS);
-    TalkMessage(gText_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing_Reminder);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing_Reminder);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
         AddNpcFriendship(ENTITY_THOMAS, 5);

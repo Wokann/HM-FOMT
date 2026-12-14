@@ -15,20 +15,20 @@ void EventScript_1227_FestivalEvent_HarvestFestival_Dialogue_Manna(void)
     {
         AddNpcFriendship(ENTITY_MANNA, 5);
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MANNA);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-        TalkMessageSlow(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_PlayerDoYouHaveAnyWater);
-        TalkClose();
+        ShowSlowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_PlayerDoYouHaveAnyWater);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_MANNA);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-        TalkMessageSlow(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_ItWasAnnaWhoPutIn);
-        TalkClose();
+        ShowSlowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_ItWasAnnaWhoPutIn);
+        CloseTalkWindow();
         MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);

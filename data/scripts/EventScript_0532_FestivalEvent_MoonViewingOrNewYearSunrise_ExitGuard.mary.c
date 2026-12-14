@@ -30,11 +30,11 @@ void EventScript_0532_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard(void)
     {
         if (VarGet(VAR_NEW_YEAR_SUNRISE_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
             SetTalkNameplateCharacter(ENTITY_SAIBARA);
-            TalkMessage(gText_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard_Warning);
-            TalkClose();
+            ShowTalkMessage(gText_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard_Warning);
+            CloseTalkWindow();
             var_1 = 0;
         }
         else

@@ -11,11 +11,11 @@ void EventScript_1240_FestivalEvent_HarvestFestival_PreCookingDialogue_Gotz(void
         MarkNpcSpokenTo(ENTITY_GOTZ);
     }
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
     SetTalkNameplateCharacter(ENTITY_GOTZ);
-    TalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Gotz);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Gotz);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_GOTZ) == FALSE)
     {
         AddNpcFriendship(ENTITY_GOTZ, 5);

@@ -6,7 +6,7 @@
 
 void EventScript_0419_LocationInteraction_InspectAjaWineryBasementBarrelShelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectAjaWineryBasementBarrelShelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectAjaWineryBasementBarrelShelf);
+    CloseTalkWindow();
 }

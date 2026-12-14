@@ -11,15 +11,15 @@ void EventScript_1210_FestivalEvent_MusicFestival_Dialogue_Mary(void)
         MarkNpcSpokenTo(ENTITY_MARY);
     }
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MARY);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
         ShowTalkHeartIndicator(ENTITY_MARY);
     }
-    TalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_Mary);
-    TalkClose();
+    ShowTalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_Mary);
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MARY) == FALSE)
     {
         AddNpcFriendship(ENTITY_MARY, 5);

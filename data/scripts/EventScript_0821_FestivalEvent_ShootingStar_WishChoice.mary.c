@@ -11,36 +11,36 @@ void EventScript_0821_FestivalEvent_ShootingStar_WishChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     PanCameraTo(X(236), Y(140), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
     MoveEntityYTo(ENTITY_PLAYER, Y(248), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitForCameraMovement();
-    PlaySong(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
     PlayStarSparkleEffect();
-    TalkOpen();
-    TalkMessage(gText_FestivalEvent_ShootingStar_WishChoice_PlayerMakesWishUponShootingStars);
-    var_0 = TalkChoice3(gText_FestivalEvent_ShootingStar_WishChoice_WishForHealthyAnimals, gText_FestivalEvent_ShootingStar_WishChoice_WishForFriendshipWithTownspeople, gText_FestivalEvent_ShootingStar_WishChoice_WishForProfitableShipping);
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FestivalEvent_ShootingStar_WishChoice_PlayerMakesWishUponShootingStars);
+    var_0 = Show3TalkChoices(gText_FestivalEvent_ShootingStar_WishChoice_WishForHealthyAnimals, gText_FestivalEvent_ShootingStar_WishChoice_WishForFriendshipWithTownspeople, gText_FestivalEvent_ShootingStar_WishChoice_WishForProfitableShipping);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
             CureAllSickLivestock();
             break;
         case CHOICE_OPTION_2:
-            TalkClose();
+            CloseTalkWindow();
             AddNpcFriendship(ENTITY_LILLIA, 10);
             AddNpcFriendship(ENTITY_RICK, 10);
             AddNpcFriendship(ENTITY_POPURI, 10);
@@ -87,20 +87,20 @@ void EventScript_0821_FestivalEvent_ShootingStar_WishChoice(void)
             EnableShootingStarShippingBonus();
             break;
     }
-    TalkClose();
+    CloseTalkWindow();
     var_2 = RandomIntInclusive(1, 4);
     do
     {
         PlayStarSparkleEffect();
-        PlaySong(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_STAR_SPARKLE);
         WaitFrames(3);
         var_2 = var_2 - 1;
     }
     while (var_2 >= 0);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
-    TalkMessage(gText_FestivalEvent_ShootingStar_WishChoice_PlayerHopesWishComesTrue);
-    TalkClose();
+    OpenTalkWindow();
+    ShowTalkMessage(gText_FestivalEvent_ShootingStar_WishChoice_PlayerHopesWishComesTrue);
+    CloseTalkWindow();
     VarSet(VAR_SHOOTING_STAR_WISH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

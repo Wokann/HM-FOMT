@@ -6,7 +6,7 @@ void EventScript_0091_LocationTransition_EnterMountainCottage(void)
 {
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         if (VarGet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
@@ -17,7 +17,7 @@ void EventScript_0091_LocationTransition_EnterMountainCottage(void)
         }
         ChangeMap(MAP_MOUNTAIN_COTTAGE, X(120), Y(208));
         SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-        if (IsFireplaceLitAtLocation(MAP_MOUNTAIN_COTTAGE))
+        if (IsFireplaceLitOnMap(MAP_MOUNTAIN_COTTAGE))
         {
             switch (VarGet(VAR_SEASON))
             {

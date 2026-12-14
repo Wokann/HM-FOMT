@@ -6,7 +6,7 @@
 
 void EventScript_0505_LocationInteraction_InspectNorthSideOfMineralTownSouth(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectNorthSideOfMineralTownSouth);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectNorthSideOfMineralTownSouth);
+    CloseTalkWindow();
 }

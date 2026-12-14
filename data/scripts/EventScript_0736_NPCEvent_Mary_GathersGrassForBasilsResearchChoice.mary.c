@@ -10,32 +10,32 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
     EnableScriptedNpcControl();
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_MARY, X(648), Y(128), FACING_LEFT);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PanCameraTo(X(668), Y(128), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();
-    StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
     SetTalkNameplateCharacter(ENTITY_MARY);
-    TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MarySearchesForResearchGrass);
-    TalkClose();
+    ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MarySearchesForResearchGrass);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);
     }
     MoveEntityYTo(ENTITY_PLAYER, Y(128), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);
@@ -44,70 +44,70 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
     WaitForEntityMovement(ENTITY_PLAYER);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
+    ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
     SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
     MoveEntityXTo(ENTITY_MARY, X(644), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MARY);
-    TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryGreetsPlayer);
+    ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryGreetsPlayer);
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryAsksAboutPlayersMarriedLife);
-    TalkClose();
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+    ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryAsksAboutPlayersMarriedLife);
+    CloseTalkWindow();
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
     WaitFrames(30);
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
+    ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_MARY);
-    TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsResearchGrassErrand);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_ChoicePraiseHerHelp, gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_ChoiceRespondNeutrally);
+    ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsResearchGrassErrand);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_ChoicePraiseHerHelp, gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_ChoiceRespondNeutrally);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             SetTalkNameplateCharacter(ENTITY_MARY);
-            TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsSheEnjoysHelpingBasil);
+            ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsSheEnjoysHelpingBasil);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
+            CloseTalkWindow();
             AddNpcFriendship(ENTITY_MARY, 20);
             break;
         case CHOICE_OPTION_2:
-            TalkOpen();
+            OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
             SetTalkNameplateCharacter(ENTITY_MARY);
-            TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryDefendsHelpingBasilsResearch);
+            ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryDefendsHelpingBasilsResearch);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
+            CloseTalkWindow();
             AddNpcFriendship(ENTITY_MARY, mary_negated_int(-10));
             break;
     }
     SetEntityFacing(ENTITY_MARY, FACING_LEFT);
-    SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_WALK);
+    SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_WALK);
     MoveEntityXTo(ENTITY_MARY, X(464), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_MARY);
-    HideEntity(ENTITY_MARY);
+    MoveEntityOffMap(ENTITY_MARY);
     MarkNpcSpokenTo(ENTITY_MARY);
     DisableScriptedNpcControl();
     VarSet(VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

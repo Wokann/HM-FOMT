@@ -9,150 +9,150 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
     int var_0;
     SetEntityFacing(ENTITY_HARVEST_GODDESS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_WorkCompletionPrompt);
-    TalkClose();
-    TalkOpen();
-    var_0 = TalkChoice2(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceFinishedWork, gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceStillWorking);
+    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_WorkCompletionPrompt);
+    CloseTalkWindow();
+    OpenTalkWindow();
+    var_0 = Show2TalkChoices(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceFinishedWork, gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceStillWorking);
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-            TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_DateQuestion);
-            TalkClose();
-            TalkOpen();
-            var_0 = TalkChoice3(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoicePlayerBirthday, gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceHarvestGoddessBirthday, gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceChildBirthday);
+            ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_DateQuestion);
+            CloseTalkWindow();
+            OpenTalkWindow();
+            var_0 = Show3TalkChoices(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoicePlayerBirthday, gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceHarvestGoddessBirthday, gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceChildBirthday);
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
                     AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
                     AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectPlayerBirthdayResponse);
-                    TalkClose();
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectPlayerBirthdayResponse);
+                    CloseTalkWindow();
                     WaitFrames(60);
-                    PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_HARVEST_GODDESS)), Y(GetEntityY(ENTITY_HARVEST_GODDESS) + 2), FACING_DOWN);
                     SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_DISABLED);
-                    SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_HARVEST_GODDESS_APPEAR_DISAPPEAR_EFFECT);
+                    SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_HARVEST_GODDESS_APPEAR_DISAPPEAR_EFFECT);
                     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
                     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-                    HideEntity(ENTITY_HARVEST_GODDESS);
+                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+                    MoveEntityOffMap(ENTITY_HARVEST_GODDESS);
                     WaitFrames(30);
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
                     WaitFrames(60);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                     RemoveEventIcon(EVENT_ICON_SLOT_1);
-                    TalkOpen();
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerRegretsIncorrectAnswer);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerRegretsIncorrectAnswer);
+                    CloseTalkWindow();
                     DisableScriptedNpcControl();
                     ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
                     ClearEntityEventScript(ENTITY_CHILD);
                     VarSet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
                     AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
                     AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectHarvestGoddessBirthdayResponse);
-                    TalkClose();
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectHarvestGoddessBirthdayResponse);
+                    CloseTalkWindow();
                     WaitFrames(60);
-                    PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_HARVEST_GODDESS)), Y(GetEntityY(ENTITY_HARVEST_GODDESS) + 2), FACING_DOWN);
                     SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_DISABLED);
-                    SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_HARVEST_GODDESS_APPEAR_DISAPPEAR_EFFECT);
+                    SetEntityAnimation(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_HARVEST_GODDESS_APPEAR_DISAPPEAR_EFFECT);
                     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
                     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-                    HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
-                    HideEntity(ENTITY_HARVEST_GODDESS);
+                    MoveEntityOffMap(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
+                    MoveEntityOffMap(ENTITY_HARVEST_GODDESS);
                     WaitFrames(30);
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
                     WaitFrames(60);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                     RemoveEventIcon(EVENT_ICON_SLOT_1);
-                    TalkOpen();
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerRegretsIncorrectAnswer);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerRegretsIncorrectAnswer);
+                    CloseTalkWindow();
                     DisableScriptedNpcControl();
                     ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
                     ClearEntityEventScript(ENTITY_CHILD);
                     VarSet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
                     AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
                     AddNpcFriendship(ENTITY_CHILD, 20);
-                    TalkClose();
-                    TalkOpen();
+                    CloseTalkWindow();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_CorrectChildBirthdayResponseAndMeal);
-                    TalkClose();
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_CorrectChildBirthdayResponseAndMeal);
+                    CloseTalkWindow();
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
                     if (IsPlayerHoldingNothing())
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                     WaitFrames(60);
-                    TalkOpen();
+                    OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_HarvestGoddessWondersIfChildWillFly);
-                    TalkClose();
-                    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_HarvestGoddessWondersIfChildWillFly);
+                    CloseTalkWindow();
+                    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
                     WaitFrames(60);
                     if (IsPlayerHoldingNothing())
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                     }
                     else
                     {
-                        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+                        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
                     WaitFrames(60);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     RemoveEventIcon(EVENT_ICON_SLOT_0);
                     RemoveEventIcon(EVENT_ICON_SLOT_1);
-                    TalkOpen();
-                    TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerReflectsOnCelebration);
-                    TalkClose();
+                    OpenTalkWindow();
+                    ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerReflectsOnCelebration);
+                    CloseTalkWindow();
                     DisableScriptedNpcControl();
                     ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
                     ClearEntityEventScript(ENTITY_CHILD);
                     VarSet(VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
+                    JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
             }
         case CHOICE_OPTION_2:
-            TalkClose();
-            TalkOpen();
+            CloseTalkWindow();
+            OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-            TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_StillWorkingResponse);
-            TalkClose();
+            ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_StillWorkingResponse);
+            CloseTalkWindow();
             break;
     }
     SetEntityFacing(ENTITY_HARVEST_GODDESS, FACING_DOWN);

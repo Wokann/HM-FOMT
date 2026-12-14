@@ -6,7 +6,7 @@
 
 void EventScript_0261_LocationInteraction_InspectBigKitchen(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectBigKitchen);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectBigKitchen);
+    CloseTalkWindow();
 }

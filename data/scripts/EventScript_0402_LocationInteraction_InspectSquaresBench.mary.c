@@ -6,7 +6,7 @@
 
 void EventScript_0402_LocationInteraction_InspectSquaresBench(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectSquaresBench);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectSquaresBench);
+    CloseTalkWindow();
 }

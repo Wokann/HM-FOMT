@@ -25,17 +25,17 @@ void EventScript_0218_LocationInteraction_InspectChickenCoopSouthIncubator(void)
     }
     if (IsIncubatorOccupied(CHICKEN_COOP_INCUBATOR_SOUTH))
     {
-        TalkOpen();
-        TalkMessageInstant(gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorEggAlreadyPresent);
-        TalkClose();
+        OpenTalkWindow();
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorEggAlreadyPresent);
+        CloseTalkWindow();
     }
     else
     {
         if (!var_0)
         {
-            TalkOpen();
-            TalkMessageInstant(gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorInstructions);
-            TalkClose();
+            OpenTalkWindow();
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorInstructions);
+            CloseTalkWindow();
         }
         else
         {
@@ -59,9 +59,9 @@ void EventScript_0218_LocationInteraction_InspectChickenCoopSouthIncubator(void)
             }
             if (var_4 + var_5 == var_3)
             {
-                TalkOpen();
-                TalkMessage(gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorCannotPlaceEgg);
-                TalkClose();
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_InspectChickenCoopSouthIncubator_InspectChickenCoopSouthIncubatorCannotPlaceEgg);
+                CloseTalkWindow();
             }
             else
             {

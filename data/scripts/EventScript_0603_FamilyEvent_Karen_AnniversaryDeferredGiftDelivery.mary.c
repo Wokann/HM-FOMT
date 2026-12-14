@@ -7,21 +7,21 @@
 void EventScript_0603_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     ShowTalkHeartIndicator(ENTITY_KAREN);
     SetTalkNameplateCharacter(ENTITY_KAREN);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-        TalkMessage(gText_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery_GiftDelivery);
-        TalkClose();
-        SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_GESTURE);
+        ShowTalkMessage(gText_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery_GiftDelivery);
+        CloseTalkWindow();
+        SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_GESTURE);
         WaitFrames(60);
-        SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
-        PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
+        SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
+        PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
         SetPlayerHeldWrappedArticle(GetRandomSpouseGiftArticleId());
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
         WaitFrames(60);
         VarSet(VAR_KAREN_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         DisableScriptedNpcControl();
@@ -38,8 +38,8 @@ void EventScript_0603_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-        TalkMessage(gText_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
-        TalkClose();
+        ShowTalkMessage(gText_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
+        CloseTalkWindow();
     }
     MarkNpcSpokenTo(ENTITY_KAREN);
     SetEntityFacing(ENTITY_KAREN, FACING_DOWN);

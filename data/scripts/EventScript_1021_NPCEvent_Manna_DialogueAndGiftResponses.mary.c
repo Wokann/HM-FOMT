@@ -7,15 +7,15 @@
 void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3;
-    SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
+    SetEntityAnimation(ENTITY_MANNA, ANIMATION_MANNA_IDLE);
     var_3 = GetEntityFacing(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MANNA);
     if (HasMetNpc(ENTITY_MANNA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction);
+        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_MANNA);
     }
     else
@@ -346,21 +346,21 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_MANNA))
             {
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayGiftResponse);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayGiftResponse);
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart1);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart1);
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart2);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart2);
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart3);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart3);
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart4);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart4);
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_ANGRY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayJeffExclaimsAtDukesGiftDemand);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayJeffExclaimsAtDukesGiftDemand);
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart6);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart6);
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart7);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayDukeForgotPresentStoryPart7);
             }
             else
             {
@@ -368,53 +368,53 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart1);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart1);
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart2);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart2);
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart3);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart3);
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart4);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart4);
 #elif defined(REGION_US) || defined(REGION_EU)
-                        TalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart4);
+                        ShowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_AccessoryGiftResponsePart4);
 #endif
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -502,10 +502,10 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
             if (VarGet(VAR_RECIPE_LEARNED_FROM_MANNA) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_MANNA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RecipeTeachingIntroduction);
+                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RecipeTeachingIntroduction);
                 VarSet(VAR_RECIPE_LEARNED_FROM_MANNA, TRUE);
             }
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -520,7 +520,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather);
+                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather);
                         break;
                 }
             }
@@ -529,53 +529,53 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                 if (GetNpcFriendship(ENTITY_MANNA) > 250 && VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_MANNA_AJA_UPDATE_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                    TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue);
+                    ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue);
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_MANNA_AJA_UPDATE_DIALOGUE);
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_MANNA))
+                    switch (GetEntityMapId(ENTITY_MANNA))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                             if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation);
                             }
                             else
                             {
                                 if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                    TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayAfternoonAfterCliffWineryEmployment);
+                                    ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayAfternoonAfterCliffWineryEmployment);
                                 }
                                 else
                                 {
                                     if (!(VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16 || VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22))
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownNonSunnyConversation);
+                                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownNonSunnyConversation);
                                     }
                                     else
                                     {
                                         if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 19))
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                                            TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment);
+                                            ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment);
                                         }
                                         else
                                         {
                                             if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_HOUR) >= 7 && VarGet(VAR_HOUR) < 13))
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayMorningConversation);
+                                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownSaturdayMorningConversation);
                                             }
                                             else
                                             {
                                                 if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 19 && VarGet(VAR_HOUR) < 22))
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                                                    TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningConversation);
+                                                    ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningConversation);
                                                 }
                                             }
                                         }
@@ -587,12 +587,12 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation);
                             }
                             break;
                         case MAP_AJA_WINERY_1F:
@@ -603,12 +603,12 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation);
+                                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100RepeatConversation);
+                                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100RepeatConversation);
                                     }
                                 }
                                 else
@@ -616,12 +616,12 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation);
+                                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                        TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100RepeatConversation);
+                                        ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100RepeatConversation);
                                     }
                                 }
                             }
@@ -634,12 +634,12 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                            TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory);
+                                            ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                            TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100JoannaEstrangementStory);
+                                            ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100JoannaEstrangementStory);
                                         }
                                     }
                                     else
@@ -647,14 +647,14 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                            TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory);
+                                            ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory);
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                                            TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory);
+                                            ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                            TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RepeatConversation);
+                                            ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RepeatConversation);
                                         }
                                     }
                                 }
@@ -664,72 +664,72 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseRepeatConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseRepeatConversation);
                             }
                             break;
                         case MAP_ROSE_SQUARE:
                             if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart1);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart1);
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipSilentPause);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipSilentPause);
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart3);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart3);
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipSilentPause);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipSilentPause);
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart4);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart4);
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart5);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart5);
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart6);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart6);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation);
                             }
                             break;
                         case MAP_SUPERMARKET:
                             if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGossipFirstConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGossipFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGossipRepeatConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGossipRepeatConversation);
                             }
                             break;
                         case MAP_INN_1F:
                             if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentRepeatConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentRepeatConversation);
                             }
                             break;
                         case MAP_CHURCH:
                             if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchCliffConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchCliffConversation);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-                                TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchRepeatConversation);
+                                ShowSlowTalkMessage(gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchRepeatConversation);
                             }
                             break;
                     }
@@ -738,6 +738,6 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_MANNA, var_3);
 }

@@ -12,12 +12,12 @@ void EventScript_0831_AchievementEvent_Shipping_10000000Items(void)
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
-    PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
-    TalkOpen();
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-    TalkMessage(gText_AchievementEvent_Shipping_10000000Items);
-    TalkClose();
+    ShowTalkMessage(gText_AchievementEvent_Shipping_10000000Items);
+    CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_SHIPPED_10000000_ITEMS_STATE, ACHIEVEMENT_EVENT_COMPLETED);

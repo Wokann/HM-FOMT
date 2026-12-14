@@ -10,32 +10,32 @@ void EventScript_0085_LocationInteraction_EnterHotSpring(void)
     {
         if (IsPlayerHoldingNothing() == TRUE)
         {
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
             MoveEntityXTo(ENTITY_PLAYER, X(856), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
             PanCameraTo(X(912), Y(472), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
-            PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
             OpenDoor(DOOR_HOT_SPRING_ENTRANCE);
             MoveEntityYTo(ENTITY_PLAYER, Y(472), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
-            PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
             CloseDoor(DOOR_HOT_SPRING_ENTRANCE);
             WaitFrames(30);
-            PlaySong(AUDIO_START, AUDIO_SFX_ENTER_HOT_SPRING);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ENTER_HOT_SPRING);
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_ENTER_OR_EXIT_HOT_SPRING);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_ENTER_OR_EXIT_HOT_SPRING);
             MoveEntityXTo(ENTITY_PLAYER, X(912), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
             WaitForEntityMovement(ENTITY_PLAYER);
-            SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_BATHE_IN_HOT_SPRING);
-            PlaySong(AUDIO_START, AUDIO_SFX_THROWN_ITEM_LANDS);
+            SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_BATHE_IN_HOT_SPRING);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_THROWN_ITEM_LANDS);
             WaitForCameraMovement();
             EnterHotSpringBathingState();
         }
         else
         {
-            TalkOpen();
-            TalkMessage(gText_LocationInteraction_EnterHotSpring_CannotEnterWhileHoldingItem);
-            TalkClose();
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationInteraction_EnterHotSpring_CannotEnterWhileHoldingItem);
+            CloseTalkWindow();
         }
     }
 }

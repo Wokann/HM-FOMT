@@ -6,7 +6,7 @@
 
 void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
 {
-    SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_FAST);
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_FAST);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
@@ -25,35 +25,35 @@ void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
             SetEntityPosition(ENTITY_KAPPA, X(GetEntityX(ENTITY_PLAYER) + 24), Y(GetEntityY(ENTITY_PLAYER)), FACING_LEFT);
             break;
     }
-    SetEntityAnim(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
+    SetEntityAnimation(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
     if (VarGet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE) != EVENT_LIFECYCLE_COMPLETED)
     {
-        TalkMessage(gText_NPCEvent_Kappa_CucumberOffering_SilentPause);
-        TalkClose();
+        ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOffering_SilentPause);
+        CloseTalkWindow();
         VarSet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE, EVENT_LIFECYCLE_COMPLETED);
     }
     else
     {
         if (VarGet(VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE) == 10 && VarGet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE) != EVENT_LIFECYCLE_COMPLETED)
         {
-            TalkMessage(gText_NPCEvent_Kappa_CucumberOffering_HereYouGoDontComeBack);
-            TalkClose();
-            SetEntityAnim(ENTITY_KAPPA, ANIMATION_KAPPA_HANDS_TOGETHER);
+            ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOffering_HereYouGoDontComeBack);
+            CloseTalkWindow();
+            SetEntityAnimation(ENTITY_KAPPA, ANIMATION_KAPPA_HANDS_TOGETHER);
             WaitFrames(30);
-            SetEntityAnim(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
-            PlaySong(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
+            SetEntityAnimation(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
             ObtainMysticBerry();
             VarSet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE, EVENT_LIFECYCLE_COMPLETED);
             VarSet(VAR_HAS_MYSTIC_BERRY, TRUE);
         }
         else
         {
-            TalkMessage(gText_NPCEvent_Kappa_CucumberOffering_YouSureAreStubborn);
-            TalkClose();
+            ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOffering_YouSureAreStubborn);
+            CloseTalkWindow();
         }
     }
     if (VarGet(VAR_KAPPA_CUCUMBER_OFFERING_MADE_TODAY) != TRUE)
@@ -69,6 +69,6 @@ void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
         VarSet(VAR_KAPPA_CUCUMBER_OFFERING_MADE_TODAY, TRUE);
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
-    HideEntity(ENTITY_KAPPA);
+    MoveEntityOffMap(ENTITY_KAPPA);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
 }

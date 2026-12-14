@@ -13,19 +13,19 @@ void EventScript_1255_FestivalEvent_FallHorseRace_SpectatorDialogue_Thomas(void)
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Thomas_ThisIsWhereYouCanPlace);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Thomas_ThisIsWhereYouCanPlace);
+        CloseTalkWindow();
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         SetTalkNameplateCharacter(ENTITY_THOMAS);
-        TalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Thomas_YouCanBetEvenIfYou);
-        TalkClose();
+        ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Thomas_YouCanBetEvenIfYou);
+        CloseTalkWindow();
     }
     if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {

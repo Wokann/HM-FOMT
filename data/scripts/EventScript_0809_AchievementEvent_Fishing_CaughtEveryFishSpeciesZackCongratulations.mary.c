@@ -8,28 +8,28 @@ void EventScript_0809_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongrat
 {
     if (IsPlayerHoldingNothing() == TRUE)
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     }
     else
     {
-        SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     SetEntityPosition(ENTITY_ZACK, X(228), Y(145), FACING_UP);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
     SetTalkNameplateCharacter(ENTITY_ZACK);
-    TalkMessage(gText_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongratulations_ZackPraisesPlayerForCatchingEveryFishSpecies);
-    TalkClose();
+    ShowTalkMessage(gText_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongratulations_ZackPraisesPlayerForCatchingEveryFishSpecies);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
-    SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_WALK);
+    SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);
     MoveEntityXTo(ENTITY_ZACK, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_UP);
     MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
-    HideEntity(ENTITY_ZACK);
+    MoveEntityOffMap(ENTITY_ZACK);
     AddNpcFriendship(ENTITY_ZACK, 10);
     VarSet(VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     MarkNpcSpokenTo(ENTITY_ZACK);

@@ -12,24 +12,24 @@ void EventScript_0074_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_
     if (VarGet(VAR_ELLI_BLUE_HEART_EVENT_CHOICE) == ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH)
     {
         SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
         ShowTalkHeartIndicator(ENTITY_ELLI);
         SetTalkNameplateCharacter(ENTITY_ELLI);
-        TalkMessage(gText_LoveEvent_Elli_03_BlueHeart_RefusalResponse_FollowupElliImprovesCooking);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_RefusalResponse_FollowupElliImprovesCooking);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_ELLI);
     }
     else
     {
         SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
         SetTalkNameplateCharacter(ENTITY_ELLI);
         ShowTalkHeartIndicator(ENTITY_ELLI);
-        TalkMessage(gText_LoveEvent_Elli_03_BlueHeart_HelpResponse_FollowupElliRetriesDinner);
-        TalkClose();
+        ShowTalkMessage(gText_LoveEvent_Elli_03_BlueHeart_HelpResponse_FollowupElliRetriesDinner);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
         MarkNpcSpokenTo(ENTITY_ELLI);
     }

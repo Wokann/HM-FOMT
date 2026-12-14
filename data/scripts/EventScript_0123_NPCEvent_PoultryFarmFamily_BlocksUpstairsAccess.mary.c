@@ -42,12 +42,12 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
         }
         else
         {
-            TalkOpen();
+            OpenTalkWindow();
             if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
             {
                 SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                 SetTalkNameplateCharacter(ENTITY_RICK);
-                TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickAsksWhereYouAreGoing);
+                ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickAsksWhereYouAreGoing);
             }
             else
             {
@@ -55,7 +55,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                     SetTalkNameplateCharacter(ENTITY_LILLIA);
-                    TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysUpstairsIsNotCleaned);
+                    ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysUpstairsIsNotCleaned);
                 }
                 else
                 {
@@ -63,7 +63,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                         SetTalkNameplateCharacter(ENTITY_RICK);
-                        TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstairsIsNotTidied);
+                        ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstairsIsNotTidied);
                     }
                     else
                     {
@@ -72,9 +72,9 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                             SetTalkNameplateCharacter(ENTITY_RICK);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                            TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs);
+                            ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
+                            ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
 #endif
                         }
                         else
@@ -84,9 +84,9 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                                 SetTalkNameplateCharacter(ENTITY_LILLIA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysDoNotGoUpstairs);
+                                ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysDoNotGoUpstairs);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
+                                ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
 #endif
                             }
                             else
@@ -98,16 +98,16 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                                     ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                                TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_PopuriSaysDoNotGoUpstairs);
+                                ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_PopuriSaysDoNotGoUpstairs);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
+                                ShowTalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_Shared_RickLilliaAndPopuriSayDoNotGoUpstairs);
 #endif
                             }
                         }
                     }
                 }
             }
-            TalkClose();
+            CloseTalkWindow();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             PanCameraTo(X(GetEntityX(ENTITY_PLAYER)), Y(GetEntityY(ENTITY_PLAYER) + 2), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
             WaitForEntityMovement(ENTITY_PLAYER);

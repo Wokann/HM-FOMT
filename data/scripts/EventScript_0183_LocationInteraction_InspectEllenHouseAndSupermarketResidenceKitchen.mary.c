@@ -6,7 +6,7 @@
 
 void EventScript_0183_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen);
+    CloseTalkWindow();
 }

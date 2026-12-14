@@ -6,7 +6,7 @@
 
 void EventScript_0418_LocationInteraction_InspectLargeBarrel(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLargeBarrel);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLargeBarrel);
+    CloseTalkWindow();
 }

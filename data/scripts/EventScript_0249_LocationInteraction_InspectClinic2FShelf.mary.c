@@ -6,7 +6,7 @@
 
 void EventScript_0249_LocationInteraction_InspectClinic2FShelf(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectClinic2FShelf);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectClinic2FShelf);
+    CloseTalkWindow();
 }

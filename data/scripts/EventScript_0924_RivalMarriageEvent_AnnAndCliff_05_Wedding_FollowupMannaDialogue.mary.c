@@ -13,25 +13,25 @@ void EventScript_0924_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDia
     if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
     {
         SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-        TalkMessageSlow(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaSaysCliffSettlingDownMeansHeCannotMarryAja);
+        ShowSlowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaSaysCliffSettlingDownMeansHeCannotMarryAja);
         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-        TalkMessageSlow(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaRegardsCliffAndAnnAsHerChildren);
-        TalkClose();
+        ShowSlowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaRegardsCliffAndAnnAsHerChildren);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_MANNA);
     }
     else
     {
         SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
         SetTalkNameplateCharacter(ENTITY_MANNA);
-        TalkMessageSlow(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaStillHopesAjaReturnsHome);
-        TalkClose();
+        ShowSlowTalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupMannaDialogue_MannaStillHopesAjaReturnsHome);
+        CloseTalkWindow();
         SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
         MarkNpcSpokenTo(ENTITY_MANNA);
     }

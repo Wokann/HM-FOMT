@@ -60,7 +60,7 @@ enum ChickenCoopIncubatorIndex
     CHICKEN_COOP_INCUBATOR_NORTH = 1,
 };
 
-/* Complete chicken-record slot domain shared by GetPlayerHeldChickenId and
+/* Complete chicken-record slot domain shared by GetPlayerHeldChickenSlot and
  * chicken-selection interfaces. The native held-item getter accepts only kind
  * 3 and IDs 0-7; every other held-object state returns -1. Selection interfaces
  * use the same -1 value for no selection or cancellation, so the sentinel is
@@ -68,7 +68,7 @@ enum ChickenCoopIncubatorIndex
  * The numbered symbols are one-based for human readability, while their values
  * remain the engine's zero-based indices.
  *
- * GetPlayerHeldChickenId 与选鸡界面共用的完整鸡记录槽位域。原生手持物读取
+ * GetPlayerHeldChickenSlot 与选鸡界面共用的完整鸡记录槽位域。原生手持物读取
  * 函数仅接受类别 3 及 ID 0-7；其他所有手持物状态均返回 -1。选择界面也以同一
  * -1 表示未选择或取消，因此哨兵有意命名为 ANIMAL_CHICKEN_SLOT_NONE，而不只描述某个
  * 调用者。符号为便于阅读采用从 1 开始的编号，实际值仍保持引擎使用的从 0

@@ -7,24 +7,24 @@
 void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2;
-    SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
+    SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
     var_2 = GetEntityFacing(ENTITY_MAY);
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_30)
     {
-        switch (GetEntityMap(ENTITY_MAY))
+        switch (GetEntityMapId(ENTITY_MAY))
         {
             case MAP_FARM:
-                CallScript(EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May);
+                JumpToScript(EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May);
                 break;
         }
     }
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_MAY);
     if (HasMetNpc(ENTITY_MAY) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Introduction);
+        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Introduction);
         MarkNpcSpokenTo(ENTITY_MAY);
     }
     else
@@ -352,9 +352,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
             if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_MAY))
             {
                 SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftInitialReaction);
+                ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftInitialReaction);
                 SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftReflectsOnMissingMother);
+                ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftReflectsOnMissingMother);
             }
             else
             {
@@ -362,43 +362,43 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                 {
                     case NPC_INTERACTION_FAVORITE_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_FavoriteGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_FavoriteGiftResponse);
                         break;
                     case NPC_INTERACTION_LIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_LikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_LikedGiftResponse);
                         break;
                     case NPC_INTERACTION_NEUTRAL_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NeutralGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NeutralGiftResponse);
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_DislikedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_DislikedGiftResponse);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_HatedGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_HatedGiftResponse);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_FavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_FavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_ANGRY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_UnfavorableAnimalResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_UnfavorableAnimalResponse);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_AccessoryGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_AccessoryGiftResponse);
                         break;
                     case NPC_INTERACTION_COSMETIC:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_CosmeticGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_CosmeticGiftResponse);
                         break;
                     case NPC_INTERACTION_PERFUME:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_PerfumeGiftResponse);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_PerfumeGiftResponse);
                         break;
                 }
             }
@@ -483,7 +483,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                 var_1 = var_1 + var_1 / 4;
             }
             AddNpcFriendship(ENTITY_MAY, var_1);
-            TalkClose();
+            CloseTalkWindow();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
@@ -498,7 +498,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BlueFeatherAdmirationAndQuestion);
+                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BlueFeatherAdmirationAndQuestion);
                         break;
                 }
             }
@@ -507,12 +507,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                 if (GetNpcFriendship(ENTITY_MAY) > 250 && VarGet(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_MAY_JOANNA_PHONE_UPDATE_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_GameCubeLinkJoannaPhoneUpdate);
+                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_GameCubeLinkJoannaPhoneUpdate);
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_MAY_JOANNA_PHONE_UPDATE_DIALOGUE);
                 }
                 else
                 {
-                    switch (GetEntityMap(ENTITY_MAY))
+                    switch (GetEntityMapId(ENTITY_MAY))
                     {
                         case MAP_SOUTH_SIDE_TOWN:
                         case MAP_YODEL_RANCH_HOUSE_1F:
@@ -524,15 +524,15 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseLowFriendshipFirstConversationGreeting);
+                                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseLowFriendshipFirstConversationGreeting);
 #elif defined(REGION_DE)
-                                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting);
+                                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting);
 #endif
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseLowFriendshipRepeatConversationBarleyTooBusy);
+                                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseLowFriendshipRepeatConversationBarleyTooBusy);
                                     }
                                 }
                                 else
@@ -540,12 +540,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseHighFriendshipFirstConversationBarleyMissesJoanna);
+                                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseHighFriendshipFirstConversationBarleyMissesJoanna);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                                        TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseHighFriendshipRepeatConversationMissesMother);
+                                        ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseHighFriendshipRepeatConversationMissesMother);
                                     }
                                 }
                             }
@@ -554,12 +554,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_ANGRY);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BadWeatherSouthTownOrYodelHouseFirstConversationCannotPlayOutside);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BadWeatherSouthTownOrYodelHouseFirstConversationCannotPlayOutside);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BadWeatherSouthTownOrYodelHouseRepeatConversationRecallsCatchingCold);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BadWeatherSouthTownOrYodelHouseRepeatConversationRecallsCatchingCold);
                                 }
                             }
                             break;
@@ -569,12 +569,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsLowFriendshipFirstConversationHopesForSunnyWeather);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsLowFriendshipFirstConversationHopesForSunnyWeather);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsLowFriendshipRepeatConversationSaysGoodNight);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsLowFriendshipRepeatConversationSaysGoodNight);
                                 }
                             }
                             else
@@ -582,12 +582,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsHighFriendshipFirstConversationDreamsOfSleepingOnHay);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsHighFriendshipFirstConversationDreamsOfSleepingOnHay);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsHighFriendshipRepeatConversationRecommendsSleepingOnHay);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsHighFriendshipRepeatConversationRecommendsSleepingOnHay);
                                 }
                             }
                             break;
@@ -597,12 +597,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversationExplainsBarleysHotSpringDay);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversationExplainsBarleysHotSpringDay);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_ANGRY);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipRepeatConversationDislikesHotSpring);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipRepeatConversationDislikesHotSpring);
                                 }
                             }
                             else
@@ -611,15 +611,15 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversationGreeting);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipFirstConversationGreeting);
 #elif defined(REGION_DE)
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Shared_SouthTownYodelHouseOrMothersHillGreeting);
 #endif
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipRepeatConversationMentionsFormerField);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleHighFriendshipRepeatConversationMentionsFormerField);
                                 }
                             }
                             break;
@@ -629,12 +629,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownLowFriendshipFirstConversationComparesCarterAndStu);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownLowFriendshipFirstConversationComparesCarterAndStu);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownLowFriendshipRepeatConversationLikesStuDespiteTeasing);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownLowFriendshipRepeatConversationLikesStuDespiteTeasing);
                                 }
                             }
                             else
@@ -642,14 +642,14 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipFirstConversationInvitesPlayerToPlay);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipFirstConversationInvitesPlayerToPlay);
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipPlayerMustWorkResponse);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipPlayerMustWorkResponse);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-                                    TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipRepeatConversationComplainsAdultsAreBusy);
+                                    ShowTalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipRepeatConversationComplainsAdultsAreBusy);
                                 }
                             }
                             break;
@@ -659,6 +659,6 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
             }
         }
     }
-    TalkClose();
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_MAY, var_2);
 }

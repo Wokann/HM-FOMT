@@ -6,7 +6,7 @@
 
 void EventScript_0303_LocationInteraction_InspectLibraryTable(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectLibraryTable);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectLibraryTable);
+    CloseTalkWindow();
 }

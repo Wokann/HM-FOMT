@@ -6,7 +6,7 @@
 
 void EventScript_0158_LocationInteraction_InspectFishFoodStorageSign(void)
 {
-    TalkOpen();
-    TalkMessageInstant(gText_LocationInteraction_InspectFishFoodStorageSign);
-    TalkClose();
+    OpenTalkWindow();
+    ShowInstantTalkMessage(gText_LocationInteraction_InspectFishFoodStorageSign);
+    CloseTalkWindow();
 }

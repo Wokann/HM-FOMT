@@ -7,11 +7,11 @@
 void EventScript_0935_RivalEvent_MaryAndGray_04_OrangeHeart_BlacksmithSkillTestPromise_FollowupGrayDialogue(void)
 {
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    TalkOpen();
+    OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_GRAY);
-    TalkMessage(gText_RivalEvent_MaryAndGray_04_OrangeHeart_BlacksmithSkillTestPromise_FollowupGrayDialogue_GrayIsDeterminedToPassBlacksmithSkillTest);
-    TalkClose();
+    ShowTalkMessage(gText_RivalEvent_MaryAndGray_04_OrangeHeart_BlacksmithSkillTestPromise_FollowupGrayDialogue_GrayIsDeterminedToPassBlacksmithSkillTest);
+    CloseTalkWindow();
     SetEntityFacing(ENTITY_GRAY, FACING_RIGHT);
     MarkNpcSpokenTo(ENTITY_GRAY);
 }

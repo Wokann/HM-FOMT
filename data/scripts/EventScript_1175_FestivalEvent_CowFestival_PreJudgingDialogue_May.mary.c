@@ -13,19 +13,19 @@ void EventScript_1175_FestivalEvent_CowFestival_PreJudgingDialogue_May(void)
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
         SetTalkNameplateCharacter(ENTITY_MAY);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_May_ForSomeReasonMyGrandfatherDoesnt);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_May_ForSomeReasonMyGrandfatherDoesnt);
     }
     else
     {
-        TalkOpen();
+        OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
         SetTalkNameplateCharacter(ENTITY_MAY);
-        TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_May_YoureGoingToCompeteRightI);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_May_YoureGoingToCompeteRightI);
     }
-    TalkClose();
+    CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_MAY) == FALSE)
     {
         AddNpcFriendship(ENTITY_MAY, 5);
