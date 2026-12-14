@@ -298,6 +298,7 @@ class Backpropagator
                     expression(s.expression, requirements);
                 }
                 break;
+            case Statement::JumpIndirect:
             case Statement::Expression:
             case Statement::Call:
                 expression(s.expression, requirements);
@@ -444,7 +445,7 @@ Outcomes outcomes(const std::vector<Statement> &body)
         if (!result.falls)
             break;
         Outcomes current;
-        if (s.kind == Statement::Exit)
+        if (s.kind == Statement::Exit || s.kind == Statement::JumpIndirect)
             current = { false, true, false };
         else if (s.kind == Statement::Break)
             current = { false, false, true };
@@ -907,6 +908,7 @@ void Decorator::statement(Statement &s)
                 state.values.erase(s.name);
             break;
         }
+        case Statement::JumpIndirect:
         case Statement::Expression:
         case Statement::Call:
             expression(s.expression);

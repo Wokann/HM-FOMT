@@ -313,6 +313,10 @@ class Formatter
                     throw std::runtime_error("break has no enclosing control construct");
                 out << (c && !controls.back() ? "mary_break_switch" : "break") << semicolon << '\n';
                 break;
+            case Statement::JumpIndirect:
+                out << (c ? "mary_jump_indirect(" : "jump indirect ") << expression(s.expression)
+                    << (c ? ");" : "") << '\n';
+                break;
             case Statement::Exit:
                 out << (c ? "return;" : "exit") << '\n';
                 break;

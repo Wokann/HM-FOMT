@@ -448,6 +448,13 @@ class Parser
             tokens.require(";");
             return result;
         }
+        if (tokens.eat("mary_jump_indirect"))
+        {
+            result.kind = Statement::JumpIndirect;
+            result.expression = parenthesized();
+            tokens.require(";");
+            return result;
+        }
         if (tokens.eat("mary_nodisc"))
         {
             tokens.require("(");

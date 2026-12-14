@@ -297,6 +297,12 @@ struct Parser
         }
         if (tokens.eat("jump"))
         {
+            if (tokens.eat("indirect"))
+            {
+                s.kind = Statement::JumpIndirect;
+                s.expression = expression();
+                return s;
+            }
             tokens.require("next");
             s.kind = Statement::JumpNext;
             return s;

@@ -117,6 +117,36 @@ void Example(void)
     require(numbered[0].text_names.size() == decoded.strings.size(), "raw IR omitted text symbols");
 }
 
+void indirect_jump()
+{
+    Options options;
+    auto calls = parse_callable_table("mary_callable_table { ReadOffset, } int ReadOffset(void);",
+                                      options, {});
+    auto compile = [&](const std::string &body) {
+        auto source = "mary_script(1) void Example(void) { " + body + " }";
+        return encode_script(parse_mary_c(source, options, calls.scope, nullptr, nullptr).at(0).script);
+    };
+    auto fixed = compile("mary_jump_indirect(3);");
+    Bytes code{0x23, 3, 0x1F, 0x20};
+    require(read_u32(fixed, 20) == code.size() && std::equal(code.begin(), code.end(), fixed.begin() + 24),
+            "indirect jump must consume a stack value without an immediate operand");
+    for (auto &bytes : {fixed, compile("mary_jump_indirect(ReadOffset() + 1);")})
+    {
+        auto script = decode_script(bytes);
+        auto ir = format_ir(script);
+        require(ir.find("JmpIndirect()") != std::string::npos && compile("mary_ir {" + ir + "}") == bytes,
+                "indirect jump changed in IR");
+        auto statements = decompile_script(script, calls.scope, "Example");
+        auto source = format_mary_c("Example", statements, nullptr, 1);
+        auto c = parse_mary_c(source, options, calls.scope, nullptr, nullptr);
+        require(source.find("mary_jump_indirect(") != std::string::npos &&
+                    encode_script(c.at(0).script) == bytes, "indirect jump changed in Mary-C");
+        auto legacy = parse_legacy(format_legacy(1, "Example", statements, nullptr), nullptr, calls.scope);
+        require(encode_script(legacy.scripts.at(0).script) == bytes, "indirect jump changed in legacy DSL");
+    }
+    rejects([&] { compile("mary_jump_indirect();"); }, "accepted a missing target");
+}
+
 void preprocessing_and_encoding()
 {
     Options options;
@@ -245,6 +275,7 @@ int main()
     {
         preprocessing_and_encoding();
         source_roundtrip();
+        indirect_jump();
         source_mapping();
         import_boundaries();
         std::cout << "Source round trips, source mapping, regional preprocessing, and import boundaries passed.\n";

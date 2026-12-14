@@ -94,6 +94,11 @@ target defines. Runtime VM arithmetic is preserved rather than folded away.
 Bitwise operations in script source require constant operands. Stringification,
 token pasting and variadic macros are not supported.
 
+Mary-C uses `mary_jump_indirect(expr);` for `JmpIndirect()` (`0x1F`). The VM pops
+a byte offset relative to the first instruction in `CODE`. Legacy scripts use
+`jump indirect expr`. Keep computed offsets on instruction boundaries when
+editing the script. Mary does not relocate them as labels.
+
 ## Decompile: neutral IDs by default
 
 ```sh

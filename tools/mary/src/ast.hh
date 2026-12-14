@@ -46,6 +46,7 @@ struct Statement
         For,
         DoWhile,
         Switch,
+        JumpIndirect,
         JumpNext,
         Break,
         Exit,

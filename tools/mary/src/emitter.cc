@@ -428,6 +428,10 @@ struct Emitter
                     fail("break outside switch");
                 ins(Op::Jmp, switch_breaks.back());
                 break;
+            case Statement::JumpIndirect:
+                expression(s.expression, scope);
+                ins(Op::JmpIndirect);
+                break;
             case Statement::Exit:
                 ins(Op::Exit);
                 break;

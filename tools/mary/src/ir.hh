@@ -45,6 +45,7 @@ enum class Op : unsigned
     Bne = SCRIPT_OP_BNE,
     Bge = SCRIPT_OP_BGE,
     Bgt = SCRIPT_OP_BGT,
+    JmpIndirect = SCRIPT_OP_JUMP_INDIRECT,
     Exit = SCRIPT_OP_EXIT,
     Call = SCRIPT_OP_CALL,
     Switch = SCRIPT_OP_SWITCH,

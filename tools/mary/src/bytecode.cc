@@ -76,7 +76,7 @@ unsigned operand_size(unsigned opcode)
 
 bool valid_opcode(unsigned opcode)
 {
-    return opcode <= SCRIPT_OP_SWITCH && opcode != SCRIPT_OP_JUMP_INDIRECT;
+    return opcode <= SCRIPT_OP_SWITCH;
 }
 
 struct Case
@@ -334,8 +334,6 @@ Script decode_script(const Bytes &riff, const Bytes &backing)
     for (std::size_t at = 0; at < bytes.size();)
     {
         auto op = bytes[at];
-        if (op == SCRIPT_OP_JUMP_INDIRECT)
-            fail("unsupported stack jump in CODE at " + std::to_string(at));
         if (!valid_opcode(op))
             fail("unknown CODE opcode at " + std::to_string(at));
         auto length = 1 + operand_size(op);

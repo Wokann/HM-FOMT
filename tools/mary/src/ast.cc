@@ -97,6 +97,7 @@ bool sequence_terminates(const std::vector<Statement> &statements)
 bool statement_terminates(const Statement &last)
 {
     return last.kind == Statement::Exit || last.kind == Statement::Break ||
+           last.kind == Statement::JumpIndirect ||
            (last.kind == Statement::IfElse && sequence_terminates(last.body) &&
             sequence_terminates(last.alternative));
 }
