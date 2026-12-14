@@ -14,6 +14,9 @@ Cargo, parser generators and third-party libraries are not required.
 
 ## Build
 
+Run standalone examples from this directory. It contains the compiler sources,
+`charmap.txt` and both games' tables. Supply your own ROMs under `rom/`.
+
 ```sh
 make -j4
 make check
@@ -139,9 +142,15 @@ meaning. The legacy DSL uses `ir` for the same instruction representation.
 
 ### Choosing tables for standalone work
 
-Pass each input by path. fomtscript loads only the requested tables. Use FoMT
-tables for the boys' game and MFoMT tables for the girls' game. A function
-can have a different call ID in each game.
+Choose [FoMT](include/fomt/) for the boys' game or [MFoMT](include/mfomt/)
+for the girls' game. Pass the paths explicitly. Even when a function has
+the same name in both games, its call ID can differ.
+
+Each directory contains a callable library, a script ID table, a symbol file
+and a constants header. Pass the top-level constants header to `--constants`.
+It includes the game's own [FoMT](include/fomt/constants/) or
+[MFoMT](include/mfomt/constants/) topic headers. Keep that directory beside
+the header when copying tables.
 
 | Decompiler options | Information recovered |
 |---|---|
@@ -174,7 +183,7 @@ other IDs numeric. Choose a library matching the target game's callable IDs.
 
 ```sh
 ./fomtscript decompile rom/fomt_us.gba --all --script-c --split-text \
-  --library include/fomt_callables.h --charmap charmap.txt -o exported
+  --library include/fomt/fomt_callables.h --charmap charmap.txt -o exported
 ./fomtscript bundle exported/script --charmap charmap.txt -o rebuilt
 ```
 
@@ -194,14 +203,14 @@ relative paths or use bare filenames and compile with
 
 ```sh
 ./fomtscript decompile rom/fomt_us.gba --all --script-c --split-text \
-  --library include/fomt_callables.h \
-  --constants include/fomt_constants.h \
-  --symbols include/fomt_scripts_text.sym \
+  --library include/fomt/fomt_callables.h \
+  --constants include/fomt/fomt_constants.h \
+  --symbols include/fomt/fomt_scripts_text.sym \
   --charmap charmap.txt -o decompiled_text/fomt_us
 ```
 
-Select the tables that still match the input game. For MFoMT, supply the three
-`mfomt_*` files instead. Exporting a standalone RIFF as fomtscript C requires a
+Select the tables that still match the input game. For MFoMT, use the three
+`mfomt_*` files in `include/mfomt/`. Exporting a standalone RIFF as fomtscript C requires a
 target such as `-D GAME_FOMT -D REGION_US` because it has no ROM header.
 
 Use `--script-id N` to export one ROM table entry, or `--offset 0xADDRESS` for a
@@ -211,6 +220,8 @@ exclusive with `--all`. Modified pointer tables can be selected using
 is interpreted as one RIFF. `--print-ir` appends an instruction listing.
 
 ## Bundle for a decompilation project
+
+Run this example from the FoMT project root. Its paths refer to the game sources.
 
 ```sh
 tools/fomtscript/fomtscript bundle data/scripts -o build/us/data/scripts --layout packed \
@@ -232,21 +243,23 @@ Use `--dep-target PATH` when a Make stamp or another target runs the bundle
 command. fomtscript adds the target to `scripts.d` with the same active inputs,
 including transitive headers.
 
-Run the bundle command above from the FoMT root.
 The project keeps numbered scripts in `data/scripts/`. The script names its text header with `#include`. Make supplies the regional
 search directory with `-I text/<region>/script` and the matching target define.
 The three headers under `include/` serve different purposes.
 
-- [fomt_constants.h](../../include/fomt_constants.h) includes the
-  [topic headers](../../include/constants/) and describes argument and variable
+- [fomt_constants.h](include/fomt/fomt_constants.h) includes the
+  [topic headers](include/fomt/constants/) and describes argument and variable
   types to fomtscript. Native C and C++ files include the topic headers directly.
-- [fomt_callables.h](../../include/fomt_callables.h) supplies ordered
+- [fomt_callables.h](include/fomt/fomt_callables.h) supplies ordered
   VM call slots, return types and parameters.
-- [fomt_scripts.h](../../include/fomt_scripts.h) supplies the ordered
+- [fomt_scripts.h](include/fomt/fomt_scripts.h) supplies the ordered
   script slots, including slot zero, and exposes the same IDs to C and C++.
 
-`scripts.d` records the nested headers and selected text files. Building the
-game does not read or install the standalone tables in `tools/fomtscript/include/`.
+`scripts.d` records the nested headers and selected text files. The game Makefile
+uses the headers in the game's own `include/`. Keep copies of
+`fomt_callables.h`, `fomt_scripts.h`, `fomt_constants.h` and `constants/`
+identical in the tool's `include/fomt/`. Standalone commands use the local
+copies. The decompiler symbol files are only needed for named exports.
 
 ## Import into a ROM copy
 
@@ -291,7 +304,7 @@ The former helper executables are retained as commands in the same program:
 
 ```sh
 ./fomtscript analyse-callable-shapes rom/fomt_us.gba
-./fomtscript generate-script-table include/fomt_scripts_text.sym FOMT_US scripts.h
+./fomtscript generate-script-table include/fomt/fomt_scripts_text.sym FOMT_US scripts.h
 ./fomtscript generate-symbols rom/fomt_jp.gba rom/fomt_us.gba rom/fomt_eu.gba rom/fomt_de.gba \
   rom/mfomt_jp.gba rom/mfomt_us.gba generated_symbols
 ```

@@ -13,6 +13,9 @@ fomtscript 是使用 C++17 编写的跨平台剧情脚本编译器、反编译�
 
 ## 构建
 
+独立使用时，在本目录执行示例命令。这里包含工具源码、`charmap.txt` 码表和两款游戏的表。
+使用 ROM 的示例需自行将输入文件放到 `rom/` 下。
+
 ```sh
 make -j4
 make check
@@ -96,8 +99,12 @@ void EventScript_0001(void)
 
 ### 独立使用时如何选表
 
-各表均由命令行显式指定路径。男孩版和女孩版分别使用 `fomt_*` 和 `mfomt_*`，
-即使函数同名，调用编号也可能不同。
+男孩版使用 [include/fomt/](include/fomt/)，女孩版使用 [include/mfomt/](include/mfomt/)。
+请显式指定对应游戏的表路径。即使函数同名，两版的调用编号也可能不同。
+
+每个目录都有调用表、脚本编号表、符号表和常量总表。`--constants` 只需指定总表，
+它会引用同目录下的[男孩版主题头](include/fomt/constants/)或[女孩版主题头](include/mfomt/constants/)。
+单独复制时，请把总表和它旁边的 `constants/` 目录一起带上。
 
 | 反编译选项 | 还原内容 |
 |---|---|
@@ -125,7 +132,7 @@ void EventScript_0001(void)
 
 ```sh
 ./fomtscript decompile rom/fomt_us.gba --all --script-c --split-text \
-  --library include/fomt_callables.h --charmap charmap.txt -o exported
+  --library include/fomt/fomt_callables.h --charmap charmap.txt -o exported
 ./fomtscript bundle exported/script --charmap charmap.txt -o rebuilt
 ```
 
@@ -145,13 +152,13 @@ void EventScript_0001(void)
 
 ```sh
 ./fomtscript decompile rom/fomt_us.gba --all --script-c --split-text \
-  --library include/fomt_callables.h \
-  --constants include/fomt_constants.h \
-  --symbols include/fomt_scripts_text.sym \
+  --library include/fomt/fomt_callables.h \
+  --constants include/fomt/fomt_constants.h \
+  --symbols include/fomt/fomt_scripts_text.sym \
   --charmap charmap.txt -o decompiled_text/fomt_us
 ```
 
-请按实际游戏选择仍然适用的表。女孩版改用三个 `mfomt_*` 文件。
+请按实际游戏选择仍然适用的表。女孩版改用 `include/mfomt/` 下的三个 `mfomt_*` 文件。
 独立 RIFF 缺少 ROM 头，导出 fomtscript C 时需指定 `-D GAME_FOMT -D REGION_US` 等目标。
 
 `--script-id N` 选择一个 ROM 表项，`--offset 0xADDRESS` 从明确的文件偏移／GBA 地址
@@ -160,6 +167,8 @@ void EventScript_0001(void)
 没有选择器时，输入视为一个独立 RIFF。`--print-ir` 可以附带指令清单。
 
 ## 为反编译工程生成链接输入
+
+以下命令在 FoMT 工程根目录执行，路径均相对于游戏源码。
 
 ```sh
 tools/fomtscript/fomtscript bundle data/scripts -o build/us/data/scripts --layout packed \
@@ -175,16 +184,20 @@ packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.
 `--layout split` 则将每个 RIFF 写入 `riff/`。依赖路径按 Make 规则转义。
 空指针槽位、同内容但独立声明的字符串均保留；项目提供修复分支时可传入 `-D BUGFIX`。
 
-上例在 FoMT 根目录执行。主工程维护一套 `data/scripts/` 编号脚本，脚本中的
+主工程维护一套 `data/scripts/` 编号脚本，脚本中的
 `#include` 指定文本头，构建时由 `-I text/<region>/script` 提供区域搜索目录。三张表位于工程 `include/` 下。
 
-- [fomt_constants.h](../../include/fomt_constants.h) 汇总[各主题常量](../../include/constants/)，
+- [fomt_constants.h](include/fomt/fomt_constants.h) 汇总[各主题常量](include/fomt/constants/)，
   补充脚本变量、参数和返回值的类型关系。C/C++ 按需直接引用主题头。
-- [fomt_callables.h](../../include/fomt_callables.h) 定义虚拟机调用槽位、参数和返回值。
-- [fomt_scripts.h](../../include/fomt_scripts.h) 定义有序脚本槽位，保留第零项空位，
+- [fomt_callables.h](include/fomt/fomt_callables.h) 定义虚拟机调用槽位、参数和返回值。
+- [fomt_scripts.h](include/fomt/fomt_scripts.h) 定义有序脚本槽位，保留第零项空位，
   同一份清单也为 C/C++ 提供脚本编号。
 
-`scripts.d` 记录实际引用的子表和区域文本。主工程构建不读取也不安装 `tools/fomtscript/include/` 下的独立反编译表。
+`scripts.d` 记录实际引用的子表和区域文本。
+游戏 Makefile 直接使用工程根目录 `include/` 中的声明。工具在 `include/fomt/` 自带
+`fomt_callables.h`、`fomt_scripts.h`、`fomt_constants.h` 和 `constants/`，
+这些副本应与游戏源码保持一致。独立运行时使用工具自带的路径。
+`.sym` 仅用于反编译时还原名称。
 
 ## 导入 ROM 副本
 
@@ -225,7 +238,7 @@ packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.
 
 ```sh
 ./fomtscript analyse-callable-shapes rom/fomt_us.gba
-./fomtscript generate-script-table include/fomt_scripts_text.sym FOMT_US scripts.h
+./fomtscript generate-script-table include/fomt/fomt_scripts_text.sym FOMT_US scripts.h
 ./fomtscript generate-symbols rom/fomt_jp.gba rom/fomt_us.gba rom/fomt_eu.gba rom/fomt_de.gba \
   rom/mfomt_jp.gba rom/mfomt_us.gba generated_symbols
 ```
