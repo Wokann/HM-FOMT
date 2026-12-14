@@ -84,20 +84,6 @@ struct GameSceneSongPlayerPool {
     GameSceneSongPlayerPool(Allocator const & input = Allocator())
         : begin(nullptr), end(nullptr), allocation(input) {}
 
-    static inline void * AllocateBytes(u32 bytes)
-    {
-        void * buffer = malloc(bytes);
-        if (buffer == nullptr)
-            buffer = RetryMemoryAllocation(bytes);
-        return buffer;
-    }
-
-    static inline HardwareMusicPlayerSlot ** AllocateSlots(u32 count)
-    {
-        return count ? static_cast<HardwareMusicPlayerSlot **>(
-            AllocateBytes(count * sizeof(HardwareMusicPlayerSlot *))) : nullptr;
-    }
-
     template<bool SeparateCursor>
     inline HardwareMusicPlayerSlot ** CopySlots(HardwareMusicPlayerSlot ** first,
         HardwareMusicPlayerSlot ** last, HardwareMusicPlayerSlot ** result)
@@ -123,7 +109,7 @@ struct GameSceneSongPlayerPool {
     {
         u32 size = old_end - begin;
         u32 capacity = size + Max(size, count);
-        HardwareMusicPlayerSlot ** slots = AllocateSlots(capacity);
+        HardwareMusicPlayerSlot ** slots = AllocateArrayStorage<HardwareMusicPlayerSlot *>(capacity);
         HardwareMusicPlayerSlot ** next = CopySlots<SeparateCursor>(begin, old_end, slots);
         // The narrowed shift is zero. It keeps the insertion cursor distinct from the copy result.
         if (SeparateCursor)

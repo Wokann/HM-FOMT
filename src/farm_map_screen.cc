@@ -310,20 +310,6 @@ static inline void SetFarmMapMarkerStorage(FarmMapScreenMarkers & markers,
     markers.allocation.end = capacity_end;
 }
 
-static inline void * AllocateMarkerBytes(size_t bytes)
-{
-    void * storage = malloc(bytes);
-    if (storage == nullptr)
-        storage = RetryMemoryAllocation(bytes);
-    return storage;
-}
-
-template<class T>
-static inline T * AllocateFarmMarkers(u32 count)
-{
-    return count == 0 ? nullptr : static_cast<T *>(AllocateMarkerBytes(count * sizeof(T)));
-}
-
 template<class T>
 static inline void FreeFarmMarkers(T * first, size_t count)
 {
@@ -344,7 +330,7 @@ static inline void GrowFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScre
 {
     u32 old_size = old_end - markers.first;
     u32 new_size = old_size + Max(old_size, count);
-    FarmMapScreenMarker * replacement = AllocateFarmMarkers<FarmMapScreenMarker>(new_size);
+    FarmMapScreenMarker * replacement = AllocateArrayStorage<FarmMapScreenMarker>(new_size);
     FarmMapScreenMarker * end = replacement;
     end = CopyFarmMapMarkers(markers.first, old_end, end);
     if (count == 1) {
@@ -411,7 +397,7 @@ static inline void GrowIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 *
 {
     u32 old_size = old_end - row.first;
     u32 new_size = old_size + Max(old_size, count);
-    u32 * replacement = AllocateFarmMarkers<u32>(new_size);
+    u32 * replacement = AllocateArrayStorage<u32>(new_size);
     u32 * end = static_cast<u32 *>(CopyIndoorMarkers(row.first, old_end, replacement));
     end = FillN(end, count, resource_entry);
     FreeFarmMarkers(row.first, row.allocation.end - row.first);

@@ -1,3 +1,4 @@
+#include "allocation_failure.hh"
 #include "obj_tile_collection.hh"
 #include "game_scene.hh"
 #include "status_screen_transitions_construction.hh"
@@ -1194,7 +1195,7 @@ static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescri
 {
     u32 old_size = queue->last - queue->first;
     u32 capacity = old_size + std::max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateDmaDescriptors(capacity);
+    DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(capacity);
     DmaTransferDescriptor * finish = replacement;
     // Reload the queue start after allocation before copying the old entries.
     finish = CopyDmaDescriptors(queue->first, position, finish);

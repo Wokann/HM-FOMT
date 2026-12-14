@@ -1,3 +1,4 @@
+#include "allocation_failure.hh"
 #include "frisbee_core.hh"
 #include "utility/algorithm.hh"
 #include "new.hh"
@@ -712,7 +713,7 @@ static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDesc
 {
     u32 old_size = queue->last - queue->first;
     u32 new_size = old_size + Max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateDmaDescriptors(new_size);
+    DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * replacement_end = replacement;
     replacement_end = CopyDmaDescriptors(queue->first, old_end, replacement_end);
     if (count == 1)

@@ -13,21 +13,6 @@ inline void DestroyDmaDescriptors(DmaTransferDescriptor * first, DmaTransferDesc
     destroy_ptrs(start, last);
 }
 
-inline void * AllocateDmaBytes(u32 bytes)
-{
-    void * result = malloc(bytes);
-    if (result == nullptr)
-        result = RetryMemoryAllocation(bytes);
-    return result;
-}
-
-inline DmaTransferDescriptor * AllocateDmaDescriptors(u32 count)
-{
-    return count != 0
-        ? static_cast<DmaTransferDescriptor *>(AllocateDmaBytes(count * sizeof(DmaTransferDescriptor)))
-        : nullptr;
-}
-
 inline DmaTransferDescriptor * CopyDmaDescriptors(DmaTransferDescriptor const * first,
     DmaTransferDescriptor const * last, DmaTransferDescriptor * result)
 {
@@ -52,7 +37,7 @@ inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
 {
     u32 old_size = old_end - first;
     u32 new_size = old_size + Max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateDmaDescriptors(new_size);
+    DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * end = replacement;
     // Capture the active range after allocation and keep its base through destruction.
     DmaTransferDescriptor * begin = KeepBuffer ? static_cast<HardwareDmaQueue volatile *>(this)->first : first;

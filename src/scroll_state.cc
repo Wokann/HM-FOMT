@@ -18,19 +18,9 @@ static inline void SetScrollBufferTransfers(ScrollBufferUploadCommand * command,
     command->second_bytes = other_bytes;
 }
 
-static inline void * AllocateScrollBufferBytes(u32 bytes)
-{
-    void * memory = malloc(bytes);
-    if (memory == nullptr)
-        memory = RetryMemoryAllocation(bytes);
-    return memory;
-}
-
 inline ScrollBufferRow * ScrollBufferRowAllocator::Allocate(u32 count) const
 {
-    return count != 0
-        ? static_cast<ScrollBufferRow *>(AllocateScrollBufferBytes(count * sizeof(ScrollBufferRow)))
-        : nullptr;
+    return AllocateArrayStorage<ScrollBufferRow>(count);
 }
 
 inline ScrollBufferRowStorage::ScrollBufferRowStorage(u32 count,

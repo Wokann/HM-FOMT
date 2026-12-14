@@ -43,26 +43,15 @@ private:
         u32 count, ObjPaletteCollectionEntry const & value);
     void Grow(ObjPaletteCollectionEntry * old_end, u32 count, ObjPaletteCollectionEntry const & value);
     void PushBack(ObjPaletteCollectionEntry const & value);
-    static void * AllocateBytes(u32 bytes);
     ObjPaletteCollectionEntry * Allocate(u32 count);
     ObjPaletteCollectionEntry * AllocateAndCopy(u32 count,
         ObjPaletteCollectionEntry * first, ObjPaletteCollectionEntry * last);
 };
 
 
-inline void * ObjPaletteCollectionStorage::AllocateBytes(u32 bytes)
-{
-    void * result = malloc(bytes);
-    if (result == 0)
-        result = RetryMemoryAllocation(bytes);
-    return result;
-}
-
 inline ObjPaletteCollectionEntry * ObjPaletteCollectionStorage::Allocate(u32 count)
 {
-    return count != 0
-        ? static_cast<ObjPaletteCollectionEntry *>(AllocateBytes(count * sizeof(ObjPaletteCollectionEntry)))
-        : 0;
+    return AllocateArrayStorage<ObjPaletteCollectionEntry>(count);
 }
 
 inline ObjPaletteCollectionEntry * ObjPaletteCollectionStorage::AllocateAndCopy(u32 count,

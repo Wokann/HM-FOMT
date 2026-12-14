@@ -1,26 +1,11 @@
 #ifndef SCROLL_MENU_ROWS_HH
 #define SCROLL_MENU_ROWS_HH
 
+#include "allocation_failure.hh"
 #include "scroll_menu.hh"
 #include "hardware_dma_queue.hh"
 #include <algorithm>
 #include <memory>
-
-static inline void * AllocateScrollBytes(u32 bytes)
-{
-    void * result = malloc(bytes);
-    if (result == nullptr)
-        result = RetryMemoryAllocation(bytes);
-    return result;
-}
-
-template <class Row>
-static inline Row * AllocateScrollRows(u32 count)
-{
-    return count != 0
-        ? static_cast<Row *>(AllocateScrollBytes(count * sizeof(Row)))
-        : nullptr;
-}
 
 template <class Row>
 static inline Row * CopyScrollRows(Row const * first,
@@ -48,7 +33,7 @@ inline void ScrollMenuRows<Row>::Grow(Row * old_end, u32 count,
 {
     u32 old_size = old_end - first;
     u32 new_size = old_size + std::max(old_size, count);
-    Row * replacement = AllocateScrollRows<Row>(new_size);
+    Row * replacement = AllocateArrayStorage<Row>(new_size);
     Row * current = replacement;
     current = CopyScrollRows(first, old_end, current);
     if (count == 1) {
@@ -84,7 +69,7 @@ static inline void GrowReportTransfers(HardwareDmaQueue * queue, DmaTransferDesc
 {
     u32 old_size = queue->Size();
     u32 new_size = old_size + std::max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateScrollRows<DmaTransferDescriptor>(new_size);
+    DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * end = replacement;
     end = CopyScrollRows(queue->first, position, end);
     if (count == 1) {
@@ -133,7 +118,7 @@ static inline void GrowReportRows(ScrollMenuRows<Row> * queue, Row * position,
 {
     u32 old_size = position - queue->first;
     u32 new_size = old_size + std::max(old_size, count);
-    Row * replacement = AllocateScrollRows<Row>(new_size);
+    Row * replacement = AllocateArrayStorage<Row>(new_size);
     Row * end = replacement;
     end = CopyScrollRows(queue->first, position, end);
     if (count == 1) {

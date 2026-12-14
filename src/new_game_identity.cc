@@ -1,3 +1,4 @@
+#include "allocation_failure.hh"
 #include "hardware_blend_owner.hh"
 #include "calendar.hh"
 #include "prelude.h"
@@ -116,7 +117,7 @@ static inline void GrowIdentityTransfers(HardwareDmaQueue * queue, DmaTransferDe
 {
     u32 const old_size = queue->Size();
     u32 const capacity = old_size + std::max(old_size, count);
-    DmaTransferDescriptor * storage = AllocateScrollRows<DmaTransferDescriptor>(capacity);
+    DmaTransferDescriptor * storage = AllocateArrayStorage<DmaTransferDescriptor>(capacity);
     DmaTransferDescriptor * end = storage;
     DmaTransferDescriptor * source = static_cast<HardwareDmaQueue volatile *>(queue)->first;
     end = CopyScrollRows(source, position, end);

@@ -1,3 +1,4 @@
+#include "allocation_failure.hh"
 #include "rucksack.hh"
 #include "held_item.hh"
 #include "new.hh"
@@ -18,21 +19,6 @@
 #include <memory>
 #include <string.h>
 #include <algorithm>
-
-static inline void * AllocateTownMapMarkerBytes(u32 bytes)
-{
-    void * storage = malloc(bytes);
-    if (storage == nullptr)
-        storage = RetryMemoryAllocation(bytes);
-    return storage;
-}
-
-static inline TownMapMarker * AllocateTownMapMarkers(u32 count)
-{
-    return count != 0
-        ? static_cast<TownMapMarker *>(AllocateTownMapMarkerBytes(count * sizeof(TownMapMarker)))
-        : nullptr;
-}
 
 static inline TownMapMarker * CopyTownMapMarkers(TownMapMarker * first, TownMapMarker * last,
     TownMapMarker * destination)
@@ -55,7 +41,7 @@ static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * 
 {
     u32 size = markers->last - markers->first;
     u32 capacity = size + std::max(size, count);
-    TownMapMarker * replacement = AllocateTownMapMarkers(capacity);
+    TownMapMarker * replacement = AllocateArrayStorage<TownMapMarker>(capacity);
     TownMapMarker * end;
     end = replacement;
     end = CopyTownMapMarkers(markers->first, old_end, end);
