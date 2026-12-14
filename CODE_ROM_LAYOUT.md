@@ -6762,7 +6762,7 @@ LDS 改为单个 src/harvest_sprite.o(.text)。工作目标 8 字节记录、七
 野狗代码从旧实体汇编的连续末段移入 wild_dog_actor.cc/.hh，四版共用完整
 3,428 字节汇编及常量池、跳表。世界工厂槽 45 分配 0x54 字节实体，引用
 存档 +0x34DC 的 24 字节模型；行为使用狗的动画并搜索牧场动物。导入常量
-ENTITY_FRISBEE 的名称与这些证据冲突，已在工厂处注明，未随意修改 Mary 表。
+ENTITY_FRISBEE 的旧名与这些证据冲突，工程常量和工厂现统一使用 ENTITY_WILD_DOG。
 
 最后原 func_08039E88 的前四字节为状态 2 的动作返回方法，其后十二字节是
 独立的 GetCurrentWildDogBehavior：按保存状态选择实体 +0x38 的行为指针。
@@ -7614,7 +7614,7 @@ Won 运行函数的共享返回代码改为内部标签，保留原有长分支�
 | 0x09D OpenToolChest | GameScene::OpenRefrigerator |
 | 0x09E OpenRefrigerator | GameScene::OpenShelf |
 
-Mary 的脚本文件、命令编号及运行路线未修改；派发处明确注明历史名称。
+上表左列为旧接口名称。现已将工程调用表及脚本 0357、0352、0353 的名称与右列对齐，命令编号和脚本字节不变。
 下方 2026-10-31 三节的旧归属结论已更正，原验证只对应当时提交。
 
 JP 新补十二个完整函数入口，并统一十四个已有入口的跨版名称；

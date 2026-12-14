@@ -2,12 +2,12 @@
 #include "fomt_callables.mary.h"
 #include "fomt_scripts.mary.h"
 
-void EventScript_0352_SystemMenu_OpenToolChest(void)
+void EventScript_0353_SystemMenu_OpenShelf(void)
 {
-    PrepareCookingMenuTransition();
+    PrepareRecipeMenuTransition();
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    OpenToolChest();
-    PrepareCookingMenuTransition();
+    OpenShelf();
+    PrepareRecipeMenuTransition();
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    RestoreAfterCookingMenu();
+    RestoreAfterRecipeMenu();
 }

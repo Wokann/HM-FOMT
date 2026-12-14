@@ -12376,7 +12376,7 @@
 具名文本对象	gText_SystemMenu_Kitchen_MenuCook	JP / US=EU / DE	393	391	391	409
 具名文本对象	gText_SystemMenu_Kitchen_MenuViewRecipes	JP / US=EU / DE	393	391	391	409
 具名文本对象	gText_SystemMenu_Kitchen_YouHaventMadeAnything	JP / US=EU / DE	393	391	391	409
-具名文本对象	gText_SystemMenu_OpenShelfWithRareOuchMessage	JP / US=EU / DE	146	146	146	148
+具名文本对象	gText_SystemMenu_OpenToolChestWithRareOuchMessage	JP / US=EU / DE	146	146	146	148
 具名文本对象	gText_SystemMenu_RecipeBook_ChoiceGetKitchen	DE / 缺 JP,US,EU	—	—	—	1218
 具名文本对象	gText_SystemMenu_RecipeBook_ChoiceKitchen	DE / 缺 JP,US,EU	—	—	—	1218
 具名文本对象	gText_SystemMenu_RecipeBook_ChoiceRecipeBook1	DE / 缺 JP,US,EU	—	—	—	1218
@@ -14784,7 +14784,7 @@
 脚本字符串块	0162 EventScript_LocationInteraction_FarmhouseStockingGiftCollection	JP / US=EU / DE	—	—	—	—
 脚本字符串块	0163 EventScript_LocationInteraction_InspectFarmhouseTable	JP / US=EU / DE	—	—	—	—
 脚本字符串块	0164 EventScript_TV_ChannelDispatcher	JP / US=EU / DE	—	—	—	—
-脚本字符串块	0165 EventScript_SystemMenu_OpenShelfWithRareOuchMessage	JP / US=EU / DE	—	—	—	—
+脚本字符串块	0165 EventScript_SystemMenu_OpenToolChestWithRareOuchMessage	JP / US=EU / DE	—	—	—	—
 脚本字符串块	0166 EventScript_LocationTransition_EnterFarmWithDailyEventDispatch	JP / US=EU / DE	—	—	—	—
 脚本字符串块	0167 EventScript_LocationInteraction_FarmhouseVaseFlowerDiscardChoice	JP / US=EU / DE	—	—	—	—
 脚本字符串块	016A EventScript_LocationTransition_EnterHarvestSpritesHutWithAccessGuard	JP / US=EU / DE	—	—	—	—

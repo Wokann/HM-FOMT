@@ -156,46 +156,42 @@ enum EntityEmoteId
     ENTITY_EMOTE_BAD = 10,
 };
 
-/* Static runtime entity IDs shared by all four targets. Entity 0 is the
- * player actor; IDs 1-42 are the scene-entity counterparts of the complete
- * CharacterId domain. Their order is confirmed by the FoMT-US native name
- * table and by matching entity/character calls throughout all four vanilla
- * script sets. The native lookup implementations at FoMT-US 0x0801FD00,
- * FoMT-JP 0x0801FA94, MFoMT-US 0x0801FE88, and MFoMT-JP 0x0801FCFC directly
- * read `entity_pointer_table[entity_id]` without checking an enum maximum.
- * Runtime IDs above 42 therefore select layout-dependent farm-animal,
- * contest, or temporary-event slots rather than members of one finite stable
- * enum. Four stable farm-object assignments are independently confirmed by
- * the native horse and HeldItem implementations and by all four script sets:
- * 43 is the dog, 44 is the horse, 45 is the thrown Frisbee tracked by the
- * adult-dog AI, 46-53 are coop chicken slots 1-8, 54-69 are shared barn
- * cow/sheep slots 1-16, and 74 is the basket. The barn range is
- * independently confirmed by all four script sets: they consistently address
- * the entity as `54 + AnimalSlotIndex` in cow/sheep interaction, birth,
- * pregnancy, and festival flows. Other observed upper IDs use stable
- * `ENTITY_<id>` placeholders until each slot or range is independently
- * established. No shipped script passes 45 to an entity callable because
- * native Frisbee-play code constructs and manages that actor directly. IDs 70-75 are reused by
- * unrelated Harvest Goddess family scenes, livestock births, several animal
- * festivals, and cooking-festival scenes; 94-97 are tutorial-layout actors.
- * Those layout-local IDs must not acquire one global semantic name.
+/* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
+ * uses all four for the farmhouse mirror transformation, the opening-event
+ * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
+ * Harvest Goddess appearance effects. Their stable meaning is therefore the
+ * script-local effect slot, not any one event or character.
  *
- * 四个目标版本共用的固定运行时实体 ID。实体 0 是玩家角色；1-42 是完整
- * CharacterId 域在场景实体系统中的对应编号。其顺序由 FoMT-US 原生姓名表
- * 以及四套原版脚本中相互对应的实体／人物调用共同确认。FoMT-US
- * 0x0801FD00、FoMT-JP 0x0801FA94、MFoMT-US 0x0801FE88 与 MFoMT-JP
- * 0x0801FCFC 的原生查询实现都会直接读取
- * `entity_pointer_table[entity_id]`，并不检查某个枚举上限。因此 42 以上的
- * 运行时 ID 是随布局变化的农场动物、比赛或临时事件槽，而不是一个有限且稳定
- * 的枚举。原生马匹与 HeldItem 实现以及四套脚本已独立确认四组稳定农场对象：
- * 43 是狗、44 是马、45 是成年狗 AI 追踪的飞盘投掷实体，46-53 是鸡舍的第
- * 1-8 个鸡槽、54-69 是牛羊共用的牛羊舍第 1-16 个槽、74 是篮子。四套脚本
- * 均在牛羊互动、生产、怀孕与比赛流程中
- * 一致使用 `54 + AnimalSlotIndex`，由此独立确认牛羊舍范围。其他高位 ID
- * 在各槽或范围得到独立确认前，使用稳定的 `ENTITY_<编号>` 占位常量。四套原版脚本
- * 均未把 45 传给实体 callable，是因为原生飞盘游戏代码会直接创建并管理该实体；70-75 会在女神家庭事件、家畜生产、多个动物节
- * 与料理节场景之间复用，94-97 则是教程布局角色。这些布局局部 ID 不能获得
- * 一个虚假的全局语义名称。 */
+ * 实体槽 70-73 构成可复用的四槽视觉特效组。MFoMT 在农舍镜子换装、开场事件
+ * 变身以及新年噩梦中都会使用全部四槽；FoMT 还会把槽 70 用于女神出现特效。
+ * 因而其稳定语义是“脚本局部特效槽”，不能绑定到某个单独事件或人物。 */
+
+/* Slots 94-97 are private actors of the crop and animal-care tutorials in all
+ * four ROMs. Slot 94 consistently uses player animations; slots 95 and 96 are
+ * the two adult chicken/cow/sheep demonstrations, and slot 97 is the
+ * chick/calf/lamb demonstration. The animal names therefore describe the
+ * slots' roles rather than one species.
+ *
+ * 四套 ROM 的种植及动物照料教程均把 94-97 用作教程私有演员。槽 94 始终使用
+ * 主角动画；槽 95、96 分别演示两只成年鸡／牛／羊，槽 97 演示雏鸡／牛犊／
+ * 羔羊。因此动物槽名称表示其教程角色，而不是绑定某一种动物。 */
+
+/* Runtime entity 75 is the persistent ball actor. Across all four targets it
+ * can occupy arbitrary maps, contributes an occupied rectangle when carried
+ * into a generated mine floor, and is moved beside the basket and farm dog
+ * when a festival reuses the current map. This behavior uniquely matches the
+ * movable ITEM_ARTICLE_BALL in the complete article domain.
+ *
+ * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
+ * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
+ * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
+
+/* Character IDs 1-42 also identify their scene entities. The world factory
+ * creates the farm dog, horse and wild dog in slots 43-45. Chickens occupy
+ * 46-53, cows and sheep share 54-69, and the tutorials use 94-97.
+ *
+ * 场景实体 1-42 与角色编号相同。43-45 分别为牧场犬、马和野狗。
+ * 46-53 为鸡，54-69 由牛羊共用，94-97 为教程角色。 */
 enum EntityId
 {
     ENTITY_PLAYER = 0,
@@ -243,7 +239,7 @@ enum EntityId
     ENTITY_TIMID = 42,
     ENTITY_FARM_DOG = 43,
     ENTITY_FARM_HORSE = 44,
-    ENTITY_FRISBEE = 45,
+    ENTITY_WILD_DOG = 45,
     ENTITY_ANIMAL_CHICKEN_SLOT_1 = 46,
     ENTITY_ANIMAL_CHICKEN_SLOT_2 = 47,
     ENTITY_ANIMAL_CHICKEN_SLOT_3 = 48,

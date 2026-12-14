@@ -1296,9 +1296,8 @@ extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject *, GameStateSaveImag
 void GameSceneWorld::vfunc_38(u32 entity_id)
 {
     // The native object factory also handles slots 76-93 outside EntityId.
-    // The retail object factory uses 45 for the wild dog, not the Frisbee.
     enum {
-        WildDogSlot = 45, FirstEggSlot = 76, LastEggSlot = 83, AmbientSlot = 84,
+        FirstEggSlot = 76, LastEggSlot = 83, AmbientSlot = 84,
         FirstSouthTownSlot = 85, LastSouthTownSlot = 87, SecondSouthTownSlot = 88,
         LastSecondSouthTownSlot = 90, YodelRanchVisitorSlot = 91, InnVisitorSlot = 92,
         EventEffectSlot = 93
@@ -1555,7 +1554,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
         case AmbientSlot:
             entity = CreateWorldAmbientEntity(this, &save->ambient_records);
             break;
-        case WildDogSlot:
+        case ENTITY_WILD_DOG:
             entity = new WildDogActor(this, &save->wild_dog);
             break;
         case ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0:

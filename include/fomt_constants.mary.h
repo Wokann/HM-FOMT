@@ -283,48 +283,6 @@ typedef int MaryItemToolExperienceValue;
  */
 typedef int MaryFestivalWinningAnimalCount;
 
-/* Entity 45 is allocated by the native object-construction path at FoMT-US
- * 0x08013DC8 with runtime ID 45. The adult-dog update routine at 0x080204CC
- * exclusively looks up that ID as its moving pursuit/contact target, while
- * the same gameplay subsystem supplies the player's Frisbee charge and
- * release animations. No other entity role uses ID 45. The replaced ENTITY_45
- * spelling is not retained; a raw integer can still request that physical ID.
- *
- * FoMT-US 0x08013DC8 的原生对象构造路径会以运行时 ID 45 分配此实体；成年狗
- * 更新函数 0x080204CC 只把该 ID 作为移动追逐／接触目标查询，同一玩法子系统
- * 同时提供主角的飞盘蓄力与释放动画。没有其他实体角色使用 ID 45。旧的
- * ENTITY_45 名称不再保留；需要时仍可直接写物理整数。 */
-
-/* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
- * uses all four for the farmhouse mirror transformation, the opening-event
- * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
- * Harvest Goddess appearance effects. Their stable meaning is therefore the
- * script-local effect slot, not any one event or character.
- *
- * 实体槽 70-73 构成可复用的四槽视觉特效组。MFoMT 在农舍镜子换装、开场事件
- * 变身以及新年噩梦中都会使用全部四槽；FoMT 还会把槽 70 用于女神出现特效。
- * 因而其稳定语义是“脚本局部特效槽”，不能绑定到某个单独事件或人物。 */
-
-/* Slots 94-97 are private actors of the crop and animal-care tutorials in all
- * four ROMs. Slot 94 consistently uses player animations; slots 95 and 96 are
- * the two adult chicken/cow/sheep demonstrations, and slot 97 is the
- * chick/calf/lamb demonstration. The animal names therefore describe the
- * slots' roles rather than one species.
- *
- * 四套 ROM 的种植及动物照料教程均把 94-97 用作教程私有演员。槽 94 始终使用
- * 主角动画；槽 95、96 分别演示两只成年鸡／牛／羊，槽 97 演示雏鸡／牛犊／
- * 羔羊。因此动物槽名称表示其教程角色，而不是绑定某一种动物。 */
-
-/* Runtime entity 75 is the persistent ball actor. Across all four targets it
- * can occupy arbitrary maps, contributes an occupied rectangle when carried
- * into a generated mine floor, and is moved beside the basket and farm dog
- * when a festival reuses the current map. This behavior uniquely matches the
- * movable ITEM_ARTICLE_BALL in the complete article domain.
- *
- * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
- * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
- * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
-
 /* Character IDs 1-42 are the corresponding stable subset of runtime entity
  * IDs. This compiler-only relation lets a local used by both character and
  * scene-entity callables keep the narrower character symbols. It emits no

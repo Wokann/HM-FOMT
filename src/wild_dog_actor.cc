@@ -16,9 +16,6 @@ extern "C" u16 const gWildDogMotionAnimations[] = {
     0x09BF, 0x09C3, 0x09C7, 0x09CB, 0x09CF,
 };
 
-// Slot 45 owns this visiting dog. The imported ENTITY_FRISBEE name
-// conflicts with the factory, livestock targeting and dog animation frames.
-
 u32 FindNearestWildDogTarget(GameObject * world, u32 map, i32 x, i32 y)
 {
     u32 nearest = 100;

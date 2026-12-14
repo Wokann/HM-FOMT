@@ -48,7 +48,7 @@ u32 const gWorldSubminuteTickEntitySlots[] = {
     ENTITY_HOGGY,
     ENTITY_TIMID,
     ENTITY_FARM_DOG,
-    ENTITY_FRISBEE,
+    ENTITY_WILD_DOG,
 };
 
 u32 const gWorldMinuteTickEntitySlots[] = {
@@ -63,7 +63,7 @@ u32 const gWorldMinuteTickEntitySlots[] = {
     ENTITY_TIMID,
     ENTITY_FARM_DOG,
     ENTITY_FARM_HORSE,
-    ENTITY_FRISBEE,
+    ENTITY_WILD_DOG,
     ENTITY_ANIMAL_CHICKEN_SLOT_1,
     ENTITY_ANIMAL_CHICKEN_SLOT_2,
     ENTITY_ANIMAL_CHICKEN_SLOT_3,

@@ -10,7 +10,7 @@ FieldRenderTileAttributes const gMapFarmhouseTerrainAttributes[] = {
     { { true, false, 0x0000, EventScript_0354_LocationInteraction_FarmhouseStockingGiftCollection } },
     { { true, false, 0x0000, EventScript_0355_LocationInteraction_InspectFarmhouseTable } },
     { { true, false, 0x0000, EventScript_0356_TV_ChannelDispatcher } },
-    { { true, false, 0x0000, EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage } },
+    { { true, false, 0x0000, EventScript_0357_SystemMenu_OpenToolChestWithRareOuchMessage } },
 };
 
 u8 const gMapFarmhouseTerrainGrid[][30] ALIGN(4) = {

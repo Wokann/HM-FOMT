@@ -374,7 +374,7 @@ void DogActor::UpdateBehavior()
             } else if (!jump_in_progress && IsAnimationComplete()) {
                 AnimalActor * visitor;
                 if (saved->GetGrowthStage() == Dog::STAGE_1
-                    && (visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_FRISBEE))) != nullptr
+                    && (visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_WILD_DOG))) != nullptr
                     && visitor->GetMap() == map) {
                     RequestSound(AUDIO_SFX_DOG_BARK);
                     DogAttackState command;
@@ -462,7 +462,7 @@ void DogActor::UpdateBehavior()
             }
             AEntity * target = nullptr;
             if (remaining != 0
-                && (target = flags.target_is_dog ? world.GetEntity(ENTITY_FRISBEE) : player) != nullptr
+                && (target = flags.target_is_dog ? world.GetEntity(ENTITY_WILD_DOG) : player) != nullptr
                 && target->GetMap() == map) {
                 if (retarget == 0) {
                     i32 x = GetQ16X() >> 16;
@@ -632,7 +632,7 @@ void DogActor::UpdateBehavior()
                 attack.retarget_frames = remaining;
                 break;
             }
-            AnimalActor * visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_FRISBEE));
+            AnimalActor * visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_WILD_DOG));
             if (visitor != nullptr && visitor->GetMap() == map) {
                 i32 x = GetQ16X() >> 16;
                 i32 y = GetQ16Y() >> 16;
@@ -1435,7 +1435,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
         if (retarget != 0)
             --retarget;
         if (remaining != 0) {
-            AEntity * target = flags.target_is_dog ? world.GetEntity(ENTITY_FRISBEE) : player;
+            AEntity * target = flags.target_is_dog ? world.GetEntity(ENTITY_WILD_DOG) : player;
             if (target != nullptr && target->GetMap() == map) {
                 if (retarget == 0) {
                     i32 x = GetQ16X() >> 16;
@@ -1706,7 +1706,7 @@ void CowActor::Update(EntityUpdateContext const & context)
         if (retarget != 0)
             --retarget;
         if (remaining != 0) {
-            AEntity * target = flags.target_is_dog ? world.GetEntity(ENTITY_FRISBEE) : player;
+            AEntity * target = flags.target_is_dog ? world.GetEntity(ENTITY_WILD_DOG) : player;
             if (target != nullptr && target->GetMap() == map) {
                 if (retarget == 0) {
                     i32 x = (GetQ16X() >> 16);
@@ -2129,7 +2129,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
         if (retarget != 0)
             --retarget;
         if (remaining != 0) {
-            AEntity * target = flags.target_is_dog ? world.GetEntity(ENTITY_FRISBEE) : player;
+            AEntity * target = flags.target_is_dog ? world.GetEntity(ENTITY_WILD_DOG) : player;
             if (target != nullptr && target->GetMap() == map) {
                 if (retarget == 0) {
                     i32 x = (GetQ16X() >> 16);

@@ -170,9 +170,9 @@ mary_callable_table
     /* 0x099 */ OpenBookList,
     /* 0x09A */ OpenLetterList,
     /* 0x09B */ OpenCalendar,
-    /* 0x09C */ OpenShelf,
-    /* 0x09D */ OpenToolChest,
-    /* 0x09E */ OpenRefrigerator,
+    /* 0x09C */ OpenToolChest,
+    /* 0x09D */ OpenRefrigerator,
+    /* 0x09E */ OpenShelf,
     /* 0x09F */ OpenClock,
     /* 0x0A0 */ OpenCookingMenu,
     /* 0x0A1 */ OpenRecipeList,
@@ -2778,35 +2778,17 @@ void OpenLetterList(void);
  */
 void OpenCalendar(void);
 
-/*
- * Opens the farmhouse shelf article-storage interface and waits for it to
- * close. Parameters: none. The native constructor uses ShelfUi; MFoMT assigns
- * it modal task kind 0x1A.
- *
- * 打开自宅置物架的物品收纳界面并等待其关闭。
- * 参数：无。原生构造器使用 ShelfUi；MFoMT 将其分配为模态任务类型 0x1A。
- */
-void OpenShelf(void);
-
-/*
- * Opens the farmhouse tool-chest interface and waits for it to close.
- * Parameters: none. The native constructor uses ToolChestUi; MFoMT assigns it
- * modal task kind 0x1B.
- *
- * 打开自宅工具箱界面并等待其关闭。
- * 参数：无。原生构造器使用 ToolChestUi；MFoMT 将其分配为模态任务类型 0x1B。
- */
+/* Open the farmhouse tool chest and wait for it to close.
+ * 打开自宅工具箱，等待界面关闭。 */
 void OpenToolChest(void);
 
-/*
- * Opens the farmhouse refrigerator food-storage interface and waits for it to
- * close. Parameters: none. The native constructor uses FridgeUi; MFoMT assigns
- * it modal task kind 0x1C.
- *
- * 打开自宅冰箱的食品收纳界面并等待其关闭。
- * 参数：无。原生构造器使用 FridgeUi；MFoMT 将其分配为模态任务类型 0x1C。
- */
+/* Open the farmhouse refrigerator and wait for it to close.
+ * 打开自宅冰箱，等待界面关闭。 */
 void OpenRefrigerator(void);
+
+/* Open the farmhouse shelf and wait for it to close.
+ * 打开自宅置物柜，等待界面关闭。 */
+void OpenShelf(void);
 
 /*
  * Opens the farmhouse clock interface and waits until it closes. The same

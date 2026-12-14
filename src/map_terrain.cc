@@ -657,7 +657,7 @@ u8 const gFarmhouseRecordPlayerWithAlbumTerrainGrid[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseCookingRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0352_SystemMenu_OpenToolChest } },
+    { { true, false, 0x0000, EventScript_0352_SystemMenu_OpenRefrigerator } },
 };
 
 u8 const gFarmhouseCookingRestoreTerrainGrid[][4] ALIGN(4) = {
@@ -685,7 +685,7 @@ u8 const gFarmhouseCookingMenuTerrainGrid[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseRecipeRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0353_SystemMenu_OpenRefrigerator } },
+    { { true, false, 0x0000, EventScript_0353_SystemMenu_OpenShelf } },
 };
 
 u8 const gFarmhouseRecipeRestoreTerrainGrid[][4] ALIGN(4) = {
@@ -718,7 +718,7 @@ u8 const gFarmhouseRecipeMenuTerrainGrid[][4] ALIGN(4) = {
 
 FieldRenderTileAttributes const gFarmhouseClockRestoreTerrainAttributes[] = {
     { { false, false, 0x0000, 0x0000 } },
-    { { true, false, 0x0000, EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage } },
+    { { true, false, 0x0000, EventScript_0357_SystemMenu_OpenToolChestWithRareOuchMessage } },
 };
 
 u8 const gFarmhouseClockRestoreTerrainGrid[][4] ALIGN(4) = {

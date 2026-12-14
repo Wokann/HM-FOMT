@@ -2,14 +2,14 @@
 #include "fomt_callables.mary.h"
 #include "fomt_scripts.mary.h"
 
-#include "EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage.mary.h"
+#include "EventScript_0357_SystemMenu_OpenToolChestWithRareOuchMessage.mary.h"
 
-void EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage(void)
+void EventScript_0357_SystemMenu_OpenToolChestWithRareOuchMessage(void)
 {
     int var_0;
     PrepareClockMenuTransition();
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    OpenShelf();
+    OpenToolChest();
     PrepareClockMenuTransition();
     FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     RestoreAfterClockMenu();
@@ -17,6 +17,6 @@ void EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage(void)
     if (var_0 == 0)
     {
         TalkOpen();
-        TalkMessage(gText_SystemMenu_OpenShelfWithRareOuchMessage);
+        TalkMessage(gText_SystemMenu_OpenToolChestWithRareOuchMessage);
     }
 }
