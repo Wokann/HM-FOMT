@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "config.h"
 #include "script_vm.hh"
+#include "tools/mary/include/script_opcodes.h"
 
 extern template JumpTableEnt const * std::__lower_bound(
     JumpTableEnt const *, JumpTableEnt const *, int const &,
@@ -204,13 +205,13 @@ int AScriptEngine::NextInstruction()
 {
     switch (Opcode(pc))
     {
-        case 0x00:
+        case SCRIPT_OP_NOP:
         {
             pc += 1;
             break;
         }
 
-        case 0x01:
+        case SCRIPT_OP_ASSIGN:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -220,7 +221,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x02:
+        case SCRIPT_OP_ASSIGN_ADD:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -231,7 +232,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x03:
+        case SCRIPT_OP_ASSIGN_SUB:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -242,7 +243,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x04:
+        case SCRIPT_OP_ASSIGN_MUL:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -253,7 +254,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x05:
+        case SCRIPT_OP_ASSIGN_DIV:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -268,7 +269,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x06:
+        case SCRIPT_OP_ASSIGN_MOD:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -283,7 +284,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x07:
+        case SCRIPT_OP_ADD:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -294,7 +295,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x08:
+        case SCRIPT_OP_SUB:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -305,7 +306,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x09:
+        case SCRIPT_OP_MUL:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -316,7 +317,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x0A:
+        case SCRIPT_OP_DIV:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -331,7 +332,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x0B:
+        case SCRIPT_OP_MOD:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -346,7 +347,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x0C:
+        case SCRIPT_OP_LOGICAL_AND:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -355,7 +356,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x0D:
+        case SCRIPT_OP_LOGICAL_OR:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -364,35 +365,35 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x0E:
+        case SCRIPT_OP_INC:
         {
             stack.Top() = stack.Top() + 1;
             pc += 1;
             break;
         }
 
-        case 0x0F:
+        case SCRIPT_OP_DEC:
         {
             stack.Top() = stack.Top() - 1;
             pc += 1;
             break;
         }
 
-        case 0x10:
+        case SCRIPT_OP_NEG:
         {
             stack.Top() = -stack.Top();
             pc += 1;
             break;
         }
 
-        case 0x11:
+        case SCRIPT_OP_LOGICAL_NOT:
         {
             stack.Top() = !stack.Top();
             pc += 1;
             break;
         }
 
-        case 0x13:
+        case SCRIPT_OP_PUSH_VAR:
         {
             int var = Operand32(pc);
             stack.Push(vmmem[var]);
@@ -400,7 +401,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x14:
+        case SCRIPT_OP_POP_VAR:
         {
             int var = Operand32(pc);
             vmmem[var] = stack.Top();
@@ -409,7 +410,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x15:
+        case SCRIPT_OP_DUPE:
         {
             int val = stack.Top();
             stack.Push(val);
@@ -417,14 +418,14 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x16:
+        case SCRIPT_OP_DISCARD:
         {
             stack.Pop();
             pc += 1;
             break;
         }
 
-        case 0x17:
+        case SCRIPT_OP_PUSH_INT32:
         {
             int value = Operand32(pc);
             stack.Push(value);
@@ -432,7 +433,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x22:
+        case SCRIPT_OP_PUSH_INT16:
         {
             int value = Operand16(pc);
             stack.Push(value);
@@ -440,7 +441,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x23:
+        case SCRIPT_OP_PUSH_INT8:
         {
             int value = Operand8(pc);
             stack.Push(value);
@@ -448,7 +449,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x12:
+        case SCRIPT_OP_CMP:
         {
             int op2 = stack.Top();
             stack.Pop();
@@ -466,13 +467,13 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x18:
+        case SCRIPT_OP_JMP:
         {
             pc = Operand32(pc);
             break;
         }
 
-        case 0x19:
+        case SCRIPT_OP_BLT:
         {
             int target = Operand32(pc);
             pc += 5;
@@ -484,7 +485,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x1A:
+        case SCRIPT_OP_BLE:
         {
             int operand = Operand32(pc);
             pc += 5;
@@ -496,7 +497,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x1B:
+        case SCRIPT_OP_BEQ:
         {
             int operand = Operand32(pc);
             pc += 5;
@@ -508,7 +509,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x1C:
+        case SCRIPT_OP_BNE:
         {
             int operand = Operand32(pc);
             pc += 5;
@@ -520,7 +521,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x1D:
+        case SCRIPT_OP_BGE:
         {
             int operand = Operand32(pc);
             pc += 5;
@@ -532,7 +533,7 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x1E:
+        case SCRIPT_OP_BGT:
         {
             int operand = Operand32(pc);
             pc += 5;
@@ -544,27 +545,27 @@ int AScriptEngine::NextInstruction()
             break;
         }
 
-        case 0x1F:
+        case SCRIPT_OP_JUMP_INDIRECT:
         {
             pc = stack.Top();
             stack.Pop();
             break;
         }
 
-        case 0x20:
+        case SCRIPT_OP_EXIT:
         {
             pc += 1;
             return 2;
         }
 
-        case 0x21:
+        case SCRIPT_OP_CALL:
         {
             int operand = Operand32(pc);
             pc += 5;
             return OnCall(operand);
         }
 
-        case 0x24:
+        case SCRIPT_OP_SWITCH:
         {
             ScriptJumpTableBlock const * table = reinterpret_cast<ScriptJumpTableBlock const *>(
                 jump_table + reinterpret_cast<u32 const *>(jump_table)[Operand32(pc)]);

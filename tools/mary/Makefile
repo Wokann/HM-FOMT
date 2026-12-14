@@ -2,7 +2,7 @@ CXX ?= g++
 CXXFLAGS ?= -O2 -Wall -Wextra -Wpedantic
 
 SRCS := $(wildcard src/*.cc)
-HEADERS := $(wildcard src/*.hh)
+HEADERS := $(wildcard src/*.hh include/*.h)
 CORE_SRCS := $(filter-out src/main.cc,$(SRCS))
 
 ifeq ($(OS),Windows_NT)

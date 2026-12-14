@@ -63,19 +63,20 @@ std::uint32_t id(Integer value)
 
 unsigned operand_size(unsigned opcode)
 {
-    if (opcode == 0x22)
+    if (opcode == SCRIPT_OP_PUSH_INT16)
         return 2;
-    if (opcode == 0x23)
+    if (opcode == SCRIPT_OP_PUSH_INT8)
         return 1;
-    if (opcode == 0x13 || opcode == 0x14 || opcode == 0x17 || (opcode >= 0x18 && opcode <= 0x1e) ||
-        opcode == 0x21 || opcode == 0x24)
+    if (opcode == SCRIPT_OP_PUSH_VAR || opcode == SCRIPT_OP_POP_VAR ||
+        opcode == SCRIPT_OP_PUSH_INT32 || (opcode >= SCRIPT_OP_JMP && opcode <= SCRIPT_OP_BGT) ||
+        opcode == SCRIPT_OP_CALL || opcode == SCRIPT_OP_SWITCH)
         return 4;
     return 0;
 }
 
 bool valid_opcode(unsigned opcode)
 {
-    return opcode <= 0x1e || (opcode >= 0x20 && opcode <= 0x24);
+    return opcode <= SCRIPT_OP_SWITCH && opcode != SCRIPT_OP_JUMP_INDIRECT;
 }
 
 struct Case
@@ -205,25 +206,26 @@ Bytes encode_script(const Script &script, std::vector<CodeSource> *source_map)
             // Preserve the original compiler's signed-width thresholds.
             if (value < 0x80)
             {
-                out.push_back(0x23);
+                out.push_back(SCRIPT_OP_PUSH_INT8);
                 out.push_back(static_cast<std::uint8_t>(value));
             }
             else if (value < 0x8000)
             {
-                out.push_back(0x22);
+                out.push_back(SCRIPT_OP_PUSH_INT16);
                 out.push_back(static_cast<std::uint8_t>(value));
                 out.push_back(static_cast<std::uint8_t>(value >> 8));
             }
             else
             {
-                out.push_back(0x17);
+                out.push_back(SCRIPT_OP_PUSH_INT32);
                 word(out, value);
             }
         }
         else
         {
             const auto opcode = static_cast<unsigned>(ins.op);
-            if (!valid_opcode(opcode) || opcode == 0 || opcode == 0x22 || opcode == 0x23)
+            if (!valid_opcode(opcode) || opcode == SCRIPT_OP_NOP ||
+                opcode == SCRIPT_OP_PUSH_INT16 || opcode == SCRIPT_OP_PUSH_INT8)
                 fail("invalid intermediate instruction");
             out.push_back(static_cast<std::uint8_t>(opcode));
             if (branch(ins.op))
@@ -243,7 +245,7 @@ Bytes encode_script(const Script &script, std::vector<CodeSource> *source_map)
                 location.condition_start = source_offsets.at(location.condition_start);
     for (auto &entry : patches)
         patch(out, entry.first, size32(labels.at(entry.second)));
-    out.push_back(0x20);
+    out.push_back(SCRIPT_OP_EXIT);
     while ((out.size() - code_start) % 4)
         out.push_back(0);
     patch(out, code_start - 4, size32(out.size() - code_start));
@@ -332,18 +334,21 @@ Script decode_script(const Bytes &riff, const Bytes &backing)
     for (std::size_t at = 0; at < bytes.size();)
     {
         auto op = bytes[at];
+        if (op == SCRIPT_OP_JUMP_INDIRECT)
+            fail("unsupported stack jump in CODE at " + std::to_string(at));
         if (!valid_opcode(op))
             fail("unknown CODE opcode at " + std::to_string(at));
         auto length = 1 + operand_size(op);
         range(bytes, at, length);
-        if (op == 0x20)
+        if (op == SCRIPT_OP_EXIT)
             final_end = at;
         at += length;
     }
     if (final_end == bytes.size())
         fail("CODE has no terminating END");
     if (std::any_of(
-            bytes.begin() + final_end + 1, bytes.end(), [](std::uint8_t v) { return v != 0; }))
+            bytes.begin() + final_end + 1, bytes.end(),
+            [](std::uint8_t v) { return v != SCRIPT_OP_NOP; }))
         fail("non-NOP CODE padding");
     bytes.resize(final_end);
     std::set<std::size_t> boundaries{ bytes.size() };
@@ -438,7 +443,8 @@ Script decode_script(const Bytes &riff, const Bytes &backing)
             value |= std::uint32_t(bytes[at + 1 + i]) << (8 * i);
         auto op = static_cast<Op>(opcode);
         Integer arg = value;
-        if (opcode == 0x17 || opcode == 0x22 || opcode == 0x23)
+        if (opcode == SCRIPT_OP_PUSH_INT32 || opcode == SCRIPT_OP_PUSH_INT16 ||
+            opcode == SCRIPT_OP_PUSH_INT8)
         {
             op = Op::PushInt;
             if (value > INT32_MAX)
@@ -453,7 +459,7 @@ Script decode_script(const Bytes &riff, const Bytes &backing)
             if (!switches.insert(value).second)
                 fail("CODE repeats a switch table ID");
         }
-        if (opcode != 0)
+        if (opcode != SCRIPT_OP_NOP)
             result.instructions.push_back({ op, arg });
         at += 1 + width;
     }

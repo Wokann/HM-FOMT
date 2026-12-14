@@ -29,7 +29,8 @@ TEXT_TOOLS := $(TEXT_TOOL) $(TEXT_PREPROC)
 
 MARY_TOOL_DIR := tools/mary
 MARY_TOOL := $(MARY_TOOL_DIR)/mary$(EXE)
-MARY_TOOL_SOURCES := $(wildcard $(MARY_TOOL_DIR)/src/*.cc $(MARY_TOOL_DIR)/src/*.hh) $(MARY_TOOL_DIR)/Makefile
+MARY_TOOL_SOURCES := $(wildcard $(MARY_TOOL_DIR)/src/*.cc $(MARY_TOOL_DIR)/src/*.hh \
+    $(MARY_TOOL_DIR)/include/*.h) $(MARY_TOOL_DIR)/Makefile
 
 MID2AGB := tools/mid2agb/mid2agb$(EXE)
 WAV2AGB := tools/wav2agb/wav2agb$(EXE)
