@@ -363,8 +363,9 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
     core->page_glyphs[4] = (core->last_recipe_page + 1) % 10;
 }
 
-extern "C" void InitializeCookingRecipePanels(CookingSceneCore *, CookingRecipeRecord const &);
-extern "C" void RenderCookingSelectionMarkers(CookingSceneCore *, u16, u16, u8);
+extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRecipeRecord const & recipe);
+extern "C" void RenderCookingSelectionMarkers(CookingSceneCore * core, u16 utensils,
+    u16 ingredients, u8 show_seasonings);
 
 static inline void AppendCookingBlend(HardwareLinkedList * list, HardwareBlendObject * const & object)
 {
@@ -1292,10 +1293,6 @@ extern "C" void DeselectMatchingCookingIngredients(CookingSceneCore * core, Ruck
     }
 }
 
-extern "C" void InitializeCookingRecipePanels(CookingSceneCore *, CookingRecipeRecord const &);
-extern "C" void RenderCookingSelectionMarkers(CookingSceneCore *, u16 utensils,
-    u16 ingredients, u8 show_seasonings);
-
 extern "C" i16 ConfirmAndCookRecipe(CookingSceneCore * core)
 {
     enum Phase {
@@ -1618,9 +1615,6 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
     core->text_variables.fatigue_description = fatigue_description;
     return 3;
 }
-
-extern "C" void InitializeCookingRecipePanels(CookingSceneCore *, CookingRecipeRecord const &);
-extern "C" void RenderCookingSelectionMarkers(CookingSceneCore *, u16 utensils, u16 ingredients, u8 show_seasonings);
 
 extern "C" i16 ConfirmCookingRecipe(CookingSceneCore * core, u32 use_stored_recipe)
 {

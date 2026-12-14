@@ -1,27 +1,20 @@
 #include <string.h>
+#include <new>
 
 #include "prelude.h"
 #include "new.hh"
 #include "hardware_input.hh"
-struct HarvestSpriteAnimalCareCore;
-extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore *);
-extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore *);
-extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore *);
 #include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "fomt_constants.hh"
 #include "scene_animal_care_minigame.hh"
 #include "harvest_sprite_minigame_graphics.hh"
-// The UI scene allocates its concrete minigame core.
-#include <new>
 #include "hardware_display_state.hh"
 #include "gbaio.h"
 #include "compression.hh"
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
-
-extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore *);
 
 extern u8 const gMinigameStartBannerArchive[];
 extern u8 const gMinigamePauseBannerArchive[];
@@ -69,6 +62,9 @@ bool HarvestSpriteAnimalCareCore::Succeeded()
     return succeeded;
 }
 
+extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core);
+extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core);
+extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore * core);
 extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore * core);
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core);
 extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core);

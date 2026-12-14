@@ -15,6 +15,8 @@
 #include "held_item.hh"
 #include "gbaio.h"
 #include "fishing.hh"
+#include "wedding_date.hh"
+#include "farm.hh"
 
 ScriptEngine::ScriptEngine(GameStateSaveImage * image)
 {
@@ -52,7 +54,7 @@ void ScriptEngine::Push(i32 value)
 }
 
 extern "C" bool HasScriptTool(ScriptEngine * engine, u32 item_id);
-extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 item_id);
+extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id);
 extern "C" bool HasScriptFood(ScriptEngine * engine, u32 item_id);
 extern "C" bool CanStoreScriptFood(ScriptEngine * engine, u32 item_id);
 extern "C" bool HasScriptArticle(ScriptEngine * engine, u32 item_id);
@@ -3092,8 +3094,6 @@ int ScriptEngine::OnCall(int id)
     return 0;
 }
 
-#include "wedding_date.hh"
-
 extern "C" u32 GetScriptDaysSinceFinalRomanceEvent(ScriptEngine * engine, u32 character_id, bool rival)
 {
     Bachelorette * candidate = engine->save->npcs.GetBachelorette(character_id);
@@ -4449,7 +4449,6 @@ int ScriptEngine::VarGet(u32 variable_id)
 }
 
 
-extern "C" Animal * GetScriptAnimal(ScriptEngine * engine, MaryAnimalKind kind, i32 index);
 extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
     MaryCharacterId character, i32 value, u32 event_number, bool rival);
 
@@ -6451,10 +6450,6 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         break;
     }
 }
-
-#include "farm.hh"
-
-extern "C" bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id);
 
 bool CanStoreScriptTool(ScriptEngine * engine, u32 tool_id)
 {

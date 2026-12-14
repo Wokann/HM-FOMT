@@ -1,18 +1,14 @@
 #include <string.h>
+#include <new>
 
 #include "prelude.h"
 #include "new.hh"
 #include "hardware_input.hh"
-struct HarvestSpriteHarvestingCore;
-extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore *);
-extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore *);
 #include <iterator>
 #include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "scene_harvesting_minigame.hh"
 #include "harvest_sprite_minigame_graphics.hh"
-// The UI scene allocates its concrete minigame core.
-#include <new>
 #include "hardware_display_state.hh"
 #include "gbaio.h"
 #include "fomt_constants.hh"
@@ -20,8 +16,6 @@ extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore *);
 #include "hardware_dma.hh"
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
-
-extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore *);
 
 extern HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder;
 
@@ -54,6 +48,8 @@ bool HarvestSpriteHarvestingCore::Succeeded()
     return succeeded;
 }
 
+extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core);
+extern "C" void HandleHarvestingRoundInput(HarvestSpriteHarvestingCore * core);
 extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore * core);
 extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * core);
 extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core);
