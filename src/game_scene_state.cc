@@ -721,7 +721,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             break;
         case 2: {
             AScriptEngine * engine = &gCurrentGameSceneScriptController->script_engine;
-            if (!engine->method_0803EFD8()) {
+            if (!engine->RunUntilYield()) {
                 GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
                 u32 empty = RequestsEmpty(queues);
                 if (!empty) {

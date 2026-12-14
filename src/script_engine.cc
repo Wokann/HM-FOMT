@@ -115,7 +115,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetEntityPosition(entity_id, x, y, facing);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetEntityX: {
         u32 entity_id = engine->stack.Top();
@@ -145,7 +145,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetEntityFacing(entity_id, facing);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::OffsetEntityPosition: {
         i32 delta_y = engine->stack.Top();
@@ -157,7 +157,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OffsetEntityPosition(entity_id, delta_x, delta_y);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetEntitySpritePriority: {
         u32 priority = engine->stack.Top();
@@ -167,7 +167,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetEntitySpritePriority(entity_id, priority);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetEntityFacing: {
         u32 entity_id = engine->stack.Top();
@@ -189,7 +189,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->MoveEntityXTo(entity_id, x, static_cast<i32>(speed << 16));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::MoveEntityXToQ16: {
         i32 speed_q16 = engine->stack.Top();
@@ -201,7 +201,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->MoveEntityXTo(entity_id, x, speed_q16);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::MoveEntityYTo: {
         u32 speed = engine->stack.Top();
@@ -213,7 +213,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->MoveEntityYTo(entity_id, y, static_cast<i32>(speed << 16));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::MoveEntityYToQ16: {
         i32 speed_q16 = engine->stack.Top();
@@ -225,7 +225,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->MoveEntityYTo(entity_id, y, speed_q16);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::WaitForEntityMovement: {
         u32 entity_id = engine->stack.Top();
@@ -233,7 +233,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->WaitForEntityMovement(entity_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SetEntityAnim: {
         u32 animation_id = engine->stack.Top();
@@ -243,7 +243,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetEntityAnim(entity_id, animation_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IgnoreScriptArgument: {
         i32 unused_value = engine->stack.Top();
@@ -251,7 +251,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->IgnoreScriptArgument(unused_value);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HideEntity: {
         u32 entity_id = engine->stack.Top();
@@ -259,7 +259,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->HideEntity(entity_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::StartEntityEffect: {
         u32 persistent = engine->stack.Top();
@@ -271,7 +271,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->StartEntityEffect(entity_id, effect_id, persistent);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::StopEntityEffect: {
         u32 entity_id = engine->stack.Top();
@@ -279,7 +279,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->StopEntityEffect(entity_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetEntityAuxRenderProfile: {
         u32 render_profile = engine->stack.Top();
@@ -289,7 +289,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetEntityAuxRenderProfile(entity_id, render_profile);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ChangeMap: {
         i32 y = engine->stack.Top();
@@ -301,7 +301,7 @@ int ScriptEngine::OnCall(int id)
         if (engine->scene != nullptr)
             engine->scene->ChangeMap(map, x, y);
         engine->save->map_patch_flags.ClearAll();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PanCameraTo: {
         u32 speed = engine->stack.Top();
@@ -313,13 +313,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PanCameraTo(x, y, speed);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::WaitForCameraMovement: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->WaitForCameraMovement();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::PlayBGM: {
         i32 song_id = engine->stack.Top();
@@ -331,13 +331,13 @@ int ScriptEngine::OnCall(int id)
             GameSceneBgmSettings settings;
             scene->PlayBGM(start_mode, song_id, settings);
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::StopBGM: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->StopBGM();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlaySong: {
         u32 sequence_id = engine->stack.Top();
@@ -347,52 +347,52 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PlaySong(start_mode, sequence_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::StopAllSongs: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->StopAllSongs();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ResetTalkUi: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkResetUi();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::TalkOpen: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkOpen();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkClose: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkClose();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkMessageSlow: {
         i32 message = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkMessage(ScriptCallText(*engine, message), static_cast<u32>(64));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkMessageInstant: {
         i32 message = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkMessage(ScriptCallText(*engine, message), static_cast<u32>(0));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkMessage: {
         i32 message = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkMessage(ScriptCallText(*engine, message), static_cast<u32>(256));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SetTalkNameplateCharacter: {
         u32 character_id = engine->stack.Top();
@@ -400,20 +400,20 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkSetNameplateCharacter(character_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTalkNameplateText: {
         i32 text = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkSetNameplateText(ScriptCallText(*engine, text));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearTalkNameplate: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkClearNameplate();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::TalkPromptChoice2: {
         i32 option_2 = engine->stack.Top();
@@ -424,7 +424,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkPromptChoices(ScriptCallText(*engine, prompt), ScriptCallText(*engine, option_1), ScriptCallText(*engine, option_2), nullptr, nullptr);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkPromptChoice3: {
         i32 option_3 = engine->stack.Top();
@@ -437,7 +437,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkPromptChoices(ScriptCallText(*engine, prompt), ScriptCallText(*engine, option_1), ScriptCallText(*engine, option_2), ScriptCallText(*engine, option_3), nullptr);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkPromptChoice4: {
         i32 option_4 = engine->stack.Top();
@@ -452,7 +452,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkPromptChoices(ScriptCallText(*engine, prompt), ScriptCallText(*engine, option_1), ScriptCallText(*engine, option_2), ScriptCallText(*engine, option_3), ScriptCallText(*engine, option_4));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkChoice2: {
         i32 choice_2 = engine->stack.Top();
@@ -461,7 +461,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), nullptr, nullptr, nullptr, nullptr);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkChoice3: {
         i32 choice_3 = engine->stack.Top();
@@ -472,7 +472,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), nullptr, nullptr, nullptr);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkChoice4: {
         i32 choice_4 = engine->stack.Top();
@@ -485,7 +485,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), ScriptCallText(*engine, choice_4), nullptr, nullptr);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkChoice5: {
         i32 choice_5 = engine->stack.Top();
@@ -500,7 +500,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), ScriptCallText(*engine, choice_4), ScriptCallText(*engine, choice_5), nullptr);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TalkChoice6: {
         i32 choice_6 = engine->stack.Top();
@@ -517,7 +517,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkChoices(ScriptCallText(*engine, choice_1), ScriptCallText(*engine, choice_2), ScriptCallText(*engine, choice_3), ScriptCallText(*engine, choice_4), ScriptCallText(*engine, choice_5), ScriptCallText(*engine, choice_6));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SetTalkPortrait: {
         u32 portrait_id = engine->stack.Top();
@@ -525,13 +525,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkSetPortrait(portrait_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearTalkPortrait: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkClearPortrait();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ShowTalkHeartIndicator: {
         u32 character_id = engine->stack.Top();
@@ -539,13 +539,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkShowHeartIndicator(character_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HideTalkHeartIndicator: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TalkHideHeartIndicator();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::FadeOutScreen: {
         i32 fade_speed = engine->stack.Top();
@@ -555,7 +555,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->FadeScreen(fade_style, fade_speed, true, true);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::FadeInScreen: {
         i32 fade_speed = engine->stack.Top();
@@ -565,7 +565,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->FadeScreen(fade_style, fade_speed, false, true);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::FadeInScreenWithoutSceneHook: {
         i32 fade_speed = engine->stack.Top();
@@ -575,7 +575,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->FadeScreen(fade_style, fade_speed, false, false);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::WaitFrames: {
         i32 frame_count = engine->stack.Top();
@@ -583,7 +583,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->WaitFrames(frame_count);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::CallScript: {
         i32 script_id = engine->stack.Top();
@@ -591,7 +591,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CallScript(script_id, 0);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTextVariableNumber: {
         i32 value = engine->stack.Top();
@@ -601,7 +601,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TextVariableSetNumber(variable_index, value);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTextVariableNumberFieldWidth: {
         u32 field_width = engine->stack.Top();
@@ -613,7 +613,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->TextVariableSetNumberFieldWidth(variable_index, value, field_width);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTextVariableString: {
         i32 text = engine->stack.Top();
@@ -626,7 +626,7 @@ int ScriptEngine::OnCall(int id)
     }
     case ScriptCall::RandomU15:
         engine->stack.Push(rand() & 0x7fff);
-        return 0;
+        return SCRIPT_CONTINUE;
     case ScriptCall::RandomIntInclusive: {
         i32 maximum = engine->stack.Top();
         engine->stack.Pop();
@@ -687,7 +687,7 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::IsPlayerHoldingNothing: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(IsHeldItemEmpty(&save->farmer.held_item));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CanDiscardPlayerHeldArticle: {
         HeldItem const & item = engine->save->farmer.held_item;
@@ -707,7 +707,7 @@ int ScriptEngine::OnCall(int id)
             engine->stack.Push(item.GetKind());
         else
             engine->stack.Push(HELD_ITEM_KIND_NONE);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsPlayerHeldItemWrapped: {
         HeldItem const & item = engine->save->farmer.held_item;
@@ -715,7 +715,7 @@ int ScriptEngine::OnCall(int id)
             engine->stack.Push(IsHeldItemWrapped(&item));
         else
             engine->stack.Push(false);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPlayerHeldFoodId: {
         HeldItem const & item = engine->save->farmer.held_item;
@@ -723,7 +723,7 @@ int ScriptEngine::OnCall(int id)
             engine->stack.Push(GetHeldFood(&item).GetId());
         else
             engine->stack.Push(-1);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPlayerHeldArticleId: {
         HeldItem const & item = engine->save->farmer.held_item;
@@ -731,7 +731,7 @@ int ScriptEngine::OnCall(int id)
             engine->stack.Push(item.GetArticle().GetId());
         else
             engine->stack.Push(-1);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetHeldChickenSlot: {
         HeldItem const & item = engine->save->farmer.held_item;
@@ -739,47 +739,47 @@ int ScriptEngine::OnCall(int id)
             engine->stack.Push(GetHeldChickenSlot(&item));
         else
             engine->stack.Push(-1);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::UsePlayerHeldItem: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->UsePlayerHeldItem();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::ClearPlayerHeldItem: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ClearPlayerHeldItem();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetPlayerHeldFood: {
         u32 item = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->SetPlayerHeldItem(RucksackItem(Food(item)), false);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SetPlayerHeldArticle: {
         u32 item = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->SetPlayerHeldItem(RucksackItem(Article(item)), false);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SetPlayerHeldWrappedFood: {
         u32 item = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->SetPlayerHeldItem(RucksackItem(Food(item)), true);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SetPlayerHeldWrappedArticle: {
         u32 item = engine->stack.Top();
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->SetPlayerHeldItem(RucksackItem(Article(item)), true);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::TryShipPlayerHeldItem: {
         i32 shipped = 0;
@@ -789,13 +789,13 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Push(shipped);
         if (shipped == 0)
             break;
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::ThrowPlayerHeldItem: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ThrowPlayerHeldItem();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::GetPlayerHeldToolId: {
         ToolStack const & held_tool = engine->save->farmer.held_tool;
@@ -803,7 +803,7 @@ int ScriptEngine::OnCall(int id)
         if (!held_tool.IsEmpty())
             tool_id = held_tool.GetTool().GetId();
         engine->stack.Push(tool_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPlayerHeldToolStackCount: {
         ToolStack const & held_tool = engine->save->farmer.held_tool;
@@ -811,7 +811,7 @@ int ScriptEngine::OnCall(int id)
         if (!held_tool.IsEmpty())
             amount = held_tool.GetAmount();
         engine->stack.Push(amount);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetPlayerHeldTool: {
         u32 amount = engine->stack.Top();
@@ -819,7 +819,7 @@ int ScriptEngine::OnCall(int id)
         u32 id = engine->stack.Top();
         engine->stack.Pop();
         engine->save->farmer.held_tool = ToolStack(Tool(id), amount);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CycleBackwardToNonCursedTool: {
         Farmer & farmer = engine->save->farmer;
@@ -842,7 +842,7 @@ int ScriptEngine::OnCall(int id)
                 continue;
             break;
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearPlayerHeldTool:
         engine->save->farmer.held_tool = ToolStack();
@@ -852,31 +852,31 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.GetFirstSlotWithFood(food_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::FindArticleInRucksack: {
         u32 article_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.GetFirstSlotWithArticle(article_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearRucksackItemSlot: {
         u32 slot = engine->stack.Top();
         engine->stack.Pop();
         RucksackItem & item = engine->save->farmer.rucksack.GetItemAt(slot);
         item = RucksackItem();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetFirstFreeRucksackToolSlot: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.GetFirstFreeToolSlot());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetFirstFreeRucksackItemSlot: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.GetFirstFreeItemSlot());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AddArticleToRucksack: {
         u32 requested_count = engine->stack.Top();
@@ -885,7 +885,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.AddAmountOfArticle(article_id, requested_count));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AddFoodToRucksack: {
         u32 requested_count = engine->stack.Top();
@@ -894,7 +894,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.AddAmountOfFood(food_id, requested_count));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AddToolToRucksack: {
         u32 requested_count = engine->stack.Top();
@@ -903,7 +903,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.AddAmountOfTool(tool_id, requested_count));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasLocalLinkMilestone: {
         i32 id = engine->stack.Top();
@@ -1086,7 +1086,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetEntityEventScript(entity_id, script_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearEntityEventScript: {
         u32 entity_id = engine->stack.Top();
@@ -1094,13 +1094,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ClearEntityEventScript(entity_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::OpenSupermarketShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenSupermarketShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenSupermarketPurchase: {
         i32 item_id = engine->stack.Top();
@@ -1108,73 +1108,73 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenSupermarketPurchase(item_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenSpecialMerchantShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenSpecialMerchantShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenGiftWrappingMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenGiftWrappingMenu();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenWonShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenWonShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenCarpenterShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenCarpenterShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenBlacksmithShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenBlacksmithShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenClinicShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenClinicShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenBeachCafeShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenBeachCafeShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenYodelRanchShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenYodelRanchShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenWineryShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenWineryShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenInnShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenInnShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenPoultryFarmShop: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenPoultryFarmShop();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::ShowReferencePage: {
         i32 page_id = engine->stack.Top();
@@ -1182,92 +1182,92 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ShowReferencePage(page_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenBookList: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenBookList();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenLetterList: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenLetterList();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenCalendar: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenCalendar();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenToolChest: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenToolChest();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenRefrigerator: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenRefrigerator();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenShelf: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenShelf();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenClock: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenClock();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::PrepareClockMenuTransition: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PrepareClockMenuTransition();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RestoreAfterClockMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RestoreAfterClockMenu();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PrepareCookingMenuTransition: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PrepareCookingMenuTransition();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RestoreAfterCookingMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RestoreAfterCookingMenu();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PrepareRecipeMenuTransition: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PrepareRecipeMenuTransition();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RestoreAfterRecipeMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RestoreAfterRecipeMenu();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsChickenFeedTroughFilled: {
         u32 trough_index = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.coop.HasBushelForEnt(trough_index));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::FillChickenFeedTrough: {
         i32 trough_index = engine->stack.Top();
@@ -1275,7 +1275,7 @@ int ScriptEngine::OnCall(int id)
         engine->save->farm.coop.SetEntBushel(trough_index);
         if (engine->scene != nullptr)
             engine->scene->RefreshChickenFeedTrough(trough_index);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsBarnFeedTroughFilled: {
         i32 trough_index = engine->stack.Top();
@@ -1302,7 +1302,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->StartShipmentBoxDepositAnimation();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTelevisionProgram: {
         i32 program_id = engine->stack.Top();
@@ -1310,13 +1310,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetTelevisionProgram(program_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::EndTelevisionProgram: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->EndTelevisionProgram();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RecordPlayerHasAlbum:
         engine->stack.Push(engine->save->farm.farm_house.GetRecordPlayer()->HasAlbum());
@@ -1328,19 +1328,19 @@ int ScriptEngine::OnCall(int id)
         if (scene != nullptr)
             article = scene->SwapRecordPlayerAlbum(article);
         engine->stack.Push(article);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RedrawRucksackShelfAfterPurchase: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RedrawRucksackShelfAfterPurchase();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RedrawBlueFeatherShelfAfterPurchase: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RedrawBlueFeatherShelfAfterPurchase();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RemoveRecordPlayerAlbum: {
         i32 result = 0;
@@ -1348,37 +1348,37 @@ int ScriptEngine::OnCall(int id)
         if (scene != nullptr)
             result = scene->RemoveRecordPlayerAlbum();
         engine->stack.Push(result);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::OpenCookingMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenCookingMenu();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenRecipeList: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenRecipeList();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunGameCubeLink: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunGameCubeLink();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::StartFarmInheritanceFlashback: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->StartFarmInheritanceFlashback();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenRucksackMenu: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenRucksackMenu();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenTownMap: {
         i32 allow_teleport = engine->stack.Top();
@@ -1386,7 +1386,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenTownMap(allow_teleport != 0);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::SelectFestivalAnimal: {
         i32 festival_kind = engine->stack.Top();
@@ -1394,13 +1394,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SelectFestivalAnimal(festival_kind);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunStaffCredits: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunStaffCredits();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::OpenFarmingTutorial: {
         i32 tutorial_kind = engine->stack.Top();
@@ -1408,7 +1408,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenFarmingTutorial(tutorial_kind);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::GetHarvestSpriteCurrentTask: {
         u32 character_id = engine->stack.Top();
@@ -1500,7 +1500,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunHarvestSpriteAnimalCareMinigame(sprite_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunHarvestSpriteWateringMinigame: {
         i32 sprite_id = engine->stack.Top();
@@ -1508,7 +1508,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunHarvestSpriteWateringMinigame(sprite_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunHarvestSpriteHarvestingMinigame: {
         i32 sprite_id = engine->stack.Top();
@@ -1516,13 +1516,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunHarvestSpriteHarvestingMinigame(sprite_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunChickenFestivalContest: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunChickenFestivalContest();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunHorseRace: {
         i32 race_mode = engine->stack.Top();
@@ -1530,20 +1530,20 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunHorseRace(race_mode);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::PrepareHorseRaceEntries: {
         i32 entry_mode = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         PrepareHorseRaceEntries(&save->horse_race, entry_mode != 0, Min<u32 const &>(200, save->clock.calendar.GetYear()));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::OpenHorseRaceMedalExchange: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenHorseRaceMedalExchange();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::RunFrisbeeGame: {
         i32 game_mode = engine->stack.Top();
@@ -1551,45 +1551,45 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RunFrisbeeGame(game_mode != 0);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::ShowFrisbeeScoreboard: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ShowFrisbeeScoreboard();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::PrepareAnimalFestivalOpponents: {
         GameStateSaveImage * const save = engine->save;
         save->animal_festival_opponents.Generate(save->dog.frisbee_gauge_limit);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetTVShoppingSelection: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(GetTVShoppingSelection(&save->tv_shopping));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPendingTVShoppingItem: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(GetTVShoppingPendingItem(&save->tv_shopping));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsTVShoppingDeliveryReady: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(IsTVShoppingDeliveryReady(&save->tv_shopping));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTVShoppingSelection: {
         u32 item_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         SetTVShoppingSelection(&save->tv_shopping, item_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ConfirmTVShoppingOrder: {
         GameStateSaveImage * const save = engine->save;
         ConfirmTVShoppingOrder(&save->tv_shopping);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CompleteTVShoppingDelivery: {
         switch (GetTVShoppingPendingItem(&engine->save->tv_shopping)) {
@@ -1611,7 +1611,7 @@ int ScriptEngine::OnCall(int id)
         case TV_SHOPPING_ITEM_POWER_BERRY: break;
         }
         CompleteTVShoppingDelivery(&engine->save->tv_shopping);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasReachedHundredMillionG: {
         MoneyAccount const & account = engine->save->money_account;
@@ -1622,42 +1622,42 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::HasRequiredVillagerFriendship: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->npcs.HasRequiredFriendshipLevels());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasShippedOneOfEachCrop: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.shipping_bin.HasShippedOneOfEachCrop());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasShippedOneOfEachProduct: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.shipping_bin.HasShippedOneOfEachProduct());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AllAnimalsHaveHighAffection: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->AllAnimalsHaveHighAffection());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasShippedOneOfEachMineral: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.shipping_bin.HasShippedOneOfEachMineral());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasCaughtEveryFishSpecies: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->fishing_records.HasCaughtEveryFishSpecies());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetTotalFishCaught: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->fishing_records.GetTotalFishCaught());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasObtainedMythicTool: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->HasObtainedMythicTool());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetMoney:
         engine->stack.Push(engine->save->money_account.GetBalance());
@@ -1667,14 +1667,14 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         AddMoneyToAccount(&save->money_account, amount);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SubtractMoney: {
         u32 amount = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         SubtractMoneyFromAccount(&save->money_account, amount);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SelectMoonViewingPartner: {
         enum { NO_PARTNER = 100 };
@@ -1866,7 +1866,7 @@ int ScriptEngine::OnCall(int id)
         }
         }
         engine->stack.Push(rating);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SelectThomasStockingGift: {
         u32 roll = (rand() >> 4) & 0xFF;
@@ -1877,7 +1877,7 @@ int ScriptEngine::OnCall(int id)
             }
             roll -= gThomasStockingGiftSelectionWeights[i];
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetRandomSpouseGiftArticleId: {
         u32 roll = (rand() >> 4) & 0xFF;
@@ -1890,12 +1890,12 @@ int ScriptEngine::OnCall(int id)
             }
             roll -= gift->weight;
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::UnlockNextVanAlbum: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->npcs.van.UnlockNextAlbum());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AreAllVanAlbumsAvailable: {
         bool all_available = true;
@@ -1917,12 +1917,12 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenNameEntry(kind, target_index);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::HasGoldenLumberOnFarm: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.HasGoldenLumber());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetPlayerNicknameForSpouse: {
         u32 id = engine->stack.Top();
@@ -1933,19 +1933,19 @@ int ScriptEngine::OnCall(int id)
             engine->save->farmer.SetSpouseNickname(engine->save->farmer.GetName());
         else
             engine->save->farmer.SetSpouseNickname(nickname);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::EnableScriptedNpcControl: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->EnableScriptedNpcControl();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::DisableScriptedNpcControl: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->DisableScriptedNpcControl();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::LightFireplaceAtLocation: {
         i32 map_id = engine->stack.Top();
@@ -1953,7 +1953,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->LightFireplaceAtLocation(map_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsFireplaceLitAtLocation: {
         i32 map_id = engine->stack.Top();
@@ -1964,7 +1964,7 @@ int ScriptEngine::OnCall(int id)
             break;
         case MAP_FARMHOUSE:
             engine->stack.Push(engine->save->farm.farm_house.IsFireplaceLighted());
-            return 0;
+            return SCRIPT_CONTINUE;
         case MAP_MOUNTAIN_COTTAGE:
             engine->stack.Push(engine->save->mountain_cottage_fireplace_lit);
             break;
@@ -1980,12 +1980,12 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetVaseArticleId(article_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetVaseArticleId: {
         if (engine->save->farm.farm_house.GetVaseArticleId() == ITEM_ARTICLE_NONE) {
             engine->stack.Push(-1);
-            return 0;
+            return SCRIPT_CONTINUE;
         }
         engine->stack.Push(engine->save->farm.farm_house.GetVaseArticleId());
         break;
@@ -1996,24 +1996,24 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->BeginEggIncubation(incubator_index);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsIncubatorOccupied: {
         u32 incubator_index = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.coop.IsIncubatorOccupied(incubator_index));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetBlacksmithOrderId: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->npcs.saibara.GetOrder());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsBlacksmithOrderReady: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->npcs.saibara.IsOrderComplete());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CollectBlacksmithOrder: {
         u32 order = engine->save->npcs.saibara.GetOrder();
@@ -2196,7 +2196,7 @@ int ScriptEngine::OnCall(int id)
         if (complete)
             engine->save->npcs.saibara.CollectOrder();
         engine->stack.Push(result);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetGameTime: {
         i32 minute = engine->stack.Top();
@@ -2208,45 +2208,45 @@ int ScriptEngine::OnCall(int id)
             GameTime time(hour, minute);
             scene->SetGameTime(time);
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsLetterWaiting: {
         u32 letter_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.farm_house.mailbox.IsLetterWaiting(letter_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasReceivedLetter: {
         u32 letter_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.farm_house.mailbox.HasReceivedLetter(letter_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::DeliverLetter: {
         u32 letter_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         save->farm.farm_house.mailbox.DeliverLetter(letter_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::MarkLetterRead: {
         u32 letter_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         save->farm.farm_house.mailbox.MarkLetterRead(letter_id);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetWaitingLetterCount: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.farm_house.mailbox.GetWaitingLetterCount());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetSavedLetterCount: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.farm_house.mailbox.GetSavedLetterCount());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlacePlayerAtFarmhouseBed: {
         if (engine->scene != nullptr) {
@@ -2256,7 +2256,7 @@ int ScriptEngine::OnCall(int id)
             scene->ChangeMap(MAP_FARMHOUSE, x, 112);
             engine->scene->SetEntityPosition(ENTITY_PLAYER, x, 112, FACING_LEFT);
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::FlashScreenColor: {
         u32 blue = engine->stack.Top();
@@ -2267,11 +2267,11 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->FlashScreenColor(RGB(red, green, blue));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::IsPlayerHoldingTool: {
         engine->stack.Push(engine->scene->IsPlayerHoldingTool());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GenerateMineFloorLayout: {
         i32 floor = engine->stack.Top();
@@ -2280,49 +2280,49 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             GenerateMineFloorLayout(engine->scene, mine, floor);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RebuildMapEntitiesForNewDay: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RebuildMapEntitiesForNewDay();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CanReceiveTool: {
         u32 tool_id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(CanStoreScriptTool(engine, tool_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CanReceiveFood: {
         u32 food_id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(CanStoreScriptFood(engine, food_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CanReceiveArticle: {
         u32 article_id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(CanStoreScriptArticle(engine, article_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlayerOwnsTool: {
         u32 tool_id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(HasScriptTool(engine, tool_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlayerOwnsFood: {
         u32 food_id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(HasScriptFood(engine, food_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlayerOwnsArticle: {
         u32 article_id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(HasScriptArticle(engine, article_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::EnableShootingStarShippingBonus:
         engine->save->shooting_star_shipping_bonus = true;
@@ -2339,37 +2339,37 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::GetCowCount: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.barn.CountCows());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetSheepCount: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.barn.CountSheeps());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetChickenCount: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.coop.CountChickens());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GivePlayerBasket:
         engine->save->farmer.MarkShippingBasketOwned();
         if (engine->scene != nullptr)
             engine->scene->GivePlayerBasket();
-        return 1;
+        return SCRIPT_YIELD;
     case ScriptCall::PlayerHasBasket: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.HasShippingBasket());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::UpgradeRucksack: {
         GameStateSaveImage * const save = engine->save;
         save->farmer.rucksack.Upgrade();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetRucksackUpgradeLevel: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farmer.rucksack.GetUpgradeLevel());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ChangePlayerStaminaAndFatigue: {
         i32 fatigue_delta = engine->stack.Top();
@@ -2379,13 +2379,13 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ChangePlayerStaminaAndFatigue(stamina_delta, fatigue_delta);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RefreshAllNpcSchedules: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RefreshAllNpcSchedules();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::DoesAnimalExist: {
         i32 animal_index = engine->stack.Top();
@@ -2393,7 +2393,7 @@ int ScriptEngine::OnCall(int id)
         i32 animal_kind = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(GetScriptAnimal(engine, animal_kind, animal_index) != nullptr);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CreateFarmHorse: {
         i32 y = engine->stack.Top();
@@ -2409,7 +2409,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CreateFarmHorse(skip_creation, age_stage, map_id, x, y);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RemoveFarmHorse: {
         i32 unused_value = engine->stack.Top();
@@ -2419,7 +2419,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RemoveFarmHorse(skip_removal, unused_value);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetTextVariableToAnimalName: {
         i32 index = engine->stack.Top();
@@ -2439,7 +2439,7 @@ int ScriptEngine::OnCall(int id)
         if (scene != nullptr)
             slot = scene->GetInteractingAnimalIndex();
         engine->stack.Push(slot);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::HasAnimalBeenTalkedTo: {
         i32 animal_index = engine->stack.Top();
@@ -2583,7 +2583,7 @@ int ScriptEngine::OnCall(int id)
         }
         }
         engine->stack.Push(stage);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsSheepSheared: {
         i32 animal_index = engine->stack.Top();
@@ -2603,7 +2603,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetContestAnimal(animal_kind, animal_index);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearContestAnimal: {
         i32 animal_kind = engine->stack.Top();
@@ -2611,7 +2611,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ClearContestAnimal(animal_kind);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetContestAnimalIndex: {
         i32 animal_kind = engine->stack.Top();
@@ -2656,35 +2656,35 @@ int ScriptEngine::OnCall(int id)
             break;
         }
         engine->stack.Push(count);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ShowLivestockNeglectDeathSummary:
         if (engine->scene != nullptr)
             ShowLivestockNeglectDeathSummary(engine->scene);
-        return 1;
+        return SCRIPT_YIELD;
     case ScriptCall::RemoveLivestockDeadFromNeglect:
         if (engine->scene != nullptr)
             RemoveLivestockDeadFromNeglect(engine->scene);
-        return 0;
+        return SCRIPT_CONTINUE;
     case ScriptCall::ShowNaturalLivestockDeathSummary:
         if (engine->scene != nullptr)
             ShowNaturalLivestockDeathSummary(engine->scene);
-        return 1;
+        return SCRIPT_YIELD;
     case ScriptCall::RemoveNaturallyDeadLivestock:
         if (engine->scene != nullptr)
             RemoveNaturallyDeadLivestock(engine->scene);
-        return 0;
+        return SCRIPT_CONTINUE;
     case ScriptCall::ObtainPowerBerry: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ObtainPowerBerry();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::ObtainMysticBerry: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ObtainMysticBerry();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::IsPlayerRidingHorse: {
         i32 result = 0;
@@ -2721,7 +2721,7 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::GetIncubatorCapacity: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.coop.GetIncubatorCapacity());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsEggReadyToHatch: {
         u32 incubator_index = engine->stack.Top();
@@ -2736,19 +2736,19 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Push(slot);
         if (engine->scene != nullptr)
             engine->scene->RefreshEntity(ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPregnancyStallCapacity: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.barn.GetPregnancyStallCapacity());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsBarnAnimalReadyToGiveBirth: {
         u32 pregnancy_stall_index = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->farm.barn.IsReadyToGiveBirth(pregnancy_stall_index));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AttemptBarnAnimalBirth: {
         u32 stall_index = engine->stack.Top();
@@ -2757,14 +2757,14 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Push(slot);
         if (engine->scene != nullptr)
             engine->scene->RefreshEntity(ENTITY_BARN_ANIMAL_SLOT_1 + slot);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsCowAtBarnSlot: {
         u32 barn_slot = engine->stack.Top();
         engine->stack.Pop();
         if (engine->save->farm.barn.GetCow(barn_slot) != nullptr) {
             engine->stack.Push(TRUE);
-            return 0;
+            return SCRIPT_CONTINUE;
         }
         if (engine->save->farm.barn.GetSheep(barn_slot) != nullptr)
             engine->stack.Push(FALSE);
@@ -2776,12 +2776,12 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CreatePlayerChildEntity();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::DescendMineFloor:
         if (engine->scene != nullptr)
             DescendMineFloor(engine->scene);
-        return 0;
+        return SCRIPT_CONTINUE;
     case ScriptCall::SetTextVariableToCaughtFishName: {
         u32 text_slot = engine->stack.Top();
         engine->stack.Pop();
@@ -2816,17 +2816,17 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TalkTelevisionMessage(ScriptCallText(*engine, message));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::BuildMountainCottage: {
         GameStateSaveImage * const save = engine->save;
         save->MarkMountainCottageOwned();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::BuildSeasideCottage: {
         GameStateSaveImage * const save = engine->save;
         save->MarkSeasideCottageOwned();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::OpenDoor: {
         i32 door_index = engine->stack.Top();
@@ -2834,7 +2834,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->OpenDoor(door_index);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CloseDoor: {
         i32 door_index = engine->stack.Top();
@@ -2842,75 +2842,75 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CloseDoor(door_index);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::IsToolCursed: {
         u32 tool_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->cursed_tools.IsCursed(tool_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AdvanceCursedToolEquippedDays: {
         u32 tool_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->cursed_tools.AdvanceEquippedDays(tool_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AttemptChurchCursedToolRemoval: {
         u32 tool_id = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->cursed_tools.AttemptChurchRemoval(tool_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CreateNewYearSunriseEffect: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CreateNewYearSunriseEffect();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlayNewYearSunriseEffect: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PlayNewYearSunriseEffect();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::DestroyNewYearSunriseEffect: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->DestroyNewYearSunriseEffect();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PlayStarSparkleEffect: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PlayStarSparkleEffect();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::EnterHotSpringBathingState: {
         if (engine->scene != nullptr)
             engine->scene->EnterHotSpringBathingState();
-        return 2;
+        return SCRIPT_END;
     }
     case ScriptCall::ExitHotSpringBathingState: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ExitHotSpringBathingState();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::PreservePlayerLocationForNextDay: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PreservePlayerLocationForNextDay();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ClearPreservedPlayerLocation: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ClearPreservedPlayerLocation();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetPreservedPlayerMapId: {
         i32 result = MAP_FARMHOUSE;
@@ -2923,19 +2923,19 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->EatRandomMeal();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::PreparePlayerForScriptedAnimation: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->PreparePlayerForScriptedAnimation();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RestorePlayerAfterScriptedAnimation: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RestorePlayerAfterScriptedAnimation();
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::CreateEventIcon: {
         i32 icon_id = engine->stack.Top();
@@ -2951,7 +2951,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CreateEventIcon(slot, x, y, layer, static_cast<u16>(icon_id));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RemoveEventIcon: {
         i32 slot = engine->stack.Top();
@@ -2959,25 +2959,25 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RemoveEventIcon(slot);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetToolIconId: {
         u32 id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(Tool(id).GetIconId());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetFoodIconId: {
         u32 id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(Food(id).GetIconId());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetArticleIconId: {
         u32 id = engine->stack.Top();
         engine->stack.Pop();
         engine->stack.Push(Article(id).GetIconId());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::SetPlayerActorUpdateSuspended: {
         i32 suspended = engine->stack.Top();
@@ -2985,7 +2985,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->SetPlayerActorUpdateSuspended(suspended != 0 ? TRUE : FALSE);
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RemoveAllOwnedArticles: {
         u32 article_id = engine->stack.Top();
@@ -3011,7 +3011,7 @@ int ScriptEngine::OnCall(int id)
                     item = ArticleStack();
             }
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::AddAffectionToAllFarmAnimals: {
         i32 amount = engine->stack.Top();
@@ -3032,13 +3032,13 @@ int ScriptEngine::OnCall(int id)
             if (animal != nullptr)
                 animal->AddAffection(amount);
         }
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::CureAllSickLivestock: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->CureAllSickLivestock();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::RelocateEntityToMap: {
         i32 y = engine->stack.Top();
@@ -3052,7 +3052,7 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->RelocateEntityToMap(entity_id, map_id, x, y, static_cast<u32>(0));
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::ShowPlayerHoldingTool: {
         i32 tool_id = engine->stack.Top();
@@ -3060,18 +3060,18 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->ShowPlayerHoldingTool(tool_id);
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::FadeOutBGM: {
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->FadeOutBackgroundMusic();
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::GetKnownRecipeCount: {
         GameStateSaveImage * const save = engine->save;
         engine->stack.Push(save->cooking_recipes.CountLearnedRecipes());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     case ScriptCall::BeginHoldingActorGraphic: {
         i32 animation_id = engine->stack.Top();
@@ -3079,11 +3079,11 @@ int ScriptEngine::OnCall(int id)
         GameScene * const scene = engine->scene;
         if (scene != nullptr)
             scene->BeginHoldingActorGraphic(static_cast<u16>(animation_id));
-        return 1;
+        return SCRIPT_YIELD;
     }
     case ScriptCall::GetEventContextValue:
         engine->stack.Push(engine->event_context);
-        return 0;
+        return SCRIPT_CONTINUE;
     case ScriptCall::SetTextVariableToProductName: {
         u32 product_id = engine->stack.Top();
         engine->stack.Pop();
@@ -3091,7 +3091,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TextVariableSetString(text_slot, Product(product_id).GetName());
-        return 0;
+        return SCRIPT_CONTINUE;
     }
     // Only the tutorial scene handles these calls.
     case ScriptCall::SetTutorialFieldPlot:
@@ -3101,7 +3101,7 @@ int ScriptEngine::OnCall(int id)
     case ScriptCall::SetTutorialActorRenderProfile:
         break;
     }
-    return 0;
+    return SCRIPT_CONTINUE;
 }
 
 extern "C" u32 GetScriptDaysSinceFinalRomanceEvent(ScriptEngine * engine, u32 character_id, bool rival)

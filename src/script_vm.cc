@@ -16,7 +16,7 @@ struct ScriptJumpTableBlock {
 };
 
 AScriptEngine::AScriptEngine()
-    : unk_00(0)
+    : execution_state(SCRIPT_STOPPED)
 {
     stack.Clear();
 }
@@ -25,8 +25,6 @@ AScriptEngine::~AScriptEngine() {}
 
 bool AScriptEngine::Load(u8 const * script_data)
 {
-    // TODO: constants
-
     if (script_data == nullptr)
         return false;
 
@@ -80,9 +78,9 @@ bool AScriptEngine::Load(u8 const * script_data)
         if (code != nullptr)
         {
             stack.Clear();
-            unk_348 = 0;
-            memset(vmmem, 0, sizeof(vmmem));
-            unk_00 = 1;
+            operand_base = 0;
+            memset(locals, 0, sizeof(locals));
+            execution_state = SCRIPT_RUNNING;
 
             return true;
         }
@@ -91,67 +89,66 @@ bool AScriptEngine::Load(u8 const * script_data)
     return false;
 }
 
-int AScriptEngine::method_0803EFD8()
+int AScriptEngine::RunUntilYield()
 {
-    if (unk_00 != 0)
+    if (execution_state != SCRIPT_STOPPED)
     {
-        switch (unk_00)
+        switch (execution_state)
         {
-            case 1:
-                for (int r2 = 0; r2 == 0;)
+            case SCRIPT_RUNNING:
+                for (int result = SCRIPT_CONTINUE; result == SCRIPT_CONTINUE;)
                 {
-                    r2 = NextInstruction();
+                    result = ExecuteInstruction();
 
-                    switch (r2)
+                    switch (result)
                     {
-                        case -3:
-                            unk_00 = 0;
+                        case SCRIPT_STEP_ERROR:
+                            execution_state = SCRIPT_STOPPED;
                             break;
 
-                        case -2:
-                            unk_00 = 0;
+                        case SCRIPT_DIVISION_BY_ZERO:
+                            execution_state = SCRIPT_STOPPED;
                             break;
 
-                        case -1:
-                            unk_00 = 0;
+                        case SCRIPT_INVALID_OPCODE:
+                            execution_state = SCRIPT_STOPPED;
                             break;
 
-                        case +1:
+                        case SCRIPT_YIELD:
                             break;
 
-                        case +2:
-                            unk_00 = 0;
+                        case SCRIPT_END:
+                            execution_state = SCRIPT_STOPPED;
                             break;
                     }
                 }
-
                 break;
         }
     }
 
-    return unk_00;
+    return execution_state;
 }
 
-int AScriptEngine::method_0803F02C() const
+int AScriptEngine::GetExecutionState() const
 {
-    return unk_00;
+    return execution_state;
 }
 
 int AScriptEngine::Opcode(int offset) const
 {
-    return code[offset] & 0x7F;
+    return code[offset] & SCRIPT_OPCODE_MASK;
 }
 
-fu8 AScriptEngine::OpcodeFlag(int offset) const
+fu8 AScriptEngine::UsesOperandBase(int offset) const
 {
-    return code[offset] >> 7;
+    return code[offset] >> SCRIPT_OPERAND_BASE_SHIFT;
 }
 
 u32 AScriptEngine::Operand32(int offset) const
 {
     u32 result;
 
-    fu8 flag = OpcodeFlag(offset);
+    fu8 flag = UsesOperandBase(offset);
 
     result = code[offset + 1];
     result += code[offset + 2] << 8;
@@ -160,7 +157,7 @@ u32 AScriptEngine::Operand32(int offset) const
 
     if (flag != 0)
     {
-        result += unk_348;
+        result += operand_base;
     }
 
     return result;
@@ -170,14 +167,14 @@ u32 AScriptEngine::Operand16(int offset) const
 {
     u32 result;
 
-    fu8 flag = OpcodeFlag(offset);
+    fu8 flag = UsesOperandBase(offset);
 
     result = code[offset + 1];
     result += code[offset + 2] << 8;
 
     if (flag != 0)
     {
-        result += unk_348;
+        result += operand_base;
     }
 
     return result;
@@ -187,21 +184,21 @@ u32 AScriptEngine::Operand8(int offset) const
 {
     u32 result;
 
-    fu8 flag = OpcodeFlag(offset);
+    fu8 flag = UsesOperandBase(offset);
 
     result = code[offset + 1];
 
     if (flag != 0)
     {
-        result += unk_348;
+        result += operand_base;
     }
 
     return result;
 }
 
-void AScriptEngine::method_0803F0DC() const {}
+void AScriptEngine::NoOp() const {}
 
-int AScriptEngine::NextInstruction()
+int AScriptEngine::ExecuteInstruction()
 {
     switch (Opcode(pc))
     {
@@ -216,7 +213,7 @@ int AScriptEngine::NextInstruction()
             int op2 = stack.Top();
             stack.Pop();
             int op1 = stack.Top();
-            vmmem[op1] = stack.Top() = op2;
+            locals[op1] = stack.Top() = op2;
             pc += 1;
             break;
         }
@@ -226,8 +223,8 @@ int AScriptEngine::NextInstruction()
             int op2 = stack.Top();
             stack.Pop();
             int op1 = stack.Top();
-            int val = vmmem[op1] + op2;
-            vmmem[op1] = stack.Top() = val;
+            int val = locals[op1] + op2;
+            locals[op1] = stack.Top() = val;
             pc += 1;
             break;
         }
@@ -237,8 +234,8 @@ int AScriptEngine::NextInstruction()
             int op2 = stack.Top();
             stack.Pop();
             int op1 = stack.Top();
-            int val = vmmem[op1] - op2;
-            vmmem[op1] = stack.Top() = val;
+            int val = locals[op1] - op2;
+            locals[op1] = stack.Top() = val;
             pc += 1;
             break;
         }
@@ -248,8 +245,8 @@ int AScriptEngine::NextInstruction()
             int op2 = stack.Top();
             stack.Pop();
             int op1 = stack.Top();
-            int val = vmmem[op1] * op2;
-            vmmem[op1] = stack.Top() = val;
+            int val = locals[op1] * op2;
+            locals[op1] = stack.Top() = val;
             pc += 1;
             break;
         }
@@ -261,10 +258,10 @@ int AScriptEngine::NextInstruction()
             int op1 = stack.Top();
 
             if (op2 == 0)
-                return -2;
+                return SCRIPT_DIVISION_BY_ZERO;
 
-            int val = vmmem[op1] / op2;
-            vmmem[op1] = stack.Top() = val;
+            int val = locals[op1] / op2;
+            locals[op1] = stack.Top() = val;
             pc += 1;
             break;
         }
@@ -276,10 +273,10 @@ int AScriptEngine::NextInstruction()
             int op1 = stack.Top();
 
             if (op2 == 0)
-                return -2;
+                return SCRIPT_DIVISION_BY_ZERO;
 
-            int val = vmmem[op1] % op2;
-            vmmem[op1] = stack.Top() = val;
+            int val = locals[op1] % op2;
+            locals[op1] = stack.Top() = val;
             pc += 1;
             break;
         }
@@ -323,7 +320,7 @@ int AScriptEngine::NextInstruction()
             stack.Pop();
 
             if (op2 == 0)
-                return -2;
+                return SCRIPT_DIVISION_BY_ZERO;
 
             int op1 = stack.Top();
             int val = op1 / op2;
@@ -338,7 +335,7 @@ int AScriptEngine::NextInstruction()
             stack.Pop();
 
             if (op2 == 0)
-                return -2;
+                return SCRIPT_DIVISION_BY_ZERO;
 
             int op1 = stack.Top();
             int val = op1 % op2;
@@ -396,7 +393,7 @@ int AScriptEngine::NextInstruction()
         case SCRIPT_OP_PUSH_VAR:
         {
             int var = Operand32(pc);
-            stack.Push(vmmem[var]);
+            stack.Push(locals[var]);
             pc += 5;
             break;
         }
@@ -404,7 +401,7 @@ int AScriptEngine::NextInstruction()
         case SCRIPT_OP_POP_VAR:
         {
             int var = Operand32(pc);
-            vmmem[var] = stack.Top();
+            locals[var] = stack.Top();
             stack.Pop();
             pc += 5;
             break;
@@ -555,7 +552,7 @@ int AScriptEngine::NextInstruction()
         case SCRIPT_OP_EXIT:
         {
             pc += 1;
-            return 2;
+            return SCRIPT_END;
         }
 
         case SCRIPT_OP_CALL:
@@ -580,14 +577,14 @@ int AScriptEngine::NextInstruction()
             if (ent != end && ent->value == value)
             {
                 pc = ent->target;
-                return 0;
+                return SCRIPT_CONTINUE;
             }
 
             // note: this means there can't be a case at offset 0
             if (static_cast<i32>(table->default_target) > 0)
             {
                 pc = table->default_target;
-                return 0;
+                return SCRIPT_CONTINUE;
             }
 
             pc += 5;
@@ -595,8 +592,8 @@ int AScriptEngine::NextInstruction()
         }
 
         default:
-            return -1;
+            return SCRIPT_INVALID_OPCODE;
     }
 
-    return 0;
+    return SCRIPT_CONTINUE;
 }

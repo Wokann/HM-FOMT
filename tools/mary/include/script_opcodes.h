@@ -1,7 +1,13 @@
 #ifndef GUARD_SCRIPT_OPCODES_H
 #define GUARD_SCRIPT_OPCODES_H
 
-/* Byte values stored in a Mary CODE chunk. */
+/* The low seven bits select an instruction. Bit 7 adds the operand base. */
+#define SCRIPT_OPCODE_MASK 0x7F
+#define SCRIPT_OPERAND_BASE_SHIFT 7
+
+/* ASSIGN keeps the result on the stack. POP_VAR consumes it.
+ * CMP pushes -1, 0 or 1. BLT through BGT each pop a test value.
+ * JMP_INDIRECT pops a byte offset from the start of CODE. */
 enum ScriptOpcode
 {
     SCRIPT_OP_NOP            = 0x00,

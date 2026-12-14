@@ -92,7 +92,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
         switch (script_state) {
         case 0:
             suspend_world = true;
-            if (static_cast<AScriptEngine *>(this)->method_0803EFD8() == 0)
+            if (static_cast<AScriptEngine *>(this)->RunUntilYield() == 0)
                 return continuation;
             break;
         case 1:

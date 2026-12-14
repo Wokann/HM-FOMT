@@ -5,7 +5,7 @@
 #include <string.h>
 
 #define SCRIPT_STACK_MAX 100
-#define SCRIPT_VMMEM_MAX 100
+#define SCRIPT_LOCAL_COUNT 100
 
 // Chunk payloads follow an eight-byte header; the RIFF header is twelve bytes.
 struct ScriptRiffHeader
@@ -52,6 +52,22 @@ struct ScriptStack
     u32 top;
 };
 
+enum ScriptStepResult
+{
+    SCRIPT_STEP_ERROR = -3,
+    SCRIPT_DIVISION_BY_ZERO = -2,
+    SCRIPT_INVALID_OPCODE = -1,
+    SCRIPT_CONTINUE = 0,
+    SCRIPT_YIELD = 1,
+    SCRIPT_END = 2,
+};
+
+enum ScriptExecutionState
+{
+    SCRIPT_STOPPED = 0,
+    SCRIPT_RUNNING = 1,
+};
+
 #pragma interface "script_engine_base.hh"
 struct AScriptEngine
 {
@@ -59,20 +75,20 @@ struct AScriptEngine
     virtual ~AScriptEngine();
 
     bool Load(u8 const * script_data);
-    virtual int method_0803EFD8();
-    int method_0803F02C() const;
+    virtual int RunUntilYield();
+    int GetExecutionState() const;
     int Opcode(int offset) const;
-    fu8 OpcodeFlag(int offset) const;
+    fu8 UsesOperandBase(int offset) const;
     u32 Operand32(int offset) const;
     u32 Operand16(int offset) const;
     u32 Operand8(int offset) const;
-    void method_0803F0DC() const;
-    int NextInstruction();
+    void NoOp() const;
+    int ExecuteInstruction();
     char const * GetString(u32 id) const;
 
     virtual int OnCall(int id) = 0;
 
-    /* +000 */ i32 unk_00;
+    /* +000 */ i32 execution_state;
     /* +004 */ u8 const * code;
     /* +008 */ u32 pc;
     /* +00C */ u32 code_length;
@@ -82,8 +98,8 @@ struct AScriptEngine
     /* +01C */ u32 jump_count;
     /* +020 */ u8 const * jump_table;
     /* +024 */ ScriptStack stack;
-    /* +1B8 */ i32 vmmem[SCRIPT_VMMEM_MAX];
-    /* +348 */ i32 unk_348;
+    /* +1B8 */ i32 locals[SCRIPT_LOCAL_COUNT];
+    /* +348 */ i32 operand_base;
     /* +34C */ // vtable
 };
 
