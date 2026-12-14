@@ -1,159 +1,114 @@
 #include "farm_status_screen.hh"
 
-#include <new>
 #include "animal.hh"
-#include <algorithm>
+#include "livestock.hh"
 #include "game_state.hh"
 #include "time_of_day.hh"
 #include "thumb_register_scope.h"
 #include "scroll_state.hh"
 #include "scroll_menu_rows.hh"
+#include "records_screen.hh"
+#include "font.hh"
 #include "font_decimal.hh"
 #include "font_draw.hh"
 #include "gbaio.h"
+#include <algorithm>
+#include <new>
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-extern "C" char const gText_FarmStatus_OverviewTitle[];
-extern "C" char const gText_FarmStatus_CounterBirds[];
-extern "C" char const gText_FarmStatus_CounterHeads[];
-extern "C" char const gText_FarmStatus_CounterAnimals[];
-extern "C" char const gText_FarmStatus_CounterSheets[];
-extern "C" char const gText_FarmStatus_CounterPieces[];
-extern "C" char const gText_FarmStatus_CounterLongObjects[];
-extern "C" u8 const gFarmStatusPowerBerryIconTiles[];
-extern "C" u16 const gFarmStatusPowerBerryIconPalette[];
-extern "C" u8 const gFarmStatusMysticBerryIconTiles[];
-extern "C" u16 const gFarmStatusMysticBerryIconPalette[];
-extern "C" u8 const gFarmStatusFarmerPortraitTiles[];
-extern "C" u16 const gFarmStatusFarmerPortraitPalette[];
-extern "C" u8 const gFarmStatusPopuriPortraitTiles[];
-extern "C" u16 const gFarmStatusPopuriPortraitPalette[];
-extern "C" u8 const gFarmStatusMaryPortraitTiles[];
-extern "C" u16 const gFarmStatusMaryPortraitPalette[];
-extern "C" u8 const gFarmStatusKarenPortraitTiles[];
-extern "C" u16 const gFarmStatusKarenPortraitPalette[];
-extern "C" u8 const gFarmStatusAnnPortraitTiles[];
-extern "C" u16 const gFarmStatusAnnPortraitPalette[];
-extern "C" u8 const gFarmStatusElliPortraitTiles[];
-extern "C" u16 const gFarmStatusElliPortraitPalette[];
-extern "C" u8 const gFarmStatusHarvestGoddessPortraitTiles[];
-extern "C" u16 const gFarmStatusHarvestGoddessPortraitPalette[];
-extern "C" u8 const gFarmStatusChildPortraitTiles[];
-extern "C" u16 const gFarmStatusChildPortraitPalette[];
-extern "C" u8 const gAnimalFestivalIcon09Tiles[];
-extern "C" u16 const gAnimalFestivalIcon09Palette[];
-extern "C" u8 const gFarmStatusHorsePortraitTiles[];
-extern "C" u16 const gFarmStatusHorsePortraitPalette[];
-extern "C" u8 const gFarmStatusChickenCountIconTiles[];
-extern "C" u16 const gFarmStatusChickenCountIconPalette[];
-extern "C" u8 const gFarmStatusCowCountIconTiles[];
-extern "C" u16 const gFarmStatusCowCountIconPalette[];
-extern "C" u8 const gFarmStatusSheepCountIconTiles[];
-extern "C" u16 const gFarmStatusSheepCountIconPalette[];
-extern "C" u8 const gFarmStatusLearnedRecipeCountIconTiles[];
-extern "C" u16 const gFarmStatusLearnedRecipeCountIconPalette[];
+EXTERN_C
+extern u8 const gCommonIndexedResourceArchive[];
+extern u8 const gFarmStatusPowerBerryIconTiles[];
+extern u16 const gFarmStatusPowerBerryIconPalette[];
+extern u8 const gFarmStatusMysticBerryIconTiles[];
+extern u16 const gFarmStatusMysticBerryIconPalette[];
+extern u8 const gFarmStatusFarmerPortraitTiles[];
+extern u16 const gFarmStatusFarmerPortraitPalette[];
+extern u8 const gFarmStatusPopuriPortraitTiles[];
+extern u16 const gFarmStatusPopuriPortraitPalette[];
+extern u8 const gFarmStatusMaryPortraitTiles[];
+extern u16 const gFarmStatusMaryPortraitPalette[];
+extern u8 const gFarmStatusKarenPortraitTiles[];
+extern u16 const gFarmStatusKarenPortraitPalette[];
+extern u8 const gFarmStatusAnnPortraitTiles[];
+extern u16 const gFarmStatusAnnPortraitPalette[];
+extern u8 const gFarmStatusElliPortraitTiles[];
+extern u16 const gFarmStatusElliPortraitPalette[];
+extern u8 const gFarmStatusHarvestGoddessPortraitTiles[];
+extern u16 const gFarmStatusHarvestGoddessPortraitPalette[];
+extern u8 const gFarmStatusChildPortraitTiles[];
+extern u16 const gFarmStatusChildPortraitPalette[];
+extern u8 const gAnimalFestivalIcon09Tiles[];
+extern u16 const gAnimalFestivalIcon09Palette[];
+extern u8 const gFarmStatusHorsePortraitTiles[];
+extern u16 const gFarmStatusHorsePortraitPalette[];
+extern u8 const gFarmStatusChickenCountIconTiles[];
+extern u16 const gFarmStatusChickenCountIconPalette[];
+extern u8 const gFarmStatusCowCountIconTiles[];
+extern u16 const gFarmStatusCowCountIconPalette[];
+extern u8 const gFarmStatusSheepCountIconTiles[];
+extern u16 const gFarmStatusSheepCountIconPalette[];
+extern u8 const gFarmStatusLearnedRecipeCountIconTiles[];
+extern u16 const gFarmStatusLearnedRecipeCountIconPalette[];
 
-extern "C" char const gText_FarmStatus_PercentSign[];
-extern "C" char const gText_FarmStatus_ToolLevelList[];
-extern "C" char const gText_FarmStatus_ToolShopLabel[];
-extern "C" char const gText_FarmStatus_ToolUpgradeAvailable[];
-extern "C" char const gText_FarmStatus_ToolUpgradeInProgress[];
-extern "C" char const gText_FarmStatus_ToolUpgradeQuestion[];
-extern "C" u16 const gFarmStatusToolsPagePalette[];
-extern "C" u16 const gFarmStatusToolsPaletteBank1[];
-extern "C" u8 const gFarmStatusToolsTiles09C[];
-extern "C" u8 const gFarmStatusToolsTiles0A5[];
-extern "C" u8 const gFarmStatusToolsTiles0AE[];
-extern "C" u8 const gFarmStatusToolsTiles0B7[];
-extern "C" u8 const gFarmStatusToolsTile058[];
-extern "C" u8 const gFarmStatusToolsTile059[];
-extern "C" u8 const gFarmStatusToolsTile05A[];
-extern "C" u8 const gFarmStatusToolsTile05B[];
+extern u16 const gFarmStatusToolsPagePalette[];
+extern u16 const gFarmStatusToolsPaletteBank1[];
+extern u8 const gFarmStatusToolsTiles09C[];
+extern u8 const gFarmStatusToolsTiles0A5[];
+extern u8 const gFarmStatusToolsTiles0AE[];
+extern u8 const gFarmStatusToolsTiles0B7[];
+extern u8 const gFarmStatusToolsTile058[];
+extern u8 const gFarmStatusToolsTile059[];
+extern u8 const gFarmStatusToolsTile05A[];
+extern u8 const gFarmStatusToolsTile05B[];
 
-extern "C" char const gText_FarmStatus_Healthy[];
-extern "C" char const gText_FarmStatus_Unhappy[];
-extern "C" char const gText_FarmStatus_Sick[];
-extern "C" char const gText_FarmStatus_Spring[];
-extern "C" char const gText_FarmStatus_Summer[];
-extern "C" char const gText_FarmStatus_Autumn[];
-extern "C" char const gText_FarmStatus_Winter[];
-extern "C" char const gText_FarmStatus_AgeUnit[];
-extern "C" char const gText_FarmStatus_DayUnit[];
-extern "C" char const gText_FarmStatus_CountFieldPadding[];
-extern "C" u8 const gAnimalFestivalIcon01Tiles[];
-extern "C" u16 const gAnimalFestivalIcon01Palette[];
-extern "C" u8 const gAnimalAffectionHeartIconTiles[];
-extern "C" u16 const gAnimalAffectionHeartIconPalette[];
+extern u8 const gAnimalFestivalIcon01Tiles[];
+extern u16 const gAnimalFestivalIcon01Palette[];
+extern u8 const gAnimalAffectionHeartIconTiles[];
+extern u16 const gAnimalAffectionHeartIconPalette[];
 
-extern "C" u8 const gAdultCowIconTiles[];
-extern "C" u16 const gAdultCowIconPalette[];
-extern "C" u8 const gYoungCowIconTiles[];
-extern "C" u16 const gYoungCowIconPalette[];
-extern "C" u8 const gPregnantCowIconTiles[];
-extern "C" u16 const gPregnantCowIconPalette[];
-extern "C" u8 const gCalfIconTiles[];
-extern "C" u16 const gCalfIconPalette[];
-extern "C" u8 const gMilkedCowIconTiles[];
-extern "C" u16 const gMilkedCowIconPalette[];
-extern "C" u8 const gAdultChickenIconTiles[];
-extern "C" u16 const gAdultChickenIconPalette[];
-extern "C" u8 const gChickIconTiles[];
-extern "C" u16 const gChickIconPalette[];
-extern "C" u8 const gAdultSheepIconTiles[];
-extern "C" u16 const gAdultSheepIconPalette[];
-extern "C" u8 const gShearedSheepIconTiles[];
-extern "C" u16 const gShearedSheepIconPalette[];
-extern "C" u8 const gPregnantSheepIconTiles[];
-extern "C" u16 const gPregnantSheepIconPalette[];
-extern "C" u8 const gLambIconTiles[];
-extern "C" u16 const gLambIconPalette[];
+extern u8 const gAdultCowIconTiles[];
+extern u16 const gAdultCowIconPalette[];
+extern u8 const gYoungCowIconTiles[];
+extern u16 const gYoungCowIconPalette[];
+extern u8 const gPregnantCowIconTiles[];
+extern u16 const gPregnantCowIconPalette[];
+extern u8 const gCalfIconTiles[];
+extern u16 const gCalfIconPalette[];
+extern u8 const gMilkedCowIconTiles[];
+extern u16 const gMilkedCowIconPalette[];
+extern u8 const gAdultChickenIconTiles[];
+extern u16 const gAdultChickenIconPalette[];
+extern u8 const gChickIconTiles[];
+extern u16 const gChickIconPalette[];
+extern u8 const gAdultSheepIconTiles[];
+extern u16 const gAdultSheepIconPalette[];
+extern u8 const gShearedSheepIconTiles[];
+extern u16 const gShearedSheepIconPalette[];
+extern u8 const gPregnantSheepIconTiles[];
+extern u16 const gPregnantSheepIconPalette[];
+extern u8 const gLambIconTiles[];
+extern u16 const gLambIconPalette[];
 
-extern "C" char const gText_FarmStatus_HarvestSpriteList[];
-extern "C" char const gText_FarmStatus_DaysRemaining[];
-extern "C" char const gText_FarmStatus_WorkAssignment[];
-extern "C" char const gText_FarmStatus_NotAssigned[];
-extern "C" u8 const gFarmStatusHarvestSpritesTile070[];
-extern "C" u8 const gFarmStatusHarvestSpritesTile071[];
-extern "C" u8 const gFarmStatusHarvestSpritesTile072[];
-extern "C" u8 const gFarmStatusHarvestSpritesTiles073[];
-extern "C" u8 const gFarmStatusHarvestSpritesTiles077[];
-extern "C" u8 const gFarmStatusHarvestSpriteCakeIconTiles[];
-extern "C" u16 const gFarmStatusHarvestSpriteCakeIconPalette[];
-extern "C" u8 const gFarmStatusHarvestSpritesTiles09C[];
-extern "C" u8 const gFarmStatusHarvestSpritesTiles0A5[];
-extern "C" u8 const gFarmStatusHarvestSpritesTiles0AE[];
-extern "C" u16 const gFarmStatusHarvestSpritesPagePalette[];
-extern "C" u8 const gRecordsMinigameTask04Tiles[];
-extern "C" u16 const gRecordsMinigameTask04Palette[];
-extern "C" u8 const gRecordsMinigameTask02Tiles[];
-extern "C" u16 const gRecordsMinigameTask02Palette[];
-extern "C" u8 const gRecordsMinigameTask01Tiles[];
-extern "C" u16 const gRecordsMinigameTask01Palette[];
-extern "C" u8 const gRecordsMinigameTask06Tiles[];
-extern "C" u16 const gRecordsMinigameTask06Palette[];
-extern "C" u8 const gRecordsMinigameTask00Tiles[];
-extern "C" u16 const gRecordsMinigameTask00Palette[];
-extern "C" u8 const gRecordsMinigameTask03Tiles[];
-extern "C" u16 const gRecordsMinigameTask03Palette[];
-extern "C" u8 const gRecordsMinigameTask05Tiles[];
-extern "C" u16 const gRecordsMinigameTask05Palette[];
+extern u8 const gFarmStatusHarvestSpritesTile070[];
+extern u8 const gFarmStatusHarvestSpritesTile071[];
+extern u8 const gFarmStatusHarvestSpritesTile072[];
+extern u8 const gFarmStatusHarvestSpritesTiles073[];
+extern u8 const gFarmStatusHarvestSpritesTiles077[];
+extern u8 const gFarmStatusHarvestSpriteCakeIconTiles[];
+extern u16 const gFarmStatusHarvestSpriteCakeIconPalette[];
+extern u8 const gFarmStatusHarvestSpritesTiles09C[];
+extern u8 const gFarmStatusHarvestSpritesTiles0A5[];
+extern u8 const gFarmStatusHarvestSpritesTiles0AE[];
+extern u16 const gFarmStatusHarvestSpritesPagePalette[];
 
-extern "C" char const gText_FarmStatus_EarningsReport[];
-extern "C" char const gText_FarmStatus_Expenses[];
-extern "C" char const gText_FarmStatus_GoldUnit[];
-extern "C" char const gText_FarmStatus_Income[];
-extern "C" char const gText_FarmStatus_MinusSign[];
-extern "C" char const gText_FarmStatus_MonthSuffix[];
-extern "C" char const gText_FarmStatus_PlusSign[];
-extern "C" char const gText_FarmStatus_YearLabel[];
-extern "C" u16 const gFarmStatusCreatureIcon11Palette[];
-extern "C" u8 const gFarmStatusCreatureIcon11Tiles[];
-extern "C" u16 const gFarmStatusEarningsPagePalette[];
-extern "C" u8 const gFarmStatusEarningsTiles09C[];
-extern "C" u8 const gFarmStatusEarningsTiles0A5[];
-extern "C" u16 const gFarmStatusHarvestSpriteTaskIconPalette[];
-extern "C" u8 const gFarmStatusHarvestSpriteTaskIconTiles[];
-extern "C" u8 const gUiNumberGlyphTiles[];
+extern u16 const gFarmStatusCreatureIcon11Palette[];
+extern u8 const gFarmStatusCreatureIcon11Tiles[];
+extern u16 const gFarmStatusEarningsPagePalette[];
+extern u8 const gFarmStatusEarningsTiles09C[];
+extern u8 const gFarmStatusEarningsTiles0A5[];
+extern u16 const gFarmStatusHarvestSpriteTaskIconPalette[];
+extern u8 const gFarmStatusHarvestSpriteTaskIconTiles[];
+EXTERN_C_END
 
 template <typename T, u32 Capacity>
 inline void FarmStatusEntries<T, Capacity>::PushBack(T const & value)
@@ -606,11 +561,7 @@ extern "C" u32 GetAnimalAffectionHearts(Animal const * animal)
     return std::min(10u, animal->GetAffection() / 25);
 }
 
-#include "livestock.hh"
-
-extern "C" u32 GetFarmStatusLivestockConditionTile(Livestock const * animal);
-
-u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
+extern "C" u32 GetFarmStatusLivestockConditionTile(Livestock const * animal)
 {
     u32 const first_tile = FarmStatusAnimalPage::CONDITION_TILE;
     u32 const label_tiles = UiTextTileBuffer<FarmStatusAnimalPage::CONDITION_LABEL_WIDTH>::TileCount;

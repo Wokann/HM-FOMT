@@ -23,7 +23,7 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character);
 
 // Fourteen uncompressed 4bpp UI numeral/symbol tiles. The native DMA users
 // select their own character-RAM slot and runtime palette.
-extern u32 const gUiNumberGlyphTiles[];
+extern u8 const gUiNumberGlyphTiles[];
 
 extern FontSingleWidthGlyph const gFontSingleWidthGlyphData[];
 extern i16 const gFontSingleByteGlyphIndices[256];

@@ -339,11 +339,6 @@ struct FarmStatusToolsPage : ScrollMenuPage {
     IndexedResourceArchive archive;
 };
 
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-
-
 extern char const gText_FarmStatus_OverviewTitle[];
 extern char const gText_FarmStatus_GoldUnit[];
 extern char const gText_FarmStatus_Healthy[];
@@ -369,7 +364,6 @@ extern char const gText_FarmStatus_Income[];
 extern char const gText_FarmStatus_Expenses[];
 extern char const gText_FarmStatus_ToolLevelList[];
 extern char const gText_FarmStatus_PercentSign[];
-
 extern char const gText_FarmStatus_DayUnit[];
 #if defined(REGION_JP)
 extern char const gText_FarmStatus_CounterBirds[];
