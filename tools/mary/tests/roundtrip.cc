@@ -52,6 +52,12 @@ void Print(const char *text);
 int ReadValue(int index);
 )", options, scope);
     auto table = parse_script_table("mary_script_table { NULL, Example, }", options);
+    for (std::string type : { "ScriptId", "MaryScriptId" })
+    {
+        auto constants = parse_constant_header("typedef int " + type + ";", options);
+        table.add_constants(constants);
+        require(constants.typed_constants.at({ type, 1 }) == "Example", "script ID type lost");
+    }
     auto map = Charmap::parse("41=A\n42=B\n43=C\n0D=\\r\n0A=\\n\n05={Press}\n");
     auto source = R"(
 mary_text_table

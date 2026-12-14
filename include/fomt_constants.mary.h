@@ -54,222 +54,24 @@
  * 或运行时操作。因此负坐标使用普通 C 写法，例如 X(-122)。该包装可以区分坐标
  * 轴，同时不会把开放坐标域伪装成有限枚举。值是绝对位置还是位移由 callable
  * 决定，X/Y 只标明坐标轴。 */
-typedef int MaryMapSpaceX;
+typedef int MapSpaceX;
 
-/* Open signed map-space Y coordinate paired with MaryMapSpaceX. Y(value) is
+/* Open signed map-space Y coordinate paired with MapSpaceX. Y(value) is
  * the corresponding typed identity wrapper and uses the same local-map pixel
  * space without implying a world-map coordinate.
  *
- * 与 MaryMapSpaceX 配套的开放有符号地图空间 Y 坐标。Y(value) 是相应的带类型
+ * 与 MapSpaceX 配套的开放有符号地图空间 Y 坐标。Y(value) 是相应的带类型
  * 恒等包装，使用同一张局部地图的像素空间，不表示世界大地图坐标。 */
-typedef int MaryMapSpaceY;
+typedef int MapSpaceY;
 
 /* Values of this type come from fomt_scripts.mary.h. The ordered script table
  * supplies the actual symbols for the selected ROM target.
  *
  * 此类型的值来自 fomt_scripts.mary.h；有序脚本表为当前 ROM 目标提供实际符号。 */
-typedef int MaryScriptId;
+typedef int ScriptId;
 
-/* Signed player-stamina adjustment; emitted as a plain integer.
- *
- * 玩家体力的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryStaminaDelta;
-
-/* Signed player-fatigue adjustment; emitted as a plain integer.
- *
- * 玩家疲劳的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryFatigueDelta;
-
-/* Engine icon ID accepted by CreateEventIcon and returned by GetFoodIconId,
- * GetArticleIconId, or GetToolIconId. Keeping one opaque type connects these
- * producers and consumer without inventing names for the renderer's full
- * internal icon table. The FoMT CreateEventIcon wrapper explicitly narrows
- * this operand to 16 bits before dispatching it to the scene object.
- *
- * CreateEventIcon 接受、且可由 GetFoodIconId、GetArticleIconId 或
- * GetToolIconId 返回的引擎图标 ID。统一的不透明类型可连接这些生产者与消费者，
- * 同时避免为渲染器完整内部图标表虚构名称。FoMT 的 CreateEventIcon 包装函数会
- * 在交给场景对象前明确把该操作数收窄为 16 位。 */
-typedef int MaryEventIconId;
-
-/* Target byte used by the name-entry workflow. Native construction preserves
- * its low eight bits for every naming kind and the completed input task carries
- * the same target back to the script workflow. The selected naming kind gives
- * this byte its actual slot domain through the dependent declarations below.
- *
- * 命名流程使用的目标字节。原生构造过程会为每一种命名类型保留其低八位，完成
- * 输入后的任务也会把同一目标值带回脚本流程。所选命名类型通过下方依赖声明赋予
- * 该字节实际的槽位域。
- */
-typedef int MaryNameEntryTargetIndex;
-
-mary_typed_identity(MaryMapSpaceX, X);
-mary_typed_identity(MaryMapSpaceY, Y);
-
-/* Frame duration passed to script timing operations; emitted as a plain integer.
- *
- * 传给脚本计时操作的帧数；输出时保持普通整数。
- */
-typedef int MaryFrameCount;
-
-/* Signed NPC-friendship adjustment; emitted as a plain integer.
- *
- * NPC 友好度的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryNpcFriendshipDelta;
-
-/* Absolute NPC-friendship value; emitted as a plain integer.
- *
- * NPC 友好度的绝对值；输出时保持普通整数。
- */
-typedef int MaryNpcFriendshipValue;
-
-/* Signed romantic-love adjustment; emitted as a plain integer.
- *
- * 爱情度的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryCharacterLoveDelta;
-
-/* Currency amount added or subtracted by a callable; emitted as a plain integer.
- *
- * callable 增加或扣除的金钱数量；输出时保持普通整数。
- */
-typedef int MaryMoneyAmount;
-
-/* Target in-game clock hour; emitted as a plain integer.
- *
- * 游戏内目标时刻的小时；输出时保持普通整数。
- */
-typedef int MaryClockHour;
-
-/* Target in-game clock minute; emitted as a plain integer.
- *
- * 游戏内目标时刻的分钟；输出时保持普通整数。
- */
-typedef int MaryClockMinute;
-
-/* Signed farm-animal affection adjustment; emitted as a plain integer.
- *
- * 农场动物好感度的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryAnimalAffectionDelta;
-
-/* Zero-based floor index inside the selected mine; emitted as a plain integer.
- *
- * 所选矿场中从零开始的楼层索引；输出时保持普通整数。
- */
-typedef int MaryMineFloorIndex;
-
-/* Requested inventory quantity before capacity handling; emitted as a plain integer.
- * The native routines consume this value as an unsigned 32-bit quantity. Use
- * nonnegative values only: a negative Mary-C integer is not rejected and is
- * instead reinterpreted as a very large request. Food and articles consume one
- * free item slot per copy; tools first extend matching stacks up to 99 and then
- * consume free tool slots.
- *
- * 容量处理前请求加入背包的数量；输出时保持普通整数。原生例程把该值作为
- * 32 位无符号数量使用，因此只应传入非负值：Mary-C 负整数不会被拒绝，而会
- * 被重新解释为极大的请求数量。食品与物品每份占一个空物品槽；工具会先把
- * 相同工具堆补到 99，再占用空工具槽。
- */
-typedef int MaryRequestedInventoryCount;
-
-/* Requested tool-stack quantity before the native ToolStack constructor
- * normalizes it. Zero is accepted and becomes one; values above 99 are
- * clamped to 99. This input domain is intentionally distinct from
- * ItemToolStackCount, whose -1 member is a getter-only "not present"
- * result.
- *
- * 原生 ToolStack 构造函数归一化之前请求设置的工具堆数量。输入 0 会变成 1，
- * 大于 99 的值会限制为 99。该输入域有意区别于 ItemToolStackCount；后者
- * 的 -1 成员只表示 getter 返回的“不存在”，并不是合法的请求数量语义。 */
-typedef int MaryItemToolRequestedStackCount;
-
-/* Decimal substitution-field width in the safe native 0-10 caller domain.
- * Native code does not clamp arbitrary values before indexing its local work
- * buffer, so this remains a plain integer rather than pretending that the
- * engine validates a closed enum.
- *
- * 原生安全调用域 0-10 内的十进制替换字段宽度。原生代码不会在索引局部工作
- * 缓冲区前限制任意输入，因此这里仍保留普通整数，不能伪装成引擎会验证的封闭枚举。
- */
-typedef int MaryTextNumberFieldWidth;
-
-/* One GBA five-bit RGB channel intensity; emitted as a plain integer.
- *
- * GBA 五位 RGB 单通道强度；输出时保持普通整数。
- */
-typedef int MaryRgb5Channel;
-
-/* Days since the selected NPC was last spoken to; emitted as a plain integer.
- *
- * 距上次与指定 NPC 交谈经过的天数；输出时保持普通整数。
- */
-typedef int MaryDaysSinceNpcConversation;
-
-/* Fish quantity accumulated by a record or globally; emitted as a plain integer.
- *
- * 单项记录或全局累计的鱼获数量；输出时保持普通整数。
- */
-typedef int MaryFishCount;
-
-/* Player's current money balance; emitted as a plain integer.
- *
- * 玩家当前持有金钱余额；输出时保持普通整数。
- */
-typedef int MaryMoneyBalance;
-
-/* Number of letters in a mailbox or saved collection; emitted as a plain integer.
- *
- * 邮箱或保存集合中的信件数量；输出时保持普通整数。
- */
-typedef int MaryLetterCount;
-
-/* Healthy-pregnancy duration for a farm animal; emitted as a plain integer.
- *
- * 农场动物健康怀孕经过的天数；输出时保持普通整数。
- */
-typedef int MaryAnimalHealthyPregnancyDays;
-
-/* Farm-animal age in days; emitted as a plain integer.
- *
- * 农场动物按天计算的年龄；输出时保持普通整数。
- */
-typedef int MaryAnimalAgeDays;
-
-/* Absolute farm-animal affection value; emitted as a plain integer.
- *
- * 农场动物好感度绝对值；输出时保持普通整数。
- */
-typedef int MaryAnimalAffectionValue;
-
-/* Number of farm animals matching a query; emitted as a plain integer.
- *
- * 符合查询条件的农场动物数量；输出时保持普通整数。
- */
-typedef int MaryAnimalCount;
-
-/* Caught-fish size in whole centimeters; emitted as a plain integer. Vanilla
- * scripts split it into meters and centimeters with division/modulo by 100.
- *
- * 以整厘米表示的捕获鱼尺寸；输出时保持普通整数。原版脚本以除以 100 和对 100
- * 取模的方式拆分为米与厘米。
- */
-typedef int MaryFishSize;
-
-/* Cumulative shipped quantity for one product; emitted as a plain integer.
- *
- * 一种产品的累计出货数量；输出时保持普通整数。
- */
-typedef int MaryProductShippedCount;
-
-/* Number of learned recipes; emitted as a plain integer.
- *
- * 已学会的菜谱数量；输出时保持普通整数。
- */
-typedef int MaryKnownRecipeCount;
+mary_typed_identity(MapSpaceX, X);
+mary_typed_identity(MapSpaceY, Y);
 
 /* Tool experience value for one tool family; emitted as a plain integer.
  *

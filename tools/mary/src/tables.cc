@@ -369,8 +369,10 @@ ScriptTable ScriptTable::from_slots(std::vector<std::optional<std::string>> slot
 
 void ScriptTable::add_constants(ConstScope &scope) const
 {
+    // Original standalone tables use the legacy name for script operands.
+    const char *type = scope.user_types.count("MaryScriptId") ? "MaryScriptId" : "ScriptId";
     for (auto &entry : ids)
-        scope.add_typed_constant("MaryScriptId", entry.first, entry.second);
+        scope.add_typed_constant(type, entry.first, entry.second);
 }
 
 ScriptTable parse_script_table(std::string_view source, const Options &options)
