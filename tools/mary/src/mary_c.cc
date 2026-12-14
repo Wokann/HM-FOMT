@@ -235,7 +235,7 @@ class Parser
             if (tokens.end())
                 tokens.error("unterminated block");
             if (sequence_terminates(result))
-                tokens.error("unreachable statement after return or break");
+                tokens.error("unreachable statement after return, break or goto");
             result.push_back(stmt());
         }
         constants.pop_back();
@@ -416,7 +416,7 @@ class Parser
                     if (tokens.end())
                         tokens.error("unterminated switch");
                     if (sequence_terminates(c.body))
-                        tokens.error("unreachable statement after return or break");
+                        tokens.error("unreachable statement after return, break or goto");
                     c.body.push_back(stmt());
                 }
                 c.fallthrough = (c.kind == SwitchCase::Values || c.kind == SwitchCase::Default) &&
@@ -425,6 +425,14 @@ class Parser
             }
             controls.pop_back();
             constants.pop_back();
+            return result;
+        }
+        if (tokens.eat("goto"))
+        {
+            tokens.require("*");
+            result.kind = Statement::JumpIndirect;
+            result.expression = expression();
+            tokens.require(";");
             return result;
         }
         if (tokens.eat("return"))
@@ -445,13 +453,6 @@ class Parser
             if (std::find(controls.begin(), controls.end(), true) == controls.end())
                 tokens.error("mary_break_switch requires an enclosing switch");
             result.kind = Statement::Break;
-            tokens.require(";");
-            return result;
-        }
-        if (tokens.eat("mary_jump_indirect"))
-        {
-            result.kind = Statement::JumpIndirect;
-            result.expression = parenthesized();
             tokens.require(";");
             return result;
         }

@@ -55,8 +55,8 @@ Mary-C 是主要维护格式。`.mary.c`／`.mary.h` 后缀用于 C 语法高亮
 脚本运行期的 VM 算术不会被擅自常量折叠；脚本中的位运算要求操作数为常量。
 不支持宏字符串化、token 拼接和可变参数宏。
 
-Mary-C 的 `mary_jump_indirect(表达式);` 对应 `JmpIndirect()`（`0x1F`）。虚拟机弹出栈顶值，
-用它作为从 `CODE` 首条指令算起的字节偏移。旧语法写作 `jump indirect 表达式`。
+Mary-C 用 GNU C 风格的 `goto *target;` 或 `goto *(表达式);` 表示 `JmpIndirect()`（`0x1F`）。
+虚拟机从栈顶弹出目标值，按 `CODE` 首条指令起算的字节偏移跳转。旧语法写作 `jump indirect 表达式`。
 修改脚本长度后需自行确认目标仍在指令起点，Mary 不会将计算出的偏移当作标签重定位。
 
 ## 反编译：默认使用通用编号

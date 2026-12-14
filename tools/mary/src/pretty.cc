@@ -314,8 +314,10 @@ class Formatter
                 out << (c && !controls.back() ? "mary_break_switch" : "break") << semicolon << '\n';
                 break;
             case Statement::JumpIndirect:
-                out << (c ? "mary_jump_indirect(" : "jump indirect ") << expression(s.expression)
-                    << (c ? ");" : "") << '\n';
+                if (c)
+                    out << "goto *" << expr(s.expression, map, false, 12) << ";\n";
+                else
+                    out << "jump indirect " << expression(s.expression) << '\n';
                 break;
             case Statement::Exit:
                 out << (c ? "return;" : "exit") << '\n';

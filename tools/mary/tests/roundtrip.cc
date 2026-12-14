@@ -126,11 +126,11 @@ void indirect_jump()
         auto source = "mary_script(1) void Example(void) { " + body + " }";
         return encode_script(parse_mary_c(source, options, calls.scope, nullptr, nullptr).at(0).script);
     };
-    auto fixed = compile("mary_jump_indirect(3);");
+    auto fixed = compile("goto *3;");
     Bytes code{0x23, 3, 0x1F, 0x20};
     require(read_u32(fixed, 20) == code.size() && std::equal(code.begin(), code.end(), fixed.begin() + 24),
             "indirect jump must consume a stack value without an immediate operand");
-    for (auto &bytes : {fixed, compile("mary_jump_indirect(ReadOffset() + 1);")})
+    for (auto &bytes : {fixed, compile("goto *(ReadOffset() + 1);")})
     {
         auto script = decode_script(bytes);
         auto ir = format_ir(script);
@@ -139,12 +139,16 @@ void indirect_jump()
         auto statements = decompile_script(script, calls.scope, "Example");
         auto source = format_mary_c("Example", statements, nullptr, 1);
         auto c = parse_mary_c(source, options, calls.scope, nullptr, nullptr);
-        require(source.find("mary_jump_indirect(") != std::string::npos &&
+        require(source.find(bytes == fixed ? "goto *3;" : "goto *(ReadOffset() + 1);") != std::string::npos &&
                     encode_script(c.at(0).script) == bytes, "indirect jump changed in Mary-C");
         auto legacy = parse_legacy(format_legacy(1, "Example", statements, nullptr), nullptr, calls.scope);
         require(encode_script(legacy.scripts.at(0).script) == bytes, "indirect jump changed in legacy DSL");
     }
-    rejects([&] { compile("mary_jump_indirect();"); }, "accepted a missing target");
+    require(compile("int target; target = 0; goto *target;") ==
+                compile("int target; target = 0; goto *(target);"),
+            "parentheses changed the target variable");
+    rejects([&] { compile("goto *;"); }, "accepted a missing target");
+    rejects([&] { compile("goto target;"); }, "accepted a missing indirection operator");
 }
 
 void preprocessing_and_encoding()
