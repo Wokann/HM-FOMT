@@ -4,10 +4,22 @@
 
 #define INTRO_TITLE_SCREEN_TILE_FILES \
     "graphics/archives/intro_title_screen/title_tiles.8bpp", \
-    "graphics/archives/intro_title_screen/title_frame_tiles.4bpp"
+    "graphics/archives/intro_title_screen/title_frame_tiles.4bpp", \
+    "graphics/archives/intro_title_screen/title_copyright.4bpp"
 #define INTRO_TITLE_SCREEN_PALETTE_FILES \
     "graphics/archives/intro_title_screen/title_logo_palette.gbapal", \
-    "graphics/archives/intro_title_screen/title_frame_palettes.gbapal"
+    "graphics/archives/intro_title_screen/title_frame_palettes.gbapal", \
+    "graphics/archives/intro_title_screen/title_copyright.gbapal"
+
+// The publisher line belongs to the cartridge, independently of the menu language.
+enum {
+#if defined(REGION_JP)
+    TITLE_COPYRIGHT_SPRITES = 6,
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    TITLE_COPYRIGHT_SPRITES = 8,
+#endif
+    TITLE_COPYRIGHT_TILES = INCBIN_SIZE("graphics/archives/intro_title_screen/title_copyright.4bpp") / 32,
+};
 
 const struct IntroTitleScreenArchive
 {
@@ -25,11 +37,11 @@ const struct IntroTitleScreenArchive
 #endif
     u32 sprite_count;
 #if TITLE_HAS_SUBTITLE
-    struct HardwareSpriteOamRecord sprites[38];
+    struct HardwareSpriteOamRecord sprites[32 + TITLE_COPYRIGHT_SPRITES];
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-    struct HardwareSpriteOamRecord sprites[46];
+    struct HardwareSpriteOamRecord sprites[38 + TITLE_COPYRIGHT_SPRITES];
 #elif defined(LANGUAGE_DE)
-    struct HardwareSpriteOamRecord sprites[49];
+    struct HardwareSpriteOamRecord sprites[41 + TITLE_COPYRIGHT_SPRITES];
 #endif
     u32 tile_count;
     u32 tiles[INCBIN_SIZE(INTRO_TITLE_SCREEN_TILE_FILES) / sizeof(u32)];
@@ -101,11 +113,11 @@ const struct IntroTitleScreenArchive
 #endif
         {  0,  0,   0,   0,  0,  0, 0, 0 },
 #if TITLE_HAS_SUBTITLE
-        {  6, 32,  48, 762,  1, 17, 0, 0 },
+        { TITLE_COPYRIGHT_SPRITES, 32, TITLE_COPYRIGHT_TILES, 762, 1, 17, 0, 0 },
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-        {  8, 38,  60, 509,  1, 18, 0, 0 },
+        { TITLE_COPYRIGHT_SPRITES, 38, TITLE_COPYRIGHT_TILES, 509, 1, 18, 0, 0 },
 #elif defined(LANGUAGE_DE)
-        {  8, 41,  60, 511,  1, 18, 0, 0 },
+        { TITLE_COPYRIGHT_SPRITES, 41, TITLE_COPYRIGHT_TILES, 511, 1, 18, 0, 0 },
 #endif
     },
     .sprite_count = ARRAY_COUNT(gIntroTitleScreenArchive.sprites),
@@ -218,26 +230,21 @@ const struct IntroTitleScreenArchive
         { .x = 32, .y = 2, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
 #if TITLE_HAS_SUBTITLE
         { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
+        { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
+        { .x = 41, .y = -6, .tile_index = 20 },
+#elif defined(LANGUAGE_DE)
+        { .y = -6, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
+        { .x = 32, .y = -6, .tile_index = 20 },
+#endif
+#if defined(REGION_JP)
         { .x = -96, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = -64, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
         { .x = -32, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 16 },
         { .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 24 },
         { .x = 32, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 32 },
         { .x = 64, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 40 },
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-        { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-        { .x = 41, .y = -6, .tile_index = 20 },
-        { .x = -120, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
-        { .x = -88, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-        { .x = -56, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 16 },
-        { .x = -24, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 24 },
-        { .x = 8, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 32 },
-        { .x = 40, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 40 },
-        { .x = 72, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 48 },
-        { .x = 104, .size = ST_OAM_SIZE_1, .tile_index = 56 },
-#elif defined(LANGUAGE_DE)
-        { .y = -6, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-        { .x = 32, .y = -6, .tile_index = 20 },
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         { .x = -120, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = -88, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
         { .x = -56, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 16 },

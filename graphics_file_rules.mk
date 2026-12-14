@@ -24,7 +24,8 @@ PROFILE_ASSETS := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/% graphics/others/clock_fo
     graphics/archives/calendar_interface/% graphics/archives/emotion_bubbles/% \
     graphics/archives/minigame_clear_banner/% graphics/archives/minigame_miss_banner/% \
     graphics/archives/minigame_frisbee_interface/% graphics/others/intro_credits_background/%
-gfx_tags = $(if $(filter $(PROFILE_ASSETS),$1),$(LANGUAGE_DIR) $(GFX_PROFILE) us jp,$(GFX_TAGS))
+gfx_tags = $(if $(filter $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%,$1),$(REGION_DIR) us,\
+    $(if $(filter $(PROFILE_ASSETS),$1),$(LANGUAGE_DIR) $(GFX_PROFILE) us jp,$(GFX_TAGS)))
 gfx_tag = $(firstword $(foreach t,$(call gfx_tags,$1),$(if $(filter $(basename $1).$(t)$(suffix $1),$(GFX_SOURCES)),$(t))))
 gfx_path = $(basename $1).$(call gfx_tag,$1).$2
 
@@ -40,7 +41,7 @@ $(GFX_SELECTION): check_graphics
 
 INTRO_INDEXED_ARCHIVE_BINS := $(wildcard $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.*.bin)
 INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
-INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.$(LANGUAGE_DIR).bin
+INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.$(BUILD_VARIANT).bin
 INTRO_INDEXED_ARCHIVE_OUTPUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN).lz
 INTRO_SCENE_SIZE_HEADER := $(BUILD_DIR)/intro_scene_resource_size.hh
 GFX_FLAGS := -DINTRO_TITLE_ARCHIVE='"$(INTRO_INDEXED_ARCHIVE_OUTPUT)"'
@@ -50,7 +51,9 @@ $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ): \
     $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.bmp,8bpp) \
     $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.bmp,4bpp) \
     $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_logo_palette.pal,gbapal) \
-    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_palettes.pal,gbapal)
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_palettes.pal,gbapal) \
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.bmp,4bpp) \
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.pal,gbapal)
 
 $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 	@$(OBJCOPY) -O binary -j .rodata $< $<.bin
@@ -136,7 +139,10 @@ $(filter $(FONT_DIR)/special_single_width_c3% $(FONT_DIR)/special_double_width_8
 $(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD) $(GRAPHICS_RULES)
 	@$(FONT_PAD) $(FONT_TRIM) $< $@ $(FONT_GRID)
 
-# The actor sheets follow OAM poses and layers. Their maps restore archive tile order.
+# The maps restore the sprite order from the display sheets.
+$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%.4bpp: $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%.bmp $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%.map $(GFX_TOOL) $(GRAPHICS_RULES)
+	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
+
 graphics/archives/actors/actor_animation_tiles_%.4bpp: graphics/archives/actors/actor_animation_tiles_%.bmp graphics/archives/actors/actor_animation_tiles_%.map $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ -tile_order $(word 2,$^)
 
@@ -548,17 +554,14 @@ $(INTRO_CREDITS_BG_CHARACTER_TILES).lz: $(INTRO_CREDITS_BG_CHARACTER_TRAILER)
 # The source grid may contain unused cells after the final title tile.
 TITLE_FRAME := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.bmp,4bpp)
 TITLE_LOGO := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.bmp,8bpp)
-TITLE_COLORS := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_palettes.pal,gbapal)
 $(TITLE_LOGO): GFX_TILE_COUNT := $(if $(filter jp,$(GFX_PROFILE)),361,237)
-$(TITLE_COLORS): GFX_PALETTE_COLORS := $(if $(filter jp,$(GFX_PROFILE)),32,48)
 ifeq ($(GFX_PROFILE),jp)
 $(TITLE_FRAME): GFX_METATILE := -mwidth 4 -mheight 2
-$(TITLE_FRAME): GFX_TILE_COUNT := 88
 else ifeq ($(GFX_PROFILE),de)
 $(TITLE_FRAME): GFX_METATILE := -mwidth 4 -mheight 1
-$(TITLE_FRAME): GFX_TILE_COUNT := 97
+$(TITLE_FRAME): GFX_TILE_COUNT := 37
 else
-$(TITLE_FRAME): GFX_TILE_COUNT := 95
+$(TITLE_FRAME): GFX_TILE_COUNT := 35
 endif
 
 $(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) $(GRAPHICS_RULES)

@@ -37,6 +37,11 @@ PAL and MAP files to select overrides. Missing graphics follow the cartridge
 except where tile indices, sprite sizes or background layers require the
 selected display layout. Keep replacement assets compatible with that layout.
 
+The title menu and the copyright strip are separate resources. The cartridge
+selects the strip and its palette. Keep new logo colors in OBJ palette banks
+9 through 15. Banks 0 through 8 are shared with the other title sprites,
+including the copyright strip in bank 1.
+
 ## Source files
 
 Regional text belongs under this directory by its owning data structure:
