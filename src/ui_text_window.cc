@@ -34,10 +34,8 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     enum {
         BackgroundMask = 3,
         ScreenBlockMask = 31,
-        TileIndexMask = 1023,
         PaletteMask = 15,
         ScreenBlockAddressShift = 2,
-        CharacterBlockAddressShift = 7,
         FirstTileShift = 9,
         PaletteShift = 3,
         SharedTileOffset = 20,
@@ -77,26 +75,13 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         config[0] = background_and_screen;
     }
 
-    u32 character_configuration;
-    {
-        u32 character_bits = ((screen >> 3) & BackgroundMask) << CharacterBlockAddressShift;
-        u16 & character_halfword = *reinterpret_cast<u16 *>(config);
-        u32 const configuration = character_halfword;
-        character_configuration = ~(static_cast<u32>(BackgroundMask) << CharacterBlockAddressShift);
-        character_configuration &= configuration;
-        character_configuration |= character_bits;
-        character_halfword = character_configuration;
-    }
+    // Snapshot each packed value before the next overlapping field is written.
+    window->character_block = screen >> 3;
+    u32 const character_configuration = *reinterpret_cast<u16 const *>(config)
+        & ((1u << FirstTileShift) - 1);
 
-    u32 tile_state;
-    {
-        u32 screen_tile = (((screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset)
-            & TileIndexMask) << FirstTileShift;
-        u32 & tile_word = *reinterpret_cast<u32 *>(config);
-        tile_state = tile_word & ~(static_cast<u32>(TileIndexMask) << FirstTileShift);
-        tile_state |= screen_tile;
-        tile_word = tile_state;
-    }
+    window->first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset;
+    u32 tile_state = *reinterpret_cast<u32 const *>(config);
 
     u32 palette_configuration;
     {
@@ -119,7 +104,7 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     new (InPlace, &window->pending_uploads) HardwareLinkedList();
 
     u32 const character_block = (character_configuration << 23) >> 30;
-    // Keep the upload tile index separate from the packed window configuration.
+    // Keep tile extraction in its own scope for Thumb register allocation.
     u32 first_tile;
     do {
         tile_state <<= 13;
