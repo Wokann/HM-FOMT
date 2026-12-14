@@ -1,6 +1,7 @@
 #ifndef FRISBEE_SCOREBOARD_HH
 #define FRISBEE_SCOREBOARD_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -14,9 +15,9 @@
 
 enum {
     FRISBEE_SCOREBOARD_CONTESTANT_COUNT = 30,
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
     FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 13,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     FRISBEE_SCOREBOARD_CONTESTANT_NAME_WIDTH = 14,
 #endif
 };

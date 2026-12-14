@@ -1,0 +1,13 @@
+#ifndef FESTIVAL_CHICKEN_ROUND_LABEL_LAYOUT_H
+#define FESTIVAL_CHICKEN_ROUND_LABEL_LAYOUT_H
+
+enum {
+#if defined(REGION_JP) || defined(REGION_DE)
+    CHICKEN_ROUND_LABEL_Y = 8,
+#elif defined(REGION_US) || defined(REGION_EU)
+    CHICKEN_ROUND_LABEL_Y = 10,
+#endif
+    CHICKEN_ROUND_LABEL_X = 96,
+};
+
+#endif

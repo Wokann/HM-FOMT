@@ -1,18 +1,23 @@
 #ifndef CALENDAR_HH
 #define CALENDAR_HH
 
+#include "config.h"
 #include "constants/calendar.h"
 #include "unknown_types.hh"
 
 struct GameCalendar;
 
-#if defined(REGION_JP)
-extern char const gText_Calendar_SeasonNames[4][3];
-extern char const gText_Calendar_WeekdayNames[7][3];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_Calendar_SeasonNames[4][7];
-extern char const gText_Calendar_WeekdayNames[7][5];
+enum {
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+    CALENDAR_SEASON_NAME_WIDTH = 3,
+    CALENDAR_WEEKDAY_NAME_WIDTH = 3,
+#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    CALENDAR_SEASON_NAME_WIDTH = 7,
+    CALENDAR_WEEKDAY_NAME_WIDTH = 5,
 #endif
+};
+extern char const gText_Calendar_SeasonNames[4][CALENDAR_SEASON_NAME_WIDTH];
+extern char const gText_Calendar_WeekdayNames[7][CALENDAR_WEEKDAY_NAME_WIDTH];
 extern char const gText_Calendar_None[];
 
 // Borrowed ROM label, returned as one word and consumed through its C-string view.

@@ -1,0 +1,13 @@
+#ifndef MINIGAME_FRISBEE_INTERFACE_LAYOUT_H
+#define MINIGAME_FRISBEE_INTERFACE_LAYOUT_H
+
+enum {
+#if defined(REGION_DE)
+    FRISBEE_DISTANCE_X = 158,
+#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+    FRISBEE_DISTANCE_X = 160,
+#endif
+    FRISBEE_DISTANCE_Y = 16,
+};
+
+#endif

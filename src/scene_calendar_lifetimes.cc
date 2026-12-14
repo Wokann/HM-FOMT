@@ -25,17 +25,9 @@ UiTextSubstitution CalendarTextVariables::Lookup(u32 code)
         if (day < 10) {
             number[0] = 0x81;
             number[1] = 0x40;
-#if defined(REGION_JP)
-            FormatFullWidthDecimal(day, number + 2, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            FormatSignedDecimal(day, number + 2, 0);
-#endif
+            FormatMenuDecimal(day, number + 2, 0);
         } else {
-#if defined(REGION_JP)
-            FormatFullWidthDecimal(day, number, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            FormatSignedDecimal(day, number, 0);
-#endif
+            FormatMenuDecimal(day, number, 0);
         }
         return UiTextSubstitution(true, FixedStr<31>(number));
 

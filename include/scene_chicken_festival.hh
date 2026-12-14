@@ -1,6 +1,7 @@
 #ifndef SCENE_CHICKEN_FESTIVAL_HH
 #define SCENE_CHICKEN_FESTIVAL_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "smart_ptr.hh"
 #include "utility/fixed_str.hh"
@@ -250,10 +251,10 @@ extern u16 const gUnk_HarvestSpriteMiniGameChickenFestivalValues[4][6];
 extern u8 const gUnk_HarvestSpriteMiniGameChickenFestivalOffsets[4];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[];
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[];
 #endif
-#if defined(REGION_DE)
+#if defined(REGION_DE) && !defined(UNIFY_REGIONS)
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2[];
 extern char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2[];

@@ -1,3 +1,4 @@
+#include "graphics/archives/minigame_frisbee_interface/layout.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/songs.h"
@@ -2174,11 +2175,7 @@ EC void DrawFrisbeeDistanceInterface(FrisbeeCore * core)
     DrawFrisbeeInterfaceSprite(core, 64, 20, 11);
     if (!core->contest) {
         if (core->visible_distance_flags & 1) {
-#if defined(REGION_DE)
-            DrawFrisbeeInterfaceSprite(core, 158, 16, 26);
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-            DrawFrisbeeInterfaceSprite(core, 160, 16, 26);
-#endif
+            DrawFrisbeeInterfaceSprite(core, FRISBEE_DISTANCE_X, FRISBEE_DISTANCE_Y, 26);
             DrawFrisbeeDistance(core, 192, 16, core->last_distance, true);
             DrawFrisbeeInterfaceSprite(core, 224, 16, 23);
         }

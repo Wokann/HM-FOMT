@@ -26,6 +26,13 @@ char const gText_HorseRace_TicketPurchaseApproval[] =
     "Bitte sehr.\r\n"
     "Viel Glück!{Press}";
 
+#ifdef UNIFY_REGIONS
+char const gText_HorseRace_TicketPurchaseApproval_2[] =
+    "\p"
+    "Bitte sehr.\r\n"
+    "Viel Glück!{Press}";
+#endif
+
 char const gText_HorseRace_ChangeMind[] =
     "\p"
     "Deine Meinung geändert?{Press}";
@@ -121,7 +128,14 @@ u16 const gHorseRaceTicketCharacterCodes[] = {
 };
 
 char const gText_HorseRace_TicketPurchaseTitle[] =
+#ifdef UNIFY_REGIONS
+    "Renngewinnticket ";
+
+char const gText_HorseRace_TicketPurchaseTitleSuffix[] =
+    "";
+#else
     "Renngewinnticket        ";
+#endif
 
 char const gText_HorseRace_TicketPurchaseConfirm[] =
     "    Mitmach.";
@@ -149,6 +163,11 @@ char const gText_HorseRace_TicketControls_LRButtons[] =
 
 char const gText_HorseRace_TicketControls_ChangeQuantityByTen[] =
     "  Ticketanzahl um 10 ändern.";
+
+#ifdef UNIFY_REGIONS
+char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[] =
+    "";
+#endif
 
 char const gText_HorseRace_TicketControls_MoveCursorToConfirm[] =
 #ifdef BUGFIX

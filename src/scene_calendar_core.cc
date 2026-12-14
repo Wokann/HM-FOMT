@@ -1,3 +1,4 @@
+#include "graphics/archives/calendar_interface/layout.h"
 #include "constants/calendar.h"
 #include "constants/songs.h"
 #include <algorithm>
@@ -521,8 +522,8 @@ void CalendarSceneCore::Draw()
     UpdateIndexedResourceHandle(&cursor_sprite.resource);
     group = cursor_sprite.resource.GetGroupData();
     parameters = cursor_sprite.parameters;
-    parameters.x = cursor_column * 34 + 16;
-    parameters.y = cursor_row * 20 + 48;
+    parameters.x = cursor_column * CALENDAR_COLUMN_WIDTH + 16;
+    parameters.y = cursor_row * CALENDAR_ROW_HEIGHT + 48;
     parameters.tile_offset = cursor_tiles.GetTileIndex();
     parameters.palette_offset = cursor_palette.GetIndex();
     parameters.priority = 1;
@@ -537,8 +538,8 @@ void CalendarSceneCore::Draw()
             ResolveIndexedResourceHandle(&marker_sprite.resource, icon.index);
             group = marker_sprite.resource.GetGroupData();
             parameters = marker_sprite.parameters;
-            parameters.x = icon.column * 34 + 10;
-            parameters.y = position.row * 20 + 42;
+            parameters.x = icon.column * CALENDAR_COLUMN_WIDTH + 10;
+            parameters.y = position.row * CALENDAR_ROW_HEIGHT + 42;
             u32 first_tile = marker_tiles.GetTileIndex();
             parameters.tile_offset = marker_tile_offsets[icon.index] + first_tile;
             parameters.palette_offset = marker_palette.GetIndex();
@@ -552,20 +553,16 @@ void CalendarSceneCore::Draw()
     if (display_year > 200)
         display_year = 200;
     DrawNumber(17, 1, display_year, 3, 0);
-    DrawGlyph(65, 2, 10, 0);
-    DrawGlyph(128, 2, season + 11, 0);
-#if defined(REGION_JP)
-    i32 x = 10;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    i32 x = 6;
-#endif
-    for (i32 column = 0; column < 7; x += 34, ++column) {
+    DrawGlyph(65, 2, CALENDAR_YEAR_LABEL, 0);
+    DrawGlyph(128, 2, season + CALENDAR_SPRING_LABEL, 0);
+    i32 x = CALENDAR_WEEKDAY_X;
+    for (i32 column = 0; column < 7; x += CALENDAR_COLUMN_WIDTH, ++column) {
         i32 palette = 0;
         if (column == 0)
             palette = 1;
         else if (column == 6)
             palette = 2;
-        DrawGlyph(x, 21, column + 15, palette);
+        DrawGlyph(x, CALENDAR_WEEKDAY_Y, column + CALENDAR_SUNDAY_LABEL, palette);
     }
     for (i32 row = 0; row < 6; ++row) {
         for (i32 column = 0; column < 7; ++column) {
@@ -575,7 +572,8 @@ void CalendarSceneCore::Draw()
                     palette = 1;
                 else if (column == 6)
                     palette = 2;
-                DrawNumber(2 + column * 34, 42 + row * 20, days[row][column], 2, palette);
+                DrawNumber(CALENDAR_DAY_X + column * CALENDAR_COLUMN_WIDTH,
+                    CALENDAR_DAY_Y + row * CALENDAR_ROW_HEIGHT, days[row][column], 2, palette);
             }
         }
     }
@@ -607,7 +605,7 @@ void CalendarSceneCore::DrawNumber(i32 x, i32 y, i32 value, i32 width, i32 palet
         digit = value / divisor;
         if (digit != 0 || started)
         {
-            DrawGlyph(x, y, digit, palette);
+            DrawGlyph(x, y, CALENDAR_DIGIT_ZERO + digit, palette);
             started = true;
         }
         x += 16;

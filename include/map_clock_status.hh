@@ -18,23 +18,6 @@ struct MapClockStatusHudContent {
     ~MapClockStatusHudContent();
 };
 
-enum {
-#if defined(REGION_DE)
-    MAP_CLOCK_DATE_HOUR_TENS_TILE = 7,
-    MAP_CLOCK_TIME_COLON_TILE = 5,
-    MAP_CLOCK_TIME_MINUTE_TENS_TILE = 6,
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    MAP_CLOCK_DATE_HOUR_TENS_TILE = 6,
-    MAP_CLOCK_TIME_COLON_TILE = 4,
-    MAP_CLOCK_TIME_MINUTE_TENS_TILE = 5,
-#endif
-#if defined(REGION_JP)
-    MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE = 2,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE = 0,
-#endif
-};
-
 
 struct HardwareSpriteBufferState;
 

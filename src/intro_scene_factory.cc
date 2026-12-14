@@ -1,3 +1,4 @@
+#include "config.h"
 #include "intro_scene.hh"
 #include "new_game_name_entry.hh"
 #include "new_game_menu.hh"

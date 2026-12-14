@@ -1,7 +1,8 @@
+#include "graphics/archives/intro_title_screen/layout.h"
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
 #define INTRO_TITLE_SCREEN_TILE_FILES \
     "graphics/archives/intro_title_screen/title_tiles.jp.8bpp", \
     "graphics/archives/intro_title_screen/title_frame_tiles.jp.4bpp"
@@ -27,19 +28,19 @@
 const struct IntroTitleScreenArchive
 {
     u32 selection_count;
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
     struct IndexedResourceArchiveEntry selections[9];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     struct IndexedResourceArchiveEntry selections[8];
 #endif
     u32 group_count;
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
     struct IndexedResourceArchiveGroupDescriptor groups[11];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     struct IndexedResourceArchiveGroupDescriptor groups[10];
 #endif
     u32 sprite_count;
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
     struct HardwareSpriteOamRecord sprites[38];
 #elif defined(REGION_US) || defined(REGION_EU)
     struct HardwareSpriteOamRecord sprites[46];
@@ -52,7 +53,7 @@ const struct IntroTitleScreenArchive
     u32 palettes[INCBIN_SIZE(INTRO_TITLE_SCREEN_PALETTE_FILES) / sizeof(u32)];
     u32 auxiliary_count;
     u32 frame_count;
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
     struct IndexedResourceEntry frames[17];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     struct IndexedResourceEntry frames[16];
@@ -63,7 +64,7 @@ const struct IntroTitleScreenArchive
         // Frame count, first frame index
         { 1,  0 },
         { 1,  1 },
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         { 1,  2 },
         { 4,  3 },
         { 2,  7 },
@@ -83,7 +84,7 @@ const struct IntroTitleScreenArchive
     .group_count = ARRAY_COUNT(gIntroTitleScreenArchive.groups),
     .groups = {
         // OAM count/start, tile count/start, palette count/start, auxiliary count/start
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         { 13,  0, 270,   0, 16,  0, 0, 0 },
         { 10, 13, 452, 270, 16,  0, 0, 0 },
         {  3, 23,  20, 722,  1, 16, 0, 0 },
@@ -101,7 +102,7 @@ const struct IntroTitleScreenArchive
         {  4, 25,  16, 474,  1, 16, 0, 0 },
 #endif
         {  0,  0,   0,   0,  0,  0, 0, 0 },
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         {  3, 23,  20, 742,  1, 16, 0, 0 },
         {  3, 26,  20, 742,  1, 16, 0, 0 },
         {  3, 29,  20, 742,  1, 16, 0, 0 },
@@ -115,7 +116,7 @@ const struct IntroTitleScreenArchive
         {  4, 37,  21, 490,  1, 17, 0, 0 },
 #endif
         {  0,  0,   0,   0,  0,  0, 0, 0 },
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         {  6, 32,  48, 762,  1, 17, 0, 0 },
 #elif defined(REGION_US) || defined(REGION_EU)
         {  8, 38,  60, 509,  1, 18, 0, 0 },
@@ -125,7 +126,7 @@ const struct IntroTitleScreenArchive
     },
     .sprite_count = ARRAY_COUNT(gIntroTitleScreenArchive.sprites),
     .sprites = {
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         { .x = -84, .y = 10, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_3, .color_mode = 1 },
         { .x = -20, .y = 10, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_3, .color_mode = 1, .tile_index = 64 },
         { .x = -84, .y = 42, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .color_mode = 1, .tile_index = 128 },
@@ -209,7 +210,7 @@ const struct IntroTitleScreenArchive
 #endif
         { .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         { .x = 64, .size = ST_OAM_SIZE_1, .tile_index = 16 },
 #elif defined(REGION_US) || defined(REGION_EU)
         { .x = 64, .size = ST_OAM_SIZE_1, .tile_index = 16 },
@@ -220,7 +221,7 @@ const struct IntroTitleScreenArchive
 #endif
         { .y = 1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = 1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         { .x = 64, .y = 1, .size = ST_OAM_SIZE_1, .tile_index = 16 },
 #elif defined(REGION_US) || defined(REGION_EU)
         { .x = 64, .y = 1, .size = ST_OAM_SIZE_1, .tile_index = 16 },
@@ -231,7 +232,7 @@ const struct IntroTitleScreenArchive
 #endif
         { .y = 2, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = 2, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = -96, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = -64, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
@@ -271,7 +272,7 @@ const struct IntroTitleScreenArchive
     .frame_count = ARRAY_COUNT(gIntroTitleScreenArchive.frames),
     .frames = {
         // Resource group, entry parameter
-#if defined(REGION_JP)
+#if TITLE_HAS_SUBTITLE
         {  0,  4 },
         {  1,  4 },
         {  2,  4 },

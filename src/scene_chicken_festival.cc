@@ -1,3 +1,5 @@
+#include "graphics/archives/festival_chicken_round_label/layout.h"
+#include "config.h"
 #include "constants/songs.h"
 #include "obj_palette_collection.hh"
 #include "new.hh"
@@ -639,12 +641,8 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     sprite_96C_handle = new IndexedResourceHandle(archive_788.Get(), 0, 256);
     sprite_96C_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(sprite_96C_handle.Get(), round_index);
-    sprite_96C_parameters->x = 96;
-#if defined(REGION_JP) || defined(REGION_DE)
-    sprite_96C_parameters->y = 8;
-#elif defined(REGION_US) || defined(REGION_EU)
-    sprite_96C_parameters->y = 10;
-#endif
+    sprite_96C_parameters->x = CHICKEN_ROUND_LABEL_X;
+    sprite_96C_parameters->y = CHICKEN_ROUND_LABEL_Y;
     sprite_96C_parameters->tile_offset = label_tile;
     sprite_96C_parameters->palette_offset = 1;
     sprite_96C_parameters->mosaic = 1;
@@ -2218,6 +2216,18 @@ extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
 
 extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core, i32 timer)
 {
+#if defined(REGION_DE) && !defined(UNIFY_REGIONS)
+    char const * const round_one = gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2;
+    char const * const semifinals = gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2;
+    char const * const finals = gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2;
+    char const * const start = gText_HarvestSpriteMiniGame_ChickenFestival_Start_2;
+#elif defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+    char const * const round_one = gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart;
+    char const * const semifinals = gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart;
+    char const * const finals = gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart;
+    char const * const start = gText_HarvestSpriteMiniGame_ChickenFestival_Start;
+#endif
+
     i32 previous_state = core->ui_state->GetState();
     UiStateOwner * window = core->ui_state.Get();
     HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
@@ -2258,7 +2268,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 SetUiWindowPromptChoices(core->ui_state.Get(),
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion,
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes,
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                     gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes,
 #else
                     gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain,
@@ -2272,28 +2282,13 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
                 switch (core->round_index)
                 {
                 case 0:
-                    SetUiWindowText(core->ui_state.Get(),
-#if defined(REGION_DE)
-                        gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2);
-#else
-                        gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart);
-#endif
+                    SetUiWindowText(core->ui_state.Get(), round_one);
                     break;
                 case 1:
-                    SetUiWindowText(core->ui_state.Get(),
-#if defined(REGION_DE)
-                        gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart_2);
-#else
-                        gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart);
-#endif
+                    SetUiWindowText(core->ui_state.Get(), semifinals);
                     break;
                 case 2:
-                    SetUiWindowText(core->ui_state.Get(),
-#if defined(REGION_DE)
-                        gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2);
-#else
-                        gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart);
-#endif
+                    SetUiWindowText(core->ui_state.Get(), finals);
                     break;
                 }
                 core->ui_state->DisableResume();
@@ -2319,12 +2314,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
             core->match_sprite_frame = 1;
             timer = 122;
             core->ui_state->EnableResume();
-            SetUiWindowText(core->ui_state.Get(),
-#if defined(REGION_DE)
-                gText_HarvestSpriteMiniGame_ChickenFestival_Start_2);
-#else
-                gText_HarvestSpriteMiniGame_ChickenFestival_Start);
-#endif
+            SetUiWindowText(core->ui_state.Get(), start);
             core->ui_state->DisableResume();
         }
         if (static_cast<u32>(timer - 122) <= 89)

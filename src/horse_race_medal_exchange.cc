@@ -1,3 +1,4 @@
+#include "decimal_text.hh"
 #include "constants/articles.h"
 #include "constants/food.h"
 #include "constants/portraits.h"
@@ -369,14 +370,19 @@ void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core)
     OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][0] = RGB(0, 31, 0);
     OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][1] = RGB(0, 0, 0);
     OBJ_PLTT_BANKS[core->glyph_palette.GetIndex()][2] = RGB(24, 16, 16);
+#ifdef UNIFY_REGIONS
+    LoadHorseRaceGlyphs(core->glyph_tiles.GetTileIndex());
+#else
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)); ++index)
     {
         u32 character = gHorseRacePrizeExchangeCharacterCodes[index];
         glyph.DrawCharacterExt(0, 0, character, 0, 1);
-        u32 tile = core->glyph_tiles.GetTileIndex() + index * UiSpriteGlyphBuffer::TileCount;
+        u32 tile = core->glyph_tiles.GetTileIndex() + index * UiMenuGlyphCell::TileCount;
         CopyHardwareDma3(glyph.TileData(), OBJ_VRAM_TILES[tile], sizeof(glyph.tiles));
     }
+#endif
+
 }
 
 void InitializeHorseRacePrizeCatalogGraphics(HorseRaceMedalExchangeCore * core)
@@ -425,11 +431,16 @@ void BuildHorseRacePrizeGlyphs(HorseRaceMedalExchangeCore * core)
         scroll_offset -= 32;
         y -= scroll_offset;
         AppendHorseRacePrizeNumber(core, 144, y, 3,
-            gHorseRacePrizeCatalog[core->menu_prize_ids[row]].medal_cost, 4, 10);
+            gHorseRacePrizeCatalog[core->menu_prize_ids[row]].medal_cost, 4, RACE_MEDAL_UNIT);
     }
-    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)) - 13; ++index)
-        AppendHorseRacePrizeGlyph(core, 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8), 4, index + 13, 1);
-    AppendHorseRacePrizeNumber(core, 136, 4, 1, core->medals, 5, 10);
+#ifdef UNIFY_REGIONS
+    for (i32 i = 0; i < RACE_BALANCE_SPRITES; ++i)
+        AppendHorseRacePrizeGlyph(core, RACE_BALANCE_X + 16 * i, 4, RACE_BALANCE_TITLE + i, 1);
+#else
+    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(gHorseRacePrizeExchangeCharacterCodes)) - RACE_BALANCE_TITLE; ++index)
+        AppendHorseRacePrizeGlyph(core, 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8), 4, index + RACE_BALANCE_TITLE, 1);
+#endif
+    AppendHorseRacePrizeNumber(core, RACE_MEDALS_X, 4, 1, core->medals, 5, RACE_MEDAL_UNIT);
 }
 
 void AppendHorseRacePrizeNumber(HorseRaceMedalExchangeCore * core, i32 x, i32 y,
@@ -461,7 +472,7 @@ void AppendHorseRacePrizeNumber(HorseRaceMedalExchangeCore * core, i32 x, i32 y,
             AppendHorseRacePrizeGlyph(core, x, y, digit, priority);
             started = true;
         }
-        x += UiSpriteGlyphBuffer::TileWidth * 8;
+        x += MENU_DIGIT_WIDTH * 8;
         value -= digit * divisor;
         divisor /= 10;
     }
@@ -541,7 +552,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
     attributes.object_mode = 0;
     attributes.mosaic = 1;
     attributes.color_mode = 0;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     attributes.shape = 0;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     attributes.shape = 2;
@@ -549,7 +560,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
     attributes.vertical_flip = 0;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     attributes.size = 1;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     attributes.size = 0;
@@ -563,7 +574,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         attributes.x = core->glyphs[core->glyph_count].x;
         attributes.y = core->glyphs[core->glyph_count].y;
         attributes.tile_index = core->glyph_tiles.GetTileIndex() +
-            core->glyphs[core->glyph_count].glyph_index * UiSpriteGlyphBuffer::TileCount;
+            core->glyphs[core->glyph_count].glyph_index * UiMenuGlyphCell::TileCount;
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
     }
 }

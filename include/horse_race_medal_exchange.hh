@@ -1,6 +1,7 @@
 #ifndef HORSE_RACE_MEDAL_EXCHANGE_HH
 #define HORSE_RACE_MEDAL_EXCHANGE_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "hardware_context.hh"
@@ -48,7 +49,22 @@ extern char const gText_HorseRace_PrizeExchangeTakeYourTime[];
 extern char const gText_HorseRace_PrizeSelectionConfirmation[];
 extern char const gText_HorseRace_PrizeExchangeLeaveConfirmation[];
 extern char const gText_HorseRace_PrizeExchangeInsufficientMedals[];
+// Both counters use the ten digits, three units and the medal balance caption.
+enum {
+    RACE_MEDAL_UNIT = 10,
+    RACE_ODDS_UNIT,
+    RACE_GOLD_UNIT,
+    RACE_BALANCE_TITLE,
+    RACE_BALANCE_X = 8,
+    RACE_MEDALS_X = 136,
+    RACE_BALANCE_SPRITES = (RACE_MEDALS_X - RACE_BALANCE_X) / 16,
+};
+
+#ifdef UNIFY_REGIONS
+void LoadHorseRaceGlyphs(u32 first_tile);
+#else
 extern u16 const gHorseRacePrizeExchangeCharacterCodes[];
+#endif
 // One entry per gHorseRacePrizeCatalog entry. The native path distinguishes
 // Article and Food values itself; the Power Berry slot retains its unused
 // ITEM_ARTICLE_FLOWER_MOON_DROP placeholder because it has a dedicated branch.

@@ -52,17 +52,37 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes[] =
     "Lass hören.";
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart[] =
+#ifdef UNIFY_REGIONS
+    "\p"
+    "1. Runde. Auf die Plätze...{Press}";
+#else
     "1.Runde. Auf die Plätze...{Press}";
+#endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsStart[] =
+#ifdef UNIFY_REGIONS
+    "\p"
+    "Halbfinale. Auf die Plätze.{Press}";
+#else
     "Halbfinale.\r\n"
     "Auf die Plätze...{Press}";
+#endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart[] =
+#ifdef UNIFY_REGIONS
+    "\p"
+    "Finale. Auf die Plätze... {Press}";
+#else
     "Finale. Auf die Plätze...{Press}";
+#endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_Start[] =
+#ifdef UNIFY_REGIONS
+    "\p"
+    "Los!{Press}";
+#else
     "Los! {Press}";
+#endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_Stop[] =
     "Stopp! {Press}";

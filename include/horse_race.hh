@@ -1,6 +1,7 @@
 #ifndef HORSE_RACE_HH
 #define HORSE_RACE_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "hardware_context.hh"
@@ -43,7 +44,7 @@ extern char const gText_HorseRace_ComeAgain[];
 extern char const gText_HorseRace_TakeYourTime[];
 extern char const gText_HorseRace_TicketPurchaseConfirmation[];
 extern char const gText_HorseRace_TicketPurchaseApproval[];
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_HorseRace_TicketPurchaseApproval_2[];
 #endif
 extern char const gText_HorseRace_ChangeMind[];
@@ -65,18 +66,21 @@ extern char const gText_HorseRace_MedalExchangeExplanation[];
 // than a normal NUL-terminated text byte stream.
 extern u16 const gHorseRaceTicketCharacterCodes[];
 extern char const gText_HorseRace_TicketPurchaseTitle[];
+#ifdef UNIFY_REGIONS
+extern char const gText_HorseRace_TicketPurchaseTitleSuffix[];
+#endif
 extern char const gText_HorseRace_TicketPurchaseConfirm[];
 extern char const gText_HorseRace_TicketPurchaseMedalsToWin[];
 extern char const gText_HorseRace_TicketControls_DPadUpDown[];
 extern char const gText_HorseRace_TicketControls_SelectHorse[];
 extern char const gText_HorseRace_TicketControls_DPadLeftRight[];
-#if defined(REGION_DE)
+#if defined(UNIFY_REGIONS) || defined(REGION_DE)
 extern char const gText_HorseRace_TicketControls_DPadLeftRight_2[];
 #endif
 extern char const gText_HorseRace_TicketControls_ChangeQuantity[];
 extern char const gText_HorseRace_TicketControls_LRButtons[];
 extern char const gText_HorseRace_TicketControls_ChangeQuantityByTen[];
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
 extern char const gText_HorseRace_TicketControls_ChangeQuantityByTen_2[];
 #endif
 extern char const gText_HorseRace_TicketControls_MoveCursorToConfirm[];

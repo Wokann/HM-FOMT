@@ -1,3 +1,5 @@
+#include "config.h"
+#include "graphics/archives/intro_title_screen/layout.h"
 #include "hardware_blend_owner.hh"
 #include "new.hh"
 #include "intro_scene.hh"
@@ -93,18 +95,15 @@ IntroSceneCore * ConstructIntroSceneCore(void * object)
     InitializeIntroSceneResourceState(&core->resources[5], actors, 0x730);
     InitializeIntroSceneResourceState(&core->resources[6], actors, 0x730);
     InitializeIntroSceneResourceState(&core->resources[7], actors, ANIMATION_SHADOW_SMALL_ANIMAL);
-    InitializeIntroSceneResourceState(&core->resources[8], intro, 0);
-#if defined(REGION_JP)
-    InitializeIntroSceneResourceState(&core->resources[9], intro, 1);
-    InitializeIntroSceneResourceState(&core->resources[10], intro, 2);
-    InitializeIntroSceneResourceState(&core->resources[11], intro, 5);
-    InitializeIntroSceneResourceState(&core->resources[12], intro, 8);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    InitializeIntroSceneResourceState(&core->resources[9], intro, 0);
-    InitializeIntroSceneResourceState(&core->resources[10], intro, 1);
-    InitializeIntroSceneResourceState(&core->resources[11], intro, 4);
-    InitializeIntroSceneResourceState(&core->resources[12], intro, 7);
+    InitializeIntroSceneResourceState(&core->resources[8], intro, TITLE_LOGO);
+#if TITLE_HAS_SUBTITLE
+    InitializeIntroSceneResourceState(&core->resources[9], intro, TITLE_SUBTITLE);
+#else
+    InitializeIntroSceneResourceState(&core->resources[9], intro, TITLE_LOGO);
 #endif
+    InitializeIntroSceneResourceState(&core->resources[10], intro, TITLE_NEW_GAME);
+    InitializeIntroSceneResourceState(&core->resources[11], intro, TITLE_CONTINUE);
+    InitializeIntroSceneResourceState(&core->resources[12], intro, TITLE_COPYRIGHT);
     InitializeIntroSceneResourceState(&core->resources[13], small, 0);
     InitializeIntroSceneHardwareStateReservation(&core->state_reservation, 0, 0x300);
     new (InPlace, &core->pool_reservation) ObjPalettePoolOwner();
@@ -376,26 +375,18 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             {
                 core->unk_6C6D = 1;
                 core->continuation = 0;
-                core->resources[10].x = 0x500000;
-#if defined(REGION_JP)
-                ResolveIndexedResourceHandle(&core->resources[10].handle, 3);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                ResolveIndexedResourceHandle(&core->resources[10].handle, 2);
-#endif
-                core->resources[13].x = 0x500000;
+                core->resources[10].x = TITLE_SINGLE_ITEM_X * 65536;
+                ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_SELECTED);
+                core->resources[13].x = TITLE_SINGLE_ITEM_X * 65536;
             }
             else
             {
                 core->unk_6C6D = 2;
                 core->continuation = 1;
-                core->resources[10].x = 0x180000;
-                core->resources[11].x = 0x880000;
-#if defined(REGION_JP)
-                ResolveIndexedResourceHandle(&core->resources[11].handle, 6);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                ResolveIndexedResourceHandle(&core->resources[11].handle, 5);
-#endif
-                core->resources[13].x = 0x880000;
+                core->resources[10].x = TITLE_NEW_GAME_X * 65536;
+                core->resources[11].x = TITLE_CONTINUE_X * 65536;
+                ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE_SELECTED);
+                core->resources[13].x = TITLE_CONTINUE_X * 65536;
             }
             core->startup_hold_frames = 0x924;
             core->startup_phase = 13;
@@ -414,25 +405,15 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                     core->continuation ^= 1;
                     if (core->continuation == 0)
                     {
-#if defined(REGION_JP)
-                        ResolveIndexedResourceHandle(&core->resources[10].handle, 3);
-                        ResolveIndexedResourceHandle(&core->resources[11].handle, 5);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        ResolveIndexedResourceHandle(&core->resources[10].handle, 2);
-                        ResolveIndexedResourceHandle(&core->resources[11].handle, 4);
-#endif
-                        core->resources[13].x = 0x180000;
+                        ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_SELECTED);
+                        ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE);
+                        core->resources[13].x = TITLE_NEW_GAME_X * 65536;
                     }
                     else
                     {
-#if defined(REGION_JP)
-                        ResolveIndexedResourceHandle(&core->resources[10].handle, 2);
-                        ResolveIndexedResourceHandle(&core->resources[11].handle, 6);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        ResolveIndexedResourceHandle(&core->resources[10].handle, 1);
-                        ResolveIndexedResourceHandle(&core->resources[11].handle, 5);
-#endif
-                        core->resources[13].x = 0x880000;
+                        ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME);
+                        ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE_SELECTED);
+                        core->resources[13].x = TITLE_CONTINUE_X * 65536;
                     }
                     core->startup_hold_frames = 0x708;
                     core->music_players[1].Start(AUDIO_SFX_MENU_CURSOR);
@@ -447,19 +428,11 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             {
                 if (core->continuation == 0)
                 {
-#if defined(REGION_JP)
-                    ResolveIndexedResourceHandle(&core->resources[10].handle, 4);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    ResolveIndexedResourceHandle(&core->resources[10].handle, 3);
-#endif
+                    ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_PRESSED);
                 }
                 else
                 {
-#if defined(REGION_JP)
-                    ResolveIndexedResourceHandle(&core->resources[11].handle, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    ResolveIndexedResourceHandle(&core->resources[11].handle, 6);
-#endif
+                    ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE_PRESSED);
                 }
                 core->startup_hold_frames = 60;
                 core->music_players[1].Start(AUDIO_SFX_MENU_CONFIRM);
@@ -681,18 +654,16 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     CopyHardwareDma3(group.palettes.GetData() + 9, OBJ_PLTT_BANKS[9], 7 * PLTT_SIZE_4BPP);
     CopyHardwareDma3(group.tiles.GetData(), OBJ_VRAM_TILES[0], group.tiles.GetByteCount());
     core->resource9_tile_index = group.tiles.GetByteCount() / TILE_SIZE_4BPP;
-    core->resources[8].x = 120 * 65536;
-#if defined(REGION_JP)
-    core->resources[8].y = -56 * 65536;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    core->resources[8].y = -96 * 65536;
-#endif
+    core->resources[8].x = TITLE_CENTER_X * 65536;
+    core->resources[8].y = TITLE_LOGO_START_Y * 65536;
+#if TITLE_HAS_SUBTITLE || !defined(UNIFY_REGIONS)
     group = core->resources[9].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[core->resource9_tile_index],
         group.tiles.GetByteCount());
-    core->resources[9].x = 120 * 65536;
-    core->resources[9].y = 88 * 65536;
+    core->resources[9].x = TITLE_CENTER_X * 65536;
+    core->resources[9].y = TITLE_SUBTITLE_Y * 65536;
+#endif
 
     ResolveIndexedResourceHandle(&core->resources[0].handle, 0x160);
     group = core->resources[0].handle.GetGroupData();
@@ -760,11 +731,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CE0)],
         group.tiles.GetByteCount());
 
-#if defined(REGION_JP)
-    ResolveIndexedResourceHandle(&core->resources[10].handle, 2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ResolveIndexedResourceHandle(&core->resources[10].handle, 1);
-#endif
+    ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME);
     group = core->resources[10].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
         OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6D00)],
@@ -772,17 +739,13 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CF0)],
         group.tiles.GetByteCount());
-    core->resources[10].y = 112 * 65536;
-#if defined(REGION_JP)
-    ResolveIndexedResourceHandle(&core->resources[11].handle, 5);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    ResolveIndexedResourceHandle(&core->resources[11].handle, 4);
-#endif
+    core->resources[10].y = TITLE_MENU_Y * 65536;
+    ResolveIndexedResourceHandle(&core->resources[11].handle, TITLE_CONTINUE);
     group = core->resources[11].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CF8)],
         group.tiles.GetByteCount());
-    core->resources[11].y = 112 * 65536;
+    core->resources[11].y = TITLE_MENU_Y * 65536;
 
     group = core->resources[12].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
@@ -791,8 +754,8 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6D08)],
         group.tiles.GetByteCount());
-    core->resources[12].x = 120 * 65536;
-    core->resources[12].y = 144 * 65536;
+    core->resources[12].x = TITLE_CENTER_X * 65536;
+    core->resources[12].y = TITLE_COPYRIGHT_Y * 65536;
 
     group = core->small_archive.GetGroupData(0);
     CopyHardwareDma3(group.palettes.GetData(),
@@ -801,7 +764,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6D18)],
         group.tiles.GetByteCount());
-    core->resources[13].y = 120 * 65536;
+    core->resources[13].y = TITLE_CURSOR_Y * 65536;
 
     // These dead updates preserve the old compiler's allocation of the tilemap loop.
     ++remaining, ++remaining, ++remaining, ++remaining;
@@ -893,6 +856,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         sprites[1].words.affine_coefficient = matrix.pb;
         sprites[2].words.affine_coefficient = matrix.pc;
         sprites[3].words.affine_coefficient = matrix.pd;
+#if TITLE_HAS_SUBTITLE || !defined(UNIFY_REGIONS)
         group = core->resources[9].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[9]);
         parameters.y = GetIntroScenePixelY(core->resources[9]);
@@ -905,7 +869,8 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         else
             parameters.affine_mode = 1;
         parameters.mosaic = 1;
-#if defined(REGION_JP)
+#endif
+#if TITLE_HAS_SUBTITLE
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 #endif

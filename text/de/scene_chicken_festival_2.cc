@@ -10,6 +10,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[] =
 char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[] =
     "Nochmal bitte.";
 
+#ifndef UNIFY_REGIONS
 char const gText_HarvestSpriteMiniGame_ChickenFestival_RoundOneStart_2[] =
     "\p"
     "1. Runde. Auf die Plätze...{Press}";
@@ -25,6 +26,7 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_FinalsStart_2[] =
 char const gText_HarvestSpriteMiniGame_ChickenFestival_Start_2[] =
     "\p"
     "Los!{Press}";
+#endif
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_Introduction[] =
     "\p"

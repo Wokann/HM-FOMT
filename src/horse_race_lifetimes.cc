@@ -9,11 +9,7 @@ UiTextSubstitution HorseRaceTextVariables::Lookup(u32 code)
     switch (code) {
     case 0xFA:
         char text[8];
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(round_number, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(round_number, text, 0);
-#endif
+        FormatMenuDecimal(round_number, text, 0);
         return UiTextSubstitution(true, FixedStr<31>(text));
 
     case 0xFC:

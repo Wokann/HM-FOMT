@@ -123,7 +123,14 @@ u16 const gHorseRaceTicketCharacterCodes[] = {
 };
 
 char const gText_HorseRace_TicketPurchaseTitle[] =
+#ifdef UNIFY_REGIONS
+    "第";
+
+char const gText_HorseRace_TicketPurchaseTitleSuffix[] =
+    "レース　勝ち馬投票券";
+#else
     "第　レース　勝ち馬投票券";
+#endif
 
 char const gText_HorseRace_TicketPurchaseConfirm[] =
     "　　決定";
@@ -139,6 +146,11 @@ char const gText_HorseRace_TicketControls_SelectHorse[] =
 
 char const gText_HorseRace_TicketControls_DPadLeftRight[] =
     " 十字ボタン左右";
+
+#ifdef UNIFY_REGIONS
+char const gText_HorseRace_TicketControls_DPadLeftRight_2[] =
+    "";
+#endif
 
 char const gText_HorseRace_TicketControls_ChangeQuantity[] =
     " 　…チケットの数を変える";

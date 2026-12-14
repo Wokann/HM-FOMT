@@ -34,6 +34,8 @@ char const gText_HorseRace_PrizeExchangeInsufficientMedals[] =
     "Hierfür hast du nicht \r\n"
     "genug Medaillen. {Press}";
 
+#ifndef UNIFY_REGIONS
 u16 const gHorseRacePrizeExchangeCharacterCodes[] = {
     "0123456789 xGD. Medillen",
 };
+#endif

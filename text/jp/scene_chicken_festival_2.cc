@@ -7,6 +7,11 @@ char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[] =
 char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandYes[] =
     "分かった";
 
+#ifdef UNIFY_REGIONS
+char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandAgain[] =
+    "もう１度聞く";
+#endif
+
 char const gText_HarvestSpriteMiniGame_ChickenFestival_Introduction[] =
     "\p"
     "じゃあ、今から鶏祭りの試合説\r\n"

@@ -1,3 +1,5 @@
+#include "config.h"
+#include "graphics/others/clock_font/layout.h"
 #include <new>
 #include "prelude.h"
 #include "gbaio.h"
@@ -27,25 +29,25 @@ inline MapClockStatusHudData::MapClockStatusHudData()
       weather_tiles_dirty(1), tool_icon_visible(0), tool_icon_tiles(2),
       tool_icon_dirty(1), tool_button_tiles(2), tool_button_tiles_dirty(1)
 {
-#if defined(REGION_DE)
-    u8 const * middle_glyph = GetMapClockStatusGlyph(29);
+#if CLOCK_HOUR_LABEL_WIDTH == 3
+    u8 const * middle_glyph = GetMapClockStatusGlyph(CLOCK_HOUR_LABEL + 1);
     u32 (&first_label_tile)[8] = date_tiles.tiles[4];
     date_tiles.SetTile(5, middle_glyph);
-    date_tiles.SetTile(first_label_tile, GetMapClockStatusGlyph(28));
-    date_tiles.SetTile(6, GetMapClockStatusGlyph(30));
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    date_tiles.SetTile(5, GetMapClockStatusGlyph(29));
+    date_tiles.SetTile(first_label_tile, GetMapClockStatusGlyph(CLOCK_HOUR_LABEL));
+    date_tiles.SetTile(6, GetMapClockStatusGlyph(CLOCK_HOUR_LABEL + 2));
+#else
+    date_tiles.SetTile(5, GetMapClockStatusGlyph(CLOCK_HOUR_LABEL + 1));
 #endif
-#if defined(REGION_JP)
-    time_tiles.SetTile(0, GetMapClockStatusGlyph(21));
-    time_tiles.SetTile(1, GetMapClockStatusGlyph(19));
+#if CLOCK_WEEKDAY_WIDTH == 1
+    time_tiles.SetTile(0, GetMapClockStatusGlyph(CLOCK_WEEKDAYS));
+    time_tiles.SetTile(1, GetMapClockStatusGlyph(CLOCK_WEEKDAY_LEFT));
     // Slot 2 belongs to the weekday setter; this fixed glyph occupies slot 3.
-    time_tiles.SetTile(3, GetMapClockStatusGlyph(20));
+    time_tiles.SetTile(3, GetMapClockStatusGlyph(CLOCK_WEEKDAY_RIGHT));
 #endif
     u8 blank[TILE_SIZE_4BPP];
     memset(blank, 0, sizeof(blank));
     time_tiles.SetTile(7, blank);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if CLOCK_WEEKDAY_WIDTH == 3
     time_tiles.SetTile(3, blank);
 #endif
 }
@@ -174,10 +176,10 @@ static inline void WriteCalendarSeason(MapClockStatusHudData * state, int season
     u32 tiles[2];
     switch (season) {
     default:
-    case SEASON_SPRING: tiles[0] = 11; tiles[1] = 12; break;
-    case SEASON_SUMMER: tiles[0] = 13; tiles[1] = 14; break;
-    case SEASON_FALL:   tiles[0] = 15; tiles[1] = 16; break;
-    case SEASON_WINTER: tiles[0] = 17; tiles[1] = 18; break;
+    case SEASON_SPRING: tiles[0] = CLOCK_SPRING; tiles[1] = CLOCK_SPRING + 1; break;
+    case SEASON_SUMMER: tiles[0] = CLOCK_SUMMER; tiles[1] = CLOCK_SUMMER + 1; break;
+    case SEASON_FALL:   tiles[0] = CLOCK_FALL; tiles[1] = CLOCK_FALL + 1; break;
+    case SEASON_WINTER: tiles[0] = CLOCK_WINTER; tiles[1] = CLOCK_WINTER + 1; break;
     }
     memcpy(state->date_tiles.tiles[0], GetMapClockStatusGlyph(tiles[0]), TILE_SIZE_4BPP);
     state->date_tiles.dirty = 1;
@@ -187,7 +189,7 @@ static inline void WriteCalendarSeason(MapClockStatusHudData * state, int season
 static inline void WriteCalendarTens(MapClockStatusHudData * state, u32 index, i32 tens)
 {
     if (tens > 0) {
-        state->date_tiles.SetTile(index, GetMapClockStatusGlyph(tens));
+        state->date_tiles.SetTile(index, GetMapClockStatusGlyph(CLOCK_DIGITS + tens));
     } else {
         u8 blank[TILE_SIZE_4BPP];
         memset(blank, 0, sizeof(blank));
@@ -197,8 +199,14 @@ static inline void WriteCalendarTens(MapClockStatusHudData * state, u32 index, i
 
 static inline void WriteCalendarWeekday(MapClockStatusHudData * state, u32 weekday)
 {
-#if defined(REGION_JP)
-    state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE, GetMapClockStatusGlyph(weekday + 21));
+#if defined(UNIFY_REGIONS)
+    if (weekday > DAY_OF_WEEK_SATURDAY)
+        weekday = DAY_OF_WEEK_SUNDAY;
+    u32 const first = CLOCK_WEEKDAYS + weekday * CLOCK_WEEKDAY_WIDTH;
+    for (u32 i = 0; i < CLOCK_WEEKDAY_WIDTH; ++i)
+        state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE + i, GetMapClockStatusGlyph(first + i));
+#elif defined(REGION_JP)
+    state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE, GetMapClockStatusGlyph(weekday + CLOCK_WEEKDAYS));
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     u32 tiles[3];
     switch (weekday) {
@@ -222,9 +230,9 @@ static inline void WriteCalendarWeekday(MapClockStatusHudData * state, u32 weekd
 static inline void WriteCalendarHour(MapClockStatusHudData * state, u32 hour)
 {
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    u32 meridiem = 30;
+    u32 meridiem = CLOCK_HOUR_LABEL + 2;
     if (hour <= 11)
-        meridiem = 28;
+        meridiem = CLOCK_HOUR_LABEL;
     state->date_tiles.SetTile(4, GetMapClockStatusGlyph(meridiem));
 #if defined(REGION_JP)
     u32 display_hour = hour;
@@ -244,12 +252,12 @@ static inline void WriteCalendarHour(MapClockStatusHudData * state, u32 hour)
     i32 tens = display_hour / 10;
     u32 ones = display_hour % 10;
     WriteCalendarTens(state, MAP_CLOCK_DATE_HOUR_TENS_TILE, tens);
-    u8 const * ones_tile = GetMapClockStatusGlyph(ones);
-#if defined(REGION_DE)
+    u8 const * ones_tile = GetMapClockStatusGlyph(CLOCK_DIGITS + ones);
+#if CLOCK_HOUR_LABEL_WIDTH == 3
     // The 24-hour layout puts the hour units in the time buffer.
     state->time_tiles.SetTile(4, ones_tile);
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    state->date_tiles.SetTile(7, ones_tile);
+#else
+    state->date_tiles.SetTile(MAP_CLOCK_DATE_HOUR_TENS_TILE + 1, ones_tile);
 #endif
 }
 
@@ -269,7 +277,7 @@ extern "C" void UpdateMapClockStatusHudCalendar(MapClockStatusHudContent const *
     i32 tens = day / 10;
     u32 ones = day % 10;
     WriteCalendarTens(state, 2, tens);
-    state->date_tiles.SetTile(3, GetMapClockStatusGlyph(ones));
+    state->date_tiles.SetTile(3, GetMapClockStatusGlyph(CLOCK_DIGITS + ones));
     WriteCalendarWeekday(state, weekday);
 
     u32 const hour = calendar.time.clock_hour;
@@ -278,18 +286,18 @@ extern "C" void UpdateMapClockStatusHudCalendar(MapClockStatusHudContent const *
     u32 minute_digits = (calendar.time.clock_minute / 10) * 10;
     u32 minute_tens = minute_digits / 10;
     u32 minute_ones = minute_digits % 10;
-    u8 const * tens_pixels = GetMapClockStatusGlyph(minute_tens);
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+    u8 const * tens_pixels = GetMapClockStatusGlyph(CLOCK_DIGITS + minute_tens);
+#if CLOCK_HOUR_LABEL_WIDTH == 2
     // The 12-hour layouts take the colon tile address before writing the minutes.
     u32 (&colon)[8] = state->time_tiles.tiles[MAP_CLOCK_TIME_COLON_TILE];
-#elif defined(REGION_DE)
+#else
     u32 const colon = MAP_CLOCK_TIME_COLON_TILE;
 #endif
     state->time_tiles.SetTile(MAP_CLOCK_TIME_MINUTE_TENS_TILE, tens_pixels);
-    state->time_tiles.SetTile(MAP_CLOCK_TIME_MINUTE_TENS_TILE + 1, GetMapClockStatusGlyph(minute_ones));
+    state->time_tiles.SetTile(MAP_CLOCK_TIME_MINUTE_TENS_TILE + 1, GetMapClockStatusGlyph(CLOCK_DIGITS + minute_ones));
 
     if (show_colon) {
-        state->time_tiles.SetTile(colon, GetMapClockStatusGlyph(10));
+        state->time_tiles.SetTile(colon, GetMapClockStatusGlyph(CLOCK_COLON));
     } else {
         u8 blank[TILE_SIZE_4BPP];
         memset(blank, 0, sizeof(blank));
@@ -309,7 +317,7 @@ void SetMapClockStatusHudDayAndWeekday(MapClockStatusHudContent const * hud,
     i32 tens = day / 10;
     u32 ones = day % 10;
     WriteCalendarTens(state, 2, tens);
-    u8 const * ones_tile = GetMapClockStatusGlyph(ones);
+    u8 const * ones_tile = GetMapClockStatusGlyph(CLOCK_DIGITS + ones);
     memcpy(state->date_tiles.tiles[3], ones_tile, TILE_SIZE_4BPP);
     state->date_tiles.dirty = 1;
     WriteCalendarWeekday(state, weekday);
@@ -324,7 +332,7 @@ void SetMapClockStatusHudColonVisible(MapClockStatusHudContent const * hud, u8 v
 {
     MapClockStatusHudData * state = hud->state;
     if (visible != 0) {
-        u8 const * colon = GetMapClockStatusGlyph(10);
+        u8 const * colon = GetMapClockStatusGlyph(CLOCK_COLON);
         memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_COLON_TILE], colon, TILE_SIZE_4BPP);
         state->time_tiles.dirty = 1;
     } else {
@@ -341,10 +349,10 @@ void SetMapClockStatusHudMinuteDigits(MapClockStatusHudContent const * hud, u32 
     MapClockStatusHudData * state = hud->state;
     u32 tens = value / 10;
     u32 ones = value % 10;
-    u8 const * tens_tile = GetMapClockStatusGlyph(tens);
+    u8 const * tens_tile = GetMapClockStatusGlyph(CLOCK_DIGITS + tens);
     memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_MINUTE_TENS_TILE], tens_tile, TILE_SIZE_4BPP);
     state->time_tiles.dirty = 1;
-    u8 const * ones_tile = GetMapClockStatusGlyph(ones);
+    u8 const * ones_tile = GetMapClockStatusGlyph(CLOCK_DIGITS + ones);
     memcpy(state->time_tiles.tiles[MAP_CLOCK_TIME_MINUTE_TENS_TILE + 1], ones_tile, TILE_SIZE_4BPP);
     state->time_tiles.dirty = 1;
 }
