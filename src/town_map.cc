@@ -494,7 +494,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     // The legacy Thumb compiler lays out the provider, entry and rate in order.
     new (InPlace, &core->cursor) IndexedResourceHandle(
         cursor_archive + TOWN_MAP_BYTE_DEPENDENCY(core),
-        TOWN_MAP_HALFWORD_DEPENDENCY(cursor_archive), TOWN_MAP_BYTE_DEPENDENCY(cursor_archive) + 256);
+        TOWN_MAP_HALFWORD_DEPENDENCY(cursor_archive), 256);
 
     core->cursor_x = 0;
     core->cursor_y = 0;
@@ -554,7 +554,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         ++cursor;
     }
     {
-        u16 const * ids = gTownMapResourceIds + TOWN_MAP_BYTE_DEPENDENCY(cursor_count);
+        u16 const * ids = gTownMapResourceIds;
         memcpy(state.cursor.marker_ids + TOWN_MAP_HALFWORD_DEPENDENCY(cursor_count), ids, sizeof(state.cursor.marker_ids));
     }
 
@@ -584,9 +584,8 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
             u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry);
             new (InPlace, state.marker_group + output) IndexedResourceGroupResult(
                 marker_archive->IndexedResourceArchive::GetGroupData(group_id));
-            u32 group_offset = TOWN_MAP_BYTE_DEPENDENCY(entry);
-            LoadResourceSprite(&core->renderer + TOWN_MAP_HALFWORD_DEPENDENCY(group_offset),
-                reinterpret_cast<IndexedResourceGroupResult *>(state.marker_group + group_offset));
+            LoadResourceSprite(&core->renderer,
+                reinterpret_cast<IndexedResourceGroupResult *>(state.marker_group));
             ++entry;
         }
     } while (marker <= ARRAY_COUNT(state.cursor.marker_ids) - 1);
@@ -623,7 +622,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
                 ActorLocation(dog->GetLocation());
         }
         AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(save + 1),
-            reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_BYTE_DEPENDENCY(save)),
+            reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state)),
             TOWN_MAP_MARKER_DOG);
     }
 
@@ -636,7 +635,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
                     Location(basket->GetLocation());
             }
             AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(held + 1),
-                reinterpret_cast<Location *>(TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_BYTE_DEPENDENCY(held)),
+                reinterpret_cast<Location *>(TOWN_MAP_LOCATION_SLOT(state)),
                 TOWN_MAP_MARKER_SHIPPING_BASKET);
         }
     }
