@@ -321,7 +321,7 @@ JP 一处此前保留为字节的 BL 也已符号化，每版五处原生调用�
 析构入口改用真实 C++ ABI 名称，四版相关八处引用均有符号重定位。
 
 虚表项内容、所有文本及资源的物理范围和字节保持原样。延后落地声音
-和供奉脚本分别使用已有音效常量及各语言 Mary 脚本清单的枚举名称。
+和供奉脚本分别使用已有音效常量及各语言 FoMTScript 脚本清单的枚举名称。
 后续 48 字节暂停查询已是独立 C++，未重复计入本批。四版完整构建、
 零售字节/SHA-1、符号、输入范围和重定位校验通过。
 
@@ -366,7 +366,7 @@ JP 一处此前保留为字节的 BL 也已符号化，每版五处原生调用�
 状态布局使用实际资源、调色板索引列表及实例结构；世界中的拥有者指针
 使用明确类型。全部调用直接关联实际入口，JP 六处原始 BL 新增真实重定位。
 
-没有文本、只读数组、指针表、资源、字库或 Mary 脚本修改。四版正常
+没有文本、只读数组、指针表、资源、字库或 FoMTScript 脚本修改。四版正常
 WSL -j4 compare、全 ROM 字节/零售 SHA-1、旧全局地址、输入范围
 以及有效重定位通过。既有数据顺序和原始地址均保持；代码边界及保留
 的原生初始化入口见代码 ROM 布局最新记录。
@@ -378,7 +378,7 @@ WSL -j4 compare、全 ROM 字节/零售 SHA-1、旧全局地址、输入范围
 使用同名真实入口，并自动引用本对象中的实现，未改变表内容或地址。
 
 新增代码没有文本、资源或只读布局变更。所有区域文本、指南、工作人员、
-Mary 脚本、字库、图形及其他只读结构保持原字节与位置。四版标准
+FoMTScript 脚本、字库、图形及其他只读结构保持原字节与位置。四版标准
 WSL -j4 compare、全 ROM 字节/零售 SHA-1、全部有效重定位与
 全局地址通过。代码范围及汇编前后段边界见代码 ROM 布局的最新记录。
 
@@ -392,7 +392,7 @@ WSL -j4 compare、全 ROM 字节/零售 SHA-1、全部有效重定位与
 源码没有新加 SECTION，LDS 选择编译器的单一类记录输入；旧
 `.rodata.vtable_830c/.rodata.vtable_831c` 退出本类链接。既有未使用
 标准库字符串保持弃置，没有把它们加入 ROM。其他表、所有语言文本、
-指南、工作人员、Mary 脚本、字库和图形资源的字节、地址及 include
+指南、工作人员、FoMTScript 脚本、字库和图形资源的字节、地址及 include
 顺序保持。四版 -j4 compare、全 ROM 字节/零售 SHA-1，以及全部
 有效重定位验证通过。新增代码仅为每版 68 字节构造器；原生析构和
 树构造的保留边界已在代码布局记录中说明。
@@ -409,14 +409,14 @@ WSL -j4 compare、全 ROM 字节/零售 SHA-1、全部有效重定位与
 其相应方法引用同步改名。构造器汇编及类型整理均不计作新增 C++。
 
 四版正常 WSL -j4 compare、全 ROM 字节、零售 SHA-1、旧标签地址、
-链接范围和有效重定位均通过。原文本、指南、工作人员、Mary 脚本、字库
+链接范围和有效重定位均通过。原文本、指南、工作人员、FoMTScript 脚本、字库
 及其他图形资源未改动；已有文本主题及 include 的物理顺序均保持。
 
 ## 手持动物依赖接口：只读布局保持（2026-10-31）
 
 本批仅整理 `src/held_item.cc`／`include/held_item.hh` 中已经存在的
 C++ 接口，并将 JP 58 处原始字节调用转换为实际 BL 符号重定位。
-四版原文本、动物汇总控制字符串、指南、工作人员及 Mary 脚本的内容和
+四版原文本、动物汇总控制字符串、指南、工作人员及 FoMTScript 脚本的内容和
 标签地址均不变；没有增加文本文件、拆分文本岛、自定义 section 或
 LDS 地址锚点。手持对象大小 8 与载荷偏移 +2 通过编译期检查保留。
 
@@ -430,7 +430,7 @@ BL 表示转换不计入新增高级语言进度。动物死亡处理的未匹�
 本批将 Mary 0x128 的原生入口还原为共用
 `src/world_creation.cc`／`include/world_creation.hh`，函数本体 222 字节，
 自然对齐 2 字节；只替换原 `.text` 输入。新对象没有 `.rodata` 或文本数组。
-四版文本、指南、工作人员、Mary 脚本、菜单／闪色强度表及其他只读数据
+四版文本、指南、工作人员、FoMTScript 脚本、菜单／闪色强度表及其他只读数据
 的字节和全部原全局标签地址保持原位；没有新建文本文件或拆分文本岛。
 
 原 GameScene 分配段逐项保持，新增内联备用定义经链接输入确认均被丢弃。
@@ -508,7 +508,7 @@ section 或额外定义。编译器空段不作为实际文本对象计数。
 Horse/Cow/Sheep/Chicken/Child/Player 提示仍直接关联六种实际命名分支。
 提示与两张类表每区 11 处实际调用／初始化指针均已核对为符号重定位。
 四份 LDS 各自只链接一次普通 `src/name_entry.o(.rodata)`，保持原物理排序
-和边界；图书指南、Mary 脚本正文、字库、图像及音频资源未改动。
+和边界；图书指南、FoMTScript 脚本正文、字库、图像及音频资源未改动。
 
 四版标准 WSL -j4 完整 ROM、SHA-1、旧全局地址、有效重定位和保留输入
 范围验证通过。JP VM 命名调用额外补齐一处重定位，其余三版不增加替代入口。
@@ -527,7 +527,7 @@ Horse/Cow/Sheep/Chicken/Child/Player 提示仍直接关联六种实际命名分�
 | DE | `0x08013F18–0x08013FA8` | `0x0803B610–0x0803B62C` | `0x080DFFF8–0x080E086C` | `0x080F1E96` |
 
 两项 `gFarmingTutorialScriptIds[2]` 保留在原 Common UI 物理位置，
-由 `include/common_ui.hh` 声明。通过四种语言各自的 `fomt_scripts.mary.h`
+由 `include/common_ui.hh` 声明。通过四种语言各自的 `fomt_scripts.h`
 C/C++ 枚举，分别引用种植教程与动物分类菜单；原有尾部零以相邻对象对齐保留。
 未移动或拆分 `data/text/<语言>/common_ui_1.cc` 至 `common_ui_5.cc`，
 Common UI 所有文本、菜单标签指针及数组的字节、符号地址、排列均保持一致。
@@ -999,7 +999,7 @@ ROM、SHA-1、全部既有输入范围及重定位均通过对照，物理文本
 分别保持在 `0x080E6D58`、`0x080E7928`、`0x080E7974`、`0x080E788C`，均紧邻
 此前已恢复的场景壳类表，旧标签直接撤除，不添加别名或偏移。
 
-本批未修改文本、指南、工作人员名单、Mary 脚本、charmap、字体或图形维护源；
+本批未修改文本、指南、工作人员名单、FoMTScript 脚本、charmap、字体或图形维护源；
 文本与只读数据地址不变。四版完整 ROM 字节／SHA-1、其余输入及本范围每区
 3 处真实引用核对均通过。地址样字节已分别确认为 PCM、资源数值条目或 Thumb
 指令，原样保留。未知 RAM 和未链接的内联副本不计为文本或 ROM 数据恢复。
@@ -1012,7 +1012,7 @@ ROM、SHA-1、全部既有输入范围及重定位均通过对照，物理文本
 JP 被切成 4＋12 字节的大会类表现已按真实边界合并，保留相邻 core 数据，
 不添加别名或地址偏移。
 
-普通文本、指南、工作人员名单、Mary 脚本源、charmap、字体和图形维护源
+普通文本、指南、工作人员名单、FoMTScript 脚本源、charmap、字体和图形维护源
 未改动；文本与只读数据的物理顺序及地址不变。actor 档案中四处像素地址样
 字节与一处 PCM 地址样字节均已证明是资源载荷，保持原样。
 
@@ -1029,7 +1029,7 @@ Core 正文、两个工厂的直接构造 ABI 及最早启动缺口仍未完成�
 
 JP 三条调用已从字节编码改成命名 BL；每区 15 处真实引用全部可重定位。
 八处位于 PCM 和压缩图形的地址样字节经格式、源文件与解码验证保持原样。
-普通文本、指南、工作人员名单、Mary 脚本源、charmap、字体及图形维护源均
+普通文本、指南、工作人员名单、FoMTScript 脚本源、charmap、字体及图形维护源均
 未改动，文本和只读数据的物理顺序及地址不变。四区完整 ROM 字节、SHA-1、
 保留输入段与指针校验均通过；精确范围和未完成部分见代码布局同名条目。
 
@@ -1042,7 +1042,7 @@ JP 三条调用已从字节编码改成命名 BL；每区 15 处真实引用全�
 场景及 core 的其余实现仍保留原生汇编，不增加这部分覆盖率。
 
 转场类表保持在原有连续 vtable 目录，直接引用真实成员符号。没有移动或修改
-普通文本、指南、工作人员名单、Mary 脚本源、charmap、字体或图形资源；
+普通文本、指南、工作人员名单、FoMTScript 脚本源、charmap、字体或图形资源；
 文本和只读数据的物理顺序与地址不变。四区均通过普通 WSL `make -j4 compare`、
 完整原版字节／SHA-1 核对，以及本批每区 5 处真实引用的重定位检查。
 确切代码范围及未完成范围见 `CODE_ROM_LAYOUT.md` 同名条目。
@@ -1068,7 +1068,7 @@ SHA-1 与 254 个原输入对象保留内容核查通过；准确代码范围和
 其中未解析的 `unk_*` 区域不算新增 ROM 数据或文本提取成果。
 
 本批没有新增或搬动文本、字符编码、文本岛边界、指南、工作人员名单或
-Mary 脚本。每区 8 处真实引用均可重定位；JP 压缩地图中的一处地址形状
+FoMTScript 脚本。每区 8 处真实引用均可重定位；JP 压缩地图中的一处地址形状
 字节按整资源验证后保留。四版普通 WSL `make -j4 ... compare`、完整原版
 字节／SHA-1 及 254 个原输入对象保留内容核查通过。外层 344 字节比赛流程
 与 core 复杂实现仍待高级语言恢复，准确范围见 CODE_ROM_LAYOUT 同名章节。
@@ -1136,7 +1136,7 @@ SHA-1 及 251 个原输入对象的保留内容核查通过，所有文本和字
 
 ## 共享 UI 数字图块资源（2026-10-30）
 
-本批未改写、迁移任何 C 文本、指南、工作人员名单或 Mary 脚本。
+本批未改写、迁移任何 C 文本、指南、工作人员名单或 FoMTScript 脚本。
 四区数字图块统一为 `gUiNumberGlyphTiles`，可编辑来源为
 `graphics/ui/number_glyphs/shared/tiles.png`，由既有普通规则生成 4bpp。
 它是按图块索引调用的图形资源，不是需要 charmap 转码的字符串。
@@ -1159,7 +1159,7 @@ DE `0x084D81A8–0x084D8368`。JP 4 处原始资源指针改为真实符号，
 字体、滚动上传和音效接口。场景布局只使用已核实的前 0x20 字节，
 不代表共享 UI 主体已经完成；选择器的 324 字节构造仍保留原生汇编。
 
-本批没有提取、改写或移动任何文本、指南、工作人员名单、Mary 脚本或
+本批没有提取、改写或移动任何文本、指南、工作人员名单、FoMTScript 脚本或
 图形资源。JP 数量显示额外图块在配置函数内部用区域条件保留，金额字体
 也保留 JP 2×2／海外 1×2 差异；不以移动文本或伪造资源偏移达成匹配。
 新增滚动行的列索引接口不改变 64 字节行布局及既有上传命令代码。
@@ -1177,7 +1177,7 @@ JP 13 处相关原始 BL 一次性符号化；本组入口引用和四版完整�
 数量选择 UI 使用的滚动图块缓冲区现有完整的 76 字节类型，统一放在
 `include/scroll_state.hh`，对应代码仍只有 `src/scroll_state.cc` 一份。
 每区新增 336 字节 C++，原有 52 字节重置／清空不重复计数。
-本批没有新增、改写或移动文本、指南、Mary 脚本及图形资源。
+本批没有新增、改写或移动文本、指南、FoMTScript 脚本及图形资源。
 
 数据变化限于恢复真实编译器命令类表：JP `0x080E6F98–0x080E6FA8`、
 US `0x080E7B68–0x080E7B78`、EU `0x080E7BB4–0x080E7BC4`、
@@ -1192,7 +1192,7 @@ JP 39 处原始 BL 已改为实际符号引用；本块十个入口及类表的�
 
 ## 共享 UI 中断的完整类表与上下文存储（2026-10-30）
 
-本批没有新增、迁移或改写文本、指南、Mary 脚本与图形资源。每区新增
+本批没有新增、迁移或改写文本、指南、FoMTScript 脚本与图形资源。每区新增
 376 字节 C++ 属于 VCount 扫描线处理和中断／上下文生命周期，归入
 `src/ui_vcount.cc`／`include/ui_vcount.hh`，准确代码范围见 CODE_ROM_LAYOUT。
 
@@ -1215,7 +1215,7 @@ JP 先前被误拆的表头按实际构造／析构恢复，不把首项元数�
 方法段共 140 字节只迁移归属。核心仍有 2,368 字节原生前缀，详细地址和
 继承边界见 CODE_ROM_LAYOUT，没有将不透明核心描述为完整 C++ 实现。
 
-本批没有新增、迁移或修改游戏文本、Mary 脚本、字体及图形资源，文本岛
+本批没有新增、迁移或修改游戏文本、FoMTScript 脚本、字体及图形资源，文本岛
 顺序和边界保持不变。数据调整是恢复 JP 被拆成一个零字及三个后续字的
 完整诊所场景虚表，并在四区使用编译器生成的实际类表。元数据不当填充，
 不使用偏移或别名补偿错误表头，也没有新增源数据 section。
@@ -1232,7 +1232,7 @@ JP 先前被误拆的表头按实际构造／析构恢复，不把首项元数�
 归属，不重复计入完成量。详细地址及尚保留的 6,364 字节原生前缀见
 CODE_ROM_LAYOUT；核心内部仍未整体恢复成高级语言。
 
-本批没有新增、迁移或改写游戏文本、Mary 脚本、字体与图形资源。
+本批没有新增、迁移或改写游戏文本、FoMTScript 脚本、字体与图形资源。
 原有文本岛的顺序和边界不变。数据变化为四区接管编译器生成的真实场景
 虚表，迁移同主题的两张既有类表，并将 JP 两个原始转移虚表地址转换为
 实际符号重定位；没有使用伪别名、偏移匹配或自定义数据 section。
@@ -1248,7 +1248,7 @@ CODE_ROM_LAYOUT；核心内部仍未整体恢复成高级语言。
 200 字节 C++。原有 Run、CreateScene 和转移析构仅迁移归属；核心和
 场景析构仍为原生指令，详见 CODE_ROM_LAYOUT 的准确范围。
 
-没有新增、迁移或改写文本、Mary 脚本与图形。数据变化只恢复 JP 被误拆
+没有新增、迁移或改写文本、FoMTScript 脚本与图形。数据变化只恢复 JP 被误拆
 成一个零字及三个后续字的完整木匠商店场景虚表，并在四区链接编译器
 生成的真实类表。十六字节和表头位置保持原版，不将元数据当填充、
 不用偏移或别名补偿错误表头；相邻核心表与原有文本岛范围保持不变。
@@ -1280,7 +1280,7 @@ Won 商店进入命令和场景构造现归入 `src/scene_won_shop.cc` 与同名
 和转移对象析构段。新增每区 312 字节；原有 C++ 的归属迁移不重复计数。
 详细边界和原生核心接口见 `CODE_ROM_LAYOUT.md` 同批记录。
 
-本批没有新增或移动文本、指针表、指南、工作人员或 Mary 脚本数据。
+本批没有新增或移动文本、指针表、指南、工作人员或 FoMTScript 脚本数据。
 三张已有转移虚表仅改为实际类名符号，表体和 ROM 位置保持不变，
 不使用 .set 或其他别名。四版整 ROM 原版字节／SHA-1、原有地址和
 其他输入重定位验证通过；既有 rodata 本地化岛限制保持原布局。
@@ -1309,7 +1309,7 @@ Won 商店进入命令和场景构造现归入 `src/scene_won_shop.cc` 与同名
 `HardwareStateEntry::Reset` 成员操作，资源及菜单 ID 均保持符号
 引用。`gMenuEntryIds` 仍是图形资源索引数组，不是菜单文字指针表。
 
-本批没有改变普通文本、指南、工作人员名单、Mary 脚本或本地化
+本批没有改变普通文本、指南、工作人员名单、FoMTScript 脚本或本地化
 岛边界。四份 LDS 只将原构造器的输入对象由汇编换为 C++，原有
 地址、大小、文本指针和数据内容均保持原样。
 
@@ -1334,7 +1334,7 @@ Won 商店进入命令和场景构造现归入 `src/scene_won_shop.cc` 与同名
 JP WSL `make -j4`、完整原版字节／SHA-1、243 个链接输入对象、
 原有符号和各段物理位置均通过核对。海外受影响汇编对象经逐段
 核对完全不变，按仅改 JP 的规则不重复构建海外完整 ROM。普通
-文本、指南、工作人员、Mary 脚本、本地化岛及 LDS 限制保持原样。
+文本、指南、工作人员、FoMTScript 脚本、本地化岛及 LDS 限制保持原样。
 四区归档地址与本批来源清单见 `CODE_ROM_LAYOUT.md` 同批记录。
 
 ## 主菜单更新入口复查（2026-10-30）
@@ -1360,9 +1360,9 @@ JP WSL `make -j4`、完整原版字节／SHA-1、243 个链接输入对象、
 
 已整理的本地化岛（包括嵌入宿主对象的文本/数据，以及与已解析数据相邻的独立文本对象）只在整片岛的起点设置地址；岛内已经证明可重定位的相邻对象按源码顺序自然连续排列，不再逐主题固定地址。下一个尚不能随地址变化的物理块起点构成当前可用范围的上界。若岛内总大小越过该上界，链接会因与后续物理块冲突而失败，不会静默挤压尚未反编译的 ROM 数据。
 
-四区域的首个源码化 `.rodata` 岛分别固定于 JP `0x080E7A40`、US `0x080E8610`、EU `0x080E865C`、DE `0x080E8574`。Mary 脚本总索引表后的 `script_engine` 起点作为该表的硬上界；其他已证明引用可重定位的相邻对象可在已有岛内自然连续排列，不为每条文本新增地址限制。
+四区域的首个源码化 `.rodata` 岛分别固定于 JP `0x080E7A40`、US `0x080E8610`、EU `0x080E865C`、DE `0x080E8574`。FoMTScript 脚本总索引表后的 `script_engine` 起点作为该表的硬上界；其他已证明引用可重定位的相邻对象可在已有岛内自然连续排列，不为每条文本新增地址限制。
 
-JP 已将逐主题旧锚点合并为两片连续可变区域：`0x080E7A40`–`0x080F822F`（上界为 Mary 脚本总索引表）和 `0x080F96F4`–`0x08118D17`（上界为尚保留的原始静态资源）。两片区域内的文本、结构、指针表及其已知调用均随符号重定位；LDS 只保留真实对齐与填充值。
+JP 已将逐主题旧锚点合并为两片连续可变区域：`0x080E7A40`–`0x080F822F`（上界为 FoMTScript 脚本总索引表）和 `0x080F96F4`–`0x08118D17`（上界为尚保留的原始静态资源）。两片区域内的文本、结构、指针表及其已知调用均随符号重定位；LDS 只保留真实对齐与填充值。
 
 ## 主菜单资源与 ID 表：补齐 JP 字面池引用（2026-10-30）
 
@@ -1432,7 +1432,7 @@ LDS 按原物理顺序放置这三张编译器表；原 DMA 队列表位于第�
 
 四版完整 ROM 字节／SHA-1、全部原有全局地址与 244 个原链接对象
 的分配／重定位验证通过；回调源码合并后为 243 个实际链接对象。
-普通文本、指南、Mary 脚本、图形和各本地化岛边界均未改变。
+普通文本、指南、FoMTScript 脚本、图形和各本地化岛边界均未改变。
 新增 C++ 260 字节／区及当批保留的原生 120 字节详见本次代码布局记录。
 
 ## 文本窗口状态与控制接口：只读数据引用保持（2026-10-30）
@@ -1531,7 +1531,7 @@ LDS 按原物理顺序选择：硬件次级表 12 字节、脚本引擎次级表
 原始 `vtable_unk_080E7708/7714/7728/7738` 定义及声明均已删除，
 直接关联编译器的类表与实际成员／调整入口，不保留 `.set` 别名。
 四张表及其表内字偏移的镜像地址候选均由真实重定位解析。原有普通
-文本、指南、Mary 脚本、图形及本地化岛边界没有内容或地址变化。
+文本、指南、FoMTScript 脚本、图形及本地化岛边界没有内容或地址变化。
 64 字节原已属于 C++ 数据，本批只变更其类型及生成归属；新增
 代码的 500 字节／区另见 `CODE_ROM_LAYOUT.md` 最新记录。四区
 完整字节／SHA-1、245 个链接对象、所有原有地址和重定位均通过。
@@ -1540,7 +1540,7 @@ LDS 按原物理顺序选择：硬件次级表 12 字节、脚本引擎次级表
 
 `hardware_bootstrap`、`new_game_menu`、`new_game_identity` 和
 `new_game_name_input` 的五张表共 64 字节／区改由实际 C++ 类生成。
-文本、指南、Mary 脚本、图形及全部普通只读对象没有内容或地址变化。
+文本、指南、FoMTScript 脚本、图形及全部普通只读对象没有内容或地址变化。
 强定义表保留普通 `.rodata`；弱表使用编译器固有的 GNU 节，
 不为文本或数组新增自定义节。
 
@@ -1570,7 +1570,7 @@ LDS 按原物理顺序选择：硬件次级表 12 字节、脚本引擎次级表
 四区 245 个链接对象、全部既有物理地址、其余只读节及重定位、
 完整 ROM／SHA-1 和普通 `make compare` 均通过。EU 音频正文
 中与析构地址同值的四个 PCM 样本已单独证明为非指针；采样
-及所有文本、指南、Mary 脚本和图形数据保持。生命周期与原生
+及所有文本、指南、FoMTScript 脚本和图形数据保持。生命周期与原生
 创建余段的真实地址见 `CODE_ROM_LAYOUT.md`。
 
 ## 天气粒子绘制：只读资源和文本顺序保持（2026-10-29）
@@ -1610,7 +1610,7 @@ LDS 以原物理顺序选入新的编译器函数节；世界绘制入口使用�
 该批新对象仅选入两个 `.text` 输入节，没有新增只读资源、文本、表或
 填充；未链接的接口虚表副本不进入 ROM。四区 244 个链接对象、
 现有地址和重定位，以及完整字节、SHA-1 和普通 `make compare`
-均验证通过。普通文本、指南、工作人员、Mary 脚本及图形资源的
+均验证通过。普通文本、指南、工作人员、FoMTScript 脚本及图形资源的
 物理顺序保持，新增与保留的代码边界见 `CODE_ROM_LAYOUT.md`。
 
 ## 玩家精灵逐帧更新：文本和资源布局保持（2026-10-29）
@@ -1623,7 +1623,7 @@ LDS 以原物理顺序选入新的编译器函数节；世界绘制入口使用�
 
 四区全部既有符号及地址、243 个链接对象／区、完整 ROM 字节／
 原版 SHA-1 和普通 `make compare` 均通过。所有普通文本、指南、
-工作人员、Mary 脚本及图形资源的物理顺序保持；未链接的内联
+工作人员、FoMTScript 脚本及图形资源的物理顺序保持；未链接的内联
 帮助入口不占用 ROM。实际新增代码和剩余汇编范围见
 `CODE_ROM_LAYOUT.md` 对应条目。
 
@@ -1636,7 +1636,7 @@ LDS 以原物理顺序选入新的编译器函数节；世界绘制入口使用�
 
 三份既有模块的四区预编译对照、243 个输入对象／区、完整 ROM
 逐字节／原版 SHA-1 以及普通 `make compare` 验证通过。普通文本、
-指南、工作人员、Mary 脚本及图形资源继续维持本表的物理顺序。
+指南、工作人员、FoMTScript 脚本及图形资源继续维持本表的物理顺序。
 本批不增加文本提取量或 C/C++ 覆盖，代码与接口范围见
 `CODE_ROM_LAYOUT.md` 对应条目。
 
@@ -1649,7 +1649,7 @@ EU `0x080E6754`、DE `0x080E666C`，每区仍为 20 字节。LDS 在
 原 `entity_ui.cc/.hh` 内的三项调色板种类数组仅恢复类型和名称
 `gPlayerSpritePaletteKinds`，继续留在其连续物理数据块中。
 
-四区表内容及地址、所有普通文本、指南、工作人员、Mary 脚本与
+四区表内容及地址、所有普通文本、指南、工作人员、FoMTScript 脚本与
 图形资源均保持；没有新增或移动文本维护源。构造、析构及虚表
 回调使用真实成员符号，两张表的入口和内部偏移引用亦经检查。
 四版完整字节／原版 SHA-1、243 个输入对象及既有地址验证通过；
@@ -1687,7 +1687,7 @@ C++ 成员，并由已有调色板索引类型表达有效范围复制。每区
 Mary 地图常量，不增加文本、数据副本或资源对象。普通地图的
 阻挡检查继续调用既有实现，矿山四角读取原有属性网格。
 
-四区现有 `.rodata`、文本、指南、工作人员、Mary 脚本及图形
+四区现有 `.rodata`、文本、指南、工作人员、FoMTScript 脚本及图形
 资源均保持原内容、地址和链接归属。新代码按普通
 `src/actor_terrain.o(.text)` 链入，不增加源码 section 或
 新的 Make 特例；代码范围及验证证据见 `CODE_ROM_LAYOUT.md`。
@@ -1708,7 +1708,7 @@ Mary 索引与脚本正文均保持原内容及地址；没有新增专用 secti
 
 `actor_facing.cc/.hh` 恢复 148 字节普通 C++ 矩形助手，仅读取
 真实实体坐标并返回 `Box`，不新增 ROM 文本、指针表或图像资源。
-四区原 `.rodata` 内容及布局均保持；不移动指南、Mary 脚本或
+四区原 `.rodata` 内容及布局均保持；不移动指南、FoMTScript 脚本或
 前一主题的七项浇水壶容量表。代码位置、调用和分节验证范围
 见 `CODE_ROM_LAYOUT.md` 对应主题。
 
@@ -1731,13 +1731,13 @@ Mary 索引与脚本正文均保持原内容及地址；没有新增专用 secti
 地址固定、`FILL`、`ASSERT`、填充数组或后处理补丁。
 
 本批新增代码和工具升级 API 的语义归属见 `CODE_ROM_LAYOUT.md`；
-普通文本、指南、图像资源和 Mary 脚本均没有新增提取或重排。
+普通文本、指南、图像资源和 FoMTScript 脚本均没有新增提取或重排。
 
 ## 农具辅助函数：文本及物理数据布局保持（2026-10-29）
 
 `field_tool.cc/.hh` 恢复种子作物映射和最高浇水壶等级累计，
 每区 324 字节 C++。只取代原位置的连续代码及编译器跳转表，
-相关田块种类表、文本、实体虚表、其他资源及 Mary 脚本未移动，
+相关田块种类表、文本、实体虚表、其他资源及 FoMTScript 脚本未移动，
 不新增文本文件或自定义只读段。本表现有地址范围仍然有效。
 四区完整字节和重定位检查随代码主题记录于 `CODE_ROM_LAYOUT.md`。
 
@@ -1745,7 +1745,7 @@ Mary 索引与脚本正文均保持原内容及地址；没有新增专用 secti
 
 `entity_audio` 新增 20 字节坐标转 `Box` 的 C++ 实现，原生余段仅
 移除同一入口的机器码。四区的输出数据、文本、完整实体虚表、资源、
-指南及 Mary 脚本均无改动，本表原有物理范围继续有效。
+指南及 FoMTScript 脚本均无改动，本表原有物理范围继续有效。
 代码位置和分配段／重定位检查见 `CODE_ROM_LAYOUT.md` 对应主题。
 
 ## 实体声音接口：只读数据与文本布局保持（2026-10-29）
@@ -1760,7 +1760,7 @@ US `0x080E6554`、EU `0x080E65A0`、DE `0x080E64B8`。已确认
 成员的指针同步使用真实重定位，其他原生项及表顺序保持。
 编译器生成的部分虚表和隐式析构副本未选入 ROM，完整原表继续有效。
 
-本批不移动或改写文本、资源、指南、Mary 脚本及本地化岛边界。
+本批不移动或改写文本、资源、指南、FoMTScript 脚本及本地化岛边界。
 四区按实际 LDS 位置核对输入对象、地址、重定位与完整原版 ROM；
 本表已有文本范围仍然有效，代码入口及覆盖统计见 `CODE_ROM_LAYOUT.md`。
 
@@ -1772,7 +1772,7 @@ US `0x080E6554`、EU `0x080E65A0`、DE `0x080E64B8`。已确认
 完整原版 ROM 字节与 SHA-1 均保持。
 
 本批新增高级语言字节覆盖为零，没有变更文本、音频资源、歌曲表、
-指南、Mary 脚本或本地化岛边界，LDS 与只读数据排列继续有效。
+指南、FoMTScript 脚本或本地化岛边界，LDS 与只读数据排列继续有效。
 入口地址、对象布局和调用点证据见 `CODE_ROM_LAYOUT.md` 同主题。
 
 ## 保存地图树配置重置恢复：文本布局保持（2026-10-29）
@@ -1781,7 +1781,7 @@ US `0x080E6554`、EU `0x080E65A0`、DE `0x080E64B8`。已确认
 普通 C++，与节点清理和析构共用经过大小及偏移核对的树结构。
 四处原生调用直接使用实际语义符号，原有函数和数据地址保持。
 
-文本、只读数据顺序、指南、工作人员名单、Mary 脚本、图形资源及
+文本、只读数据顺序、指南、工作人员名单、FoMTScript 脚本、图形资源及
 本地化岛边界均不变。四区完整 ROM 逐字节/SHA-1、既有符号地址、
 237 个实际链接对象和保留汇编段均核对通过；下面的物理布局表
 继续有效。新增代码范围及未完成边界见 `CODE_ROM_LAYOUT.md`
@@ -1794,7 +1794,7 @@ US `0x080E6554`、EU `0x080E65A0`、DE `0x080E64B8`。已确认
 保存地图虚表及节点清理调用直接使用实际函数符号；原有函数地址、
 虚表布局与全部真实重定位目标保持。
 
-本批没有改动文本、只读数据内容及排列、资源、指南、Mary 脚本或
+本批没有改动文本、只读数据内容及排列、资源、指南、FoMTScript 脚本或
 本地化岛边界。四区完整 ROM 逐字节/SHA-1、原有符号地址、每区
 237 个实际链接对象及保留的原生前后段均核对通过，下方物理布局
 记录继续有效。实际地址、结构证据和保留的初始化函数见
@@ -1806,7 +1806,7 @@ US `0x080E6554`、EU `0x080E65A0`、DE `0x080E64B8`。已确认
 已恢复为 `src/game_world.cc` 的 C++，声明归于同名头文件。虚表
 中两个函数指针改用实际语义符号，保留各地区原地址与真实重定位。
 
-本批未变更任何文本、结构表、资源、指南、Mary 脚本或本地化岛
+本批未变更任何文本、结构表、资源、指南、FoMTScript 脚本或本地化岛
 边界；下方按地址排列的只读数据表继续有效。四区完整原版 ROM
 字节及 SHA-1、每区 237 个实际链接对象的分配段和重定位均核对
 通过。函数地址及未完成边界见 `CODE_ROM_LAYOUT.md` 同主题章节。
@@ -1820,7 +1820,7 @@ US `0x080E6554`、EU `0x080E65A0`、DE `0x080E64B8`。已确认
 真实库依赖自然生成 bad_alloc，Error 仍 include 对应区域同名文本。
 
 四区原版 ROM 字节、SHA-1、既有地址、237 个实际链接对象及重定位
-全部核对通过。LDS、文本岛、指南、Mary 脚本和资源内容均不变；
+全部核对通过。LDS、文本岛、指南、FoMTScript 脚本和资源内容均不变；
 下面的地址表仍有效。新资源符号和地址见 `CODE_ROM_LAYOUT.md`
 同主题章节；本批新增 C/C++ 函数体覆盖为零。
 
@@ -1996,7 +1996,7 @@ C++ 方法；脚本内容、脚本索引表及其原有编译流程不变。
 同步采用功能名；没有新增或搬动图像、资源数组和指针表。
 
 JP 四处原始调用已经符号化；四版完整 ROM 字节和 SHA-1 均与原版
-一致。普通文本、指南、Mary 脚本、工作人员数据及下面的物理地址
+一致。普通文本、指南、FoMTScript 脚本、工作人员数据及下面的物理地址
 清单不变，也未新增文本区域的地址限制。
 
 ## 世界家具：文本与只读数据布局保持不变
@@ -2006,7 +2006,7 @@ JP 四处原始调用已经符号化；四版完整 ROM 字节和 SHA-1 均与�
 输入。类接口和已验证的精灵所有者偏移在 `game_world.hh` 声明，
 仍为汇编的花瓶刷新通过 `world_furniture.hh` 的真实符号调用。
 
-没有新增、拆分或搬动文本、结构表、指南、Mary 脚本和资源数据。
+没有新增、拆分或搬动文本、结构表、指南、FoMTScript 脚本和资源数据。
 四版实际虚表的两个目标与 JP 两处原始调用现均为符号重定位，
 目标地址保持原位。四版完整 ROM 字节／SHA-1 核对通过，下列
 物理文本地址表保持原序。本批不增加任何文本区域地址限制。
@@ -2024,7 +2024,7 @@ JP 四处原始调用已经符号化；四版完整 ROM 字节和 SHA-1 均与�
 
 `game_state.hh` 的读取／复制构造声明与 `new_game_menu.cc` 的对应
 调用已恢复实际 C++ 对象语义，汇编入口直接采用编译器构造符号。
-没有改动普通文本、指南、工作人员表、Mary 脚本及其任何只读数据
+没有改动普通文本、指南、工作人员表、FoMTScript 脚本及其任何只读数据
 布局；四版各三个实际调用仍是可重定位符号。四版 `-j4 compare`
 及完整 ROM 字节复核通过，LDS 和下列物理地址表不需要改动。
 构造器正文仍为汇编，本批没有新增高级语言机器码覆盖。
@@ -2708,7 +2708,7 @@ US／EU／DE 各 260 处；不将本结论扩展为其他地址均已动态化�
 - `[数据]`：文本之间的已命名普通数据；名称和节名就是当前可靠证据。
 - `[原始 incbin]`：来自汇编的保留 ROM 数据，尚未当作结构体解出。
 - `[指南连续块]`：指南生成器产生的连续区域；只记录整体边界，避免把已知连续块误写成独立物理对象。
-- `[Mary 脚本表]`：Mary 生成的脚本入口指针表。脚本表和脚本块分别使用 `script_table.o(.rodata)` 和 `scripts.o(.rodata)`，由链接脚本放入 `.rodata` 和 `script_data`。此处只记录指针表的连续边界。
+- `[FoMTScript 脚本表]`：Mary 生成的脚本入口指针表。脚本表和脚本块分别使用 `script_table.o(.rodata)` 和 `scripts.o(.rodata)`，由链接脚本放入 `.rodata` 和 `script_data`。此处只记录指针表的连续边界。
 - `[填充]`：链接映射中实际存在的 `*fill*` 字节，显示字节值。
 
 ## 农舍／地表资源入口：真实标签与文本布局不变
@@ -2887,7 +2887,7 @@ IWRAM RGB5 混合入口使用真实符号 `BlendRgb5PaletteBank`，四版
 
 JP `ScriptEngine::OnCall` 的 327 项原始地址改为对 323 个真实分支
 标签的指针重定位，仍在已有代码汇编文件内，不生成新的文本或数据
-对象。Mary 脚本总索引表、脚本本体、区域文本、虚表及本文的
+对象。FoMTScript 脚本总索引表、脚本本体、区域文本、虚表及本文的
 `.rodata` 地址索引均保持原样；US／EU／DE 源码未改动。
 
 正式 JP 对象已验证全部跳表指针能随本节基址更新，完整 ROM 字节
@@ -2899,7 +2899,7 @@ JP `ScriptEngine::OnCall` 的 327 项原始地址改为对 323 个真实分支
 
 JP 的虚拟机核心现与 US／EU／DE 共用 `src/script_engine.cc`，
 不再包含地区汇编文件；区域运行时文本仍在原来的同名 `data/text`
-文件中，通过原 include 维护。五条文本对象、Mary 脚本索引表及脚本
+文件中，通过原 include 维护。五条文本对象、FoMTScript 脚本索引表及脚本
 本体均未改动内容、顺序或地址。
 
 JP `__vt_13AScriptEngine` 由原手工虚表改为编译器生成的五槽表，仍占
@@ -3574,7 +3574,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | EU | `0x080F1ACC`–`0x080F3401` | `src/data_schedules.o(.rodata)` | `src/data_schedules.cc`、`include/data_schedules.hh`、`data/text/eu/data_schedules_1.cc`–`data_schedules_7.cc`；7 处运行时字符串与所有日程/路径表按 ROM 顺序嵌入同一对象，所有外部对象均由同名头文件声明并使用符号重定位 | 精确 |
 | EU | `0x080F3402`–`0x080F3403` | `*fill*` | 链接脚本填充字节 `00` | 精确 |
 | EU | `0x080F3404`–`0x080F8A1F` | `src/npc_schedule.o(.rodata)` | `src/npc_schedule.cc`、`include/npc_schedule.hh`、`data/text/eu/npc_schedule_1.cc`–`npc_schedule_24.cc`；25 个连续选择器描述符、24 个运行时文本和全部内部指针均为同名对象内的符号重定位 | 精确 |
-| EU | `0x080F8A20`–`0x080F9EE3` | `data/scripts/script_table.o(.rodata)` | Mary 生成的 `gMaryScriptTable`；脚本本体由 Mary 独立管理 | 精确 |
+| EU | `0x080F8A20`–`0x080F9EE3` | `data/scripts/script_table.o(.rodata)` | Mary 生成的 `gEventScriptTable`；脚本本体由 Mary 独立管理 | 精确 |
 | EU | `0x080F9EE4`–`0x080F9F10` | `src/script_engine.o(.rodata)` | `src/script_engine.cc`、`include/script_engine.hh`、`data/text/eu/script_engine.cc`；运行时字符串 `2` 项（首项为 `gCppRuntimeBadAlloc_ScriptEngine`）与 3 项 UI 字符串按原 ROM 顺序同属该对象 | 精确 |
 | EU | `0x080FB224`–`0x080FB86D` | `src/intro_scene_data.o(.rodata)` | `data/text/eu/intro_scene_data_1.cc` → `src/intro_scene_data.cc`（解包资源指针表）→ `data/text/eu/intro_scene_data_2.cc` → `data/text/eu/intro_scene_data_3.cc`<br>`include/intro_scene_data.hh`；20 个解包资源入口均为资产容器中的直接标签；所有已知汇编读取为符号重定位 | 精确 |
 | EU | `0x080FB870`–`0x080FBEC5` | `src/farm_status_screen_data.o(.rodata)` | `data/text/eu/farm_status_screen_data.cc`（首段连续文本、状态结构及预加载字形表）→ `src/farm_status_screen_data.cc`（资源/瓦片/预览/外观表）→ `data/text/eu/farm_status_screen_data_1.cc`（尾部运行时文本）<br>`include/farm_status_screen_data.hh`；14 个预览资源入口均为资产容器直接标签；所有已知汇编读取为符号重定位 | 精确 |
@@ -3668,7 +3668,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | DE | `0x080F1F68`–`0x080F389D` | `src/data_schedules.o(.rodata)` | `src/data_schedules.cc`、`include/data_schedules.hh`、`data/text/de/data_schedules_1.cc`–`data_schedules_7.cc`；7 处运行时字符串与所有日程/路径表按 ROM 顺序嵌入同一对象，所有外部对象均由同名头文件声明并使用符号重定位 | 精确 |
 | DE | `0x080F389E`–`0x080F389F` | `*fill*` | 链接脚本填充字节 `00` | 精确 |
 | DE | `0x080F38A0`–`0x080F8EBB` | `src/npc_schedule.o(.rodata)` | `src/npc_schedule.cc`、`include/npc_schedule.hh`、`data/text/de/npc_schedule_1.cc`–`npc_schedule_24.cc`；25 个连续选择器描述符、24 个运行时文本和全部内部指针均为同名对象内的符号重定位 | 精确 |
-| DE | `0x080F8EBC`–`0x080FA37F` | `data/scripts/script_table.o(.rodata)` | Mary 生成的 `gMaryScriptTable`；脚本本体由 Mary 独立管理 | 精确 |
+| DE | `0x080F8EBC`–`0x080FA37F` | `data/scripts/script_table.o(.rodata)` | Mary 生成的 `gEventScriptTable`；脚本本体由 Mary 独立管理 | 精确 |
 | DE | `0x080FA380`–`0x080FA3AC` | `src/script_engine.o(.rodata)` | `src/script_engine.cc`、`include/script_engine.hh`、`data/text/de/script_engine.cc`；运行时字符串 `2` 项（首项为 `gCppRuntimeBadAlloc_ScriptEngine`）与 3 项 UI 字符串按原 ROM 顺序同属该对象 | 精确 |
 | DE | `0x080FB77C`–`0x080FBE59` | `src/intro_scene_data.o(.rodata)` | `data/text/de/intro_scene_data_1.cc` → `src/intro_scene_data.cc`（解包资源指针表）→ `data/text/de/intro_scene_data_2.cc` → `data/text/de/intro_scene_data_3.cc`<br>`include/intro_scene_data.hh`；20 个解包资源入口均为资产容器中的直接标签；所有已知汇编读取为符号重定位 | 精确 |
 | DE | `0x080FBE5C`–`0x080FC4F7` | `src/farm_status_screen_data.o(.rodata)` | `data/text/de/farm_status_screen_data.cc`（首段连续文本、状态结构及预加载字形表）→ `src/farm_status_screen_data.cc`（资源/瓦片/预览/外观表）→ `data/text/de/farm_status_screen_data_1.cc`（尾部运行时文本）<br>`include/farm_status_screen_data.hh`；14 个预览资源入口均为资产容器直接标签；所有已知汇编读取为符号重定位 | 精确 |
@@ -3777,7 +3777,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F12DC`–`0x080F2C11` | `src/data_schedules.o(.rodata)` | [嵌入文本 / 数据] | `src/data_schedules.cc`<br>`include/data_schedules.hh`<br>`data/text/jp/data_schedules_1.cc`–`data_schedules_7.cc` | 运行时字符串 `7` 处（`gCppRuntimeBadAllocPrefix_FourthSchedule` 与 `gUnk_080F2DC0` 共同保持原 JP 的可重定位分界）<br>`ScheduleInfo_Unk_080F1A80`、`Unk_080F1A80_Schedules`、`Unk_080F1A80_Schedule_1`、`Unk_080F1A80_Schedule_2`、`Unk_080F1A80_Schedule_3`、`Unk_080F1A80_Schedule_4`，… +271<br>所有表、路径和外部声明均集中于同名模块并使用符号重定位；3 个 JP 汇编对象中的 15 个跨块调度指针也已拆为真实标签重定位；下一对象起点限制此连续块 |
 | `0x080F2C12`–`0x080F2C13` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F2C14`–`0x080F822F` | `src/npc_schedule.o(.rodata)` | [嵌入文本 / 数据] | `src/npc_schedule.cc`<br>`include/npc_schedule.hh`<br>`data/text/jp/npc_schedule_1.cc`–`npc_schedule_24.cc` | 运行时字符串 `24` 项<br>25 个连续选择器描述符（由 `gUnk_080F33B8` 至 `gUnk_080F8678` 的物理顺序组成）<br>顶层描述符、表、条目、载荷、详情记录与运行时文本均由同名头文件声明；JP 的 50 个跨汇编选择器引用也已拆为真实标签重定位；内部和外部调用均为符号重定位 |
-| `0x080F8230`–`0x080F96F3` | `data/scripts/script_table.o(.rodata)` | [Mary 脚本表] | Mary 生成的 `gMaryScriptTable` | 脚本本体继续由 Mary 独立维护；本表是常规源码调用脚本块的唯一入口；JP 的 3 个跨代码表入口均为 `gMaryScriptTable` 符号重定位 |
+| `0x080F8230`–`0x080F96F3` | `data/scripts/script_table.o(.rodata)` | [FoMTScript 脚本表] | Mary 生成的 `gEventScriptTable` | 脚本本体继续由 Mary 独立维护；本表是常规源码调用脚本块的唯一入口；JP 的 3 个跨代码表入口均为 `gEventScriptTable` 符号重定位 |
 | `0x080F96F4`–`0x080F9720` | `src/script_engine.o(.rodata)` | [嵌入文本] | `src/script_engine.cc`<br>`include/script_engine.hh`<br>`data/text/jp/script_engine.cc` | 文本 `3` 项（详见下方索引）<br>运行时字符串 `2` 项；首项为普通命名文本 `gCppRuntimeBadAlloc_ScriptEngine`，对象内四字节对齐零填充保持原字节布局；JP 的 1 个无效字符串提示与 39 个错误文本调用均为真实符号重定位 |
 | `0x080F9721`–`0x080F9734` | `src/cooking_festival.o(.rodata)` | [数据] | `src/cooking_festival.cc`<br>`include/cooking_festival.hh` | `gCookingFestivalDishCategoryRatingThresholds`；汇编调用为符号重定位 |
 | `0x080F9735`–`0x080F9739` | `src/thomas_stocking.o(.rodata)` | [数据] | `src/thomas_stocking.cc`<br>`include/thomas_stocking.hh` | `gThomasStockingGiftSelectionWeights`；汇编调用为符号重定位 |
@@ -5664,7 +5664,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F1A80`–`0x080F33B5` | `src/data_schedules.o(.rodata)` | [嵌入文本 / 数据] | `src/data_schedules.cc`<br>`include/data_schedules.hh`<br>`data/text/us/data_schedules_1.cc`–`data_schedules_7.cc` | 运行时字符串 `7` 处<br>`ScheduleInfo_Unk_080F1A80`、`Unk_080F1A80_Schedules`、`Unk_080F1A80_Schedule_1`、`Unk_080F1A80_Schedule_2`、`Unk_080F1A80_Schedule_3`、`Unk_080F1A80_Schedule_4`，… +271<br>所有表、路径和外部声明均集中于同名模块并使用符号重定位；下一对象起点限制此连续块 |
 | `0x080F33B6`–`0x080F33B7` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F33B8`–`0x080F89D3` | `src/npc_schedule.o(.rodata)` | [嵌入文本 / 数据] | `src/npc_schedule.cc`<br>`include/npc_schedule.hh`<br>`data/text/us/npc_schedule_1.cc`–`npc_schedule_24.cc` | 运行时字符串 `24` 项<br>25 个连续选择器描述符（由 `gUnk_080F33B8` 至 `gUnk_080F8678` 的物理顺序组成）<br>顶层描述符、表、条目、载荷、详情记录与运行时文本均由同名头文件声明；内部和外部调用均为符号重定位 |
-| `0x080F89D4`–`0x080F9E97` | `data/scripts/script_table.o(.rodata)` | [Mary 脚本表] | Mary 生成的 `gMaryScriptTable` | 脚本本体继续由 Mary 独立维护；本表是常规源码调用脚本块的唯一入口 |
+| `0x080F89D4`–`0x080F9E97` | `data/scripts/script_table.o(.rodata)` | [FoMTScript 脚本表] | Mary 生成的 `gEventScriptTable` | 脚本本体继续由 Mary 独立维护；本表是常规源码调用脚本块的唯一入口 |
 | `0x080F9E98`–`0x080F9EC4` | `src/script_engine.o(.rodata)` | [嵌入文本] | `src/script_engine.cc`<br>`include/script_engine.hh`<br>`data/text/us/script_engine.cc` | 文本 `3` 项（详见下方索引）<br>运行时字符串 `2` 项；首项为普通命名文本 `gCppRuntimeBadAlloc_ScriptEngine`，随后对象内两字节对齐填充与区域文本保持原字节布局 |
 | `0x080F9EC5`–`0x080F9ED8` | `src/cooking_festival.o(.rodata)` | [数据] | `src/cooking_festival.cc`<br>`include/cooking_festival.hh` | `gCookingFestivalDishCategoryRatingThresholds`；汇编调用为符号重定位 |
 | `0x080F9ED9`–`0x080F9EDD` | `src/thomas_stocking.o(.rodata)` | [数据] | `src/thomas_stocking.cc`<br>`include/thomas_stocking.hh` | `gThomasStockingGiftSelectionWeights`；汇编调用为符号重定位 |
@@ -7460,7 +7460,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 ## 音乐播放器成员符号整理（2026-10-28）
 
 本批只整理已有音乐控制／查询实现的 C++ 外部符号及其汇编引用，不修改文本维护源、
-文本标签、文本指针结构、Mary 脚本或四份 LDS。文本物理顺序继续以本文件原表为准；
+文本标签、文本指针结构、FoMTScript 脚本或四份 LDS。文本物理顺序继续以本文件原表为准；
 对应代码的四区范围和核对记录见 `CODE_ROM_LAYOUT.md` 的音乐播放器成员符号条目。
 四版完整 ROM 均已通过原版逐字节核对，现有文本与只读数据的物理地址保持不变。
 
@@ -7468,7 +7468,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 
 UI 更新接口改用实际的普通链表、中断链表和音乐槽指针；新游戏各输入画面
 同步使用音乐槽字段及成员调用。本批不修改文本维护源、文本编码、文本标签、
-指针表、Mary 脚本、资源或 LDS。文本与只读数据的物理顺序继续以原表为准；
+指针表、FoMTScript 脚本、资源或 LDS。文本与只读数据的物理顺序继续以原表为准；
 代码类型恢复及仍保留的 3,064 字节 UI 汇编正文见 `CODE_ROM_LAYOUT.md`
 对应条目，不增加文本提取量或 C/C++ 正文覆盖。
 

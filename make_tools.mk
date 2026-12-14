@@ -27,10 +27,10 @@ TEXT_TOOL := $(TEXT_TOOL_DIR)/fomt-text$(EXE)
 TEXT_PREPROC := $(TEXT_TOOL_DIR)/fomt-preproc$(EXE)
 TEXT_TOOLS := $(TEXT_TOOL) $(TEXT_PREPROC)
 
-MARY_TOOL_DIR := tools/mary
-MARY_TOOL := $(MARY_TOOL_DIR)/mary$(EXE)
-MARY_TOOL_SOURCES := $(wildcard $(MARY_TOOL_DIR)/src/*.cc $(MARY_TOOL_DIR)/src/*.hh \
-    $(MARY_TOOL_DIR)/include/*.h) $(MARY_TOOL_DIR)/Makefile
+FOMTSCRIPT_DIR := tools/fomtscript
+FOMTSCRIPT := $(FOMTSCRIPT_DIR)/fomtscript$(EXE)
+FOMTSCRIPT_SOURCES := $(filter-out $(FOMTSCRIPT_DIR)/src/check.cc,$(wildcard $(FOMTSCRIPT_DIR)/src/*.cc)) \
+    $(wildcard $(FOMTSCRIPT_DIR)/src/*.hh) $(FOMTSCRIPT_DIR)/include/script_opcodes.h $(FOMTSCRIPT_DIR)/Makefile
 
 MID2AGB := tools/mid2agb/mid2agb$(EXE)
 WAV2AGB := tools/wav2agb/wav2agb$(EXE)
@@ -47,8 +47,8 @@ $(GBAFIX): $(GBAFIX_DIR)/gbafix.c $(GBAFIX_DIR)/Makefile
 $(SCANINC): $(SCANINC_SOURCES)
 	@$(MAKE) -C $(SCANINC_DIR) $(notdir $@)
 
-$(MARY_TOOL): $(MARY_TOOL_SOURCES)
-	@$(MAKE) -C $(MARY_TOOL_DIR) $(notdir $@)
+$(FOMTSCRIPT): $(FOMTSCRIPT_SOURCES)
+	@$(MAKE) -C $(FOMTSCRIPT_DIR) $(notdir $@)
 
 $(FOMT_LZ_TOOL): $(FOMT_LZ_TOOL_DIR)/fomt_lz.c $(FOMT_LZ_TOOL_DIR)/Makefile
 	@$(MAKE) -C $(FOMT_LZ_TOOL_DIR) HOSTCC="$(HOSTCC)" $(notdir $@)

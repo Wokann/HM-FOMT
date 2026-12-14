@@ -52,7 +52,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
         song_players.Add<false>(music_player_3);
         song_players.Add<false>(music_player_4);
 
-        AScriptEngine::Load(gMaryScriptTable[gFarmingTutorialScriptIds[kind]]);
+        AScriptEngine::Load(gEventScriptTable[gFarmingTutorialScriptIds[kind]]);
         script_state = 0;
         game_object = CreateFarmingTutorialWorld();
     }

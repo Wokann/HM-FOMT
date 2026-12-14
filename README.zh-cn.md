@@ -35,15 +35,15 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
 - `asm/` 存放汇编宏和常量，独立的启动、平台和声音驱动汇编放在 `src/`。
   待高级化的汇编保留在所属模块的 C/C++ 文件中。
 - `text/<region>/` 存放各版游戏文本，`reference_guide/` 存放图书指南页面，
-  `script/` 存放 Mary 脚本文本表。脚本中的 `#include` 指定文本头路径，
+  `script/` 存放 FoMTScript 脚本文本表。脚本中的 `#include` 指定文本头路径，
   Make 通过 `-I` 提供所选区域的搜索目录。原生代码按需引用[主题常量头](include/constants/)，
-  脚本通过[常量总表](include/fomt_constants.mary.h)引用这些定义。
+  脚本通过[常量总表](include/fomt_constants.h)引用这些定义。
 - `graphics/` 按主题存放索引 BMP 图块、调色板和屏幕地图。地图位于 `graphics/maps/`，
   索引资源包位于 `graphics/archives/`，直接调用的图形位于 `graphics/others/`。
   地区变体用文件名后缀区分。
   [图形构建规则](graphics_file_rules.mk)在源文件所在目录生成游戏资源。
   `data/maps/` 下的场景目录存放布局 `layout.inc` 和该场景拥有的静态地形 `terrain.inc`，季节变体可引用同一套地形。
-- `tools/` 存放本机工具。内置的 C++17 Mary 编译器及其他工程工具由[工具构建规则](make_tools.mk)自动编译。
+- `tools/` 存放本机工具。内置的 C++17 FoMTScript 编译器及其他工程工具由[工具构建规则](make_tools.mk)自动编译。
 - `build/<region>/` 存放目标文件和生成代码。各区域的 LDS 文件显式列出参与链接的目标文件段。
   新增含有游戏代码或数据的源文件时，在受影响区域的 LDS 中登记对应目标文件段。
   ROM、ELF、map 和调试符号文件 `.sym` 输出到工程根目录。
@@ -61,7 +61,7 @@ Linux/WSL、Windows/MSYS2 和 macOS 的环境配置与编译方法，请参阅
 | [CODE_ROM_LAYOUT.md](CODE_ROM_LAYOUT.md) | 代码布局记录 |
 | [TEXT_ROM_LAYOUT.md](TEXT_ROM_LAYOUT.md) | 文本布局记录 |
 | [TEXT_SYMBOL_AUDIT.md](TEXT_SYMBOL_AUDIT.md) | 文本、命名及调用审计记录 |
-| [Mary](tools/mary/README.zh-CN.md) | 脚本编译、反编译与 ROM 导入 |
+| [FoMTScript](tools/fomtscript/README.zh-CN.md) | 脚本编译、反编译与 ROM 导入 |
 | [文本处理](tools/textproc/README.md) | 文本转码与预处理 |
 | [scaninc](tools/scaninc/README.md) | 源码与资源依赖扫描 |
 

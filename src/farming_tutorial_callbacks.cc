@@ -1,6 +1,6 @@
 #pragma implementation "farming_tutorial.hh"
 #include "constants/entities.h"
-#include "fomt_callables.mary.h"
+#include "fomt_callables.h"
 #include "constants/maps.h"
 #include "farming_tutorial.hh"
 #include "game_scene_state.hh"
@@ -614,7 +614,7 @@ inline int FarmingTutorialScene::OnCall(int id)
     case ScriptCall::JumpToScript: {
         u32 script_id = stack.Top();
         stack.Pop();
-        Load(gMaryScriptTable[script_id]);
+        Load(gEventScriptTable[script_id]);
         break;
     }
     case ScriptCall::StartShipmentBoxDepositAnimation: {

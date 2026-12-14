@@ -1,0 +1,28 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+void EventScript_1247_FestivalEvent_FallHorseRace_Competition(void)
+{
+    PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
+    SetGameTime(18, 1);
+    SetEntityPosition(ENTITY_THOMAS, X(85), Y(91), FACING_DOWN);
+    SetEntityAnimation(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
+    if (IsPlayerHoldingNothing() == TRUE)
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    }
+    else
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    }
+    if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT) == FESTIVAL_HORSE_RACE_RESULT_WON)
+    {
+        FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    }
+    else
+    {
+        FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    }
+    SetEntityEventScript(ENTITY_THOMAS, EventScript_1248_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing);
+}

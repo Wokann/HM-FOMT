@@ -1,0 +1,23 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0842_AchievementEvent_SpringMine_ReachedB100.h"
+
+void EventScript_0842_AchievementEvent_SpringMine_ReachedB100(void)
+{
+    VarSet(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B100_STATE, ACHIEVEMENT_EVENT_PRESENTING);
+    FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
+    FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
+    FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+    OpenTalkWindow();
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
+    SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
+    ShowTalkMessage(gText_AchievementEvent_SpringMine_ReachedB100);
+    CloseTalkWindow();
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
+    VarSet(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B100_STATE, ACHIEVEMENT_EVENT_COMPLETED);
+    FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
+}

@@ -31,7 +31,7 @@ tools/scaninc/scaninc.exe
 graphics/archives/intro_title_screen/archive.*.bin
 __pycache__/
 tools/textproc/fomt-*
-tools/mary/mary
-tools/mary/mary.exe
-tools/mary/mary-check
-tools/mary/mary-check.exe
+tools/fomtscript/fomtscript
+tools/fomtscript/fomtscript.exe
+tools/fomtscript/fomtscript-check
+tools/fomtscript/fomtscript-check.exe

@@ -1,9 +1,0 @@
-#include "fomt_constants.mary.h"
-#include "fomt_callables.mary.h"
-#include "fomt_scripts.mary.h"
-
-void EventScript_0274_LocationInteraction_OpenInnDoorEntity05(void)
-{
-    PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
-    OpenDoor(DOOR_INN_2F_WEST);
-}

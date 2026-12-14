@@ -24,7 +24,7 @@ struct GameEventVariableList {
 
 
 // Saved at +0x214C. Packed members follow the actual VarGet/VarSet
-// storage order and use the canonical fomt_constants.mary.h names.
+// storage order and use the canonical fomt_constants.h names.
 // One-bit script fields keep the low bit of integer writes.
 // Unknown fields remain unk; padding and native uninitialized flags
 // must not be silently cleared. All four regional layouts agree.

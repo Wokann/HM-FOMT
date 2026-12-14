@@ -5,7 +5,7 @@
 #include "constants/field.h"
 #include "field.hh"
 #include "field_data.hh"
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 
 FieldPlot::FieldPlot()
     : soil_state(0), contents_type(0), contents_stage(0), growth_days(0), obstacle_durability(GetInitialObstacleDurability())

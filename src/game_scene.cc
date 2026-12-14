@@ -38,7 +38,7 @@
 #include "constants/global.h"
 #include "constants/maps.h"
 #include "constants/mines.h"
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 #include "hardware_sound.hh"
 #include "font.hh"
 #include "font_decimal.hh"

@@ -2,7 +2,7 @@
 #include <algorithm>
 #include "config.h"
 #include "script_vm.hh"
-#include "tools/mary/include/script_opcodes.h"
+#include "tools/fomtscript/include/script_opcodes.h"
 
 extern template JumpTableEnt const * std::__lower_bound(
     JumpTableEnt const *, JumpTableEnt const *, int const &,

@@ -50,7 +50,7 @@ extern template ScheduleEntry const * std::__upper_bound<
     ScheduleEntry const *, ScheduleEntry const *, u32 const &,
     NpcScheduleTimeCompare, ptrdiff_t *);
 
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 
 #include FOMT_TEXT_INCLUDE(npc_entity.cc)
 

@@ -1,0 +1,34 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0053_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn_FollowupDougDialogue.h"
+
+void EventScript_0053_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn_FollowupDougDialogue(void)
+{
+    if (VarGet(VAR_ANN_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+    {
+    }
+    if (VarGet(VAR_ANN_YELLOW_HEART_EVENT_CHOICE) == ANN_YELLOW_HEART_RESPONSE_LIKE_ANN)
+    {
+        SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
+        OpenTalkWindow();
+        SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
+        SetTalkNameplateCharacter(ENTITY_DOUG);
+        ShowTalkMessage(gText_LoveEvent_Ann_04_YellowHeart_LikeAnnResponse_FollowupDougAsksPlayerToCareForAnn);
+        CloseTalkWindow();
+        SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
+        MarkNpcSpokenTo(ENTITY_DOUG);
+    }
+    else
+    {
+        SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
+        OpenTalkWindow();
+        SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
+        SetTalkNameplateCharacter(ENTITY_DOUG);
+        ShowTalkMessage(gText_LoveEvent_Ann_04_YellowHeart_OnlyFriendsResponse_FollowupDougOffersMeal);
+        CloseTalkWindow();
+        SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
+        MarkNpcSpokenTo(ENTITY_DOUG);
+    }
+}

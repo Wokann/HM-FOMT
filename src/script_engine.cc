@@ -3,7 +3,7 @@
 #include "constants/blacksmith.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
-#include "fomt_callables.mary.h"
+#include "fomt_callables.h"
 #include "constants/events.h"
 #include "constants/festivals.h"
 #include "constants/food.h"
@@ -50,7 +50,7 @@ ScriptEngine::ScriptEngine(GameStateSaveImage * image, GameScene * current_scene
 
 void ScriptEngine::LoadById(int id, int context_value)
 {
-    Load(gMaryScriptTable[id]);
+    Load(gEventScriptTable[id]);
     event_context = context_value;
 }
 

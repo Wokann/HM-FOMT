@@ -1,0 +1,25 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0827_AchievementEvent_Pedometer_1000000000Steps.h"
+
+void EventScript_0827_AchievementEvent_Pedometer_1000000000Steps(void)
+{
+    VarSet(VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE, ACHIEVEMENT_EVENT_PRESENTING);
+    SetPlayerActorUpdateSuspended(TRUE);
+    FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
+    FadeInScreenWithoutSceneHook(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_FAST);
+    FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
+    PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
+    OpenTalkWindow();
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
+    SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
+    ShowTalkMessage(gText_AchievementEvent_Pedometer_1000000000Steps);
+    CloseTalkWindow();
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
+    VarSet(VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE, ACHIEVEMENT_EVENT_COMPLETED);
+    FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
+    SetPlayerActorUpdateSuspended(FALSE);
+}

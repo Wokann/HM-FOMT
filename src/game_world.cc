@@ -35,7 +35,7 @@
 #include "constants/songs.h"
 #include "constants/vars.h"
 #include "constants/weather.h"
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 #include "hardware_sound.hh"
 #include "script_engine.hh"
 #include "game_scene_script_queue.hh"

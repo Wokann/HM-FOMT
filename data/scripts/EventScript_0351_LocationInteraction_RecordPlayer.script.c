@@ -1,0 +1,82 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0351_LocationInteraction_RecordPlayer.h"
+
+void EventScript_0351_LocationInteraction_RecordPlayer(void)
+{
+    int var_0, var_1;
+    if (VarGet(VAR_HAS_RECORD_PLAYER) == TRUE)
+    {
+        var_0 = FALSE;
+        if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE)
+        {
+            var_1 = GetPlayerHeldArticleId();
+            switch (var_1)
+            {
+                case ITEM_ARTICLE_ALBUM_1:
+                case ITEM_ARTICLE_ALBUM_2:
+                case ITEM_ARTICLE_ALBUM_3:
+                case ITEM_ARTICLE_ALBUM_4:
+                case ITEM_ARTICLE_ALBUM_5:
+                case ITEM_ARTICLE_ALBUM_6:
+                case ITEM_ARTICLE_ALBUM_7:
+                case ITEM_ARTICLE_ALBUM_8:
+                case ITEM_ARTICLE_ALBUM_9:
+                case ITEM_ARTICLE_ALBUM_10:
+                case ITEM_ARTICLE_ALBUM_11:
+                case ITEM_ARTICLE_ALBUM_12:
+                case ITEM_ARTICLE_ALBUM_13:
+                case ITEM_ARTICLE_ALBUM_14:
+                case ITEM_ARTICLE_ALBUM_15:
+                    var_0 = TRUE;
+                    break;
+            }
+        }
+        if (var_0)
+        {
+            if (IsPlayerHeldItemWrapped() == TRUE)
+            {
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_RecordPlayer_RecordPlayer);
+                CloseTalkWindow();
+                return;
+            }
+            else
+            {
+                if (IsAlbumInRecordPlayer())
+                {
+                    UsePlayerHeldItem();
+                    var_1 = SwapRecordPlayerAlbum(var_1);
+                    SetPlayerHeldArticle(var_1);
+                }
+                else
+                {
+                    UsePlayerHeldItem();
+                    SwapRecordPlayerAlbum(var_1);
+                }
+            }
+        }
+        else
+        {
+            if (IsPlayerHoldingNothing() && IsAlbumInRecordPlayer())
+            {
+                var_1 = RemoveRecordPlayerAlbum();
+                SetPlayerHeldArticle(var_1);
+            }
+            else
+            {
+                OpenTalkWindow();
+                ShowTalkMessage(gText_LocationInteraction_RecordPlayer_RecordPlayer);
+                CloseTalkWindow();
+            }
+        }
+    }
+    else
+    {
+        OpenTalkWindow();
+        ShowTalkMessage(gText_LocationInteraction_RecordPlayer_Table);
+        CloseTalkWindow();
+    }
+}

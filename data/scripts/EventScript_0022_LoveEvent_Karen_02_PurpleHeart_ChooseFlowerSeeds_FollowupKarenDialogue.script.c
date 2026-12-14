@@ -1,0 +1,36 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0022_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKarenDialogue.h"
+
+void EventScript_0022_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKarenDialogue(void)
+{
+    if (VarGet(VAR_KAREN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+    {
+    }
+    if (VarGet(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE) == KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS)
+    {
+        SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
+        OpenTalkWindow();
+        SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
+        ShowTalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_FavorableChoice);
+        CloseTalkWindow();
+        SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
+        MarkNpcSpokenTo(ENTITY_KAREN);
+    }
+    else
+    {
+        SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
+        OpenTalkWindow();
+        SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
+        ShowTalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_UnfavorableChoice);
+        CloseTalkWindow();
+        SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
+        MarkNpcSpokenTo(ENTITY_KAREN);
+    }
+}

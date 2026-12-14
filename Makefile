@@ -151,7 +151,7 @@ compare: all
 .PHONY: all tools compare clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
         $(REGION_CLEAN_TARGETS) $(LEGACY_REGION_TARGETS)
 
-# Select one encoding table for C/C++, guides, and Mary scripts.
+# Select one encoding table for C/C++, guides, and FoMTScript scripts.
 TEXT_CHARMAP ?= charmap.txt
 
 TEXT_DIR := text
@@ -167,51 +167,51 @@ REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/
     $(filter-out $(REGION_TEXT_FRAGMENTS) $(STAFF_CREDITS_SOURCE),$(REGION_TEXT_SOURCES)))
 REGION_TEXT_DEPS := $(REGION_TEXT_OBJS:.o=.d)
 
-MARY_SOURCE_DIR := data/scripts
-MARY_SCRIPT_TEXT_DIR := text/$(REGION_DIR)/script
-MARY_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
-MARY_LIBRARY := include/fomt_callables.mary.h
-MARY_SCRIPT_TABLE := include/fomt_scripts.mary.h
-MARY_CONSTANTS := include/fomt_constants.mary.h
-MARY_SOURCES := $(wildcard $(MARY_SOURCE_DIR)/*.mary.c)
-MARY_BUNDLE_STAMP := $(MARY_OUTPUT_DIR)/.mary-bundle.stamp
-MARY_SCRIPTS_ASM := $(MARY_OUTPUT_DIR)/scripts.s
-MARY_SCRIPT_TABLE_ASM := $(MARY_OUTPUT_DIR)/script_table.s
-MARY_SCRIPTS_BIN := $(MARY_OUTPUT_DIR)/scripts.bin
-MARY_BUNDLE_DEP := $(MARY_OUTPUT_DIR)/scripts.d
-MARY_BUNDLE_OUTPUTS := $(MARY_SCRIPTS_ASM) $(MARY_SCRIPT_TABLE_ASM) $(MARY_SCRIPTS_BIN) $(MARY_BUNDLE_DEP)
-MARY_SCRIPTS_OBJ := $(MARY_OUTPUT_DIR)/scripts.o
-MARY_SCRIPT_TABLE_OBJ := $(MARY_OUTPUT_DIR)/script_table.o
+SCRIPT_SOURCE_DIR := data/scripts
+SCRIPT_TEXT_DIR := text/$(REGION_DIR)/script
+SCRIPT_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
+SCRIPT_LIBRARY := include/fomt_callables.h
+SCRIPT_TABLE := include/fomt_scripts.h
+SCRIPT_CONSTANTS := include/fomt_constants.h
+SCRIPT_SOURCES := $(wildcard $(SCRIPT_SOURCE_DIR)/*.script.c)
+SCRIPT_BUNDLE_STAMP := $(SCRIPT_OUTPUT_DIR)/.script-bundle.stamp
+SCRIPTS_ASM := $(SCRIPT_OUTPUT_DIR)/scripts.s
+SCRIPT_TABLE_ASM := $(SCRIPT_OUTPUT_DIR)/script_table.s
+SCRIPTS_BIN := $(SCRIPT_OUTPUT_DIR)/scripts.bin
+SCRIPT_BUNDLE_DEP := $(SCRIPT_OUTPUT_DIR)/scripts.d
+SCRIPT_BUNDLE_OUTPUTS := $(SCRIPTS_ASM) $(SCRIPT_TABLE_ASM) $(SCRIPTS_BIN) $(SCRIPT_BUNDLE_DEP)
+SCRIPTS_OBJ := $(SCRIPT_OUTPUT_DIR)/scripts.o
+SCRIPT_TABLE_OBJ := $(SCRIPT_OUTPUT_DIR)/script_table.o
 
-ALL_OBJS += $(REGION_TEXT_OBJS) $(MARY_SCRIPTS_OBJ) $(MARY_SCRIPT_TABLE_OBJ)
-ALL_DEPS += $(REGION_TEXT_DEPS) $(MARY_BUNDLE_DEP)
+ALL_OBJS += $(REGION_TEXT_OBJS) $(SCRIPTS_OBJ) $(SCRIPT_TABLE_OBJ)
+ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 
-.SECONDARY: $(MARY_BUNDLE_OUTPUTS)
+.SECONDARY: $(SCRIPT_BUNDLE_OUTPUTS)
 
 # Bootstrap generated type metadata before scanning headers. Only actual
 # include users acquire a normal dependency on it in their compiler .d file.
 $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 
-# Mary owns the complete packed RIFF script stream.  Its three headers remain
+# FoMTScript owns the complete packed RIFF script stream.  Its three headers remain
 # explicit inputs: callables and slot names live with the selected scripts,
 # while the C/C++-shared constant table lives in include/.
-# Use the same optional configuration for native code and Mary.
+# Use the same optional configuration for native code and FoMTScript.
 CONFIG_DEFINES = $(shell $(CPP) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
-$(MARY_BUNDLE_STAMP): Makefile include/config.h $(MARY_TOOL) $(MARY_SOURCES) $(MARY_LIBRARY) $(MARY_SCRIPT_TABLE) $(MARY_CONSTANTS) $(TEXT_CHARMAP)
-	@mkdir -p $(MARY_OUTPUT_DIR)
-	@$(MARY_TOOL) bundle $(MARY_SOURCE_DIR) -o $(MARY_OUTPUT_DIR) --layout packed \
-		--library $(MARY_LIBRARY) --script-table $(MARY_SCRIPT_TABLE) --constants $(MARY_CONSTANTS) \
-		--charmap $(TEXT_CHARMAP) -I include -I $(MARY_SCRIPT_TEXT_DIR) \
-		--dep-target $(MARY_BUNDLE_STAMP) -D MARY_FOMT_$(GAME_REGION) $(CONFIG_DEFINES)
+$(SCRIPT_BUNDLE_STAMP): Makefile include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
+	@mkdir -p $(SCRIPT_OUTPUT_DIR)
+	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
+		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
+		--charmap $(TEXT_CHARMAP) -I include -I $(SCRIPT_TEXT_DIR) \
+		--dep-target $(SCRIPT_BUNDLE_STAMP) -D MARY_FOMT_$(GAME_REGION) $(CONFIG_DEFINES)
 	@touch $@
 
-$(MARY_BUNDLE_OUTPUTS): $(MARY_BUNDLE_STAMP)
+$(SCRIPT_BUNDLE_OUTPUTS): $(SCRIPT_BUNDLE_STAMP)
 
-$(MARY_SCRIPTS_OBJ): $(MARY_SCRIPTS_ASM)
+$(SCRIPTS_OBJ): $(SCRIPTS_ASM)
 	@echo "AS $<"
 	@$(AS) $(ASFLAGS) $< -o $@
 
-$(MARY_SCRIPT_TABLE_OBJ): $(MARY_SCRIPT_TABLE_ASM)
+$(SCRIPT_TABLE_OBJ): $(SCRIPT_TABLE_ASM)
 	@echo "AS $<"
 	@$(AS) $(ASFLAGS) $< -o $@
 

@@ -1115,7 +1115,7 @@ JP 的可选修复使用本次婚约对象；生日查询、婚期写入及 `IsW
 
 - 已核对具名全局符号的值、大小和类型。直接从最终 ROM 读取地址字和分支指令，按输入对象的目标符号、加数以及 ARM/Thumb 编码独立计算目标，四版全部一致。执行段内的 ABS32 都位于汇编器标记的数据区。唯一使用的 libgcc 成员含 15 个寄存器间接跳转入口，其实际 ROM 内容已核对。
 - 逐个核对已链接可执行输入段的 ARM/Thumb 映射。没有发现无重定位、越过所属输入段的直接分支，也没有发现越界的 Thumb 字面量读取。常量池中各版两个 `0x08083F40` 由 UI 代码用于设置混色寄存器。对基本块内可求值的常量构造及直接访存也作了筛选；它不能穷尽跨调用、跨基本块或由运行时索引计算的目标。
-- 对只读数据逐字节滑窗检索可能的 ROM 地址。候选主要来自采样、地形、图形、字体及脚本负载，不能按数值替换。以真实对象格式核实了每版 1,328 个 Mary 脚本的分支和字符串索引、992 张 switch 表，以及图书目录和工作人员行表。四版装载段的实际内容均与 ROM 对应（卡带头由 gbafix 填写），装载末尾至镜像末尾均为 FF。
+- 对只读数据逐字节滑窗检索可能的 ROM 地址。候选主要来自采样、地形、图形、字体及脚本负载，不能按数值替换。以真实对象格式核实了每版 1,328 个 FoMTScript 脚本的分支和字符串索引、992 张 switch 表，以及图书目录和工作人员行表。四版装载段的实际内容均与 ROM 对应（卡带头由 gbafix 填写），装载末尾至镜像末尾均为 FF。
 - 四版正常构建分别逐字节匹配基准 ROM。四份已有汉化也走普通区域构建流程，所得 SHA-1 与这次修改前的汉化产物一致。此处采用真实布局变动和静态证据，没有另做人工移址或运行时全流程试验。
 
 ### 仍依赖相邻内容的原版行为
@@ -1446,7 +1446,7 @@ JP／US／EU／DE 的 ROM 数据 ABS32 字段分别核对 14,372／14,416／14,4
 3,572／4,257／4,257／4,296 项，均直接指向对象起点。
 
 原址字节滑窗的 17／51／212／49 个候选均已落实到像素、采样、字形索引、
-压缩负载、索引归档字段或 Mary 指令窗口。进一步扫描移位数据对象内部范围，
+压缩负载、索引归档字段或 FoMTScript 指令窗口。进一步扫描移位数据对象内部范围，
 普通代码／数据中出现 247／246／246／246 个数值窗口；这些来自常量池中跨项
 或填充的非对齐窗口，以及已有类型明确的坐标、位域、尺寸、时长、频率和字形
 数据，未据此添加伪指针。ELF 符号的 size 记录不等于真实文本长度，尤其不能
@@ -1817,7 +1817,7 @@ animal_data 末尾原 16 字节块现已按实际读取关系分为 gUnk_080F080
 
 ## 恢复动物数据中的实体索引数组并核对前段记录字段（1790–1796，2026-11-10）
 
-按当前四版物理布局继续核对 field_data、item、animal_data。animal_data 中原先整体写成字节的 gUnk_080F0748、gUnk_080F0770，经 GameSceneWorld::vfunc_BC / func_0801EAA0 的实际读取确认，分别是 10 项、36 项 u32 实体槽位索引。四版均以 LDR 读取元素，指针每次递进 4 字节，再以索引乘 4 读取 world+8 的 entities[]。现在恢复为普通 u32[]，使用现有 fomt_constants.mary.h 的 ENTITY_* 常量；不再把整数的高三个零字节表现为独立数据。两表不同更新阶段的完整语义尚未确认，保留原有 unk 符号，不猜测改名。
+按当前四版物理布局继续核对 field_data、item、animal_data。animal_data 中原先整体写成字节的 gUnk_080F0748、gUnk_080F0770，经 GameSceneWorld::vfunc_BC / func_0801EAA0 的实际读取确认，分别是 10 项、36 项 u32 实体槽位索引。四版均以 LDR 读取元素，指针每次递进 4 字节，再以索引乘 4 读取 world+8 的 entities[]。现在恢复为普通 u32[]，使用现有 fomt_constants.h 的 ENTITY_* 常量；不再把整数的高三个零字节表现为独立数据。两表不同更新阶段的完整语义尚未确认，保留原有 unk 符号，不猜测改名。
 
 这两张表仍为 40、144 字节，各版各有一处实际 ABS32 入向重定位，来自 game_world；原有符号、物理顺序及自然四字节对齐保持。原生循环当前分别固定读取 10、36 项，因而只能据此确认对象类型和现有入口引用，不能声称增删条目已自动更新循环上限。
 
@@ -1940,7 +1940,7 @@ WSL make -j16 阶段 1746 四版均完成：JP/US/EU/DE 的完整 8,388,608 字�
 
 同时核实钓鱼、配方、闪屏和地图补丁参数的 106 个窗口。配方的 20 字节记录只解释前 8 字节的半字标量，后面的三个指针字段仍按真实重定位处理；钓鱼的 32 字节记录只解释前 30 字节，尾部 ABI 填充不混入字段。其余三表按实际字节读取和成员边界核对，没有按文件名整块忽略。
 
-连同 1731 的已核实项，四版各有 21,226 个候选窗口得到格式解释。尚待核查的数值窗口为 JP 12,170、US 12,145、EU 12,144、DE 12,152；这些均不是已经确认的遗漏指针。仍保留音频的 19 个头部/序列窗口和地形的 3 个跨对象窗口，以及图形、字形、Mary 脚本和其他数据的候选。格式边界证据不能替代编码引用、字段容量、全部调用方及动态长度关系的后续审计。
+连同 1731 的已核实项，四版各有 21,226 个候选窗口得到格式解释。尚待核查的数值窗口为 JP 12,170、US 12,145、EU 12,144、DE 12,152；这些均不是已经确认的遗漏指针。仍保留音频的 19 个头部/序列窗口和地形的 3 个跨对象窗口，以及图形、字形、FoMTScript 脚本和其他数据的候选。格式边界证据不能替代编码引用、字段容量、全部调用方及动态长度关系的后续审计。
 
 本轮只读取已匹配的 1721 产物、当前源码和现有结构定义，没有改动程序、编译器、预处理器或 LDS，没有重复整版构建。证据：payload-classifications-1733-<region>.json、scalar-field-classifications-1734-<region>.json 及两个 summary，均位于本任务外部分析目录。
 
@@ -4414,7 +4414,7 @@ GNU section。菜单核心与选择核心依赖仍单独保留，未强行并入
 
 地形属性区补充引用核查：四版每版 260 项实际目录重定位已确认。其余数值命中
 已逐项归为指令重叠、对齐与整数重叠、PCM 样本、归档索引/OAM/图块/色板、字体
-索引、现有资源工具生成的图像载荷及 Mary 脚本范围。无未归属数值命中；其中
+索引、现有资源工具生成的图像载荷及 FoMTScript 脚本范围。无未归属数值命中；其中
 Mary 范围仅记录归属，不等同于证明脚本内部的动态引用。没有将图像或指令的
 偶然四字节组合改成虚假指针。普通 CPU 目录引用无需再补写原始地址。
 
@@ -5298,7 +5298,7 @@ GameMenuPanel 替换原来的 GameSceneMenuOwnedDataPrefix；+00 指向 Hardware
 CreateScene 对应。核心与场景虚表逐字核对 ROM，保留其物理顺序。
 
 本组地址形窗口已全部归类：商品 ID、钓鱼权重、音高查表、字形索引、
-压缩 tile/tilemap、PCM 数据及波形头长度、Mary 指令和相对目录字段等。
+压缩 tile/tilemap、PCM 数据及波形头长度、FoMTScript 指令和相对目录字段等。
 Mary CODE 的相对分支逐项解码并确认目标为指令边界，STR/JUMP 按格式
 核对字段；没有把数值碰巧像地址的内容改成原生指针。
 私有证据：farm-map-core-owner-plan/reference-audit/static-review/applied，
@@ -5648,7 +5648,7 @@ gift-wrapping-core-reference-audit、gift-wrapping-core-native-prepared。尚未
 - compressed UI tiles：2 个。
 - graphics resource payload：14 个。
 - map terrain data/grid：112 个。
-- unaligned window across Mary script relative table fields：19 个。
+- unaligned window across FoMTScript script relative table fields：19 个。
 - unaligned window overlapping a relocated pool word：26 个。
 - unaligned window overlapping real data pointers：3 个。
 - window overlaps mapped ARM/Thumb instruction bytes：460 个。
@@ -7605,7 +7605,7 @@ JP 字库的相邻半字索引。这些样本和索引保留原值。
 具体要求：
 
 1. 四版分别按真实 ROM 顺序建立完整区间清单，覆盖代码、常量池、跳转表、
-   文本、数组、结构、图形 tile/map/palette/OAM、压缩归档、音频、Mary 脚本、
+   文本、数组、结构、图形 tile/map/palette/OAM、压缩归档、音频、FoMTScript 脚本、
    IWRAM 装载镜像及填充。注明存储区间、运行地址、源文件、消费者和证据。
    输入 `.o` 的边界不能替代其中各个独立对象的边界。
 2. 所有可执行字节至少恢复成实际 ARM/Thumb 指令；识别函数入口及函数内部
@@ -8485,7 +8485,7 @@ agbcp/ARM 寄存器移位结果，其 C++ 移位 32 表达式不作可移植保�
 
 证据：私有 hardware-resource-133d2199 下 audit-notes.json、summary.json、
 四版 boundaries/incoming/outgoing/direct-branch 报告、code-candidate-exclusions.json、
-resource_candidate_classification.json、mary-candidate-classification.json、
+resource_candidate_classification.json、script-candidate-classification.json、
 collection_and_bitmap_semantics.json、source-edit-manifest.json、type-renames.json、
 native-validation.json、native-map-validation.json 和四版 native-compare.log。
 
@@ -8511,7 +8511,7 @@ BL另以真实指令及THM_CALL证实，未把分析器覆盖视作完整引用�
 证据：私有 obj-tile-pool-f0f42bcd 下 audit-notes.json、summary.json、各版
 boundaries/incoming/outgoing/direct-branch 报告、source-layout-abi-review.json、
 code-candidate-exclusions.json、resource_candidate_classification.json、
-mary-candidate-classification.json、obj_tile_pool_semantics.json、source-edit-manifest.json、
+script-candidate-classification.json、obj_tile_pool_semantics.json、source-edit-manifest.json、
 symbol-renames.json、native-validation.json、native-map-validation.json及compare日志。
 
 ## 硬件常量使用补正（2026-11-05）

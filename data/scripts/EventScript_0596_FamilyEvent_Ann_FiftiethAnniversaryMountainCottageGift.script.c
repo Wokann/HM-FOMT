@@ -1,0 +1,61 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0596_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift.h"
+
+void EventScript_0596_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift(void)
+{
+    ChangeMap(MAP_FARMHOUSE, X(265), Y(138));
+    PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_LOVE_EVENT);
+    SetEntityPosition(ENTITY_PLAYER, X(265), Y(138), FACING_UP);
+    if (IsPlayerHoldingNothing())
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
+    }
+    else
+    {
+        SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
+    }
+    SetEntityPosition(ENTITY_ANN, X(265), Y(114), FACING_DOWN);
+    SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IDLE);
+    if (VarGet(VAR_ANN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
+    {
+        if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+        {
+            SetEntityPosition(ENTITY_CHILD, X(292), Y(84), FACING_DOWN);
+            if (VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
+            {
+                SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
+            }
+            else
+            {
+                SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_PRE_WALKING_IDLE);
+            }
+        }
+        else
+        {
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
+        }
+    }
+    FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    VarSet(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    OpenTalkWindow();
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
+    ShowTalkHeartIndicator(ENTITY_ANN);
+    ShowTalkMessage(gText_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift_Announcement);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
+    ShowTalkHeartIndicator(ENTITY_ANN);
+    ShowTalkMessage(gText_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift_VisitSuggestion);
+    CloseTalkWindow();
+    MarkNpcSpokenTo(ENTITY_ANN);
+    VarSet(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_COMPLETED);
+    BuildMountainCottage();
+    FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+    ChangeMap(MAP_FARMHOUSE, X(327), Y(112));
+    SetEntityPosition(ENTITY_PLAYER, X(327), Y(112), FACING_LEFT);
+    FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
+}

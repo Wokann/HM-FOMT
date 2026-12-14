@@ -1,0 +1,20 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0774_NPCEvent_Elli_StudiesMedicineForEllensLegs_FollowupDoctorDialogue.h"
+
+void EventScript_0774_NPCEvent_Elli_StudiesMedicineForEllensLegs_FollowupDoctorDialogue(void)
+{
+    if (VarGet(VAR_ELLI_STUDIES_MEDICINE_FOR_ELLENS_LEGS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
+    {
+        SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
+        OpenTalkWindow();
+        SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
+        SetTalkNameplateCharacter(ENTITY_DOCTOR);
+        ShowTalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_Doctor_Followup_DoctorBelievesElliWillSucceed);
+        CloseTalkWindow();
+        MarkNpcSpokenTo(ENTITY_DOCTOR);
+        SetEntityFacing(ENTITY_DOCTOR, FACING_LEFT);
+    }
+}

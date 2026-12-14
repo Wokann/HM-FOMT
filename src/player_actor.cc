@@ -41,7 +41,7 @@
 #include <new>
 #include <algorithm>
 
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 
 extern template u8 const * std::find(u8 const *, u8 const *, u8 const &);
 

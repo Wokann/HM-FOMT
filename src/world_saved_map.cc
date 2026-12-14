@@ -15,7 +15,7 @@
 #include "map_patch_flags.hh"
 #include "compression.hh"
 #include "game_state.hh"
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 #include "map_data.hh"
 #include "map_selection.h"
 #include "field_render_rect_descriptors.hh"

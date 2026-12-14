@@ -1,0 +1,17 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0912_RivalEvent_AnnAndCliff_03_GreenHeart_InnResidencyInvitation_FollowupCliffDialogue.h"
+
+void EventScript_0912_RivalEvent_AnnAndCliff_03_GreenHeart_InnResidencyInvitation_FollowupCliffDialogue(void)
+{
+    SetEntityFacing(ENTITY_CLIFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
+    OpenTalkWindow();
+    SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
+    SetTalkNameplateCharacter(ENTITY_CLIFF);
+    ShowTalkMessage(gText_RivalEvent_AnnAndCliff_03_GreenHeart_InnResidencyInvitation_FollowupCliffDialogue_CliffExplainsHeNowLivesInAnInnGuestRoom);
+    CloseTalkWindow();
+    SetEntityFacing(ENTITY_CLIFF, FACING_UP);
+    MarkNpcSpokenTo(ENTITY_CLIFF);
+}

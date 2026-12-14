@@ -18,7 +18,7 @@
 #include "time_of_day_types.hh"
 #include "utility/algorithm.hh"
 #include "utility/vec2.hh"
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 
 #include FOMT_TEXT_INCLUDE(harvest_sprite_actor.cc)
 extern "C" ActorBehaviorTiming const gHarvestSpriteWanderTimings[5] = {

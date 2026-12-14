@@ -1,6 +1,6 @@
 #include "map_terrain.hh"
 #include "unknown_types.hh"
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 
 extern "C" bool IsMapTerrainBoxBlocked(MapTerrainView const & map, Box const & box)
 {

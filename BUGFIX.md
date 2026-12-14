@@ -132,7 +132,7 @@ JP 在设为无信号后调用隐藏节目，由该节目处理播放和结束�
 
 只为三个海外版的两个入口补上本版隐藏节目调用；保留节目原有星期、日期、重复次数和文本。
 
-**相关文件：** [JP 入口](data/scripts/EventScript_0356_TV_ChannelDispatcher.mary.c) · [US 换台入口](data/scripts/EventScript_0540_TV_EntertainmentChannel.mary.c) · [隐藏节目](data/scripts/EventScript_1032_TV_4AMHiddenBroadcast.mary.c) · [VM 初始化](src/script_vm.cc)
+**相关文件：** [JP 入口](data/scripts/EventScript_0356_TV_ChannelDispatcher.script.c) · [US 换台入口](data/scripts/EventScript_0540_TV_EntertainmentChannel.script.c) · [隐藏节目](data/scripts/EventScript_1032_TV_4AMHiddenBroadcast.script.c) · [VM 初始化](src/script_vm.cc)
 
 <a id="de-profile-tv"></a>
 ### 人物介绍节目未接收频道输入
@@ -151,7 +151,7 @@ JP、US、EU 使用 `var_0 = ShowTelevisionMessage(...)`，将输入送入后续
 
 仅恢复 DE 该项的电视消息调用与返回值保存；其他慢速台词保持原样。与 4:44 问题分开处理。
 
-**相关文件：** [DE 分派](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.c) · [频道定义](include/fomt_constants.mary.h)
+**相关文件：** [DE 分派](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.script.c) · [频道定义](include/fomt_constants.h)
 
 <a id="jp-link-retry"></a>
 ### 联机失败消息沿用旧窗口状态
@@ -208,7 +208,7 @@ JP、US、EU 在春 19 日消息后结束该分支。
 
 仅补 DE 分支结束；保持 19 日消息及频道选择。
 
-**相关文件：** [DE 节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.mary.c)
+**相关文件：** [DE 节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.script.c)
 
 <a id="category-mechanics"></a>
 ## 养成、经济与事件条件
@@ -282,7 +282,7 @@ JP 指南及三个海外版数据均为 50、120、200 G。
 
 JP 开启 `BUGFIX` 时与海外版共用同一顺序，先保存实际入睡时间，再将时钟设为 06:00。JP 关闭 `BUGFIX` 时保留原版顺序。固定床效果、花瓶与早餐逻辑保持原样。
 
-**相关文件：** [次日过渡](data/scripts/EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay.mary.c) · [保存与恢复](src/game_scene.cc) · [床效果](data/scripts/EventScript_0425_LocationInteraction_FarmhouseBedSleepChoice.mary.c) · [晚起判断](data/scripts/EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing.mary.c)
+**相关文件：** [次日过渡](data/scripts/EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay.script.c) · [保存与恢复](src/game_scene.cc) · [床效果](data/scripts/EventScript_0425_LocationInteraction_FarmhouseBedSleepChoice.script.c) · [晚起判断](data/scripts/EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing.script.c)
 
 <a id="jp-birth-affection"></a>
 ### 幼畜出生好感度计算错误
@@ -320,7 +320,7 @@ JP、DE 在确认前调用 `SetPlayerNicknameForSpouse` 保存所选文本。
 
 仅在 US、EU 第二选项补上写回，采用当前选项已有字符串；不改其他昵称分支。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0079_LoveEvent_Elli_NicknameChoice.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0079_LoveEvent_Elli_NicknameChoice.script.c)
 
 <a id="jp-wedding-birthdays"></a>
 ### 婚期未完整避开双方生日及节日事件
@@ -339,7 +339,7 @@ JP、DE 在确认前调用 `SetPlayerNicknameForSpouse` 保存所选文本。
 
 JP 开启 `BUGFIX` 后采用海外版已有的婚期计算流程：用本次婚约对象取得生日，每次顺延后重新检查双方生日和避让条件；同时在自己的日期避让表中补入秋 30 日和冬 25 日，与海外已有规则一致。海外三版保持原有流程和表内容。关闭开关时仍使用原版 JP 实现和 25 项日期表。
 
-**相关文件：** [婚期计算](src/script_engine.cc) · [订婚／已婚查询](src/npc_collection.cc) · [日期表](src/wedding_date.cc) · [日历节日](src/scene_calendar_core.cc) · [JP 每日更新](data/scripts/EventScript_0982_SystemEvent_ResetDailyWorldState.mary.c) · [原生证据](docs/mary-native-audit/events/event_state_registration.md)
+**相关文件：** [婚期计算](src/script_engine.cc) · [订婚／已婚查询](src/npc_collection.cc) · [日期表](src/wedding_date.cc) · [日历节日](src/scene_calendar_core.cc) · [JP 每日更新](data/scripts/EventScript_0982_SystemEvent_ResetDailyWorldState.script.c) · [原生证据](docs/mary-native-audit/events/event_state_registration.md)
 
 <a id="ann-heart"></a>
 ### 玩家已娶别人仍显示琳的爱心
@@ -358,7 +358,7 @@ JP 开启 `BUGFIX` 后采用海外版已有的婚期计算流程：用本次婚�
 
 四版重复对话加上首谈条件；保留琳与玩家及与克里夫的原有婚后分支。
 
-**相关文件：** [JP 对话](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.c)
+**相关文件：** [JP 对话](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c)
 
 <a id="audit-a09"></a>
 ### JP及DE卡莲婚后询问玩家婚姻状态错误
@@ -385,7 +385,7 @@ JP 开启 `BUGFIX` 后采用海外版已有的婚期计算流程：用本次婚�
 
 `UNIFY_REGIONS` 才将这些合法差异按所选复用方式整理为四版144个同名、同序的文本槽；该统一不把异文认定为错误，也不影响上述真实修复。具体措辞与复用范围见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)。两个开关均关闭时保留各版原文、头像及调用。
 
-**相关文件：** [共用脚本](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.c) · [日版文本](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [美版文本](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [欧版文本](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [德版文本](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h)
+**相关文件：** [共用脚本](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) · [日版文本](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [美版文本](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [欧版文本](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [德版文本](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h)
 
 <a id="curry-powder-price"></a>
 ### 杂货店咖喱粉货架报价错误
@@ -404,7 +404,7 @@ JP 开启 `BUGFIX` 后采用海外版已有的婚期计算流程：用本次婚�
 
 沿用各版购物教学的价格，将货架台词中的 100 G 改为 50 G。
 
-**相关文件：** [实际购买](src/scene_supermarket.cc) · [共享脚本](data/scripts/EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase.mary.c) · [购物教学](data/scripts/EventScript_0423_TutorialEvent_Shopping_BuyItemsAtStoreCounter.mary.c)
+**相关文件：** [实际购买](src/scene_supermarket.cc) · [共享脚本](data/scripts/EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase.script.c) · [购物教学](data/scripts/EventScript_0423_TutorialEvent_Shopping_BuyItemsAtStoreCounter.script.c)
 
 <a id="lake-mine-decade-rock-weights"></a>
 ### 湖矿 B201–B250 的整十层选错岩石权重
@@ -427,7 +427,7 @@ GBA 时期的两份民间攻略记载有别。2007 年中文攻略把两种宝�
 
 让 B210、B220、B230、B240、B250 使用 GBA 原有的索引 53，两种宝石在该行的取样率各为 1/256。
 
-**相关文件：** [岩石权重选择](src/mine_floor.cc) · [权重行索引](include/mine_weight_rows.h) · [权重表](src/mine_floor_items.c) · 矿场研究第 8 集（[共享脚本](data/scripts/EventScript_1056_TV_MineResearchGroup.mary.c)）
+**相关文件：** [岩石权重选择](src/mine_floor.cc) · [权重行索引](include/mine_weight_rows.h) · [权重表](src/mine_floor_items.c) · 矿场研究第 8 集（[共享脚本](data/scripts/EventScript_1056_TV_MineResearchGroup.script.c)）
 
 <a id="jp-winter-grass-growth"></a>
 ### 日版牧草在冬季继续生长
@@ -446,7 +446,7 @@ JP 秋 23 日农舍入门节目说牧草冬季埋在雪下，到春天才重新�
 
 JP 同时采用海外版的入冬重置和冬季停长逻辑。
 
-**相关文件：** [田地每日与换季更新](src/field.cc) · [JP 秋 23 日节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.mary.c) · [地区差异](REGIONAL_DIFFERENCES.md)
+**相关文件：** [田地每日与换季更新](src/field.cc) · [JP 秋 23 日节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.script.c) · [地区差异](REGIONAL_DIFFERENCES.md)
 
 <a id="category-interface"></a>
 ## 菜单选项、记录与显示
@@ -490,7 +490,7 @@ JP 同时采用海外版的入冬重置和冬季停长逻辑。
 
 仅修复时将DE三处归到带末尾\p的现成主句，保留完整控制序列。默认仍保留原调用和控制。
 
-**相关文件：** [脚本](data/scripts/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.mary.c) · [JP](text/jp/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.mary.h) · [US](text/us/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.mary.h) · [EU](text/eu/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.mary.h) · [DE](text/de/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.script.c) · [JP](text/jp/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.h) · [US](text/us/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.h) · [EU](text/eu/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.h) · [DE](text/de/script/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.h)
 
 <a id="goddess-player-birthday-option"></a>
 ### 海外女神玩家生日选项误写为纪念日
@@ -509,7 +509,7 @@ GBA JP菜单、日期条件和海外现成birthday变体可确认。重制 `msg_
 
 仅修复把错误主槽改为已有My birthday／Mein Geburtstag，真正的结婚纪念日选项不动。原答题逻辑和槽位次序不改。
 
-**相关文件：** [脚本](data/scripts/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.mary.c) · [JP](text/jp/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.mary.h) · [US](text/us/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.mary.h) · [EU](text/eu/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.mary.h) · [DE](text/de/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.script.c) · [JP](text/jp/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.h) · [US](text/us/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.h) · [EU](text/eu/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.h) · [DE](text/de/script/EventScript_0861_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice.h)
 
 <a id="wrapping-tool-icons"></a>
 ### 包装画面把升级农具画成基础农具
@@ -587,7 +587,7 @@ JP 的菜单显示与三条胜负／结果消息分支一致。
 
 仅重排三个海外版 `TalkChoice3` 的文本实参，不改随机数、胜负判断、连胜累加或奖金。
 
-**相关文件：** [JP 脚本](data/scripts/EventScript_1040_TV_HarvestGoddessRockPaperScissors.mary.c)
+**相关文件：** [JP 脚本](data/scripts/EventScript_1040_TV_HarvestGoddessRockPaperScissors.script.c)
 
 <a id="audit-a07"></a>
 ### 海外艾利产后生日选项错位
@@ -612,7 +612,7 @@ JP产后为玩家、艾利、孩子生日；孩子称呼沿用同语言女神生
 
 恢复孩子生日选项，并按原来的正确答案位置重排产后菜单；产前菜单与好感判定不改。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [海外菜单及结果分支](data/scripts/EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice.mary.c)
+**相关文件：** [海外菜单及结果分支](data/scripts/EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice.script.c)
 
 <a id="audit-a08"></a>
 ### 海外女神产前生日选项错位
@@ -637,7 +637,7 @@ JP为纪念日、玩家生日、女神生日；海外现有字符串足够恢复
 
 只调整产前菜单参数顺序，产后已经正确的菜单和判定保持不变。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [女神生日两套菜单](data/scripts/EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice.mary.c)
+**相关文件：** [女神生日两套菜单](data/scripts/EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice.script.c)
 
 <a id="de-rival-wedding-work-choice"></a>
 ### 德版婚礼暂缓出席选项把自己工作译成给对方工作
@@ -656,7 +656,7 @@ GBA第二选项实际设置暂缓出席标志，卡特随后让玩家工作结�
 
 仅在BUGFIX下将三处选项改用 `Ich muss arbeiten.`（我得工作），保留菜单位置、无Press形式及原暂缓逻辑；U自动继承，默认不变。
 
-**相关文件：** [0879](data/scripts/EventScript_0879_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice.mary.c) · [0919](data/scripts/EventScript_0919_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceChoice.mary.c) · [0957](data/scripts/EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice.mary.c)
+**相关文件：** [0879](data/scripts/EventScript_0879_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice.script.c) · [0919](data/scripts/EventScript_0919_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceChoice.script.c) · [0957](data/scripts/EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice.script.c)
 
 <a id="fishing-message-width"></a>
 ### 钓获提示长名称覆盖行首
@@ -675,7 +675,7 @@ US／EU原You fished a {Var1}.中漂流瓶、海贼宝藏展开为33／29格；D
 
 英文特殊物品名移到下一行；DE三个尺寸模板去掉鱼名后的多余空格，不改鱼种名或引擎换行规则。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0976_AchievementEvent_Fishing_MilestoneReward.mary.c) · [钓获取名](src/fishing.cc) · [回绕规则](src/ui_text_rows.cc)
+**相关文件：** [共享脚本](data/scripts/EventScript_0976_AchievementEvent_Fishing_MilestoneReward.script.c) · [钓获取名](src/fishing.cc) · [回绕规则](src/ui_text_rows.cc)
 
 <a id="de-link-options"></a>
 ### 德版联机确认选项残留英语
@@ -734,11 +734,11 @@ JP／US／EU是收获与失败；本栏实际读取收获数和失败数。
 
 对应的文本文件：
 
-- US：[NPCEvent_Ann_DialogueAndGiftResponses](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.c) · [NPCEvent_Harris_DialogueAndGiftResponses](data/scripts/EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses.mary.c) · [TV_FairyAndMeHisStory](data/scripts/EventScript_1036_TV_FairyAndMeHisStory.mary.c) · [TV_MyDearPrincess](data/scripts/EventScript_1034_TV_MyDearPrincess.mary.c)
-- EU：[NPCEvent_Ann_DialogueAndGiftResponses](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.c) · [NPCEvent_Harris_DialogueAndGiftResponses](data/scripts/EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses.mary.c) · [TV_FairyAndMeHisStory](data/scripts/EventScript_1036_TV_FairyAndMeHisStory.mary.c) · [TV_MyDearPrincess](data/scripts/EventScript_1034_TV_MyDearPrincess.mary.c)
-- DE：[NPCEvent_Duke_GrapeHarvestInvitation](data/scripts/EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation.mary.c) · [TV_MechabotUltrorZero_EpisodeReminders](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.mary.c) · [TV_MyDearPrincess](data/scripts/EventScript_1034_TV_MyDearPrincess.mary.c) · [TV_StarLilyBanditGirl](data/scripts/EventScript_1054_TV_StarLilyBanditGirl.mary.c)
+- US：[NPCEvent_Ann_DialogueAndGiftResponses](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c) · [NPCEvent_Harris_DialogueAndGiftResponses](data/scripts/EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses.script.c) · [TV_FairyAndMeHisStory](data/scripts/EventScript_1036_TV_FairyAndMeHisStory.script.c) · [TV_MyDearPrincess](data/scripts/EventScript_1034_TV_MyDearPrincess.script.c)
+- EU：[NPCEvent_Ann_DialogueAndGiftResponses](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c) · [NPCEvent_Harris_DialogueAndGiftResponses](data/scripts/EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses.script.c) · [TV_FairyAndMeHisStory](data/scripts/EventScript_1036_TV_FairyAndMeHisStory.script.c) · [TV_MyDearPrincess](data/scripts/EventScript_1034_TV_MyDearPrincess.script.c)
+- DE：[NPCEvent_Duke_GrapeHarvestInvitation](data/scripts/EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation.script.c) · [TV_MechabotUltrorZero_EpisodeReminders](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.script.c) · [TV_MyDearPrincess](data/scripts/EventScript_1034_TV_MyDearPrincess.script.c) · [TV_StarLilyBanditGirl](data/scripts/EventScript_1054_TV_StarLilyBanditGirl.script.c)
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.mary.c) · [控制符读取](src/ui_text_stream.cc)
+**相关文件：** [共享脚本](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.script.c) · [控制符读取](src/ui_text_stream.cc)
 
 <a id="text-trailing-space"></a>
 ### 满行后的多余空格覆盖行首
@@ -759,10 +759,10 @@ JP／US／EU是收获与失败；本栏实际读取收获数和失败数。
 
 对应的文本文件：
 
-- JP：[NPCEvent_Barley_DialogueAndGiftResponses](data/scripts/EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses.mary.c) · [NPCEvent_Saibara_DialogueAndGiftResponses](data/scripts/EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses.mary.c)
-- US：[FamilyEvent_Doug_BirthdayGiftFromAnn](data/scripts/EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn.mary.c) · [FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice](data/scripts/EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice.mary.c) · [FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley](data/scripts/EventScript_1153_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley.mary.c) · [FestivalEvent_CookingFestival_Judging](data/scripts/EventScript_1128_FestivalEvent_CookingFestival_Judging.mary.c) · [FestivalEvent_FireworksFestival_PostFestivalDialogue](data/scripts/EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue.mary.c) · [NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue](data/scripts/EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue.mary.c) · [NPCEvent_Gray_DialogueAndGiftResponses](data/scripts/EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses.mary.c) · [NPCEvent_Kai_LeavesAfterSummer](data/scripts/EventScript_0798_NPCEvent_Kai_LeavesAfterSummer.mary.c) · [TV_StEmeraldAcademy](data/scripts/EventScript_1055_TV_StEmeraldAcademy.mary.c) · [TutorialEvent_CropFarmingInstructions](data/scripts/EventScript_1063_TutorialEvent_CropFarmingInstructions.mary.c)
-- EU：[FamilyEvent_Doug_BirthdayGiftFromAnn](data/scripts/EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn.mary.c) · [FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice](data/scripts/EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice.mary.c) · [FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley](data/scripts/EventScript_1153_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley.mary.c) · [FestivalEvent_CookingFestival_Judging](data/scripts/EventScript_1128_FestivalEvent_CookingFestival_Judging.mary.c) · [FestivalEvent_FireworksFestival_PostFestivalDialogue](data/scripts/EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue.mary.c) · [NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue](data/scripts/EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue.mary.c) · [NPCEvent_Gray_DialogueAndGiftResponses](data/scripts/EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses.mary.c) · [NPCEvent_Kai_LeavesAfterSummer](data/scripts/EventScript_0798_NPCEvent_Kai_LeavesAfterSummer.mary.c) · [TV_StEmeraldAcademy](data/scripts/EventScript_1055_TV_StEmeraldAcademy.mary.c) · [TutorialEvent_CropFarmingInstructions](data/scripts/EventScript_1063_TutorialEvent_CropFarmingInstructions.mary.c)
-- DE：[AchievementEvent_Fishing_MilestoneReward](data/scripts/EventScript_0976_AchievementEvent_Fishing_MilestoneReward.mary.c) · [FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice](data/scripts/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.mary.c) · [NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices](data/scripts/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.mary.c) · [NPCEvent_Sasha_DialogueAndGiftResponses](data/scripts/EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses.mary.c) · [TV_F314MGrandPrix](data/scripts/EventScript_1039_TV_F314MGrandPrix.mary.c) · [TV_HarvestTheater](data/scripts/EventScript_1042_TV_HarvestTheater.mary.c) · [TV_LifeOnTheFarm_Advanced](data/scripts/EventScript_1043_TV_LifeOnTheFarm_Advanced.mary.c) · [TV_MechabotUltror](data/scripts/EventScript_1046_TV_MechabotUltror.mary.c) · [TV_StarLilyBanditGirl](data/scripts/EventScript_1054_TV_StarLilyBanditGirl.mary.c)
+- JP：[NPCEvent_Barley_DialogueAndGiftResponses](data/scripts/EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses.script.c) · [NPCEvent_Saibara_DialogueAndGiftResponses](data/scripts/EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses.script.c)
+- US：[FamilyEvent_Doug_BirthdayGiftFromAnn](data/scripts/EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn.script.c) · [FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice](data/scripts/EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice.script.c) · [FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley](data/scripts/EventScript_1153_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley.script.c) · [FestivalEvent_CookingFestival_Judging](data/scripts/EventScript_1128_FestivalEvent_CookingFestival_Judging.script.c) · [FestivalEvent_FireworksFestival_PostFestivalDialogue](data/scripts/EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue.script.c) · [NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue](data/scripts/EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue.script.c) · [NPCEvent_Gray_DialogueAndGiftResponses](data/scripts/EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses.script.c) · [NPCEvent_Kai_LeavesAfterSummer](data/scripts/EventScript_0798_NPCEvent_Kai_LeavesAfterSummer.script.c) · [TV_StEmeraldAcademy](data/scripts/EventScript_1055_TV_StEmeraldAcademy.script.c) · [TutorialEvent_CropFarmingInstructions](data/scripts/EventScript_1063_TutorialEvent_CropFarmingInstructions.script.c)
+- EU：[FamilyEvent_Doug_BirthdayGiftFromAnn](data/scripts/EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn.script.c) · [FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice](data/scripts/EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice.script.c) · [FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley](data/scripts/EventScript_1153_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley.script.c) · [FestivalEvent_CookingFestival_Judging](data/scripts/EventScript_1128_FestivalEvent_CookingFestival_Judging.script.c) · [FestivalEvent_FireworksFestival_PostFestivalDialogue](data/scripts/EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue.script.c) · [NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue](data/scripts/EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue.script.c) · [NPCEvent_Gray_DialogueAndGiftResponses](data/scripts/EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses.script.c) · [NPCEvent_Kai_LeavesAfterSummer](data/scripts/EventScript_0798_NPCEvent_Kai_LeavesAfterSummer.script.c) · [TV_StEmeraldAcademy](data/scripts/EventScript_1055_TV_StEmeraldAcademy.script.c) · [TutorialEvent_CropFarmingInstructions](data/scripts/EventScript_1063_TutorialEvent_CropFarmingInstructions.script.c)
+- DE：[AchievementEvent_Fishing_MilestoneReward](data/scripts/EventScript_0976_AchievementEvent_Fishing_MilestoneReward.script.c) · [FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice](data/scripts/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.script.c) · [NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices](data/scripts/EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices.script.c) · [NPCEvent_Sasha_DialogueAndGiftResponses](data/scripts/EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses.script.c) · [TV_F314MGrandPrix](data/scripts/EventScript_1039_TV_F314MGrandPrix.script.c) · [TV_HarvestTheater](data/scripts/EventScript_1042_TV_HarvestTheater.script.c) · [TV_LifeOnTheFarm_Advanced](data/scripts/EventScript_1043_TV_LifeOnTheFarm_Advanced.script.c) · [TV_MechabotUltror](data/scripts/EventScript_1046_TV_MechabotUltror.script.c) · [TV_StarLilyBanditGirl](data/scripts/EventScript_1054_TV_StarLilyBanditGirl.script.c)
 
 **相关文件：** [列号回绕](src/ui_text_rows.cc) · [四版脚本文本](data/scripts)
 
@@ -859,7 +859,7 @@ JP 和 DE 都提醒玩家助威时小心别把自家的鸡赶出擂台。英文�
 
 仅在BUGFIX开启时把DE两个选项改为 `Gerne.`／`Sorry, ich kann nicht.`（乐意帮忙／抱歉，我不能帮忙）；不调整选项引用顺序、帮工流程、报酬或克里夫的在场条件。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.script.c)
 
 <a id="category-items"></a>
 ## 道具身份、名称与说明
@@ -989,7 +989,7 @@ Silver Crucian 为 14 字符，原钓获提示 `You fished a {Var1}.` 展开后�
 
 英文鱼名依据：银鲫ギンブナ／ginbuna在[1998年研究](https://pubmed.ncbi.nlm.nih.gov/9546204/)和[2019年研究](https://pubmed.ncbi.nlm.nih.gov/31347186/)中称为silver crucian carp。重制版US的Crucian Carp泛称会与另一鱼种同名，因此界面采用完整英文名的短写；这个短写不是官方简称。
 
-**相关文件：** [名称表](src/fishing_results_data.cc) · [JP 文本](text/jp/fishing_results_data.cc) · [DE 文本](text/de/fishing_results_data.cc) · [记录编号](include/fomt_constants.mary.h) · [US鱼名](text/us/fishing_results_data.cc) · [EU鱼名](text/eu/fishing_results_data.cc)
+**相关文件：** [名称表](src/fishing_results_data.cc) · [JP 文本](text/jp/fishing_results_data.cc) · [DE 文本](text/de/fishing_results_data.cc) · [记录编号](include/fomt_constants.h) · [US鱼名](text/us/fishing_results_data.cc) · [EU鱼名](text/eu/fishing_results_data.cc)
 
 <a id="audit-b12"></a>
 ### DE：茶叶与成品茶同名，配方原料也未区分
@@ -1029,7 +1029,7 @@ JP及US／EU的茶叶原料与成品茶名称不同，DE两者原道具名和说
 
 畜棚及受影响的牛羊商店句子改用Fodder／Viehfutter，保留鸡舍的正确称谓。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0458_LocationInteraction_InspectBarnFeedStorageEmptyNotice.mary.c) · [JP](text/jp/scene_yodel_ranch_shop_2.cc) · [US](text/us/scene_yodel_ranch_shop_2.cc) · [EU](text/eu/scene_yodel_ranch_shop_2.cc) · [DE](text/de/scene_yodel_ranch_shop_2.cc)
+**相关文件：** [共享脚本](data/scripts/EventScript_0458_LocationInteraction_InspectBarnFeedStorageEmptyNotice.script.c) · [JP](text/jp/scene_yodel_ranch_shop_2.cc) · [US](text/us/scene_yodel_ranch_shop_2.cc) · [EU](text/eu/scene_yodel_ranch_shop_2.cc) · [DE](text/de/scene_yodel_ranch_shop_2.cc)
 
 <a id="flour-name"></a>
 ### 德版把面粉译成花
@@ -1143,7 +1143,7 @@ JP为焼きりんご（烤苹果），不是苹果舒芙蕾；DE既有烤苹果�
 
 改用本版Apfelauflauf，不另译料理名。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.mary.c) · [JP](text/jp/item_2.cc) · [US](text/us/item_2.cc) · [EU](text/eu/item_2.cc) · [DE](text/de/item_2.cc)
+**相关文件：** [共享脚本](data/scripts/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.script.c) · [JP](text/jp/item_2.cc) · [US](text/us/item_2.cc) · [EU](text/eu/item_2.cc) · [DE](text/de/item_2.cc)
 
 <a id="flower-seasons"></a>
 ### 操作说明：花种 `0x42/0x43`
@@ -1352,7 +1352,7 @@ US／EU 分别写 `eated`、`Pinapple`；1012烤苹果食谱另把 `dessert`（�
 
 只修正错误拼写；食谱在BUGFIX下仅加回 `dessert` 缺少的s，保留既有Baked Apple名称修复、原句及控制。
 
-**相关文件：** [烤苹果食谱](data/scripts/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.mary.c) · [US食谱](text/us/script/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.mary.h) · [EU食谱](text/eu/script/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.mary.h) · [物品与出货表](src/item.cc) · [JP](text/jp/item_1.cc) · [US](text/us/item_1.cc) · [EU](text/eu/item_1.cc) · [DE](text/de/item_1.cc) · [JP](text/jp/item_2.cc) · [US](text/us/item_2.cc) · [EU](text/eu/item_2.cc) · [DE](text/de/item_2.cc) · [JP](text/jp/item_3.cc) · [US](text/us/item_3.cc) · [EU](text/eu/item_3.cc) · [DE](text/de/item_3.cc)
+**相关文件：** [烤苹果食谱](data/scripts/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.script.c) · [US食谱](text/us/script/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.h) · [EU食谱](text/eu/script/EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes.h) · [物品与出货表](src/item.cc) · [JP](text/jp/item_1.cc) · [US](text/us/item_1.cc) · [EU](text/eu/item_1.cc) · [DE](text/de/item_1.cc) · [JP](text/jp/item_2.cc) · [US](text/us/item_2.cc) · [EU](text/eu/item_2.cc) · [DE](text/de/item_2.cc) · [JP](text/jp/item_3.cc) · [US](text/us/item_3.cc) · [EU](text/eu/item_3.cc) · [DE](text/de/item_3.cc)
 
 <a id="category-dialogue"></a>
 ## 剧情对话、人物与称呼
@@ -1429,7 +1429,7 @@ US／EU 分别写 `eated`、`Pinapple`；1012烤苹果食谱另把 `dessert`（�
 
 BF为两人的持物对象复用本版现成空手领礼原句；琳的错误生日回应改为 `Den Hochzeitstag vergessen? Ich hatte ein Geschenk, das du jetzt nicht bekommst!`（忘了结婚纪念日？我准备了礼物，但现在不给你）。两类角色各自独立，default原文和代码保留，U继承修复。
 
-**相关文件：** [0593](data/scripts/EventScript_0593_FamilyEvent_Ann_AnniversaryDateDialogueChoice.mary.c) · [0597](data/scripts/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.mary.c)
+**相关文件：** [0593](data/scripts/EventScript_0593_FamilyEvent_Ann_AnniversaryDateDialogueChoice.script.c) · [0597](data/scripts/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.script.c)
 
 <a id="elli-anniversary-care"></a>
 ### 艾利婚纪答错后的身体关切被改成责备
@@ -1448,7 +1448,7 @@ GBA该分支是玩家把婚纪答成自己的生日，JP完整正文明确关怀
 
 BF保留原开头语气，英语改 `You're kidding, aren't you?!`，随后补身体是否舒服、可能发烧、婚纪先放一边与今天休养；德语保 `Du scherzt, oder?!` 并恢复对应关怀。保持海外原有三个Press和一个分页的顺序，不新增消息调用或疾病机制；U自动继承，默认原文不动。
 
-**相关文件：** [0597](data/scripts/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.mary.c)
+**相关文件：** [0597](data/scripts/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.script.c)
 
 <a id="horse-race-ineligible-invitation"></a>
 ### 赛马无马及幼马分支共用误导性参赛邀请
@@ -1467,7 +1467,7 @@ GBA这两分支只准备NPC名单，不给玩家报名选择，成年马才进�
 
 BF在海外沿JP已有NoHorse／YoungHorse角色分流。英文分别为 `If you had a Horse`／`If you had an adult Horse`，再说本希望玩家报名；德文分别用 `Wenn du ein Pferd hättest`／`Mit einem erwachsenen Pferd`，保留赛程通知和原确认、分页。default保留原Shared对象及调用；U继承BF并沿JP原本两槽，不新增JP并集对象。成年马报名、奖励和NPC名单逻辑不变。
 
-**相关文件：** [1079](data/scripts/EventScript_1079_FestivalEvent_HorseRace_EntryInvitation.mary.c)
+**相关文件：** [1079](data/scripts/EventScript_1079_FestivalEvent_HorseRace_EntryInvitation.script.c)
 
 <a id="de-late-night-self-talk"></a>
 ### 德版深夜独白变成对玩家的劝问
@@ -1486,7 +1486,7 @@ BF在海外沿JP已有NoHorse／YoungHorse角色分流。英文分别为 `If you
 
 仅修复时将DE后一个调用改用已有第一人称主句，不新增文字。关闭修复时保留原调用。
 
-**相关文件：** [脚本](data/scripts/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.mary.c) · [JP](text/jp/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.mary.h) · [US](text/us/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.mary.h) · [EU](text/eu/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.mary.h) · [DE](text/de/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.script.c) · [JP](text/jp/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.h) · [US](text/us/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.h) · [EU](text/eu/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.h) · [DE](text/de/script/EventScript_0350_SystemEvent_PlayerConditionTimeAndWeatherMessages.h)
 
 <a id="blacksmith-maker-ready-message"></a>
 ### 海外加工机领取提示重复送货句
@@ -1505,7 +1505,7 @@ GBA实际调用及各版已有完成通知直接对应。重制 `msg_Scr_Map.txt
 
 海外首句改用已有完成通知，随后保留Gray送货句。英语是 `The {Var1} ... is done now.`，德语 `{Var1} ist fertig wie bestellt.`（所订的物品已经做好），原额外Press控制不变。JP和实际给予物品不改。
 
-**相关文件：** [脚本](data/scripts/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.c) · [JP](text/jp/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.h) · [US](text/us/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.h) · [EU](text/eu/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.h) · [DE](text/de/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.script.c) · [JP](text/jp/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.h) · [US](text/us/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.h) · [EU](text/eu/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.h) · [DE](text/de/script/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.h)
 
 <a id="popuri-birthday-maturity-wording"></a>
 ### 海外珀布利生日感想将不能立即成熟译为肯定
@@ -1524,7 +1524,7 @@ JP生日感想后半 `誕生日だからって、すぐには`／`ムリか。`�
 
 只修海外后半：英语为“Well, one birthday won’t change me right away!”、德语“Tja, ein Geburtstag macht mich nicht gleich erwachsen!”（一个生日不会让我立刻成熟）。实际源码使用ASCII撇号及原换行；DE两原槽均修。仅修复保留原槽及调用。
 
-**相关文件：** [脚本](data/scripts/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.mary.c) · [JP](text/jp/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.mary.h) · [US](text/us/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.mary.h) · [EU](text/eu/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.mary.h) · [DE](text/de/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.script.c) · [JP](text/jp/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.h) · [US](text/us/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.h) · [EU](text/eu/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.h) · [DE](text/de/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.h)
 
 <a id="ann-birthday-overwork-concern"></a>
 ### 海外琳生日答错后的关切被改成责备
@@ -1543,7 +1543,7 @@ GBA JP提供完整原义。重制 `msg_Scr_Other.txt` JA11498–11505、US9073�
 
 重译对应海外全文为关切过劳、请吃食物、确认其实记得生日；英语含“You’re working too hard.”／“Here, eat this.”，德语含 `Du arbeitest zu viel.`／`Hier, iss das.`（工作过头了／来吃这个）。保留称呼与正确控制；DE两槽均修，仅修复仍保留原槽和调用。DE仍在BF被调用的另一道歉物理槽 `_2` 写成 `bes ser sp ter...`，补为本版主槽已有的 `besser später...`（之后再道歉）；U原本共用正确主槽，不能代替BF-only也修正破字。
 
-**相关文件：** [脚本](data/scripts/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.mary.c) · [JP](text/jp/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.mary.h) · [US](text/us/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.mary.h) · [EU](text/eu/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.mary.h) · [DE](text/de/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.script.c) · [JP](text/jp/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.h) · [US](text/us/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.h) · [EU](text/eu/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.h) · [DE](text/de/script/EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice.h)
 
 <a id="mary-birthday-character-comparison"></a>
 ### 海外玛丽生日调侃漏掉小说主人公与共同庆生
@@ -1562,7 +1562,7 @@ JP答错生日时说 `おもしろい事言うのね。`（说话真有趣）、
 
 海外全文恢复说话有趣、看不腻、小说人物、一起庆生，去掉silly／Trottel；英语为 `Like the hero of a novel!`，德语为 `Wie ein Romanheld!`（像小说主人公）。两个家庭分支的海外原槽均修，仅修复保持原槽及调用。
 
-**相关文件：** [脚本](data/scripts/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.mary.c) · [JP](text/jp/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.mary.h) · [US](text/us/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.mary.h) · [EU](text/eu/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.mary.h) · [DE](text/de/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.script.c) · [JP](text/jp/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.h) · [US](text/us/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.h) · [EU](text/eu/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.h) · [DE](text/de/script/EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice.h)
 
 <a id="won-long-apple-name-reaction"></a>
 ### 海外霍安念长苹果名后的喘气被改写
@@ -1581,7 +1581,7 @@ GBA JP原文及三次实际调用为主。重制 `msg_Scr_Other.txt` JA4159–41
 
 英语三原槽修为喘气加“That’s its name.”、德语喘气加 `So heißt er.`（就是这个名字）。仅修复保留原各槽位置和三次调用。
 
-**相关文件：** [脚本](data/scripts/EventScript_0811_NPCEvent_Won_AppleChallenge.mary.c) · [JP](text/jp/script/EventScript_0811_NPCEvent_Won_AppleChallenge.mary.h) · [US](text/us/script/EventScript_0811_NPCEvent_Won_AppleChallenge.mary.h) · [EU](text/eu/script/EventScript_0811_NPCEvent_Won_AppleChallenge.mary.h) · [DE](text/de/script/EventScript_0811_NPCEvent_Won_AppleChallenge.mary.h)
+**相关文件：** [脚本](data/scripts/EventScript_0811_NPCEvent_Won_AppleChallenge.script.c) · [JP](text/jp/script/EventScript_0811_NPCEvent_Won_AppleChallenge.h) · [US](text/us/script/EventScript_0811_NPCEvent_Won_AppleChallenge.h) · [EU](text/eu/script/EventScript_0811_NPCEvent_Won_AppleChallenge.h) · [DE](text/de/script/EventScript_0811_NPCEvent_Won_AppleChallenge.h)
 
 <a id="sheep-reception-text"></a>
 ### 羊祭接待桌使用牛祭提示
@@ -1600,7 +1600,7 @@ JP 在同一接待脚本分别使用牛祭和羊祭消息。海外也应在羊�
 
 仅在海外三版 `BUGFIX` 下增加独立羊祭提示，并替换羊祭分支的一次 `TalkMessage`。羊祭声明与 JP 一样放在文本表末尾的 `Table` 之后；牛祭标签统一为 JP 的 `CowContestJudgingStartPrompt`，关闭开关时仍保留羊祭误用牛祭文本的原行为。复用各版本 `0x04FC` 已有的三行台词、换行和等待符：US／EU 为 `It's time for the judging / to begin! / Are you ready?`（评审要开始了，准备好了吗？），DE 为 `Es ist Zeit für die / Bewertung! / Bist du soweit?`（到评审时间了，准备好了吗？）。不另行补译；牛祭仍调用原消息，JP 不改。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice.mary.c) · [共享脚本](data/scripts/EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice.script.c) · [共享脚本](data/scripts/EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley.script.c)
 
 <a id="audit-a01"></a>
 ### 德版琳怀孕时医生复用答谢
@@ -1625,7 +1625,7 @@ JP／US／EU在此说明妻子不是生病；DE玛丽怀孕事件已有 `Deine F
 
 在琳答谢之后新增独立医生文本，仅切换医生的那次调用，琳答谢保留。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [医生与琳的实际调用](data/scripts/EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery.mary.c) · [EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery.mary](data/scripts/EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery.mary.c)
+**相关文件：** [医生与琳的实际调用](data/scripts/EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery.script.c) · [EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery.mary](data/scripts/EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery.script.c)
 
 <a id="audit-a02"></a>
 ### 德版玛丽怀孕末尾复用妻子台词
@@ -1650,7 +1650,7 @@ JP及英文是玩家即将当父亲的喜悦；复用DE琳怀孕末尾已有的�
 
 在文本表末尾恢复玩家独白，仅替换事件结尾引用，不改变玛丽先前台词。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [末尾独白与复用关系](data/scripts/EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery.mary.c) · [EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery.mary](data/scripts/EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery.mary.c)
+**相关文件：** [末尾独白与复用关系](data/scripts/EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery.script.c) · [EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery.mary](data/scripts/EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery.script.c)
 
 <a id="audit-a03"></a>
 ### 德版里克婚礼重复珀布利调侃
@@ -1675,7 +1675,7 @@ JP里克否认并邀请两人参加今天的婚礼；DE普通婚礼已有 `Unser
 
 沿用本作邀请句，按JP补齐否认与邀请双方；保留珀布利原调用。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [婚礼对话与肖像切换](data/scripts/EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction.mary.c) · [EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony.mary](data/scripts/EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony.mary.c)
+**相关文件：** [婚礼对话与肖像切换](data/scripts/EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction.script.c) · [EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony.mary](data/scripts/EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony.script.c)
 
 <a id="audit-a04"></a>
 ### 德版Nappy一天收获委托说成一周
@@ -1700,7 +1700,7 @@ JP里克否认并邀请两人参加今天的婚礼；DE普通婚礼已有 `Unser
 
 增加一天收获确认，仅替换一天分支；工作参数不改。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [委托参数与文本调用](data/scripts/EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices.mary.c)
+**相关文件：** [委托参数与文本调用](data/scripts/EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices.script.c)
 
 <a id="audit-a05"></a>
 ### 德版一亿鱼成就复用一千万台词
@@ -1725,7 +1725,7 @@ JP里克否认并邀请两人参加今天的婚礼；DE普通婚礼已有 `Unser
 
 复制本版完整成就消息，仅将数字修为100.000.000，拆开错误复用。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [成就阈值与调用](data/scripts/EventScript_0976_AchievementEvent_Fishing_MilestoneReward.mary.c)
+**相关文件：** [成就阈值与调用](data/scripts/EventScript_0976_AchievementEvent_Fishing_MilestoneReward.script.c)
 
 <a id="audit-a06"></a>
 ### 德版贤者锤领取提示使用秘银锤名
@@ -1750,7 +1750,7 @@ JP里克否认并邀请两人参加今天的婚礼；DE普通婚礼已有 `Unser
 
 新增正确工具名称，仅替换贤者锤订单的文本变量引用；实际给予物品不改。 BUGFIX关闭时保留原文本及引用。
 
-**相关文件：** [锻冶屋领取分支](data/scripts/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.mary.c) · [已有德文道具名称](text/de/item_1.cc) · [JP对应文件](text/jp/item_1.cc) · [US对应文件](text/us/item_1.cc) · [EU对应文件](text/eu/item_1.cc)
+**相关文件：** [锻冶屋领取分支](data/scripts/EventScript_0487_ShopEvent_Blacksmith_OrderCounter.script.c) · [已有德文道具名称](text/de/item_1.cc) · [JP对应文件](text/jp/item_1.cc) · [US对应文件](text/us/item_1.cc) · [EU对应文件](text/eu/item_1.cc)
 
 <a id="audit-c01"></a>
 ### 海外三版：巴基尔雨天台词失去原有的晴雨对比
@@ -1771,7 +1771,7 @@ JP 晴天讲“不晒太阳会萎蔫”，雨天讲“只晒太阳也不行”�
 
 恢复雨天重复对话的独立文本及引用，晴天对话保留。对应重制版US／DE普通对话已有“人和植物过度曝晒都会枯萎”的句子，采用该句并按本作窗口分行。
 
-**相关文件：** [晴雨分支](data/scripts/EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses.mary.c)
+**相关文件：** [晴雨分支](data/scripts/EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses.script.c)
 
 <a id="audit-c02"></a>
 ### 海外三版：玛丽星夜祭把自己做料理写成妈妈今天做蛋糕
@@ -1794,7 +1794,7 @@ JP 晴天讲“不晒太阳会萎蔫”，雨天讲“只晒太阳也不行”�
 
 在GBA既有英文／德文上最小修正：把母亲今天做饭改为母亲以前做饭，补明今天玛丽使用母亲食谱做饭；保留原结尾“Tell me what you think of everything!”／“Sag mir, wie du alles findest!”。日版原文用于核对制作者与时态。重制版只作含义交叉参考，不采用其称呼、家庭描述或结尾，不新增昵称。仅按GBA行宽调整控制符及分行，保留既有节日名称和有／无孩子共用关系。
 
-**相关文件：** [星夜祭对应台词](text/jp/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.mary.h) · [US对应文件](text/us/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.mary.h) · [EU对应文件](text/eu/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.mary.h) · [DE对应文件](text/de/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.mary.h) · [重制版英文原文](../SoSFoMTTextDump/SoSFoMTTextDump/US/msg_Scr_Year.txt:2520) · [重制版德文原文](../SoSFoMTTextDump/SoSFoMTTextDump/DE/msg_Scr_Year.txt:2733)
+**相关文件：** [星夜祭对应台词](text/jp/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.h) · [US对应文件](text/us/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.h) · [EU对应文件](text/eu/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.h) · [DE对应文件](text/de/script/EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild.h) · [重制版英文原文](../SoSFoMTTextDump/SoSFoMTTextDump/US/msg_Scr_Year.txt:2520) · [重制版德文原文](../SoSFoMTTextDump/SoSFoMTTextDump/DE/msg_Scr_Year.txt:2733)
 
 <a id="audit-c03"></a>
 ### 海外三版：参赛动物确认，把“带走”写成“送给你”
@@ -2053,7 +2053,7 @@ US 缺所有格 `Your`，EU 已修正，可直接作为同系列依据。
 
 仅US把You name改为Your name，EU已有正确所有格。
 
-**相关文件：** [US 原文](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [JP对应文件](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [EU对应文件](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [DE对应文件](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h)
+**相关文件：** [US 原文](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [JP对应文件](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [EU对应文件](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [DE对应文件](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h)
 
 <a id="lou-visit-day"></a>
 ### 露自我介绍中的来访星期错误
@@ -2072,7 +2072,7 @@ US 缺所有格 `Your`，EU 已修正，可直接作为同系列依据。
 
 仅把错误星期改为星期日。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0814_NPCEvent_LouOrRuby_Introduction.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0814_NPCEvent_LouOrRuby_Introduction.script.c)
 
 <a id="manna-duke-reference"></a>
 ### 玛娜把自己说成另一位在场者
@@ -2091,7 +2091,7 @@ US 缺所有格 `Your`，EU 已修正，可直接作为同系列依据。
 
 把这处Manna改为Duke；DE同一既有修复体中的 `schwer f r Duke` 还缺少für的ü，补为 `schwer für Duke`（只有杜克和我很辛苦），不改变其余句子。此拼写可由本作其他für用法确认；本轮未匹配到重制同句，不冒称重制提供整段依据。默认原称谓与破字均保留，U自动继承。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.script.c)
 
 <a id="lillia-wedding"></a>
 ### 莉莉娅在女儿婚礼后声称自己嫁给凯
@@ -2110,7 +2110,7 @@ US／EU：Everybody I love is here to celebrate my marriage with Kai.；DE也称
 
 按GBA日文补译女儿出嫁的感想；不采用重制版角色身份反推台词。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0902_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0902_RivalMarriageEvent_PopuriAndKai_05_Wedding_FollowupLilliaDialogue.script.c)
 
 <a id="van-name-history"></a>
 ### 联机商人姓名错译为 Lou／Lu
@@ -2129,7 +2129,7 @@ GBA 姓名栏和自我介绍直接冲突；JP 的バァン及同期联动商人�
 
 开启 `BUGFIX` 时把海外商人姓名栏改为 Van；关闭时保留 Lou／Lu。角色 ID、变量名和其他事件不变。
 
-**相关文件：** [US 自我介绍](data/scripts/EventScript_0813_NPCEvent_Van_Introduction.mary.c) · [JP 姓名](text/jp/npc_collection.cc) · [US 姓名](text/us/npc_collection.cc) · [EU 姓名](text/eu/npc_collection.cc) · [DE 姓名](text/de/npc_collection.cc)
+**相关文件：** [US 自我介绍](data/scripts/EventScript_0813_NPCEvent_Van_Introduction.script.c) · [JP 姓名](text/jp/npc_collection.cc) · [US 姓名](text/us/npc_collection.cc) · [EU 姓名](text/eu/npc_collection.cc) · [DE 姓名](text/de/npc_collection.cc)
 
 <a id="ruby-name"></a>
 ### 料理来访者未使用同期英文名 Ruby
@@ -2142,7 +2142,7 @@ GBA 姓名栏和自我介绍直接冲突；JP 的バァン及同期联动商人�
 
 **判断依据：**
 
-本作 [Ruby 的 NGC 人物介绍](text/us/reference_guide/ngc_awl_profiles_ruby.h)、[Rock 简介中的父母称呼](text/us/reference_guide/ngc_awl_profiles_rock.h)和 [NGC 人物选择菜单](data/scripts/EventScript_0316_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser.mary.c)均直接写 Ruby；EU、DE 对应内容也一致。因此这次修复不是单纯借用其他作品的名字，而是与本作已存在的同一角色介绍统一。
+本作 [Ruby 的 NGC 人物介绍](text/us/reference_guide/ngc_awl_profiles_ruby.h)、[Rock 简介中的父母称呼](text/us/reference_guide/ngc_awl_profiles_rock.h)和 [NGC 人物选择菜单](data/scripts/EventScript_0316_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser.script.c)均直接写 Ruby；EU、DE 对应内容也一致。因此这次修复不是单纯借用其他作品的名字，而是与本作已存在的同一角色介绍统一。
 
 | 作品时期 | 料理旅馆经营者 | 旅行商人 |
 | --- | --- | --- |
@@ -2159,7 +2159,7 @@ NGC 的[联机资料](https://fogu.com/hm/hmawl/gbaconnection.php)、NDS 的 [Ru
 
 开启 `BUGFIX` 时，海外姓名栏 Lu 和自我介绍 Lou 均改为 Ruby；JP 的ルウ不变。关闭时保留原文。保留 `LouOrRuby`／`CHARACTER_LOU_OR_RUBY` 标识符和角色 ID，不涉及人物顺序或事件机制。
 
-**相关文件：** [US 姓名](text/us/npc_collection.cc) · [EU 姓名](text/eu/npc_collection.cc) · [DE 姓名](text/de/npc_collection.cc) · [US 自介](data/scripts/EventScript_0814_NPCEvent_LouOrRuby_Introduction.mary.c)
+**相关文件：** [US 姓名](text/us/npc_collection.cc) · [EU 姓名](text/eu/npc_collection.cc) · [DE 姓名](text/de/npc_collection.cc) · [US 自介](data/scripts/EventScript_0814_NPCEvent_LouOrRuby_Introduction.script.c)
 
 <a id="spouse-birthday-baby-talk"></a>
 ### 玩家生日晚餐的妻子问候误用婴儿语
@@ -2178,7 +2178,7 @@ NGC 的[联机资料](https://fogu.com/hm/hmawl/gbaconnection.php)、NDS 的 [Ru
 
 按JP补译妻子的问候，不改孩子正常婴儿语。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice.mary.c) · [共享脚本](data/scripts/EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice.script.c) · [共享脚本](data/scripts/EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice.script.c)
 
 <a id="anna-gift-birthday"></a>
 ### 安娜普通赠礼答谢误提生日
@@ -2197,7 +2197,7 @@ NGC 的[联机资料](https://fogu.com/hm/hmawl/gbaconnection.php)、NDS 的 [Ru
 
 去除错误生日限定，不改礼物好感及生日乘数。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses.script.c)
 
 <a id="carter-untranslated"></a>
 ### 卡特葡萄园兼职提示及选项残留德语
@@ -2216,7 +2216,7 @@ JP为告知兼职机会；本作其他村民有对应英文选项，重制版有
 
 提示参考对应重制版英文，选项沿用本作Tell about the job／Don’t tell的句式。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.script.c)
 
 <a id="nappy-perfume"></a>
 ### 精灵香水答谢残留日文
@@ -2235,7 +2235,7 @@ JP为告知兼职机会；本作其他村民有对应英文选项，重制版有
 
 补为英语香味答谢，不改礼物判断或好感。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices.script.c)
 
 <a id="zack-untranslated"></a>
 ### 扎克牧场生活夸奖多播日文
@@ -2254,7 +2254,7 @@ US／EU在农场高好感复谈先播放日文两页，再播放英文 `The farm
 
 开启BUGFIX时，仅从US／EU移除多余的日文对象及其消息调用，保留已有英文原句和调用。关闭开关时保留原日文对象与两次调用，以维持原版内容。JP与DE文字、调用和页数不变。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0997_NPCEvent_Zack_DialogueAndGiftResponses.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0997_NPCEvent_Zack_DialogueAndGiftResponses.script.c)
 
 <a id="english-spelling"></a>
 ### 人物和物件名称的英文拼写错误
@@ -2273,7 +2273,7 @@ Sofa、Barley、Lillia、Basil及anything可由本作其他正确文本和对应
 
 仅修对应单词，不改角色ID或脚本条件。1026把BF分支的 `alll` 改为 `all`，保留既有超宽尾空格修复；1038第4、8、12、16集只补回 `Angler` 的l，保留各特辑完整内容和已有鱼王条件修复。0605只修Your的所有格，不改生日菜单与好感判定；0597的Your／You're另随[完整关怀修复](#elli-anniversary-care)处理。默认原拼写不变。
 
-**相关文件：** [格雷对白](data/scripts/EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses.mary.c) · [钓鱼节目](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [US钓鱼文本](text/us/script/EventScript_1038_TV_FishingHour.mary.h) · [EU钓鱼文本](text/eu/script/EventScript_1038_TV_FishingHour.mary.h) · [共享脚本](data/scripts/EventScript_0236_LocationInteraction_InspectClinic1FSofa.mary.c) · [共享脚本](data/scripts/EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses.mary.c) · [JP](text/jp/scene_special_merchant_shop.cc) · [US](text/us/scene_special_merchant_shop.cc) · [EU](text/eu/scene_special_merchant_shop.cc) · [DE](text/de/scene_special_merchant_shop.cc) · [共享脚本](data/scripts/EventScript_1090_FestivalEvent_SpringHorseRace_SpectatorDialogue_Ann.mary.c) · [共享脚本](data/scripts/EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses.mary.c)
+**相关文件：** [格雷对白](data/scripts/EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses.script.c) · [钓鱼节目](data/scripts/EventScript_1038_TV_FishingHour.script.c) · [US钓鱼文本](text/us/script/EventScript_1038_TV_FishingHour.h) · [EU钓鱼文本](text/eu/script/EventScript_1038_TV_FishingHour.h) · [共享脚本](data/scripts/EventScript_0236_LocationInteraction_InspectClinic1FSofa.script.c) · [共享脚本](data/scripts/EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses.script.c) · [JP](text/jp/scene_special_merchant_shop.cc) · [US](text/us/scene_special_merchant_shop.cc) · [EU](text/eu/scene_special_merchant_shop.cc) · [DE](text/de/scene_special_merchant_shop.cc) · [共享脚本](data/scripts/EventScript_1090_FestivalEvent_SpringHorseRace_SpectatorDialogue_Ann.script.c) · [共享脚本](data/scripts/EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses.script.c)
 
 <a id="winery-job-decline-duke-dialogue"></a>
 ### 玩家拒绝采葡萄时杜克向未到场的克里夫讲话
@@ -2292,7 +2292,7 @@ Sofa、Barley、Lillia、Basil及anything可由本作其他正确文本和对应
 
 将重制版对应的英语和德语原句按 GBA 行宽分成两页，末句放在第二页。分支条件及淡出后的独立收尾照旧。
 
-**相关文件：** [酒庄事件入口](data/scripts/EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch.mary.c) · [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.mary.c)
+**相关文件：** [酒庄事件入口](data/scripts/EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch.script.c) · [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.script.c)
 
 <a id="de-popuri-newborn-dialogue"></a>
 ### 德版珀布利谈新生儿时多播一条英文
@@ -2311,7 +2311,7 @@ JP、US、EU 在对应分支只说一次孩子可爱。DE 已有与场景对应�
 
 移除多余的英文文本和播放调用，保留 `Ahhh....Er ist sooo süß!`（啊……他真可爱！）。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses.script.c)
 
 <a id="de-popuri-child-first-steps"></a>
 ### 德版珀布利在孩子学步事件中重复同一句
@@ -2330,7 +2330,7 @@ JP、US、EU 的第二句感叹孩子长得很快，本作德版玛丽的育儿�
 
 保留学步第一句，第二次调用改为珀布利的独立对话 `Er wird einfach so schnell groß!`（他长得真快呀！）。
 
-**相关文件：** [珀布利学步事件](data/scripts/EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps.mary.c) · [玛丽的德语原句](text/de/script/EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses.mary.h)
+**相关文件：** [珀布利学步事件](data/scripts/EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps.script.c) · [玛丽的德语原句](text/de/script/EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses.h)
 
 <a id="de-manna-flatters-jeff"></a>
 ### 德版玛娜恭维杰夫时夸奖对象颠倒
@@ -2349,7 +2349,7 @@ JP、US、EU 的第二句感叹孩子长得很快，本作德版玛丽的育儿�
 
 仅在BUGFIX开启时将德文第一句改为 `Ich könnte mich glatt in dich verlieben!`（我简直要喜欢上你了！），按现有行宽分行，恢复英日同一场景的含义。保留原问价两行、杰夫半价答复、肖像和消息调用顺序。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0721_NPCEvent_Manna_FlattersJeff.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0721_NPCEvent_Manna_FlattersJeff.script.c)
 
 <a id="manna-saibara-family"></a>
 ### 玛娜谈赛巴拉时把儿子邀请同住改成孙子反抗
@@ -2368,7 +2368,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 仅在BUGFIX开启时修正海外第三段，恢复儿子邀请同住、赛巴拉坚持留镇的意思。第四段及赠礼好感、物品扣除、语速和演出调用保持不变。译文依据日版该段含义，不新增事件。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses.script.c)
 
 <a id="karen-dialogue-text"></a>
 ### 卡莲对话中的错译、残句与笔误
@@ -2377,7 +2377,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 **原版内容与差异：**
 
-四版都逐句核对过。下表所列 13 项的 US 与 EU 正文相同，合用一列。各版本后的数字是 GBA 文本头中该条的声明行，摘录省略了屏内换行、翻页和按键标记。 [JP 原文](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [US 原文和修订](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [EU 原文和修订](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [DE 原文和修订](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h)
+四版都逐句核对过。下表所列 13 项的 US 与 EU 正文相同，合用一列。各版本后的数字是 GBA 文本头中该条的声明行，摘录省略了屏内换行、翻页和按键标记。 [JP 原文](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [US 原文和修订](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [EU 原文和修订](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [DE 原文和修订](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h)
 
 | 场景 | JP 原文与释义 | US、EU 和 DE 原文与释义 | `BUGFIX` 开启后的 GBA 改写 |
 | --- | --- | --- | --- |
@@ -2397,7 +2397,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 **判断依据：**
 
-台词含义以日版 GBA 为准，英文笔误根据各句语法和拼写修正，香水、学步首谈和杂货店橙心复谈按日版 GBA 补回省略的意思。生日英语 `I love you, {NickName}!`（我爱你，{NickName}！）来自本作艾利 0597。春感谢祭赠礼只将普通饼干和巧克力饼干归入这个分支，且德版琳 1011 的同类收礼台词已经使用 `Kekse`（饼干）。 [美版艾利 0597](text/us/script/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.mary.h#L31) · [欧版艾利 0597](text/eu/script/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.mary.h#L31) · [春感谢祭赠礼判定](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.c#L236-L240) · [卡莲收礼台词调用](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.c#L647) · [德版琳 1011](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h#L141-L144)
+台词含义以日版 GBA 为准，英文笔误根据各句语法和拼写修正，香水、学步首谈和杂货店橙心复谈按日版 GBA 补回省略的意思。生日英语 `I love you, {NickName}!`（我爱你，{NickName}！）来自本作艾利 0597。春感谢祭赠礼只将普通饼干和巧克力饼干归入这个分支，且德版琳 1011 的同类收礼台词已经使用 `Kekse`（饼干）。 [美版艾利 0597](text/us/script/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.h#L31) · [欧版艾利 0597](text/eu/script/EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice.h#L31) · [春感谢祭赠礼判定](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c#L236-L240) · [卡莲收礼台词调用](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c#L647) · [德版琳 1011](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h#L141-L144)
 
 
 重制版参考取自本地与仓库同级的 `SoSFoMTTextDump/SoSFoMTTextDump/` 目录下各语言的 `msg_Scr_Talk.txt`。以下摘录只用于核对台词含义。
@@ -2418,7 +2418,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 开启 `BUGFIX` 时，按表在各版 GBA 台词上局部更正或补句，保留玩家昵称 `{NickName}` 和孩子名字 `{Baby}` 的占位符，按本作对话框的行宽分行。关闭时使用各版原台词。德文星夜祭 `geh um` 改为 `komm bis` 的措辞统一仅由 `UNIFY_REGIONS` 启用，见[地区统一](REGIONAL_DIFFERENCES.md#unify-regions-pilot)，不计入本条13项错误。
 
-**相关文件：** [共用脚本](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.c) · [日版文本](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [美版文本](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [欧版文本](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h) · [德版文本](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.mary.h)
+**相关文件：** [共用脚本](data/scripts/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.script.c) · [日版文本](text/jp/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [美版文本](text/us/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [欧版文本](text/eu/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h) · [德版文本](text/de/script/EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses.h)
 
 <a id="ann-dialogue-text"></a>
 ### 琳对话中的错译、漏句与笔误
@@ -2427,7 +2427,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 **原版内容与差异：**
 
-下表各位置的 US 与 EU 原文相同，合用一列；摘录省略屏内换行、翻页和按键标记。每行只修所列错误，保留其余 GBA 原文。 [JP 原文](text/jp/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h) · [US 原文和修订](text/us/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h) · [EU 原文和修订](text/eu/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h) · [DE 原文和修订](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h)
+下表各位置的 US 与 EU 原文相同，合用一列；摘录省略屏内换行、翻页和按键标记。每行只修所列错误，保留其余 GBA 原文。 [JP 原文](text/jp/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [US 原文和修订](text/us/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [EU 原文和修订](text/eu/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [DE 原文和修订](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h)
 
 | 场景 | JP 原文与释义 | US、EU 和 DE 原文与释义 | `BUGFIX` 开启后的处理 |
 | --- | --- | --- | --- |
@@ -2455,7 +2455,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 台词含义以 GBA JP 为依据，漏翻及笔误以各槽上下文与语法判断。香水补译直接沿用 DE 同文件春感谢祭答谢已有的 `Wie umsichtig von dir!`（你真周到！）。临产首谈的确定错误是就诊日期由昨天变成今天，英文 `would` 本身并不等于绝对断言；修文同时明确日文原有的可能性。
 
-农舍三类早谈均由实际脚本分支确定：临产首谈为怀孕事件完成、分娩未开始、怀孕计日至少 59；绿心普通首谈为爱心 30000–39999，且未进入前置怀孕或育儿专题分支，不能预设已有孩子；五官首谈与像父母的复谈为分娩完成、孩子年龄计数 60–109。以上均为早晨 6:00–11:59，并由冬 23 日特别对白优先处理。年龄阶段的台词不要求家庭场景事件已经发生。旅馆低心复谈同样只修普通分支，不覆盖怀孕或育儿专题。 [脚本条件](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.c) · [心色、临产及年龄阈值](include/fomt_constants.mary.h)
+农舍三类早谈均由实际脚本分支确定：临产首谈为怀孕事件完成、分娩未开始、怀孕计日至少 59；绿心普通首谈为爱心 30000–39999，且未进入前置怀孕或育儿专题分支，不能预设已有孩子；五官首谈与像父母的复谈为分娩完成、孩子年龄计数 60–109。以上均为早晨 6:00–11:59，并由冬 23 日特别对白优先处理。年龄阶段的台词不要求家庭场景事件已经发生。旅馆低心复谈同样只修普通分支，不覆盖怀孕或育儿专题。 [脚本条件](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c) · [心色、临产及年龄阈值](include/fomt_constants.h)
 
 秋 5 日未嫁给玩家或克里夫的忌日首谈，JP 两层原本就共用完整句，海外二楼也已保有五点打烊的信息；因此直接复用本版完整句。这里修正对白信息，不改变旅馆实际营业逻辑。既有爱心显示问题见[玩家已娶别人仍显示琳的爱心](#ann-heart)，既有字面控制记号见[原文残留 ret>／<RET> 换行记号](#text-control-literals)。
 
@@ -2473,7 +2473,7 @@ JP第三段明确使用 `自分の息子`（自己的儿子）、`いっしょ�
 
 这些修复不依赖结构统一。`UNIFY_REGIONS` 才统一151槽及同义文本复用；两个开关均关闭时保留各版原文字、槽位和调用。
 
-**相关文件：** [共用脚本](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.c) · [日版文本](text/jp/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h) · [美版文本](text/us/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h) · [欧版文本](text/eu/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h) · [德版文本](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.mary.h)
+**相关文件：** [共用脚本](data/scripts/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.script.c) · [日版文本](text/jp/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [美版文本](text/us/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [欧版文本](text/eu/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h) · [德版文本](text/de/script/EventScript_1011_NPCEvent_Ann_DialogueAndGiftResponses.h)
 
 <a id="karen-spouse-birthday-closing"></a>
 ### 德版卡莲生日晚餐结束后重复配偶对白
@@ -2500,7 +2500,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 开启 `BUGFIX` 后，仅DE补入 `IHadSoMuchFunToday` 文本条目，两个收尾位置与JP、US、EU共用正确的玩家独白调用；原本卡莲的结婚／家庭纪念日对白正文不改。关闭时保留DE原有条目数、槽序及错误重复调用。
 
-**相关文件：** [共用脚本](data/scripts/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.mary.c) · [JP文本](text/jp/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.mary.h) · [US文本](text/us/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.mary.h) · [EU文本](text/eu/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.mary.h) · [DE文本](text/de/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.mary.h) · [德文收尾来源0625](text/de/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.mary.h)
+**相关文件：** [共用脚本](data/scripts/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.script.c) · [JP文本](text/jp/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.h) · [US文本](text/us/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.h) · [EU文本](text/eu/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.h) · [DE文本](text/de/script/EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice.h) · [德文收尾来源0625](text/de/script/EventScript_0625_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice.h)
 
 <a id="carter-father-son-story-closing"></a>
 ### 卡特父子故事结束后误播恐怖故事开场
@@ -2527,7 +2527,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 常开的 `StorytellingIntroduction`、`ScaryStoryIntroduction` 是依实际用途整理的名字，与本项新修文分开。
 
-**相关文件：** [共用脚本](data/scripts/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.mary.c) · [JP](text/jp/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.mary.h) · [US](text/us/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.mary.h) · [EU](text/eu/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.mary.h) · [DE](text/de/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.mary.h)
+**相关文件：** [共用脚本](data/scripts/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.script.c) · [JP](text/jp/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.h) · [US](text/us/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.h) · [EU](text/eu/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.h) · [DE](text/de/script/EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses.h)
 
 <a id="moon-viewing-english-spelling"></a>
 ### 赏月英语的所有格和短语拼写错误
@@ -2547,7 +2547,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 日文与德文仅作意思对照，JP比喻和海外表达不同不因此判为错误。其余长夜感想、Mary谈父母、团子答谢和各自停顿保留正常本地化，不展开重译。
 
-**相关文件：** [场景与调用](data/scripts/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.mary.c) · [JP](text/jp/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.mary.h) · [US](text/us/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.mary.h) · [EU](text/eu/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.mary.h) · [DE](text/de/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.mary.h)
+**相关文件：** [场景与调用](data/scripts/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.script.c) · [JP](text/jp/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.h) · [US](text/us/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.h) · [EU](text/eu/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.h) · [DE](text/de/script/EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing.h)
 
 <a id="category-guides"></a>
 ## 指南结构、正文与玩法说明
@@ -2657,7 +2657,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 将休馆日变更改为星期一改星期四，沿用本版既有星期名称。
 
-**相关文件：** [通知原文](text/us/reference_guide/notice_marys_library_day_off_change.h) · [JP对应文件](text/jp/reference_guide/notice_marys_library_day_off_change.h) · [EU对应文件](text/eu/reference_guide/notice_marys_library_day_off_change.h) · [DE对应文件](text/de/reference_guide/notice_marys_library_day_off_change.h) · [婚前后告示](data/scripts/EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign.mary.c)
+**相关文件：** [通知原文](text/us/reference_guide/notice_marys_library_day_off_change.h) · [JP对应文件](text/jp/reference_guide/notice_marys_library_day_off_change.h) · [EU对应文件](text/eu/reference_guide/notice_marys_library_day_off_change.h) · [DE对应文件](text/de/reference_guide/notice_marys_library_day_off_change.h) · [婚前后告示](data/scripts/EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign.script.c)
 
 <a id="audit-b03"></a>
 ### 海外三版：牛羊牧场指南说可以卖鸡
@@ -2699,7 +2699,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
-**相关文件：** [指南](text/us/reference_guide/clinic.h) · [JP对应文件](text/jp/reference_guide/clinic.h) · [EU对应文件](text/eu/reference_guide/clinic.h) · [DE对应文件](text/de/reference_guide/clinic.h) · [营业告示](data/scripts/EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign.mary.c)
+**相关文件：** [指南](text/us/reference_guide/clinic.h) · [JP对应文件](text/jp/reference_guide/clinic.h) · [EU对应文件](text/eu/reference_guide/clinic.h) · [DE对应文件](text/de/reference_guide/clinic.h) · [营业告示](data/scripts/EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign.script.c)
 
 <a id="audit-b05"></a>
 ### 海外三版：料理指南多写一个重复选项
@@ -2948,7 +2948,7 @@ US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutk�
 
 按既有饲料制作原料将Getreide（谷物）限定为Mais（玉米）。
 
-**相关文件：** [德文指南](text/de/reference_guide/poultry_farm.h) · [JP对应文件](text/jp/reference_guide/poultry_farm.h) · [US对应文件](text/us/reference_guide/poultry_farm.h) · [EU对应文件](text/eu/reference_guide/poultry_farm.h) · [水车材料判断](data/scripts/EventScript_0173_LocationInteraction_Farm_UseWaterMill.mary.c:27)
+**相关文件：** [德文指南](text/de/reference_guide/poultry_farm.h) · [JP对应文件](text/jp/reference_guide/poultry_farm.h) · [US对应文件](text/us/reference_guide/poultry_farm.h) · [EU对应文件](text/eu/reference_guide/poultry_farm.h) · [水车材料判断](data/scripts/EventScript_0173_LocationInteraction_Farm_UseWaterMill.script.c:27)
 
 <a id="audit-d01"></a>
 ### US／EU：Nina 缺少第一段解锁边界
@@ -3301,7 +3301,7 @@ DE食谱Soyasoﾟe改为另一本食谱已有的Soyasoße（酱油）。
 
 告示改星期六，不改营业日程。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0503_LocationInteraction_InspectAjaWineryBusinessHoursSign.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0503_LocationInteraction_InspectAjaWineryBusinessHoursSign.script.c)
 
 <a id="huge-stone-description"></a>
 ### 巨石说明把五级锤条件写成玩家当前等级
@@ -3320,7 +3320,7 @@ JP是“即使LV5也无法击碎”；这个调查说明不等于已检查玩家
 
 保留原石头名称、三行结构及等待位置，改为即使五级锤也无法击碎。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_0969_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_0969_LocationInteraction_InspectHugeStoneUnbreakableWithLevel5Hammer.script.c)
 
 <a id="guide-topaz-ruby-prices"></a>
 ### 出货价格指南的黄玉与红宝石价格错误
@@ -3429,7 +3429,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 仅在BUGFIX下纠正这处否定。英文沿原句改为 `I mean, apart from the wings and tail on your back.`，德文为 `Bis auf Flügel und Schwanz am Rücken bist du wie wir.`（除了背上的翅膀和尾巴，你和我们一样）。保留其后更大身形、多臂、奇异光环的设问、原空白行及确认符。U自动继承；默认原文及全部模式的槽序、调用不变。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1034_TV_MyDearPrincess.mary.c) · [JP](text/jp/script/EventScript_1034_TV_MyDearPrincess.mary.h) · [US](text/us/script/EventScript_1034_TV_MyDearPrincess.mary.h) · [EU](text/eu/script/EventScript_1034_TV_MyDearPrincess.mary.h) · [DE](text/de/script/EventScript_1034_TV_MyDearPrincess.mary.h)
+**相关文件：** [共享脚本](data/scripts/EventScript_1034_TV_MyDearPrincess.script.c) · [JP](text/jp/script/EventScript_1034_TV_MyDearPrincess.h) · [US](text/us/script/EventScript_1034_TV_MyDearPrincess.h) · [EU](text/eu/script/EventScript_1034_TV_MyDearPrincess.h) · [DE](text/de/script/EventScript_1034_TV_MyDearPrincess.h)
 
 <a id="audit-a10"></a>
 ### F-3.14节目日期、跨赛季复用与成绩错误
@@ -3485,7 +3485,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 节目结果仍为固定文本，没有新增实时积分机制或改变节目播放方式。只修复不要求各地区采用相同物理结构，结构统一也不再被记为新的原版错误。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1039_TV_F314MGrandPrix.mary.c) · [JP 文本](text/jp/script/EventScript_1039_TV_F314MGrandPrix.mary.h) · [US 文本](text/us/script/EventScript_1039_TV_F314MGrandPrix.mary.h) · [EU 文本](text/eu/script/EventScript_1039_TV_F314MGrandPrix.mary.h) · [DE 文本](text/de/script/EventScript_1039_TV_F314MGrandPrix.mary.h)
+**相关文件：** [共享脚本](data/scripts/EventScript_1039_TV_F314MGrandPrix.script.c) · [JP 文本](text/jp/script/EventScript_1039_TV_F314MGrandPrix.h) · [US 文本](text/us/script/EventScript_1039_TV_F314MGrandPrix.h) · [EU 文本](text/eu/script/EventScript_1039_TV_F314MGrandPrix.h) · [DE 文本](text/de/script/EventScript_1039_TV_F314MGrandPrix.h)
 
 <a id="audit-e01"></a>
 ### JP：《まことクンちぇんじ》第24集说话人写反
@@ -3506,7 +3506,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 只将第24集两处说话人改为真琴（身体是诚人），保留交换身体剧情及其余集数。
 
-**相关文件：** [第24集上下文](data/scripts/EventScript_1045_TV_AaronChanges.mary.c)
+**相关文件：** [第24集上下文](data/scripts/EventScript_1045_TV_AaronChanges.script.c)
 
 <a id="audit-e02"></a>
 ### DE：同节目第2集漏否定词
@@ -3527,7 +3527,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 补回nicht（不），按窗口宽度分行；以同版第3集回顾中的否定为依据。
 
-**相关文件：** [第2、3集](data/scripts/EventScript_1045_TV_AaronChanges.mary.c)
+**相关文件：** [第2、3集](data/scripts/EventScript_1045_TV_AaronChanges.script.c)
 
 <a id="audit-e03"></a>
 ### DE：同节目第13集把竖笛译成录音机
@@ -3548,7 +3548,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 音乐课测试与拿起的物品统一改为Blockflöte（竖笛），同步调整冠词，移除重复的und（和）。
 
-**相关文件：** [第13集](data/scripts/EventScript_1045_TV_AaronChanges.mary.c)
+**相关文件：** [第13集](data/scripts/EventScript_1045_TV_AaronChanges.script.c)
 
 <a id="audit-e04"></a>
 ### 四版：《Card Collector Chisato》第3集卡片数量算错
@@ -3569,7 +3569,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 四版将第3集156改186，依据256−70及前后交换卡片的数量；不改卡片总数。
 
-**相关文件：** [第2、3集数量关系](data/scripts/EventScript_1033_TV_CardCollectorChisato.mary.c)
+**相关文件：** [第2、3集数量关系](data/scripts/EventScript_1033_TV_CardCollectorChisato.script.c)
 
 <a id="audit-e05"></a>
 ### 海外三版：同节目把 S／G 牛奶译成羊奶、山羊奶
@@ -3591,7 +3591,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 第3集S牛奶和第7集全部G牛奶引用沿用本版物品名称Milk／Milch (S/G)，不新增羊奶或山羊奶。
 
-**相关文件：** [节目原文](text/us/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [JP对应文件](text/jp/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [EU对应文件](text/eu/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [DE对应文件](text/de/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [已有牛奶名称](text/us/item_2.cc) · [JP对应文件](text/jp/item_2.cc) · [EU对应文件](text/eu/item_2.cc) · [DE对应文件](text/de/item_2.cc)
+**相关文件：** [节目原文](text/us/script/EventScript_1033_TV_CardCollectorChisato.h) · [JP对应文件](text/jp/script/EventScript_1033_TV_CardCollectorChisato.h) · [EU对应文件](text/eu/script/EventScript_1033_TV_CardCollectorChisato.h) · [DE对应文件](text/de/script/EventScript_1033_TV_CardCollectorChisato.h) · [已有牛奶名称](text/us/item_2.cc) · [JP对应文件](text/jp/item_2.cc) · [EU对应文件](text/eu/item_2.cc) · [DE对应文件](text/de/item_2.cc)
 
 <a id="audit-e06"></a>
 ### 海外三版：同节目第1集，把将来发售写成已经发售
@@ -3612,7 +3612,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 恢复下个月发售的将来时，保留随后约定发售时一起购买的对话。
 
-**相关文件：** [第1集](data/scripts/EventScript_1033_TV_CardCollectorChisato.mary.c)
+**相关文件：** [第1集](data/scripts/EventScript_1033_TV_CardCollectorChisato.script.c)
 
 <a id="audit-e07"></a>
 ### 海外三版：同节目第11集，把假设写成已经发生
@@ -3633,7 +3633,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 把连续三天抽不到新卡改为假设，保留昨天未购买、接受八种卡片后回家的事实。
 
-**相关文件：** [第8至11集](data/scripts/EventScript_1033_TV_CardCollectorChisato.mary.c)
+**相关文件：** [第8至11集](data/scripts/EventScript_1033_TV_CardCollectorChisato.script.c)
 
 <a id="audit-e08"></a>
 ### 海外三版：同节目第8集标题残留 `<et>`
@@ -3654,7 +3654,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 只移除<et>字面标签，不新增控制符解释。
 
-**相关文件：** [原文](text/us/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [JP对应文件](text/jp/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [EU对应文件](text/eu/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [DE对应文件](text/de/script/EventScript_1033_TV_CardCollectorChisato.mary.h) · [消息读取器](src/ui_text_stream.cc)
+**相关文件：** [原文](text/us/script/EventScript_1033_TV_CardCollectorChisato.h) · [JP对应文件](text/jp/script/EventScript_1033_TV_CardCollectorChisato.h) · [EU对应文件](text/eu/script/EventScript_1033_TV_CardCollectorChisato.h) · [DE对应文件](text/de/script/EventScript_1033_TV_CardCollectorChisato.h) · [消息读取器](src/ui_text_stream.cc)
 
 <a id="audit-e09"></a>
 ### DE：《Mechabot Ultror Zero》第1集装饰人员多出 Yellow
@@ -3675,7 +3675,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 从装饰人员名单移除Yellow／Gelb，保留其负责料理及四人共同过生日的叙事。
 
-**相关文件：** [第1集](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.mary.c)
+**相关文件：** [第1集](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.script.c)
 
 <a id="audit-e10"></a>
 ### DE：同节目第2集把上午写成明天
@@ -3696,7 +3696,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 只修DE为当天上午，不改变US／EU既有表述或另造时间设定。
 
-**相关文件：** [第2集](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.mary.c)
+**相关文件：** [第2集](data/scripts/EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders.script.c)
 
 <a id="audit-e11"></a>
 ### 四版：入门节目初始体力及增长比例错误
@@ -3719,7 +3719,7 @@ GBA第22集英文仍提到他的翅膀妨碍仰卧，与上述否定矛盾。重
 
 BUGFIX下初始值改为150；JP显示1.67倍，US／EU显示增加66.67%，DE显示增加66,67%。采用用户指定的两位小数近似值；其余台词用词及控制符不改，JP只做必要分行。保留默认原文和原有游戏机制。
 
-**相关文件：** [节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.mary.c) · [实际体力实现](src/farmer.cc:11)
+**相关文件：** [节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.script.c) · [实际体力实现](src/farmer.cc:11)
 
 <a id="audit-e12"></a>
 ### DE：进阶节目冬2日，把最大体力写成10
@@ -3740,7 +3740,7 @@ BUGFIX下初始值改为150；JP显示1.67倍，US／EU显示增加66.67%，DE�
 
 将固定10改为角色当前体力上限，疲劳最低0；不修改实际恢复机制。
 
-**相关文件：** [冬2日](data/scripts/EventScript_1043_TV_LifeOnTheFarm_Advanced.mary.c)
+**相关文件：** [冬2日](data/scripts/EventScript_1043_TV_LifeOnTheFarm_Advanced.script.c)
 
 <a id="audit-e13"></a>
 ### DE：进阶节目冬3日，把矿场写成磨坊
@@ -3761,7 +3761,7 @@ BUGFIX下初始值改为150；JP显示1.67倍，US／EU显示增加66.67%，DE�
 
 将Mühle（磨坊）改为同段已有的Mine（矿场）。
 
-**相关文件：** [冬3日](data/scripts/EventScript_1043_TV_LifeOnTheFarm_Advanced.mary.c)
+**相关文件：** [冬3日](data/scripts/EventScript_1043_TV_LifeOnTheFarm_Advanced.script.c)
 
 <a id="audit-e14"></a>
 ### DE：钓鱼节目第6集，鲣鱼仍误用金枪鱼名称
@@ -3782,7 +3782,7 @@ BUGFIX下初始值改为150；JP显示1.67倍，US／EU显示增加66.67%，DE�
 
 沿用已修鱼记录中的Bonito（鲣鱼），仅第6集替换错误金枪鱼名称。
 
-**相关文件：** [第6集](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [德文鱼记录](text/de/fishing_results_data.cc) · [JP对应文件](text/jp/fishing_results_data.cc) · [US对应文件](text/us/fishing_results_data.cc) · [EU对应文件](text/eu/fishing_results_data.cc)
+**相关文件：** [第6集](data/scripts/EventScript_1038_TV_FishingHour.script.c) · [德文鱼记录](text/de/fishing_results_data.cc) · [JP对应文件](text/jp/fishing_results_data.cc) · [US对应文件](text/us/fishing_results_data.cc) · [EU对应文件](text/eu/fishing_results_data.cc)
 
 <a id="audit-e15"></a>
 ### DE：钓鱼节目第10集，把下游鱼全部说成海鱼
@@ -3803,7 +3803,7 @@ BUGFIX下初始值改为150；JP显示1.67倍，US／EU显示增加66.67%，DE�
 
 补回Lachs／Bachschmerle（鲑鱼／泥鳅）的下游地点，保持原有鱼种名。
 
-**相关文件：** [第10集](data/scripts/EventScript_1038_TV_FishingHour.mary.c)
+**相关文件：** [第10集](data/scripts/EventScript_1038_TV_FishingHour.script.c)
 
 <a id="audit-e16"></a>
 ### DE：钓鱼节目第13集误用了另一鱼种的既有名字
@@ -3824,7 +3824,7 @@ DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是
 
 沿用同版RockTrout记录的Gebirgsforelle，避免误用另一鱼种Bergforelle。
 
-**相关文件：** [第13集](data/scripts/EventScript_1038_TV_FishingHour.mary.c) · [既有名称映射](text/de/fishing_results_data.cc) · [JP对应文件](text/jp/fishing_results_data.cc) · [US对应文件](text/us/fishing_results_data.cc) · [EU对应文件](text/eu/fishing_results_data.cc)
+**相关文件：** [第13集](data/scripts/EventScript_1038_TV_FishingHour.script.c) · [既有名称映射](text/de/fishing_results_data.cc) · [JP对应文件](text/jp/fishing_results_data.cc) · [US对应文件](text/us/fishing_results_data.cc) · [EU对应文件](text/eu/fishing_results_data.cc)
 
 <a id="audit-e17"></a>
 ### US／EU：矿场研究第9集，把“255层没有下行楼梯”写成“没有通向255层的楼梯”
@@ -3845,7 +3845,7 @@ DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是
 
 将down to（下到）改为down from（从该层继续下行），明确已经抵达255层但未发现更深楼梯。
 
-**相关文件：** [第9集](data/scripts/EventScript_1056_TV_MineResearchGroup.mary.c)
+**相关文件：** [第9集](data/scripts/EventScript_1056_TV_MineResearchGroup.script.c)
 
 <a id="audit-e18"></a>
 ### 鱼王条件被译成“这条鱼适合做哪些菜”
@@ -3868,7 +3868,7 @@ DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是
 
 恢复钓到鱼王的人会做寿司、刺身和烤鱼的提示，使用本作既有菜名与日文原义；实际食谱判定不改。
 
-**相关文件：** [节目原文](text/us/script/EventScript_1038_TV_FishingHour.mary.h) · [JP对应文件](text/jp/script/EventScript_1038_TV_FishingHour.mary.h) · [EU对应文件](text/eu/script/EventScript_1038_TV_FishingHour.mary.h) · [DE对应文件](text/de/script/EventScript_1038_TV_FishingHour.mary.h) · [鱼王食谱条件](src/fishing.cc:893)
+**相关文件：** [节目原文](text/us/script/EventScript_1038_TV_FishingHour.h) · [JP对应文件](text/jp/script/EventScript_1038_TV_FishingHour.h) · [EU对应文件](text/eu/script/EventScript_1038_TV_FishingHour.h) · [DE对应文件](text/de/script/EventScript_1038_TV_FishingHour.h) · [鱼王食谱条件](src/fishing.cc:893)
 
 <a id="audit-e19"></a>
 ### 料理对决第2集把糖译成盐
@@ -3891,7 +3891,7 @@ DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是
 
 只将第2集B选手调味料改为Sugar／Zucker（糖）；其他集的盐、固定比赛结果保留。
 
-**相关文件：** [料理节目](data/scripts/EventScript_1035_TV_DuelingChefs.mary.c) · [配方与调味效果](src/cooking_recipe.cc)
+**相关文件：** [料理节目](data/scripts/EventScript_1035_TV_DuelingChefs.script.c) · [配方与调味效果](src/cooking_recipe.cc)
 
 <a id="tv-japanese-particles"></a>
 ### 英文电视台词残留日文助词
@@ -3910,7 +3910,7 @@ DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是
 
 只移除已经确认混入英文的は／に，不改节目分派。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1039_TV_F314MGrandPrix.mary.c) · [共享脚本](data/scripts/EventScript_1055_TV_StEmeraldAcademy.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_1039_TV_F314MGrandPrix.script.c) · [共享脚本](data/scripts/EventScript_1055_TV_StEmeraldAcademy.script.c)
 
 <a id="de-villa-tv-spring-rain"></a>
 ### 德版别墅春季雨天预报把明天说成今天
@@ -3929,7 +3929,7 @@ DE 鱼记录中，RockTrout 对应 `Gebirgsforelle`；`Bergforelle` 对应的是
 
 用相邻预报的首句替换德版雨天首句。
 
-**相关文件：** [别墅电视入口](src/map_terrain.cc) · [共享脚本](data/scripts/EventScript_1058_TV_EntertainmentChannelWeatherForecast.mary.c)
+**相关文件：** [别墅电视入口](src/map_terrain.cc) · [共享脚本](data/scripts/EventScript_1058_TV_EntertainmentChannelWeatherForecast.script.c)
 
 <a id="profile-tv-missing-messages"></a>
 ### 人物介绍节目漏播下期预告和家庭成员
@@ -3948,7 +3948,7 @@ JP保留完整的文本及两次`TalkMessageSlow`；海外残留的肖像、姓�
 
 开启BUGFIX时，在三个海外版与JP相同的位置补回两份文本及慢速消息调用。US／EU采用 `Next time we'll introduce / Doug.`（下期介绍达德）、`his daughter Ann.`（他的女儿琳）；DE采用 `Nächstes Mal stellen / wir Doug vor.`、`seine Tochter Ann.`，按原节目行宽、换行和等待符排版。沿用本作同语相邻条目的句式，不改节目索引、现有生平或末尾琳的预告。
 
-**相关文件：** [共享脚本](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.c)
+**相关文件：** [共享脚本](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.script.c)
 
 <a id="profile-tv-birthdays"></a>
 ### 人物介绍节目生日与人物数据不符
@@ -3995,7 +3995,7 @@ JP保留完整的文本及两次`TalkMessageSlow`；海外残留的肖像、姓�
 
 开启BUGFIX时，仅将上表受影响版本的23处日期文字改成实际生日，并去掉DE上述5处重复介词。其余原文、行数、通常／备用选择分支及人物生日数据保持不变；关闭开关保留原版文本。
 
-**相关文件：** [生日常量](include/fomt_constants.mary.h) · [人物表及实际生日选择](src/npc_collection.cc) · [JP节目](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.c)
+**相关文件：** [生日常量](include/fomt_constants.h) · [人物表及实际生日选择](src/npc_collection.cc) · [JP节目](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.script.c)
 
 <a id="profile-tv-shared-text"></a>
 ### 人物介绍节目循环开场重复介绍
@@ -4020,7 +4020,7 @@ JP保留完整的文本及两次`TalkMessageSlow`；海外残留的肖像、姓�
 
 地区统一模式四版均172个同名、同序文本槽和250次消息调用；默认仍为JP172、US／EU178、DE177槽，保留原版错误和地区播放关系。本锚点保留用于循环重复介绍这一真实修复，不把中性用词或字速一致性计为BUG。
 
-**相关文件：** [共享节目脚本](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.c) · [JP文本](text/jp/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.h) · [US文本](text/us/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.h) · [EU文本](text/eu/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.h) · [DE文本](text/de/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.mary.h) · [原生消息速率分派](src/script_engine.cc)
+**相关文件：** [共享节目脚本](data/scripts/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.script.c) · [JP文本](text/jp/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.h) · [US文本](text/us/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.h) · [EU文本](text/eu/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.h) · [DE文本](text/de/script/EventScript_1048_TV_MineralTownFriends_CharacterProfiles.h) · [原生消息速率分派](src/script_engine.cc)
 
 <a id="winter-weather-season-wording"></a>
 ### 冬日暖晴预报被译为早春
@@ -4047,4 +4047,4 @@ JP保留完整的文本及两次`TalkMessageSlow`；海外残留的肖像、姓�
 
 另一对象由旧名 `WinterClear` 正名为 `WinterSnow` 属于常开纯命名，字串和对应case未改；不能据此误报晴雪机制也被本项修改。默认六份正文原样保留。
 
-**相关文件：** [普通天气脚本](data/scripts/EventScript_1057_TV_WeatherChannelForecast.mary.c) · [娱乐天气脚本](data/scripts/EventScript_1058_TV_EntertainmentChannelWeatherForecast.mary.c) · [普通JP](text/jp/script/EventScript_1057_TV_WeatherChannelForecast.mary.h) · [US](text/us/script/EventScript_1057_TV_WeatherChannelForecast.mary.h) · [EU](text/eu/script/EventScript_1057_TV_WeatherChannelForecast.mary.h) · [DE](text/de/script/EventScript_1057_TV_WeatherChannelForecast.mary.h) · [娱乐JP](text/jp/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.mary.h) · [US](text/us/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.mary.h) · [EU](text/eu/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.mary.h) · [DE](text/de/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.mary.h)
+**相关文件：** [普通天气脚本](data/scripts/EventScript_1057_TV_WeatherChannelForecast.script.c) · [娱乐天气脚本](data/scripts/EventScript_1058_TV_EntertainmentChannelWeatherForecast.script.c) · [普通JP](text/jp/script/EventScript_1057_TV_WeatherChannelForecast.h) · [US](text/us/script/EventScript_1057_TV_WeatherChannelForecast.h) · [EU](text/eu/script/EventScript_1057_TV_WeatherChannelForecast.h) · [DE](text/de/script/EventScript_1057_TV_WeatherChannelForecast.h) · [娱乐JP](text/jp/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.h) · [US](text/us/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.h) · [EU](text/eu/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.h) · [DE](text/de/script/EventScript_1058_TV_EntertainmentChannelWeatherForecast.h)

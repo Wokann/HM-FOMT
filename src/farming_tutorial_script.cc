@@ -1,6 +1,6 @@
 #include "farming_tutorial_script.hh"
 #include FOMT_TEXT_INCLUDE(farming_tutorial_script.cc)
-#include "fomt_scripts.mary.h"
+#include "fomt_scripts.h"
 
 u16 const gFarmingTutorialScriptIds[] ALIGN(2) = {
     EventScript_1063_TutorialEvent_CropFarmingInstructions,

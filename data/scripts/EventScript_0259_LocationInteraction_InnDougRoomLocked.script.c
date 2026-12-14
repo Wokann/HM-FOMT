@@ -1,0 +1,47 @@
+#include "fomt_constants.h"
+#include "fomt_callables.h"
+#include "fomt_scripts.h"
+
+#include "EventScript_0259_LocationInteraction_InnDougRoomLocked.h"
+
+void EventScript_0259_LocationInteraction_InnDougRoomLocked(void)
+{
+    int var_0;
+    if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
+    {
+        var_0 = FALSE;
+        if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
+        {
+            var_0 = TRUE;
+        }
+        else
+        {
+            if (GetNpcFriendship(ENTITY_DOUG) <= 100)
+            {
+                var_0 = FALSE;
+            }
+            else
+            {
+                if (GetNpcFriendship(ENTITY_DOUG) > 100)
+                {
+                    var_0 = FALSE;
+                    if (GetNpcFriendship(ENTITY_DOUG) > 200)
+                    {
+                        var_0 = TRUE;
+                    }
+                }
+            }
+        }
+        if (var_0 == TRUE)
+        {
+            PlaySoundSequence(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
+            OpenDoor(DOOR_INN_DOUG_ROOM);
+        }
+        else
+        {
+            OpenTalkWindow();
+            ShowTalkMessage(gText_LocationInteraction_InnDougRoomLocked);
+            CloseTalkWindow();
+        }
+    }
+}
