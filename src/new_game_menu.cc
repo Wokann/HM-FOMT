@@ -44,18 +44,6 @@ extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
 inline NewGameLoadedSaveTransition::NewGameLoadedSaveTransition(GameStateSaveImageOwner & owner)
     : state(owner.release()) {}
 
-static inline void QueueMenuBlend(HardwareContext * core, HardwareBlendObject & blend)
-{
-    HardwareLinkedList * list =
-        GetHardwareCommandList(&core->state);
-    list->Append(&blend);
-}
-
-static inline bool MenuBlendIsQueued(HardwareBlendObject const & blend)
-{
-    return blend.previous_slot != nullptr;
-}
-
 static inline void AppendSaveSummaryCharacter(FixedStr<127> & text, char const & character)
 {
     text.AppendByte(character);
@@ -108,22 +96,20 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
 void RunNewGameMenuOpeningBlend(HardwareContext * core)
 {
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
-    i16 step = 0x889;
-    BeginHardwareBlend(&blend.blend, step, 1, 1);
-    QueueMenuBlend(core, blend);
-    while (MenuBlendIsQueued(blend))
+    HardwareBlendObject fade(GetHardwareDisplayState(&core->state));
+    fade.blend.Begin(0x889, 1, 1);
+    GetHardwareCommandList(&core->state)->Append(&fade);
+    while (fade.IsLinked())
         UpdateHardwareFrame(core);
 }
 
 void RunNewGameMenuClosingBlend(HardwareContext * core)
 {
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
-    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
-    i16 step = 0x889;
-    EndHardwareBlend(&blend.blend, step, 1, 1);
-    QueueMenuBlend(core, blend);
-    while (MenuBlendIsQueued(blend))
+    HardwareBlendObject fade(GetHardwareDisplayState(&core->state));
+    fade.blend.End(0x889, 1, 1);
+    GetHardwareCommandList(&core->state)->Append(&fade);
+    while (fade.IsLinked())
         UpdateHardwareFrame(core);
 }
 

@@ -15,10 +15,10 @@ void * operator new(unsigned long);
 
 #include "gbaio.h"
 
-static inline volatile u16 * GetFarmMapTilemapEntry(u32 screen_block, u32 x, u32 y)
+static inline volatile u16 * GetFarmMapTilemapEntry(u32 first_screen, u32 x, u32 y)
 {
-    u32 block = (y >> 5) * 2 + (x >> 5) + screen_block;
-    return BG_SCREEN_BLOCKS[block] + (y & 31) * 32 + (x & 31);
+    u32 screen = (y >> 5) * 2 + (x >> 5) + first_screen;
+    return &BG_VRAM_DATA->screen_rows[screen][y & 31][x & 31];
 }
 
 void FarmMapScreenCore::FadeIn()
@@ -144,12 +144,6 @@ extern u8 const gFarmMapWinterBg2TilemapLz[];
 extern u8 const gFarmMapWinterBg3TilemapLz[];
 }
 
-static inline volatile u16 * GetFarmMapOverlayTile(u32 first_screen, u32 x, u32 y)
-{
-    u32 screen = (y >> 5) * 2 + (x >> 5) + first_screen;
-    return &BG_VRAM_DATA->screen_rows[screen][y & 31][x & 31];
-}
-
 // Separate the soil address from the row shared by the other tile writes.
 // The halfword conversion contributes zero for the valid map coordinates.
 static inline u32 KeepFarmMapSoilAddressSeparate(u32 coordinate)
@@ -214,7 +208,7 @@ void FarmMapScreenCore::LoadGraphics()
                         map_y, KeepFarmMapSoilAddressSeparate(map_x)) = ShadedTilledGround;
                     break;
                 case 2:
-                    *GetFarmMapOverlayTile(SoilScreen, map_x, map_y) = WateredGround;
+                    *GetFarmMapTilemapEntry(SoilScreen, map_x, map_y) = WateredGround;
                     break;
             }
             u32 stage = plot.GetContentsStage();
@@ -224,7 +218,7 @@ void FarmMapScreenCore::LoadGraphics()
                 {
                     u32 crop = plot.GetContentsType();
                     if (crop <= LastCropTile)
-                        *GetFarmMapOverlayTile(CropScreen, map_x, map_y) = gFarmMapScreenTileLookup[crop];
+                        *GetFarmMapTilemapEntry(CropScreen, map_x, map_y) = gFarmMapScreenTileLookup[crop];
                 }
             }
         }

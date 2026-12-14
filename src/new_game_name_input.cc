@@ -18,18 +18,6 @@
 #include <new>
 #include FOMT_TEXT_INCLUDE(new_game_name_input.cc)
 
-static inline void QueueNameInputBlend(HardwareContext * core, HardwareBlendObject & blend)
-{
-    HardwareLinkedList * list =
-        GetHardwareCommandList(&core->state);
-    list->Append(&blend);
-}
-
-static inline bool NameInputBlendIsQueued(HardwareBlendObject const & blend)
-{
-    return blend.previous_slot != nullptr;
-}
-
 NewGameNameInputCore::NewGameNameInputCore(char const * prompt,
     char const * initial_name)
     : HardwareContext(), music_player_1(1), music_player_2(2)
@@ -71,17 +59,13 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
     ResetNameInputCore(core);
     RenderNameInputName(core);
 
-    HardwareDisplayState * display =
-        GetHardwareDisplayState(&core->state);
+    HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    HardwareBlendObject blend(GetHardwareDisplayState(&core->state));
-    {
-        i16 step = 0x889;
-        blend.blend.Begin(step, 1, 1);
-    }
-    QueueNameInputBlend(core, blend);
-    while (NameInputBlendIsQueued(blend))
+    HardwareBlendObject fade(GetHardwareDisplayState(&core->state));
+    fade.blend.Begin(0x889, 1, 1);
+    GetHardwareCommandList(&core->state)->Append(&fade);
+    while (bool queued = (fade.previous_slot != nullptr))
         UpdateHardwareFrame(core);
 
     while (core->finished == 0)
@@ -95,14 +79,10 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
         UpdateNameInputConfirmation(core);
         UpdateHardwareFrame(core);
     }
-    {
-        i16 step = 0x889;
-        blend.blend.End(step, 1, 1);
-    }
+    fade.blend.End(0x889, 1, 1);
     // Re-enqueue the same stack command for the exit blend.
-    HardwareBlendObject & linked_blend = blend;
-    QueueNameInputBlend(core, linked_blend);
-    while (NameInputBlendIsQueued(blend))
+    GetHardwareCommandList(&core->state)->Append(&fade);
+    while (bool queued = (fade.previous_slot != nullptr))
         UpdateHardwareFrame(core);
     return SceneTransitionOwner();
 }
