@@ -1,11 +1,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-#define MINIGAME_FRISBEE_GOOD_BANNER_TILE_FILES "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner_tiles.jp.4bpp"
-#elif defined(LANGUAGE_DE)
-#define MINIGAME_FRISBEE_GOOD_BANNER_TILE_FILES "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner_tiles.de.4bpp"
-#endif
+#define MINIGAME_FRISBEE_GOOD_BANNER_TILE_FILES "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner_tiles.4bpp"
 #define MINIGAME_FRISBEE_GOOD_BANNER_PALETTE_FILES "graphics/archives/minigame_frisbee_good_banner/minigame_frisbee_good_banner_palettes.gbapal"
 
 const struct MinigameFrisbeeGoodBannerArchive

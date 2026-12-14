@@ -9,7 +9,7 @@
 
 include config.mk
 
-BUILD_RULES := Makefile config.mk
+BUILD_RULES := Makefile config.mk $(wildcard text/$(LANGUAGE_DIR)/localization.mk)
 
 INCLUDE_DIRS := \
   tools/agbcc/include \
@@ -158,7 +158,7 @@ endif
         $(REGION_CLEAN_TARGETS) $(LEGACY_REGION_TARGETS)
 
 # Select one encoding table for C/C++, guides, and FoMTScript scripts.
-TEXT_CHARMAP ?= charmap.txt
+TEXT_CHARMAP ?= $(or $(wildcard text/$(LANGUAGE_DIR)/charmap.txt),charmap.txt)
 SOURCE_CHARMAP := $(TEXT_CHARMAP)
 SOURCE_LANGUAGE := $(LANGUAGE_CODE)
 
@@ -210,8 +210,8 @@ $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 # explicit inputs: callables and slot names live with the selected scripts,
 # while the C/C++-shared constant table lives in include/.
 # Use the same optional configuration for native code and FoMTScript.
-CONFIG_DEFINES = $(shell $(CPP) $(LOCALIZATION_FLAGS) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
-$(SCRIPT_BUNDLE_STAMP): Makefile include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
+CONFIG_DEFINES = $(shell $(CPP) $(LOCALIZATION_FLAGS) -DLANGUAGE_$(LANGUAGE_CODE) -include include/localization.h -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" || ($$2 == "CLOCK_24_HOUR" && $$3 == 1) { print "-D " $$2 }')
+$(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) include/config.h include/localization.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)
 	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
 		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
@@ -234,6 +234,7 @@ define FOMT_COMPILE
 @echo "$(if $(filter c,$(1)),CC,CP) $<"
 @mkdir -p $(dir $@)
 @$(CPP) $(CPPFLAGS) $< > $(@:.o=.fomt-preprocessed.$(1))
+$(if $(FOMT_C_INCBIN),@sed -i -f $(GFX_SELECTION) $(@:.o=.fomt-preprocessed.$(1)))
 $(if $(FOMT_C_INCBIN),@$(TEXT_PREPROC) incbin $(@:.o=.fomt-preprocessed.$(1)))
 @$(TEXT_TOOL) source $(SOURCE_CHARMAP) $(SOURCE_LANGUAGE) $(@:.o=.fomt-preprocessed.$(1)) $(@:.o=.fomt-text.$(1)) $(FOMT_TEXT_SOURCE_ARGS)
 @$(2) $(3) -o $(@:.o=.s) $(@:.o=.fomt-text.$(1))

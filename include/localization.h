@@ -19,6 +19,7 @@
 #error "Select exactly one display language"
 #endif
 
+#ifndef FOMT_LANGUAGE_DIR
 #if defined(LANGUAGE_JP)
 #define FOMT_LANGUAGE_DIR jp
 #elif defined(LANGUAGE_US)
@@ -28,6 +29,7 @@
 #elif defined(LANGUAGE_DE)
 #define FOMT_LANGUAGE_DIR de
 #endif
+#endif
 
 #if defined(LANGUAGE_JP)
 #define MENU_DIGIT_WIDTH 2
@@ -35,10 +37,12 @@
 #define MENU_DIGIT_WIDTH 1
 #endif
 
+#ifndef CLOCK_24_HOUR
 #if defined(LANGUAGE_DE)
 #define CLOCK_24_HOUR 1
 #else
 #define CLOCK_24_HOUR 0
+#endif
 #endif
 
 #endif // GUARD_LOCALIZATION_H

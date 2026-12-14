@@ -5,6 +5,7 @@
 #error "Define exactly one of REGION_US, REGION_JP, REGION_EU, or REGION_DE"
 #endif
 
+#ifndef FOMT_BASE_DIR
 #if defined(REGION_US)
 #define FOMT_BASE_DIR us
 #elif defined(REGION_JP)
@@ -13,6 +14,7 @@
 #define FOMT_BASE_DIR eu
 #elif defined(REGION_DE)
 #define FOMT_BASE_DIR de
+#endif
 #endif
 
 #include "localization.h"

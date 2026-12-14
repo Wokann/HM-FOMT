@@ -1,13 +1,8 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(REGION_JP)
-#define HAND_CURSOR_TILE_FILES "graphics/archives/hand_cursor/hand_cursor.jp.4bpp"
-#define HAND_CURSOR_PALETTE_FILES "graphics/archives/hand_cursor/hand_cursor.jp.gbapal"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#define HAND_CURSOR_TILE_FILES "graphics/archives/hand_cursor/hand_cursor.us.4bpp"
-#define HAND_CURSOR_PALETTE_FILES "graphics/archives/hand_cursor/hand_cursor.us.gbapal"
-#endif
+#define HAND_CURSOR_TILE_FILES "graphics/archives/hand_cursor/hand_cursor.4bpp"
+#define HAND_CURSOR_PALETTE_FILES "graphics/archives/hand_cursor/hand_cursor.gbapal"
 
 enum { HAND_CURSOR_FRAME_COUNT = 4 };
 

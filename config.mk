@@ -66,20 +66,27 @@ LANGUAGE_CODE := $(GAME_REGION)
 BUILD_VARIANT := $(REGION_DIR)
 ifneq ($(origin LOCALIZATION),undefined)
   ifneq ($(words $(LOCALIZATION)),1)
-    $(error Select one LOCALIZATION: jp, us, eu or de)
+    $(error Select one LOCALIZATION from text/)
   endif
+  # A translation supplies its UI profile and optional display settings.
   language_jp := JP
   language_us := US
   language_eu := EU
   language_de := DE
   LANGUAGE_CODE := $(or $(language_$(LOCALIZATION)),$(filter JP US EU DE,$(LOCALIZATION)))
-  ifneq ($(words $(LANGUAGE_CODE)),1)
-    $(error Unsupported LOCALIZATION '$(LOCALIZATION)'; expected jp, us, eu or de)
+  ifeq ($(LANGUAGE_CODE),)
+    ifeq ($(filter text/$(LOCALIZATION)/localization.mk,$(wildcard text/*/localization.mk)),)
+      $(error Unknown localization '$(LOCALIZATION)')
+    endif
+    include text/$(LOCALIZATION)/localization.mk
+    LANGUAGE_DIR := $(LOCALIZATION)
+    LOCALIZATION_FLAGS += -DFOMT_BASE_DIR=$(LANGUAGE_DIR)
+  else
+    LANGUAGE_DIR := $(shell echo $(LANGUAGE_CODE) | tr A-Z a-z)
   endif
-  LANGUAGE_DIR := $(shell echo $(LANGUAGE_CODE) | tr A-Z a-z)
   BUILD_VARIANT := $(REGION_DIR)-$(LANGUAGE_DIR)
-  BUILD_NAME := fomt_$(BUILD_VARIANT)
-  LOCALIZATION_FLAGS := -DUNIFY_REGIONS -DLOCALIZED_BUILD
+  BUILD_NAME := $(BUILD_NAME)_$(LANGUAGE_DIR)
+  LOCALIZATION_FLAGS += -DUNIFY_REGIONS -DLOCALIZED_BUILD -DFOMT_LANGUAGE_DIR=$(LANGUAGE_DIR)
 endif
 
 LDS_LINK_PATH := ../../$(LDS)

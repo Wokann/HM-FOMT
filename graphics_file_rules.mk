@@ -10,24 +10,47 @@ FARM_STATUS_SECONDARY_TILEMAP_SOURCE_DIR := graphics/others/farm_status_secondar
 INTRO_TILEMAPS_SOURCE_DIR := graphics/others/intro_story
 INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/others/intro_startup
 
-# ConstructIntroSceneCore expands this regional IndexedResourceArchive immediately
-# after the Intro Scene background data. Complete frames are composed from
-# the archive's own OAM records, so no JSON layout sidecar is necessary.
-INTRO_INDEXED_ARCHIVE_REGION := $(if $(filter EU,$(LANGUAGE_CODE)),us,$(LANGUAGE_DIR))
-INTRO_INDEXED_ARCHIVE_ART_REGION := $(if $(filter JP,$(LANGUAGE_CODE)),jp,us)
+# One suffix selection for the dependency scan and the final INCBIN.
+# Only authored files participate, never leftover generated tiles.
+GFX_BASE := $(if $(filter jp us eu de,$(LANGUAGE_DIR)),$(LANGUAGE_DIR),$(REGION_DIR))
+GFX_PROFILE := $(shell echo $(LANGUAGE_CODE) | tr A-Z a-z)
+GFX_TAGS := $(LANGUAGE_DIR) $(GFX_BASE) us jp
+GFX_SOURCES := $(wildcard $(foreach tag,$(sort $(GFX_TAGS) $(GFX_PROFILE)),graphics/*/*/*.$(tag).bmp graphics/*/*/*.$(tag).pal graphics/*/*/*.$(tag).map))
+GFX_KEYS := $(sort $(foreach f,$(GFX_SOURCES),$(basename $(basename $(f)))$(suffix $(f))))
+
+# Indexed sheets and their OAM layout share one display profile.
 INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archives/intro_title_screen
-INTRO_INDEXED_ARCHIVE_BINS := $(addprefix $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.,jp.bin us.bin de.bin)
+PROFILE_ASSETS := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/% graphics/others/clock_font/% \
+    graphics/archives/calendar_interface/% graphics/archives/emotion_bubbles/% \
+    graphics/archives/minigame_clear_banner/% graphics/archives/minigame_miss_banner/% \
+    graphics/archives/minigame_frisbee_interface/% graphics/others/intro_credits_background/%
+gfx_tags = $(if $(filter $(PROFILE_ASSETS),$1),$(LANGUAGE_DIR) $(GFX_PROFILE) us jp,$(GFX_TAGS))
+gfx_tag = $(firstword $(foreach t,$(call gfx_tags,$1),$(if $(filter $(basename $1).$(t)$(suffix $1),$(GFX_SOURCES)),$(t))))
+gfx_path = $(basename $1).$(call gfx_tag,$1).$2
+
+# Rebuild the affected inputs when an override appears or disappears.
+gfx_ext = $(if $(filter %.bmp,$1),[148]bpp,$(if $(filter %.pal,$1),gbapal,map))
+gfx_rule = 's|"$(basename $1)\.\($(call gfx_ext,$1)\)\([."]\)|"$(basename $1).$(call gfx_tag,$1).\1\2|g'
+GFX_SELECTION := $(BUILD_DIR)/graphics.sed
+.PHONY: check_graphics
+$(GFX_SELECTION): check_graphics
+	@mkdir -p $(dir $@)
+	@printf '%s\n' $(foreach f,$(GFX_KEYS),$(if $(call gfx_tag,$f),$(call gfx_rule,$f))) > $@.tmp
+	@cmp -s $@ $@.tmp && rm -f $@.tmp || mv -f $@.tmp $@
+
+INTRO_INDEXED_ARCHIVE_BINS := $(wildcard $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.*.bin)
 INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
-INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.$(INTRO_INDEXED_ARCHIVE_REGION).bin
+INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.$(LANGUAGE_DIR).bin
 INTRO_INDEXED_ARCHIVE_OUTPUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN).lz
 INTRO_SCENE_SIZE_HEADER := $(BUILD_DIR)/intro_scene_resource_size.hh
+GFX_FLAGS := -DINTRO_TITLE_ARCHIVE='"$(INTRO_INDEXED_ARCHIVE_OUTPUT)"'
 
 # The size header is needed while Make is still generating dependency files.
-$(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ): $(addprefix $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/, \
-    title_tiles.$(INTRO_INDEXED_ARCHIVE_ART_REGION).8bpp \
-    title_frame_tiles.$(INTRO_INDEXED_ARCHIVE_REGION).4bpp \
-    title_logo_palette.$(INTRO_INDEXED_ARCHIVE_ART_REGION).gbapal \
-    title_frame_palettes.$(INTRO_INDEXED_ARCHIVE_ART_REGION).gbapal)
+$(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ): \
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.bmp,8bpp) \
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.bmp,4bpp) \
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_logo_palette.pal,gbapal) \
+    $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_palettes.pal,gbapal)
 
 $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN): $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 	@$(OBJCOPY) -O binary -j .rodata $< $<.bin
@@ -42,11 +65,14 @@ GRAPHICS_CC_OBJECTS := $(BUILD_DIR)/src/field_render_farm_house_data.o \
 GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.d)
 
 $(GRAPHICS_C_OBJECTS) $(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
+$(BUILD_DIR)/src/graphics.o $(BUILD_DIR)/src/graphics.d: private CPPFLAGS += $(GFX_FLAGS)
+$(GRAPHICS_C_DEPS) $(GRAPHICS_CC_DEPS): $(GFX_SELECTION)
 
 # Scan after CPP so the asset dependencies follow the region of the source.
 define FOMT_SCAN_GRAPHICS
 	$(FOMT_SCAN_C)
 	@$(CPP) $(CPPFLAGS) -P $< -o $(@:.d=.incbin.c)
+	@sed -i -f $(GFX_SELECTION) $(@:.d=.incbin.c)
 	@assets=$$($(SCANINC) $(@:.d=.incbin.c)) && printf '%s: %s\n' '$(@:.d=.o)' "$$(printf '%s' "$$assets" | tr -d '\r' | tr '\n' ' ')" >> $@
 endef
 
@@ -57,8 +83,7 @@ $(GRAPHICS_CC_DEPS): $(BUILD_DIR)/%.d: %.cc $(SCANINC) $(BUILD_RULES) $(GRAPHICS
 	$(FOMT_SCAN_GRAPHICS)
 
 # The menu's three poses share the complete tile stream from group zero.
-UI_HAND_CURSOR_DOMAIN := $(if $(filter JP,$(GAME_REGION)),jp,us)
-UI_HAND_CURSOR_TILES := graphics/archives/hand_cursor/hand_cursor.$(UI_HAND_CURSOR_DOMAIN).4bpp
+UI_HAND_CURSOR_TILES := $(call gfx_path,graphics/archives/hand_cursor/hand_cursor.bmp,4bpp)
 UI_GRAPHICS_SIZE_HEADER := $(BUILD_DIR)/ui_graphics_sizes.hh
 
 CALENDAR_BG_DIR := graphics/others/calendar_background
@@ -102,11 +127,11 @@ $(FONT_DIR)/%.padded.1bpp: $(FONT_DIR)/%.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@
 
 $(FONT_DIR)/single_width_font.1bpp: FONT_GRID := 16 487
-$(FONT_DIR)/double_width_font.1bpp: FONT_TRIM := trim-grid-16x12-from-16x16
-$(FONT_DIR)/double_width_font.1bpp: FONT_GRID := 32 6922
+$(filter $(FONT_DIR)/double_width_font%,$(FONT_FILES)): FONT_TRIM := trim-grid-16x12-from-16x16
+$(filter $(FONT_DIR)/double_width_font%,$(FONT_FILES)): FONT_GRID := 32 6922
 $(FONT_DIR)/special_single_width.1bpp: FONT_GRID := 14 14
-$(FONT_DIR)/special_double_width_81cd.jp.1bpp: FONT_TRIM := trim-grid-16x12-from-16x16
-$(addprefix $(FONT_DIR)/,special_single_width_c3.1bpp special_double_width_81cd.jp.1bpp): FONT_GRID := 1 1
+$(filter $(FONT_DIR)/special_double_width_81cd%,$(FONT_FILES)): FONT_TRIM := trim-grid-16x12-from-16x16
+$(filter $(FONT_DIR)/special_single_width_c3% $(FONT_DIR)/special_double_width_81cd%,$(FONT_FILES)): FONT_GRID := 1 1
 
 $(FONT_FILES): $(FONT_DIR)/%.1bpp: $(FONT_DIR)/%.padded.1bpp $(FONT_PAD) $(GRAPHICS_RULES)
 	@$(FONT_PAD) $(FONT_TRIM) $< $@ $(FONT_GRID)
@@ -151,11 +176,9 @@ graphics/archives/calendar_markers/calendar_markers_tiles.4bpp \
     graphics/archives/town_map_sprites/town_map_sprites_tiles.4bpp \
     $(filter-out $(OBJ_ICON_TALL_TILES),$(OBJ_ICON_TILES)): GFX_METATILE := -mwidth 2 -mheight 2
 $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
-graphics/archives/intro_title_screen/title_frame_tiles.de.4bpp: GFX_METATILE := -mwidth 4 -mheight 1
 graphics/archives/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp \
     graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
-    $(patsubst %.bmp,%.4bpp,$(wildcard graphics/archives/television/television_program_tiles_*.bmp)) \
-    graphics/archives/intro_title_screen/title_frame_tiles.jp.4bpp: GFX_METATILE := -mwidth 4 -mheight 2
+    $(patsubst %.bmp,%.4bpp,$(wildcard graphics/archives/television/television_program_tiles_*.bmp)): GFX_METATILE := -mwidth 4 -mheight 2
 graphics/archives/beach_house_sprites/beach_house_sprites_tiles.4bpp \
     graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
     graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp \
@@ -522,17 +545,26 @@ $(MAP_DATA_SOURCE_DIR)/yodel_ranch_house_1f/yodel_ranch_house_palette.gbapal.lz:
 $(INTRO_CREDITS_BG_CHARACTER_TILES).lz: FOMT_LZ_ENCODE := encode-huff8-lz3 6,10,12 --greedy --tie=exchange --tail=$(INTRO_CREDITS_BG_CHARACTER_TRAILER)
 $(INTRO_CREDITS_BG_CHARACTER_TILES).lz: $(INTRO_CREDITS_BG_CHARACTER_TRAILER)
 
-graphics/archives/intro_title_screen/title_tiles.jp.8bpp: GFX_TILE_COUNT := 361
-graphics/archives/intro_title_screen/title_tiles.us.8bpp: GFX_TILE_COUNT := 237
-graphics/archives/intro_title_screen/title_frame_tiles.jp.4bpp: GFX_TILE_COUNT := 88
-graphics/archives/intro_title_screen/title_frame_tiles.us.4bpp: GFX_TILE_COUNT := 95
-graphics/archives/intro_title_screen/title_frame_tiles.de.4bpp: GFX_TILE_COUNT := 97
-graphics/archives/intro_title_screen/title_frame_palettes.jp.gbapal: GFX_PALETTE_COLORS := 32
-graphics/archives/intro_title_screen/title_frame_palettes.us.gbapal: GFX_PALETTE_COLORS := 48
+# The source grid may contain unused cells after the final title tile.
+TITLE_FRAME := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.bmp,4bpp)
+TITLE_LOGO := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.bmp,8bpp)
+TITLE_COLORS := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_palettes.pal,gbapal)
+$(TITLE_LOGO): GFX_TILE_COUNT := $(if $(filter jp,$(GFX_PROFILE)),361,237)
+$(TITLE_COLORS): GFX_PALETTE_COLORS := $(if $(filter jp,$(GFX_PROFILE)),32,48)
+ifeq ($(GFX_PROFILE),jp)
+$(TITLE_FRAME): GFX_METATILE := -mwidth 4 -mheight 2
+$(TITLE_FRAME): GFX_TILE_COUNT := 88
+else ifeq ($(GFX_PROFILE),de)
+$(TITLE_FRAME): GFX_METATILE := -mwidth 4 -mheight 1
+$(TITLE_FRAME): GFX_TILE_COUNT := 97
+else
+$(TITLE_FRAME): GFX_TILE_COUNT := 95
+endif
+
 $(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) $(GRAPHICS_RULES)
 	@mkdir -p $(dir $@)
 	@printf '#define INTRO_SCENE_RESOURCE_BYTES %s\n' "$$(wc -c < $<)" > $@
-ifeq ($(LANGUAGE_CODE),JP)
+ifeq ($(GFX_PROFILE),jp)
 $(INTRO_INDEXED_ARCHIVE_OUTPUT): FOMT_LZ_ENCODE := encode-huff4-lz2 3,6,8,10,12,13,15
 else
 $(INTRO_INDEXED_ARCHIVE_OUTPUT): FOMT_LZ_ENCODE := encode-huff8-lz2 3,6,8,10,11,13,15 --tie=exchange

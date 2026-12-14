@@ -1,13 +1,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(REGION_JP)
-#define EMOTION_BUBBLES_TILE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_tiles.jp.4bpp"
-#elif defined(REGION_US) || defined(REGION_EU)
-#define EMOTION_BUBBLES_TILE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_tiles.us.4bpp"
-#elif defined(REGION_DE)
-#define EMOTION_BUBBLES_TILE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_tiles.de.4bpp"
-#endif
+#define EMOTION_BUBBLES_TILE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_tiles.4bpp"
 #define EMOTION_BUBBLES_PALETTE_FILES "graphics/archives/emotion_bubbles/emotion_bubbles_palettes.gbapal"
 
 const struct EmotionBubblesArchive
@@ -15,9 +9,9 @@ const struct EmotionBubblesArchive
     u32 selection_count;
     struct IndexedResourceArchiveEntry selections[11];
     u32 group_count;
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     struct IndexedResourceArchiveGroupDescriptor groups[31];
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     struct IndexedResourceArchiveGroupDescriptor groups[33];
 #endif
     u32 sprite_count;
@@ -28,11 +22,11 @@ const struct EmotionBubblesArchive
     u32 palettes[INCBIN_SIZE(EMOTION_BUBBLES_PALETTE_FILES) / sizeof(u32)];
     u32 auxiliary_count;
     u32 frame_count;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     struct IndexedResourceEntry frames[46];
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     struct IndexedResourceEntry frames[43];
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     struct IndexedResourceEntry frames[47];
 #endif
 } gCharacterEmotionBubbleArchive = {
@@ -48,13 +42,13 @@ const struct EmotionBubblesArchive
         { 4, 23 },
         { 1, 27 },
         { 6, 28 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 6, 34 },
         { 6, 40 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { 5, 34 },
         { 4, 39 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { 4, 34 },
         { 9, 38 },
 #endif
@@ -93,8 +87,7 @@ const struct EmotionBubblesArchive
         { 1, 0, 4, 112, 1, 0, 0, 0 },
         { 1, 0, 4, 116, 1, 0, 0, 0 },
         { 1, 0, 4, 120, 1, 0, 0, 0 },
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-#elif defined(REGION_DE)
+#if defined(LANGUAGE_DE)
         { 1, 0, 4, 124, 1, 0, 0, 0 },
         { 1, 0, 4, 128, 1, 0, 0, 0 },
 #endif
@@ -145,26 +138,24 @@ const struct EmotionBubblesArchive
         { 22, 20 },
         { 21, 20 },
         { 20,  9 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 23,  8 },
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 #endif
         { 24, 40 },
         { 25, 40 },
         { 26, 40 },
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-#elif defined(REGION_DE)
+#if defined(LANGUAGE_DE)
         { 32, 40 },
 #endif
         { 27, 40 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 28, 59 },
         { 23,  8 },
         { 25, 40 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { 30, 40 },
         { 28, 40 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { 28, 40 },
         { 29, 40 },
         { 30, 40 },
@@ -172,14 +163,14 @@ const struct EmotionBubblesArchive
         { 28, 40 },
 #endif
         { 29, 40 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 26, 40 },
         { 27, 40 },
         { 28, 59 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { 27, 40 },
         { 30, 40 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { 26, 40 },
         { 32, 40 },
 #endif

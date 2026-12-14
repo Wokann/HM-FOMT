@@ -32,7 +32,7 @@ enum {
 
 // The bottom row spans two four-column sprites. A three-tile label
 // moves the hour units into the first column of the second sprite.
-#if CLOCK_24_HOUR
+#if defined(LANGUAGE_DE)
 #define CLOCK_HOUR_LABEL_WIDTH 3
 #else
 #define CLOCK_HOUR_LABEL_WIDTH 2

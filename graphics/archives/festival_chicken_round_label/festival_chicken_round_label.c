@@ -1,13 +1,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(LANGUAGE_JP)
-#define FESTIVAL_CHICKEN_ROUND_LABEL_TILE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_tiles.jp.4bpp"
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-#define FESTIVAL_CHICKEN_ROUND_LABEL_TILE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_tiles.us.4bpp"
-#elif defined(LANGUAGE_DE)
-#define FESTIVAL_CHICKEN_ROUND_LABEL_TILE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_tiles.de.4bpp"
-#endif
+#define FESTIVAL_CHICKEN_ROUND_LABEL_TILE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_tiles.4bpp"
 #define FESTIVAL_CHICKEN_ROUND_LABEL_PALETTE_FILES "graphics/archives/festival_chicken_round_label/festival_chicken_round_label_palettes.gbapal"
 
 const struct FestivalChickenRoundLabelArchive

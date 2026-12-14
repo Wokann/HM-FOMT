@@ -98,10 +98,10 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
     }
     else
     {
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-        SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_HOUR) - 12);
-#elif defined(REGION_DE)
+#ifdef CLOCK_24_HOUR
         SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_HOUR));
+#else
+        SetTextVariableToNumber(TEXT_VARIABLE_1, VarGet(VAR_HOUR) - 12);
 #endif
         SetTextVariableToNumber(TEXT_VARIABLE_2, VarGet(VAR_MINUTE));
         if (VarGet(VAR_HOUR) < 22)

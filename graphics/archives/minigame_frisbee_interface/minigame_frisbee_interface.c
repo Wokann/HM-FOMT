@@ -1,11 +1,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-#define MINIGAME_FRISBEE_INTERFACE_TILE_FILES "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface_tiles.jp.4bpp"
-#elif defined(LANGUAGE_DE)
-#define MINIGAME_FRISBEE_INTERFACE_TILE_FILES "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface_tiles.de.4bpp"
-#endif
+#define MINIGAME_FRISBEE_INTERFACE_TILE_FILES "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface_tiles.4bpp"
 #define MINIGAME_FRISBEE_INTERFACE_PALETTE_FILES "graphics/archives/minigame_frisbee_interface/minigame_frisbee_interface_palettes.gbapal"
 
 const struct MinigameFrisbeeInterfaceArchive
@@ -15,9 +11,9 @@ const struct MinigameFrisbeeInterfaceArchive
     u32 group_count;
     struct IndexedResourceArchiveGroupDescriptor groups[27];
     u32 sprite_count;
-#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
+#if !defined(LANGUAGE_DE)
     struct HardwareSpriteOamRecord sprites[6];
-#elif defined(LANGUAGE_DE)
+#else
     struct HardwareSpriteOamRecord sprites[9];
 #endif
     u32 tile_count;
@@ -62,7 +58,7 @@ const struct MinigameFrisbeeInterfaceArchive
     .group_count = ARRAY_COUNT(gFrisbeeInterfaceSpriteArchive.groups),
     .groups = {
         // OAM count/start, tile count/start, palette count/start, auxiliary count/start
-#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
+#if !defined(LANGUAGE_DE)
         { 2, 0, 6,   0, 1, 0, 0, 0 },
         { 2, 0, 6,   6, 1, 0, 0, 0 },
         { 2, 0, 6,  12, 1, 0, 0, 0 },
@@ -90,7 +86,7 @@ const struct MinigameFrisbeeInterfaceArchive
         { 2, 4, 6,  88, 1, 0, 0, 0 },
         { 2, 4, 6,  94, 1, 0, 0, 0 },
         { 2, 4, 6, 100, 1, 0, 0, 0 },
-#elif defined(LANGUAGE_DE)
+#else
         { 2, 0,  6,   0, 1, 0, 0, 0 },
         { 2, 0,  6,   6, 1, 0, 0, 0 },
         { 2, 0,  6,  12, 1, 0, 0, 0 },
@@ -128,8 +124,7 @@ const struct MinigameFrisbeeInterfaceArchive
         { .shape = ST_OAM_V_RECTANGLE },
         { .size = ST_OAM_SIZE_1 },
         { .x = 16, .shape = ST_OAM_V_RECTANGLE, .tile_index = 4 },
-#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-#elif defined(LANGUAGE_DE)
+#if defined(LANGUAGE_DE)
         { .size = ST_OAM_SIZE_1 },
         { .x = 16, .shape = ST_OAM_V_RECTANGLE, .tile_index = 4 },
         { .x = 24, .size = ST_OAM_SIZE_1, .tile_index = 6 },

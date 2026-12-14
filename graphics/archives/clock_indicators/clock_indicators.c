@@ -1,25 +1,14 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(LANGUAGE_JP)
 #define CLOCK_INDICATORS_TILE_FILES \
-    "graphics/archives/clock_indicators/clock_indicators_000.jp.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_001.jp.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_002.jp.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_003.jp.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_004.jp.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_005.jp.4bpp"
-#define CLOCK_INDICATORS_PALETTE_FILES "graphics/archives/clock_indicators/clock_indicators_000.jp.gbapal"
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-#define CLOCK_INDICATORS_TILE_FILES \
-    "graphics/archives/clock_indicators/clock_indicators_000.us.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_001.us.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_002.us.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_003.us.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_004.us.4bpp", \
-    "graphics/archives/clock_indicators/clock_indicators_005.us.4bpp"
-#define CLOCK_INDICATORS_PALETTE_FILES "graphics/archives/clock_indicators/clock_indicators_000.us.gbapal"
-#endif
+    "graphics/archives/clock_indicators/clock_indicators_000.4bpp", \
+    "graphics/archives/clock_indicators/clock_indicators_001.4bpp", \
+    "graphics/archives/clock_indicators/clock_indicators_002.4bpp", \
+    "graphics/archives/clock_indicators/clock_indicators_003.4bpp", \
+    "graphics/archives/clock_indicators/clock_indicators_004.4bpp", \
+    "graphics/archives/clock_indicators/clock_indicators_005.4bpp"
+#define CLOCK_INDICATORS_PALETTE_FILES "graphics/archives/clock_indicators/clock_indicators_000.gbapal"
 
 const struct ClockIndicatorsArchive
 {

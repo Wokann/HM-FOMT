@@ -1,13 +1,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(LANGUAGE_JP)
-#define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.jp.4bpp"
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-#define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.us.4bpp"
-#elif defined(LANGUAGE_DE)
-#define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.de.4bpp"
-#endif
+#define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.4bpp"
 #define CALENDAR_INTERFACE_PALETTE_FILES "graphics/archives/calendar_interface/calendar_interface_palettes.gbapal"
 
 const struct CalendarInterfaceArchive
