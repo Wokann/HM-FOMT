@@ -169,16 +169,13 @@ static inline u8 BarnBirthDate(GameDate * date, u32 total)
         else
             day -= 30;
         {
-            u32 season = (packed_date << 30) >> 30;
+            Season season = static_cast<Season>((packed_date << 30) >> 30);
             u32 initial_season;
-            initial_season = (birthday.season = static_cast<Season>(season));
+            initial_season = (birthday.season = season);
             // Keep the season subtraction in low registers until the bitfield store.
             asm("" : : : "r8", "r9", "r10", "ip");
             birthday.season = static_cast<Season>(initial_season - seasons);
-            {
-                u32 birth_season = birthday.season;
-                date->season = static_cast<Season>(birth_season);
-            }
+            date->season = birthday.season;
         }
         date->day = day;
     }
@@ -357,13 +354,13 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
         } else {
             u32 total = animal->GetAge();
             GameDate date = core->save->clock.calendar.date;
-            u8 packed_birthday = BarnBirthDate(&date, total);
+            u32 packed_birthday = BarnBirthDate(&date, total);
             Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][21],
                 static_cast<u16>(
-                    season_tile + ((static_cast<u32>(packed_birthday) << 30) >> 30) * SEASON_WIDTH * 2),
+                    season_tile + ((packed_birthday << 30) >> 30) * SEASON_WIDTH * 2),
                 SEASON_WIDTH, 2, 0, 32);
             // Extract bits 2-6 before taking the address of the day column.
-            u32 const day = ((static_cast<u32>(packed_birthday) << 25) >> 27) + 1;
+            u32 const day = ((packed_birthday << 25) >> 27) + 1;
             DrawDecimalTo2x2Tilemap(day,
                 &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
             Fill2DGfxTilemapRect(

@@ -369,11 +369,11 @@ void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resou
         storage.lookup.position = storage.lookup.inserted;
     }
 
-    RedBlackTreeNode * node = storage.lookup.position.node;
+    TownMapMarkerNode * node = static_cast<TownMapMarkerNode *>(storage.lookup.position.node);
     u32 x = position->x;
-    u8 count = static_cast<TownMapMarkerNode *>(node)->entry.count++;
+    u8 count = node->entry.count++;
     u8 y = position->y;
-    u32 stacked_x = static_cast<u8>(count) * MarkerSpacing + x;
+    u32 stacked_x = count * MarkerSpacing + x;
 
     // The resource handle reuses the space occupied by the completed lookup.
     storage.lookup.~TownMapMarkerLookup();

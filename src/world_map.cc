@@ -329,8 +329,8 @@ EC void PanWorldMapCameraTo(GameSceneWorldMap * map, i32 x, i32 y, u32 speed)
         while ((squared << (shift * 2)) <= 0x3FFFFFFF)
             ++shift;
         squared <<= shift * 2;
-        i32 distance = Sqrt(squared) >> shift;
-        i32 frames = static_cast<u32>(distance) / speed;
+        u32 distance = Sqrt(squared) >> shift;
+        i32 frames = distance / speed;
         if (frames == 0)
             frames = 1;
         map->step_x_q16 = ((position.x << 16) - map->x.q16) / frames;

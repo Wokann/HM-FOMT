@@ -203,8 +203,7 @@ void FarmMapScreenCore::LoadGraphics()
                     *GetFarmMapTilemapEntry(SoilScreen, map_x, map_y) = WateredGround;
                     break;
             }
-            u32 stage = plot.GetContentsStage();
-            switch (static_cast<i32>(stage))
+            switch (plot.GetContentsStage())
             {
                 case FirstCropStage ... LastCropStage:
                 {

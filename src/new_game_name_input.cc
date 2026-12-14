@@ -488,8 +488,8 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
                     int last_column = core->keyboard_page == 2 ? 12 : 9;
 #endif
 #if defined(REGION_US) || defined(REGION_EU)
-                    u32 column = core->sprites[0].column;
-                    if (static_cast<i8>(column) > last_column)
+                    i8 column = core->sprites[0].column;
+                    if (column > last_column)
 #elif defined(REGION_JP) || defined(REGION_DE)
                     if (static_cast<i8>(core->sprites[0].column) > last_column)
 #endif

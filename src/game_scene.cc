@@ -1867,8 +1867,8 @@ void GameScene::StartWorldBackgroundMusic()
 {
     GameSceneState * current = state;
     HardwareMusicPlayerSlot & player = current->bgm_player;
-    u32 sequence = static_cast<GameSceneWorld *>(current->game_object.value)->GetDefaultAudioSequence();
-    player.StartIfChangedOrPaused(static_cast<u16>(sequence));
+    u16 sequence = static_cast<GameSceneWorld *>(current->game_object.value)->GetDefaultAudioSequence();
+    player.StartIfChangedOrPaused(sequence);
 }
 
 bool GameScene::FadeOutBackgroundMusic()
