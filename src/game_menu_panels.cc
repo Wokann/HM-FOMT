@@ -158,12 +158,6 @@ static inline void ClearMenuFrameRows(u16 * background, u16 * frame)
     }
 }
 
-template <u32 Tile>
-static inline void PrepareMenuHeadingTransfer(DmaTransferDescriptor * transfer, void const * glyph, u32 bytes)
-{
-    transfer->SetCopy(glyph, BG_CHAR_BLOCKS[0] + Tile * TILE_SIZE_4BPP, bytes);
-}
-
 void GameMenuTilemapPanel::DrawFrame()
 {
     u16 * background = BG_VRAM_DATA->screen_rows[30][0];
@@ -201,9 +195,7 @@ void GameMenuTilemapPanel::DrawFrame()
     asm volatile ("" : : : "r5", "r9");
     u32 bytes = sizeof(glyph_tiles);
     HardwareDmaQueue * queue = dma_queue;
-    DmaTransferDescriptor transfer;
-    PrepareMenuHeadingTransfer<0x58>(&transfer, glyph_tiles, bytes);
-    queue->PushBack(transfer);
+    QueueHardwareDmaTransfer(queue, glyph_tiles, BG_VRAM_TILES[0x58], bytes);
     QueueMenuPanelTilemapRect(this, BG_VRAM_DATA->screen_rows[30][0] + 6,
         0x58, 8, 2, 0, 32);
 }
@@ -466,9 +458,7 @@ void GameMenuSpritePanel::DrawFrame()
     asm volatile ("" : : : "r5", "r9");
     u32 bytes = sizeof(glyph_tiles);
     HardwareDmaQueue * queue = dma_queue;
-    DmaTransferDescriptor transfer;
-    PrepareMenuHeadingTransfer<0x68>(&transfer, glyph_tiles, bytes);
-    queue->PushBack(transfer);
+    QueueHardwareDmaTransfer(queue, glyph_tiles, BG_VRAM_TILES[0x68], bytes);
     QueueMenuPanelTilemapRect(this, BG_VRAM_DATA->screen_rows[30][0] + 21,
         0x68, 8, 2, 0, 32);
 }

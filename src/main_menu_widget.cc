@@ -36,13 +36,6 @@ u32 MainMenuWidget::Update(HardwareInputState const * input,
     return UpdateImpl(input, sprites, display, uploads, commands, music);
 }
 
-static inline void SetMainMenuDmaCopy(HardwareDmaCopyLink * copy, void const * source, void * destination, u32 size)
-{
-    copy->source = source;
-    copy->destination = destination;
-    copy->byte_count = size;
-}
-
 static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i32 palette,
                                     HardwareSpriteBufferState * out, HardwareLinkedList * queue)
 {
@@ -53,11 +46,7 @@ static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i3
         void const * source = frame.tiles.data;
         i32 tile = resource->tiles.GetTileIndex();
         u32 size = frame.tiles.GetByteCount();
-        {
-            HardwareDmaCopyLink * upload = &resource->upload;
-            SetMainMenuDmaCopy(upload, source, OBJ_VRAM_TILES[tile], size);
-            queue->Append(upload);
-        }
+        resource->upload.QueueCopy(source, OBJ_VRAM_TILES[tile], size, queue);
     }
     // The archive stores signed offsets. Hardware coordinates wrap at 9 and 8 bits.
     HardwareSpriteOamEntry sprite = *reinterpret_cast<HardwareSpriteOamEntry const *>(frame.sprites.data);
@@ -123,9 +112,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
             void const * source = frame.palettes.data;
             u32 palette_index = menu->palette.GetIndex();
             u32 size = frame.palettes.GetByteCount();
-            HardwareDmaCopyLink * upload = &menu->palette_upload;
-            SetMainMenuDmaCopy(upload, source, OBJ_PLTT_BANKS[palette_index], size);
-            queue->Append(upload);
+            menu->palette_upload.QueueCopy(source, OBJ_PLTT_BANKS[palette_index], size, queue);
 
             label = gMenuEntryLabels[selection];
             refresh_pending = 0;
@@ -161,10 +148,11 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
         i32 palette = base->palette.GetIndex();
 
         // Keep the non-null test in a word register through the upload loop.
+        // Keep the nonzero test branchless before the two row uploads.
         uptr label_address = reinterpret_cast<uptr>(label);
         uptr nonzero_bits = (0 - label_address) | label_address;
         MainMenuLabelRenderer * label_renderer = &base->label;
-        u32 label_changed = static_cast<u32>(nonzero_bits) >> 31;
+        bool label_changed = ((nonzero_bits >> 31) != 0);
 
         HardwareSpriteOamEntry text = {};
         text.size = ST_OAM_SIZE_2;
@@ -177,20 +165,17 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
             u32 tile = label_renderer->tiles[label_index].GetTileIndex();
             if (label_changed)
             {
-                u32 * tile_pixels = base->label.buffer.tiles;
-                // The folded shift keeps the tile and descriptor strides separate.
+                u32 * tile_pixels = label_renderer->buffer.tiles;
                 u32 row = 0;
-                u32 tile_stride = label_index * 2 + (static_cast<u32>(static_cast<u16>(label_index)) >> 16);
-                u32 descriptor_stride = label_index * 4;
+                u32 first_upload = label_index * 2;
+                u32 first_tile = label_index * 4;
                 while (row < 2)
                 {
                     u32 byte_count = 4 * TILE_SIZE_4BPP;
-                    HardwareDmaCopyLink * upload = reinterpret_cast<HardwareDmaCopyLink *>(
-                        reinterpret_cast<u8 *>(&label_renderer->uploads) +
-                        ((descriptor_stride + tile_stride) * 8 + row * sizeof(HardwareDmaCopyLink)));
-                    SetMainMenuDmaCopy(upload, &tile_pixels[(tile_stride + row * 6) * 16],
-                                       OBJ_VRAM_TILES[tile + row * 4], byte_count);
-                    queue->Append(upload);
+                    u32 offset = first_tile + row * label_renderer->buffer.TileWidth;
+                    label_renderer->uploads[first_upload + row].QueueCopy(
+                        &tile_pixels[offset * (TILE_SIZE_4BPP / sizeof(u32))],
+                        OBJ_VRAM_TILES[tile + row * 4], byte_count, queue);
                     ++row;
                 }
             }

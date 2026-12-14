@@ -79,27 +79,13 @@ static inline bool HudHasHandle(ObjTileCollectionEntry const & entry)
     return entry.handle != 0;
 }
 
-static inline void QueueHudCopy(HardwareDmaCopyLink & link,
-    void const * source, void * destination, u32 bytes, HardwareLinkedList * queue)
-{
-    link.source = source;
-    link.destination = destination;
-    link.byte_count = bytes;
-    queue->Append(&link);
-}
-
-static inline u32 HudPaletteBank(ObjPaletteCollectionEntry & entry)
-{
-    return GetObjPaletteBank(&entry, entry.handle);
-}
-
 static inline void DrawHudTileBuffer(MapClockStatusHudTileBuffer & tiles,
     i32 x, i32 y, u32 palette, HardwareSpriteBufferState * buffer, HardwareLinkedList * queue)
 {
     if (HudHasHandle(tiles.tile_allocation)) {
         u32 tile = tiles.tile_allocation.GetTileIndex();
         if (tiles.dirty && !tiles.upload.IsQueued()) {
-            QueueHudCopy(tiles.upload, tiles.tiles,
+            tiles.upload.QueueCopy(tiles.tiles,
                 OBJ_VRAM_TILES[tile], 256, queue);
             tiles.dirty = 0;
         }
@@ -120,9 +106,9 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
 {
     MapClockStatusHudData * state = hud->state;
     if (!HudHasHandle(state->palette)) return;
-    u32 palette = HudPaletteBank(state->palette);
+    u32 palette = state->palette.GetIndex();
     if (state->palette_dirty && !state->palette_upload.IsQueued()) {
-        QueueHudCopy(state->palette_upload,
+        state->palette_upload.QueueCopy(
             state->weather_and_button_archive.GetGroupData(WEATHER_SUNNY).palettes.data,
             OBJ_PLTT_BANKS[palette], PLTT_SIZE_4BPP, queue);
         state->palette_dirty = 0;
@@ -138,7 +124,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         u32 tile = state->weather_tiles.GetTileIndex();
         if (state->weather_tiles_dirty && !state->weather_tile_upload.IsQueued()) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, state->weather);
-            QueueHudCopy(state->weather_tile_upload, group.tiles.data,
+            state->weather_tile_upload.QueueCopy(group.tiles.data,
                 OBJ_VRAM_TILES[tile],
                 MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT * TILE_SIZE_4BPP, queue);
             state->weather_tiles_dirty = 0;
@@ -156,15 +142,15 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     sprite.x = draw_x + 88;
     if (state->tool_icon_visible) {
         u32 tile = state->tool_icon_tiles.GetTileIndex();
-        u32 tool_palette = HudPaletteBank(state->tool_icon_palette);
+        u32 tool_palette = state->tool_icon_palette.GetIndex();
         if (state->tool_icon_dirty) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->tool_icon_archive, state->tool_icon_id);
             if (!state->tool_tile_upload.IsQueued()) {
-                QueueHudCopy(state->tool_tile_upload, group.tiles.data,
+                state->tool_tile_upload.QueueCopy(group.tiles.data,
                     OBJ_VRAM_TILES[tile], 128, queue);
             }
             if (!state->tool_palette_upload.IsQueued()) {
-                QueueHudCopy(state->tool_palette_upload, group.palettes.data,
+                state->tool_palette_upload.QueueCopy(group.palettes.data,
                     OBJ_PLTT_BANKS[tool_palette], PLTT_SIZE_4BPP, queue);
             }
             state->tool_icon_dirty = 0;
@@ -178,7 +164,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         if (state->tool_button_tiles_dirty && !state->tool_button_upload.IsQueued()) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(
                 &state->weather_and_button_archive, MAP_CLOCK_STATUS_TOOL_BUTTON_GROUP);
-            QueueHudCopy(state->tool_button_upload, group.tiles.data,
+            state->tool_button_upload.QueueCopy(group.tiles.data,
                 OBJ_VRAM_TILES[tile],
                 MAP_CLOCK_STATUS_INDICATOR_TILE_COUNT * TILE_SIZE_4BPP, queue);
             state->tool_button_tiles_dirty = 0;
