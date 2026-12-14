@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_MessageWindowControls = {
+    "消息窗口的操作　",
+    "·十字键",
+    "·Ａ键",
+    "·Ｂ键",
+    "·START键",
+    "·SELECT键",
+    "　加快显示消息。",
+    "",
+    "有选项的时候",
+    "·十字键",
+    "　移动光标。",
+    "",
+    "·Ａ键",
+    "　确定。",
+    nullptr,
+};

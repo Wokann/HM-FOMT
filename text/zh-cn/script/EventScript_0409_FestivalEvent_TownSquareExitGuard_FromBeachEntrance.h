@@ -1,0 +1,36 @@
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalCompetitionNotStartedExitWarning[] =
+    "{Player}君，\r\n"
+    "你要去哪里？{Press}\p"
+    "不是还没听题目吗？{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalDepartureMealPlanning[] =
+    "做哪种菜肴好呢……{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalJudgingNotStartedExitWarning[] =
+    "评审还没有开始哦。{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_PlayerReturnsToWorkAfterFestival[] =
+    "真开心啊！\r\n"
+    "好了，继续工作吧……{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearRiceCakeFestivalNotStartedExitWarning[] =
+    "你要去哪里？\r\n"
+    "年糕大会才刚刚开始哦？{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning[] =
+    "怎么了？\r\n"
+    "荞麦面大会才刚刚开始哦？{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning[] =
+    "比赛还没结束哦。{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_ChickenFestivalStillInProgressExitWarning[] =
+    "你要去哪里啊！\r\n"
+    "还没有开始哦？{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CowFestivalStillInProgressExitWarning[] =
+    "你要去哪里？{Press}";
+
+const char gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_SheepFestivalStillInProgressExitWarning[] =
+    "{Player}，\r\n"
+    "羊节还没有结束哦。{Press}";
