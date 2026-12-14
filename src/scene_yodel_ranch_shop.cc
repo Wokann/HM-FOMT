@@ -42,7 +42,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
             if (item.mode == 0 || item.mode == 2) {
                 ShopScreenRow row;
                 row.x = 16;
-                IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+                IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
                 ShopScreenSprite icon(&archive);
                 IndexedResourceGroupResult group;
                 row.y = tile_row * 8;

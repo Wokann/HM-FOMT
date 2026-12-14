@@ -26,7 +26,7 @@ InitializedGameMenuItemIcon::InitializedGameMenuItemIcon()
     palette = nullptr;
 }
 
-InitializedGameMenuItemIcon::InitializedGameMenuItemIcon(u8 const * data, u16 index, u32 count)
+InitializedGameMenuItemIcon::InitializedGameMenuItemIcon(void const * data, u16 index, u32 count)
 {
     IndexedResourceArchive archive(data);
     GameSceneMenuResourceState sprite(&archive, index, 256);
@@ -54,7 +54,7 @@ u32 GetMenuItemIconQuantity(GameMenuItemIcon const * icon)
     return icon->quantity;
 }
 
-void LoadMenuItemIconFromArchive(GameMenuItemIcon * icon, u8 const * data, u16 index, u32 quantity)
+void LoadMenuItemIconFromArchive(GameMenuItemIcon * icon, void const * data, u16 index, u32 quantity)
 {
     IndexedResourceArchive archive(data);
     GameSceneMenuResourceState sprite(&archive, index, 256);
@@ -218,7 +218,7 @@ GameMenuItemIcon * GameMenuTilemapPanel::GetHeaderIcon()
     return &this->header_icon;
 }
 
-void GameMenuTilemapPanel::SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
+void GameMenuTilemapPanel::SetCellIcon(u32 index, void const * archive, u16 icon, u32 quantity)
 {
     LoadMenuItemIconFromArchive(&this->icons[index], archive, icon, quantity);
     {
@@ -319,7 +319,7 @@ void GameMenuTilemapPanel::ClearCellIcon(u32 index)
         0x54, 2, 1, 0, 32);
 }
 
-void GameMenuTilemapPanel::SetHeaderIcon(u8 const * archive, u16 icon, u32 quantity)
+void GameMenuTilemapPanel::SetHeaderIcon(void const * archive, u16 icon, u32 quantity)
 {
     LoadMenuItemIconFromArchive(&this->header_icon, archive, icon, quantity);
     {
@@ -549,7 +549,7 @@ GameMenuItemIcon * GameMenuSpritePanel::GetHeaderIcon()
     return &this->header_icon;
 }
 
-void GameMenuSpritePanel::SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity)
+void GameMenuSpritePanel::SetCellIcon(u32 index, void const * archive, u16 icon, u32 quantity)
 {
     InitializedGameMenuItemIcon source_icon(archive, icon, quantity);
     LoadMenuItemIconFromArchive(&this->icons[index], archive, icon, quantity);
@@ -634,7 +634,7 @@ void GameMenuSpritePanel::ClearCellIcon(u32 index)
         0x54, 2, 1, 0, 32);
 }
 
-void GameMenuSpritePanel::SetHeaderIcon(u8 const * archive, u16 icon, u32 quantity)
+void GameMenuSpritePanel::SetHeaderIcon(void const * archive, u16 icon, u32 quantity)
 {
     LoadMenuItemIconFromArchive(&this->header_icon, archive, icon, quantity);
     u32 tile_index = this->header_tiles.GetTileIndex();

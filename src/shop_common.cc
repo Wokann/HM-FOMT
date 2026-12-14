@@ -13,11 +13,6 @@
 #include "interrupt.h"
 #include "game_state_types.hh"
 
-// Resource archives are owned by their data translation units.
-extern u8 const gUiNavigationArrowArchive[];
-extern u8 const gUiHandCursorArchive[];
-extern u8 const gShopQuantityArrowArchive[];
-
 ShopScreenCore::ShopScreenCore(GameStateSaveImage * image)
     : HardwareContext(),
       save(image),
@@ -35,9 +30,9 @@ ShopScreenCore::ShopScreenCore(GameStateSaveImage * image)
       quantity_down_arrow_tiles(1),
       interrupt_mask(0),
       vcount(this),
-      arrow_archive(gUiNavigationArrowArchive),
-      cursor_archive(gUiHandCursorArchive),
-      quantity_arrow_archive(gShopQuantityArrowArchive),
+      arrow_archive(&gUiNavigationArrowArchive),
+      cursor_archive(&gUiHandCursorArchive),
+      quantity_arrow_archive(&gShopQuantityArrowArchive),
       up_arrow(&arrow_archive, 0),
       down_arrow(&arrow_archive, 1),
       quantity_up_arrow(&quantity_arrow_archive, 0),

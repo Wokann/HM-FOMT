@@ -337,7 +337,7 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
       ui_state(0, 31, 15, 0, ObjTileCollection(), ObjPaletteCollection()),
       music_player_1(1),
       music_player_2(2),
-      resources(gUiHandCursorArchive),
+      resources(&gUiHandCursorArchive),
       state_entry(2),
       option_attributes(),
       selector_resource(&resources, 0, 256),

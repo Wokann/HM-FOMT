@@ -42,7 +42,7 @@ BlacksmithShopSceneCore::~BlacksmithShopSceneCore()
 {
 }
 
-void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i32 y, u8 const * data)
+void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i32 y, void const * data)
 {
     ShopScreenRow row;
     row.x = x;
@@ -59,7 +59,7 @@ void BlacksmithShopSceneCore::AppendResourceRow(u32 resource_id, i32 x, i32 y, u
 
 void BlacksmithShopSceneCore::DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y)
 {
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite sprite(&archive);
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     IndexedResourceHandle & handle = sprite.handle;
@@ -75,10 +75,6 @@ void BlacksmithShopSceneCore::DrawToolIcon(u32 tool_id, u32 tile_x, u32 tile_y)
     Fill2DGfxTilemapRect(&scroll->rows[tile_y][tile_x],
         static_cast<u16>(first_tile), 2, 2, static_cast<u16>((tile_x >> 1) + 1), 32);
 }
-
-extern "C" u8 const gBlacksmithMayonnaiseMakerArchive[];
-extern "C" u8 const gBlacksmithCheeseMakerArchive[];
-extern "C" u8 const gBlacksmithYarnMakerArchive[];
 
 // Keep the label stride ahead of the member offset for the text draw.
 static inline BlacksmithShopLabelTiles * GetCatalogLabel(BlacksmithShopSceneCore * shop, u32 slot, u32 offset)
@@ -162,21 +158,21 @@ void BlacksmithShopSceneCore::DrawCatalog()
         switch (entry.entry_kind) {
         case 1: {
             Tool tool(entry.selection_id);
-            AppendResourceRow(tool.GetIconId(), 16, row * 8, gCommonIndexedResourceArchive);
+            AppendResourceRow(tool.GetIconId(), 16, row * 8, &gCommonIndexedResourceArchive);
             break;
         }
         case 2: {
             Article article(entry.selection_id);
-            AppendResourceRow(article.GetIconId(), 16, row * 8, gCommonIndexedResourceArchive);
+            AppendResourceRow(article.GetIconId(), 16, row * 8, &gCommonIndexedResourceArchive);
             break;
         }
         case 3:
             if (entry.selection_id == 4)
-                AppendResourceRow(0, 16, row * 8, gBlacksmithMayonnaiseMakerArchive);
+                AppendResourceRow(0, 16, row * 8, &gBlacksmithMayonnaiseMakerArchive);
             if (entry.selection_id == 5)
-                AppendResourceRow(0, 16, row * 8, gBlacksmithCheeseMakerArchive);
+                AppendResourceRow(0, 16, row * 8, &gBlacksmithCheeseMakerArchive);
             if (entry.selection_id == 6)
-                AppendResourceRow(0, 16, row * 8, gBlacksmithYarnMakerArchive);
+                AppendResourceRow(0, 16, row * 8, &gBlacksmithYarnMakerArchive);
             break;
         case 0:
             DrawToolIcon(ITEM_TOOL_SICKLE_IRON, 2, row);

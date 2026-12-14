@@ -11,19 +11,19 @@ inline WorldItemLandingGraphic::WorldItemLandingGraphic()
     : position(0, 0), remaining_frames(0) {}
 
 GameSceneWorldData::GameSceneWorldData(GameSceneWorldMapOwner source)
-    : map(source), entity_draw_cursor(0), actor_archive(gActorIndexedResourceArchive),
-      object_icon_archive(gCommonIndexedResourceArchive),
-      television_program_archive(gWorldTelevisionProgramArchive),
-      fireplace_sprite_archive(gWorldFireplaceSpriteArchive),
-      emotion_bubble_archive(gCharacterEmotionBubbleArchive),
-      snow_archive(gWorldSnowSpriteArchive),
-      rain_archive(gWorldRainSpriteArchive),
-      map_sprite_archive(gWorldMapSpriteArchive),
-      new_year_sunrise_archive(gNewYearSunriseSpriteArchive),
-      moon_viewing_archive(gMoonViewingSpriteArchive),
-      event_star_sparkle_archive(gEventStarSparkleSpriteArchive),
-      event_scrolling_sprite_archive(gEventScrollingSpriteArchive),
-      beach_house_sprite_archive(gWorldBeachHouseSpriteArchive)
+    : map(source), entity_draw_cursor(0), actor_archive(&gActorIndexedResourceArchive),
+      object_icon_archive(&gCommonIndexedResourceArchive),
+      television_program_archive(&gWorldTelevisionProgramArchive),
+      fireplace_sprite_archive(&gWorldFireplaceSpriteArchive),
+      emotion_bubble_archive(&gCharacterEmotionBubbleArchive),
+      snow_archive(&gWorldSnowSpriteArchive),
+      rain_archive(&gWorldRainSpriteArchive),
+      map_sprite_archive(&gWorldMapSpriteArchive),
+      new_year_sunrise_archive(&gNewYearSunriseSpriteArchive),
+      moon_viewing_archive(&gMoonViewingSpriteArchive),
+      event_star_sparkle_archive(&gEventStarSparkleSpriteArchive),
+      event_scrolling_sprite_archive(&gEventScrollingSpriteArchive),
+      beach_house_sprite_archive(&gWorldBeachHouseSpriteArchive)
 {
     std::fill(entities, EntitiesEnd(), static_cast<AEntity *>(nullptr));
 }

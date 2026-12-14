@@ -100,8 +100,6 @@ inline GameSceneTalkWindowOwner::GameSceneTalkWindowOwner(void * storage,
 
 EXTERN_C
 
-extern u8 const gUiHandCursorArchive[];
-
 void CloseUiWindowImmediately(UiStateOwner const * object);
 void SetUiWindowText(UiStateOwner const * object, char const * text);
 

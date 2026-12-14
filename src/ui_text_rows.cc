@@ -139,7 +139,7 @@ bool UiTextWindowSetupCommand::Run()
         0, 3, 30, 7, command->first_tile, command->background_palette);
     u32 palette = command->background_palette;
     CpuFastSet(gUiSharedPalette, BG_PLTT_BANKS[palette], PLTT_SIZE_4BPP / sizeof(u32));
-    CpuFastSet(IndexedResourceArchive(gUiHandCursorArchive).GetGroupData(0).palettes.data,
+    CpuFastSet(IndexedResourceArchive(&gUiHandCursorArchive).GetGroupData(0).palettes.data,
         OBJ_PLTT_BANKS[command->cursor_palette], PLTT_SIZE_4BPP / sizeof(u32));
     return false;
 }

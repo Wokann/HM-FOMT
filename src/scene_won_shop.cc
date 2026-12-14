@@ -44,8 +44,6 @@ void WonShopSceneCore::UpdateDescription(u32 selection)
     SetShopDescriptionText(this, text);
 }
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-
 // Pass the entry index by reference so the Thumb load uses the resolved handle.
 static inline IndexedResourceGroupResult ReadShopIcon(IndexedResourceHandle const & handle, u16 const & index)
 {
@@ -57,7 +55,7 @@ i32 WonShopSceneCore::DrawCatalog()
     ShopScreenRow row;
     row.x = 16;
     i32 tile_row = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite icon(&archive);
     IndexedResourceGroupResult group;
 

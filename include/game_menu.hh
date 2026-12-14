@@ -73,12 +73,6 @@ u32 GetMenuPanelItemCount(GameMenuPanel const *);
 u8 GetMenuPanelHeaderEnabled(GameMenuPanel const *);
 
 extern "C" {
-extern u8 const gMenuSelectionHighlightArchive[];
-}
-
-extern "C" u8 const gUiHandCursorArchive[];
-
-extern "C" {
 // Actual existing native entries, not generated wrappers or aliases.
 void InitializeGameMenuDisplay(GameSceneMenuCorePrefix *);
 void InitializeItemSelectionMenuDisplay(GameSceneMenuCorePrefix *);

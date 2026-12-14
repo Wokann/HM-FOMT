@@ -34,7 +34,7 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
             }
             if (item.IsWrapped())
                 icon = GAME_MENU_ICON_WRAPPED_ITEM;
-            left_panel->SetCellIcon(slot, gCommonIndexedResourceArchive, icon, 1);
+            left_panel->SetCellIcon(slot, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
     if (IsHeldItemEmpty(held_item))
@@ -45,35 +45,35 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
         icon = GetHeldFood(held_item).GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_DOG:
         if (save->dog.GetGrowthStage() == Dog::STAGE_0)
-            left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
+            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
         else
-            left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
+            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
         break;
     case HeldItem::KIND_CHICKEN: {
         u32 slot = GetHeldChickenSlot(held_item);
         Chicken * chicken = save->farm.coop.GetChicken(slot);
         if (chicken) {
             if (chicken->GetGrowthStage() == Chicken::STAGE_0)
-                left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
+                left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
             else
-                left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
+                left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
         }
         break;
     }
     case HeldItem::KIND_BASKET:
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
         break;
     case HeldItem::KIND_ACTOR_GRAPHIC:
         break;
@@ -87,7 +87,7 @@ void ShelfSceneCore::DrawShelfPage(u32 page)
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetArticle().GetIconId();
             u32 amount = stack.GetAmount();
-            right_panel->SetCellIcon(slot, gCommonIndexedResourceArchive, icon, amount);
+            right_panel->SetCellIcon(slot, &gCommonIndexedResourceArchive, icon, amount);
         } else {
             right_panel->ClearCellIcon(slot);
         }
@@ -181,7 +181,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                 if (!stack.IsEmpty()) {
                     SetHeldArticle(held_item, stack.GetArticle());
                     shelf->GetArticleStackAt(index)->SubtractAmount(1);
-                    left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
+                    left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                     if (tilemap->page_index == page) {
                         if (shelf->GetArticleStackAt(index)->IsEmpty())
                             right_panel->ClearCellIcon(GetItemIndex(selection, 0));
@@ -201,10 +201,10 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             ClearHeldItem(held_item);
                             SetHeldArticle(held_item, stack.GetArticle());
                             *shelf->GetArticleStackAt(index) = ArticleStack(held, 1);
-                            left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
+                            left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                             if (tilemap->page_index == page) {
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gCommonIndexedResourceArchive, held.GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
                             if (held.GetId() != stack.GetArticle().GetId()) {
@@ -220,7 +220,7 @@ bool ShelfSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             left_panel->ClearHeaderIcon();
                             if (tilemap->page_index == page) {
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gCommonIndexedResourceArchive, held.GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
                             SetUiWindowTextAtSpeedWithVariables(&ui, gText_Shelf_WrappedGiftWarning, 0, nullptr);
@@ -273,7 +273,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                     *shelf->GetArticleStackAt(destination) = ArticleStack(held.GetArticle(), 1);
                     left_panel->ClearHeaderIcon();
                     right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive, article.GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, article.GetIconId(), 1);
                 } else {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_Shelf_WrappedGiftWarning, 0, nullptr);
                     phase = 1;
@@ -341,7 +341,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                     rucksack->GetItemAt(GetItemIndex(source_selection, 0)) = RucksackItem(article);
                     shelf->GetArticleStackAt(destination)->SubtractAmount(1);
                     left_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                        gCommonIndexedResourceArchive, article.GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, article.GetIconId(), 1);
                     if (shelf->GetArticleStackAt(destination)->IsEmpty()) {
                         right_panel->ClearCellIcon(GetItemIndex(destination_selection, 0));
                     } else {
@@ -362,7 +362,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                     rucksack->GetItemAt(GetItemIndex(source_selection, 0)) = RucksackItem();
                     left_panel->ClearCellIcon(GetItemIndex(source_selection, 0));
                     right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive, article.GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, article.GetIconId(), 1);
                 }
             } else if (static_cast<i32>(item.GetKind()) != RucksackItem::KIND_ARTICLE) {
                 success = false;
@@ -381,9 +381,9 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                         *shelf->GetArticleStackAt(destination) = ArticleStack(article, 1);
                         rucksack->GetItemAt(GetItemIndex(source_selection, 0)) = RucksackItem(stored_article);
                         left_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                            gCommonIndexedResourceArchive, stored_article.GetIconId(), 1);
+                            &gCommonIndexedResourceArchive, stored_article.GetIconId(), 1);
                         right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                            gCommonIndexedResourceArchive, article.GetIconId(), 1);
+                            &gCommonIndexedResourceArchive, article.GetIconId(), 1);
                     }
                 } else if (stack.GetAmount() == ArticleStack::MAX_AMOUNT) {
                     success = false;
@@ -413,7 +413,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                     rucksack->GetItemAt(GetItemIndex(destination_selection, 0)) = RucksackItem(stack.GetArticle());
                     shelf->GetArticleStackAt(source)->SubtractAmount(1);
                     left_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, stack.GetArticle().GetIconId(), 1);
                     if (sprite->GetHighlightedPage() == tilemap->page_index) {
                         if (shelf->GetArticleStackAt(source)->IsEmpty()) {
                             right_panel->ClearCellIcon(GetItemIndex(source_selection, 0));
@@ -435,7 +435,7 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                             left_panel->ClearCellIcon(GetItemIndex(destination_selection, 0));
                             if (sprite->GetHighlightedPage() == tilemap->page_index) {
                                 right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                                    gCommonIndexedResourceArchive, item.GetArticle().GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, item.GetArticle().GetIconId(), 1);
                             }
                         }
                     } else {
@@ -460,10 +460,10 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                             rucksack->GetItemAt(GetItemIndex(destination_selection, 0)) =
                                 RucksackItem(stored_article);
                             left_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                                gCommonIndexedResourceArchive, stored_article.GetIconId(), 1);
+                                &gCommonIndexedResourceArchive, stored_article.GetIconId(), 1);
                             if (sprite->GetHighlightedPage() == tilemap->page_index) {
                                 right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                                    gCommonIndexedResourceArchive, article.GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, article.GetIconId(), 1);
                             }
                         }
                     }
@@ -481,14 +481,14 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                     right_panel->ClearCellIcon(GetItemIndex(destination_selection, 0));
                     if (sprite->GetHighlightedPage() == tilemap->page_index) {
                         right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                            gCommonIndexedResourceArchive,
+                            &gCommonIndexedResourceArchive,
                             destination_stack.GetArticle().GetIconId(), destination_stack.GetAmount());
                     }
                 } else if (destination_stack.IsEmpty()) {
                     *shelf->GetArticleStackAt(source) = ArticleStack();
                     *shelf->GetArticleStackAt(destination) = source_stack;
                     right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive,
+                        &gCommonIndexedResourceArchive,
                         source_stack.GetArticle().GetIconId(), source_stack.GetAmount());
                     if (sprite->GetHighlightedPage() == tilemap->page_index) {
                         right_panel->ClearCellIcon(GetItemIndex(source_selection, 0));
@@ -521,11 +521,11 @@ bool ShelfSceneCore::MoveItem(i32 source_selection, i32 destination_selection)
                         *shelf->GetArticleStackAt(source) = destination_stack;
                         *shelf->GetArticleStackAt(destination) = source_stack;
                         right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                            gCommonIndexedResourceArchive,
+                            &gCommonIndexedResourceArchive,
                             source_stack.GetArticle().GetIconId(), source_stack.GetAmount());
                         if (sprite->GetHighlightedPage() == tilemap->page_index) {
                             right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                                gCommonIndexedResourceArchive,
+                                &gCommonIndexedResourceArchive,
                                 destination_stack.GetArticle().GetIconId(), destination_stack.GetAmount());
                         }
                     }
@@ -556,16 +556,16 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 ClearHeldItem(held_item);
                 SetHeldArticle(held_item, previous);
 
-                left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
             }
         } else {
             *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
             ClearHeldItem(held_item);
             left_panel->ClearHeaderIcon();
 
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+            right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
     } else if (source <= 8) {
         Article item = rucksack->GetItemAt(GetItemIndex(source, 0)).GetArticle();
@@ -583,16 +583,16 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
                 rucksack->GetItemAt(GetItemIndex(source, 0)) = RucksackItem(previous);
 
-                left_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                left_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
             }
         } else {
             *shelf->GetArticleStackAt(index) = ArticleStack(item, 1);
             rucksack->GetItemAt(GetItemIndex(source, 0)) = RucksackItem();
             left_panel->ClearCellIcon(GetItemIndex(source, 0));
 
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+            right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
     } else {
         if (source == destination)
@@ -608,11 +608,11 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                     SetHeldArticle(held_item, item);
                     *shelf->GetArticleStackAt(index) = ArticleStack(previous, 1);
 
-                    left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                    left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, item.GetIconId(), 1);
                     u32 visible_page = tilemap->page_index;
                     if (visible_page == sprite->GetHighlightedPage()) {
 
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                        right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                     }
                 }
             } else {
@@ -622,7 +622,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 u32 visible_page = tilemap->page_index;
                 if (visible_page == sprite->GetHighlightedPage()) {
 
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                    right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                 }
             }
         } else {
@@ -633,11 +633,11 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                     rucksack->GetItemAt(GetItemIndex(destination, 0)) = RucksackItem(item);
                     *shelf->GetArticleStackAt(index) = ArticleStack(previous, 1);
 
-                    left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                    left_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
                     u32 visible_page = tilemap->page_index;
                     if (visible_page == sprite->GetHighlightedPage()) {
 
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                        right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                     }
                 }
             } else {
@@ -647,7 +647,7 @@ void ShelfSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 u32 visible_page = tilemap->page_index;
                 if (visible_page == sprite->GetHighlightedPage()) {
 
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                    right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                 }
             }
         }

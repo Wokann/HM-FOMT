@@ -67,9 +67,6 @@ void SetMapClockStatusWidgetSeason(MapClockStatusHudWidget const * widget, int s
 void UpdateMapClockStatusWidgetCalendar(MapClockStatusHudWidget const * widget,
     GameCalendar const & calendar, u8 show_colon);
 
-extern u8 const gMapClockStatusHudSpriteArchive[];
-extern u8 const gCommonIndexedResourceArchive[];
-
 void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     HardwareSpriteBufferState * buffer, HardwareLinkedList * queue);
 

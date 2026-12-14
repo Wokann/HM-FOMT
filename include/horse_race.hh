@@ -351,15 +351,4 @@ extern u8 const gUiThreeLayerBackgroundTiles[];
 extern u16 const gUiThreeLayerBackgroundPalette[];
 }
 
-extern "C" {
-extern u8 const gHorseRaceLaneMarkerArchive[];
-extern u8 const gHorseRaceTrackDustArchive[];
-extern u8 const gHorseRaceStaminaIndicatorArchive[];
-extern u8 const gHorseRaceTicketEntryMarkerArchive[];
-extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gMinigameDustPuffArchive[];
-extern u8 const gHorseRaceBoostOverlayArchive[];
-extern u8 const gActorIndexedResourceArchive[];
-}
-
 #endif

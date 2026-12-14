@@ -2,42 +2,42 @@
 #pragma implementation "resource_archive.hh"
 #include "resource_archive.hh"
 
-IndexedResourceArchive::IndexedResourceArchive(u8 const * data)
+IndexedResourceArchive::IndexedResourceArchive(void const * data)
 {
     if (data != nullptr) {
         // Each count occupies a word in the archive. The loader reads its low halfword.
-        entry_descriptor_count = *(u16 const *)data;
-        data += sizeof(u32);
+        entry_descriptor_count = *static_cast<u16 const *>(data);
+        data = static_cast<u32 const *>(data) + 1;
         entry_descriptors = (IndexedResourceArchiveEntry *)data;
-        data += entry_descriptor_count * sizeof(IndexedResourceArchiveEntry);
+        data = entry_descriptors + entry_descriptor_count;
 
-        group_descriptor_count = *(u16 const *)data;
-        data += sizeof(u32);
+        group_descriptor_count = *static_cast<u16 const *>(data);
+        data = static_cast<u32 const *>(data) + 1;
         group_descriptors = (IndexedResourceArchiveGroupDescriptor *)data;
-        data += group_descriptor_count * sizeof(IndexedResourceArchiveGroupDescriptor);
+        data = group_descriptors + group_descriptor_count;
 
-        sprite_descriptor_count = *(u16 const *)data;
-        data += sizeof(u32);
+        sprite_descriptor_count = *static_cast<u16 const *>(data);
+        data = static_cast<u32 const *>(data) + 1;
         sprite_descriptors = (HardwareSpriteOamRecord *)data;
-        data += sprite_descriptor_count * sizeof(HardwareSpriteOamRecord);
+        data = sprite_descriptors + sprite_descriptor_count;
 
-        tile_unit_count = *(u16 const *)data;
-        data += sizeof(u32);
+        tile_unit_count = *static_cast<u16 const *>(data);
+        data = static_cast<u32 const *>(data) + 1;
         tile_units = (IndexedResourceTileUnit *)data;
-        data += tile_unit_count * sizeof(IndexedResourceTileUnit);
+        data = tile_units + tile_unit_count;
 
-        palette_bank_count = *(u16 const *)data;
-        data += sizeof(u32);
+        palette_bank_count = *static_cast<u16 const *>(data);
+        data = static_cast<u32 const *>(data) + 1;
         palette_banks = (IndexedResourcePaletteBank *)data;
-        data += palette_bank_count * sizeof(IndexedResourcePaletteBank);
+        data = palette_banks + palette_bank_count;
 
-        auxiliary_count = *(u16 const *)data;
-        data += sizeof(u32);
+        auxiliary_count = *static_cast<u16 const *>(data);
+        data = static_cast<u32 const *>(data) + 1;
         auxiliary_records = (IndexedResourceAuxiliaryRecord *)data;
-        data += auxiliary_count * sizeof(IndexedResourceAuxiliaryRecord);
+        data = auxiliary_records + auxiliary_count;
 
-        entry_count = *(u16 const *)data;
-        entries = (IndexedResourceEntry *)(data + sizeof(u32));
+        entry_count = *static_cast<u16 const *>(data);
+        entries = (IndexedResourceEntry *)(static_cast<u32 const *>(data) + 1);
     } else {
         entry_descriptor_count = 0;
         entry_descriptors = nullptr;

@@ -18,7 +18,6 @@ struct UiPortraitGroupOwner
 
 EXTERN_C
 u32 GetUiPortraitCount();
-extern u8 const gPortraitIndexedResourceArchive[];
 EXTERN_C_END
 
 #endif // UI_PORTRAIT_HH

@@ -15,11 +15,6 @@
 #include "ui_text_window_border.hh"
 #include <new>
 
-extern "C" {
-extern u8 const gUiNavigationArrowArchive[];
-extern u8 const gCookingSeasoningMarkArchive[];
-}
-
 inline CookingSpriteState::CookingSpriteState(IndexedResourceProvider * provider, u32 index)
     : resource(provider, index, 0x100), unk_34(0)
 {
@@ -32,9 +27,9 @@ inline CookingTextVariables::CookingTextVariables()
 
 CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
     : GameSceneMenuCorePrefix(input), image(input),
-      music_player_0(0), music_player_2(2), navigation_arrow_archive(gUiNavigationArrowArchive),
-      hand_cursor_archive(gUiHandCursorArchive),
-      selection_highlight_archive(gMenuSelectionHighlightArchive), seasoning_mark_archive(gCookingSeasoningMarkArchive),
+      music_player_0(0), music_player_2(2), navigation_arrow_archive(&gUiNavigationArrowArchive),
+      hand_cursor_archive(&gUiHandCursorArchive),
+      selection_highlight_archive(&gMenuSelectionHighlightArchive), seasoning_mark_archive(&gCookingSeasoningMarkArchive),
       previous_page(&navigation_arrow_archive, 3), next_page(&navigation_arrow_archive, 2),
       scroll_up(&navigation_arrow_archive, 0), scroll_down(&navigation_arrow_archive, 1),
       hand_cursor(&hand_cursor_archive, 0), selection_marks(&selection_highlight_archive, 1),
@@ -992,7 +987,7 @@ clear_description:
                                             icon = item.GetFood().GetIconId();
                                             core->ingredients[empty_slot] = item;
                                             core->left_panel->SetCellIcon(empty_slot,
-                                                gCommonIndexedResourceArchive,
+                                                &gCommonIndexedResourceArchive,
                                                 icon, 1);
                                             SelectMatchingCookingIngredients(core, item);
                                             core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
@@ -1000,7 +995,7 @@ clear_description:
                                             icon = item.GetArticle().GetIconId();
                                             core->ingredients[empty_slot] = item;
                                             core->left_panel->SetCellIcon(empty_slot,
-                                                gCommonIndexedResourceArchive,
+                                                &gCommonIndexedResourceArchive,
                                                 icon, 1);
                                             SelectMatchingCookingIngredients(core, item);
                                             core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
@@ -1116,7 +1111,7 @@ extern "C" void RefreshCookingIngredientPage(CookingSceneCore * core)
             else
                 icon = item.GetArticle().GetIconId();
             core->right_panel->SetCellIcon(index,
-                gCommonIndexedResourceArchive,
+                &gCommonIndexedResourceArchive,
                 icon, quantity);
         } else {
             core->right_panel->ClearCellIcon(index);
@@ -2037,7 +2032,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
     for (i32 i = 0; i < 8; ++i) {
         if ((core->owned_utensils >> i) & 1) {
             core->left_panel->SetCellIcon(i,
-                gCommonIndexedResourceArchive,
+                &gCommonIndexedResourceArchive,
                 gCookingRecipeUtensilIconIds[i], 1);
         }
     }
@@ -2061,7 +2056,7 @@ extern "C" void InitializeCookingRecipePanels(CookingSceneCore * core, CookingRe
                 icon = Article(recipe.ingredients[i] - (ITEM_FOOD_NONE + 1)).GetIconId();
             }
             core->right_panel->SetCellIcon(i,
-                gCommonIndexedResourceArchive,
+                &gCommonIndexedResourceArchive,
                 icon, 1);
             core->ingredients[i] = item;
             if (SelectMatchingCookingIngredients(core, item) != -1)
@@ -2091,7 +2086,7 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
     for (i32 i = 0; i < 8; ++i) {
         if ((core->owned_utensils >> i) & 1) {
             core->left_panel->SetCellIcon(i,
-                gCommonIndexedResourceArchive,
+                &gCommonIndexedResourceArchive,
                 gCookingRecipeUtensilIconIds[i], 1);
         }
     }
@@ -2282,7 +2277,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
             else
                 icon = item.GetArticle().GetIconId();
             core->left_panel->SetCellIcon(i,
-                gCommonIndexedResourceArchive,
+                &gCommonIndexedResourceArchive,
                 icon, 1);
         }
     }

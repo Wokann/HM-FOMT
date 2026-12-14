@@ -85,9 +85,9 @@ IntroSceneCore * ConstructIntroSceneCore(void * object)
     IndexedResourceArchive * intro = &core->intro_archive;
     new (InPlace, intro) IndexedResourceArchive(core->unpacked_resources.bytes);
     IndexedResourceArchive * small = &core->small_archive;
-    new (InPlace, small) IndexedResourceArchive(gIntroSceneSmallIndexedArchive);
+    new (InPlace, small) IndexedResourceArchive(&gIntroSceneSmallIndexedArchive);
     IndexedResourceArchive * actors = &core->actor_archive;
-    new (InPlace, actors) IndexedResourceArchive(gActorIndexedResourceArchive);
+    new (InPlace, actors) IndexedResourceArchive(&gActorIndexedResourceArchive);
     InitializeIntroSceneResourceState(&core->resources[0], actors, 0x160);
     InitializeIntroSceneResourceState(&core->resources[1], actors, 0x342);
     InitializeIntroSceneResourceState(&core->resources[2], actors, 0x788);

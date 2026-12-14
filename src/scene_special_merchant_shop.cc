@@ -25,9 +25,6 @@ SpecialMerchantShopSceneCore::~SpecialMerchantShopSceneCore()
 {
 }
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-extern "C" u8 const gSpecialMerchantRecordPlayerArchive[];
-
 static inline SpecialMerchantShopCatalogEntry GetSpecialMerchantShopCatalogEntry(u32 selection)
 {
     return gSpecialMerchantShopCatalog[selection];
@@ -46,7 +43,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     ShopScreenRow row;
     row.x = 16;
     i32 tile_row = 4;
-    IndexedResourceArchive article_archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive article_archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite article_sprite(&article_archive);
     IndexedResourceGroupResult current_group;
 
@@ -92,7 +89,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
             } else {
                 // Retain the zero used by the record player sprite in a low register.
                 THUMB_REGISTER_SCOPE(2, {
-                    IndexedResourceArchive player_archive(gSpecialMerchantRecordPlayerArchive);
+                    IndexedResourceArchive player_archive(&gSpecialMerchantRecordPlayerArchive);
                     ShopScreenSprite player_sprite(&player_archive);
 
                     current_group = player_sprite.handle.GetGroupData();

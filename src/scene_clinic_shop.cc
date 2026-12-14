@@ -30,8 +30,6 @@ void ClinicShopSceneCore::UpdateDescription(u32 selection)
     SetShopDescriptionText(this, food.GetDesc());
 }
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-
 namespace {
 
 enum ClinicCatalogSlot {
@@ -87,7 +85,7 @@ void ClinicShopSceneCore::Run()
     ClinicCatalogEntry offer;
     row.x = 16;
     u32 tile_row = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite icon(&archive);
     IndexedResourceGroupResult group;
 

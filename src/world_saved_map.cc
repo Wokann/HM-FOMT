@@ -490,7 +490,6 @@ void GameSceneSavedMap::LoadTilemaps()
     RebuildSavedMapFieldItemGraphics(this);
 }
 
-EC u8 const gCommonIndexedResourceArchive[];
 EC u8 const gFarmWinterFieldBaseTiles[];
 EC u8 const gFarmSummerFieldDetailTiles[];
 EC u8 const gFarmFallFieldDetailTiles[];
@@ -581,7 +580,7 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
     GameSceneWorldMap::LoadTiles(queue);
     GameEventState const & events = save->event_state;
     Season season = static_cast<Season>(GetCalendarEffectiveSeason(save->clock.calendar));
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
 
     switch (static_cast<MaryMapId>(map)) {
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:
@@ -878,7 +877,7 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     MapData const * definition = GetMapData(map_data_id);
     i32 season = GetCalendarEffectiveSeason(save->clock.calendar);
     i32 weather = save->clock.weather_today;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
 
     switch (static_cast<MaryMapId>(map)) {
     case MAP_MOTHERS_HILL_SUMMIT_CLEAR:

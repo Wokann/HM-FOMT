@@ -35,7 +35,7 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
 #endif
             u16 icon = tool.GetIconId();
             u32 amount = stack.GetAmount();
-            left_panel->SetCellIcon(index, gCommonIndexedResourceArchive, icon, amount);
+            left_panel->SetCellIcon(index, &gCommonIndexedResourceArchive, icon, amount);
         }
     }
     if (!held_tool->IsEmpty())
@@ -47,7 +47,7 @@ void GiftWrappingSceneCore::DrawTools(u32 count)
         Tool tool = held_tool->GetTool();
 #endif
         u16 icon = tool.GetIconId();
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, held_tool->GetAmount());
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, held_tool->GetAmount());
     }
 }
 
@@ -70,7 +70,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             }
             if (item.IsWrapped())
                 icon = 0x160;
-            right_panel->SetCellIcon(index, gCommonIndexedResourceArchive, icon, 1);
+            right_panel->SetCellIcon(index, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
     if (!IsHeldItemEmpty(held_item))
@@ -82,7 +82,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             u16 icon = GetHeldFood(held_item).GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
                 icon = 0x160;
-            right_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, 1);
+            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
         case HeldItem::KIND_ARTICLE:
@@ -90,14 +90,14 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             u16 icon = held_item->GetArticle().GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
                 icon = 0x160;
-            right_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, 1);
+            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
         case HeldItem::KIND_DOG:
             if (save->dog.GetGrowthStage() == 0)
-                right_panel->SetHeaderIcon(gActorIndexedResourceArchive, 0x3DA, 1);
+                right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x3DA, 1);
             else
-                right_panel->SetHeaderIcon(gActorIndexedResourceArchive, 0x374, 1);
+                right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x374, 1);
             break;
         case HeldItem::KIND_CHICKEN:
         {
@@ -106,14 +106,14 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             if (chicken != nullptr)
             {
                 if (chicken->GetGrowthStage() == 0)
-                    right_panel->SetHeaderIcon(gActorIndexedResourceArchive, 0x73D, 1);
+                    right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x73D, 1);
                 else
-                    right_panel->SetHeaderIcon(gActorIndexedResourceArchive, 0x734, 1);
+                    right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x734, 1);
             }
             break;
         }
         case HeldItem::KIND_BASKET:
-            right_panel->SetHeaderIcon(gCommonIndexedResourceArchive, 0x35, 1);
+            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, 0x35, 1);
             break;
         case HeldItem::KIND_ACTOR_GRAPHIC:
             break;
@@ -282,13 +282,13 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
     if (selection == 9)
     {
         TryWrapHeldItem(held_item);
-        right_panel->SetHeaderIcon(gCommonIndexedResourceArchive, 0x160, 1);
+        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, 0x160, 1);
     }
     else
     {
         rucksack->GetItemAt(GetItemIndex(selection, 0)).TryWrap();
         GameMenuSpritePanel * panel = right_panel.value;
-        panel->SetCellIcon(GetItemIndex(selection, 0), gCommonIndexedResourceArchive, 0x160, 1);
+        panel->SetCellIcon(GetItemIndex(selection, 0), &gCommonIndexedResourceArchive, 0x160, 1);
     }
     SubtractMoneyFromAccount(&save->money_account, 100);
     save->npcs.AddUnk00_6(1);

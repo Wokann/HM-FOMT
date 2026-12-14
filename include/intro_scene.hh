@@ -176,8 +176,6 @@ extern u8 const * const gIntroSceneStartupBgTilemaps[4];
 extern char const gCppRuntimeError_IntroSceneStartup[];
 
 extern u8 const gIntroSceneIndexedArchiveCompressed[];
-extern u8 const gIntroSceneSmallIndexedArchive[];
-extern u8 const gActorIndexedResourceArchive[];
 IntroSceneCore * ConstructIntroSceneCore(void * core);
 void StartIntroSceneCore(IntroSceneCore * core);
 void InitializeIntroSceneBackground(IntroSceneCore * core);

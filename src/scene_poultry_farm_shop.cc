@@ -14,8 +14,6 @@
 #include "decimal_text.hh"
 #include "font_decimal.hh"
 
-extern "C" const u8 gCommonIndexedResourceArchive[];
-
 #include "game_state.hh"
 #include <algorithm>
 
@@ -68,7 +66,7 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
             if (item.mode <= 1) {
                 ShopScreenRow row;
                 row.x = 16;
-                IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+                IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
                 ShopScreenSprite icon(&archive);
                 IndexedResourceGroupResult group;
                 row.y = tile_row * 8;

@@ -152,11 +152,6 @@ struct UiStatePayload
     UiWindowSoundFlags sound_flags;
 };
 
-EXTERN_C
-extern u8 const gUiHeartIndicatorArchive[];
-extern u8 const gDialogueChoiceCursorArchive[];
-EXTERN_C_END
-
 EC UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection);
 EC void RenderUiChoiceLabel(UiStatePayload *, UiTextLayoutPosition const &,
     char const *, ScriptTextVariableStore *);
@@ -313,12 +308,12 @@ UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
           gUiSharedTileByteCount / TILE_SIZE_4BPP, mode == 1),
       window(screen_block, first_tile, background_palette,
           palette.GetIndex()),
-      choice_index(0), hand_cursor(gUiHandCursorArchive),
-      choice_cursor(gDialogueChoiceCursorArchive),
+      choice_index(0), hand_cursor(&gUiHandCursorArchive),
+      choice_cursor(&gDialogueChoiceCursorArchive),
       choice_handle(&choice_cursor, 0, 256), choice_state(shared.Get(7)),
       portrait_flags(), portrait(), portrait_palette(resources.Get()), nameplate_flags(),
       nameplate_tiles(), heart_indicator_visible(0),
-      heart_indicator_archive(gUiHeartIndicatorArchive),
+      heart_indicator_archive(&gUiHeartIndicatorArchive),
       heart_indicator_handle(&heart_indicator_archive, 0, 256),
       heart_indicator_palette(resources.Get()), sound_flags()
 {

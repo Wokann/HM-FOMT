@@ -103,7 +103,7 @@ static inline IndexedResourceGroupResult ResolveIndexedResourceGroup(
 struct IndexedResourceArchive : IndexedResourceProvider
 {
     // The archive borrows its payload; cleanup releases only the provider base.
-    IndexedResourceArchive(u8 const * data);
+    IndexedResourceArchive(void const * data);
     virtual inline ~IndexedResourceArchive();
 
     IndexedResourceArchiveEntry * entry_descriptors;

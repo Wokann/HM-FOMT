@@ -226,16 +226,6 @@ extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
 extern u16 const gWateringSpriteMotionResourceIndices[10];
 extern u16 const gWateringInstructionPortraits[7];
 
-extern u8 const gMinigamePauseBannerArchive[];
-
-extern u8 const gMinigameStartBannerArchive[];
-extern u8 const gMinigameGoldenSwirlArchive[];
-extern u8 const gWateringMinigameSoilTileArchive[];
-extern u8 const gWateringMinigameSeedlingArchive[];
-extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gMinigameClearBannerArchive[];
-extern u8 const gMinigameMissBannerArchive[];
-
 extern u8 const gWateringMinigameBg2TilemapLz[];
 extern u8 const gWateringMinigameBg1TilemapLz[];
 extern u8 const gWateringMinigameBgTilesLz[];

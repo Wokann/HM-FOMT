@@ -35,21 +35,20 @@ enum WateringDemonstrationState {
     WATERING_FADE_OUT,
 };
 
-extern u8 const gActorIndexedResourceArchive[];
 extern HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder;
 
 HarvestSpriteWateringCore::HarvestSpriteWateringCore(HarvestSpriteWateringSetup const & setup)
     : HardwareContext(),
       ui_state(new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
-      start_banner_archive(new IndexedResourceArchive(gMinigameStartBannerArchive)),
-      pause_banner_archive(new IndexedResourceArchive(gMinigamePauseBannerArchive)),
-      golden_swirl_archive(new IndexedResourceArchive(gMinigameGoldenSwirlArchive)),
-      actor_archive(new IndexedResourceArchive(gActorIndexedResourceArchive)),
-      soil_tile_archive(new IndexedResourceArchive(gWateringMinigameSoilTileArchive)),
-      seedling_archive(new IndexedResourceArchive(gWateringMinigameSeedlingArchive)),
-      emotion_bubble_archive(new IndexedResourceArchive(gCharacterEmotionBubbleArchive)),
-      clear_banner_archive(new IndexedResourceArchive(gMinigameClearBannerArchive)),
-      miss_banner_archive(new IndexedResourceArchive(gMinigameMissBannerArchive)),
+      start_banner_archive(new IndexedResourceArchive(&gMinigameStartBannerArchive)),
+      pause_banner_archive(new IndexedResourceArchive(&gMinigamePauseBannerArchive)),
+      golden_swirl_archive(new IndexedResourceArchive(&gMinigameGoldenSwirlArchive)),
+      actor_archive(new IndexedResourceArchive(&gActorIndexedResourceArchive)),
+      soil_tile_archive(new IndexedResourceArchive(&gWateringMinigameSoilTileArchive)),
+      seedling_archive(new IndexedResourceArchive(&gWateringMinigameSeedlingArchive)),
+      emotion_bubble_archive(new IndexedResourceArchive(&gCharacterEmotionBubbleArchive)),
+      clear_banner_archive(new IndexedResourceArchive(&gMinigameClearBannerArchive)),
+      miss_banner_archive(new IndexedResourceArchive(&gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
       round_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_578_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),

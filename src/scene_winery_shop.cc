@@ -40,7 +40,7 @@ void WineryShopSceneCore::Run()
     ShopScreenRow row;
     row.x = 16;
     u32 tile_y = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite sprite(&archive);
     IndexedResourceGroupResult group;
 

@@ -16,27 +16,19 @@
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
 
-extern u8 const gMinigameStartBannerArchive[];
-extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gMinigameGoldenSwirlArchive[];
-extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gAnimalCareFeedSpriteArchive[];
-extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gMinigameClearBannerArchive[];
-extern u8 const gMinigameMissBannerArchive[];
 extern HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder;
 
 HarvestSpriteAnimalCareCore::HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCareSetup const & setup)
     : HardwareContext(),
       ui_state(new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
-      start_banner_archive(new IndexedResourceArchive(gMinigameStartBannerArchive)),
-      pause_banner_archive(new IndexedResourceArchive(gMinigamePauseBannerArchive)),
-      golden_swirl_archive(new IndexedResourceArchive(gMinigameGoldenSwirlArchive)),
-      actor_archive(new IndexedResourceArchive(gActorIndexedResourceArchive)),
-      feed_archive(new IndexedResourceArchive(gAnimalCareFeedSpriteArchive)),
-      emotion_bubble_archive(new IndexedResourceArchive(gCharacterEmotionBubbleArchive)),
-      clear_banner_archive(new IndexedResourceArchive(gMinigameClearBannerArchive)),
-      miss_banner_archive(new IndexedResourceArchive(gMinigameMissBannerArchive)),
+      start_banner_archive(new IndexedResourceArchive(&gMinigameStartBannerArchive)),
+      pause_banner_archive(new IndexedResourceArchive(&gMinigamePauseBannerArchive)),
+      golden_swirl_archive(new IndexedResourceArchive(&gMinigameGoldenSwirlArchive)),
+      actor_archive(new IndexedResourceArchive(&gActorIndexedResourceArchive)),
+      feed_archive(new IndexedResourceArchive(&gAnimalCareFeedSpriteArchive)),
+      emotion_bubble_archive(new IndexedResourceArchive(&gCharacterEmotionBubbleArchive)),
+      clear_banner_archive(new IndexedResourceArchive(&gMinigameClearBannerArchive)),
+      miss_banner_archive(new IndexedResourceArchive(&gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
       feed_icon_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       mistake_icon_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),

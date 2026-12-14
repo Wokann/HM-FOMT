@@ -34,7 +34,7 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
             }
             if (item.IsWrapped())
                 icon = GAME_MENU_ICON_WRAPPED_ITEM;
-            left_panel->SetCellIcon(slot, gCommonIndexedResourceArchive, icon, 1);
+            left_panel->SetCellIcon(slot, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
     if (IsHeldItemEmpty(held_item))
@@ -45,35 +45,35 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
         icon = GetHeldFood(held_item).GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, icon, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
     case HeldItem::KIND_DOG:
         if (save->dog.GetGrowthStage() == Dog::STAGE_0)
-            left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
+            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
         else
-            left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
+            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
         break;
     case HeldItem::KIND_CHICKEN: {
         u32 slot = GetHeldChickenSlot(held_item);
         Chicken * chicken = save->farm.coop.GetChicken(slot);
         if (chicken) {
             if (chicken->GetGrowthStage() == Chicken::STAGE_0)
-                left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
+                left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
             else
-                left_panel->SetHeaderIcon(gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
+                left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
         }
         break;
     }
     case HeldItem::KIND_BASKET:
-        left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
+        left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
         break;
     case HeldItem::KIND_ACTOR_GRAPHIC:
         break;
@@ -87,7 +87,7 @@ void RefrigeratorSceneCore::DrawFridgePage(u32 page)
         if (!stack.IsEmpty()) {
             u16 icon = stack.GetFood().GetIconId();
             u32 amount = stack.GetAmount();
-            right_panel->SetCellIcon(slot, gCommonIndexedResourceArchive, icon, amount);
+            right_panel->SetCellIcon(slot, &gCommonIndexedResourceArchive, icon, amount);
         } else {
             right_panel->ClearCellIcon(slot);
         }
@@ -181,7 +181,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                 if (!stack.IsEmpty()) {
                     SetHeldFood(held_item, stack.GetFood());
                     fridge->GetFoodStackAt(index)->SubtractAmount(1);
-                    left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
+                    left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
                     if (tilemap->page_index == page) {
                         if (fridge->GetFoodStackAt(index)->IsEmpty())
                             right_panel->ClearCellIcon(GetItemIndex(selection, 0));
@@ -201,10 +201,10 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             ClearHeldItem(held_item);
                             SetHeldFood(held_item, stack.GetFood());
                             *fridge->GetFoodStackAt(index) = FoodStack(held, 1);
-                            left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
+                            left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
                             if (tilemap->page_index == page) {
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gCommonIndexedResourceArchive, held.GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
                             if (held.GetId() != stack.GetFood().GetId()) {
@@ -220,7 +220,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                             left_panel->ClearHeaderIcon();
                             if (tilemap->page_index == page) {
                                 right_panel->SetCellIcon(GetItemIndex(selection, 0),
-                                    gCommonIndexedResourceArchive, held.GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, held.GetIconId(), 1);
                             }
                         } else {
                             SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
@@ -273,7 +273,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     *fridge->GetFoodStackAt(destination) = FoodStack(held.GetFood(), 1);
                     left_panel->ClearHeaderIcon();
                     right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive, food.GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, food.GetIconId(), 1);
                 } else {
                     SetUiWindowTextAtSpeedWithVariables(&ui, gText_Fridge_WrappedGiftWarning, 0, nullptr);
                     phase = 1;
@@ -341,7 +341,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     rucksack->GetItemAt(GetItemIndex(source_selection, 0)) = RucksackItem(food);
                     fridge->GetFoodStackAt(destination)->SubtractAmount(1);
                     left_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                        gCommonIndexedResourceArchive, food.GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, food.GetIconId(), 1);
                     if (fridge->GetFoodStackAt(destination)->IsEmpty()) {
                         right_panel->ClearCellIcon(GetItemIndex(destination_selection, 0));
                     } else {
@@ -362,7 +362,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     rucksack->GetItemAt(GetItemIndex(source_selection, 0)) = RucksackItem();
                     left_panel->ClearCellIcon(GetItemIndex(source_selection, 0));
                     right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive, food.GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, food.GetIconId(), 1);
                 }
             } else if (static_cast<i32>(item.GetKind()) != RucksackItem::KIND_FOOD) {
                 success = false;
@@ -381,9 +381,9 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                         *fridge->GetFoodStackAt(destination) = FoodStack(food, 1);
                         rucksack->GetItemAt(GetItemIndex(source_selection, 0)) = RucksackItem(stored_food);
                         left_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                            gCommonIndexedResourceArchive, stored_food.GetIconId(), 1);
+                            &gCommonIndexedResourceArchive, stored_food.GetIconId(), 1);
                         right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                            gCommonIndexedResourceArchive, food.GetIconId(), 1);
+                            &gCommonIndexedResourceArchive, food.GetIconId(), 1);
                     }
                 } else if (stack.GetAmount() == FoodStack::MAX_AMOUNT) {
                     success = false;
@@ -413,7 +413,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     rucksack->GetItemAt(GetItemIndex(destination_selection, 0)) = RucksackItem(stack.GetFood());
                     fridge->GetFoodStackAt(source)->SubtractAmount(1);
                     left_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
+                        &gCommonIndexedResourceArchive, stack.GetFood().GetIconId(), 1);
                     if (sprite->GetHighlightedPage() == tilemap->page_index) {
                         if (fridge->GetFoodStackAt(source)->IsEmpty()) {
                             right_panel->ClearCellIcon(GetItemIndex(source_selection, 0));
@@ -435,7 +435,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                             left_panel->ClearCellIcon(GetItemIndex(destination_selection, 0));
                             if (sprite->GetHighlightedPage() == tilemap->page_index) {
                                 right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                                    gCommonIndexedResourceArchive, item.GetFood().GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, item.GetFood().GetIconId(), 1);
                             }
                         }
                     } else {
@@ -460,10 +460,10 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                             rucksack->GetItemAt(GetItemIndex(destination_selection, 0)) =
                                 RucksackItem(stored_food);
                             left_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                                gCommonIndexedResourceArchive, stored_food.GetIconId(), 1);
+                                &gCommonIndexedResourceArchive, stored_food.GetIconId(), 1);
                             if (sprite->GetHighlightedPage() == tilemap->page_index) {
                                 right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                                    gCommonIndexedResourceArchive, food.GetIconId(), 1);
+                                    &gCommonIndexedResourceArchive, food.GetIconId(), 1);
                             }
                         }
                     }
@@ -481,14 +481,14 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                     right_panel->ClearCellIcon(GetItemIndex(destination_selection, 0));
                     if (sprite->GetHighlightedPage() == tilemap->page_index) {
                         right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                            gCommonIndexedResourceArchive,
+                            &gCommonIndexedResourceArchive,
                             destination_stack.GetFood().GetIconId(), destination_stack.GetAmount());
                     }
                 } else if (destination_stack.IsEmpty()) {
                     *fridge->GetFoodStackAt(source) = FoodStack();
                     *fridge->GetFoodStackAt(destination) = source_stack;
                     right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                        gCommonIndexedResourceArchive,
+                        &gCommonIndexedResourceArchive,
                         source_stack.GetFood().GetIconId(), source_stack.GetAmount());
                     if (sprite->GetHighlightedPage() == tilemap->page_index) {
                         right_panel->ClearCellIcon(GetItemIndex(source_selection, 0));
@@ -521,11 +521,11 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
                         *fridge->GetFoodStackAt(source) = destination_stack;
                         *fridge->GetFoodStackAt(destination) = source_stack;
                         right_panel->SetCellIcon(GetItemIndex(destination_selection, 0),
-                            gCommonIndexedResourceArchive,
+                            &gCommonIndexedResourceArchive,
                             source_stack.GetFood().GetIconId(), source_stack.GetAmount());
                         if (sprite->GetHighlightedPage() == tilemap->page_index) {
                             right_panel->SetCellIcon(GetItemIndex(source_selection, 0),
-                                gCommonIndexedResourceArchive,
+                                &gCommonIndexedResourceArchive,
                                 destination_stack.GetFood().GetIconId(), destination_stack.GetAmount());
                         }
                     }
@@ -556,16 +556,16 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 ClearHeldItem(held_item);
                 SetHeldFood(held_item, previous);
 
-                left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
             }
         } else {
             *fridge->GetFoodStackAt(index) = FoodStack(item, 1);
             ClearHeldItem(held_item);
             left_panel->ClearHeaderIcon();
 
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+            right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
     } else if (source <= 8) {
         Food item = rucksack->GetItemAt(GetItemIndex(source, 0)).GetFood();
@@ -583,16 +583,16 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 *fridge->GetFoodStackAt(index) = FoodStack(item, 1);
                 rucksack->GetItemAt(GetItemIndex(source, 0)) = RucksackItem(previous);
 
-                left_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                left_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
 
-                right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
             }
         } else {
             *fridge->GetFoodStackAt(index) = FoodStack(item, 1);
             rucksack->GetItemAt(GetItemIndex(source, 0)) = RucksackItem();
             left_panel->ClearCellIcon(GetItemIndex(source, 0));
 
-            right_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+            right_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
         }
     } else {
         if (source == destination)
@@ -608,11 +608,11 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                     SetHeldFood(held_item, item);
                     *fridge->GetFoodStackAt(index) = FoodStack(previous, 1);
 
-                    left_panel->SetHeaderIcon(gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                    left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, item.GetIconId(), 1);
                     u32 visible_page = tilemap->page_index;
                     if (visible_page == sprite->GetHighlightedPage()) {
 
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                        right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                     }
                 }
             } else {
@@ -622,7 +622,7 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 u32 visible_page = tilemap->page_index;
                 if (visible_page == sprite->GetHighlightedPage()) {
 
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                    right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                 }
             }
         } else {
@@ -633,11 +633,11 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                     rucksack->GetItemAt(GetItemIndex(destination, 0)) = RucksackItem(item);
                     *fridge->GetFoodStackAt(index) = FoodStack(previous, 1);
 
-                    left_panel->SetCellIcon(GetItemIndex(destination, 0), gCommonIndexedResourceArchive, item.GetIconId(), 1);
+                    left_panel->SetCellIcon(GetItemIndex(destination, 0), &gCommonIndexedResourceArchive, item.GetIconId(), 1);
                     u32 visible_page = tilemap->page_index;
                     if (visible_page == sprite->GetHighlightedPage()) {
 
-                        right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                        right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                     }
                 }
             } else {
@@ -647,7 +647,7 @@ void RefrigeratorSceneCore::ConfirmWrappedItemMove(i32 source, i32 destination)
                 u32 visible_page = tilemap->page_index;
                 if (visible_page == sprite->GetHighlightedPage()) {
 
-                    right_panel->SetCellIcon(GetItemIndex(source, 0), gCommonIndexedResourceArchive, previous.GetIconId(), 1);
+                    right_panel->SetCellIcon(GetItemIndex(source, 0), &gCommonIndexedResourceArchive, previous.GetIconId(), 1);
                 }
             }
         }

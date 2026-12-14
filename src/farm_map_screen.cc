@@ -633,10 +633,10 @@ static inline void AddFarmMapLocation(FarmMapScreenCore * map, Location location
 
 inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTransitionOwner next)
     : save(image), continuation(next), scroll_y(0), scroll_x(0),
-      arrow_archive(gUiNavigationArrowArchive),
+      arrow_archive(&gUiNavigationArrowArchive),
       up_arrow(&arrow_archive, 0, 0x100), down_arrow(&arrow_archive, 1, 0x100),
       right_arrow(&arrow_archive, 2, 0x100), left_arrow(&arrow_archive, 3, 0x100),
-      marker_archive(gFarmStatusMapIndexedResourceArchive)
+      marker_archive(&gFarmStatusMapIndexedResourceArchive)
 {
     u32 index = 0;
     // Keep the archive bases in separate high registers across the sprite loads.

@@ -14,7 +14,6 @@
 #include "thumb_register_scope.h"
 #include <new>
 
-extern u8 const gUiNavigationArrowArchive[];
 extern "C" u8 const gAdultChickenIconTiles[];
 extern "C" u16 const gAdultChickenIconPalette[];
 extern "C" u8 const gChickIconTiles[];
@@ -43,7 +42,7 @@ extern "C" u16 const gAnimalAffectionHeartIconPalette[];
 FestivalAnimalSelectionCore::FestivalAnimalSelectionCore(SceneTransitionOwner next,
     GameStateSaveImage * image, MaryFestivalAnimalKind animal_kind)
     : continuation(next), save(image), kind(animal_kind), result(), scroll(), scroll_position(0),
-      arrow_archive(gUiNavigationArrowArchive), cursor_archive(gUiHandCursorArchive),
+      arrow_archive(&gUiNavigationArrowArchive), cursor_archive(&gUiHandCursorArchive),
       up_arrow(&arrow_archive, 0), down_arrow(&arrow_archive, 1), cursor(&cursor_archive),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection()),
       eligibility(FESTIVAL_SELECTION_UNCHECKED), animal_slots(), selected_row(0),

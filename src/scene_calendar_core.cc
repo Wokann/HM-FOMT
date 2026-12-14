@@ -22,17 +22,13 @@ inline CalendarSprite::CalendarSprite(IndexedResourceProvider * archive)
 {
 }
 
-extern "C" u8 const gCalendarUiIndexedResourceArchive[];
-extern "C" u8 const gCalendarMarkerIndexedResourceArchive[];
-extern "C" u8 const gUiHandCursorArchive[];
-
 CalendarSceneCore::CalendarSceneCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), image(image), dialogue_mode(0),
       ui(::operator new(sizeof(UiStateOwner)), 15, dialogue_mode),
       music_player_1(1), music_player_0(0), music_player_2(2),
-      glyph_archive(gCalendarUiIndexedResourceArchive),
-      marker_archive(gCalendarMarkerIndexedResourceArchive),
-      cursor_archive(gUiHandCursorArchive),
+      glyph_archive(&gCalendarUiIndexedResourceArchive),
+      marker_archive(&gCalendarMarkerIndexedResourceArchive),
+      cursor_archive(&gUiHandCursorArchive),
       glyph_sprite(&glyph_archive), marker_sprite(&marker_archive), cursor_sprite(&cursor_archive),
       glyph_tiles(7), marker_tiles(6), cursor_tiles(4), date(SEASON_SPRING, 0)
 {

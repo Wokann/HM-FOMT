@@ -52,6 +52,5 @@ extern char const gText_Menu_Earnings[];
 extern char const gText_Menu_Memo[];
 extern char const gText_Menu_Tutorial[];
 extern char const * const gMenuEntryLabels[7];
-extern u8 const gMainMenuSpriteResourceArchive[];
 
 #endif // MAIN_MENU_DATA_HH

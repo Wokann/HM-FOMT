@@ -530,7 +530,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     new (InPlace, &core->clock) MapClockStatusHudContent();
     new (InPlace, &core->renderer) ResourceSpriteRenderer();
     IndexedResourceArchive * cursor_archive = &core->cursor_archive;
-    new (InPlace, cursor_archive) IndexedResourceArchive(gUiHandCursorArchive);
+    new (InPlace, cursor_archive) IndexedResourceArchive(&gUiHandCursorArchive);
     new (InPlace, &core->cursor_group) IndexedResourceGroupResult(
         cursor_archive->IndexedResourceArchive::GetGroupData(0));
     // The legacy Thumb compiler lays out the provider, entry and rate in order.
@@ -545,7 +545,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     core->farm_label[0] = 0;
     core->description_text = nullptr;
     IndexedResourceArchive * archive = &core->marker_archive;
-    new (InPlace, archive) IndexedResourceArchive(gFarmStatusMapIndexedResourceArchive);
+    new (InPlace, archive) IndexedResourceArchive(&gFarmStatusMapIndexedResourceArchive);
     {
         TownMapMarkers * markers = &core->markers;
         markers->first = nullptr;

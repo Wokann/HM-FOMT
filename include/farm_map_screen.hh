@@ -149,9 +149,6 @@ struct FarmMapScreenBuildingPreview
     u16 unused;
 };
 
-extern u8 const gUiNavigationArrowArchive[];
-extern u8 const gFarmStatusMapIndexedResourceArchive[];
-
 extern u16 const gFarmMapCoopLevel1PrimaryTilemap[];
 extern u16 const gFarmMapCoopLevel0PrimaryTilemap[];
 extern u16 const gFarmMapHouseLevel2PrimaryTilemap[];

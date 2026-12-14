@@ -146,8 +146,6 @@ inline UiTextSubstitution HorseRacePrizeTextVariables::Lookup(u32 code)
 
 #pragma interface "horse_race_medal_exchange.hh"
 
-extern u8 const gUiNavigationArrowArchive[];
-
 EXTERN_C
 void UpdateHorseRacePrizeDialogue(HorseRaceMedalExchangeCore * core);
 void InitializeHorseRacePrizeGraphics(HorseRaceMedalExchangeCore * core);

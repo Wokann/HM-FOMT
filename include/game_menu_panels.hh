@@ -53,7 +53,7 @@ struct GameMenuItemIcon {
 // Header icons and temporary icons are initialized on construction.
 struct InitializedGameMenuItemIcon : GameMenuItemIcon {
     InitializedGameMenuItemIcon();
-    InitializedGameMenuItemIcon(u8 const *, u16, u32);
+    InitializedGameMenuItemIcon(void const *, u16, u32);
 };
 
 static inline bool IsMenuItemIconEmpty(GameMenuItemIcon const * icon)
@@ -99,10 +99,10 @@ struct GameMenuTilemapPanel : GameMenuPanel {
     void DrawFrame();
     void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity);
-    void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity);
+    void SetCellIcon(u32 index, void const * archive, u16 icon, u32 quantity);
     void SetHeaderIcon(IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity);
-    void SetHeaderIcon(u8 const * archive, u16 icon, u32 quantity);
+    void SetHeaderIcon(void const * archive, u16 icon, u32 quantity);
     GameMenuItemIcon * GetCellIcon(u32 index);
     GameMenuItemIcon * GetHeaderIcon();
     void ClearCellIcon(u32 index);
@@ -129,10 +129,10 @@ struct GameMenuSpritePanel : GameMenuPanel {
         char const * heading, bool show_header);
     void SetCellIcon(u32 index, IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity);
-    void SetCellIcon(u32 index, u8 const * archive, u16 icon, u32 quantity);
+    void SetCellIcon(u32 index, void const * archive, u16 icon, u32 quantity);
     void SetHeaderIcon(IndexedResourceTileUnit const * tiles,
         IndexedResourcePaletteBank const * palette, u32 quantity);
-    void SetHeaderIcon(u8 const * archive, u16 icon, u32 quantity);
+    void SetHeaderIcon(void const * archive, u16 icon, u32 quantity);
     GameMenuItemIcon * GetCellIcon(u32 index);
     GameMenuItemIcon * GetHeaderIcon();
     void ClearCellIcon(u32 index);
@@ -157,13 +157,11 @@ void QueueMenuPanelTilemapRect(GameMenuPanel *, u16 * destination, u16 first_til
     u32 width, u32 height, u16 palette, u32 row_stride);
 void QueueMenuPanelDecimal(GameMenuPanel *, u32 value, u16 * right_tile,
     u16 base_tile, u16 palette, u32 row_stride);
-extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gCommonIndexedResourceArchive[];
 GameMenuItemIcon * InitializeMenuItemIconFromData(GameMenuItemIcon *,
     IndexedResourceTileUnit const *, IndexedResourcePaletteBank const *, u32 quantity);
 void SetMenuItemIconQuantity(GameMenuItemIcon *, u32 quantity);
 u32 GetMenuItemIconQuantity(GameMenuItemIcon const *);
-void LoadMenuItemIconFromArchive(GameMenuItemIcon *, u8 const * archive,
+void LoadMenuItemIconFromArchive(GameMenuItemIcon *, void const * archive,
     u16 index, u32 quantity);
 void SetMenuItemIconData(GameMenuItemIcon *, IndexedResourceTileUnit const *,
     IndexedResourcePaletteBank const *, u32 quantity);

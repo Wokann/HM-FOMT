@@ -86,7 +86,7 @@ i32 CarpenterShopSceneCore::DrawCatalog()
 
     ShopScreenRow row;
     row.x = 16;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite sprite(&archive);
     IndexedResourceGroupResult group;
     i32 tile_row = 4;

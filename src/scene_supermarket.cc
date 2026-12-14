@@ -32,8 +32,6 @@ void SupermarketSceneCore::UpdateDescription(u32 selection)
 }
 
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-
 namespace {
 
 enum SupermarketSeedSlot {
@@ -171,7 +169,7 @@ void SupermarketSceneCore::Run()
     SupermarketCatalogEntry offer;
     icon.x = 16;
     i32 tile_row = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite preview(&archive);
     IndexedResourceGroupResult group;
 
@@ -443,7 +441,7 @@ void SupermarketPurchaseSceneCore::Run()
     ShopScreenRow row;
     row.x = 16;
     i32 tile_row = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite preview(&archive);
     IndexedResourceGroupResult group;
     row.y = tile_row * 8;

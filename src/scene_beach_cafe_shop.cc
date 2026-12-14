@@ -72,7 +72,7 @@ void BeachCafeShopSceneCore::Run()
 
     work.row.x = 16;
     i32 row_index = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite sprite(&archive);
     IndexedResourceGroupResult group;
 

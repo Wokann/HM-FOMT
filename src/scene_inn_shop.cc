@@ -39,8 +39,6 @@ void InnShopSceneCore::UpdateDescription(u32 selection)
     }
 }
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-
 namespace {
 
 enum InnMenuSlot {
@@ -93,7 +91,7 @@ void InnShopSceneCore::Run()
     ShopMealMenuEntry const * selected;
     row.x = 16;
     u32 tile_row = 4;
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ShopScreenSprite icon(&archive);
     IndexedResourceGroupResult group;
     typedef HardwareBlendObject * BlendPointer;

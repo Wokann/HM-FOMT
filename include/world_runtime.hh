@@ -160,20 +160,4 @@ private:
 
 
 
-EXTERN_C
-extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gCommonIndexedResourceArchive[];
-extern u8 const gWorldTelevisionProgramArchive[];
-extern u8 const gWorldFireplaceSpriteArchive[];
-extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gWorldSnowSpriteArchive[];
-extern u8 const gWorldRainSpriteArchive[];
-extern u8 const gWorldMapSpriteArchive[];
-extern u8 const gNewYearSunriseSpriteArchive[];
-extern u8 const gMoonViewingSpriteArchive[];
-extern u8 const gEventStarSparkleSpriteArchive[];
-extern u8 const gEventScrollingSpriteArchive[];
-extern u8 const gWorldBeachHouseSpriteArchive[];
-EXTERN_C_END
-
 #endif // WORLD_RUNTIME_HH

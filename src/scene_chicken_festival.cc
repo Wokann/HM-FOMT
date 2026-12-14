@@ -40,32 +40,20 @@ extern u8 const gFarmOutdoorPaletteLz[];
 extern u16 const gChickenFestivalArenaPaletteBank7[];
 }
 
-extern "C" {
-extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gChickenFestivalRoundLabelArchive[];
-extern u8 const gChickenFestivalRightFacingPortraitArchive[];
-extern u8 const gChickenFestivalLeftFacingPortraitsArchive[];
-extern u8 const gChickenFestivalChickenIconArchive[];
-extern u8 const gChickenFestivalMatchBackdropArchive[];
-extern u8 const gChickenFestivalVersusBadgeArchive[];
-}
-
 ChickenFestivalMinigameCore::ChickenFestivalMinigameCore(ChickenFestivalEntrant const & entrant)
     : HardwareContext(), music_player_0(0), music_player_1(1), music_player_2(2),
       music_player_3(3), music_player_4(4),
       ui_state(new UiStateOwner(0, 15, 0, 0, ObjTileCollection(), ObjPaletteCollection())),
       palette_71C(false), palette_724(false),
-      archive_77C(new IndexedResourceArchive(gActorIndexedResourceArchive)),
-      archive_780(new IndexedResourceArchive(gMinigamePauseBannerArchive)),
-      archive_784(new IndexedResourceArchive(gCharacterEmotionBubbleArchive)),
-      archive_788(new IndexedResourceArchive(gChickenFestivalRoundLabelArchive)),
-      archive_78C(new IndexedResourceArchive(gChickenFestivalRightFacingPortraitArchive)),
-      archive_790(new IndexedResourceArchive(gChickenFestivalLeftFacingPortraitsArchive)),
-      archive_794(new IndexedResourceArchive(gChickenFestivalChickenIconArchive)),
-      archive_798(new IndexedResourceArchive(gChickenFestivalMatchBackdropArchive)),
-      archive_79C(new IndexedResourceArchive(gChickenFestivalVersusBadgeArchive)),
+      archive_77C(new IndexedResourceArchive(&gActorIndexedResourceArchive)),
+      archive_780(new IndexedResourceArchive(&gMinigamePauseBannerArchive)),
+      archive_784(new IndexedResourceArchive(&gCharacterEmotionBubbleArchive)),
+      archive_788(new IndexedResourceArchive(&gChickenFestivalRoundLabelArchive)),
+      archive_78C(new IndexedResourceArchive(&gChickenFestivalRightFacingPortraitArchive)),
+      archive_790(new IndexedResourceArchive(&gChickenFestivalLeftFacingPortraitsArchive)),
+      archive_794(new IndexedResourceArchive(&gChickenFestivalChickenIconArchive)),
+      archive_798(new IndexedResourceArchive(&gChickenFestivalMatchBackdropArchive)),
+      archive_79C(new IndexedResourceArchive(&gChickenFestivalVersusBadgeArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&state))),
       won(false)
 {

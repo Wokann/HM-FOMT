@@ -9,8 +9,6 @@
 
 #include <new>
 
-extern "C" u8 const gCommonIndexedResourceArchive[];
-extern "C" u8 const gActorIndexedResourceArchive[];
 extern "C" u8 const gAnimalFestivalIcon09Tiles[];
 extern "C" u16 const gAnimalFestivalIcon09Palette[];
 extern "C" u8 const gAdultChickenIconTiles[];
@@ -93,7 +91,7 @@ ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage *
     QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), shipped_count_suffix.TileData(),
         BG_VRAM_TILES[SuffixTile], shipped_count_suffix.TileBytes());
 
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     ScrollState * state = scroll.Get();
     i32 y = 4;
     u32 text_index = 0;
@@ -201,7 +199,7 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
     QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), count_suffix.TileData(),
         BG_VRAM_TILES[CountSuffixTile], count_suffix.TileBytes());
 
-    IndexedResourceArchive archive(gCommonIndexedResourceArchive);
+    IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
     i32 y = 4;
     u32 text_index = 0;
     for (i32 i = 0; i < FISHING_RECORD_COUNT; ++i) {
@@ -429,8 +427,8 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     seconds_unit.DrawString(0, 0, gText_Records_SecondsUnit);
     QUEUE_RECORD_LABEL(seconds_unit, SecondsUnitTile);
 
-    IndexedResourceArchive actors(gActorIndexedResourceArchive);
-    IndexedResourceArchive common(gCommonIndexedResourceArchive);
+    IndexedResourceArchive actors(&gActorIndexedResourceArchive);
+    IndexedResourceArchive common(&gCommonIndexedResourceArchive);
 
     Fill2DGfxTilemapRect(&state->rows[row][2], MiniGameTile, mini_game_heading.TileWidth, 2, 0, 32);
     row += 2;

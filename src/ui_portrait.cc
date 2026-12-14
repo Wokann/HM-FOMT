@@ -3,7 +3,7 @@
 
 static inline IndexedResourceGroupResult LoadUiPortraitGroup(u32 index)
 {
-    IndexedResourceArchive archive(gPortraitIndexedResourceArchive);
+    IndexedResourceArchive archive(&gPortraitIndexedResourceArchive);
     IndexedResourceProvider const * provider = &archive;
     return ResolveIndexedResourceGroup(provider, index);
 }
@@ -31,6 +31,6 @@ IndexedResourceGroupResult UiPortraitGroupOwner::Get() const
 
 u32 GetUiPortraitCount()
 {
-    IndexedResourceArchive archive(gPortraitIndexedResourceArchive);
+    IndexedResourceArchive archive(&gPortraitIndexedResourceArchive);
     return archive.entry_descriptor_count;
 }

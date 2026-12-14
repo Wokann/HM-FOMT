@@ -20,8 +20,8 @@ static inline u8 const * GetMapClockStatusGlyph(u32 index)
 }
 
 inline MapClockStatusHudData::MapClockStatusHudData()
-    : weather_and_button_archive(gMapClockStatusHudSpriteArchive),
-      tool_icon_archive(gCommonIndexedResourceArchive),
+    : weather_and_button_archive(&gMapClockStatusHudSpriteArchive),
+      tool_icon_archive(&gCommonIndexedResourceArchive),
       palette_dirty(1), weather(WEATHER_SUNNY), weather_tiles(2),
       weather_tiles_dirty(1), tool_icon_visible(0), tool_icon_tiles(2),
       tool_icon_dirty(1), tool_button_tiles(2), tool_button_tiles_dirty(1)

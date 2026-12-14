@@ -73,16 +73,6 @@ extern u32 const gAnimalFestivalRewardArticleIds[] ALIGN(4) = {
 
 #include FOMT_TEXT_INCLUDE(frisbee_core.cc)
 
-extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gMinigameDustPuffArchive[];
-extern u8 const gMinigameStartBannerArchive[];
-extern u8 const gCommonIndexedResourceArchive[];
-extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gMinigameMissBannerArchive[];
-extern u8 const gFrisbeeInterfaceSpriteArchive[], gFrisbeeDirectionArrowArchive[];
-extern u8 const gFrisbeeGoodBannerArchive[];
-
 inline FrisbeeTextVariables::FrisbeeTextVariables() : article_id(0) {}
 
 inline FrisbeePaletteSlot::FrisbeePaletteSlot() : ObjPaletteCollectionEntry(false) {}
@@ -102,13 +92,13 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), unk_00C(0),
       ui_state(new UiStateOwner(0, 31, 0, unk_00C, ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_0(0), music_player_2(2),
-      actor_archive(gActorIndexedResourceArchive),
-      interface_archive(gFrisbeeInterfaceSpriteArchive), direction_arrow_archive(gFrisbeeDirectionArrowArchive),
-      start_banner_archive(gMinigameStartBannerArchive), pause_banner_archive(gMinigamePauseBannerArchive),
-      miss_banner_archive(gMinigameMissBannerArchive),
-      common_archive(gCommonIndexedResourceArchive),
-      good_banner_archive(gFrisbeeGoodBannerArchive), dust_puff_archive(gMinigameDustPuffArchive),
-      emotion_bubble_archive(gCharacterEmotionBubbleArchive),
+      actor_archive(&gActorIndexedResourceArchive),
+      interface_archive(&gFrisbeeInterfaceSpriteArchive), direction_arrow_archive(&gFrisbeeDirectionArrowArchive),
+      start_banner_archive(&gMinigameStartBannerArchive), pause_banner_archive(&gMinigamePauseBannerArchive),
+      miss_banner_archive(&gMinigameMissBannerArchive),
+      common_archive(&gCommonIndexedResourceArchive),
+      good_banner_archive(&gFrisbeeGoodBannerArchive), dust_puff_archive(&gMinigameDustPuffArchive),
+      emotion_bubble_archive(&gCharacterEmotionBubbleArchive),
       sprite_200(&actor_archive, 142), sprite_238(&actor_archive, 827),
       sprite_270(&interface_archive, 0), sprite_2A8(&direction_arrow_archive, 0),
       sprite_2E0(&actor_archive, 2330), sprite_318(&common_archive, 201),

@@ -26,7 +26,7 @@ char const * const gMenuEntryLabels[7] = {
 #include <new>
 
 MainMenuData::MainMenuData()
-    : archive(gMainMenuSpriteResourceArchive),
+    : archive(&gMainMenuSpriteResourceArchive),
       cursor(new MainMenuSpriteResource(&archive, 7, 256))
 {
     for (u32 i = 0; i < 7; ++i)

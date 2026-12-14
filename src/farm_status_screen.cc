@@ -16,7 +16,6 @@
 #include <new>
 
 EXTERN_C
-extern u8 const gCommonIndexedResourceArchive[];
 extern u8 const gFarmStatusPowerBerryIconTiles[];
 extern u16 const gFarmStatusPowerBerryIconPalette[];
 extern u8 const gFarmStatusMysticBerryIconTiles[];
@@ -1252,7 +1251,7 @@ static inline void DrawToolExperienceBar(ScrollState * view, i32 row,
 
 FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage * image)
     : ScrollMenuPage(owner, image, 32, gText_FarmStatus_ToolLevelList),
-      archive(gCommonIndexedResourceArchive)
+      archive(&gCommonIndexedResourceArchive)
 {
     ScrollState * view = scroll.Get();
 #if defined(REGION_JP)

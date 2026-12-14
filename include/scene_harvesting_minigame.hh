@@ -157,15 +157,6 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreSummary[];
 extern u16 const gHarvestingSpriteAnimationOffsets[11];
 extern u16 const gHarvestingInstructionPortraits[7];
 
-extern u8 const gMinigamePauseBannerArchive[];
-extern u8 const gActorIndexedResourceArchive[];
-extern u8 const gMinigameStartBannerArchive[];
-extern u8 const gMinigameGoldenSwirlArchive[];
-extern u8 const gCommonIndexedResourceArchive[];
-extern u8 const gCharacterEmotionBubbleArchive[];
-extern u8 const gMinigameClearBannerArchive[];
-extern u8 const gMinigameMissBannerArchive[];
-
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);
 extern u8 const gHarvestingMinigameBg2TilemapLz[];
 extern u8 const gHarvestingMinigameBg1TilemapLz[];

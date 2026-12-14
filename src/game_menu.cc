@@ -20,7 +20,7 @@ inline void GameSceneMenuCursorData::RefreshBounds()
 
 GameSceneMenuCorePrefix::GameSceneMenuCorePrefix(GameStateSaveImage * image)
     : save(image), music(1),
-      archive(gMenuSelectionHighlightArchive),
+      archive(&gMenuSelectionHighlightArchive),
       resource_state(&archive, 0, 0x100), left_panel(), right_panel(),
       ui(0, 29, 0, 0, ObjTileCollection(), ObjPaletteCollection())
 {
@@ -111,7 +111,7 @@ extern "C" void func_080CD9A0(MenuGridPosition * out, u32 unused, u32 index)
 
 GameSceneMenuCursorData::GameSceneMenuCursorData(GameSceneMenuCorePrefix * owner, u32 input)
     : core(owner), selection(input), previous(input), state(2), resource(),
-      archive(gUiHandCursorArchive), sprite(&archive, 0, 0x100)
+      archive(&gUiHandCursorArchive), sprite(&archive, 0, 0x100)
 {
     RefreshBounds();
 }
@@ -492,12 +492,10 @@ void GameSceneMenuSelectionCore::Update()
     GameSceneMenuCorePrefix::Update();
 }
 
-extern "C" u8 const gUiNavigationArrowArchive[];
-
 GameSceneMenuTilemapData::GameSceneMenuTilemapData(GameSceneMenuCorePrefix * owner)
     : core(owner),
       upper_arrow_tiles(2), lower_arrow_tiles(2), arrow_palette(),
-      archive(gUiNavigationArrowArchive),
+      archive(&gUiNavigationArrowArchive),
       upper_arrow(&archive, 0, 0x100), lower_arrow(&archive, 1, 0x100), page_index(0), commands()
 {
 }
@@ -628,7 +626,7 @@ extern "C" u32 RetreatStorageMenuPage(GameSceneMenuTilemapData * data)
 
 GameSceneMenuSpriteData::GameSceneMenuSpriteData(GameSceneMenuCorePrefix * owner)
     : core(owner),
-      archive(gMenuSelectionHighlightArchive),
+      archive(&gMenuSelectionHighlightArchive),
       sprite(&archive, 1, 0x100), state(4), resource(),
       highlighted_slot(18), highlighted_page(0), highlight_visible(0)
 {
