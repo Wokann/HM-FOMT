@@ -125,13 +125,6 @@ struct HardwareDmaQueueCommand
 
 EXTERN_C
 
-#ifndef __cplusplus
-// These are the compiler-owned tables, also referenced by native C callers.
-extern struct HardwareDisplayCommandVTable const __vt_22HardwareDisplayCommand;
-extern struct HardwareSpriteBufferCommandVTable const __vt_27HardwareSpriteBufferCommand;
-extern struct HardwareDmaQueueCommandVTable const __vt_23HardwareDmaQueueCommand;
-#endif
-
 // Update the shadow's forced-blank bit and enqueue its VBlank upload.
 void EnableHardwareForcedBlank(struct HardwareContext * owner);
 void DisableHardwareForcedBlank(struct HardwareContext * owner);

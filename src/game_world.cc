@@ -174,12 +174,8 @@ static inline void ReplaceChangeMapIcon(SmartPtr<GameSceneGroupSprite> * owner, 
     owner = nullptr;
 }
 
-extern "C" {
-extern char const gBaseObjectVtable[] asm("__vt_10GameObject");
-extern char const gWorldVtable[] asm("__vt_14GameSceneWorld");
-GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld *, GameStateSaveImage *, GameScene *,
+extern "C" GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld *, GameStateSaveImage *, GameScene *,
     GameSceneWorldMapOwner *, bool) asm("__14GameSceneWorldP18GameStateSaveImageP9GameSceneG22GameSceneWorldMapOwnerb");
-}
 
 // The constructor receives the map owner indirectly and releases it on return.
 // Construct members in place so the weather slot is available before the winter sprites.
@@ -188,8 +184,8 @@ GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveIm
 {
     // The base and derived constructors install their vtables in the same word.
     void const ** table = reinterpret_cast<void const **>(world);
-    *table = gBaseObjectVtable;
-    *table = gWorldVtable;
+    *table = __vt_10GameObject;
+    *table = __vt_14GameSceneWorld;
     new (InPlace, &world->data) GameSceneWorldData(*map);
     world->save = save;
     world->updates_suspended = 0;

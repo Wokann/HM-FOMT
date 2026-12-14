@@ -426,8 +426,6 @@ void DrawTownMap(TownMapUiCore * core)
     }
 }
 
-extern "C" u8 TownMapUiCoreVTable[] asm("__vt_13TownMapUiCore");
-
 // Delay folding the legacy Thumb address dependencies until register allocation.
 // These adjustments are zero and do not change the address or counter value.
 #define TOWN_MAP_HALFWORD_DEPENDENCY(value) (((u32)(u16)(uptr)(value)) >> 16)
@@ -510,7 +508,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     ObjTileCollection * tile_slot = reinterpret_cast<ObjTileCollection *>(state.window_tiles);
     core = allocated;
     new (InPlace, core) HardwareContext();
-    InstallHardwareContextNativeVTable(core, TownMapUiCoreVTable);
+    InstallHardwareContextNativeVTable(core, __vt_13TownMapUiCore);
     core->save = image;
 
     SceneTransition * continuation = state.continuation;

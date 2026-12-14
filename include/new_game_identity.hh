@@ -83,7 +83,6 @@ void ResetNewGameIdentityControl(NewGameIdentityCore * core);
 // JP shares the value width for labels; overseas labels have their own width.
 void InitializeNewGameIdentityScreen(NewGameIdentityCore * core);
 void UpdateNewGameIdentityDialog(NewGameIdentityCore * core);
-extern int (*__vt_19NewGameIdentityCore[])(...);
 
 u8 GetNewGameIdentityCoreConfirmed(NewGameIdentityCore const * core);
 

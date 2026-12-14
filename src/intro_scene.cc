@@ -70,10 +70,6 @@ static inline void InitializeIntroSceneHardwareStateReservation(
     owner->Reserve(first, count);
 }
 
-// Private ABI reference used by the raw-storage initializer below.
-// The class implementation owns and emits this table.
-extern int (*__vt_14IntroSceneCore[])(...);
-
 IntroSceneCore * ConstructIntroSceneCore(void * object)
 {
     IntroSceneCore * core = static_cast<IntroSceneCore *>(object);
