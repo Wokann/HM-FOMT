@@ -665,8 +665,11 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         }
         DRAW_RECORD_NUMBER(GetDeepestMineFloor(save_image->farmer),
             &state->rows[row][last_digit], NumberTile, 0, 32);
-        if (width)
-            Fill2DGfxTilemapRect(&state->rows[row][last_digit + 1], FloorUnitTile, width, 2, 0, 32);
+        // Short units still use the full buffer stride between the two tile rows.
+        for (u32 y = 0; y < 2; ++y) {
+            Fill2DGfxTilemapRect(&state->rows[row + y][last_digit + 1],
+                FloorUnitTile + y * floor_unit.TileWidth, width, 1, 0, 32);
+        }
 #elif defined(REGION_JP)
         Fill2DGfxTilemapRect(&state->rows[row][16],
             BelowGroundTile, below_ground_label.TileWidth, 2, 0, 32);
