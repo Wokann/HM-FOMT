@@ -265,6 +265,15 @@ void import_boundaries()
             "relocation destinations changed");
     for (auto at : native->references)
         require(read_u32(rom, at) == 0x08120000, "native table reference was not relocated");
+    const auto header = native->pointer_table_offset;
+    const std::string magic = "FOMTTAB1";
+    require(std::equal(magic.begin(), magic.end(), rom.begin() + header),
+            "unexpected pointer-table signature");
+    const auto checksum = 0x464F4D54u ^ 1u ^ 0x120000u ^ 3u ^ 0x140000u ^ std::uint32_t(written.first.end);
+    require(read_u32(rom, header + 28) == checksum, "unexpected pointer-table checksum");
+    rom[header + 28] ^= 1;
+    rejects([&] { resolve_script_layout(rom); }, "corrupt pointer-table checksum accepted");
+    rom[header + 28] ^= 1;
     auto relocated = resolve_script_layout(rom);
     require(relocated.metadata_present && relocated.slot_count == 3
                 && relocated.scripts[1]->offset == 0x140000,

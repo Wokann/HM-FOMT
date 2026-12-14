@@ -1,13 +1,13 @@
-# FoMTScript
+# fomtscript
 
-本目录来自 Wokann/mary 的 `c++` 分支，提交
-`a7fccf142b5c6d02cd83a612a1ceea591168cdfc`。
-FoMT 通过 Makefile 从源码构建 FoMTScript。正向编译从工程 [include/](../../include/)
-读取三张表及其子表。`include/` 存放可选的原版反编译适配资料。
+fomtscript 源自 [StanHash/mary](https://github.com/StanHash/mary)，后续在 [Wokann/mary](https://github.com/Wokann/mary) 中扩展了功能并移植到 C++17。
+Mary 现已正式更名为 fomtscript，独立仓库也已更名为 `Wokann/fomtscript`。
+
+> fomtscript 已整合到 [fomt 工程](https://github.com/Wokann/fomt) 中，后续维护与更新均在该工程进行。独立仓库仅作归档保留。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-FoMTScript 是使用 C++17 编写的跨平台剧情脚本编译器、反编译器及 ROM 导入工具。
+fomtscript 是使用 C++17 编写的跨平台剧情脚本编译器、反编译器及 ROM 导入工具。
 支持《矿石镇的伙伴们》JP／US／EU／DE 和女孩版 JP／US。
 正常构建只需主机 C++ 编译器和 GNU Make，无需 Rust、Cargo、解析器生成器或第三方库。
 
@@ -32,7 +32,7 @@ make clean
 
 ## 编译文本源码
 
-FoMTScript C 是主要维护格式。`.script.c`／`.h` 后缀用于 C 语法高亮，实际必须交给 FoMTScript
+fomtscript C 是主要维护格式。`.script.c`／`.h` 后缀用于 C 语法高亮，实际必须交给 fomtscript
 编译，不能交给普通 C 编译器。旧 DSL 的编译功能也保留。
 
 编译器预定义 `FOMTSCRIPT`。游戏用 `GAME_FOMT` 或 `GAME_MFOMT` 选择，地区用
@@ -55,18 +55,18 @@ FoMTScript C 是主要维护格式。`.script.c`／`.h` 后缀用于 C 语法高
 
 不加 `--binary` 时输出 C 数组；二进制模式要求输入恰好包含一个脚本。
 不提供文件名时读取标准输入。`--library`、`--script-table`、`--constants`
-可以指定表头。FoMTScript C 的引号 include 先相对于发出引用的文件查找，再按命令行
+可以指定表头。fomtscript C 的引号 include 先相对于发出引用的文件查找，再按命令行
 `-I` 的顺序搜索。相对命令行路径以当前工作目录为准。
 
-`--script-c --binary --source-map script.tsv` 可同时导出调试映射，RIFF 字节保持一致。`--source-map -` 将映射写到标准错误，标准输出仍可用来传输二进制。映射记录实际 CODE 偏移、预处理前的源码行、条件计算起点和跳转真值，以及本次编译使用的 callable 原型、变量号和区域字符表解出的 STR 文本。`script_ir` 原始指令块没有 FoMTScript C 语句行映射。
+`--script-c --binary --source-map script.tsv` 可同时导出调试映射，RIFF 字节保持一致。`--source-map -` 将映射写到标准错误，标准输出仍可用来传输二进制。映射记录实际 CODE 偏移、预处理前的源码行、条件计算起点和跳转真值，以及本次编译使用的 callable 原型、变量号和区域字符表解出的 STR 文本。`script_ir` 原始指令块没有 fomtscript C 语句行映射。
 
 共享常量头支持有溢出检查的 64 位整数表达式、对象宏、函数宏、续行、嵌套条件和区域宏。
 脚本运行期的 VM 算术不会被擅自常量折叠；脚本中的位运算要求操作数为常量。
 不支持宏字符串化、token 拼接和可变参数宏。
 
-FoMTScript C 用 GNU C 风格的 `goto *target;` 或 `goto *(表达式);` 表示 `JmpIndirect()`（`0x1F`）。
+fomtscript C 用 GNU C 风格的 `goto *target;` 或 `goto *(表达式);` 表示 `JmpIndirect()`（`0x1F`）。
 虚拟机从栈顶弹出目标值，按 `CODE` 首条指令起算的字节偏移跳转。旧语法写作 `jump indirect 表达式`。
-修改脚本长度后需自行确认目标仍在指令起点，FoMTScript 不会将计算出的偏移当作标签重定位。
+修改脚本长度后需自行确认目标仍在指令起点，fomtscript 不会将计算出的偏移当作标签重定位。
 
 ## 反编译：默认使用通用编号
 
@@ -112,10 +112,10 @@ void EventScript_0001(void)
 `--text-names` 是 `--symbols` 的别名。若只有普通脚本编号头，可用
 `--script-table` 指定脚本名。它优先于符号表中的脚本名，槽位数和空位需与 ROM 一致。
 
-导出时，FoMTScript 会按相对路径将所用表的嵌套依赖复制到 `include/`，并生成独立的脚本编号表。
+导出时，fomtscript 会按相对路径将所用表的嵌套依赖复制到 `include/`，并生成独立的脚本编号表。
 
 导出后将 `include/`、`script/` 和存在时的 `text/` 一起移动即可。
-使用 FoMTScript 和同一码表就可以执行 `compile` 或 `bundle`，无需原工程、原版适配表或 ROM。
+使用 fomtscript 和同一码表就可以执行 `compile` 或 `bundle`，无需原工程、原版适配表或 ROM。
 
 ### 导出脚本和头文件
 
@@ -152,7 +152,7 @@ void EventScript_0001(void)
 ```
 
 请按实际游戏选择仍然适用的表。女孩版改用三个 `mfomt_*` 文件。
-独立 RIFF 缺少 ROM 头，导出 FoMTScript C 时需指定 `-D GAME_FOMT -D REGION_US` 等目标。
+独立 RIFF 缺少 ROM 头，导出 fomtscript C 时需指定 `-D GAME_FOMT -D REGION_US` 等目标。
 
 `--script-id N` 选择一个 ROM 表项，`--offset 0xADDRESS` 从明确的文件偏移／GBA 地址
 读取 RIFF；它们不能与 `--all` 混用。改版可通过
@@ -199,7 +199,9 @@ packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.
 目录输入按照完整的有序表导入；单文件需同时指定 `--script-id N`。
 默认必须放得进原来的对齐分配空间。`--address ADDRESS` 可以明确指定脚本块的新位置；
 `--relocate-pointer-table ADDRESS` 可以移动总表，并更新已知的原生代码引用。
-迁移后的表使用 `MARYTAB1` 元数据记录当前数量和位置，便于再次反编译。
+迁移时，工具在原表位置写入 32 字节的 `FOMTTAB1` 记录，供后续反编译定位新表并读取槽位数。
+校验值从 `0x464F4D54`（FOMT）开始，依次与五个 32 位字段异或。
+旧格式迁移的指针表需手动指定 `--pointer-table` 和 `--pointer-count`。
 输入 ROM 不会被覆盖。
 
 导入会检查边界、重叠、空槽、表引用及目标区已有内容。

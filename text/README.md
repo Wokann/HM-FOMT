@@ -45,7 +45,7 @@ non-script preprocessing use one explicit project-level encoding contract.
 
 The Makefile defaults `TEXT_CHARMAP` to `charmap.txt`. To select another
 project-level table, pass `TEXT_CHARMAP=path/to/table.txt` to `make`; ordinary
-C/C++, generated guide pages, and the FoMTScript bundle all use that same file and
+C/C++, generated guide pages, and the fomtscript bundle all use that same file and
 record it as a dependency. This selects encoding only: it does not select a
 different region, translate sources, or relocate data. Native builds need no
 additional argument.
@@ -94,7 +94,7 @@ The non-display fixed SRAM signature is
 kept with its owning `src/sram_proxy_1.c` save-verifier module.
 
 Each script in `data/scripts/` selects its text header with `#include`.
-FoMTScript resolves the quoted path relative to the including file, then searches
+fomtscript resolves the quoted path relative to the including file, then searches
 the `-I` directories in order. Make passes `text/<region>/script/` as a search
 directory and tracks the resolved headers as bundle dependencies. A script
 and its text header may have different names. Each header preserves the

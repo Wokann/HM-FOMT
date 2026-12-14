@@ -10,7 +10,8 @@ namespace fomtscript
 namespace
 {
 constexpr std::size_t metadata_size = 32;
-const std::string metadata_magic = "MARYTAB1";
+const std::string metadata_magic = "FOMTTAB1";
+constexpr std::uint32_t metadata_checksum_seed = 0x464F4D54; // FOMT
 [[noreturn]] void fail(const std::string &text)
 {
     throw std::runtime_error(text);
@@ -66,7 +67,7 @@ std::optional<std::array<std::uint32_t, 5>> metadata(const Bytes &rom,
     if (!std::equal(rom.begin() + at, rom.begin() + at + 8, metadata_magic.begin()))
         return std::nullopt;
     std::array<std::uint32_t, 5> words{};
-    std::uint32_t checksum = 0x4d415259;
+    std::uint32_t checksum = metadata_checksum_seed;
     for (std::size_t i = 0; i < words.size(); ++i)
     {
         words[i] = read_u32(rom, at + 8 + i * 4);
@@ -95,7 +96,7 @@ void write_metadata(Bytes &rom,
                                         std::uint32_t(slots),
                                         std::uint32_t(scripts.start),
                                         std::uint32_t(scripts.end) };
-    std::uint32_t checksum = 0x4d415259;
+    std::uint32_t checksum = metadata_checksum_seed;
     for (std::size_t i = 0; i < words.size(); ++i)
     {
         patch(rom, at + 8 + i * 4, words[i]);

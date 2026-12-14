@@ -42,10 +42,10 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   and sound-driver assembly lives in `src/`. Modules awaiting high-level
   recovery keep their assembly in the owning C/C++ files.
 - `text/<region>/` contains regional game text. Reference Guide pages live in
-  `reference_guide/` and FoMTScript script text tables live in `script/`.
+  `reference_guide/` and fomtscript script text tables live in `script/`.
   Scripts in `data/scripts/` select their text headers through `#include`.
   Make passes the regional search directory with `-I`. Native code includes
-  [topic headers](include/constants/) directly, and FoMTScript uses the
+  [topic headers](include/constants/) directly, and fomtscript uses the
   [aggregate header](include/fomt_constants.h).
 - `graphics/` groups indexed BMP tiles, palettes and screen maps by theme.
   Map graphics live in `graphics/maps/`, indexed packages in `graphics/archives/`,
@@ -54,7 +54,7 @@ For Linux/WSL, Windows/MSYS2, and macOS setup and build instructions, see
   build native resources beside their sources. Each scene's `data/maps/` directory
   holds its `layout.inc` and any static `terrain.inc` it owns. Seasonal layouts
   can reference the same terrain.
-- `tools/` contains the host tools. The bundled C++17 FoMTScript compiler and other
+- `tools/` contains the host tools. The bundled C++17 fomtscript compiler and other
   project tools are built automatically by the [host tool rules](make_tools.mk).
 - `build/<region>/` holds compiled objects and generated code. Each region's
   LDS file lists the object sections to link. When adding a source file with
@@ -76,7 +76,7 @@ independent comparison material.
 | [CODE_ROM_LAYOUT.md](CODE_ROM_LAYOUT.md) | Code layout notes |
 | [TEXT_ROM_LAYOUT.md](TEXT_ROM_LAYOUT.md) | Text layout notes |
 | [TEXT_SYMBOL_AUDIT.md](TEXT_SYMBOL_AUDIT.md) | Text, naming, and call-site audit records |
-| [FoMTScript](tools/fomtscript/README.md) | Script compilation, decompilation, and ROM import |
+| [fomtscript](tools/fomtscript/README.md) | Script compilation, decompilation, and ROM import |
 | [Text processing](tools/textproc/README.md) | Text encoding and preprocessing |
 | [scaninc](tools/scaninc/README.md) | Source and resource dependency scanning |
 

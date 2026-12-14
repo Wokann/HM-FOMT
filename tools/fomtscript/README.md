@@ -1,14 +1,13 @@
-# FoMTScript
+# fomtscript
 
-Vendored from Wokann/mary, branch `c++`, commit
-`a7fccf142b5c6d02cd83a612a1ceea591168cdfc`.
-FoMT builds FoMTScript from source. The host tool reads the game's three tables
-from [include/](../../include/) and tracks headers included by those tables.
-The optional [standalone tables](include/) belong to the original-game decompiler.
+fomtscript originated in [StanHash/mary](https://github.com/StanHash/mary) and was later extended and ported to C++17 in [Wokann/mary](https://github.com/Wokann/mary).
+Mary has officially been renamed to fomtscript, and the standalone repository is now called `Wokann/fomtscript`.
+
+> fomtscript is now part of the [fomt project](https://github.com/Wokann/fomt), where all further development and maintenance take place. The standalone repository is retained only as an archive.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-FoMTScript is a portable C++17 compiler, decompiler and ROM importer for the event
+fomtscript is a portable C++17 compiler, decompiler and ROM importer for the event
 scripts in Friends of Mineral Town (JP, US, EU, DE) and More Friends of Mineral
 Town (JP, US). It builds with a normal host C++ compiler and GNU Make. Rust,
 Cargo, parser generators and third-party libraries are not required.
@@ -34,8 +33,8 @@ The default build uses `src/main.cc`. Only `make check` builds
 
 ## Compile source
 
-FoMTScript C is the canonical editable source format. Its `.script.c` and `.h`
-suffixes enable C highlighting; the language is compiled by FoMTScript, not by a C
+fomtscript C is the canonical editable source format. Its `.script.c` and `.h`
+suffixes enable C highlighting; the language is compiled by fomtscript, not by a C
 compiler. The original DSL is also supported.
 
 ```sh
@@ -49,7 +48,7 @@ compiler. The original DSL is also supported.
 Without `--binary`, compile emits C arrays. Binary mode requires exactly one
 script. An omitted input filename reads stdin.
 
-FoMTScript C expands quoted `#include` directives in active branches. It searches the
+fomtscript C expands quoted `#include` directives in active branches. It searches the
 including file's directory first, then the directories passed with repeated
 `-I DIR` or `-IDIR` options. Macro definitions and removals carry across
 includes. Relative CLI paths, including `-I`, are resolved from the process
@@ -79,7 +78,7 @@ script(1) void Example(void)
   -I include --source-map example.tsv --source-map-version 2 -o example.riff
 ```
 
-`--source-map FILE` writes a line map alongside binary FoMTScript C output. The
+`--source-map FILE` writes a line map alongside binary fomtscript C output. The
 default v1 map uses lines in the main file. Version 2 adds a file table and
 physical locations for CODE, text declarations by STR slot and resolved
 includes. Paths in the file table are UTF-8 encoded as hexadecimal, and lines
@@ -103,11 +102,11 @@ strings that occupy different slots.
 negative literal directly. If a named constant already has the value -1,
 `NEG(-RUCKSACK_SLOT_NOT_FOUND)` pushes 1 and then negates it.
 
-FoMTScript C uses GNU C-style `goto *target;` or `goto *(expr);` for `JmpIndirect()`
+fomtscript C uses GNU C-style `goto *target;` or `goto *(expr);` for `JmpIndirect()`
 (`0x1F`). The target is a byte offset from the first instruction in `CODE`.
 The VM pops it from the stack. Legacy scripts use `jump indirect expr`.
 Keep computed offsets on instruction boundaries when editing the script.
-FoMTScript does not relocate them as labels.
+fomtscript does not relocate them as labels.
 
 ## Decompile: neutral IDs by default
 
@@ -140,7 +139,7 @@ meaning. The legacy DSL uses `ir` for the same instruction representation.
 
 ### Choosing tables for standalone work
 
-Pass each input by path. FoMTScript loads only the requested tables. Use FoMT
+Pass each input by path. fomtscript loads only the requested tables. Use FoMT
 tables for the boys' game and MFoMT tables for the girls' game. A function
 can have a different call ID in each game.
 
@@ -159,11 +158,11 @@ If you only have an ordered script header, use `--script-table` to set script
 names. It takes precedence over the script names in `--symbols`. Script slots
 and NULL entries must agree with the ROM.
 
-FoMTScript copies the active dependencies of the exported tables to `include/`,
+fomtscript copies the active dependencies of the exported tables to `include/`,
 preserving nested relative paths. The exported script header is self-contained.
 
 After exporting, keep `include/`, `script/` and any `text/` together. Rebuilding
-requires FoMTScript and the same character map. The original tables and ROM are no
+requires fomtscript and the same character map. The original tables and ROM are no
 longer inputs to `compile` or `bundle`.
 
 ### Export scripts and headers
@@ -182,7 +181,7 @@ other IDs numeric. Choose a library matching the target game's callable IDs.
 Text stays in each script by default. `--split-text` writes each nonempty
 text table to `text/*.h` and adds its `#include` to the script. It requires
 `-o` and a callable library. Raw `script_ir` retains its strings
-in the instruction stream. For a single output file, FoMTScript keeps the chosen
+in the instruction stream. For a single output file, fomtscript keeps the chosen
 filename and places `include/` and the optional `text/` beside it. Standard
 output uses `script(ID)` to record the script number.
 
@@ -202,7 +201,7 @@ relative paths or use bare filenames and compile with
 ```
 
 Select the tables that still match the input game. For MFoMT, supply the three
-`mfomt_*` files instead. Exporting a standalone RIFF as FoMTScript C requires a
+`mfomt_*` files instead. Exporting a standalone RIFF as fomtscript C requires a
 target such as `-D GAME_FOMT -D REGION_US` because it has no ROM header.
 
 Use `--script-id N` to export one ROM table entry, or `--offset 0xADDRESS` for a
@@ -230,7 +229,7 @@ are escaped for Make. Null pointer slots and each physical string declaration
 remain distinct. `-D BUGFIX` selects source repairs where supplied by a project.
 
 Use `--dep-target PATH` when a Make stamp or another target runs the bundle
-command. FoMTScript adds the target to `scripts.d` with the same active inputs,
+command. fomtscript adds the target to `scripts.d` with the same active inputs,
 including transitive headers.
 
 Run the bundle command above from the FoMT root.
@@ -240,7 +239,7 @@ The three headers under `include/` serve different purposes.
 
 - [fomt_constants.h](../../include/fomt_constants.h) includes the
   [topic headers](../../include/constants/) and describes argument and variable
-  types to FoMTScript. Native C and C++ files include the topic headers directly.
+  types to fomtscript. Native C and C++ files include the topic headers directly.
 - [fomt_callables.h](../../include/fomt_callables.h) supplies ordered
   VM call slots, return types and parameters.
 - [fomt_scripts.h](../../include/fomt_scripts.h) supplies the ordered
@@ -263,8 +262,11 @@ A directory imports the complete ordered source table. One source file requires
 `--script-id N`. By default, data must fit its existing aligned allocation.
 `--address ADDRESS` explicitly selects another script-data destination;
 `--relocate-pointer-table ADDRESS` moves the whole table and updates the known
-native references. Relocated tables carry `MARYTAB1` metadata so later exports
-can find the current count and location. The input ROM is never overwritten.
+native references. The importer writes a 32-byte `FOMTTAB1` record at the original
+table offset so later exports can find the relocated table and its slot count.
+The checksum starts at `0x464F4D54` (FOMT) and XORs the five 32-bit fields.
+For tables relocated with the old format, supply `--pointer-table` and
+`--pointer-count` explicitly. The input ROM is never overwritten.
 
 The importer checks bounds, overlap, null slots, table references and occupied
 destinations. `--force` authorizes reported overwrites, while `--dry-run` writes

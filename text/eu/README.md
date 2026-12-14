@@ -3,5 +3,5 @@
 This tree is the EU region's independent text source location.  Its initial
 contents are copied from the US source only to establish the normal regional
 compilation path.  Replace each object from `baserom_eu.gba` as its ROM block,
-pointer table, and call sites are matched.  FoMTScript reads the RIFF text
+pointer table, and call sites are matched.  fomtscript reads the RIFF text
 headers in `script/` through the includes in `data/scripts/*.script.c`.

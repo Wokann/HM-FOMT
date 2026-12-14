@@ -21,7 +21,7 @@
 用于发现差异，不能作为改写编译输出的规则。现有普通数据段格式转换仍需
 按这一标准继续审查；不因没有游戏名或原址常量就直接认定所有处理均已完备。
 
-这两项工具和 FoMTScript 共用本仓库的字符表，采用 `HEX=TEXT` 格式。
+这两项工具和 fomtscript 共用本仓库的字符表，采用 `HEX=TEXT` 格式。
 
 用宿主 C++ 编译器构建两项工具：
 
@@ -199,7 +199,7 @@ remaining zero bytes exactly as a normal C++ array initializer would:
     char const gText_NotAvailable[8] SECTION(".rodata.not_available") =
         "N/A ";
 
-Adjacent quoted C++ literals follow FoMTScript’s layout for displayed line
+Adjacent quoted C++ literals follow fomtscript’s layout for displayed line
 breaks. The generated output declares each symbol as a normal escaped C++
 string, encodes text with the selected map, and appends the FOMT 00 terminator.
 Object layout is therefore produced by `agbcp`, rather than by handwritten
@@ -219,6 +219,6 @@ Migration target:
    gText_* symbols instead of embedding text literals in their initializers.
    If source entries share an identical original pointer, point both fields at
    the same text symbol rather than emitting a duplicate string or alias.
-3. Do not use this tool for game scripts.  FoMTScript handles script
+3. Do not use this tool for game scripts.  fomtscript handles script
    decoding and encoding; this tool only supports non-script text consumed by
    normal C/C++ data structures.
