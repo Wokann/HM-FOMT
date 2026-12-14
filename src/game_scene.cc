@@ -1,5 +1,4 @@
 #include "obj_tile_collection.hh"
-#include "utility/algorithm.hh"
 #include "game_scene.hh"
 #include "status_screen_transitions_construction.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
@@ -1441,37 +1440,14 @@ static inline void RemoveDeadLivestock(GameSceneState * state, MaryLivestockLife
     }
 }
 
-template <size_t N>
-static inline void CopyControlText(char const * source, char (&storage)[N])
-{
-    memcpy(storage, source, N);
-}
-
 static inline void CopyMemorialControls(
     char (&line_break)[sizeof(gText_AnimalMemorial_LineBreak)],
     char (&pause)[sizeof(gText_AnimalMemorial_Continue)],
     char (&page_break)[sizeof(gText_AnimalMemorial_PageBreak)])
 {
-    CopyControlText(gText_AnimalMemorial_LineBreak, line_break);
-    CopyControlText(gText_AnimalMemorial_Continue, pause);
-    CopyControlText(gText_AnimalMemorial_PageBreak, page_break);
-}
-
-static inline FixedStr<899> & AppendMemorialFarmName(FixedStr<899> & output, char const * name)
-{
-    FixedStr<899> & message = output;
-    // The zero quotient keeps the length and copy operands separate in agbcp.
-    char const * name_for_length = name
-        + static_cast<u8>(reinterpret_cast<uptr>(name)) / 256u;
-    u32 used = strlen(message);
-    char * destination = &message[used];
-    u32 remaining = message.MAX_LENGTH - used;
-    if (remaining != 0) {
-        u32 length = Min<u32>(strlen(name_for_length), remaining);
-        memcpy(destination, name, length);
-        destination[length] = '\0';
-    }
-    return message;
+    memcpy(line_break, gText_AnimalMemorial_LineBreak, sizeof(line_break));
+    memcpy(pause, gText_AnimalMemorial_Continue, sizeof(pause));
+    memcpy(page_break, gText_AnimalMemorial_PageBreak, sizeof(page_break));
 }
 
 static inline void ShowMemorialText(
@@ -1506,7 +1482,10 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_FarmPrefix);
 #endif
-    AppendMemorialFarmName(prefix, state->save->farm.GetName())
+    // Bind the farm name before continuing the prefix to preserve the copy operands.
+    char const * const & farm_name = state->save->farm.GetName();
+    FixedStr<899> & text = prefix;
+    text.operator+=(farm_name)
 #if defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_FarmPrefix)
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -1569,7 +1548,10 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
         .operator+=(gText_AnimalMemorial_LineBreak)
         .operator+=(gText_AnimalMemorial_FarmPrefix);
 #endif
-    AppendMemorialFarmName(prefix, state->save->farm.GetName())
+    // Bind the farm name before continuing the prefix to preserve the copy operands.
+    char const * const & farm_name = state->save->farm.GetName();
+    FixedStr<899> & text = prefix;
+    text.operator+=(farm_name)
 #if defined(REGION_JP)
         .operator+=(gText_AnimalMemorial_FarmPrefix)
         .operator+=(gText_AnimalMemorial_LineBreak)
