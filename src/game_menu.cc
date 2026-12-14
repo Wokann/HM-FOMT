@@ -706,12 +706,6 @@ u32 GameSceneMenuSpriteData::GetHighlightedPage() const
     return highlighted_page;
 }
 
-static inline FixedStr<99> & AppendToolDescription(FixedStr<99> & output,
-    char const * const & description)
-{
-    return output += description;
-}
-
 char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     FixedStr<99> & output, Tool const & tool, u8 held)
 {
@@ -797,11 +791,16 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         char number[8];
 #if defined(REGION_JP)
         FormatFullWidthDecimal(func_0800E94C(core->save->farmer), number, 3);
-        ((AppendToolDescription(output, tool.GetDesc()) += gText_ToolStatus_RemainingSquaresPrefix) += number)
-            += gText_ToolStatus_RemainingSquaresSuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         FormatSignedDecimal(func_0800E94C(core->save->farmer), number, 3);
-        (AppendToolDescription(output, tool.GetDesc()) += number) += gText_ToolStatus_RemainingSquaresSuffix;
+#endif
+        char const * const & description = tool.GetDesc();
+        FixedStr<99> & text = (output += description);
+#if defined(REGION_JP)
+        ((text += gText_ToolStatus_RemainingSquaresPrefix) += number)
+            += gText_ToolStatus_RemainingSquaresSuffix;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        (text += number) += gText_ToolStatus_RemainingSquaresSuffix;
 #endif
         result = output;
     } else {

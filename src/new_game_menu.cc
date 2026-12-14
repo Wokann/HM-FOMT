@@ -49,47 +49,51 @@ static inline void AppendSaveSummaryCharacter(FixedStr<127> & text, char const &
     text.AppendByte(character);
 }
 
-static inline FixedStr<127> & AppendSaveSummaryText(FixedStr<127> & text, char const * const & source)
-{
-    return text += source;
-}
-
 void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
     NewGameMenuSaveSlotStatus & output, GameStateSaveImage const * snapshot)
 {
-    // Borrow the word-sized terminator to preserve agbcp's original byte store.
-    u32 const & terminator = 0;
-    output.text[0] = terminator;
+    output.text.Clear();
     GameCalendar const & calendar = snapshot->clock.calendar;
     char number[24];
 #if defined(REGION_JP)
     FormatFullWidthDecimal(calendar.GetYear(200), number, 0);
     output.text += number;
     output.text += gText_NewGameStatus_YearSuffix;
-    AppendSaveSummaryText(output.text, GetCalendarSeasonLabel(calendar.date.GetSeason()));
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    FormatSignedDecimal(calendar.GetYear(200), number, 0);
+    ((output.text += gText_NewGameStatus_YearSuffix) += number)
+        += gText_NewGameStatus_SeasonSeparator;
+#endif
+
+    char const * const & season = GetCalendarSeasonLabel(calendar.date.GetSeason());
+    output.text += season;
+#if defined(REGION_JP)
     output.text += gText_NewGameStatus_SeasonSeparator;
     FormatFullWidthDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += number;
     output.text += gText_NewGameStatus_DaySuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(calendar.GetYear(200), number, 0);
-    ((output.text += gText_NewGameStatus_YearSuffix) += number)
-        += gText_NewGameStatus_SeasonSeparator;
-    AppendSaveSummaryText(output.text, GetCalendarSeasonLabel(calendar.date.GetSeason()));
     FormatSignedDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += gText_NewGameStatus_DaySuffix;
     output.text += number;
 #endif
-    AppendSaveSummaryText(output.text += gText_NewGameStatus_OpenParen,
-        GetCalendarWeekdayLabel(calendar.GetWeekday().value))
-        += gText_NewGameStatus_CloseParen;
+
+    output.text += gText_NewGameStatus_OpenParen;
+    char const * const & weekday = GetCalendarWeekdayLabel(calendar.GetWeekday().value);
+    FixedStr<127> & date = output.text;
+    date += weekday;
+    date += gText_NewGameStatus_CloseParen;
+
     AppendSaveSummaryCharacter(output.text, '\r');
     AppendSaveSummaryCharacter(output.text, '\n');
-    AppendSaveSummaryText(output.text, snapshot->farm.GetName());
+    char const * const & farm = snapshot->farm.GetName();
+    output.text += farm;
     output.text += gText_NewGameStatus_FarmSuffix;
+
     AppendSaveSummaryCharacter(output.text, '\r');
     AppendSaveSummaryCharacter(output.text, '\n');
-    AppendSaveSummaryText(output.text, snapshot->farmer.GetName());
+    char const * const & farmer = snapshot->farmer.GetName();
+    output.text += farmer;
 }
 
 
