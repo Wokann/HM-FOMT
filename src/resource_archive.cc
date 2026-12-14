@@ -4,102 +4,98 @@
 
 IndexedResourceArchive::IndexedResourceArchive(u8 const * data)
 {
-    if (data != 0)
-    {
+    if (data != nullptr) {
+        // Each count occupies a word in the archive. The loader reads its low halfword.
         entry_descriptor_count = *(u16 const *)data;
-        data += 4;
+        data += sizeof(u32);
         entry_descriptors = (IndexedResourceArchiveEntry *)data;
-        data += entry_descriptor_count * 4;
+        data += entry_descriptor_count * sizeof(IndexedResourceArchiveEntry);
 
         group_descriptor_count = *(u16 const *)data;
-        data += 4;
+        data += sizeof(u32);
         group_descriptors = (IndexedResourceArchiveGroupDescriptor *)data;
-        data += group_descriptor_count * 16;
+        data += group_descriptor_count * sizeof(IndexedResourceArchiveGroupDescriptor);
 
         sprite_descriptor_count = *(u16 const *)data;
-        data += 4;
+        data += sizeof(u32);
         sprite_descriptors = (HardwareSpriteOamRecord *)data;
         data += sprite_descriptor_count * sizeof(HardwareSpriteOamRecord);
 
         tile_unit_count = *(u16 const *)data;
-        data += 4;
+        data += sizeof(u32);
         tile_units = (IndexedResourceTileUnit *)data;
-        data += tile_unit_count * 32;
+        data += tile_unit_count * sizeof(IndexedResourceTileUnit);
 
         palette_bank_count = *(u16 const *)data;
-        data += 4;
+        data += sizeof(u32);
         palette_banks = (IndexedResourcePaletteBank *)data;
-        data += palette_bank_count * 32;
+        data += palette_bank_count * sizeof(IndexedResourcePaletteBank);
 
         auxiliary_count = *(u16 const *)data;
-        data += 4;
+        data += sizeof(u32);
         auxiliary_records = (IndexedResourceAuxiliaryRecord *)data;
-        data += auxiliary_count * 8;
+        data += auxiliary_count * sizeof(IndexedResourceAuxiliaryRecord);
 
         entry_count = *(u16 const *)data;
-        entries = (IndexedResourceEntry *)(data + 4);
-    }
-    else
-    {
+        entries = (IndexedResourceEntry *)(data + sizeof(u32));
+    } else {
         entry_descriptor_count = 0;
-        entry_descriptors = 0;
+        entry_descriptors = nullptr;
         group_descriptor_count = 0;
-        group_descriptors = 0;
+        group_descriptors = nullptr;
         sprite_descriptor_count = 0;
-        sprite_descriptors = 0;
+        sprite_descriptors = nullptr;
         tile_unit_count = 0;
-        tile_units = 0;
+        tile_units = nullptr;
         palette_bank_count = 0;
-        palette_banks = 0;
+        palette_banks = nullptr;
         auxiliary_count = 0;
-        auxiliary_records = 0;
+        auxiliary_records = nullptr;
         entry_count = 0;
-        entries = 0;
+        entries = nullptr;
     }
 }
 
 IndexedResourceResult IndexedResourceArchive::Resolve(u32 index) const
 {
-    if (index < entry_descriptor_count)
-    {
-        IndexedResourceArchiveEntry const * descriptor = entry_descriptors + index;
-        u16 first_entry_index = descriptor->first_entry_index;
-        u16 entry_count = descriptor->entry_count;
-        u32 entry_address = first_entry_index << 2;
-
-        entry_address += (u32)entries;
-        return IndexedResourceResult((IndexedResourceEntry *)entry_address, entry_count);
+    if (index < entry_descriptor_count) {
+        IndexedResourceArchiveEntry const & descriptor = entry_descriptors[index];
+        return IndexedResourceResult(entries + descriptor.first_entry_index, descriptor.entry_count);
     }
 
-    return IndexedResourceResult(0, 0);
+    return IndexedResourceResult(nullptr, 0);
 }
 
 IndexedResourceGroupResult IndexedResourceArchive::GetGroupData(u32 index) const
 {
-    if (index < group_descriptor_count)
-    {
-        IndexedResourceArchiveGroupDescriptor const * descriptor = group_descriptors + index;
-        u16 sprite_first_index = descriptor->sprite_first_index;
-        u16 sprite_count = descriptor->sprite_count;
-        u32 tile_address = descriptor->tile_first_index << 5;
-        tile_address += (u32)tile_units;
-        u16 tile_unit_count = descriptor->tile_unit_count;
-        u32 palette_address = descriptor->palette_first_index << 5;
-        palette_address += (u32)palette_banks;
-        u16 palette_bank_count = descriptor->palette_bank_count;
-        u16 auxiliary_first_index = descriptor->auxiliary_first_index;
-        u16 auxiliary_count = descriptor->auxiliary_count;
-        u32 sprite_address = sprite_first_index * sizeof(HardwareSpriteOamRecord);
-        sprite_address += (u32)sprite_descriptors;
+    if (index < group_descriptor_count) {
+        IndexedResourceArchiveGroupDescriptor const & descriptor = group_descriptors[index];
+        u16 const sprite_first_index = descriptor.sprite_first_index;
+        u16 const sprite_count = descriptor.sprite_count;
+
+        // Compute byte offsets first to preserve the Thumb register order.
+        uptr const tile_address = descriptor.tile_first_index * sizeof(IndexedResourceTileUnit)
+            + (uptr)tile_units;
+        u16 const tile_unit_count = descriptor.tile_unit_count;
+
+        uptr const palette_address = descriptor.palette_first_index * sizeof(IndexedResourcePaletteBank)
+            + (uptr)palette_banks;
+        u16 const palette_bank_count = descriptor.palette_bank_count;
+
+        u16 const auxiliary_first_index = descriptor.auxiliary_first_index;
+        u16 const auxiliary_count = descriptor.auxiliary_count;
+
+        uptr const sprite_address = sprite_first_index * sizeof(HardwareSpriteOamRecord)
+            + (uptr)sprite_descriptors;
 
         return IndexedResourceGroupResult(
             (HardwareSpriteOamRecord *)sprite_address, sprite_count,
-            (IndexedResourceTileUnit *)tile_address, tile_unit_count << 5,
-            (IndexedResourcePaletteBank *)palette_address, palette_bank_count << 5,
+            (IndexedResourceTileUnit *)tile_address, tile_unit_count * sizeof(IndexedResourceTileUnit),
+            (IndexedResourcePaletteBank *)palette_address, palette_bank_count * sizeof(IndexedResourcePaletteBank),
             auxiliary_records + auxiliary_first_index, auxiliary_count);
     }
 
-    return IndexedResourceGroupResult(0, 0, 0, 0, 0, 0, 0, 0);
+    return IndexedResourceGroupResult();
 }
 
 u16 IndexedResourceArchive::GetGroupDescriptorCount() const
