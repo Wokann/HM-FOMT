@@ -757,7 +757,7 @@ SceneTransitionOwner TownMapUiScene::Run()
                 }
                 StartHardwareSong(AUDIO_SFX_INCORRECT_ANSWER);
             } else {
-                StartHardwareSong(AUDIO_SEQUENCE_202);
+                StartHardwareSong(AUDIO_SFX_PAGE_ADVANCE);
                 u8 show_alternate = core->show_alternate_text;
                 show_alternate ^= toggle;
                 core->show_alternate_text = show_alternate;

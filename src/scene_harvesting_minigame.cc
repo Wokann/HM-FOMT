@@ -239,7 +239,7 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
 
     core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->actor_shadow_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), ANIMATION_ID_2330);
+    ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), ANIMATION_SHADOW_SMALL_ANIMAL);
     IndexedResourceSpriteParameters * const actor_shadow_parameters = core->actor_shadow_parameters.Get();
     actor_shadow_parameters->tile_offset = core->tiles.actor_shadow.GetTileIndex();
     core->actor_shadow_parameters->palette_offset = 8;
@@ -591,11 +591,11 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
                 core->animation_dirty = 1;
                 frame = 1;
             }
-            core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
+            core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             break;
         case 3:
             if (!core->instruction_fatigue_animation)
-                core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
+                core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             if (frame == 30) {
                 core->animation_stage = 1;
                 core->animation_dirty = 1;
@@ -626,7 +626,7 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
             break;
         case 4:
             if (!core->instruction_success_animation)
-                core->music_player_2.StartIfChangedOrPaused(AUDIO_SEQUENCE_189);
+                core->music_player_2.StartIfChangedOrPaused(AUDIO_SFX_HARVEST_MINIGAME_ACTION);
             if (frame == 0) {
                 core->instruction_success_animation = 0;
                 core->animation_stage = 0;
@@ -1205,7 +1205,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
                 if (++result_frames == 60) {
                     core->show_result_banner = true;
                     if (!core->succeeded)
-                        core->music_player_2.Start(AUDIO_SEQUENCE_183);
+                        core->music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
                     else
                         core->music_player_2.Start(AUDIO_SFX_ITEM_OBTAINED);
                 }

@@ -385,7 +385,7 @@ static inline u32 GetDogBallCarriedAnimationIndex(u32 dog_animation, u32 directi
     case ANIMATION_FARM_DOG_WALK:
         base = 25;
         break;
-    case ANIMATION_ID_0832:
+    case ANIMATION_FARM_DOG_RUN:
         base = 29;
         break;
     case ANIMATION_ID_0836:
@@ -397,7 +397,7 @@ static inline u32 GetDogBallCarriedAnimationIndex(u32 dog_animation, u32 directi
     case ANIMATION_ID_0844:
         base = 41;
         break;
-    case ANIMATION_ID_0885:
+    case ANIMATION_FARM_DOG_JUMP:
         base = 45;
         break;
     }

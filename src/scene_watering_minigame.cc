@@ -2114,7 +2114,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                         increment_frames = 0;
                         ++shown[current_row];
                         if (current_row != 2)
-                            core->music_player_4.Start(AUDIO_SEQUENCE_191);
+                            core->music_player_4.Start(AUDIO_SFX_WATERING_SCORE_TICK);
                         else
                             core->music_player_4.Start(AUDIO_SFX_QUESTION_EMOTE);
                         DrawWateringResultsNumber(core, current_row, shown[current_row], text);
@@ -2139,7 +2139,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
                 if (++result_frames == 60) {
                     core->show_result_banner = true;
                     if (!core->succeeded)
-                        core->music_player_2.Start(AUDIO_SEQUENCE_183);
+                        core->music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
                     else
                         core->music_player_2.Start(AUDIO_SFX_ITEM_OBTAINED);
                 }

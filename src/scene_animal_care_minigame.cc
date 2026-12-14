@@ -246,7 +246,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
 
     IndexedResourceHandle * feed_graphic = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->feed_marker_handle = feed_graphic;
-    ResolveIndexedResourceHandle(feed_graphic, ANIMATION_ID_2330);
+    ResolveIndexedResourceHandle(feed_graphic, ANIMATION_SHADOW_SMALL_ANIMAL);
     core->feed_marker_group = core->feed_marker_handle->GetGroupData();
     QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->feed_marker_group.tiles.GetData(),
                          core->tiles.feed_marker.GetTileIndex(), 0,
@@ -978,7 +978,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 feed_states[2] = ANIMAL_CARE_FEED_HIDDEN;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_LEAVING;
                 chicken_graphics_dirty[2] = 1;
-                music_player_2.Start(AUDIO_SEQUENCE_166);
+                music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
             } else if (frame == 240) {
                 selection_index = 3;
                 animation_dirty = 1;
@@ -1026,7 +1026,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                             chicken_graphics_dirty[slot] = 1;
                             counters[slot] = 0;
                             feed_states[slot] = ANIMAL_CARE_FEED_HIDDEN;
-                            music_player_2.Start(AUDIO_SEQUENCE_166);
+                            music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
                         }
                         break;
                     case ANIMAL_CARE_CHICKEN_OUTSIDE:
@@ -1159,7 +1159,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_LEAVING;
                             chicken_graphics_dirty[slot] = 1;
                             feed_states[slot] = ANIMAL_CARE_FEED_HIDDEN;
-                            music_player_2.Start(AUDIO_SEQUENCE_166);
+                            music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
                         }
                         if (fed[slot]) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_IDLE;
@@ -1809,7 +1809,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                     if (++count_frame == 20) {
                         count_frame = 0;
                         ++displayed_scores[score_row];
-                        core->music_player_2.Start(AUDIO_SEQUENCE_166);
+                        core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
 #if defined(REGION_JP)
                         FormatFullWidthDecimal(displayed_scores[score_row], score_text, 0);
 #else
@@ -1870,7 +1870,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                 if (reaction_frame == 60) {
                     core->show_result_sprite = 1;
                     if (!core->succeeded)
-                        core->music_player_2.Start(AUDIO_SEQUENCE_183);
+                        core->music_player_2.Start(AUDIO_SFX_MINIGAME_FAILURE);
                     else
                         core->music_player_2.Start(AUDIO_SFX_ITEM_OBTAINED);
                 }
@@ -2033,7 +2033,7 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
                 core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_LEAVING;
                 core->feed_states[index] = ANIMAL_CARE_FEED_HIDDEN;
                 core->chicken_graphics_dirty[index] = 1;
-                core->music_player_2.Start(AUDIO_SEQUENCE_166);
+                core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
             }
             break;
         }

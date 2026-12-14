@@ -442,7 +442,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
         }
         if (output.page_has_text) {
             if ((sound_flags.enabled & UI_SOUND_TEXT) && sound)
-                sound->StartIfChangedOrPaused(AUDIO_SEQUENCE_201);
+                sound->StartIfChangedOrPaused(AUDIO_SFX_TEXT_CHARACTER);
             output.page_has_text = 0;
         }
         break;
@@ -509,7 +509,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 cursor.fields.y = cursor.fields.y + 160;
                 if (!update.flags.entry_advanced && update.flags.group_changed
                     && (sound_flags.enabled & UI_SOUND_WAIT) && sound)
-                    sound->Start(AUDIO_SEQUENCE_202);
+                    sound->Start(AUDIO_SFX_PAGE_ADVANCE);
             }
             cursor.fields.tile.palette_bank = palette.GetIndex();
             cursor.fields.tile.index = background_state.GetTileIndex();

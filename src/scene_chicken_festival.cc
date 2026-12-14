@@ -424,7 +424,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
     case 3:
         if (core->unk_B3B[0] == 1)
         {
-            core->music_player_2.Start(166);
+            core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
             ResolveIndexedResourceHandle(core->handles_91C[1].Get(), 2);
             core->slots[1].presentation.effect_active = 1;
         }
@@ -471,7 +471,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         core->slots[1].state = 2;
         core->slots[1].direction = 1;
         if (core->unk_B3B[0] == 1)
-            core->music_player_2.Start(166);
+            core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
         if (core->unk_B3B[0] <= 59)
         {
             core->round_sprite_frames[0] = 2;
@@ -1320,7 +1320,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
     DrawChickenFestivalParticipant(this, 0, participant_tile_index);
     DrawChickenFestivalParticipant(this, 1, participant_tile_index);
     LoadChickenFestivalArenaSprites(this, arena_tile_index);
-    music_player_3.StartOrContinue(AUDIO_SEQUENCE_180);
+    music_player_3.StartOrContinue(AUDIO_SFX_CHICKEN_FESTIVAL_ROUND);
 
     bool fading_out = false;
     while (phase == 3) {
@@ -1757,7 +1757,7 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
     if (static_cast<u8>(core->slots[index].unk_1C - 1) <= 58 && core->slots[index].state == 5) {
         if (++core->slots[index].unk_1C > 59) {
             core->slots[index].unk_1C = 0;
-            core->music_player_3.Start(181);
+            core->music_player_3.Start(AUDIO_SFX_VICTORY);
         }
         return;
     }

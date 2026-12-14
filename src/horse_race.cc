@@ -1,4 +1,5 @@
 #include "horse_race.hh"
+#include "constants/songs.h"
 
 extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
     { 0  , 250, 0, 250 },
@@ -432,7 +433,7 @@ SceneTransitionOwner HorseRaceCore::Run()
     InitializeHorseRaceBackground(this);
     UpdateHorseRaceBackground(this);
     LoadHorseRaceSpriteResources(this);
-    music_0.Start(33);
+    music_0.Start(AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME);
     {
         HardwareBlendObject & fade = *blend.object;
         i16 step = 0x889;
@@ -450,7 +451,7 @@ SceneTransitionOwner HorseRaceCore::Run()
         {
             pause_flags ^= 1;
             if (pause_flags & 1)
-                music_2.Start(184);
+                music_2.Start(AUDIO_SFX_ATTENTION_CHIME);
         }
         if (pause_flags & 1)
         {
@@ -516,7 +517,7 @@ SceneTransitionOwner HorseRaceCore::Run()
                 finish_count = 0;
                 for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(finishing_order)); ++index)
                     finishing_order[index] = index;
-                music_2.Start(185);
+                music_2.Start(AUDIO_SFX_HORSE_RACE_START);
                 ++phase;
             }
             break;
@@ -620,14 +621,14 @@ SceneTransitionOwner HorseRaceCore::Run()
                     if (medals > 99999)
                         medals = 99999;
                     payout_remaining = 0;
-                    music_2.Start(186);
+                    music_2.Start(AUDIO_SFX_HORSE_RACE_MEDAL_PAYOUT);
                 }
             }
             if (timer > 0)
                 --timer;
             else if (payout_remaining > 0)
             {
-                music_2.Start(186);
+                music_2.Start(AUDIO_SFX_HORSE_RACE_MEDAL_PAYOUT);
                 --payout_remaining;
                 ++medals;
                 if (medals > 99999)

@@ -882,7 +882,7 @@ EC void RefreshPopuriNpcAnimations(ANpcEntity & self)
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
                 if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_POPURI_WITH_NEWBORN;
-                    walk = ANIMATION_ID_0587;
+                    walk = ANIMATION_POPURI_WALK_WITH_NEWBORN;
                 }
             }
         }
@@ -1021,7 +1021,7 @@ EC void RefreshMaryNpcAnimations(ANpcEntity & self)
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
                 if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_MARY_WITH_NEWBORN;
-                    walk = ANIMATION_ID_2099;
+                    walk = ANIMATION_MARY_WALK_WITH_NEWBORN;
                 }
             }
         }
@@ -1136,7 +1136,7 @@ EC void RefreshKarenNpcAnimations(ANpcEntity & self)
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
                 if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_KAREN_WITH_NEWBORN;
-                    walk = ANIMATION_ID_1713;
+                    walk = ANIMATION_KAREN_WALK_WITH_NEWBORN;
                 }
             }
         }
@@ -1191,7 +1191,7 @@ EC void RefreshElliNpcAnimations(ANpcEntity & self)
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
                 if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_ELLI_WITH_NEWBORN;
-                    walk = ANIMATION_ID_2200;
+                    walk = ANIMATION_ELLI_WALK_WITH_NEWBORN;
                 }
             }
         }
@@ -1305,7 +1305,7 @@ EC void RefreshAnnNpcAnimations(ANpcEntity & self)
             if (child != nullptr && child->GetAgeDays() < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) {
                 if (IsChildScheduleOutsideFarmhouse(game, GetGameWorld(self)->GetClock()->calendar.time)) {
                     idle = ANIMATION_ANN_WITH_NEWBORN;
-                    walk = ANIMATION_ID_1998;
+                    walk = ANIMATION_ANN_WALK_WITH_NEWBORN;
                 }
             }
         }
@@ -1342,7 +1342,7 @@ EntityVisualController * KaiNpcActor::CreateVisualController()
 GotzNpcActor::GotzNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         &gGotzScheduleData.descriptor,
-        2515, 2519, EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses)
+        ANIMATION_GOTZ_IDLE, ANIMATION_GOTZ_WALK, EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses)
 {
 }
 
@@ -1355,8 +1355,8 @@ EC void RefreshGotzNpcAnimations(ANpcEntity & self)
     case MAP_CHICKEN_COOP:
     case MAP_FARMHOUSE:
     case MAP_BARN:
-        idle = ANIMATION_ID_2527;
-        walk = ANIMATION_ID_2531;
+        idle = ANIMATION_GOTZ_WORK_SITE_IDLE;
+        walk = ANIMATION_GOTZ_WORK_SITE_WALK;
         break;
     }
     SetNpcIdleAnimation(self, idle);
@@ -1497,7 +1497,7 @@ static inline void ApplyChildNpcAnimations(ChildNpcActor & actor, Child const * 
         idle = ANIMATION_CHILD_SLEEPING;
     } else if (!child->CanWalk()) {
         idle = ANIMATION_CHILD_PRE_WALKING_IDLE;
-        walking = ANIMATION_ID_0627;
+        walking = ANIMATION_CHILD_PRE_WALKING_MOVE;
     }
 
     SetNpcIdleAnimation(actor, idle);
@@ -1541,8 +1541,8 @@ void ChildNpcActor::Update(EntityUpdateContext const & context)
                 ChildIdleAnimationChoice choices[] = {
                     { 50, ANIMATION_CHILD_INFANT_SLEEPING },
                     { 20, ANIMATION_CHILD_NEWBORN },
-                    { 20, ANIMATION_ID_0004 },
-                    { 10, ANIMATION_ID_0000 },
+                    { 20, ANIMATION_CHILD_INFANT_IDLE_2 },
+                    { 10, ANIMATION_CHILD_INFANT_IDLE_1 },
                 };
                 u32 draw = rand() % 100;
                 for (u32 index = 0; index < ARRAY_COUNT(choices); ++index) {

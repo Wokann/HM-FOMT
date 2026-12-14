@@ -58,16 +58,16 @@ void ShelfSceneCore::DrawRucksackItems(u32 count)
     }
     case HELD_ITEM_KIND_DOG:
         if (save->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_YOUNG)
-            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
+            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_FARM_DOG_PUPPY_HELD, 1);
         else
-            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
+            left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_FARM_DOG_HELD, 1);
         break;
     case HELD_ITEM_KIND_CHICKEN: {
         u32 slot = GetHeldChickenSlot(held_item);
         Chicken * chicken = save->farm.coop.GetChicken(slot);
         if (chicken) {
             if (chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
-                left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
+                left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICK_HELD, 1);
             else
                 left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
         }

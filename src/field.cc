@@ -34,7 +34,7 @@ u32 FieldPlot::GetInitialObstacleDurability() const
     {
         switch (contents_type)
         {
-            case 0x1A:
+            case FIELD_PLOT_GOLDEN_LUMBER:
                 result = 6;
                 break;
 
@@ -232,17 +232,17 @@ u32 FieldPlot::HitWithHammer(int power)
             break_result = 3;
             break;
 
-        case 0x18:
+        case FIELD_PLOT_LUMBER:
             required_power = 0;
             break_result = 5;
             break;
 
-        case 0x19:
+        case FIELD_PLOT_DECAYED_LUMBER:
             required_power = 0;
             break_result = 6;
             break;
 
-        case 0x1A:
+        case FIELD_PLOT_GOLDEN_LUMBER:
             required_power = 3;
             break_result = 4;
             break;
@@ -511,11 +511,11 @@ void FieldPlot::PlaceArticle(Article const & article)
                 break;
 
             case ITEM_ARTICLE_LUMBER:
-                contents_type = 0x18;
+                contents_type = FIELD_PLOT_LUMBER;
                 break;
 
             case ITEM_ARTICLE_GOLDEN_LUMBER:
-                contents_type = 0x1A;
+                contents_type = FIELD_PLOT_GOLDEN_LUMBER;
                 break;
 
             case ITEM_ARTICLE_BRANCHES:
@@ -681,9 +681,9 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             case 0x15:
             case 0x16:
             case 0x17:
-            case 0x18:
-            case 0x19:
-            case 0x1A:
+            case FIELD_PLOT_LUMBER:
+            case FIELD_PLOT_DECAYED_LUMBER:
+            case FIELD_PLOT_GOLDEN_LUMBER:
             case 0x1B:
             case 0x1C:
             case 0x1D:
@@ -734,12 +734,12 @@ void FieldPlot::DayUpdate(int weather, GameDate const & date)
             if (r1 < weather_rule->seed_loss_weight)
                 contents_stage = 0;
         }
-        else if (GetContentsType() == 0x18)
+        else if (GetContentsType() == FIELD_PLOT_LUMBER)
         {
             u32 r1 = (rand() >> 3) & 0xFF;
 
             if (r1 < weather_rule->lumber_decay_weight)
-                SetContents(0x19, 8);
+                SetContents(FIELD_PLOT_DECAYED_LUMBER, FIELD_STAGE_OBJECT);
         }
     }
     else if (GetSoilState() == 0 || GetSoilState() == 3)
@@ -820,9 +820,9 @@ void FieldPlot::OnSeasonChange(Season season)
 
                     case 0x16:
                     case 0x17:
-                    case 0x18:
-                    case 0x19:
-                    case 0x1A:
+                    case FIELD_PLOT_LUMBER:
+                    case FIELD_PLOT_DECAYED_LUMBER:
+                    case FIELD_PLOT_GOLDEN_LUMBER:
                     case 0x1B:
                     case 0x1C:
                     case 0x1D:
@@ -891,9 +891,9 @@ void FieldPlot::OnSeasonChange(Season season)
                     case 0x15:
                     case 0x16:
                     case 0x17:
-                    case 0x18:
-                    case 0x19:
-                    case 0x1A:
+                    case FIELD_PLOT_LUMBER:
+                    case FIELD_PLOT_DECAYED_LUMBER:
+                    case FIELD_PLOT_GOLDEN_LUMBER:
                     case 0x1B:
                     case 0x1C:
                     case 0x1D:
@@ -953,9 +953,9 @@ void FieldPlot::OnSeasonChange(Season season)
                     case 0x15:
                     case 0x16:
                     case 0x17:
-                    case 0x18:
-                    case 0x19:
-                    case 0x1A:
+                    case FIELD_PLOT_LUMBER:
+                    case FIELD_PLOT_DECAYED_LUMBER:
+                    case FIELD_PLOT_GOLDEN_LUMBER:
                     case 0x1B:
                     case 0x1C:
                     case 0x1D:
@@ -1027,9 +1027,9 @@ void FieldPlot::OnSeasonChange(Season season)
 
                     case 0x16:
                     case 0x17:
-                    case 0x18:
-                    case 0x19:
-                    case 0x1A:
+                    case FIELD_PLOT_LUMBER:
+                    case FIELD_PLOT_DECAYED_LUMBER:
+                    case FIELD_PLOT_GOLDEN_LUMBER:
                     case 0x1B:
                     case 0x1C:
                     case 0x1D:

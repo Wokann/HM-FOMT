@@ -36,7 +36,7 @@ EntityAuxiliarySprites::EntityAuxiliarySprites(GameObjectBase * source)
     AssignAuxiliaryPalette(indices, 1, source->ClaimSpritePaletteResource(15));
     IndexedResourceArchive * archive = source->GetActorAnimationArchive();
     for (u32 index = 0; index < ARRAY_COUNT(entries); ++index) {
-        entries[index].group = ResolveIndexedResourceGroup(archive, index + ANIMATION_ID_2330);
+        entries[index].group = ResolveIndexedResourceGroup(archive, index + ANIMATION_SHADOW_SMALL_ANIMAL);
         entries[index].tiles.Reset(2);
         entries[index].tile_index = entries[index].tiles.GetTileIndex();
     }

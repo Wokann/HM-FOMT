@@ -231,7 +231,7 @@ static inline void UpdateAnimalActorVisual(AnimalActor & actor)
 }
 
 DogActor::DogActor(GameObject * world, Dog * saved, Location * ball_location)
-    : AnimalActor(world, saved->GetLocation(), ANIMATION_ID_0832),
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_FARM_DOG_RUN),
       dog(saved), ball_location(ball_location), jump_in_progress(false)
 {
     if (saved->state == Dog::STATE_RETURN_BALL) {
@@ -665,7 +665,7 @@ void DogActor::UpdateBehavior()
                     }
                     attack.retarget_frames = remaining;
                 } else {
-                    RequestSound(AUDIO_SEQUENCE_210);
+                    RequestSound(AUDIO_SFX_DOG_INTERACTION);
                     SetBehavior(11, facing);
                     attack.attack_animation_active = 1;
                     attack.retarget_frames = 36;
@@ -919,7 +919,7 @@ EntityVisualController * DogActor::CreateVisualController()
 }
 
 HorseActor::HorseActor(GameObject * world, Horse * saved)
-    : AnimalActor(world, saved->GetLocation(), ANIMATION_ID_1922), horse(saved), jump_in_progress(false)
+    : AnimalActor(world, saved->GetLocation(), ANIMATION_FARM_HORSE_RUN), horse(saved), jump_in_progress(false)
 {
     PlayerActor * player = static_cast<PlayerActor *>(world->GetEntity(ENTITY_PLAYER));
     rider_mounted = player != 0 && player->IsRidingHorse();
@@ -1544,7 +1544,7 @@ void ChickenActor::ReactToToolHit()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 2, false);
-    RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SEQUENCE_166 : AUDIO_SEQUENCE_165);
+    RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SFX_CHICKEN_SQUAWK : AUDIO_SFX_CHICK_CHIRP);
 }
 
 void ChickenActor::CureSickness()
@@ -1566,7 +1566,7 @@ void ChickenActor::ReactToDogAttack()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 2, false);
-    RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SEQUENCE_166 : AUDIO_SEQUENCE_165);
+    RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SFX_CHICKEN_SQUAWK : AUDIO_SFX_CHICK_CHIRP);
 }
 
 Box ChickenActor::GetBox() const
@@ -1927,7 +1927,7 @@ void CowActor::ReactToToolHit()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 0, false);
-    RequestSound(AUDIO_SEQUENCE_162);
+    RequestSound(AUDIO_SFX_COW_DISTRESS);
 }
 
 void CowActor::StartCowPregnancy()
@@ -1977,7 +1977,7 @@ void CowActor::ReactToDogAttack()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 0, false);
-    RequestSound(AUDIO_SEQUENCE_162);
+    RequestSound(AUDIO_SFX_COW_DISTRESS);
 }
 
 void CowActor::RespondToPush(u32 direction, u32 frames)
@@ -2349,7 +2349,7 @@ void SheepActor::ReactToToolHit()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 0, false);
-    RequestSound(AUDIO_SEQUENCE_164);
+    RequestSound(AUDIO_SFX_SHEEP_DISTRESS);
 }
 
 void SheepActor::StartSheepPregnancy()
@@ -2401,7 +2401,7 @@ void SheepActor::ReactToDogAttack()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 0, false);
-    RequestSound(AUDIO_SEQUENCE_164);
+    RequestSound(AUDIO_SFX_SHEEP_DISTRESS);
 }
 
 void SheepActor::RespondToPush(u32 direction, u32 frames)

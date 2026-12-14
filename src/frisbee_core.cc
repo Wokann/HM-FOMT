@@ -107,7 +107,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       emotion_bubble_archive(&gCharacterEmotionBubbleArchive),
       sprite_200(&actor_archive, 142), sprite_238(&actor_archive, 827),
       sprite_270(&interface_archive, 0), sprite_2A8(&direction_arrow_archive, 0),
-      sprite_2E0(&actor_archive, 2330), sprite_318(&common_archive, 201),
+      sprite_2E0(&actor_archive, ANIMATION_SHADOW_SMALL_ANIMAL), sprite_318(&common_archive, 201),
       sprite_350(&dust_puff_archive, 1), sprite_388(&dust_puff_archive, 2),
       sprite_3C0(&actor_archive, 1601), sprite_3F8(&emotion_bubble_archive, 2),
       sprite_430(&common_archive, 167),
@@ -1702,7 +1702,7 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
         }
     }
 
-    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_ID_2330);
+    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
     group = core->sprite_2E0.resource.GetGroupData();
     {
         IndexedResourcePaletteRange const & palettes = group.palettes;
@@ -1714,7 +1714,7 @@ extern "C" void InitializeFrisbeeInterfaceResources(FrisbeeCore * core)
             OBJ_VRAM_TILES[core->tiles_4A8.GetTileIndex()], tiles.GetByteCount());
     }
 
-    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_ID_2331);
+    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_DEFAULT);
     group = core->sprite_2E0.resource.GetGroupData();
     CopyHardwareDma3(group.tiles.data,
         OBJ_VRAM_TILES[core->tiles_4A8.GetTileIndex() + 2], group.tiles.GetByteCount());
@@ -1902,7 +1902,7 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
                 parameters.palette_offset = core->sprite_tiles[marker->kind].palette.GetIndex();
                 parameters.mosaic = 1;
                 DrawFrisbeeSpriteGroup(core, group, parameters);
-                ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_ID_2331);
+                ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_DEFAULT);
                 group = core->sprite_2E0.resource.GetGroupData();
                 parameters = core->sprite_2E0.parameters;
                 parameters.x = marker->position - core->course_scroll_x;
@@ -2066,7 +2066,7 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
 
     if (core->course_scroll_x <= 255)
     {
-        ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_ID_2331);
+        ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_DEFAULT);
         group = core->sprite_2E0.resource.GetGroupData();
         parameters = core->sprite_2E0.parameters;
         parameters.x = 64 - core->course_scroll_x;
@@ -2078,7 +2078,7 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
         DrawFrisbeeSpriteGroup(core, group, parameters);
     }
 
-    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_ID_2330);
+    ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
     group = core->sprite_2E0.resource.GetGroupData();
 
     parameters = core->sprite_2E0.parameters;
@@ -2091,7 +2091,7 @@ extern "C" void DrawFrisbeeRound(FrisbeeCore * core)
     DrawFrisbeeSpriteGroup(core, group, parameters);
     if (core->sprite_318.visible == 1)
     {
-        ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_ID_2330);
+        ResolveIndexedResourceHandle(&core->sprite_2E0.resource, ANIMATION_SHADOW_SMALL_ANIMAL);
         group = core->sprite_2E0.resource.GetGroupData();
         parameters = core->sprite_2E0.parameters;
         parameters.x = (core->disc_x >> 16) - core->course_scroll_x;

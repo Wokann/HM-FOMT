@@ -1643,13 +1643,13 @@ static inline void ShowObtainedBerry(PlayerActor & player, u32 resource_index)
 void PlayerActor::ObtainMysticBerry()
 {
     MarkFarmerMysticBerryObtained(*farmer);
-    ShowObtainedBerry(*this, ANIMATION_ID_0477);
+    ShowObtainedBerry(*this, ANIMATION_PLAYER_SHOW_MYSTIC_BERRY);
 }
 
 void PlayerActor::ObtainPowerBerry()
 {
     AddFarmerPowerBerry(*farmer);
-    ShowObtainedBerry(*this, ANIMATION_ID_0351);
+    ShowObtainedBerry(*this, ANIMATION_PLAYER_SHOW_POWER_BERRY);
 }
 
 void PlayerActor::BeginHoldingActorGraphic(u16 animation_id)
@@ -2030,17 +2030,17 @@ void PlayerActor::RefreshHeldItemGraphic()
                 case HELD_ITEM_KIND_DOG:
                     if (save_image->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_YOUNG)
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_0986);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_FARM_DOG_PUPPY_HELD);
                     else
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_0884);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_FARM_DOG_HELD);
                     break;
                 case HELD_ITEM_KIND_CHICKEN:
                 {
                     int slot = GetHeldChickenSlot(&held);
                     if (save_image->farm.coop.GetChicken(slot)->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                         controller->held_actor_sprite.SetResource(
-                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_1853);
+                            controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_CHICK_HELD);
                     else
                         controller->held_actor_sprite.SetResource(
                             controller->entity->GetGameObject()->GetActorAnimationArchive(),
@@ -3026,8 +3026,8 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
         stamina_delta = -8;
         break;
     case PLAYER_TOOL_ACTION_BELL:
-        player->tool_action_animation = ANIMATION_ID_0422;
-        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_158);
+        player->tool_action_animation = ANIMATION_PLAYER_RING_BELL;
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_BELL);
         stamina_delta = -4;
         break;
     case PLAYER_TOOL_ACTION_MEDICINE:
@@ -3749,7 +3749,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->action_state = 0x16;
                 player->whistle_targets = 1;
-                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_103);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
             } else {
                 player->action_state = 0;
             }
@@ -3759,7 +3759,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->action_state = 0x16;
                 player->whistle_targets = 2;
-                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_103);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
             } else {
                 player->action_state = 0;
             }
@@ -3795,7 +3795,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
     } else if (IsHeldItemEmpty(&player->farmer->held_item)) {
         player->action_state = 0x16;
         player->whistle_targets = 3;
-        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_103);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PLAYER_WHISTLE);
     } else {
         player->action_state = 0;
     }
@@ -4595,11 +4595,11 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
                 UpdatePlayerFootstepEffect(*static_cast<PlayerSpriteController *>(player->unk_10.Get()));
 
             if (GetCalendarEffectiveSeason(player->save_image->clock.calendar) != SEASON_WINTER)
-                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_208);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP);
             else
-                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_209);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP_SNOW);
         } else {
-            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_208);
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_FOOTSTEP);
         }
     }
 
@@ -4939,7 +4939,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     actor->PauseMovement(60);
                     if (first_interaction)
                         ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
-                    FindPlayerActionSoundSlot(world)->Start(AUDIO_SEQUENCE_210);
+                    FindPlayerActionSoundSlot(world)->Start(AUDIO_SFX_DOG_INTERACTION);
                 }
             }
             break;
@@ -4974,7 +4974,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                             ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
                         HardwareMusicPlayerSlot * sound = FindPlayerActionSoundSlot(world);
                         i32 sequence = animal->GetGrowthStage() == 1
-                            ? AUDIO_SFX_CHICKEN_CLUCK : AUDIO_SEQUENCE_165;
+                            ? AUDIO_SFX_CHICKEN_CLUCK : AUDIO_SFX_CHICK_CHIRP;
                         sound->Start(sequence);
                     }
                 }

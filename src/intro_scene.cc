@@ -18,6 +18,7 @@ u8 const * const gIntroSceneStartupBgTilemaps[4] = {
 
 EXTERN_C_END
 
+#include "constants/animations.h"
 #include "constants/songs.h"
 #include "gbaio.h"
 #include "compression.hh"
@@ -91,7 +92,7 @@ IntroSceneCore * ConstructIntroSceneCore(void * object)
     InitializeIntroSceneResourceState(&core->resources[4], actors, 0x924);
     InitializeIntroSceneResourceState(&core->resources[5], actors, 0x730);
     InitializeIntroSceneResourceState(&core->resources[6], actors, 0x730);
-    InitializeIntroSceneResourceState(&core->resources[7], actors, 0x91A);
+    InitializeIntroSceneResourceState(&core->resources[7], actors, ANIMATION_SHADOW_SMALL_ANIMAL);
     InitializeIntroSceneResourceState(&core->resources[8], intro, 0);
 #if defined(REGION_JP)
     InitializeIntroSceneResourceState(&core->resources[9], intro, 1);
@@ -305,7 +306,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             if (core->startup_hold_frames <= 0)
             {
                 ResolveIndexedResourceHandle(&core->resources[0].handle, 0x1FD);
-                core->music_players[1].Start(AUDIO_SEQUENCE_103);
+                core->music_players[1].Start(AUDIO_SFX_PLAYER_WHISTLE);
                 core->startup_phase = 6;
             }
             break;
@@ -740,7 +741,7 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     core->resources[6].x = 200 * 65536;
     core->resources[6].y = 32 * 65536;
 
-    ResolveIndexedResourceHandle(&core->resources[7].handle, 0x91A);
+    ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_SMALL_ANIMAL);
     group = core->resources[7].handle.GetGroupData();
     CopyHardwareDma3(group.palettes.GetData(),
         OBJ_PLTT_BANKS[GetIntroScenePaletteIndex(core->pool_handle_6CE8)],
@@ -748,12 +749,12 @@ void InitializeIntroSceneSequenceResources(IntroSceneCore * core)
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CD0)],
         group.tiles.GetByteCount());
-    ResolveIndexedResourceHandle(&core->resources[7].handle, 0x91B);
+    ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_DEFAULT);
     group = core->resources[7].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CD8)],
         group.tiles.GetByteCount());
-    ResolveIndexedResourceHandle(&core->resources[7].handle, 0x91C);
+    ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_LIVESTOCK);
     group = core->resources[7].handle.GetGroupData();
     CopyHardwareDma3(group.tiles.GetData(),
         OBJ_VRAM_TILES[GetIntroSceneTileIndex(core->state_handle_6CE0)],
@@ -1032,15 +1033,15 @@ void SubmitIntroSceneSprite(IntroSceneCore * core, int x, int y, int type)
     switch (type)
     {
     case 0:
-        ResolveIndexedResourceHandle(&core->resources[7].handle, 0x91A);
+        ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_SMALL_ANIMAL);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CD0);
         break;
     case 1:
-        ResolveIndexedResourceHandle(&core->resources[7].handle, 0x91B);
+        ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_DEFAULT);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CD8);
         break;
     case 2:
-        ResolveIndexedResourceHandle(&core->resources[7].handle, 0x91C);
+        ResolveIndexedResourceHandle(&core->resources[7].handle, ANIMATION_SHADOW_LIVESTOCK);
         parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6CE0);
         break;
     }

@@ -403,7 +403,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
             } else {
                 UpdateWorldTimeOfDayPalettes(*this, hour, minute, 0);
                 if (hour == 20 && minute == 0) {
-                    scene->PlaySoundSequence(0, AUDIO_SEQUENCE_158);
+                    scene->PlaySoundSequence(0, AUDIO_SFX_BELL);
                     UpdateWorldBackgroundAudio(*this);
                 } else if (hour == 0 && minute == 0) {
                     player->ChangeStaminaAndFatigue(0, 3);
@@ -1295,13 +1295,6 @@ extern "C" PlayerActor * CreateWorldPlayerEntity(GameObject *, GameStateSaveImag
 
 void GameSceneWorld::vfunc_38(u32 entity_id)
 {
-    // The native object factory also handles slots 76-93 outside EntityId.
-    enum {
-        FirstEggSlot = 76, LastEggSlot = 83, AmbientSlot = 84,
-        FirstSouthTownSlot = 85, LastSouthTownSlot = 87, SecondSouthTownSlot = 88,
-        LastSecondSouthTownSlot = 90, YodelRanchVisitorSlot = 91, InnVisitorSlot = 92,
-        EventEffectSlot = 93
-    };
     AEntity ** const slots = data.entities;
     AEntity ** const slot = slots + entity_id;
     if (AEntity * old_entity = *slot) {
@@ -1382,16 +1375,16 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
                 entity = new SheepActor(this, sheep);
         }
             break;
-        case FirstEggSlot:
-        case 77:
-        case 78:
-        case 79:
-        case 80:
-        case 81:
-        case 82:
-        case LastEggSlot:
+        case ENTITY_COOP_EGG_SLOT_1:
+        case ENTITY_COOP_EGG_SLOT_2:
+        case ENTITY_COOP_EGG_SLOT_3:
+        case ENTITY_COOP_EGG_SLOT_4:
+        case ENTITY_COOP_EGG_SLOT_5:
+        case ENTITY_COOP_EGG_SLOT_6:
+        case ENTITY_COOP_EGG_SLOT_7:
+        case ENTITY_COOP_EGG_SLOT_8:
         {
-            u32 const index = entity_id - FirstEggSlot;
+            u32 const index = entity_id - ENTITY_COOP_EGG_SLOT_1;
             if (index < save->farm.coop.GetCapacity())
                 if (Coop::Egg const * egg = save->farm.coop.GetEgg(index))
                     entity = new CoopEggEntity(this, egg->location);
@@ -1551,7 +1544,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
             if (Child * child = save->npcs.GetChild())
                 entity = new ChildNpcActor(this, child, save);
             break;
-        case AmbientSlot:
+        case ENTITY_AMBIENT:
             entity = CreateWorldAmbientEntity(this, &save->ambient_records);
             break;
         case ENTITY_WILD_DOG:
@@ -1567,29 +1560,29 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
             entity = new ScriptVisualEffectActor(this, records + index);
         }
             break;
-        case FirstSouthTownSlot:
-        case 86:
-        case LastSouthTownSlot:
+        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_1:
+        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_2:
+        case ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_3:
         {
-            u32 const index = entity_id - FirstSouthTownSlot;
+            u32 const index = entity_id - ENTITY_SOUTH_TOWN_ROAMER_1_SLOT_1;
             entity = CreateSouthTownRoamingNpc1(this, save->npcs.GetSouthTownNpcLocation1(index), index);
         }
             break;
-        case SecondSouthTownSlot:
-        case 89:
-        case LastSecondSouthTownSlot:
+        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_1:
+        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_2:
+        case ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_3:
         {
-            u32 const index = entity_id - SecondSouthTownSlot;
+            u32 const index = entity_id - ENTITY_SOUTH_TOWN_ROAMER_2_SLOT_1;
             entity = CreateSouthTownRoamingNpc2(this, save->npcs.GetSouthTownNpcLocation2(index), index);
         }
             break;
-        case YodelRanchVisitorSlot:
+        case ENTITY_YODEL_RANCH_HOUSE_VISITOR:
             entity = CreateYodelRanchHouseRoamingNpc(this, save->npcs.GetYodelRanchHouseNpcLocation());
             break;
-        case InnVisitorSlot:
+        case ENTITY_INN_SECOND_FLOOR_VISITOR:
             entity = CreateInnSecondFloorRoamingNpc(this, save->npcs.GetInnSecondFloorNpcLocation());
             break;
-        case EventEffectSlot:
+        case ENTITY_EVENT_EFFECT_HOST:
             entity = new EntityEventEffectHost(this, &save->event_state);
             break;
     }
@@ -2218,7 +2211,7 @@ void GameSceneWorld::SpawnPendingFarmMoles()
             entry.status.state = 1;
             entry.status.phase = 0;
             entry.sprite = new GameSceneIndexedSprite(GetActorAnimationArchive(),
-                ANIMATION_ID_2159, this, 3, 26, false);
+                ANIMATION_FARM_MOLE_EMERGE, this, 3, 26, false);
             created = true;
         }
     }
@@ -2281,9 +2274,9 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
             if (entry.State() == 1 && tile_x == entry.tile.x && tile_y == entry.tile.y) {
                 u8 const phase = entry.status.phase;
                 if (phase != 2) {
-                    world.scene->PlaySoundSequence(0, 192);
+                    world.scene->PlaySoundSequence(0, AUDIO_SFX_QUESTION_EMOTE);
                     entry.status.phase = 2;
-                    entry.sprite->SetAnimation(ANIMATION_ID_2163);
+                    entry.sprite->SetAnimation(ANIMATION_FARM_MOLE_HIT);
                     func_0800EEF8(world.save->farmer);
                 }
                 handled = true;

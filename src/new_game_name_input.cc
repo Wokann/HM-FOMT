@@ -663,14 +663,14 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
                 else
                     core->keyboard_page++;
                 core->keyboard_redraw_pending = 1;
-                core->music_player_2.Start(AUDIO_SEQUENCE_202);
+                core->music_player_2.Start(AUDIO_SFX_PAGE_ADVANCE);
             } else if (static_cast<u8>(core->sprites[0].column - 5) <= 4) {
                 if (core->keyboard_page == 0)
                     core->keyboard_page = NEW_GAME_NAME_ENTRY_PAGE_COUNT - 1;
                 else
                     core->keyboard_page--;
                 core->keyboard_redraw_pending = 1;
-                core->music_player_2.Start(AUDIO_SEQUENCE_202);
+                core->music_player_2.Start(AUDIO_SFX_PAGE_ADVANCE);
             } else {
                 if (NormalizeNameInput(core)) {
                     core->confirmation_active = 1;
@@ -713,7 +713,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
         else
             core->keyboard_page++;
         core->keyboard_redraw_pending = 1;
-        core->music_player_2.Start(AUDIO_SEQUENCE_202);
+        core->music_player_2.Start(AUDIO_SFX_PAGE_ADVANCE);
 #endif
     } else if (reinterpret_cast<u8 const *>(&input)[0] & START_BUTTON) {
         if (static_cast<i8>(core->sprites[0].row) == NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE
