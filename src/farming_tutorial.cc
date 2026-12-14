@@ -7,13 +7,6 @@
 #include "farming_tutorial_player.hh"
 #include "hardware_dma_queue_storage.hh"
 
-// Bind the pool before taking each slot address, as required by the Thumb append path.
-static inline void AddTutorialPlayer(GameSceneSongPlayerPool & pool, HardwareMusicPlayerSlot & slot)
-{
-    HardwareMusicPlayerSlot * player = &slot;
-    pool.PushBack(player);
-}
-
 static inline u32 IsTutorialFading(HardwareBlendController * blend)
 {
     return blend->GetStep() != 0;
@@ -53,10 +46,10 @@ SceneTransitionOwner FarmingTutorialScene::Run()
             *&display->registers.blend_control = BLDCNT_TGT1_ALL;
         }
 
-        AddTutorialPlayer(song_players, music_player_1);
-        AddTutorialPlayer(song_players, music_player_2);
-        AddTutorialPlayer(song_players, music_player_3);
-        AddTutorialPlayer(song_players, music_player_4);
+        song_players.Add<false>(music_player_1);
+        song_players.Add<false>(music_player_2);
+        song_players.Add<false>(music_player_3);
+        song_players.Add<false>(music_player_4);
 
         AScriptEngine::Load(gMaryScriptTable[gFarmingTutorialScriptIds[kind]]);
         script_state = 0;

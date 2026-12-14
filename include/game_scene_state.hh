@@ -142,8 +142,10 @@ struct GameSceneSongPlayerPool {
     }
 
     template<bool SeparateCursor>
-    void Append(HardwareMusicPlayerSlot * const & player)
+    void Add(HardwareMusicPlayerSlot & slot)
     {
+        // Bind the slot address by reference for the inlined growth path.
+        HardwareMusicPlayerSlot * const & player = &slot;
         if (end != allocation.end) {
             new (end) HardwareMusicPlayerSlot *(player);
             ++end;
@@ -152,22 +154,32 @@ struct GameSceneSongPlayerPool {
         }
     }
 
-    void PushBack(HardwareMusicPlayerSlot * const & player)
+    HardwareMusicPlayerSlot * FindAvailable() const
     {
-        Append<false>(player);
+        HardwareMusicPlayerSlot ** current = begin;
+        HardwareMusicPlayerSlot ** last = end;
+        for (; current != last; ++current) {
+            if (!(*current)->IsUnpaused())
+                return *current;
+        }
+        // Scenes register players before playback. Reuse the last slot when all are busy.
+        return *(last - 1);
     }
 };
 
-static inline HardwareMusicPlayerSlot * FindActorSoundPlayer(GameSceneSongPlayerPool const & pool)
+static inline void StartSceneSong(HardwareMusicPlayerSlot * player, i32 mode, u16 song_id)
 {
-    HardwareMusicPlayerSlot ** current = pool.begin;
-    HardwareMusicPlayerSlot ** end = pool.end;
-    for (; current != end; ++current) {
-        if (!(*current)->IsUnpaused())
-            return *current;
+    switch (mode) {
+    case AUDIO_START:
+        player->Start(song_id);
+        break;
+    case AUDIO_START_WEAK:
+        player->StartIfChangedOrPaused(song_id);
+        break;
+    case AUDIO_START_OR_CONTINUE:
+        player->StartOrContinue(song_id);
+        break;
     }
-    // Native callers provide a nonempty pool; saturation reuses its last slot.
-    return *(end - 1);
 }
 
 #include "game_scene.hh"

@@ -21,6 +21,7 @@
 #include "entity_ui.hh"
 #include <string.h>
 #include "game_scene.hh"
+#include "game_scene_state.hh"
 #include "game_scene_actions.hh"
 #include "game_scene_script_queue.hh"
 #include "farmer.hh"
@@ -926,7 +927,7 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
         if ((slide_direction == direction || slide_distance > MaxSlideBeforeJump) &&
             map_id == MAP_FARM && player->movement_mode == 2 &&
             (CanPlayerLeapFromFarmField(player, *map, direction, bounds) << 24)) {
-            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
                 AUDIO_SFX_ENTER_HOT_SPRING);
             i32 jump_distance = 0;
             i32 landing = 0;
@@ -991,7 +992,7 @@ void PlayerActor::CycleRucksackWhileHolding(bool front)
     if (cycles != 0) {
         action_state = 0x13;
         HideHeldGraphic();
-        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
     }
 }
 
@@ -1005,7 +1006,7 @@ void PlayerActor::CycleRucksackWhileEmptyHanded(bool front)
     if (cycles != 0) {
         RefreshHeldItemGraphic();
         action_state = 0x14;
-        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
     }
 }
 
@@ -1019,7 +1020,7 @@ void PlayerActor::StoreHeldItemInRucksack()
             ::ClearHeldItem(&farmer->held_item);
             action_state = 0x12;
             HideHeldGraphic();
-            FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
+            GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
         } else {
             action_state = 4;
         }
@@ -1049,7 +1050,7 @@ bool PlayerActor::IsSelectedToolCursed() const
 void PlayerActor::CycleSelectedTool(bool front)
 {
     if (IsSelectedToolCursed()) {
-        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_INCORRECT_ANSWER);
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_INCORRECT_ANSWER);
         action_state = 0;
     } else {
         u32 cycles;
@@ -1061,7 +1062,7 @@ void PlayerActor::CycleSelectedTool(bool front)
             action_state = 0x15;
             action_timer = 20;
             ShowSelectedToolGraphic();
-            FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
+            GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
         }
     }
 }
@@ -1128,7 +1129,7 @@ extern "C" void GivePlayerMineItem(PlayerActor * player, u32 item_code)
         break;
     case MINE_ITEM_TELEPORT_STONE:
         GivePlayerTool(player, Tool(ITEM_TOOL_TELEPORT_STONE));
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_ITEM_OBTAINED);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ITEM_OBTAINED);
         break;
     case MINE_ITEM_MONEY:
         GivePlayerMoney(player, rand() % 16 + 5);
@@ -1227,7 +1228,7 @@ void PlayerActor::PickUpDog()
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpChicken(u8 slot)
@@ -1249,7 +1250,7 @@ void PlayerActor::PickUpChicken(u8 slot)
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpBasket()
@@ -1271,7 +1272,7 @@ void PlayerActor::PickUpBasket()
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpActorGraphic(u16 graphic_index)
@@ -1293,7 +1294,7 @@ void PlayerActor::PickUpActorGraphic(u16 graphic_index)
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
@@ -1329,7 +1330,7 @@ void PlayerActor::PickUpRucksackItem(RucksackItem const & item, bool wrapped)
         held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
         break;
     }
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
 }
 
 Product PlayerActor::GetHeldProduct() const
@@ -1624,7 +1625,7 @@ static inline void ShowObtainedBerry(PlayerActor & player, u32 resource_index)
     player.action_state = 47;
     player.action_timer = 120;
     player.SetAnim(static_cast<u16>(SelectPlayerActionAnimation(player)));
-    FindActorSoundPlayer(GetGameWorld(player)->GetSongPlayerPool())->Start(AUDIO_SFX_ITEM_OBTAINED);
+    GetGameWorld(player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ITEM_OBTAINED);
     player.action_active = 1;
 }
 
@@ -1686,7 +1687,7 @@ extern "C" bool GivePlayerTool(PlayerActor * player, Tool const & tool)
     player->action_state = 52;
     player->action_timer = 120;
     player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
-    FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
+    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
     player->action_active = 1;
     return true;
 }
@@ -1705,7 +1706,7 @@ extern "C" void GivePlayerMoney(PlayerActor * player, u32 amount)
     }
     player->action_state = 49;
     player->SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*player)));
-    FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
     player->action_active = 1;
 }
 
@@ -1733,7 +1734,7 @@ bool PlayerActor::TryShipHeldItem()
         action_state = 46;
         action_active = 1;
         SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
-        sound = FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool());
+        sound = GetGameWorld(*this)->GetSongPlayerPool().FindAvailable();
         sequence = AUDIO_SFX_SHIPMENT_DEPOSIT;
     } else {
         Product product = GetHeldProduct();
@@ -1743,7 +1744,7 @@ bool PlayerActor::TryShipHeldItem()
         action_active = 1;
         action_state = 14;
         SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
-        sound = FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool());
+        sound = GetGameWorld(*this)->GetSongPlayerPool().FindAvailable();
         sequence = AUDIO_SFX_THROW_ITEM;
     }
     sound->Start(sequence);
@@ -1774,7 +1775,7 @@ void PlayerActor::ThrowHeldItem()
         break;
     }
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
 }
 
 void PlayerActor::UseHeldItem()
@@ -1809,7 +1810,7 @@ void PlayerActor::UseHeldItem()
     // Keep the native register allocation across the inlined animation selector.
     asm volatile("" : : : "r5");
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
 }
 
 void PlayerActor::ClearHeldItem()
@@ -1862,7 +1863,7 @@ void PlayerActor::RestoreAfterScriptedAnimation()
     unk_A4 = 1;
     RefreshHeldItemGraphic();
     if (!IsHeldItemEmpty(&farmer->held_item)) {
-        FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_PICK_UP_ITEM);
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_PICK_UP_ITEM);
         action_state = 17;
         switch (facing) {
         case FACING_LEFT:
@@ -2953,7 +2954,7 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
     case PLAYER_TOOL_ACTION_HAMMER:
         player->tool_action_animation =
             gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].animation;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
             gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].sound);
         if (!player->IsSelectedToolCursed())
             stamina_delta =
@@ -2967,7 +2968,7 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
     case PLAYER_TOOL_ACTION_WATERING_CAN:
         player->tool_action_animation =
             gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].animation;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
             gPlayerToolActionParameters[player->tool_action_kind][player->tool_charge_level].sound);
         if (!player->IsSelectedToolCursed())
             stamina_delta =
@@ -2980,47 +2981,47 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
 
     case PLAYER_TOOL_ACTION_COW_POTION:
         player->tool_action_animation = ANIMATION_PLAYER_USE_COW_MIRACLE_POTION;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_HEAL_OR_PURIFY);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_HEAL_OR_PURIFY);
         SelectAndPauseToolTarget(*player, gCowMiraclePotionPredicate);
         stamina_delta = -4;
         break;
     case PLAYER_TOOL_ACTION_SHEEP_POTION:
         player->tool_action_animation = ANIMATION_PLAYER_USE_SHEEP_MIRACLE_POTION;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_HEAL_OR_PURIFY);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_HEAL_OR_PURIFY);
         SelectAndPauseToolTarget(*player, gSheepMiraclePotionPredicate);
         stamina_delta = -4;
         break;
     case PLAYER_TOOL_ACTION_SEEDS:
         player->tool_action_animation = ANIMATION_PLAYER_SOW_SEEDS;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_SOW_SEEDS);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SOW_SEEDS);
         stamina_delta = -2;
         break;
     case PLAYER_TOOL_ACTION_BRUSH:
         player->tool_action_animation = ANIMATION_PLAYER_BRUSH_LIVESTOCK;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_BRUSH_LIVESTOCK);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_BRUSH_LIVESTOCK);
         SelectAndPauseToolTarget(*player, gAnimalBrushPredicate);
         stamina_delta = -2;
         break;
     case PLAYER_TOOL_ACTION_MILKER:
         player->tool_action_animation = ANIMATION_PLAYER_USE_MILKER;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_MILK_COW);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_MILK_COW);
         SelectAndPauseToolTarget(*player, gAnimalMilkPredicate);
         stamina_delta = -4;
         break;
     case PLAYER_TOOL_ACTION_CLIPPERS:
         player->tool_action_animation = ANIMATION_PLAYER_USE_CLIPPERS;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_SHEAR_SHEEP);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHEAR_SHEEP);
         SelectAndPauseToolTarget(*player, gAnimalShearPredicate);
         stamina_delta = -8;
         break;
     case PLAYER_TOOL_ACTION_BELL:
         player->tool_action_animation = ANIMATION_ID_0422;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_158);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_158);
         stamina_delta = -4;
         break;
     case PLAYER_TOOL_ACTION_MEDICINE:
         player->tool_action_animation = ANIMATION_PLAYER_USE_ANIMAL_MEDICINE;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_HEAL_OR_PURIFY);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_HEAL_OR_PURIFY);
         SelectAndPauseToolTarget(*player, gAnimalMedicinePredicate);
         stamina_delta = -4;
         break;
@@ -3034,7 +3035,7 @@ void PlayerActor::BeginToolUse()
     action_state = 0x0A;
     action_timer = 20;
     ShowSelectedToolGraphic();
-    FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_STAR_SPARKLE);
+    GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_STAR_SPARKLE);
     Farmer & owner = *farmer;
     Tool tool = owner.GetUpgradedTool(owner.held_tool.GetTool());
     if (tool.GetId() == ITEM_TOOL_TELEPORT_STONE)
@@ -3051,7 +3052,7 @@ void PlayerActor::AdvanceToolCharge()
             tool_charge_frames = 0;
             ++tool_charge_level;
             if (tool_charge_level == 5)
-                FindActorSoundPlayer(GetGameWorld(*this)->GetSongPlayerPool())->Start(AUDIO_SFX_ATTENTION_CHIME);
+                GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ATTENTION_CHIME);
         }
     }
 }
@@ -3139,7 +3140,7 @@ void PlayerActor::InitializeToolCharge()
             action_state = 0x1B;
             tool_action_kind = PLAYER_TOOL_ACTION_NONE;
             ChangeStaminaAndFatigue(-2, GetToolFatiguePenalty());
-            FindActorSoundPlayer(world->GetSongPlayerPool())->Start(AUDIO_SFX_WATER_SPLASH);
+            world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_WATER_SPLASH);
             return;
         }
         if (func_0800E94C(*farmer) != 0) {
@@ -3692,11 +3693,11 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
                             player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                             if (!food.IsDrink()) {
                                 player->action_state = 15;
-                                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())
+                                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()
                                     ->Start(AUDIO_SFX_EAT);
                             } else {
                                 player->action_state = 16;
-                                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())
+                                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()
                                     ->Start(AUDIO_SFX_DRINK);
                             }
                             player->HideHeldGraphic();
@@ -3737,7 +3738,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->action_state = 0x16;
                 player->whistle_targets = 1;
-                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_103);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_103);
             } else {
                 player->action_state = 0;
             }
@@ -3747,7 +3748,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->action_state = 0x16;
                 player->whistle_targets = 2;
-                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_103);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_103);
             } else {
                 player->action_state = 0;
             }
@@ -3767,10 +3768,10 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
                 player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                 if (!food.IsDrink()) {
                     player->action_state = 0x0F;
-                    FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_EAT);
+                    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_EAT);
                 } else {
                     player->action_state = 0x10;
-                    FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_DRINK);
+                    GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_DRINK);
                 }
                 player->HideHeldGraphic();
                 ClearHeldItem(&player->farmer->held_item);
@@ -3783,7 +3784,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
     } else if (IsHeldItemEmpty(&player->farmer->held_item)) {
         player->action_state = 0x16;
         player->whistle_targets = 3;
-        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_103);
+        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_103);
     } else {
         player->action_state = 0;
     }
@@ -3863,10 +3864,10 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
                     player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                     if (!food.IsDrink()) {
                         player->action_state = 0x0F;
-                        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_EAT);
+                        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_EAT);
                     } else {
                         player->action_state = 0x10;
-                        FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_DRINK);
+                        GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_DRINK);
                     }
                     player->HideHeldGraphic();
                     ClearHeldItem(&player->farmer->held_item);
@@ -4060,7 +4061,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                     horse->PauseMovement(60);
                     StartActorSpriteEffect(*horse, 5, false);
                 }
-                FindActorSoundPlayer(current_world->GetSongPlayerPool())->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
+                current_world->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
             }
         } else {
             script_id = EventScript_0009_FarmEvent_Foal_Talk;
@@ -4094,7 +4095,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                 basket->AppendItem(*product);
                 player->action_state = 14;
                 handled = 1;
-                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_SHIPMENT_DEPOSIT);
             } else {
                 script_id = EventScript_0973_SystemEvent_BasketFull;
             }
@@ -4283,7 +4284,7 @@ tile_ready:
                 player->held_graphic.SetVelocity(0, 0x1AAAA, 0);
                 break;
             }
-            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
             break;
         case HELD_ITEM_PLACEMENT_SET_DOWN:
             player->action_state = 13;
@@ -4301,7 +4302,7 @@ tile_ready:
                 player->held_graphic.SetPosition(0, 10 * 0x10000, 12 * 0x10000);
                 break;
             }
-            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
             break;
         case HELD_ITEM_PLACEMENT_KEEP_HELD:
             break;
@@ -4318,7 +4319,7 @@ tile_ready:
             if (ball == nullptr)
                 return;
             ball->Throw(player->facing);
-            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SFX_THROW_ITEM);
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
             break;
         }
         }
@@ -4583,11 +4584,11 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
                 UpdatePlayerFootstepEffect(*static_cast<PlayerSpriteController *>(player->unk_10.Get()));
 
             if (GetCalendarEffectiveSeason(player->save_image->clock.calendar) != SEASON_WINTER)
-                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_208);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_208);
             else
-                FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_209);
+                GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_209);
         } else {
-            FindActorSoundPlayer(GetGameWorld(*player)->GetSongPlayerPool())->Start(AUDIO_SEQUENCE_208);
+            GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SEQUENCE_208);
         }
     }
 
@@ -4645,15 +4646,10 @@ static inline void AwardPlayerToolExperience(PlayerActor & player, i32 category)
     }
 }
 
-static inline HardwareMusicPlayerSlot * FindPlayerActionSoundSlot(void * game)
+// Keep the pool lookup inline here to preserve the action handler stack layout.
+static inline HardwareMusicPlayerSlot * FindPlayerActionSoundSlot(GameObject * game)
 {
-    return FindActorSoundPlayer(static_cast<GameObject *>(game)->GetSongPlayerPool());
-}
-
-static inline AEntity * RefreshPlayerAnimalActor(GameObject * world, u32 id)
-{
-    world->vfunc_38(id);
-    return world->GetEntity(id);
+    return game->GetSongPlayerPool().FindAvailable();
 }
 
 static inline void PositionCaughtFish(PlayerActor * self, i32 zero)
@@ -4672,16 +4668,6 @@ static inline void PositionCaughtFish(PlayerActor * self, i32 zero)
         self->held_graphic.SetPosition(zero, 0xa0000, 0xc0000);
         break;
     }
-}
-
-static inline AEntity * GetPlayerActionEntity(void * game, u32 id)
-{
-    return static_cast<GameObject *>(game)->GetEntity(id);
-}
-
-static inline void PlayPlayerActionSound(PlayerActor const & player, u16 sequence)
-{
-    FindActorSoundPlayer(GetGameWorld(player)->GetSongPlayerPool())->Start(sequence);
 }
 
 static inline void FinishPlayerJumpMotion(PlayerActor * self)
@@ -4934,16 +4920,16 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 animal->AddAffection(1);
             }
             GameObject * world = GetGameWorld(*this);
-            AEntity * actor
-                = RefreshPlayerAnimalActor(static_cast<GameObject *>(world), ENTITY_FARM_DOG);
+            world->vfunc_38(ENTITY_FARM_DOG);
+            AnimalActor * actor = static_cast<AnimalActor *>(world->GetEntity(ENTITY_FARM_DOG));
             if (actor) {
                 if (this->IsNormalUpdateSuspended())
-                    static_cast<AEntity *>(actor)->SuspendNormalUpdates();
+                    actor->SuspendNormalUpdates();
                 else {
-                    static_cast<AnimalActor *>(actor)->PauseMovement(60);
+                    actor->PauseMovement(60);
                     if (first_interaction)
-                        ::StartActorSpriteEffect(*static_cast<AActorEntity *>(actor), 1, 0);
-                    FindPlayerActionSoundSlot(world)->Start(0xd2);
+                        ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
+                    FindPlayerActionSoundSlot(world)->Start(AUDIO_SEQUENCE_210);
                 }
             }
             break;
@@ -4961,22 +4947,24 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 animal->AddAffection(1);
             }
             GameObject * world = GetGameWorld(*this);
-            AEntity * actor = RefreshPlayerAnimalActor(
-                static_cast<GameObject *>(world), chicken_slot + ENTITY_ANIMAL_CHICKEN_SLOT_1);
+            u32 entity_id = chicken_slot + ENTITY_ANIMAL_CHICKEN_SLOT_1;
+            world->vfunc_38(entity_id);
+            AnimalActor * actor = static_cast<AnimalActor *>(world->GetEntity(entity_id));
             if (actor) {
                 if (this->IsNormalUpdateSuspended())
-                    static_cast<AEntity *>(actor)->SuspendNormalUpdates();
+                    actor->SuspendNormalUpdates();
                 else {
-                    static_cast<AnimalActor *>(actor)->PauseMovement(60);
+                    actor->PauseMovement(60);
                     if (animal->IsSick())
-                        ::StartActorSpriteEffect(*static_cast<AActorEntity *>(actor), 7, 0);
+                        ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_SKULL, false);
                     else if (animal->IsUnhappy())
-                        ::StartActorSpriteEffect(*static_cast<AActorEntity *>(actor), 6, 0);
+                        ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_THINKING, false);
                     else {
                         if (first_interaction)
-                            ::StartActorSpriteEffect(*static_cast<AActorEntity *>(actor), 1, 0);
+                            ::StartActorSpriteEffect(*actor, ENTITY_EMOTE_HEART, false);
                         HardwareMusicPlayerSlot * sound = FindPlayerActionSoundSlot(world);
-                        i32 sequence = animal->GetGrowthStage() == 1 ? 0xcc : 0xa5;
+                        i32 sequence = animal->GetGrowthStage() == 1
+                            ? AUDIO_SFX_CHICKEN_CLUCK : AUDIO_SEQUENCE_165;
                         sound->Start(sequence);
                     }
                 }
@@ -4989,7 +4977,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             Location target(this->location_map, front_x, front_y);
             target_index->SetLocation(target);
             GameObject * world = GetGameWorld(*this);
-            ((void (*)(void *, u32))(*(void ***)world)[0x38 / 4])(world, 0x4a);
+            world->vfunc_38(ENTITY_BASKET);
             break;
         }
         }
@@ -5053,8 +5041,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         Location target(this->location_map, front_x, front_y);
         GameObject * world = GetGameWorld(*this);
-        this->item_landing_input_delay
-            = static_cast<GameObject *>(world)->ShowItemLanding(target, item);
+        this->item_landing_input_delay = world->ShowItemLanding(target, item);
         return;
     }
     case 10: {
@@ -5082,15 +5069,14 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         }
         case 0x4b: {
             Location target = this->AEntity::GetLocation();
-            void * world;
             const Box & bounds = ::GetActorInteractionBounds(*this, this->facing);
             i32 target_index
                 = GetGameWorld(*this)->FindNearestOverlappingEntitySlot(target, bounds);
             if ((u32)(target_index - 1) <= 0x29) {
 
-                world = GetGameWorld(*this);
+                GameObject * world = GetGameWorld(*this);
                 AActorEntity * actor = static_cast<AActorEntity *>(
-                    static_cast<GameObject *>(world)->vfunc_12C(target_index));
+                    world->vfunc_12C(target_index));
                 if (!actor)
                     return;
                 i32 script = actor->vfunc_34();
@@ -5398,17 +5384,16 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     break;
                 }
             }
-            void * world = GetGameWorld(*this);
-            MapTerrainView const & terrain
-                = static_cast<GameObject *>(world)->GetMapTerrain(map_id);
+            GameObject * world = GetGameWorld(*this);
+            MapTerrainView const & terrain = world->GetMapTerrain(map_id);
             FieldRenderTileAttributes const * tile
                 = ::GetTerrainTile(terrain, front_x >> 3, front_y >> 3);
             if (tile && tile->fields.water) {
-                FindPlayerActionSoundSlot(world)->Start(0x6d);
+                FindPlayerActionSoundSlot(world)->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
                 u32 idle = 0;
                 this->fishing_elapsed_frames = 0;
                 Location target(map_id, front_x, front_y);
-                GameStateClock const * clock = static_cast<GameObject *>(world)->GetClock();
+                GameStateClock const * clock = world->GetClock();
                 this->fishing_attempt = ::GetFishingAttemptParameters(target, clock->calendar.time);
                 FishingCatchResult no_catch(::gText_NotAvailable);
                 this->caught_fish = no_catch;
@@ -5418,7 +5403,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     if (kappa_roll + static_cast<i32>(position_byte_offset >> 16 >> 16) <= 1) {
                         {
                             GameSceneScriptRequest request;
-                            static_cast<GameObject *>(world)->QueueScript(
+                            world->QueueScript(
                                 request.Assign(
                                     EventScript_0817_NPCEvent_Kappa_DailyOfferingAppearance, 0),
                                 0);
@@ -5560,9 +5545,9 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         case PLAYER_TOOL_ACTION_BELL: {
             const Location & target = this->AEntity::GetLocation();
             for (u32 entity_id = 0x2b; entity_id <= 0x45; entity_id++) {
-                void * world = GetGameWorld(*this);
+                GameObject * world = GetGameWorld(*this);
                 AnimalActor * animal = static_cast<AnimalActor *>(
-                    static_cast<GameObject *>(world)->GetEntity(entity_id));
+                    world->GetEntity(entity_id));
                 if (animal)
                     animal->RespondToBell(target);
             }
@@ -5673,7 +5658,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     this->action_state = 0x21;
                     PositionCaughtFish(this, horizontal_offset);
                 }
-                FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(0x6a);
+                FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_PICK_UP_ITEM);
                 return;
             }
             if (!this->caught_fish.item.IsEmpty()) {
@@ -5682,7 +5667,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->RefreshHeldItemGraphic();
                 this->action_state = 0x21;
                 PositionCaughtFish(this, 0);
-                FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(0x6a);
+                FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_PICK_UP_ITEM);
                 return;
             }
             this->action_state = 0;
@@ -5704,7 +5689,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     }
     case 25: {
-        void * world = GetGameWorld(*this);
+        GameObject * world = GetGameWorld(*this);
         for (u32 lane = 0; lane <= 4; lane++) {
             if (this->tool_target.hoe.active_rows[lane]) {
                 PlayerOffset tile_offset;
@@ -5714,8 +5699,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 u32 map_id = this->location_map;
                 Location target(map_id, (this->x_q16 >> 16) + tile_offset.x * 16,
                     (this->y_q16 >> 16) + tile_offset.y * 16);
-                MapTerrainView const & terrain
-                    = static_cast<GameObject *>(world)->GetMapTerrain(map_id);
+                MapTerrainView const & terrain = world->GetMapTerrain(map_id);
 
                 FieldRenderTileAttributes const * tile
                     = ::GetTerrainTile(terrain, target.x / 8, target.y / 8);
@@ -5725,7 +5709,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     this->tool_target.hoe.active_rows[lane] = 0;
                     continue;
                 }
-                u32 dig_result = static_cast<GameObject *>(world)->DigFarmSoil(target);
+                u32 dig_result = world->DigFarmSoil(target);
                 if (dig_result == 4 && this->save_image->farm.GetUnkFlag12())
                     dig_result = 1;
                 switch (dig_result) {
@@ -5756,7 +5740,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             ::GivePlayerMoney(this, this->hoe_coins);
         else
             this->action_state = 0;
-        static_cast<GameObject *>(world)->SpawnPendingFarmMoles();
+        world->SpawnPendingFarmMoles();
         return;
     }
     case 28: {
@@ -5840,23 +5824,22 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     case 22: {
         if (!this->IsAnimationCountdownZero())
             break;
-        void * game = GetGameWorld(*this);
+        GameObject * game = GetGameWorld(*this);
         Location position = this->GetLocation();
-        void * actor;
         if (this->whistle_targets & 1) {
-            actor = GetPlayerActionEntity(game, ENTITY_FARM_DOG);
-            if (actor)
-                static_cast<DogActor *>(actor)->RespondToCall(position);
+            DogActor * dog = static_cast<DogActor *>(game->GetEntity(ENTITY_FARM_DOG));
+            if (dog)
+                dog->RespondToCall(position);
         }
         if (this->whistle_targets & 2) {
-            actor = GetPlayerActionEntity(game, ENTITY_FARM_HORSE);
-            if (actor)
-                static_cast<HorseActor *>(actor)->RespondToCall(position);
+            HorseActor * horse = static_cast<HorseActor *>(game->GetEntity(ENTITY_FARM_HORSE));
+            if (horse)
+                horse->RespondToCall(position);
         }
-        for (i32 i = 1; i <= 0x23; ++i) {
-            actor = GetPlayerActionEntity(game, i);
-            if (actor)
-                ::PauseNpcNearLocation(*static_cast<ANpcEntity *>(actor), position);
+        for (i32 i = ENTITY_LILLIA; i <= ENTITY_CHILD; ++i) {
+            ANpcEntity * npc = static_cast<ANpcEntity *>(game->GetEntity(i));
+            if (npc)
+                ::PauseNpcNearLocation(*npc, position);
         }
         this->action_state = 0;
         break;
@@ -5869,7 +5852,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (this->IsAnimationCountdownZero()) {
             this->RefreshHeldItemGraphic();
             this->action_state = 20;
-            PlayPlayerActionSound(*this, 0x6b);
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
         }
         break;
     case 20:
@@ -5884,16 +5867,15 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case 34: {
         if (this->IsAnimationCountdownZero()) {
-            void * actor = GetPlayerActionEntity(GetGameWorld(*this), ENTITY_FARM_HORSE);
-            this->x_q16 = static_cast<HorseActor *>(actor)->x_q16;
-            this->y_q16 = static_cast<HorseActor *>(actor)->y_q16;
+            HorseActor * horse = static_cast<HorseActor *>(
+                GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
+            this->x_q16 = horse->x_q16;
+            this->y_q16 = horse->y_q16;
             this->x_speed_q16 = 0;
             this->y_speed_q16 = 0;
-            {
-                u32 dir34 = static_cast<HorseActor *>(actor)->facing;
-                if (this->facing != dir34)
-                    this->SetAnimFacing(dir34);
-            }
+            u32 facing = horse->facing;
+            if (this->facing != facing)
+                this->SetAnimFacing(facing);
             this->action_state = 7;
         } else {
             this->x_speed_q16 = this->mounting_velocity_x_q16;
@@ -5903,8 +5885,9 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     }
     case 35:
         if (this->IsAnimationCountdownZero()) {
-            void * actor = GetPlayerActionEntity(GetGameWorld(*this), ENTITY_FARM_HORSE);
-            static_cast<HorseActor *>(actor)->EndRiding();
+            HorseActor * horse = static_cast<HorseActor *>(
+                GetGameWorld(*this)->GetEntity(ENTITY_FARM_HORSE));
+            horse->EndRiding();
             this->action_state = 0;
         }
         break;
@@ -6030,7 +6013,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (--this->action_timer == 0) {
             this->action_state = 15;
             this->HideHeldGraphic();
-            PlayPlayerActionSound(*this, 0x65);
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_EAT);
         }
         break;
     case 49:
@@ -6042,7 +6025,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     case 50:
         if (--this->action_timer == 0) {
             this->action_state = 51;
-            PlayPlayerActionSound(*this, 0x6b);
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_RUCKSACK_ITEM_TRANSFER);
             this->HideHeldGraphic();
             return;
         }
@@ -6059,7 +6042,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case 56:
         if (--this->action_timer == 0) {
-            PlayPlayerActionSound(*this, 0x65);
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_EAT);
             this->held_graphic.state = 0;
             this->action_state = 15;
         }
@@ -6072,7 +6055,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         break;
     case 57:
         if (--this->action_timer == 0) {
-            PlayPlayerActionSound(*this, 0x66);
+            FindPlayerActionSoundSlot(GetGameWorld(*this))->Start(AUDIO_SFX_DRINK);
             this->held_graphic.state = 0;
             this->action_state = 16;
         }

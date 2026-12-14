@@ -1,6 +1,7 @@
 #include "world_ambient_construction.hh"
 #include "game_object.hh"
 #include "game_scene_actions.hh"
+#include "game_scene_state.hh"
 #include "actor_movement.hh"
 #include "calendar.hh"
 #include "random.hh"
@@ -157,7 +158,7 @@ i32 GetWorldAmbientSpriteCosine(WorldAmbientSprite const * self, i16 phase)
 void PlayWorldAmbientSpriteSound(WorldAmbientSprite * self, u32 song_id)
 {
     GameSceneSongPlayerPool const & pool = self->world->GetSongPlayerPool();
-    FindActorSoundPlayer(pool)->Start(static_cast<u16>(song_id));
+    pool.FindAvailable()->Start(static_cast<u16>(song_id));
 }
 
 inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world, i32 x, i32 y)

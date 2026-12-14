@@ -8,6 +8,7 @@
 #include "chicken.hh"
 #include "game_world.hh"
 #include "game_scene.hh"
+#include "game_scene_state.hh"
 #include "game_scene_actions.hh"
 #include "random.hh"
 
@@ -74,7 +75,7 @@ void AnimalActor::RequestSound(u32 song_id)
         return;
     GameSceneSongPlayerPool & pool =
         static_cast<GameSceneWorld *>(game_object)->GetSongPlayerPool();
-    FindActorSoundPlayer(pool)->Start(song_id);
+    pool.FindAvailable()->Start(song_id);
     sound_requested = true;
 }
 

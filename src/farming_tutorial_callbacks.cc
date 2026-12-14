@@ -1,5 +1,6 @@
 #pragma implementation "farming_tutorial.hh"
 #include "farming_tutorial.hh"
+#include "game_scene_state.hh"
 #include "new.hh"
 #include "farming_tutorial_player.hh"
 
@@ -59,21 +60,6 @@ static inline i32 OfferTutorialChoices(FarmingTutorialScene * scene,
     else
         SetUiWindowChoices(window, first, second, third, fourth, fifth, sixth, nullptr);
     return 1;
-}
-
-static inline void PlayTutorialSong(HardwareMusicPlayerSlot * player, i32 mode, u16 song)
-{
-    switch (mode) {
-    case 0:
-        player->Start(song);
-        break;
-    case 1:
-        player->StartIfChangedOrPaused(song);
-        break;
-    case 2:
-        player->StartOrContinue(song);
-        break;
-    }
 }
 
 // Only the AScriptEngine entry invokes this callback. Inline it into the adjusting thunk.
@@ -425,7 +411,7 @@ inline int FarmingTutorialScene::OnCall(int id)
         stack.Pop();
         u32 mode = stack.Top();
         stack.Pop();
-        PlayTutorialSong(&music_player_0, mode, song);
+        StartSceneSong(&music_player_0, mode, song);
         break;
     }
     case 0x01A: { // StopBGM
@@ -437,8 +423,8 @@ inline int FarmingTutorialScene::OnCall(int id)
         stack.Pop();
         u32 mode = stack.Top();
         stack.Pop();
-        HardwareMusicPlayerSlot * player = FindActorSoundPlayer(song_players);
-        PlayTutorialSong(player, mode, song);
+        HardwareMusicPlayerSlot * player = song_players.FindAvailable();
+        StartSceneSong(player, mode, song);
         break;
     }
     case 0x01C: { // StopAllSongs

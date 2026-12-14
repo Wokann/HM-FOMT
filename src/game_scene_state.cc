@@ -255,26 +255,10 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         blend = *staged;
     }
 
-    {
-        GameSceneSongPlayerPool * pool = &state->song_players;
-        HardwareMusicPlayerSlot * player = &state->music_player_1;
-        pool->Append<true>(player);
-    }
-    {
-        GameSceneSongPlayerPool * pool = &state->song_players;
-        HardwareMusicPlayerSlot * player = &state->music_player_2;
-        pool->Append<true>(player);
-    }
-    {
-        GameSceneSongPlayerPool * pool = &state->song_players;
-        HardwareMusicPlayerSlot * player = &state->music_player_3;
-        pool->Append<true>(player);
-    }
-    {
-        GameSceneSongPlayerPool * pool = &state->song_players;
-        HardwareMusicPlayerSlot * player = &state->music_player_4;
-        pool->Append<true>(player);
-    }
+    state->song_players.Add<true>(state->music_player_1);
+    state->song_players.Add<true>(state->music_player_2);
+    state->song_players.Add<true>(state->music_player_3);
+    state->song_players.Add<true>(state->music_player_4);
 
     state->screen_blend = new HardwareBlendController(&state->display);
     state->text_variables = new GameSceneTextVariables(state->save);

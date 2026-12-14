@@ -55,18 +55,6 @@
 #include "wild_dog_actor.hh"
 #include "animal_actor.hh"
 
-static inline HardwareMusicPlayerSlot * FindWorldExitSoundPlayer(GameSceneSongPlayerPool const & pool)
-{
-    HardwareMusicPlayerSlot ** current = pool.begin;
-    HardwareMusicPlayerSlot ** end = pool.end;
-    for (; current != end; ++current) {
-        if (!(*current)->IsUnpaused())
-            return *current;
-    }
-    // Native callers provide a nonempty pool; saturation reuses its last slot.
-    return *(end - 1);
-}
-
 EC i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot)
 {
     switch (plot.GetContentsType()) {
@@ -334,7 +322,7 @@ GameSceneWorld::~GameSceneWorld()
         save->farmer.ClearDogBallOwnership();
         Location const & location = save->ball_location;
         if (dog_ball_removal_missing_terrain == 0) {
-            FindWorldExitSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+            GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
             if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
             } else {
@@ -356,17 +344,6 @@ bool GameSceneWorld::IsTimePaused() const
     return true;
 }
 
-static inline HardwareMusicPlayerSlot * FindWorldUpdateSoundPlayer(GameSceneSongPlayerPool const & pool)
-{
-    HardwareMusicPlayerSlot ** current = pool.begin;
-    HardwareMusicPlayerSlot ** end = pool.end;
-    for (; current != end; ++current) {
-        if (!(*current)->IsUnpaused())
-            return *current;
-    }
-    return *(end - 1);
-}
-
 inline void WorldItemLandingGraphic::Reset(IndexedResourceProvider * resource, u32 index,
     GameObject * world, Vec2 const & position)
 {
@@ -385,7 +362,7 @@ void GameSceneWorld::Update(GameObjectUpdateContext const & input)
         save->farmer.ClearDogBallOwnership();
         Location const & location = save->ball_location;
         if (dog_ball_removal_missing_terrain == 0) {
-            FindWorldUpdateSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+            GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
             if (GetFishingArea(location) != FISHING_AREA_GODDESS_POND) {
                 save->npcs.ApplyDroppedItemFriendshipPenalty(location, save->event_state);
                 Vec2 position(location.x, location.y);
@@ -3768,7 +3745,7 @@ u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem cons
     i32 script = 0;
     bool litter = true;
     if (!on_land) {
-        FindWorldUpdateSoundPlayer(GetSongPlayerPool())->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
+        GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROWN_ITEM_LANDS);
         switch (static_cast<i32>(GetFishingArea(location))) {
         case FISHING_AREA_SEA:
             if (item.GetKind() == RucksackItem::KIND_FOOD

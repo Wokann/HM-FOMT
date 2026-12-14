@@ -94,33 +94,6 @@ inline void GameSceneScriptQueue<Capacity>::Push(GameSceneScriptRequest const & 
     }
 }
 
-static inline void StartSceneSong(HardwareMusicPlayerSlot * player, i32 mode, u16 song_id)
-{
-    switch (mode) {
-    case AUDIO_START:
-        player->Start(song_id);
-        break;
-    case AUDIO_START_WEAK:
-        player->StartIfChangedOrPaused(song_id);
-        break;
-    case AUDIO_START_OR_CONTINUE:
-        player->StartOrContinue(song_id);
-        break;
-    }
-}
-
-static inline HardwareMusicPlayerSlot * FindAvailableSceneSongPlayer(GameSceneSongPlayerPool & pool)
-{
-    HardwareMusicPlayerSlot ** it = pool.begin;
-    HardwareMusicPlayerSlot ** end = pool.end;
-    for (; it != end; ++it) {
-        if (static_cast<u8>((*it)->IsUnpaused()) == 0)
-            return *it;
-    }
-    // The native path assumes a nonempty pool and reuses its final entry.
-    return *(end - 1);
-}
-
 static inline void ApplySceneBgmSettings(GameSceneBgmSettings const & settings, HardwareMusicPlayerSlot * player)
 {
     player->InitializeImmediately();
@@ -358,7 +331,7 @@ void GameScene::StopBGM()
 
 void GameScene::PlaySong(i32 mode, u32 sequence)
 {
-    HardwareMusicPlayerSlot * player = FindAvailableSceneSongPlayer(state->song_players);
+    HardwareMusicPlayerSlot * player = state->song_players.FindAvailable();
     StartSceneSong(player, mode, static_cast<u16>(sequence));
 }
 
