@@ -229,8 +229,6 @@ FieldRenderRectDescriptor const gCoopLevel1WinterPatch = {
     gCoopLevel1PatchTerrainGrid[0],
 };
 
-// Remaining patch records retain their relative array order.
-FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DESCRIPTOR_COUNT] = {
 #include "data/maps/farmhouse/patches.inc"
 #include "data/maps/chicken_coop/mayonnaise_maker_patch.inc"
 #include "data/maps/barn/patches.inc"
@@ -251,4 +249,3 @@ FieldRenderRectDescriptor const gFieldRenderRectDescriptors[FIELD_RENDER_RECT_DE
 #include "data/maps/supermarket/door_patches.inc"
 #include "data/maps/mothers_hill_middle/hot_spring_door_patches.inc"
 #include "data/maps/chicken_coop/incubator_patch.inc"
-};

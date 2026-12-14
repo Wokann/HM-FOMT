@@ -104,24 +104,6 @@ static inline void RefreshFarmFieldTiles(GameSceneSavedMap * map)
     }
 }
 
-// Keep separately addressed patches as individual references into the descriptor table.
-extern FieldRenderRectDescriptor const gFarmHouseRecordPlayerWithAlbumPatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM));
-extern FieldRenderRectDescriptor const gFarmHouseRecordPlayerEmptyPatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY));
-extern FieldRenderRectDescriptor const gFarmHouseRecordPlayerAbsentPatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_ABSENT));
-extern FieldRenderRectDescriptor const gFarmHouseKitchenPatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_KITCHEN));
-extern FieldRenderRectDescriptor const gFarmHouseCookingRestorePatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_COOKING_RESTORE));
-extern FieldRenderRectDescriptor const gFarmHouseRecipeRestorePatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_RESTORE));
-extern FieldRenderRectDescriptor const gFarmHouseFireplacePatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_FARMHOUSE_FIREPLACE));
-extern FieldRenderRectDescriptor const gMothersHillFrozenLakePatch
-    asm(FIELD_RENDER_PATCH_ASM_ADDRESS(FIELD_RENDER_PATCH_MOTHERS_HILL_FROZEN_LAKE));
-
 void GameSceneSavedMap::LoadTilemaps()
 {
     GameSceneWorldMap::LoadTilemaps();
@@ -142,8 +124,7 @@ void GameSceneSavedMap::LoadTilemaps()
     switch (static_cast<MaryMapId>(map)) {
     case MAP_MINERAL_BEACH:
         if (static_cast<MaryFestivalActivityPhase>(events.beach_day_festival_active) == FESTIVAL_PHASE_INITIAL)
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_MINERAL_BEACH_FRISBEE_COUNTER], 23, 17);
+            ApplyMapTilePatch(this, gMineralBeachFrisbeeCounterPatch, 23, 17);
         break;
     case MAP_ROSE_SQUARE:
         if (static_cast<MaryFestivalActivityPhase>(events.new_years_eve_noodle_festival_event_state) == FESTIVAL_PHASE_INITIAL)
@@ -180,16 +161,13 @@ void GameSceneSavedMap::LoadTilemaps()
     switch (map_data_id) {
     case MAP_DATA_MINERAL_BEACH:
         if (season == SEASON_SUMMER)
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_MINERAL_BEACH_PARASOLS], 10, 25);
+            ApplyMapTilePatch(this, gMineralBeachParasolsPatch, 10, 25);
         if (save->HasSeasideCottage())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BEACH_COTTAGE_EXTERIOR], 23, 52);
+            ApplyMapTilePatch(this, gBeachCottageExteriorPatch, 23, 52);
         break;
     case MAP_DATA_MINERAL_BEACH_WINTER:
         if (save->HasSeasideCottage())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BEACH_COTTAGE_EXTERIOR_WINTER], 23, 52);
+            ApplyMapTilePatch(this, gBeachCottageExteriorWinterPatch, 23, 52);
         break;
     case MAP_DATA_AJA_WINERY_2F:
         RefreshWorldDoorPatch(this, 0);
@@ -211,8 +189,7 @@ void GameSceneSavedMap::LoadTilemaps()
     case MAP_DATA_INN_2F:
         if (static_cast<i32>(save->event_state.van_introduction_event_state) == 2
             && save->clock.calendar.GetWeekday().value == DAY_OF_WEEK_WEDNESDAY)
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_VAN_COUNTER], 40, 29);
+            ApplyMapTilePatch(this, gInn2FVanCounterPatch, 40, 29);
         RefreshWorldDoorPatch(this, 4);
         RefreshWorldDoorPatch(this, 5);
         break;
@@ -259,42 +236,34 @@ void GameSceneSavedMap::LoadTilemaps()
         RefreshWorldDoorPatch(this, 9);
         switch (save->farmer.rucksack.GetUpgradeLevel()) {
         case Rucksack::LEVEL_0:
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_RUCKSACK_DISPLAY], 33, 20);
+            ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, 33, 20);
             break;
         case Rucksack::LEVEL_1:
             if (GetDaysSinceFirstRucksackUpgrade(save->farmer) == 7)
-                ApplyMapTilePatch(this,
-                    gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_RUCKSACK_DISPLAY], 33, 20);
+                ApplyMapTilePatch(this, gSupermarketRucksackDisplayPatch, 33, 20);
             break;
         }
         if (ShouldDisplaySupermarketBlueFeather(this))
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_BLUE_FEATHER_DISPLAY], 33, 23);
+            ApplyMapTilePatch(this, gSupermarketBlueFeatherDisplayPatch, 33, 23);
         switch (season) {
         case SEASON_SPRING:
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_SPRING_DISPLAY], 12, 20);
+            ApplyMapTilePatch(this, gSupermarketSpringDisplayPatch, 12, 20);
             break;
         case SEASON_SUMMER:
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_SUMMER_DISPLAY], 12, 20);
+            ApplyMapTilePatch(this, gSupermarketSummerDisplayPatch, 12, 20);
             break;
         case SEASON_FALL:
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_FALL_DISPLAY], 12, 20);
+            ApplyMapTilePatch(this, gSupermarketFallDisplayPatch, 12, 20);
             break;
         }
         break;
     case MAP_DATA_SOUTH_SIDE_TOWN:
         if (save->HasTownCottage())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_TOWN_COTTAGE_EXTERIOR], 60, 0);
+            ApplyMapTilePatch(this, gTownCottageExteriorPatch, 60, 0);
         break;
     case MAP_DATA_SOUTH_SIDE_TOWN_WINTER:
         if (save->HasTownCottage())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_TOWN_COTTAGE_EXTERIOR_WINTER], 60, 0);
+            ApplyMapTilePatch(this, gTownCottageExteriorWinterPatch, 60, 0);
         break;
     case MAP_DATA_FARM:
         RefreshFarmFieldTiles(this);
@@ -357,8 +326,7 @@ void GameSceneSavedMap::LoadTilemaps()
         }
         break;
     case MAP_DATA_FARMHOUSE: {
-        ApplyMapTilePatch(this,
-            gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 25, 15);
+        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, 25, 15);
         RecordPlayer const * record = static_cast<FarmHouse const &>(save->farm.farm_house).GetRecordPlayer();
         if (record) {
             if (record->HasAlbum())
@@ -369,16 +337,15 @@ void GameSceneSavedMap::LoadTilemaps()
             ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, 1, 17);
         }
         if (save->farm.farm_house.HasVase())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_VASE], 19, 6);
+            ApplyMapTilePatch(this, gFarmHouseVasePatch, 19, 6);
         if (save->farm.farm_house.HasMirror())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_MIRROR], 8, 2);
+            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, 8, 2);
         if (save->farm.farm_house.HasClock())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK], 5, 3);
+            ApplyMapTilePatch(this, gFarmHouseClockPatch, 5, 3);
         break;
     }
     case MAP_DATA_FARMHOUSE_UPGRADE_1: {
-        ApplyMapTilePatch(this,
-            gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 40, 15);
+        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, 40, 15);
         if (save->farm.farm_house.HasKitchen())
             ApplyMapTilePatch(this, gFarmHouseKitchenPatch, 2, 1);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetFridge())
@@ -395,19 +362,17 @@ void GameSceneSavedMap::LoadTilemaps()
             ApplyMapTilePatch(this, gFarmHouseRecordPlayerAbsentPatch, 16, 17);
         }
         if (save->farm.farm_house.HasCarpet())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CARPET], 23, 10);
+            ApplyMapTilePatch(this, gFarmHouseCarpetPatch, 23, 10);
         if (save->farm.farm_house.HasVase())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_VASE], 34, 6);
+            ApplyMapTilePatch(this, gFarmHouseVasePatch, 34, 6);
         if (save->farm.farm_house.HasMirror())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_MIRROR], 23, 2);
+            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, 23, 2);
         if (save->farm.farm_house.HasClock())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK], 20, 3);
+            ApplyMapTilePatch(this, gFarmHouseClockPatch, 20, 3);
         break;
     }
     case MAP_DATA_FARMHOUSE_UPGRADE_2: {
-        ApplyMapTilePatch(this,
-            gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 54, 15);
+        ApplyMapTilePatch(this, gFarmHouseClockRestorePatch, 54, 15);
         if (save->farm.farm_house.HasKitchen())
             ApplyMapTilePatch(this, gFarmHouseKitchenPatch, 10, 1);
         if (static_cast<FarmHouse const &>(save->farm.farm_house).GetFridge())
@@ -425,17 +390,15 @@ void GameSceneSavedMap::LoadTilemaps()
         }
         ApplyMapTilePatch(this, gFarmHouseFireplacePatch, 4, 1);
         if (save->farm.farm_house.HasLargeBed())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_LARGE_BED], 52, 5);
+            ApplyMapTilePatch(this, gFarmHouseLargeBedPatch, 52, 5);
         if (save->farm.farm_house.HasCarpet())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CARPET], 31, 10);
+            ApplyMapTilePatch(this, gFarmHouseCarpetPatch, 31, 10);
         if (save->farm.farm_house.HasVase())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_VASE], 42, 6);
+            ApplyMapTilePatch(this, gFarmHouseVasePatch, 42, 6);
         if (save->farm.farm_house.HasMirror())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_MIRROR], 31, 2);
+            ApplyMapTilePatch(this, gFarmHouseMirrorPatch, 31, 2);
         if (save->farm.farm_house.HasClock())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK], 28, 3);
+            ApplyMapTilePatch(this, gFarmHouseClockPatch, 28, 3);
         if (save->farm.farm_house.HasBathroom())
             RefreshWorldDoorPatch(this, 12);
         break;
@@ -455,8 +418,7 @@ void GameSceneSavedMap::LoadTilemaps()
             if (coop.HasBushelForEnt(index))
                 RefreshCoopFeedTrough(this, index);
         if (coop.method_0800C5C4())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_MAYONNAISE_MAKER], 2, 5);
+            ApplyMapTilePatch(this, gCoopMayonnaiseMakerPatch, 2, 5);
         if (save->farm.coop.IsIncubatorOccupied(0))
             RefreshWorldMapCoopIncubator(this, 0);
         if (save->farm.coop.IsIncubatorOccupied(1))
@@ -482,22 +444,19 @@ void GameSceneSavedMap::LoadTilemaps()
             if (barn.HasBushelForPregnancyStall(index))
                 RefreshBarnFeedTrough(this, index + 16);
         if (barn.method_0800CF00())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_CHEESE_MAKER], 12, 5);
+            ApplyMapTilePatch(this, gBarnCheeseMakerPatch, 12, 5);
         if (barn.method_0800CF08())
-            ApplyMapTilePatch(this, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_YARN_MAKER], 8, 5);
+            ApplyMapTilePatch(this, gBarnYarnMakerPatch, 8, 5);
         break;
     }
     case MAP_DATA_MOTHERS_HILL_MIDDLE:
         if (save->HasMountainCottage())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_MOUNTAIN_COTTAGE_EXTERIOR], 36, 2);
+            ApplyMapTilePatch(this, gMountainCottageExteriorPatch, 36, 2);
         break;
     case MAP_DATA_MOTHERS_HILL_MIDDLE_WINTER:
         ApplyMapTilePatch(this, gMothersHillFrozenLakePatch, 32, 32);
         if (save->HasMountainCottage())
-            ApplyMapTilePatch(this,
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_MOUNTAIN_COTTAGE_EXTERIOR_WINTER], 36, 2);
+            ApplyMapTilePatch(this, gMountainCottageExteriorWinterPatch, 36, 2);
         break;
     }
     RebuildSavedMapFieldItemGraphics(this);
@@ -1335,13 +1294,13 @@ EC void RefreshWorldDoorPatch(GameSceneSavedMap * map, u32 index)
 
 EC void ClearSupermarketRucksackDisplay(GameSceneWorldMap * map)
 {
-    ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_EMPTY_ITEM_DISPLAY], 0x21, 0x14);
+    ApplyMapTilePatch(map, gSupermarketEmptyItemDisplayPatch, 0x21, 0x14);
     map->view_changed = true;
 }
 
 EC void ClearSupermarketBlueFeatherDisplay(GameSceneWorldMap * map)
 {
-    ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_EMPTY_ITEM_DISPLAY], 0x21, 0x17);
+    ApplyMapTilePatch(map, gSupermarketEmptyItemDisplayPatch, 0x21, 0x17);
     map->view_changed = true;
 }
 

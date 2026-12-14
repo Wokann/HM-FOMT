@@ -1565,11 +1565,11 @@ JP 为 `０１２３４５６７８９`，海外为 `0123456789`。旧的 JP
 
 | 对象 | 实际描述符／图层 | 宽×高 | 数据及读取字节 |
 | --- | --- | --- | ---: |
-| gUnk_FieldRenderResource_143 | gFieldRenderRectDescriptors[30] / 0 | 17×15 | 510 |
-| gUnk_FieldRenderResource_223 | gFieldRenderRectDescriptors[63] / 1 | 4×4 | 32 |
-| gUnk_FieldRenderResource_225 | gFieldRenderRectDescriptors[65] / 1 | 4×4 | 32 |
-| gUnk_FieldRenderResource_134 | gFieldRenderRectDescriptors[28] / 0 | 22×36 | 1,584 |
-| gUnk_FieldRenderResource_135 | gFieldRenderRectDescriptors[28] / 1 | 22×36 | 1,584 |
+| gUnk_FieldRenderResource_143 | gMountainCottageExteriorPatch / 0 | 17×15 | 510 |
+| gUnk_FieldRenderResource_223 | gHotSpringEntranceDoorClosedPatch / 1 | 4×4 | 32 |
+| gUnk_FieldRenderResource_225 | gHotSpringEntranceDoorWinterClosedPatch / 1 | 4×4 | 32 |
+| gUnk_FieldRenderResource_134 | gMineralBeachParasolsPatch / 0 | 22×36 | 1,584 |
+| gUnk_FieldRenderResource_135 | gMineralBeachParasolsPatch / 1 | 22×36 | 1,584 |
 | gUnk_FieldRenderResource_025 | gBarnLevel1Patch / 1 | 22×14 | 616 |
 | gUnk_FieldRenderResource_019 | gBarnLevel0Patch / 1 | 12×14 | 336 |
 | gUnk_FieldRenderResource_017 | gFarmHouseLevel2WinterPatch / 1 | 24×13 | 624 |
@@ -1577,9 +1577,9 @@ JP 为 `０１２３４５６７８９`，海外为 `0123456789`。旧的 JP
 | gUnk_FieldRenderResource_005 | gFarmHouseLevel0WinterPatch / 1 | 8×12 | 192 |
 | gUnk_FieldRenderResource_029 | gBarnLevel1WinterPatch / 1 | 22×13 | 572 |
 | gUnk_FieldRenderResource_023 | gBarnLevel0WinterPatch / 1 | 12×13 | 312 |
-| gUnk_FieldRenderResource_219 | gFieldRenderRectDescriptors[61] / 1 | 3×5 | 30 |
-| gUnk_FieldRenderResource_070 | gFieldRenderRectDescriptors[6] / 1 | 4×3 | 24 |
-| gUnk_FieldRenderResource_215 | gFieldRenderRectDescriptors[59] / 1 | 3×5 | 30 |
+| gUnk_FieldRenderResource_219 | gSupermarketBackRoomDoorClosedPatch / 1 | 3×5 | 30 |
+| gUnk_FieldRenderResource_070 | gFarmHouseRecordPlayerAbsentPatch / 1 | 4×3 | 24 |
+| gUnk_FieldRenderResource_215 | gSaibaraPrivateRoomDoorClosedPatch / 1 | 3×5 | 30 |
 
 这些数据均在下一个全局标签之前结束；对象间对齐不计入矩形。
 原始数值窗口分别落在真实的半字条目中，不存在把它们作为函数或对象地址读取的调用。
@@ -18812,11 +18812,13 @@ LDS 仍以原 ROM 顺序插入新对象，保留前后原生指令；不增加�
 数组的偏移包装。常规／冬季分支直接选择对象，旧编译器自然
 生成原版的独立地址常量，而不是合并数组建模下的基址加步长。
 
-后续 68 条描述符继续保留真实数组结构，`gFieldRenderRectDescriptors`
-从原数据块 `+0x150` 开始，索引重新从 0 编号。已有 C++ 和汇编
-引用同步调整；索引不是游戏脚本 ID，没有删除任何记录。整个
-1968 字节数据块的源码顺序、270 个资源重定位目标、所有原 ROM
-字节及地址均不变。LDS 仍只写一次该对象的普通 `.rodata`。
+后续 68 条贴片从原数据块 `+0x150` 开始。初次整理时按连续数组
+编号。复核每版 112 处引用后确认，调用方只选取固定对象。门的
+动态索引查的是 `gMapDoorPatches`，由门表给出开、关两条贴片的
+地址。现按原有地点与顺序直接定义 `gFarmHouseClockMenuPatch`
+至 `gCoopIncubatorPatch`，删除以数组基址和步长拼出的 8 处别名。
+整个 1968 字节数据块的 270 个资源重定位目标不变。LDS 仍只写
+一次该对象的普通 `.rodata`。
 
 四版分别核对了完整 ROM 内指向这十四条建筑记录的 28 个地址字，
 均直接重定位到对应独立对象，无残留固定地址。剩余记录范围中

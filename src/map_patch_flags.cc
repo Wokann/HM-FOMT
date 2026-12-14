@@ -5,60 +5,60 @@
 
 MapDoorPatch const gMapDoorPatches[MapPatchFlags::DOOR_COUNT] = {
     /* DOOR_AJA_WINERY_MANNA_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_AJA_WINERY_MANNA_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_AJA_WINERY_MANNA_ROOM_DOOR_OPEN], 0x15, 0x0C,
+        &gAjaWineryMannaRoomDoorClosedPatch,
+        &gAjaWineryMannaRoomDoorOpenPatch, 0x15, 0x0C,
     },
     /* DOOR_INN_BACK_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_BACK_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_BACK_ROOM_DOOR_OPEN], 0x0A, 0x02,
+        &gInnBackRoomDoorClosedPatch,
+        &gInnBackRoomDoorOpenPatch, 0x0A, 0x02,
     },
     /* DOOR_INN_DOUG_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_DOUG_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_DOUG_ROOM_DOOR_OPEN], 0x24, 0x1B,
+        &gInnDougRoomDoorClosedPatch,
+        &gInnDougRoomDoorOpenPatch, 0x24, 0x1B,
     },
     /* DOOR_INN_ANN_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_ANN_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_ANN_ROOM_DOOR_OPEN], 0x15, 0x1B,
+        &gInnAnnRoomDoorClosedPatch,
+        &gInnAnnRoomDoorOpenPatch, 0x15, 0x1B,
     },
     /* DOOR_INN_2F_EAST */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_EAST_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_EAST_DOOR_OPEN], 0x21, 0x19,
+        &gInn2FEastDoorClosedPatch,
+        &gInn2FEastDoorOpenPatch, 0x21, 0x19,
     },
     /* DOOR_INN_2F_WEST */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_WEST_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_INN_2F_WEST_DOOR_OPEN], 0x0B, 0x19,
+        &gInn2FWestDoorClosedPatch,
+        &gInn2FWestDoorOpenPatch, 0x0B, 0x19,
     },
     /* DOOR_CLINIC_ELLI_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_ELLI_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_ELLI_ROOM_DOOR_OPEN], 0x1F, 0x10,
+        &gClinicElliRoomDoorClosedPatch,
+        &gClinicElliRoomDoorOpenPatch, 0x1F, 0x10,
     },
     /* DOOR_CLINIC_DOCTOR_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_DOCTOR_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CLINIC_DOCTOR_ROOM_DOOR_OPEN], 0x05, 0x10,
+        &gClinicDoctorRoomDoorClosedPatch,
+        &gClinicDoctorRoomDoorOpenPatch, 0x05, 0x10,
     },
     /* DOOR_SAIBARA_PRIVATE_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SAIBARA_PRIVATE_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SAIBARA_PRIVATE_ROOM_DOOR_OPEN], 0x15, 0x0E,
+        &gSaibaraPrivateRoomDoorClosedPatch,
+        &gSaibaraPrivateRoomDoorOpenPatch, 0x15, 0x0E,
     },
     /* DOOR_SUPERMARKET_BACK_ROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_BACK_ROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_SUPERMARKET_BACK_ROOM_DOOR_OPEN], 0x0B, 0x02,
+        &gSupermarketBackRoomDoorClosedPatch,
+        &gSupermarketBackRoomDoorOpenPatch, 0x0B, 0x02,
     },
     /* DOOR_CHURCH_BACK */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_BACK_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_BACK_DOOR_OPEN], 0x25, 0x02,
+        &gChurchBackDoorClosedPatch,
+        &gChurchBackDoorOpenPatch, 0x25, 0x02,
     },
     /* DOOR_CHURCH_CONFESSIONAL */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_CONFESSIONAL_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_CHURCH_CONFESSIONAL_DOOR_OPEN], 0x06, 0x02,
+        &gChurchConfessionalDoorClosedPatch,
+        &gChurchConfessionalDoorOpenPatch, 0x06, 0x02,
     },
     /* DOOR_FARMHOUSE_BATHROOM */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_BATHROOM_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_BATHROOM_DOOR_OPEN], 0x01, 0x02,
+        &gFarmHouseBathroomDoorClosedPatch,
+        &gFarmHouseBathroomDoorOpenPatch, 0x01, 0x02,
     },
     /* DOOR_HOT_SPRING_ENTRANCE */ {
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_CLOSED],
-        &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_OPEN], 0x69, 0x3E,
+        &gHotSpringEntranceDoorClosedPatch,
+        &gHotSpringEntranceDoorOpenPatch, 0x69, 0x3E,
     },
 };
 
@@ -84,7 +84,7 @@ EC FieldRenderPatchPlacement SelectMapDoorPatch(MapPatchFlags const & flags, u32
     if (open) {
         if (index == DOOR_HOT_SPRING_ENTRANCE && winter) {
             return FieldRenderPatchPlacement(
-                &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_WINTER_OPEN],
+                &gHotSpringEntranceDoorWinterOpenPatch,
                 gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
         }
         return FieldRenderPatchPlacement(gMapDoorPatches[index].open_patch,
@@ -92,7 +92,7 @@ EC FieldRenderPatchPlacement SelectMapDoorPatch(MapPatchFlags const & flags, u32
     }
     if (index == DOOR_HOT_SPRING_ENTRANCE && winter) {
         return FieldRenderPatchPlacement(
-            &gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_HOT_SPRING_ENTRANCE_DOOR_WINTER_CLOSED],
+            &gHotSpringEntranceDoorWinterClosedPatch,
             gMapDoorPatches[index].tile_x, gMapDoorPatches[index].tile_y);
     }
     return FieldRenderPatchPlacement(gMapDoorPatches[index].closed_patch,

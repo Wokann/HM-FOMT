@@ -543,12 +543,12 @@ EC void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index)
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_CHICKEN_COOP:
     case MAP_DATA_CHICKEN_COOP_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_FEED_TROUGH],
+        ApplyMapTilePatch(map, gCoopFeedTroughPatch,
             gFieldRenderPatchArgumentData.coop_feed_x[index], 8);
         break;
     case MAP_DATA_TUTORIAL_CHICKEN_COOP:
     {
-        FieldRenderRectDescriptor const & patch = gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_FEED_TROUGH];
+        FieldRenderRectDescriptor const & patch = gCoopFeedTroughPatch;
         u8 const * coordinates = gFieldRenderPatchArgumentData.tutorial_chicken_coop_feed_x;
         ApplyMapTilePatch(map, patch,
             coordinates[index], 4);
@@ -563,8 +563,7 @@ EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_BARN:
         if (trough >= BARN_PREGNANCY_FEED_TROUGH_NORTH) {
-            FieldRenderRectDescriptor const & patch =
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
             u8 const * coordinates =
                 reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
             u32 byte_offset = (trough - BARN_PREGNANCY_FEED_TROUGH_NORTH) * sizeof(FeedTroughTilePosition);
@@ -575,8 +574,7 @@ EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
             break;
         }
         {
-            FieldRenderRectDescriptor const & patch =
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
             u8 const * coordinates =
                 reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed);
             u32 byte_offset = trough * sizeof(FeedTroughTilePosition);
@@ -588,8 +586,7 @@ EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
         break;
     case MAP_DATA_BARN_UPGRADE_1:
         if (trough >= BARN_PREGNANCY_FEED_TROUGH_NORTH) {
-            FieldRenderRectDescriptor const & patch =
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
             u8 const * coordinates =
                 reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
             u32 byte_offset = (trough - BARN_PREGNANCY_FEED_TROUGH_NORTH) * sizeof(FeedTroughTilePosition);
@@ -600,8 +597,7 @@ EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
             break;
         }
         {
-            FieldRenderRectDescriptor const & patch =
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
             u8 const * coordinates =
                 reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed)
                 + BARN_FEED_TROUGH_NORTH_ROW_SLOT_05 * sizeof(FeedTroughTilePosition);
@@ -614,8 +610,7 @@ EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
         break;
     case MAP_DATA_TUTORIAL_BARN:
         {
-            FieldRenderRectDescriptor const & patch =
-                gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_BARN_FEED_TROUGH];
+            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
             u8 const * tutorial_coordinates = gFieldRenderPatchArgumentData.tutorial_barn_feed_x;
             ApplyMapTilePatch(map, patch, tutorial_coordinates[trough], 5);
         }
@@ -628,13 +623,13 @@ EC void PrepareWorldMapClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU], 0x19, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, 0x19, 0xF);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU], 0x28, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, 0x28, 0xF);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_MENU], 0x36, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockMenuPatch, 0x36, 0xF);
         break;
     }
     map->view_changed = true;
@@ -644,13 +639,13 @@ EC void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 0x19, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, 0x19, 0xF);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 0x28, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, 0x28, 0xF);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_CLOCK_RESTORE], 0x36, 0xF);
+        ApplyMapTilePatch(map, gFarmHouseClockRestorePatch, 0x36, 0xF);
         break;
     }
     map->view_changed = true;
@@ -660,10 +655,10 @@ EC void PrepareWorldMapCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_MENU], 0xB, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingMenuPatch, 0xB, 3);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_MENU], 0x13, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingMenuPatch, 0x13, 3);
         break;
     }
     map->view_changed = true;
@@ -673,10 +668,10 @@ EC void RestoreWorldMapAfterCookingMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_RESTORE], 0xB, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingRestorePatch, 0xB, 3);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_COOKING_RESTORE], 0x13, 3);
+        ApplyMapTilePatch(map, gFarmHouseCookingRestorePatch, 0x13, 3);
         break;
     }
     map->view_changed = true;
@@ -686,10 +681,10 @@ EC void PrepareWorldMapRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_MENU], 0xF, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeMenuPatch, 0xF, 2);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_MENU], 0x17, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeMenuPatch, 0x17, 2);
         break;
     }
     map->view_changed = true;
@@ -699,10 +694,10 @@ EC void RestoreWorldMapAfterRecipeMenu(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_RESTORE], 0xF, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeRestorePatch, 0xF, 2);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECIPE_RESTORE], 0x17, 2);
+        ApplyMapTilePatch(map, gFarmHouseRecipeRestorePatch, 0x17, 2);
         break;
     }
     map->view_changed = true;
@@ -712,13 +707,13 @@ EC void ShowWorldMapEmptyRecordPlayer(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY], 1, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, 1, 0x11);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY], 0x10, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, 0x10, 0x11);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_EMPTY], 0x18, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerEmptyPatch, 0x18, 0x11);
         break;
     default:
         return;
@@ -730,13 +725,13 @@ EC void ShowWorldMapRecordPlayerWithAlbum(GameSceneWorldMap * map)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_FARMHOUSE:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM], 1, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, 1, 0x11);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM], 0x10, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, 0x10, 0x11);
         break;
     case MAP_DATA_FARMHOUSE_UPGRADE_2:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_FARMHOUSE_RECORD_PLAYER_WITH_ALBUM], 0x18, 0x11);
+        ApplyMapTilePatch(map, gFarmHouseRecordPlayerWithAlbumPatch, 0x18, 0x11);
         break;
     default:
         return;
@@ -748,13 +743,13 @@ EC void RefreshWorldMapCoopIncubator(GameSceneWorldMap * map, u32 incubator)
 {
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_TUTORIAL_CHICKEN_COOP:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, 0xD);
+        ApplyMapTilePatch(map, gCoopIncubatorPatch, 1, 0xD);
         break;
     case MAP_DATA_CHICKEN_COOP:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, 0x11);
+        ApplyMapTilePatch(map, gCoopIncubatorPatch, 1, 0x11);
         break;
     case MAP_DATA_CHICKEN_COOP_UPGRADE_1:
-        ApplyMapTilePatch(map, gFieldRenderRectDescriptors[FIELD_RENDER_PATCH_COOP_INCUBATOR], 1, incubator == 0 ? 0x11 : 0xD);
+        ApplyMapTilePatch(map, gCoopIncubatorPatch, 1, incubator == 0 ? 0x11 : 0xD);
         break;
     default:
         return;
