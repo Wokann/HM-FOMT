@@ -52,9 +52,8 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
 {
     EnableHardwareForcedBlank(core);
     ObjTileCollectionEntry tiles;
-    ReleaseObjTileHandle(&tiles, tiles.handle);
-    tiles.handle = AllocateObjTileHandle(&tiles, 3);
-    u32 tile_index = GetObjTileIndex(&tiles, tiles.handle);
+    tiles.Reset(3);
+    u32 tile_index = tiles.GetTileIndex();
     InitializeNameInputScreen(core);
     InitializeNameInputCursorSprites(core, tile_index);
     ResetNameInputCore(core);

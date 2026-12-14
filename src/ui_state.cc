@@ -233,7 +233,7 @@ EC inline void UploadUiTextRows(UiTextRowOutput * object)
 // Emit the three visible rows, retaining OAM affine coefficients.
 EC inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState * sprites)
 {
-    i32 palette = GetObjPaletteBank(object->palette, object->palette->handle);
+    i32 palette = object->palette->GetIndex();
     if (palette >= 0) {
         for (int row = 0, y = 107; row <= 2; ++row, y += 17) {
             int index = row + object->top_row;
@@ -246,7 +246,7 @@ EC inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferStat
                 attributes.bits.shape = 1;
                 attributes.bits.size = 2;
                 if (entry.state.HasHandle())
-                    attributes.bits.tile_index = GetObjTileIndex(&entry.state, entry.state.handle);
+                    attributes.bits.tile_index = entry.state.GetTileIndex();
                 else
                     attributes.bits.affine_mode = 2;
                 AppendUiTextRowSprite(sprites, attributes, x, y, palette);
@@ -380,17 +380,6 @@ static inline UiDmaTransferQueue & SetUiTransfer(UiDmaTransferQueue & queue,
 static inline i32 ReadUiPhase(UiTextStream const & text)
 {
     return static_cast<i32>(text.phase);
-}
-
-static inline bool HasUiHandle(u32 handle)
-{
-    return handle != 0;
-}
-
-template <class Entry>
-static inline bool HasUiHandle(Entry const & entry)
-{
-    return HasUiHandle(entry.handle);
 }
 
 enum UiWindowPhase
@@ -575,7 +564,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             {
                 UiTextRowOutput * text_output = &output;
                 ObjPaletteCollectionEntry * text_palette = text_output->palette;
-                i32 palette_bank = ::GetObjPaletteBank(text_palette, text_palette->handle);
+                i32 palette_bank = text_palette->GetIndex();
                 if (palette_bank >= 0) {
                     UiSpriteAttributes sprite;
                     i32 next_row, palette_bits;
@@ -606,8 +595,9 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                                 row_template.pair.position_and_mode =
                                     ((((row_template.pair.position_and_mode | mosaic) & 0xFFFF3FFF) | 0x4000)
                                     & 0x3FFFFFFF) | 0x80000000;
-                                if (HasUiHandle(entry->state.handle)) {
-                                    u32 tile = (::GetObjTileIndex(tile_allocation, entry->state.handle) << 22) >> 22;
+                                ObjTileCollectionEntry const & allocation = entry->state;
+                                if (allocation.HasHandle()) {
+                                    u32 tile = (::GetObjTileIndex(tile_allocation, allocation.handle) << 22) >> 22;
                                     u32 field_mask = 0xFFFFFC00;
                                     row_template.pair.tile_palette_and_matrix =
                                         (row_template.pair.tile_palette_and_matrix & field_mask) | tile;
@@ -652,8 +642,8 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             WRITE_UI_DISPLAY_HALFWORD(display->registers.window_vertical[0], 0x68A0);
 
             if (portrait_flags.active
-                && HasUiHandle(choice_state) && HasUiHandle(portrait_palette)) {
-                if (heart_indicator_visible && HasUiHandle(heart_indicator_palette)) {
+                && choice_state.HasHandle() && portrait_palette.HasHandle()) {
+                if (heart_indicator_visible && heart_indicator_palette.HasHandle()) {
                     IndexedResourceUpdateResult update = ::UpdateIndexedResourceHandle(&heart_indicator_handle);
                     IndexedResourceGroupResult frame = heart_indicator_handle.GetGroupData();
                     if (update.flags.group_changed) {
@@ -710,7 +700,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 ::DrawIndexedResourceSprites(sprites, frame.sprites.Data(), frame.sprites.Count(), &placement);
             }
 
-            if (nameplate_flags.active && HasUiHandle(choice_state)) {
+            if (nameplate_flags.active && choice_state.HasHandle()) {
                 u16 & window_inside = display->registers.window_inside;
                 window_inside |= UI_WINDOW_ALL_LAYERS << 8;
                 display->registers.window_outside |= (UI_WINDOW_ALL_LAYERS & ~(1 << background)) << 8;

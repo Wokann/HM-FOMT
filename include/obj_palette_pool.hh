@@ -80,6 +80,8 @@ struct ObjPaletteCollectionEntry {
         handle = RetainObjPaletteHandle(this, value.handle);
     }
 
+    bool HasHandle() const { return handle != 0; }
+
     u32 GetIndex()
     {
         return GetObjPaletteBank(this, handle);

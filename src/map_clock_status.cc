@@ -69,20 +69,10 @@ MapClockStatusHudContent::~MapClockStatusHudContent()
     delete state;
 }
 
-static inline bool HudHasHandle(ObjPaletteCollectionEntry const & entry)
-{
-    return entry.handle != 0;
-}
-
-static inline bool HudHasHandle(ObjTileCollectionEntry const & entry)
-{
-    return entry.handle != 0;
-}
-
 static inline void DrawHudTileBuffer(MapClockStatusHudTileBuffer & tiles,
     i32 x, i32 y, u32 palette, HardwareSpriteBufferState * buffer, HardwareLinkedList * queue)
 {
-    if (HudHasHandle(tiles.tile_allocation)) {
+    if (tiles.tile_allocation.HasHandle()) {
         u32 tile = tiles.tile_allocation.GetTileIndex();
         if (tiles.dirty && !tiles.upload.IsQueued()) {
             tiles.upload.QueueCopy(tiles.tiles,
@@ -105,7 +95,8 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     HardwareSpriteBufferState * buffer, HardwareLinkedList * queue)
 {
     MapClockStatusHudData * state = hud->state;
-    if (!HudHasHandle(state->palette)) return;
+    if (!state->palette.HasHandle())
+        return;
     u32 palette = state->palette.GetIndex();
     if (state->palette_dirty && !state->palette_upload.IsQueued()) {
         state->palette_upload.QueueCopy(
@@ -120,7 +111,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
     HardwareSpriteOamRecord base = {};
     base.mosaic = 1;
     base.size = 1;
-    if (HudHasHandle(state->weather_tiles)) {
+    if (state->weather_tiles.HasHandle()) {
         u32 tile = state->weather_tiles.GetTileIndex();
         if (state->weather_tiles_dirty && !state->weather_tile_upload.IsQueued()) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(&state->weather_and_button_archive, state->weather);
@@ -136,7 +127,8 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         sprite.palette_bank = static_cast<u16>(palette);
         buffer->AppendSprite(sprite);
     }
-    if (!HudHasHandle(state->tool_icon_tiles) || !HudHasHandle(state->tool_icon_palette)) return;
+    if (!state->tool_icon_tiles.HasHandle() || !state->tool_icon_palette.HasHandle())
+        return;
     HardwareSpriteOamRecord sprite = base;
     sprite.y = draw_y;
     sprite.x = draw_x + 88;
@@ -159,7 +151,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         sprite.palette_bank = static_cast<u16>(tool_palette);
         buffer->AppendSprite(sprite);
     }
-    if (HudHasHandle(state->tool_button_tiles)) {
+    if (state->tool_button_tiles.HasHandle()) {
         u32 tile = state->tool_button_tiles.GetTileIndex();
         if (state->tool_button_tiles_dirty && !state->tool_button_upload.IsQueued()) {
             IndexedResourceGroupResult group = ResolveIndexedResourceGroup(

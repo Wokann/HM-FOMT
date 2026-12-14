@@ -74,8 +74,7 @@ u32 GameSceneSpriteBase::Submit(WorldSpriteDrawBuffer * buffer, i32 x, i32 y,
     u32 priorities, u32 sort_key, IndexedResourceSpriteRange const & range,
     GameObjectBase * palette_source) const
 {
-    bool has_handle = tiles.handle != 0;
-    if (has_handle) {
+    if (tiles.HasHandle()) {
         u32 first_tile = tile_index;
         GameScenePaletteIndices const & palette_indices = palettes;
         return SubmitWorldSpriteRecords(buffer, x, y, priorities, sort_key,
