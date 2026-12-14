@@ -4,7 +4,7 @@
 #include "game_state.hh"
 #include "hardware_blend.hh"
 #include "hardware_dma.hh"
-#include "map_tile_patch_frame_header.h"
+#include "graphics/others/farm_map_styles.h"
 #include "compression.hh"
 #include "allocation_failure.hh"
 #include "unknown_inlines.hh"
@@ -137,17 +137,11 @@ extern u8 const gFarmMapBackgroundTilesLz[];
 extern u8 const gFarmMapBg1TilemapLz[];
 extern u8 const gFarmMapBg2TilemapLz[];
 extern u8 const gFarmMapBg3TilemapLz[];
-extern MapTilePatchFrameHeader const gFarmMapDoghouseStyleTiles;
-extern MapTilePatchFrameHeader const gFarmMapMailboxStyleTiles;
-extern MapTilePatchFrameHeader const gFarmMapWindowStyleTiles;
 extern u16 const gFarmMapWinterBackgroundPalette[];
 extern u8 const gFarmMapWinterBackgroundTilesLz[];
 extern u8 const gFarmMapWinterBg1TilemapLz[];
 extern u8 const gFarmMapWinterBg2TilemapLz[];
 extern u8 const gFarmMapWinterBg3TilemapLz[];
-extern MapTilePatchFrameHeader const gFarmMapWinterDoghouseStyleTiles;
-extern MapTilePatchFrameHeader const gFarmMapWinterMailboxStyleTiles;
-extern MapTilePatchFrameHeader const gFarmMapWinterWindowStyleTiles;
 }
 
 static inline volatile u16 * GetFarmMapOverlayTile(u32 first_screen, u32 x, u32 y)
@@ -251,24 +245,30 @@ void FarmMapScreenCore::LoadGraphics()
 
     i32 style = save->farm.farm_house.GetDoghouseStyle();
     {
-        MapTilePatchFrameHeader const * bank = winter ? &gFarmMapWinterDoghouseStyleTiles : &gFarmMapDoghouseStyleTiles;
-        u8 const * tiles = reinterpret_cast<u8 const *>(bank + 1);
-        CopyHardwareDma3(tiles + bank->tiles_per_frame * style * TILE_SIZE_4BPP, BG_VRAM_TILES[DoghouseTile], bank->tiles_per_frame * TILE_SIZE_4BPP);
+        FarmMapDoghouseStyleTiles const * bank = winter
+            ? &gFarmMapWinterDoghouseStyleTiles : &gFarmMapDoghouseStyleTiles;
+        u8 const * tiles = bank->tiles;
+        CopyHardwareDma3(tiles + bank->header.tiles_per_frame * style * TILE_SIZE_4BPP,
+            BG_VRAM_TILES[DoghouseTile], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
     }
     SetTilemapPalette(SceneryScreen, 24, 3, 2, 2, gFarmMapScreenDoghouseStylePalettes[style]);
     style = save->farm.farm_house.GetMailboxStyle();
     {
-        MapTilePatchFrameHeader const * bank = winter ? &gFarmMapWinterMailboxStyleTiles : &gFarmMapMailboxStyleTiles;
-        u8 const * tiles = reinterpret_cast<u8 const *>(bank + 1);
-        CopyHardwareDma3(tiles + bank->tiles_per_frame * style * TILE_SIZE_4BPP, BG_VRAM_TILES[MailboxTile], bank->tiles_per_frame * TILE_SIZE_4BPP);
+        FarmMapMailboxStyleTiles const * bank = winter
+            ? &gFarmMapWinterMailboxStyleTiles : &gFarmMapMailboxStyleTiles;
+        u8 const * tiles = bank->tiles;
+        CopyHardwareDma3(tiles + bank->header.tiles_per_frame * style * TILE_SIZE_4BPP,
+            BG_VRAM_TILES[MailboxTile], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
     }
     SetTilemapPalette(SceneryScreen, 17, 3, 1, 2,
         gFarmMapScreenMailboxStylePalettes[style + winter * 3]);
 
-    MapTilePatchFrameHeader const * bank = winter ? &gFarmMapWinterWindowStyleTiles : &gFarmMapWindowStyleTiles;
+    FarmMapWindowStyleTiles const * bank = winter
+        ? &gFarmMapWinterWindowStyleTiles : &gFarmMapWindowStyleTiles;
     i32 window_style = save->farm.farm_house.GetWindowStyle();
-    u8 const * tiles = reinterpret_cast<u8 const *>(bank + 1);
-    CopyHardwareDma3(tiles + window_style * bank->tiles_per_frame * TILE_SIZE_4BPP, BG_VRAM_TILES[0], bank->tiles_per_frame * TILE_SIZE_4BPP);
+    u8 const * tiles = bank->tiles;
+    CopyHardwareDma3(tiles + window_style * bank->header.tiles_per_frame * TILE_SIZE_4BPP,
+        BG_VRAM_TILES[0], bank->header.tiles_per_frame * TILE_SIZE_4BPP);
 }
 
 void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)

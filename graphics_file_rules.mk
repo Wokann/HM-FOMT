@@ -37,7 +37,8 @@ GRAPHICS_C_OBJECTS := $(BUILD_DIR)/src/graphics.o \
     $(BUILD_DIR)/graphics/others/font/font_data.o $(BUILD_DIR)/graphics/others/font/special_glyphs.o \
     $(INTRO_INDEXED_ARCHIVE_SOURCE_OBJ)
 GRAPHICS_C_DEPS := $(GRAPHICS_C_OBJECTS:.o=.d)
-GRAPHICS_CC_OBJECTS := $(BUILD_DIR)/src/field_render_farm_house_data.o
+GRAPHICS_CC_OBJECTS := $(BUILD_DIR)/src/field_render_farm_house_data.o \
+    $(BUILD_DIR)/src/farm_map_screen.o
 GRAPHICS_CC_DEPS := $(GRAPHICS_CC_OBJECTS:.o=.d)
 
 $(GRAPHICS_C_OBJECTS) $(GRAPHICS_CC_OBJECTS): FOMT_C_INCBIN := 1
