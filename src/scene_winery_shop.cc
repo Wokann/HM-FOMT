@@ -167,7 +167,7 @@ void WineryShopSceneCore::Run()
                             if (save->farm.farm_house.GetFridge() != nullptr)
                                 fridge_amount = save->farm.farm_house.GetFridge()->GetAmountOf(offer->food_id);
                             if (!IsHeldItemEmpty(&save->farmer.held_item)
-                                && save->farmer.held_item.GetKind() == HeldItem::KIND_FOOD
+                                && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_FOOD
                                 && GetHeldFood(&save->farmer.held_item).GetId() == offer->food_id)
                                 held_amount = 1;
 

@@ -22,9 +22,9 @@ Dog::Dog()
     state_data.movement.behavior = 0;
 }
 
-Dog::GrowthStage Dog::GetGrowthStage() const
+u32 Dog::GetGrowthStage() const
 {
-    return GetAge() < 60 ? STAGE_0 : STAGE_1;
+    return GetAge() < 60 ? ANIMAL_PET_GROWTH_STAGE_YOUNG : ANIMAL_PET_GROWTH_STAGE_ADULT;
 }
 
 void Dog::SetMovementState(DogMovementState const * param)

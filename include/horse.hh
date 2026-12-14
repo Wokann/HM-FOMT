@@ -2,6 +2,7 @@
 #define HORSE_HH
 
 #include "prelude.h"
+#include "constants/animals.h"
 
 #include "pet.hh"
 #include "unknown_types.hh"
@@ -16,16 +17,10 @@ struct HorseMovementState {
 
 struct Horse : public Pet
 {
-    enum GrowthStage
-    {
-        STAGE_0,
-        STAGE_1,
-    };
-
     Horse(char const * name, ActorLocation const & location, u32 age);
     Horse(ActorLocation const & location, u32 age);
 
-    GrowthStage GetGrowthStage() const;
+    u32 GetGrowthStage() const;
     void SetMovementState(HorseMovementState const * param);
     void SetApproachState(AnimalApproachPayload const * param);
     void SetPushedState(UnkBarnAnimal2C const * command);

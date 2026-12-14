@@ -643,7 +643,7 @@ i32 YodelRanchShopSceneCore::Run()
                             for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                 if (contest == -1 || i != contest) {
                                     Cow * cow = save->farm.barn.GetCow(i);
-                                    if (cow && !cow->IsPregnant() && cow->GetGrowthStage() == Cow::STAGE_2)
+                                    if (cow && !cow->IsPregnant() && cow->GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT)
                                         break;
                                 }
                             }
@@ -664,7 +664,7 @@ i32 YodelRanchShopSceneCore::Run()
                                             continue;
                                         // Leave r4 available for the sale entry offset after the growth check.
                                         asm("" : : : "r4");
-                                        if (cow->GetGrowthStage() == Cow::STAGE_2) {
+                                        if (cow->GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT) {
                                             animal_menu.PushBack(9);
                                             animals[slot].animal_index = i;
                                             animals[slot].price = GetAnimalSalePrice(i, 0);
@@ -687,7 +687,7 @@ i32 YodelRanchShopSceneCore::Run()
                             for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                 if (contest == -1 || i != contest) {
                                     Sheep * sheep = save->farm.barn.GetSheep(i);
-                                    if (sheep && !sheep->IsPregnant() && sheep->GetGrowthStage() == Sheep::STAGE_1)
+                                    if (sheep && !sheep->IsPregnant() && sheep->GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT)
                                         break;
                                 }
                             }
@@ -709,7 +709,7 @@ i32 YodelRanchShopSceneCore::Run()
                                             continue;
                                         // Leave r4 available for the sale entry offset after the growth check.
                                         asm("" : : : "r4");
-                                        if (sheep->GetGrowthStage() == Sheep::STAGE_1) {
+                                        if (sheep->GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT) {
                                             animal_menu.PushBack(10);
                                             animals[slot].animal_index = i;
                                             animals[slot].price = GetAnimalSalePrice(i, 1);

@@ -2,22 +2,17 @@
 #define SHEEP_HH
 
 #include "prelude.h"
+#include "constants/animals.h"
 
 #include "barn_animal.hh"
 
 struct Sheep : public BarnAnimal
 {
-    enum GrowthStage
-    {
-        STAGE_0,
-        STAGE_1,
-    };
-
     Sheep(char const * name, ActorLocation const & location, u32 age, u32 days_fed);
     Sheep(ActorLocation const & location, u32 age, u32 days_fed);
     Sheep(Sheep const & other);
 
-    GrowthStage GetGrowthStage() const;
+    u32 GetGrowthStage() const;
     bool IsSheared() const;
     bool CanBeSheared() const;
     bool CanBeMadePregnant() const;

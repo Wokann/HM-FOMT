@@ -635,7 +635,7 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
     // Explicit skips keep the carried-item paths out of the location lookups.
     if (player.HasShippingBasket()) {
         HeldItem const & held = player.held_item;
-        if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_BASKET)
+        if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_BASKET)
             goto basket_done;
         AddFarmMapLocation(this, save->shipping_basket.GetLocation(), 3);
     }
@@ -644,7 +644,7 @@ basket_done:
     if (player.HasDogBall()) {
         HeldItem const & held = player.held_item;
         if (!IsHeldItemEmpty(&held)
-            && held.GetKind() == HeldItem::KIND_ARTICLE
+            && held.GetKind() == HELD_ITEM_KIND_ARTICLE
             && held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
             goto ball_done;
         if (static_cast<i32>(player.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL)) >= 0)
@@ -688,7 +688,7 @@ ball_done:
         if (contest_chicken < 0 || index != static_cast<u32>(contest_chicken)) {
             Chicken const * chicken = coop.GetChicken(index);
             if (chicken != nullptr) {
-                u32 entry = chicken->GetGrowthStage() == Chicken::STAGE_1 ? 5 : 6;
+                u32 entry = chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? 5 : 6;
                 AddFarmMapLocation(this, chicken->GetLocation(), entry);
             }
         }

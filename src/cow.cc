@@ -15,27 +15,27 @@ Cow::Cow(ActorLocation const & location, u32 age, u32 days_fed)
     milked = false;
 }
 
-Cow::GrowthStage Cow::GetGrowthStage() const
+u32 Cow::GetGrowthStage() const
 {
     u32 days_fed = GetDaysFed();
     u32 age = GetAge();
 
     if (days_fed < 14 && age < 20)
-        return STAGE_0;
+        return ANIMAL_COW_GROWTH_STAGE_CALF;
     else if (days_fed < 21 && age < 34)
-        return STAGE_1;
+        return ANIMAL_COW_GROWTH_STAGE_YOUNG;
     else
-        return STAGE_2;
+        return ANIMAL_COW_GROWTH_STAGE_ADULT;
 }
 
 bool Cow::CanBeMilked() const
 {
-    return !milked && !IsPregnant() && !IsSick() && !IsUnhappy() && GetGrowthStage() == STAGE_2;
+    return !milked && !IsPregnant() && !IsSick() && !IsUnhappy() && GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT;
 }
 
 bool Cow::CanBeMadePregnant() const
 {
-    return !IsPregnant() && !IsSick() && GetGrowthStage() == STAGE_2;
+    return !IsPregnant() && !IsSick() && GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT;
 }
 
 bool Cow::HasBeenMilked() const

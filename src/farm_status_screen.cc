@@ -644,11 +644,11 @@ FarmStatusChickenPage::FarmStatusChickenPage(ScrollMenu * menu, GameStateSaveIma
             u8 const * tiles;
             u16 const * palette;
             switch (chicken->GetGrowthStage()) {
-            case Chicken::STAGE_1:
+            case ANIMAL_CHICKEN_GROWTH_STAGE_ADULT:
                 tiles = gAdultChickenIconTiles;
                 palette = gAdultChickenIconPalette;
                 break;
-            case Chicken::STAGE_0:
+            case ANIMAL_CHICKEN_GROWTH_STAGE_CHICK:
             default:
                 tiles = gChickIconTiles;
                 palette = gChickIconPalette;
@@ -672,8 +672,8 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
         if (cow) {
             u8 const * tiles;
             u16 const * palette;
-            switch (static_cast<u32>(cow->GetGrowthStage())) {
-            case Cow::STAGE_2:
+            switch (cow->GetGrowthStage()) {
+            case ANIMAL_COW_GROWTH_STAGE_ADULT:
                 tiles = gAdultCowIconTiles;
                 palette = gAdultCowIconPalette;
                 if (cow->IsPregnant()) {
@@ -684,11 +684,11 @@ FarmStatusCowPage::FarmStatusCowPage(ScrollMenu * menu, GameStateSaveImage * ima
                     palette = gMilkedCowIconPalette;
                 }
                 break;
-            case Cow::STAGE_1:
+            case ANIMAL_COW_GROWTH_STAGE_YOUNG:
                 tiles = gYoungCowIconTiles;
                 palette = gYoungCowIconPalette;
                 break;
-            case Cow::STAGE_0:
+            case ANIMAL_COW_GROWTH_STAGE_CALF:
             default:
                 tiles = gCalfIconTiles;
                 palette = gCalfIconPalette;
@@ -713,7 +713,7 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
             u8 const * tiles;
             u16 const * palette;
             switch (sheep->GetGrowthStage()) {
-            case Sheep::STAGE_1:
+            case ANIMAL_SHEEP_GROWTH_STAGE_ADULT:
                 tiles = gAdultSheepIconTiles;
                 palette = gAdultSheepIconPalette;
                 if (sheep->IsPregnant()) {
@@ -724,7 +724,7 @@ FarmStatusSheepPage::FarmStatusSheepPage(ScrollMenu * menu, GameStateSaveImage *
                     palette = gShearedSheepIconPalette;
                 }
                 break;
-            case Sheep::STAGE_0:
+            case ANIMAL_SHEEP_GROWTH_STAGE_LAMB:
             default:
                 tiles = gLambIconTiles;
                 palette = gLambIconPalette;

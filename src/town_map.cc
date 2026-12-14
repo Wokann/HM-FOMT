@@ -591,7 +591,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
 
     if (farmer->HasShippingBasket()) {
         HeldItem const * held = &save->farmer.held_item;
-        if (IsHeldItemEmpty(held) || static_cast<i32>(held->GetKind()) != HeldItem::KIND_BASKET) {
+        if (IsHeldItemEmpty(held) || static_cast<i32>(held->GetKind()) != HELD_ITEM_KIND_BASKET) {
             {
                 ShippingBasketContents const * basket = &core->save->shipping_basket;
                 new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(basket))
@@ -606,7 +606,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     if (farmer->HasDogBall()) {
         HeldItem const * held = &farmer->held_item;
         if (IsHeldItemEmpty(held)
-            || static_cast<i32>(held->GetKind()) != HeldItem::KIND_ARTICLE
+            || static_cast<i32>(held->GetKind()) != HELD_ITEM_KIND_ARTICLE
             || held->GetArticle().GetId() != ITEM_ARTICLE_BALL) {
             if (static_cast<i32>(farmer->rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL)) < 0) {
                 FarmHouse const & house = core->save->farm.farm_house;

@@ -19,17 +19,17 @@ Chicken::Chicken(ActorLocation const & location, u32 age, u32 days_fed)
     unk_28.unk_02 = 0;
 }
 
-Chicken::GrowthStage Chicken::GetGrowthStage() const
+u32 Chicken::GetGrowthStage() const
 {
     if (GetAge() < 7)
-        return STAGE_0;
+        return ANIMAL_CHICKEN_GROWTH_STAGE_CHICK;
     else
-        return STAGE_1;
+        return ANIMAL_CHICKEN_GROWTH_STAGE_ADULT;
 }
 
 bool Chicken::method_0809BCC0() const
 {
-    return GetGrowthStage() == STAGE_1 && !IsSick() && !IsUnhappy();
+    return GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT && !IsSick() && !IsUnhappy();
 }
 
 void Chicken::SetFed()

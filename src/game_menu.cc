@@ -817,7 +817,7 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
     output.Clear();
 
     switch (item->GetKind()) {
-    case HeldItem::KIND_FOOD:
+    case HELD_ITEM_KIND_FOOD:
         if (IsHeldItemWrapped(item)) {
             output = GetHeldFood(item).GetName();
             output += gItemStatusWrappedAsPresentTextRef;
@@ -827,7 +827,7 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         }
         break;
 
-    case HeldItem::KIND_ARTICLE:
+    case HELD_ITEM_KIND_ARTICLE:
         if (IsHeldItemWrapped(item)) {
             output = item->GetArticle().GetName();
             output += gItemStatusWrappedAsPresentTextRef;
@@ -837,8 +837,8 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         }
         break;
 
-    case HeldItem::KIND_DOG: {
-        if (core->save->dog.GetGrowthStage() == Dog::STAGE_1)
+    case HELD_ITEM_KIND_DOG: {
+        if (core->save->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_ADULT)
             output = gText_AnimalStatus_Dog;
         else
             output = gText_AnimalStatus_Puppy;
@@ -849,9 +849,9 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         break;
     }
 
-    case HeldItem::KIND_CHICKEN: {
+    case HELD_ITEM_KIND_CHICKEN: {
         Chicken * chicken = core->save->farm.coop.GetChicken(GetHeldChickenSlot(item));
-        if (chicken->GetGrowthStage() == Chicken::STAGE_1)
+        if (chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT)
             output = gText_AnimalStatus_Chicken;
         else
             output = gText_AnimalStatus_Chick;
@@ -869,7 +869,7 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         break;
     }
 
-    case HeldItem::KIND_BASKET: {
+    case HELD_ITEM_KIND_BASKET: {
         char count[12];
         output = gText_ItemStatus_BasketName;
 #if defined(REGION_JP)
@@ -889,7 +889,7 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
         break;
     }
 
-    case HeldItem::KIND_ACTOR_GRAPHIC:
+    case HELD_ITEM_KIND_ACTOR_GRAPHIC:
         break;
     }
     return result;

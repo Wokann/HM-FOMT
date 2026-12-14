@@ -521,7 +521,7 @@ void SupermarketPurchaseSceneCore::Run()
     if (save->farm.farm_house.GetFridge() != nullptr)
         fridge_count = save->farm.farm_house.GetFridge()->GetAmountOf(selected->item_id);
     if (!IsHeldItemEmpty(&save->farmer.held_item)
-        && save->farmer.held_item.GetKind() == HeldItem::KIND_FOOD) {
+        && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
         Food held = GetHeldFood(&save->farmer.held_item);
         bool same_food = (held.GetId() == selected->item_id);
         if (same_food)

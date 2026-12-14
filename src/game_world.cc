@@ -1320,7 +1320,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
             if (save->event_state.frisbee_tournament_player_dog_entry_selected)
                 break;
             HeldItem const & hand = save->farmer.held_item;
-            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_DOG)
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_DOG)
                 break;
             entity = new DogActor(this, &save->dog, &save->ball_location);
             break;
@@ -1342,7 +1342,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
         {
             u32 const index = entity_id - ENTITY_ANIMAL_CHICKEN_SLOT_1;
             HeldItem const & hand = save->farmer.held_item;
-            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_CHICKEN &&
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_CHICKEN &&
                 GetHeldChickenSlot(&hand) == index)
                 break;
             if (index == static_cast<u32>(save->farm.coop.GetContestAnimalIndex()))
@@ -1402,7 +1402,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
             if (!save->farmer.HasDogBall())
                 break;
             HeldItem const & hand = save->farmer.held_item;
-            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_ARTICLE &&
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_ARTICLE &&
                 hand.GetArticle().GetId() == ITEM_ARTICLE_BALL)
                 break;
             i32 missing = save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL);
@@ -1419,7 +1419,7 @@ void GameSceneWorld::vfunc_38(u32 entity_id)
             if (!save->farmer.HasShippingBasket())
                 break;
             HeldItem const & hand = save->farmer.held_item;
-            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HeldItem::KIND_BASKET)
+            if (!IsHeldItemEmpty(&hand) && hand.GetKind() == HELD_ITEM_KIND_BASKET)
                 break;
             entity = new ShippingBasketEntity(this, &save->shipping_basket);
             break;

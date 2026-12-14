@@ -207,7 +207,7 @@ void SpecialMerchantShopSceneCore::Run()
                                 if (save->farm.farm_house.GetShelf() != nullptr)
                                     shelf_amount = save->farm.farm_house.GetShelf()->GetAmountOf(entry.item_id);
                                 if (!IsHeldItemEmpty(&save->farmer.held_item)
-                                    && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+                                    && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
                                     && save->farmer.held_item.GetArticle().GetId() == entry.item_id)
                                     held_amount = 1;
                                 char amount[16];

@@ -452,7 +452,7 @@ void CarpenterShopSceneCore::Run()
 
                             u32 owned_pack = save->farmer.rucksack.GetAmountOfArticles(ITEM_ARTICLE_GOLDEN_LUMBER);
                             if (!IsHeldItemEmpty(&save->farmer.held_item)
-                                && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+                                && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
                                 && save->farmer.held_item.GetArticle().GetId() == ITEM_ARTICLE_GOLDEN_LUMBER)
                                 held_one = 1;
                             if (save->farm.farm_house.GetShelf() != nullptr)

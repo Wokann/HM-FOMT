@@ -256,34 +256,34 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
     entry->y = row * 8;
     entry->x = 8;
     if (kind == FESTIVAL_ANIMAL_CHICKEN) {
-        switch (static_cast<u32>(static_cast<Chicken *>(animal)->GetGrowthStage())) {
-        case Chicken::STAGE_1:
+        switch (static_cast<Chicken *>(animal)->GetGrowthStage()) {
+        case ANIMAL_CHICKEN_GROWTH_STAGE_ADULT:
             SetFestivalPortrait<gAdultChickenIconTiles, gAdultChickenIconPalette>(portrait);
             break;
-        case Chicken::STAGE_0:
+        case ANIMAL_CHICKEN_GROWTH_STAGE_CHICK:
         default:
             SetFestivalPortrait<gChickIconTiles, gChickIconPalette>(portrait);
             break;
         }
     } else if (kind == FESTIVAL_ANIMAL_COW) {
-        switch (static_cast<u32>(static_cast<Cow *>(animal)->GetGrowthStage())) {
-        case Cow::STAGE_2:
+        switch (static_cast<Cow *>(animal)->GetGrowthStage()) {
+        case ANIMAL_COW_GROWTH_STAGE_ADULT:
             SetFestivalPortrait<gAdultCowIconTiles, gAdultCowIconPalette>(portrait);
             if (static_cast<Cow *>(animal)->IsPregnant()) {
                 SetFestivalPortrait<gPregnantCowIconTiles, gPregnantCowIconPalette>(portrait);
             }
             break;
-        case Cow::STAGE_1:
+        case ANIMAL_COW_GROWTH_STAGE_YOUNG:
             SetFestivalPortrait<gYoungCowIconTiles, gYoungCowIconPalette>(portrait);
             break;
-        case Cow::STAGE_0:
+        case ANIMAL_COW_GROWTH_STAGE_CALF:
         default:
             SetFestivalPortrait<gCalfIconTiles, gCalfIconPalette>(portrait);
             break;
         }
     } else {
-        switch (static_cast<u32>(static_cast<Sheep *>(animal)->GetGrowthStage())) {
-        case Sheep::STAGE_1:
+        switch (static_cast<Sheep *>(animal)->GetGrowthStage()) {
+        case ANIMAL_SHEEP_GROWTH_STAGE_ADULT:
             SetFestivalPortrait<gAdultSheepIconTiles, gAdultSheepIconPalette>(portrait);
             if (static_cast<Sheep *>(animal)->IsPregnant()) {
                 SetFestivalPortrait<gPregnantSheepIconTiles, gPregnantSheepIconPalette>(portrait);
@@ -292,7 +292,7 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
                 SetFestivalPortrait<gShearedSheepIconTiles, gShearedSheepIconPalette>(portrait);
             }
             break;
-        case Sheep::STAGE_0:
+        case ANIMAL_SHEEP_GROWTH_STAGE_LAMB:
         default:
             SetFestivalPortrait<gLambIconTiles, gLambIconPalette>(portrait);
             break;
@@ -811,7 +811,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                         *(core->selected_row + core->animal_slots.slots));
                     if (animal) {
                         FestivalSelectionEligibility status;
-                        if (animal->GetGrowthStage() == Chicken::STAGE_0)
+                        if (animal->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                             status = FESTIVAL_SELECTION_TOO_YOUNG;
                         else if (animal->IsSick())
                             status = FESTIVAL_SELECTION_SICK;
@@ -826,7 +826,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                         core->save->farm.barn.GetCow(*(core->selected_row + core->animal_slots.slots));
                     if (animal) {
                         FestivalSelectionEligibility status;
-                        if (static_cast<u32>(animal->GetGrowthStage()) <= Cow::STAGE_1)
+                        if (animal->GetGrowthStage() <= ANIMAL_COW_GROWTH_STAGE_YOUNG)
                             status = FESTIVAL_SELECTION_TOO_YOUNG;
                         else if (animal->IsSick())
                             status = FESTIVAL_SELECTION_SICK;
@@ -843,7 +843,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                         core->save->farm.barn.GetSheep(*(core->selected_row + core->animal_slots.slots));
                     if (animal) {
                         FestivalSelectionEligibility status;
-                        if (animal->GetGrowthStage() == Sheep::STAGE_0)
+                        if (animal->GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_LAMB)
                             status = FESTIVAL_SELECTION_TOO_YOUNG;
                         else if (animal->IsSick())
                             status = FESTIVAL_SELECTION_SICK;

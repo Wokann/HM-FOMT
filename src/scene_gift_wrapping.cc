@@ -77,7 +77,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
     {
         switch (held_item->GetKind())
         {
-        case HeldItem::KIND_FOOD:
+        case HELD_ITEM_KIND_FOOD:
         {
             u16 icon = GetHeldFood(held_item).GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
@@ -85,7 +85,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
         {
             u16 icon = held_item->GetArticle().GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
@@ -93,13 +93,13 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
-        case HeldItem::KIND_DOG:
+        case HELD_ITEM_KIND_DOG:
             if (save->dog.GetGrowthStage() == 0)
                 right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x3DA, 1);
             else
                 right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x374, 1);
             break;
-        case HeldItem::KIND_CHICKEN:
+        case HELD_ITEM_KIND_CHICKEN:
         {
             int slot = GetHeldChickenSlot(held_item);
             Chicken * chicken = save->farm.coop.GetChicken(slot);
@@ -112,10 +112,10 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             }
             break;
         }
-        case HeldItem::KIND_BASKET:
+        case HELD_ITEM_KIND_BASKET:
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, 0x35, 1);
             break;
-        case HeldItem::KIND_ACTOR_GRAPHIC:
+        case HELD_ITEM_KIND_ACTOR_GRAPHIC:
             break;
         }
     }
@@ -192,7 +192,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
         }
         switch (held_item->GetKind())
         {
-        case HeldItem::KIND_FOOD:
+        case HELD_ITEM_KIND_FOOD:
             if (IsHeldItemWrapped(held_item))
             {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
@@ -207,7 +207,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
                 phase = 1;
             }
             break;
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
             if (IsHeldItemWrapped(held_item))
             {
                 SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_CannotWrap, 0, nullptr);
@@ -229,7 +229,7 @@ void GiftWrappingSceneCore::BeginWrap(i32 selection)
                 phase = 1;
             }
             break;
-        case HeldItem::KIND_DOG:
+        case HELD_ITEM_KIND_DOG:
             SetUiWindowTextAtSpeedWithVariables(&ui, gText_GiftWrap_DogWarning, 0, nullptr);
             ui.ShowPortrait(0x45);
             phase = 2;

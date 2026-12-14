@@ -358,23 +358,23 @@ PlayerActor::~PlayerActor()
     HeldItem const & held = farmer->held_item;
     if (!IsHeldItemEmpty(&held)) {
         switch (held.GetKind()) {
-        case HeldItem::KIND_FOOD:
-        case HeldItem::KIND_ACTOR_GRAPHIC:
+        case HELD_ITEM_KIND_FOOD:
+        case HELD_ITEM_KIND_ACTOR_GRAPHIC:
             break;
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
             if (held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
                 save_image->ball_location = AEntity::GetLocation();
             break;
-        case HeldItem::KIND_DOG:
+        case HELD_ITEM_KIND_DOG:
             save_image->dog.SetLocation(GetLocation());
             break;
-        case HeldItem::KIND_CHICKEN: {
+        case HELD_ITEM_KIND_CHICKEN: {
             Chicken * chicken = save_image->farm.coop.GetChicken(GetHeldChickenSlot(&held));
             if (chicken != nullptr)
                 chicken->SetLocation(GetLocation());
             break;
         }
-        case HeldItem::KIND_BASKET:
+        case HELD_ITEM_KIND_BASKET:
             save_image->shipping_basket.SetLocation(AEntity::GetLocation());
             break;
         }
@@ -1349,9 +1349,9 @@ Product PlayerActor::GetHeldProduct() const
     HeldItem const & held = save_image->farmer.held_item;
     if (!IsHeldItemEmpty(&held) && !IsHeldItemWrapped(&held)) {
         switch (held.GetKind()) {
-        case HeldItem::KIND_FOOD:
+        case HELD_ITEM_KIND_FOOD:
             return Product(GetHeldFood(&held));
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
             return Product(held.GetArticle());
         }
     }
@@ -1726,7 +1726,7 @@ bool PlayerActor::TryShipHeldItem()
     HardwareMusicPlayerSlot * sound;
     u16 sequence;
     HeldItem const & held = save_image->farmer.held_item;
-    if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_BASKET) {
+    if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_BASKET) {
         if (save_image->shipping_basket.GetSize() == 0)
             return false;
         u8 * first = save_image->shipping_basket.Begin();
@@ -1796,8 +1796,8 @@ void PlayerActor::UseHeldItem()
     HeldItem const & held = save_image->farmer.held_item;
     if (!IsHeldItemEmpty(&held)) {
         switch (held.GetKind()) {
-        case HeldItem::KIND_DOG:
-        case HeldItem::KIND_CHICKEN:
+        case HELD_ITEM_KIND_DOG:
+        case HELD_ITEM_KIND_CHICKEN:
             action_state = 13;
             switch (facing) {
             case FACING_LEFT:
@@ -1828,7 +1828,7 @@ void PlayerActor::ClearHeldItem()
 {
     HeldItem & held = save_image->farmer.held_item;
     if (!IsHeldItemEmpty(&held)) {
-        if (held.GetKind() == HeldItem::KIND_ARTICLE
+        if (held.GetKind() == HELD_ITEM_KIND_ARTICLE
             && held.GetArticle().GetId() == ITEM_ARTICLE_BALL)
             farmer->ClearDogBallOwnership();
         ::ClearHeldItem(&farmer->held_item);
@@ -2001,14 +2001,14 @@ void PlayerActor::RefreshHeldItemGraphic()
             {
                 switch (held.GetKind())
                 {
-                case HeldItem::KIND_FOOD:
+                case HELD_ITEM_KIND_FOOD:
                 {
                     u16 icon_index = GetHeldFood(&held).GetIconId();
                     controller->held_actor_sprite.SetResource(
                         controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
                     break;
                 }
-                case HeldItem::KIND_ARTICLE:
+                case HELD_ITEM_KIND_ARTICLE:
                     if (held.GetArticle().GetId() == ITEM_ARTICLE_ALEXANDRITE)
                     {
                         if (IsOnOverworld())
@@ -2027,18 +2027,18 @@ void PlayerActor::RefreshHeldItemGraphic()
                             controller->entity->GetGameObject()->GetObjectIconArchive(), icon_index);
                     }
                     break;
-                case HeldItem::KIND_DOG:
-                    if (save_image->dog.GetGrowthStage() == Dog::STAGE_0)
+                case HELD_ITEM_KIND_DOG:
+                    if (save_image->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_YOUNG)
                         controller->held_actor_sprite.SetResource(
                             controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_0986);
                     else
                         controller->held_actor_sprite.SetResource(
                             controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_0884);
                     break;
-                case HeldItem::KIND_CHICKEN:
+                case HELD_ITEM_KIND_CHICKEN:
                 {
                     int slot = GetHeldChickenSlot(&held);
-                    if (save_image->farm.coop.GetChicken(slot)->GetGrowthStage() == Chicken::STAGE_0)
+                    if (save_image->farm.coop.GetChicken(slot)->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                         controller->held_actor_sprite.SetResource(
                             controller->entity->GetGameObject()->GetActorAnimationArchive(), ANIMATION_ID_1853);
                     else
@@ -2047,11 +2047,11 @@ void PlayerActor::RefreshHeldItemGraphic()
                             ANIMATION_CHICKEN_HELD);
                     break;
                 }
-                case HeldItem::KIND_BASKET:
+                case HELD_ITEM_KIND_BASKET:
                     controller->held_actor_sprite.SetResource(
                         controller->entity->GetGameObject()->GetObjectIconArchive(), ICON_BASKET);
                     break;
-                case HeldItem::KIND_ACTOR_GRAPHIC:
+                case HELD_ITEM_KIND_ACTOR_GRAPHIC:
                 {
                     int icon_index = GetHeldActorGraphicIndex(&held);
                     controller->held_actor_sprite.SetResource(
@@ -2131,11 +2131,11 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
 
     Box * bounds;
     switch (held_item->GetKind()) {
-    case HeldItem::KIND_FOOD:
+    case HELD_ITEM_KIND_FOOD:
         return HELD_ITEM_PLACEMENT_THROW;
     default:
         break;
-    case HeldItem::KIND_ARTICLE: {
+    case HELD_ITEM_KIND_ARTICLE: {
         {
             Article value = held_item->GetArticle();
             Article * article;
@@ -2184,13 +2184,13 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
     throw_item:
         // Keep the article paths on one throw exit for the original Thumb branch layout.
         return HELD_ITEM_PLACEMENT_THROW;
-    case HeldItem::KIND_DOG:
+    case HELD_ITEM_KIND_DOG:
         bounds = &frame.dog_bounds;
         goto check_bounds;
-    case HeldItem::KIND_CHICKEN:
+    case HELD_ITEM_KIND_CHICKEN:
         bounds = &frame.chicken_bounds;
         goto check_bounds;
-    case HeldItem::KIND_BASKET:
+    case HELD_ITEM_KIND_BASKET:
         bounds = &frame.basket_bounds;
     check_bounds:
         // The three held-entity kinds share the collision test.
@@ -2200,7 +2200,7 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
         bounds->y2 = y + 5;
         return IsMapTerrainBoxBlocked(*terrain, *bounds)
             ? HELD_ITEM_PLACEMENT_KEEP_HELD : HELD_ITEM_PLACEMENT_SET_DOWN;
-    case HeldItem::KIND_ACTOR_GRAPHIC:
+    case HELD_ITEM_KIND_ACTOR_GRAPHIC:
         break;
     }
 
@@ -2373,7 +2373,7 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
 {
     if (player.save_image->mine_floor.CountHarvestGoddessJewels() == 9
         && player.save_image->event_state.harvest_goddess_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
-        && player.farmer->held_item.GetKind() == HeldItem::KIND_ARTICLE
+        && player.farmer->held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_HARVEST_GODDESS_JEWEL) {
         GameSceneScriptRequest request;
         GetGameWorld(player)->QueueScript(
@@ -2381,7 +2381,7 @@ void CheckPlayerCollectionEvents(PlayerActor const & player)
     }
     if (player.save_image->mine_floor.CountKappaJewels() == 9
         && player.save_image->event_state.kappa_jewel_exchange_state == EVENT_LIFECYCLE_NOT_STARTED
-        && player.farmer->held_item.GetKind() == HeldItem::KIND_ARTICLE
+        && player.farmer->held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
         && player.farmer->held_item.GetArticle().GetId() == ITEM_ARTICLE_KAPPA_JEWEL) {
         GameSceneScriptRequest request;
         GetGameWorld(player)->QueueScript(
@@ -3699,7 +3699,7 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
                 } else if (held.buttons.l) {
                     if (!IsHeldItemEmpty(&player->farmer->held_item)) {
                         if (!IsHeldItemWrapped(&player->farmer->held_item)
-                            && player->farmer->held_item.GetKind() == HeldItem::KIND_FOOD) {
+                            && player->farmer->held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
                             Food food = GetHeldFood(&player->farmer->held_item);
                             player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                             if (!food.IsDrink()) {
@@ -3774,7 +3774,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->CycleSelectedTool(false);
             } else if (!IsHeldItemWrapped(&player->farmer->held_item)
-                && player->farmer->held_item.GetKind() == HeldItem::KIND_FOOD) {
+                && player->farmer->held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
                 Food food = GetHeldFood(&player->farmer->held_item);
                 player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                 if (!food.IsDrink()) {
@@ -3870,7 +3870,7 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
                 if (IsHeldItemEmpty(&player->farmer->held_item)) {
                     player->CycleSelectedTool(false);
                 } else if (!IsHeldItemWrapped(&player->farmer->held_item)
-                    && player->farmer->held_item.GetKind() == HeldItem::KIND_FOOD) {
+                    && player->farmer->held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
                     Food food = GetHeldFood(&player->farmer->held_item);
                     player->ChangeStaminaAndFatigue(food.GetStaminaGain(), food.GetFatigueGain());
                     if (!food.IsDrink()) {
@@ -3997,7 +3997,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
     i32 handled = 0;
     switch (slot) {
     case ENTITY_FARM_HORSE:
-        if (player->save_image->farm.GetHorse()->GetGrowthStage() == Horse::STAGE_1) {
+        if (player->save_image->farm.GetHorse()->GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_ADULT) {
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 u32 map_id = player->location_map;
                 MapTerrainView terrain(world->GetMapTerrain(map_id));
@@ -4397,7 +4397,7 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         held_item = &player->farmer->held_item;
     } while (0);
     if (!static_cast<u8>(IsHeldItemEmpty(held_item)) &&
-        held_item->GetKind() == HeldItem::KIND_ACTOR_GRAPHIC) {
+        held_item->GetKind() == HELD_ITEM_KIND_ACTOR_GRAPHIC) {
         i32 graphic_index = GetHeldActorGraphicIndex(held_item);
         switch (graphic_index) {
         case 0x15F: {

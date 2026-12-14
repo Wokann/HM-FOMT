@@ -1406,7 +1406,7 @@ static inline void RemoveDeadLivestock(GameSceneState * state, i32 life_state)
     }
 
     HeldItem * held = &state->save->farmer.held_item;
-    if (!IsHeldItemEmpty(held) && held->GetKind() == HeldItem::KIND_CHICKEN) {
+    if (!IsHeldItemEmpty(held) && held->GetKind() == HELD_ITEM_KIND_CHICKEN) {
         if (state->save->farm.coop.GetChicken(GetHeldChickenSlot(held)) == nullptr)
             ClearHeldItem(&state->save->farmer.held_item);
     }

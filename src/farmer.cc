@@ -324,8 +324,8 @@ EC unsigned int CycleFarmerItemBackward(Farmer & self)
             default:
                 return 0;
 
-            case HeldItem::KIND_FOOD:
-            case HeldItem::KIND_ARTICLE:
+            case HELD_ITEM_KIND_FOOD:
+            case HELD_ITEM_KIND_ARTICLE:
                 item = MakeRucksackItemFromHeldItem(&self.held_item);
                 ClearHeldItem(&self.held_item);
                 break;
@@ -359,8 +359,8 @@ EC unsigned int CycleFarmerItemForward(Farmer & self)
             default:
                 return 0;
 
-            case HeldItem::KIND_FOOD:
-            case HeldItem::KIND_ARTICLE:
+            case HELD_ITEM_KIND_FOOD:
+            case HELD_ITEM_KIND_ARTICLE:
                 item = MakeRucksackItemFromHeldItem(&self.held_item);
                 ClearHeldItem(&self.held_item);
                 break;

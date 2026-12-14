@@ -4,7 +4,7 @@
 
 HeldItem::HeldItem()
 {
-    kind = HeldItem::KIND_ACTOR_GRAPHIC;
+    kind = HELD_ITEM_KIND_ACTOR_GRAPHIC;
     wrapped = 0;
     inner.actor_graphic_index = UINT16_MAX;
 }
@@ -16,34 +16,34 @@ EC bool IsHeldItemEmpty(HeldItem const * self)
         default:
             return true;
 
-        case HeldItem::KIND_FOOD:
+        case HELD_ITEM_KIND_FOOD:
             return self->inner.food.id >= ITEM_FOOD_NONE;
 
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
             return self->inner.article.id >= ITEM_ARTICLE_NONE;
 
-        case HeldItem::KIND_DOG:
+        case HELD_ITEM_KIND_DOG:
             return false;
 
-        case HeldItem::KIND_CHICKEN:
+        case HELD_ITEM_KIND_CHICKEN:
             return self->inner.chicken.slot >= 8;
 
-        case HeldItem::KIND_BASKET:
+        case HELD_ITEM_KIND_BASKET:
             return false;
 
-        case HeldItem::KIND_ACTOR_GRAPHIC:
+        case HELD_ITEM_KIND_ACTOR_GRAPHIC:
             return self->inner.actor_graphic_index == 0xFFFF;
     }
 }
 
-HeldItem::Kind HeldItem::GetKind() const
+HeldItemKind HeldItem::GetKind() const
 {
-    return kind;
+    return static_cast<HeldItemKind>(kind);
 }
 
 EC Food GetHeldFood(HeldItem const * self)
 {
-    if (self->kind == HeldItem::KIND_FOOD && self->inner.food.id < ITEM_FOOD_NONE)
+    if (self->kind == HELD_ITEM_KIND_FOOD && self->inner.food.id < ITEM_FOOD_NONE)
     {
         Food food(self->inner.food.id);
 
@@ -57,7 +57,7 @@ EC Food GetHeldFood(HeldItem const * self)
 
 Article HeldItem::GetArticle() const
 {
-    if (kind == HeldItem::KIND_ARTICLE && inner.article.id < ITEM_ARTICLE_NONE)
+    if (kind == HELD_ITEM_KIND_ARTICLE && inner.article.id < ITEM_ARTICLE_NONE)
     {
         return Article(inner.article.id);
     }
@@ -67,7 +67,7 @@ Article HeldItem::GetArticle() const
 
 EC RucksackItem MakeRucksackItemFromHeldItem(HeldItem const * self)
 {
-    if (self->kind == HeldItem::KIND_FOOD && self->inner.food.id < ITEM_FOOD_NONE)
+    if (self->kind == HELD_ITEM_KIND_FOOD && self->inner.food.id < ITEM_FOOD_NONE)
     {
         Food food(self->inner.food.id);
 
@@ -83,7 +83,7 @@ EC RucksackItem MakeRucksackItemFromHeldItem(HeldItem const * self)
         return rucksack_item;
     }
 
-    if (self->kind == HeldItem::KIND_ARTICLE && self->inner.food.id < ITEM_ARTICLE_NONE)
+    if (self->kind == HELD_ITEM_KIND_ARTICLE && self->inner.food.id < ITEM_ARTICLE_NONE)
     {
         Article article(self->inner.article.id);
 
@@ -102,7 +102,7 @@ EC RucksackItem MakeRucksackItemFromHeldItem(HeldItem const * self)
 
 EC int GetHeldChickenSlot(HeldItem const * self)
 {
-    if (self->kind == HeldItem::KIND_CHICKEN && self->inner.chicken.slot < 8)
+    if (self->kind == HELD_ITEM_KIND_CHICKEN && self->inner.chicken.slot < 8)
         return self->inner.chicken.slot;
 
     return -1;
@@ -110,7 +110,7 @@ EC int GetHeldChickenSlot(HeldItem const * self)
 
 EC int GetHeldActorGraphicIndex(HeldItem const * self)
 {
-    if (self->kind == HeldItem::KIND_ACTOR_GRAPHIC && self->inner.actor_graphic_index < 0xFFFF)
+    if (self->kind == HELD_ITEM_KIND_ACTOR_GRAPHIC && self->inner.actor_graphic_index < 0xFFFF)
         return self->inner.actor_graphic_index;
 
     return -1;
@@ -123,14 +123,14 @@ EC bool IsHeldItemWrapped(HeldItem const * self)
 
 EC void ClearHeldItem(HeldItem * self)
 {
-    self->kind = HeldItem::KIND_ACTOR_GRAPHIC;
+    self->kind = HELD_ITEM_KIND_ACTOR_GRAPHIC;
     self->wrapped = 0;
     self->inner.actor_graphic_index = UINT16_MAX;
 }
 
 EC void SetHeldFood(HeldItem * self, Food food)
 {
-    self->kind = HeldItem::KIND_FOOD;
+    self->kind = HELD_ITEM_KIND_FOOD;
     self->wrapped = 0;
     self->inner.food.id = food.GetId();
     self->inner.food.stamina_bonus = food.GetStaminaBonus();
@@ -139,7 +139,7 @@ EC void SetHeldFood(HeldItem * self, Food food)
 
 EC void SetHeldArticle(HeldItem * self, Article article)
 {
-    self->kind = HeldItem::KIND_ARTICLE;
+    self->kind = HELD_ITEM_KIND_ARTICLE;
     self->wrapped = 0;
     self->inner.food.id = article.GetId();
 }
@@ -154,7 +154,7 @@ EC void SetHeldItemFromRucksack(HeldItem * self, RucksackItem rucksack_item)
 
         case RucksackItem::KIND_FOOD:
         {
-            self->kind = HeldItem::KIND_FOOD;
+            self->kind = HELD_ITEM_KIND_FOOD;
             self->wrapped = rucksack_item.IsWrapped();
             Food food = rucksack_item.GetFood();
             self->inner.food.id = food.GetId();
@@ -165,7 +165,7 @@ EC void SetHeldItemFromRucksack(HeldItem * self, RucksackItem rucksack_item)
 
         case RucksackItem::KIND_ARTICLE:
         {
-            self->kind = HeldItem::KIND_ARTICLE;
+            self->kind = HELD_ITEM_KIND_ARTICLE;
             self->wrapped = rucksack_item.IsWrapped();
             Article article = rucksack_item.GetArticle();
             self->inner.food.id = article.GetId();
@@ -176,26 +176,26 @@ EC void SetHeldItemFromRucksack(HeldItem * self, RucksackItem rucksack_item)
 
 EC void SetHeldDog(HeldItem * self)
 {
-    self->kind = HeldItem::KIND_DOG;
+    self->kind = HELD_ITEM_KIND_DOG;
     self->wrapped = 0;
 }
 
 EC void SetHeldBasket(HeldItem * self)
 {
-    self->kind = HeldItem::KIND_BASKET;
+    self->kind = HELD_ITEM_KIND_BASKET;
     self->wrapped = 0;
 }
 
 EC void SetHeldChickenSlot(HeldItem * self, fu8 slot)
 {
-    self->kind = HeldItem::KIND_CHICKEN;
+    self->kind = HELD_ITEM_KIND_CHICKEN;
     self->wrapped = 0;
     self->inner.chicken.slot = slot % 8;
 }
 
 EC void SetHeldActorGraphicIndex(HeldItem * self, int arg_1)
 {
-    self->kind = HeldItem::KIND_ACTOR_GRAPHIC;
+    self->kind = HELD_ITEM_KIND_ACTOR_GRAPHIC;
     self->wrapped = 0;
     self->inner.actor_graphic_index = arg_1;
 }
@@ -206,11 +206,11 @@ EC bool TryWrapHeldItem(HeldItem * self)
 
     switch (self->kind)
     {
-        case HeldItem::KIND_FOOD:
+        case HELD_ITEM_KIND_FOOD:
             can_be_wrapped = true;
             break;
 
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
             can_be_wrapped = Article(self->inner.article.id).CanBeDiscarded();
             break;
 

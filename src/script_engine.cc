@@ -692,8 +692,8 @@ int ScriptEngine::OnCall(int id)
     case 0x04B: { // CanDiscardPlayerHeldArticle
         HeldItem const & item = engine->save->farmer.held_item;
         if (!IsHeldItemEmpty(&item)) {
-            HeldItem::Kind kind = item.GetKind();
-            if (kind == HeldItem::KIND_ARTICLE && item.GetArticle().CanBeDiscarded()) {
+            u32 kind = item.GetKind();
+            if (kind == HELD_ITEM_KIND_ARTICLE && item.GetArticle().CanBeDiscarded()) {
                 engine->stack.Push(kind);
                 break;
             }
@@ -719,7 +719,7 @@ int ScriptEngine::OnCall(int id)
     }
     case 0x042: { // GetPlayerHeldFoodId
         HeldItem const & item = engine->save->farmer.held_item;
-        if (!IsHeldItemEmpty(&item) && item.GetKind() == HeldItem::KIND_FOOD)
+        if (!IsHeldItemEmpty(&item) && item.GetKind() == HELD_ITEM_KIND_FOOD)
             engine->stack.Push(GetHeldFood(&item).GetId());
         else
             engine->stack.Push(-1);
@@ -727,7 +727,7 @@ int ScriptEngine::OnCall(int id)
     }
     case 0x043: { // GetPlayerHeldArticleId
         HeldItem const & item = engine->save->farmer.held_item;
-        if (!IsHeldItemEmpty(&item) && item.GetKind() == HeldItem::KIND_ARTICLE)
+        if (!IsHeldItemEmpty(&item) && item.GetKind() == HELD_ITEM_KIND_ARTICLE)
             engine->stack.Push(item.GetArticle().GetId());
         else
             engine->stack.Push(-1);
@@ -735,7 +735,7 @@ int ScriptEngine::OnCall(int id)
     }
     case 0x044: { // GetPlayerHeldChickenId
         HeldItem const & item = engine->save->farmer.held_item;
-        if (!IsHeldItemEmpty(&item) && item.GetKind() == HeldItem::KIND_CHICKEN)
+        if (!IsHeldItemEmpty(&item) && item.GetKind() == HELD_ITEM_KIND_CHICKEN)
             engine->stack.Push(GetHeldChickenSlot(&item));
         else
             engine->stack.Push(-1);
@@ -1751,7 +1751,7 @@ int ScriptEngine::OnCall(int id)
         no_cooking_entry:
             gCurrentGameSceneScriptController->cooking_festival_player_dish_id = ITEM_FOOD_NONE;
             break;
-        case HeldItem::KIND_FOOD: {
+        case HELD_ITEM_KIND_FOOD: {
             Food const & food = GetHeldFood(&held);
             u32 & entered_dish = gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
             entered_dish = food.GetId();
@@ -2991,7 +2991,7 @@ int ScriptEngine::OnCall(int id)
         u32 article_id = engine->stack.Top();
         engine->stack.Pop();
         HeldItem & held = engine->save->farmer.held_item;
-        if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_ARTICLE
+        if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_ARTICLE
             && held.GetArticle().GetId() == article_id)
             ClearHeldItem(&held);
 
@@ -6509,7 +6509,7 @@ EC bool CanStoreScriptArticle(ScriptEngine * engine, u32 article_id)
 EC bool HasScriptArticle(ScriptEngine * engine, u32 article_id)
 {
     HeldItem const & held = engine->save->farmer.held_item;
-    if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_ARTICLE) {
+    if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_ARTICLE) {
         Article article = held.GetArticle();
         bool matches = article.GetId() == article_id;
         if (matches)
@@ -6527,7 +6527,7 @@ EC bool HasScriptArticle(ScriptEngine * engine, u32 article_id)
 EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
 {
     HeldItem const & held = engine->save->farmer.held_item;
-    if (!IsHeldItemEmpty(&held) && held.GetKind() == HeldItem::KIND_FOOD) {
+    if (!IsHeldItemEmpty(&held) && held.GetKind() == HELD_ITEM_KIND_FOOD) {
         Food food = GetHeldFood(&held);
         bool matches = food.GetId() == food_id;
         if (matches)

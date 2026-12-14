@@ -15,15 +15,15 @@ Sheep::Sheep(ActorLocation const & location, u32 age, u32 days_fed)
     days_until_product = 0;
 }
 
-Sheep::GrowthStage Sheep::GetGrowthStage() const
+u32 Sheep::GetGrowthStage() const
 {
     u32 days_fed = GetDaysFed();
     u32 age = GetAge();
 
     if (days_fed < 14 && age < 20)
-        return STAGE_0;
+        return ANIMAL_SHEEP_GROWTH_STAGE_LAMB;
     else
-        return STAGE_1;
+        return ANIMAL_SHEEP_GROWTH_STAGE_ADULT;
 }
 
 bool Sheep::IsSheared() const
@@ -33,12 +33,12 @@ bool Sheep::IsSheared() const
 
 bool Sheep::CanBeSheared() const
 {
-    return !IsPregnant() && GetGrowthStage() == STAGE_1 && !IsSheared();
+    return !IsPregnant() && GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT && !IsSheared();
 }
 
 bool Sheep::CanBeMadePregnant() const
 {
-    return !IsPregnant() && !IsSick() && GetGrowthStage() == STAGE_1 && !IsSheared();
+    return !IsPregnant() && !IsSick() && GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT && !IsSheared();
 }
 
 Livestock::ProductRank Sheep::ConsumeProduct()

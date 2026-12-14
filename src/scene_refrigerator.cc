@@ -42,41 +42,41 @@ void RefrigeratorSceneCore::DrawRucksackItems(u32 count)
         return;
     u16 icon;
     switch (held_item->GetKind()) {
-    case HeldItem::KIND_FOOD: {
+    case HELD_ITEM_KIND_FOOD: {
         icon = GetHeldFood(held_item).GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
-    case HeldItem::KIND_ARTICLE: {
+    case HELD_ITEM_KIND_ARTICLE: {
         icon = held_item->GetArticle().GetIconId();
         if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
             icon = GAME_MENU_ICON_WRAPPED_ITEM;
         left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
         break;
     }
-    case HeldItem::KIND_DOG:
-        if (save->dog.GetGrowthStage() == Dog::STAGE_0)
+    case HELD_ITEM_KIND_DOG:
+        if (save->dog.GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_YOUNG)
             left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0986, 1);
         else
             left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_0884, 1);
         break;
-    case HeldItem::KIND_CHICKEN: {
+    case HELD_ITEM_KIND_CHICKEN: {
         u32 slot = GetHeldChickenSlot(held_item);
         Chicken * chicken = save->farm.coop.GetChicken(slot);
         if (chicken) {
-            if (chicken->GetGrowthStage() == Chicken::STAGE_0)
+            if (chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                 left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_ID_1853, 1);
             else
                 left_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
         }
         break;
     }
-    case HeldItem::KIND_BASKET:
+    case HELD_ITEM_KIND_BASKET:
         left_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
         break;
-    case HeldItem::KIND_ACTOR_GRAPHIC:
+    case HELD_ITEM_KIND_ACTOR_GRAPHIC:
         break;
     }
 }
@@ -145,8 +145,8 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                 }
             } else {
                 switch (held_item->GetKind()) {
-                case HeldItem::KIND_FOOD:
-                case HeldItem::KIND_ARTICLE: {
+                case HELD_ITEM_KIND_FOOD:
+                case HELD_ITEM_KIND_ARTICLE: {
                     GameMenuItemIcon icon = *left_panel->GetCellIcon(GetItemIndex(selection, 0));
                     GameMenuItemIcon header = *left_panel->GetHeaderIcon();
                     if (!IsMenuItemIconEmpty(&icon)) {
@@ -166,12 +166,12 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     }
                     break;
                 }
-                case HeldItem::KIND_DOG:
-                case HeldItem::KIND_CHICKEN:
-                case HeldItem::KIND_BASKET:
+                case HELD_ITEM_KIND_DOG:
+                case HELD_ITEM_KIND_CHICKEN:
+                case HELD_ITEM_KIND_BASKET:
                     result = false;
                     break;
-                case HeldItem::KIND_ACTOR_GRAPHIC:
+                case HELD_ITEM_KIND_ACTOR_GRAPHIC:
                     break;
                 }
             }
@@ -193,7 +193,7 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                 }
             } else {
                 switch (held_item->GetKind()) {
-                case HeldItem::KIND_FOOD: {
+                case HELD_ITEM_KIND_FOOD: {
                     Food held = GetHeldFood(held_item);
                     if (!stack.IsEmpty()) {
                         if (stack.GetAmount() > 1)
@@ -231,13 +231,13 @@ bool RefrigeratorSceneCore::ExchangeHeldItem(i32 selection, u32 page)
                     }
                     break;
                 }
-                case HeldItem::KIND_ARTICLE:
-                case HeldItem::KIND_DOG:
-                case HeldItem::KIND_CHICKEN:
-                case HeldItem::KIND_BASKET:
+                case HELD_ITEM_KIND_ARTICLE:
+                case HELD_ITEM_KIND_DOG:
+                case HELD_ITEM_KIND_CHICKEN:
+                case HELD_ITEM_KIND_BASKET:
                     result = false;
                     break;
-                case HeldItem::KIND_ACTOR_GRAPHIC:
+                case HELD_ITEM_KIND_ACTOR_GRAPHIC:
                     break;
                 }
             }
@@ -260,7 +260,7 @@ bool RefrigeratorSceneCore::MoveItem(i32 source_selection, i32 destination_selec
             ExchangeHeldItem(destination_selection, 0);
         } else if (IsHeldItemEmpty(held_item)) {
             ExchangeHeldItem(destination_selection, tilemap->page_index);
-        } else if (static_cast<i32>(held_item->GetKind()) != HeldItem::KIND_FOOD) {
+        } else if (static_cast<i32>(held_item->GetKind()) != HELD_ITEM_KIND_FOOD) {
             success = false;
         } else {
             RucksackItem held = MakeRucksackItemFromHeldItem(held_item);
@@ -662,12 +662,12 @@ void RefrigeratorSceneCore::BeginDiscard(i32 selection)
         if (IsHeldItemEmpty(held_item))
             return;
         switch (held_item->GetKind()) {
-        case HeldItem::KIND_FOOD:
+        case HELD_ITEM_KIND_FOOD:
             ShowUiTwoChoicePrompt(&ui, gItemDiscardConfirmTextRef,
                 gText_Fridge_Yes, gText_Fridge_No, nullptr);
             phase = 3;
             break;
-        case HeldItem::KIND_ARTICLE:
+        case HELD_ITEM_KIND_ARTICLE:
             if (!held_item->GetArticle().CanBeDiscarded()) {
                 SetUiWindowTextAtSpeedWithVariables(&ui,
                     gItemDiscardCannotDiscardTextRef, 0, nullptr);

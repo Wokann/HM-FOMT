@@ -2,6 +2,7 @@
 #define DOG_HH
 
 #include "prelude.h"
+#include "constants/animals.h"
 
 #include "pet.hh"
 
@@ -25,12 +26,6 @@ struct DogAttackState {
 
 struct Dog : public Pet
 {
-    enum GrowthStage
-    {
-        STAGE_0,
-        STAGE_1,
-    };
-
     enum State
     {
         STATE_MOVEMENT,
@@ -46,7 +41,7 @@ struct Dog : public Pet
     Dog();
     Dog(Dog const & other);
 
-    GrowthStage GetGrowthStage() const;
+    u32 GetGrowthStage() const;
     void SetMovementState(DogMovementState const * param);
     void SetApproachState(AnimalApproachPayload const * param);
     void SetReaction(AnimalReactionPayload const * param);

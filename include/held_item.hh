@@ -10,19 +10,7 @@ struct HeldItem
 {
     HeldItem();
 
-    // The saved three-bit kind excludes Mary's -1 API sentinel. Keeping
-    // only 0..5 in this enum preserves the native unsigned bit-field reads.
-    enum Kind
-    {
-        KIND_FOOD = HELD_ITEM_KIND_FOOD,
-        KIND_ARTICLE = HELD_ITEM_KIND_ARTICLE,
-        KIND_DOG = HELD_ITEM_KIND_DOG,
-        KIND_CHICKEN = HELD_ITEM_KIND_CHICKEN,
-        KIND_BASKET = HELD_ITEM_KIND_BASKET,
-        KIND_ACTOR_GRAPHIC = HELD_ITEM_KIND_ACTOR_GRAPHIC,
-    };
-
-    Kind GetKind() const;
+    HeldItemKind GetKind() const;
     Article GetArticle() const;
 
     union PACKED Inner
@@ -47,7 +35,8 @@ struct HeldItem
         u16 actor_graphic_index;
     };
 
-    Kind kind : 3;
+    // HELD_ITEM_KIND_NONE is a script result, never a stored kind.
+    u32 kind : 3;
     bool wrapped : 1;
     STRUCT_PAD(0x01, 0x02);
     Inner inner;

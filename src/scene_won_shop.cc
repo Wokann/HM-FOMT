@@ -165,7 +165,7 @@ void WonShopSceneCore::Run()
             sell_frisbee = false;
     }
     if (!IsHeldItemEmpty(&save->farmer.held_item)
-        && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+        && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
         && save->farmer.held_item.GetArticle().GetId() == ITEM_ARTICLE_FRISBEE)
         sell_frisbee = false;
     if (save->farmer.rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_FRISBEE) != -1)

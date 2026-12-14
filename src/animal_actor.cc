@@ -293,11 +293,11 @@ void DogActor::UpdateBehavior()
 {
     GameObject & world = *GetGameWorld(*this);
     Dog * saved = dog;
-    Dog::GrowthStage growth = saved->GetGrowthStage();
+    u32 growth = saved->GetGrowthStage();
     u32 map = GetMap();
     MapTerrainView terrain = world.GetMapTerrain(map);
     Box box = GetBox();
-    bool can_jump = IsOutdoorAnimalMap(map) && growth == Dog::STAGE_1;
+    bool can_jump = IsOutdoorAnimalMap(map) && growth == ANIMAL_PET_GROWTH_STAGE_ADULT;
     i32 x_probe = can_jump ? box.x2 - box.x1 + 16 : 0;
     i32 y_probe = can_jump ? box.y2 - box.y1 + 16 : 0;
     ActorMovementBounds bounds(terrain, box, 32, x_probe, y_probe);
@@ -328,7 +328,7 @@ void DogActor::UpdateBehavior()
             bounds.ClipAgainstBox(player->GetBox(), 1);
         if (basket != nullptr && basket->GetMap() == map)
             bounds.ClipAgainstBox(basket->GetBox(), 0);
-        if (!jump_in_progress && growth == Dog::STAGE_1) {
+        if (!jump_in_progress && growth == ANIMAL_PET_GROWTH_STAGE_ADULT) {
             i32 x = GetQ16X() >> 16;
             i32 y = GetQ16Y() >> 16;
             i32 dx = x_speed_q16;
@@ -373,7 +373,7 @@ void DogActor::UpdateBehavior()
                     --remaining;
             } else if (!jump_in_progress && IsAnimationComplete()) {
                 AnimalActor * visitor;
-                if (saved->GetGrowthStage() == Dog::STAGE_1
+                if (saved->GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_ADULT
                     && (visitor = static_cast<AnimalActor *>(world.GetEntity(ENTITY_WILD_DOG))) != nullptr
                     && visitor->GetMap() == map) {
                     RequestSound(AUDIO_SFX_DOG_BARK);
@@ -696,7 +696,7 @@ void DogActor::UpdateBehavior()
 
 u32 DogActor::GetBehaviorAnimation(u32 behavior) const
 {
-    return gDogBehaviorAnimations[dog->GetGrowthStage() == Dog::STAGE_1 ? 1 : 0][behavior];
+    return gDogBehaviorAnimations[dog->GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_ADULT ? 1 : 0][behavior];
 }
 
 i32 DogActor::GetBehaviorMoveSpeed(u32 behavior) const
@@ -863,7 +863,7 @@ void DogActor::RespondToCall(Location const & origin)
 
 extern "C" void NotifyDogActorBallLanded(DogActor * actor, Location const & origin)
 {
-    if (actor->dog->GetGrowthStage() == Dog::STAGE_1 && origin.GetMap() == actor->GetMap()) {
+    if (actor->dog->GetGrowthStage() == ANIMAL_PET_GROWTH_STAGE_ADULT && origin.GetMap() == actor->GetMap()) {
         u32 adequacy = actor->dog->GetAdequacy();
         i32 radius = CalculateAnimalResponseRadius(adequacy);
         i32 pixel_x = actor->GetQ16X() >> 16;
@@ -899,9 +899,9 @@ extern "C" u32 GetDogEffectOffsetKind(u32 growth_stage)
 {
     switch (growth_stage)
     {
-    case Dog::STAGE_0:
+    case ANIMAL_PET_GROWTH_STAGE_YOUNG:
         return 6;
-    case Dog::STAGE_1:
+    case ANIMAL_PET_GROWTH_STAGE_ADULT:
         return 8;
     }
     return 6;
@@ -949,11 +949,11 @@ void HorseActor::Update(EntityUpdateContext const & context)
     GameObject & world = *GetGameWorld(*this);
     if (!rider_mounted) {
         Horse * saved = horse;
-        Horse::GrowthStage growth = saved->GetGrowthStage();
+        u32 growth = saved->GetGrowthStage();
         u32 map = GetMap();
         MapTerrainView terrain = world.GetMapTerrain(map);
         Box box = GetBox();
-        bool can_jump = IsOutdoorAnimalMap(map) && growth == Horse::STAGE_1;
+        bool can_jump = IsOutdoorAnimalMap(map) && growth == ANIMAL_PET_GROWTH_STAGE_ADULT;
         i32 x_probe = can_jump ? box.x2 - box.x1 + 16 : 0;
         i32 y_probe = can_jump ? box.y2 - box.y1 + 16 : 0;
         ActorMovementBounds bounds(terrain, box, 32, x_probe, y_probe);
@@ -977,7 +977,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                 bounds.ClipAgainstBox(player->GetBox(), 1);
             if (basket != nullptr && basket->GetMap() == map)
                 bounds.ClipAgainstBox(basket->GetBox(), 0);
-            if (!jump_in_progress && growth == Horse::STAGE_1) {
+            if (!jump_in_progress && growth == ANIMAL_PET_GROWTH_STAGE_ADULT) {
                 i32 x = GetQ16X() >> 16;
                 i32 y = GetQ16Y() >> 16;
                 i32 dx = x_speed_q16;
@@ -1126,8 +1126,8 @@ void HorseActor::UpdateWhileSuspended(EntityUpdateContext const & context)
 
 void HorseActor::BeginRiding()
 {
-    Horse::GrowthStage growth = horse->GetGrowthStage();
-    if (growth == Horse::STAGE_1) {
+    u32 growth = horse->GetGrowthStage();
+    if (growth == ANIMAL_PET_GROWTH_STAGE_ADULT) {
         HorseMovementState command;
         command.frames_remaining = 120;
         command.behavior = 0;
@@ -1296,9 +1296,9 @@ void HorseSpriteController::Draw(EntityDrawContext const & context)
 extern "C" u32 GetHorseAuxRenderProfile(u32 growth_stage)
 {
     switch (growth_stage) {
-    case Horse::STAGE_0:
+    case ANIMAL_PET_GROWTH_STAGE_YOUNG:
         return ENTITY_AUX_RENDER_DEFAULT;
-    case Horse::STAGE_1:
+    case ANIMAL_PET_GROWTH_STAGE_ADULT:
         return ENTITY_AUX_RENDER_LIVESTOCK;
     default:
         return ENTITY_AUX_RENDER_DEFAULT;
@@ -1308,9 +1308,9 @@ extern "C" u32 GetHorseAuxRenderProfile(u32 growth_stage)
 extern "C" u32 GetHorseEffectOffsetKind(u32 growth_stage)
 {
     switch (growth_stage) {
-    case Horse::STAGE_0:
+    case ANIMAL_PET_GROWTH_STAGE_YOUNG:
         return 14;
-    case Horse::STAGE_1:
+    case ANIMAL_PET_GROWTH_STAGE_ADULT:
         return 15;
     }
     return 14;
@@ -1472,7 +1472,7 @@ void ChickenActor::SetBehavior(u32 behavior, u32 direction)
     SetMovementSpeed(GetBehaviorMoveSpeed(behavior));
     if (behavior != last_behavior) {
         i32 effect = -1;
-        u32 sleeping_behavior = livestock->GetGrowthStage() == Chicken::STAGE_0 ? 0 : 3;
+        u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK ? 0 : 3;
         if (behavior == sleeping_behavior) {
             u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
             if (hour < 6 || hour > 20)
@@ -1544,7 +1544,7 @@ void ChickenActor::ReactToToolHit()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 2, false);
-    RequestSound(livestock->GetGrowthStage() == Chicken::STAGE_1 ? AUDIO_SEQUENCE_166 : AUDIO_SEQUENCE_165);
+    RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SEQUENCE_166 : AUDIO_SEQUENCE_165);
 }
 
 void ChickenActor::CureSickness()
@@ -1566,7 +1566,7 @@ void ChickenActor::ReactToDogAttack()
     livestock->SubtractAffection(10);
     livestock->SetUnhappy();
     StartActorSpriteEffect(*this, 2, false);
-    RequestSound(livestock->GetGrowthStage() == Chicken::STAGE_1 ? AUDIO_SEQUENCE_166 : AUDIO_SEQUENCE_165);
+    RequestSound(livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT ? AUDIO_SEQUENCE_166 : AUDIO_SEQUENCE_165);
 }
 
 Box ChickenActor::GetBox() const
@@ -1583,9 +1583,9 @@ extern "C" u32 GetChickenEffectOffsetKind(u32 growth_stage)
 {
     switch (growth_stage)
     {
-    case Chicken::STAGE_0:
+    case ANIMAL_CHICKEN_GROWTH_STAGE_CHICK:
         return 6;
-    case Chicken::STAGE_1:
+    case ANIMAL_CHICKEN_GROWTH_STAGE_ADULT:
         return 7;
     }
     return 6;
@@ -1593,10 +1593,10 @@ extern "C" u32 GetChickenEffectOffsetKind(u32 growth_stage)
 
 EntityVisualController * ChickenActor::CreateVisualController()
 {
-    Chicken::GrowthStage growth = livestock->GetGrowthStage();
+    u32 growth = livestock->GetGrowthStage();
     EntitySpriteController * controller = new EntitySpriteController(this, 2, 9,
         GetChickenAuxRenderProfile(growth), GetChickenEffectOffsetKind(growth), 0, false);
-    u32 sleeping_behavior = livestock->GetGrowthStage() == Chicken::STAGE_0 ? 0 : 3;
+    u32 sleeping_behavior = livestock->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK ? 0 : 3;
     if (last_behavior == sleeping_behavior) {
         u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
         if (hour < 6 || hour > 20) {
@@ -1995,10 +1995,10 @@ extern "C" u32 GetCowAuxRenderProfile(u32 growth_stage)
 {
     switch (growth_stage)
     {
-    case Cow::STAGE_0:
-    case Cow::STAGE_1:
+    case ANIMAL_COW_GROWTH_STAGE_CALF:
+    case ANIMAL_COW_GROWTH_STAGE_YOUNG:
         return ENTITY_AUX_RENDER_DEFAULT;
-    case Cow::STAGE_2:
+    case ANIMAL_COW_GROWTH_STAGE_ADULT:
         return ENTITY_AUX_RENDER_LIVESTOCK;
     }
     return ENTITY_AUX_RENDER_DEFAULT;
@@ -2008,11 +2008,11 @@ extern "C" u32 GetCowEffectOffsetKind(u32 growth_stage)
 {
     switch (growth_stage)
     {
-    case Cow::STAGE_0:
+    case ANIMAL_COW_GROWTH_STAGE_CALF:
         return 9;
-    case Cow::STAGE_1:
+    case ANIMAL_COW_GROWTH_STAGE_YOUNG:
         return 0xB;
-    case Cow::STAGE_2:
+    case ANIMAL_COW_GROWTH_STAGE_ADULT:
         return 0xC;
     }
     return 9;
@@ -2419,9 +2419,9 @@ extern "C" u32 GetSheepAuxRenderProfile(u32 growth_stage)
 {
     switch (growth_stage)
     {
-    case Sheep::STAGE_0:
+    case ANIMAL_SHEEP_GROWTH_STAGE_LAMB:
         return ENTITY_AUX_RENDER_DEFAULT;
-    case Sheep::STAGE_1:
+    case ANIMAL_SHEEP_GROWTH_STAGE_ADULT:
         return ENTITY_AUX_RENDER_LIVESTOCK;
     default:
         return ENTITY_AUX_RENDER_DEFAULT;
@@ -2432,9 +2432,9 @@ extern "C" u32 GetSheepEffectOffsetKind(u32 growth_stage)
 {
     switch (growth_stage)
     {
-    case Sheep::STAGE_0:
+    case ANIMAL_SHEEP_GROWTH_STAGE_LAMB:
         return 0xA;
-    case Sheep::STAGE_1:
+    case ANIMAL_SHEEP_GROWTH_STAGE_ADULT:
         return 0xD;
     }
     return 0xA;

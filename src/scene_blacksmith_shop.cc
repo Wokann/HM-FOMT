@@ -203,7 +203,7 @@ void BlacksmithShopSceneCore::PrepareCraftOrder(u32 ore, u32 price)
     bool held_ore = false;
     if (save->farmer.rucksack.GetFirstSlotWithArticle(ore) == u32(-1)) {
         if (!IsHeldItemEmpty(&save->farmer.held_item)
-            && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE
+            && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
             && save->farmer.held_item.GetArticle().GetId() == ore)
             held_ore = true;
         if (!held_ore)
@@ -510,7 +510,7 @@ u32 BlacksmithShopSceneCore::Run()
                     }
                 }
                 if (!IsHeldItemEmpty(&save->farmer.held_item)
-                    && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE) {
+                    && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE) {
                     bool const needs_ore = save->farmer.held_item.GetArticle().GetId() != ITEM_ARTICLE_COPPER
                         && save->farmer.held_item.GetArticle().GetId() != ITEM_ARTICLE_SILVER
                         && save->farmer.held_item.GetArticle().GetId() != ITEM_ARTICLE_GOLD
@@ -601,7 +601,7 @@ u32 BlacksmithShopSceneCore::Run()
             case BLACKSMITH_FINISH_ORDER: {
                 bool use_held = false;
                 if (!IsHeldItemEmpty(&save->farmer.held_item)
-                    && save->farmer.held_item.GetKind() == HeldItem::KIND_ARTICLE) {
+                    && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE) {
                     if (save->farmer.held_item.GetArticle().GetId() == static_cast<i32>(ore_id))
                         use_held = true;
                 }

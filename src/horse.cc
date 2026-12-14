@@ -16,9 +16,9 @@ Horse::Horse(ActorLocation const & location, u32 age)
     movement.behavior = 0;
 }
 
-Horse::GrowthStage Horse::GetGrowthStage() const
+u32 Horse::GetGrowthStage() const
 {
-    return GetAge() < 120 ? STAGE_0 : STAGE_1;
+    return GetAge() < 120 ? ANIMAL_PET_GROWTH_STAGE_YOUNG : ANIMAL_PET_GROWTH_STAGE_ADULT;
 }
 
 void Horse::SetMovementState(HorseMovementState const * param)

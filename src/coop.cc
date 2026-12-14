@@ -273,7 +273,7 @@ void Coop::DayUpdate()
             chicken->SetFed();
         else if (!chicken->HasBeenFed())
         {
-            if (chicken->GetGrowthStage() == Chicken::STAGE_0)
+            if (chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                 chicken->SetFed();
             else if (feed_count != 0 && chicken->GetLocation().GetMap() == MAP_CHICKEN_COOP)
             {

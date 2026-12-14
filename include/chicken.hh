@@ -2,6 +2,7 @@
 #define CHICKEN_HH
 
 #include "prelude.h"
+#include "constants/animals.h"
 
 #include "livestock.hh"
 #include "unknown_types.hh"
@@ -14,16 +15,10 @@ struct ChickenMovementState {
 
 struct Chicken : public Livestock
 {
-    enum GrowthStage
-    {
-        STAGE_0,
-        STAGE_1,
-    };
-
     Chicken(char const * name, ActorLocation const & location, u32 age, u32 days_fed);
     Chicken(ActorLocation const & location, u32 age, u32 days_fed);
 
-    GrowthStage GetGrowthStage() const;
+    u32 GetGrowthStage() const;
     bool method_0809BCC0() const;
     void SetFed();
     ProductRank ConsumeProduct();

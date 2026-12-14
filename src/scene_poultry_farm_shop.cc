@@ -498,7 +498,7 @@ i32 PoultryFarmShopSceneCore::Run()
                             if (reserved != -1 && i == static_cast<u32>(reserved))
                                 continue;
                             Chicken * chicken = save->farm.coop.GetChicken(i);
-                            if (chicken != nullptr && chicken->GetGrowthStage() == Chicken::STAGE_1)
+                            if (chicken != nullptr && chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT)
                                 break;
                         }
                         if (i == save->farm.coop.GetCapacity()) {
@@ -516,7 +516,7 @@ i32 PoultryFarmShopSceneCore::Run()
                             if (reserved != -1 && i == static_cast<u32>(reserved))
                                 continue;
                             Chicken * chicken = save->farm.coop.GetChicken(i);
-                            if (chicken != nullptr && chicken->GetGrowthStage() == Chicken::STAGE_1) {
+                            if (chicken != nullptr && chicken->GetGrowthStage() == ANIMAL_CHICKEN_GROWTH_STAGE_ADULT) {
                                 chicken_menu.PushBack(POULTRY_PRODUCT_SALE_ROW);
                                 chickens[count].chicken_index = i;
                                 chickens[count].price = GetChickenSalePrice(i);
