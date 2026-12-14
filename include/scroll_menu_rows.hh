@@ -2,30 +2,11 @@
 #define SCROLL_MENU_ROWS_HH
 
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include "scroll_menu.hh"
 #include "hardware_dma_queue.hh"
 #include <algorithm>
 #include <memory>
-
-template <class Row>
-static inline Row * CopyScrollRows(Row const * first,
-    Row const * last, Row * result)
-{
-    Row * current = result;
-    for (; first != last; ++first, ++current)
-        std::construct(current, *first);
-    return current;
-}
-
-template <class Row>
-inline Row * ScrollMenuRows<Row>::FillRows(Row * first,
-    u32 count, Row const & value)
-{
-    Row * current = first;
-    for (; count != 0; --count, ++current)
-        std::construct(current, value);
-    return current;
-}
 
 template <class Row>
 inline void ScrollMenuRows<Row>::Grow(Row * old_end, u32 count,
@@ -35,12 +16,12 @@ inline void ScrollMenuRows<Row>::Grow(Row * old_end, u32 count,
     u32 new_size = old_size + std::max(old_size, count);
     Row * replacement = AllocateArrayStorage<Row>(new_size);
     Row * current = replacement;
-    current = CopyScrollRows(first, old_end, current);
+    current = uninitialized_copy_ptrs(first, old_end, current);
     if (count == 1) {
         std::construct(current, value);
         ++current;
     } else {
-        current = FillRows(current, count, value);
+        current = uninitialized_fill_n_ptrs(current, count, value);
     }
     std::destroy(first, last);
     if (first != nullptr)
@@ -71,7 +52,7 @@ static inline void GrowReportTransfers(HardwareDmaQueue * queue, DmaTransferDesc
     u32 new_size = old_size + std::max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * end = replacement;
-    end = CopyScrollRows(queue->first, position, end);
+    end = uninitialized_copy_ptrs(queue->first, position, end);
     if (count == 1) {
         std::construct(end, value);
         ++end;
@@ -80,7 +61,7 @@ static inline void GrowReportTransfers(HardwareDmaQueue * queue, DmaTransferDesc
     }
     if (!at_end) {
         u32 remaining = std::distance(position, queue->last);
-        end = CopyScrollRows(position, position + remaining, end);
+        end = uninitialized_copy_ptrs(position, position + remaining, end);
     }
     std::destroy(queue->first, queue->last);
     if (queue->first != nullptr)
@@ -120,7 +101,7 @@ static inline void GrowReportRows(ScrollMenuRows<Row> * queue, Row * position,
     u32 new_size = old_size + std::max(old_size, count);
     Row * replacement = AllocateArrayStorage<Row>(new_size);
     Row * end = replacement;
-    end = CopyScrollRows(queue->first, position, end);
+    end = uninitialized_copy_ptrs(queue->first, position, end);
     if (count == 1) {
         std::construct(end, value);
         ++end;

@@ -1,5 +1,6 @@
 #include "new_game_name_input.hh"
 #include "utility/algorithm.hh"
+#include "utility/container_algorithms.hh"
 #include "new.hh"
 #include "obj_palette_collection.hh"
 
@@ -109,13 +110,13 @@ static inline void GrowTextDmaQueue(HardwareDmaQueue * queue,
     u32 new_size = old_size + Max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateTextDmaDescriptors(new_size);
     DmaTransferDescriptor * end = replacement;
-    end = CopyDmaDescriptors(queue->first, old_end, end);
+    end = uninitialized_copy_ptrs(queue->first, old_end, end);
     if (count == 1) {
         if (end != nullptr)
             new (end) DmaTransferDescriptor(value);
         ++end;
     } else {
-        end = FillDmaDescriptors(end, count, value);
+        end = uninitialized_fill_n_ptrs(end, count, value);
     }
     DmaTransferDescriptor * old_last = queue->last;
     DmaTransferDescriptor * const old_first = queue->first;

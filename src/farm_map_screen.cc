@@ -317,14 +317,6 @@ static inline void FreeFarmMarkers(T * first, size_t count)
         free(first);
 }
 
-static inline FarmMapScreenMarker * CopyFarmMapMarkers(FarmMapScreenMarker * first,
-    FarmMapScreenMarker * last, FarmMapScreenMarker * output)
-{
-    for (; first != last; ++first, ++output)
-        std::construct(output, *first);
-    return output;
-}
-
 static inline void GrowFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScreenMarker * old_end,
     u32 count, FarmMapScreenMarker const & marker)
 {
@@ -332,7 +324,7 @@ static inline void GrowFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScre
     u32 new_size = old_size + Max(old_size, count);
     FarmMapScreenMarker * replacement = AllocateArrayStorage<FarmMapScreenMarker>(new_size);
     FarmMapScreenMarker * end = replacement;
-    end = CopyFarmMapMarkers(markers.first, old_end, end);
+    end = uninitialized_copy_ptrs(markers.first, old_end, end);
     if (count == 1) {
         std::construct(end, marker);
         ++end;

@@ -97,15 +97,9 @@ struct ObjTileCollectionGroup {
     void Reserve(u32 count);
 
 private:
-    ObjTileCollectionEntry * CopyEntries(ObjTileCollectionEntry const * first,
-        ObjTileCollectionEntry const * last, ObjTileCollectionEntry * result);
-    ObjTileCollectionEntry * FillEntries(ObjTileCollectionEntry * first,
-        u32 count, ObjTileCollectionEntry const & value);
     void Grow(ObjTileCollectionEntry * old_end, u32 count, ObjTileCollectionEntry const & value);
     static void * AllocateBytes(u32 bytes);
     ObjTileCollectionEntry * Allocate(u32 count);
-    ObjTileCollectionEntry * AllocateAndCopy(u32 count,
-        ObjTileCollectionEntry * first, ObjTileCollectionEntry * last);
 #endif
 };
 

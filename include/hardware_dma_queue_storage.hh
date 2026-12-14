@@ -13,24 +13,6 @@ inline void DestroyDmaDescriptors(DmaTransferDescriptor * first, DmaTransferDesc
     destroy_ptrs(start, last);
 }
 
-inline DmaTransferDescriptor * CopyDmaDescriptors(DmaTransferDescriptor const * first,
-    DmaTransferDescriptor const * last, DmaTransferDescriptor * result)
-{
-    DmaTransferDescriptor * current = result;
-    for (; first != last; ++first, ++current)
-        new (current) DmaTransferDescriptor(*first);
-    return current;
-}
-
-inline DmaTransferDescriptor * FillDmaDescriptors(DmaTransferDescriptor * first,
-    u32 count, DmaTransferDescriptor const & value)
-{
-    DmaTransferDescriptor * current = first;
-    for (; count != 0; --count, ++current)
-        new (current) DmaTransferDescriptor(value);
-    return current;
-}
-
 template<bool KeepBuffer>
 inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     DmaTransferDescriptor const & value)
@@ -41,12 +23,12 @@ inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     DmaTransferDescriptor * end = replacement;
     // Capture the active range after allocation and keep its base through destruction.
     DmaTransferDescriptor * begin = KeepBuffer ? static_cast<HardwareDmaQueue volatile *>(this)->first : first;
-    end = CopyDmaDescriptors(begin, old_end, end);
+    end = uninitialized_copy_ptrs(begin, old_end, end);
     if (count == 1) {
         new (end) DmaTransferDescriptor(value);
         ++end;
     } else {
-        end = FillDmaDescriptors(end, count, value);
+        end = uninitialized_fill_n_ptrs(end, count, value);
     }
     // Keeping the old range through destruction lets agbcp free the saved base directly.
     DmaTransferDescriptor * old_last = last;

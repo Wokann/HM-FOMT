@@ -132,6 +132,15 @@ Iterator find_ptrs(Iterator begin, Iterator last, Value const & value)
     }
 }
 
+template<class T>
+inline T * uninitialized_copy_ptrs(T const * first, T const * last, T * result)
+{
+    T * current = result;
+    for (; first != last; ++first, ++current)
+        new (current) T(*first);
+    return current;
+}
+
 template<class T, class Size, class Value>
 inline T * uninitialized_fill_n_ptrs(T * first, Size count, Value const & value)
 {

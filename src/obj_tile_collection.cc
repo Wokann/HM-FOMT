@@ -1,58 +1,29 @@
 #include "obj_tile_collection.hh"
+#include "utility/algorithm.hh"
+#include "utility/container_algorithms.hh"
 
 #include <placement_new.h>
 #include <stdlib.h>
 
 extern void __builtin_delete(void * pointer);
 
-inline ObjTileCollectionEntry * ObjTileCollectionGroup::CopyEntries(
-    ObjTileCollectionEntry const * first, ObjTileCollectionEntry const * last,
-    ObjTileCollectionEntry * result)
-{
-    ObjTileCollectionEntry * current = result;
-    for (; first != last; ++first, ++current)
-        new (current) ObjTileCollectionEntry(*first);
-    return current;
-}
-
-inline ObjTileCollectionEntry * ObjTileCollectionGroup::FillEntries(
-    ObjTileCollectionEntry * first, u32 count, ObjTileCollectionEntry const & value)
-{
-    ObjTileCollectionEntry * current = first;
-    for (; count != 0; --count, ++current)
-        new (current) ObjTileCollectionEntry(value);
-    return current;
-}
-
-static inline u32 const & GreaterCount(u32 const & lhs, u32 const & rhs)
-{
-    return lhs < rhs ? rhs : lhs;
-}
-
-static inline void DestroyEntries(ObjTileCollectionEntry * first, ObjTileCollectionEntry * last)
-{
-    ObjTileCollectionEntry * current = first;
-    for (; current != last; ++current)
-        current->~ObjTileCollectionEntry();
-}
-
 inline void ObjTileCollectionGroup::Grow(ObjTileCollectionEntry * old_end,
     u32 count, ObjTileCollectionEntry const & value)
 {
     u32 old_size = old_end - start;
-    u32 growth = GreaterCount(old_size, count);
+    u32 growth = Max(old_size, count);
     u32 const & growth_count = growth;
     u32 new_size = old_size + growth_count;
     ObjTileCollectionEntry * replacement = Allocate(new_size);
     ObjTileCollectionEntry * current = replacement;
-    current = CopyEntries(start, old_end, current);
+    current = uninitialized_copy_ptrs(start, old_end, current);
     if (count == 1) {
         new (current) ObjTileCollectionEntry(value);
         ++current;
     } else {
-        current = FillEntries(current, count, value);
+        current = uninitialized_fill_n_ptrs(current, count, value);
     }
-    DestroyEntries(start, end);
+    destroy_ptrs(start, end);
     if (start != nullptr)
         free(start);
     ObjTileCollectionEntry * new_capacity_end = replacement + new_size;
@@ -75,13 +46,8 @@ inline void ObjTileCollectionGroup::Populate(u8 const & count, u32 group_index)
 {
     u8 remaining = count;
     Reserve(remaining);
-    --remaining;
-    if (remaining != 0xFF) {
-        do {
-            ObjTileCollectionEntry const & entry = ObjTileCollectionEntry(group_index);
-            PushBack(entry);
-        } while (--remaining != 0xFF);
-    }
+    while (remaining-- != 0)
+        PushBack(ObjTileCollectionEntry(group_index));
     cursor = start;
 }
 

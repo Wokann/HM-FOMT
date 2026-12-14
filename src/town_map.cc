@@ -1,4 +1,5 @@
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include "rucksack.hh"
 #include "held_item.hh"
 #include "new.hh"
@@ -20,22 +21,6 @@
 #include <string.h>
 #include <algorithm>
 
-static inline TownMapMarker * CopyTownMapMarkers(TownMapMarker * first, TownMapMarker * last,
-    TownMapMarker * destination)
-{
-    for (; first != last; first++, destination++)
-        std::construct(destination, *first);
-    return destination;
-}
-
-static inline TownMapMarker * FillTownMapMarkers(u32 count, TownMapMarker * destination,
-    TownMapMarker const * value)
-{
-    for (; count != 0; count--, destination++)
-        std::construct(destination, *value);
-    return destination;
-}
-
 static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * old_end,
     u32 count, TownMapMarker const * value)
 {
@@ -44,12 +29,12 @@ static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * 
     TownMapMarker * replacement = AllocateArrayStorage<TownMapMarker>(capacity);
     TownMapMarker * end;
     end = replacement;
-    end = CopyTownMapMarkers(markers->first, old_end, end);
+    end = uninitialized_copy_ptrs(markers->first, old_end, end);
     if (count == 1) {
         std::construct(end, *value);
         end++;
     } else {
-        end = FillTownMapMarkers(count, end, value);
+        end = uninitialized_fill_n_ptrs(end, count, *value);
     }
     {
         TownMapMarker * last = markers->last;

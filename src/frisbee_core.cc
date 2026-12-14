@@ -1,6 +1,7 @@
 #include "allocation_failure.hh"
 #include "frisbee_core.hh"
 #include "utility/algorithm.hh"
+#include "utility/container_algorithms.hh"
 #include "new.hh"
 #include "thumb_register_scope.h"
 #include "hardware_blend_owner.hh"
@@ -715,7 +716,7 @@ static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDesc
     u32 new_size = old_size + Max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * replacement_end = replacement;
-    replacement_end = CopyDmaDescriptors(queue->first, old_end, replacement_end);
+    replacement_end = uninitialized_copy_ptrs(queue->first, old_end, replacement_end);
     if (count == 1)
     {
         std::construct(replacement_end, *transfer);
@@ -725,7 +726,7 @@ static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDesc
     {
         // Preserve the fill cursor when the grow operation inserts several entries.
         do {
-            replacement_end = FillDmaDescriptors(replacement_end, count, *transfer);
+            replacement_end = uninitialized_fill_n_ptrs(replacement_end, count, *transfer);
         } while (0);
     }
     std::destroy(queue->first, queue->last);

@@ -3,6 +3,7 @@
 
 #include "obj_palette_pool.hh"
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 
 #include <memory>
 #include <algorithm>
@@ -37,65 +38,23 @@ struct ObjPaletteCollectionStorage {
     void Reserve(u32 count);
 
 private:
-    ObjPaletteCollectionEntry * CopyEntries(ObjPaletteCollectionEntry const * first,
-        ObjPaletteCollectionEntry const * last, ObjPaletteCollectionEntry * result);
-    ObjPaletteCollectionEntry * FillEntries(ObjPaletteCollectionEntry * first,
-        u32 count, ObjPaletteCollectionEntry const & value);
     void Grow(ObjPaletteCollectionEntry * old_end, u32 count, ObjPaletteCollectionEntry const & value);
     void PushBack(ObjPaletteCollectionEntry const & value);
-    ObjPaletteCollectionEntry * Allocate(u32 count);
-    ObjPaletteCollectionEntry * AllocateAndCopy(u32 count,
-        ObjPaletteCollectionEntry * first, ObjPaletteCollectionEntry * last);
 };
-
-
-inline ObjPaletteCollectionEntry * ObjPaletteCollectionStorage::Allocate(u32 count)
-{
-    return AllocateArrayStorage<ObjPaletteCollectionEntry>(count);
-}
-
-inline ObjPaletteCollectionEntry * ObjPaletteCollectionStorage::AllocateAndCopy(u32 count,
-    ObjPaletteCollectionEntry * first, ObjPaletteCollectionEntry * last)
-{
-    ObjPaletteCollectionEntry * result = Allocate(count);
-    ObjPaletteCollectionEntry * current = result;
-    for (; first != last; ++first, ++current)
-        std::construct(current, *first);
-    return result;
-}
-
-inline ObjPaletteCollectionEntry * ObjPaletteCollectionStorage::CopyEntries(
-    ObjPaletteCollectionEntry const * first, ObjPaletteCollectionEntry const * last,
-    ObjPaletteCollectionEntry * result)
-{
-    ObjPaletteCollectionEntry * current = result;
-    for (; first != last; ++first, ++current)
-        std::construct(current, *first);
-    return current;
-}
-
-inline ObjPaletteCollectionEntry * ObjPaletteCollectionStorage::FillEntries(
-    ObjPaletteCollectionEntry * first, u32 count, ObjPaletteCollectionEntry const & value)
-{
-    ObjPaletteCollectionEntry * current = first;
-    for (; count != 0; --count, ++current)
-        std::construct(current, value);
-    return current;
-}
 
 inline void ObjPaletteCollectionStorage::Grow(ObjPaletteCollectionEntry * old_end,
     u32 count, ObjPaletteCollectionEntry const & value)
 {
     u32 old_size = old_end - start;
     u32 new_size = old_size + std::max(old_size, count);
-    ObjPaletteCollectionEntry * replacement = Allocate(new_size);
+    ObjPaletteCollectionEntry * replacement = AllocateArrayStorage<ObjPaletteCollectionEntry>(new_size);
     ObjPaletteCollectionEntry * current = replacement;
-    current = CopyEntries(start, old_end, current);
+    current = uninitialized_copy_ptrs(start, old_end, current);
     if (count == 1) {
         std::construct(current, value);
         ++current;
     } else {
-        current = FillEntries(current, count, value);
+        current = uninitialized_fill_n_ptrs(current, count, value);
     }
     std::destroy(start, end);
     if (start != nullptr)
@@ -121,24 +80,14 @@ inline ObjPaletteCollectionStorage::ObjPaletteCollectionStorage(u8 const & count
 {
     u8 remaining = count;
     Reserve(remaining);
-    --remaining;
-    if (remaining != 0xFF) {
-        do {
-            ObjPaletteCollectionEntry const & entry = ObjPaletteCollectionEntry();
-            PushBack(entry);
-        } while (--remaining != 0xFF);
-    }
+    while (remaining-- != 0)
+        PushBack(ObjPaletteCollectionEntry());
     cursor = start;
 }
 
 inline ObjPaletteCollectionStorage::~ObjPaletteCollectionStorage()
 {
-    ObjPaletteCollectionEntry * last = end;
-    ObjPaletteCollectionEntry * current = start;
-    while (current != last) {
-        current->~ObjPaletteCollectionEntry();
-        ++current;
-    }
+    destroy_ptrs(start, end);
     if (start != 0)
         free(start);
 }

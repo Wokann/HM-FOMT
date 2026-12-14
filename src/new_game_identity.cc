@@ -1,4 +1,5 @@
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include "hardware_blend_owner.hh"
 #include "calendar.hh"
 #include "prelude.h"
@@ -15,6 +16,7 @@
 #include "font.hh"
 #include "font_decimal.hh"
 #include "time_of_day_types.hh"
+#include <memory>
 #include <string.h>
 
 #include <new>
@@ -120,7 +122,7 @@ static inline void GrowIdentityTransfers(HardwareDmaQueue * queue, DmaTransferDe
     DmaTransferDescriptor * storage = AllocateArrayStorage<DmaTransferDescriptor>(capacity);
     DmaTransferDescriptor * end = storage;
     DmaTransferDescriptor * source = static_cast<HardwareDmaQueue volatile *>(queue)->first;
-    end = CopyScrollRows(source, position, end);
+    end = uninitialized_copy_ptrs(source, position, end);
     if (count == 1) {
         std::construct(end, transfer);
         ++end;

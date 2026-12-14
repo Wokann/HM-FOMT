@@ -1,18 +1,8 @@
 #include "obj_tile_collection_storage.hh"
 
-#include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include <memory>
 #include <stdlib.h>
-
-inline ObjTileCollectionEntry * ObjTileCollectionGroup::AllocateAndCopy(u32 count,
-    ObjTileCollectionEntry * first, ObjTileCollectionEntry * last)
-{
-    ObjTileCollectionEntry * result = Allocate(count);
-    ObjTileCollectionEntry * current = result;
-    for (; first != last; ++first, ++current)
-        std::construct(current, *first);
-    return result;
-}
 
 void ObjTileCollectionGroup::Reserve(u32 count)
 {
@@ -20,7 +10,12 @@ void ObjTileCollectionGroup::Reserve(u32 count)
         u32 old_size = end - start;
         ObjTileCollectionEntry * replacement;
         if (start != 0) {
-            replacement = AllocateAndCopy(count, start, end);
+            // The allocation retry handler can run before the old range is copied.
+            ObjTileCollectionEntry * first = start;
+            ObjTileCollectionEntry * last = end;
+            ObjTileCollectionEntry * result = Allocate(count);
+            uninitialized_copy_ptrs(first, last, result);
+            replacement = result;
             std::destroy(start, end);
             if (start != 0)
                 free(start);

@@ -1,4 +1,5 @@
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include "obj_tile_collection.hh"
 #include "game_scene.hh"
 #include "status_screen_transitions_construction.hh"
@@ -1198,14 +1199,14 @@ static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescri
     DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(capacity);
     DmaTransferDescriptor * finish = replacement;
     // Reload the queue start after allocation before copying the old entries.
-    finish = CopyDmaDescriptors(queue->first, position, finish);
+    finish = uninitialized_copy_ptrs(queue->first, position, finish);
 
     if (count == 1) {
         if (finish != nullptr)
             new (finish) DmaTransferDescriptor(*value);
         ++finish;
     } else {
-        finish = FillDmaDescriptors(finish, count, *value);
+        finish = uninitialized_fill_n_ptrs(finish, count, *value);
     }
     {
         DmaTransferDescriptor * last = queue->last;

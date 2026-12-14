@@ -1,4 +1,5 @@
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include "scene_minigames.hh"
 #include "new.hh"
 #include "obj_palette_collection.hh"
@@ -1682,12 +1683,13 @@ static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
     u32 new_size = old_size + std::max(old_size, count);
     DmaTransferDescriptor * storage = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * end = storage;
-    end = CopyDmaDescriptors(static_cast<HardwareDmaQueue volatile *>(queue)->first, position, end);
+    end = uninitialized_copy_ptrs(
+        static_cast<HardwareDmaQueue volatile *>(queue)->first, position, end);
     if (count == 1) {
         std::construct(end, *value);
         ++end;
     } else {
-        end = FillDmaDescriptors(end, count, *value);
+        end = uninitialized_fill_n_ptrs(end, count, *value);
     }
 
     std::destroy(queue->first, queue->last);

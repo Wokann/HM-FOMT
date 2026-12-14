@@ -1,4 +1,8 @@
 #include "obj_palette_collection_storage.hh"
+#include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
+#include <memory>
+#include <stdlib.h>
 
 void ObjPaletteCollectionStorage::Reserve(u32 count)
 {
@@ -6,12 +10,17 @@ void ObjPaletteCollectionStorage::Reserve(u32 count)
         u32 old_size = end - start;
         ObjPaletteCollectionEntry * replacement;
         if (start != 0) {
-            replacement = AllocateAndCopy(count, start, end);
+            // The allocation retry handler can run before the old range is copied.
+            ObjPaletteCollectionEntry * first = start;
+            ObjPaletteCollectionEntry * last = end;
+            ObjPaletteCollectionEntry * result = AllocateArrayStorage<ObjPaletteCollectionEntry>(count);
+            uninitialized_copy_ptrs(first, last, result);
+            replacement = result;
             std::destroy(start, end);
             if (start != 0)
                 free(start);
         } else {
-            replacement = Allocate(count);
+            replacement = AllocateArrayStorage<ObjPaletteCollectionEntry>(count);
         }
         // These offsets describe entries in the newly allocated heap buffer.
         ObjPaletteCollectionEntry * new_end = reinterpret_cast<ObjPaletteCollectionEntry *>(
