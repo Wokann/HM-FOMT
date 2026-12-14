@@ -344,42 +344,41 @@ union UiSpriteAttributes {
         output = staged; \
     }
 
-static inline UiDmaTransferQueue * SetUiTransfer(UiDmaTransferQueue * queue,
-    DmaTransferDescriptor * transfer, void const * source, void * destination, u32 bytes)
+// Keep the queue live across descriptor setup for the following slot lookup.
+static inline UiDmaTransferQueue & SetUiTransfer(UiDmaTransferQueue & queue,
+    DmaTransferDescriptor & transfer, void const * source, void * destination, u32 bytes)
 {
-    transfer->SetCopy(source, destination, bytes);
+    transfer.SetCopy(source, destination, bytes);
     return queue;
 }
 
+// Bind the tile copy before checking capacity to keep the original Thumb stack layout.
 #define APPEND_UI_TILE_DMA(source, destination, bytes) \
     ({ \
         DmaTransferDescriptor transfer; \
-        UiDmaTransferQueue * queue = SetUiTransfer(&this->records, &transfer, source, destination, bytes); \
-        u32 count = queue->count; \
-        DmaTransferDescriptor const * copy = &transfer; \
-        if (count < ARRAY_COUNT(queue->storage)) { \
-            DmaTransferDescriptor * slot = queue->storage + count; \
-            if (slot) \
-                *slot = *copy; \
-            ++queue->count; \
+        UiDmaTransferQueue & queue = SetUiTransfer(records, transfer, source, destination, bytes); \
+        u32 const count = queue.count; \
+        DmaTransferDescriptor const & copy = transfer; \
+        if (count < ARRAY_COUNT(queue.storage)) { \
+            DmaTransferDescriptor * const slot = queue.storage + count; \
+            new (slot) DmaTransferDescriptor(copy); \
+            ++queue.count; \
         } \
     })
 
-// The palette path retains the queue's count receiver in the native register.
+// The palette slot has its own register scope and updates the count through records.
 #define APPEND_UI_PALETTE_DMA(source, destination, bytes) \
     ({ \
         DmaTransferDescriptor transfer; \
-        UiDmaTransferQueue * queue = SetUiTransfer(&this->records, &transfer, source, destination, bytes); \
-        u32 count = queue->count; \
-        DmaTransferDescriptor const * copy = &transfer; \
-        if (count < ARRAY_COUNT(queue->storage)) { \
+        UiDmaTransferQueue & queue = SetUiTransfer(records, transfer, source, destination, bytes); \
+        u32 const count = queue.count; \
+        if (count < ARRAY_COUNT(queue.storage)) { \
             DmaTransferDescriptor * slot; \
             do { \
-                slot = queue->storage + count; \
+                slot = queue.storage + count; \
             } while (0); \
-            if (slot) \
-                *slot = *copy; \
-            ++this->records.count; \
+            new (slot) DmaTransferDescriptor(transfer); \
+            ++records.count; \
         } \
     })
 
@@ -743,13 +742,12 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         &OBJ_VRAM_TILES[UI_NAMEPLATE_FIRST_TILE + tile];
                     do {
                         DmaTransferDescriptor copy;
-                        SetUiTransfer(&records, &copy, nameplate_tiles[index].tiles, destination, UI_PANEL_TILE_BYTES);
+                        SetUiTransfer(records, copy, nameplate_tiles[index].tiles, destination, UI_PANEL_TILE_BYTES);
                         if (records.count < ARRAY_COUNT(records.storage)) {
                             DmaTransferDescriptor * slot;
                             // Keep the nameplate copy slot in the native Thumb register.
                             THUMB_REGISTER_SCOPE(5, slot = transfer_queue->storage + records.count;);
-                            if (slot)
-                                *slot = copy;
+                            new (slot) DmaTransferDescriptor(copy);
                             ++records.count;
                         }
                         destination += UI_PANEL_TILE_COUNT;
