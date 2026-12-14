@@ -1781,9 +1781,7 @@ static inline void DrawFrisbeeSpriteGroup(FrisbeeCore * core, IndexedResourceGro
     IndexedResourceSpriteParameters const & parameters)
 {
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-    HardwareSpriteOamRecord * sprites = group.sprites.Data();
-    u32 count = sprites ? group.sprites.count : 0;
-    DrawIndexedResourceSprites(buffer, sprites, count, &parameters);
+    DrawIndexedResourceSprites(buffer, group.sprites.Data(), group.sprites.Count(), &parameters);
 }
 
 extern "C" void DrawFrisbeeRound(FrisbeeCore * core)

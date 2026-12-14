@@ -88,7 +88,7 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
             u16 previous_group = entries[index].group_index;
             result = static_cast<IndexedResourceUpdateFlag>(
                 result | INDEXED_RESOURCE_ENTRY_ADVANCED);
-            IndexedResourceEntry * data;
+            IndexedResourceEntry const * data;
             u32 count;
             // Cache both parts of the borrowed, nullable entry range before
             // walking it. The scoped value is the count returned by that read.

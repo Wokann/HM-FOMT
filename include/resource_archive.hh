@@ -9,13 +9,13 @@
 
 struct IndexedResourceResult
 {
-    IndexedResourceEntry & operator[](u32 index) const { return entries[index]; }
+    IndexedResourceEntry const & operator[](u32 index) const { return entries[index]; }
     u32 Count() const { return entries ? entry_count : 0; }
 
-    IndexedResourceResult(IndexedResourceEntry * a_entries, u16 a_entry_count)
+    IndexedResourceResult(IndexedResourceEntry const * a_entries, u16 a_entry_count)
         : entries(a_entries), entry_count(a_entry_count) {}
 
-    IndexedResourceEntry * entries;
+    IndexedResourceEntry const * entries;
     u16 entry_count;
     u16 unknown_06;
 };
@@ -28,46 +28,46 @@ struct IndexedResourcePaletteBank { u16 colors[16]; };
 
 struct IndexedResourceSpriteRange
 {
-    HardwareSpriteOamRecord * Data() const { return data; }
+    HardwareSpriteOamRecord const * Data() const { return data; }
     u32 Count() const { return data ? count : 0; }
 
-    IndexedResourceSpriteRange(HardwareSpriteOamRecord * a_data, u16 a_count)
+    IndexedResourceSpriteRange(HardwareSpriteOamRecord const * a_data, u16 a_count)
         : data(a_data), count(a_count) {}
 
-    HardwareSpriteOamRecord * data;
+    HardwareSpriteOamRecord const * data;
     u16 count;
 };
 
 struct IndexedResourceAuxiliaryRange
 {
-    IndexedResourceAuxiliaryRange(IndexedResourceAuxiliaryRecord * a_data, u16 a_count)
+    IndexedResourceAuxiliaryRange(IndexedResourceAuxiliaryRecord const * a_data, u16 a_count)
         : data(a_data), count(a_count) {}
 
-    IndexedResourceAuxiliaryRecord * data;
+    IndexedResourceAuxiliaryRecord const * data;
     u16 count;
 };
 
 struct IndexedResourceTileRange
 {
-    IndexedResourceTileRange(IndexedResourceTileUnit * a_data, u16 a_byte_count)
+    IndexedResourceTileRange(IndexedResourceTileUnit const * a_data, u16 a_byte_count)
         : data(a_data), byte_count(a_byte_count) {}
 
     IndexedResourceTileUnit const * GetData() const { return data; }
     u32 GetByteCount() const { return data ? byte_count : 0; }
 
-    IndexedResourceTileUnit * data;
+    IndexedResourceTileUnit const * data;
     u16 byte_count;
 };
 
 struct IndexedResourcePaletteRange
 {
-    IndexedResourcePaletteRange(IndexedResourcePaletteBank * a_data, u16 a_byte_count)
+    IndexedResourcePaletteRange(IndexedResourcePaletteBank const * a_data, u16 a_byte_count)
         : data(a_data), byte_count(a_byte_count) {}
 
     IndexedResourcePaletteBank const * GetData() const { return data; }
     u32 GetByteCount() const { return data ? byte_count : 0; }
 
-    IndexedResourcePaletteBank * data;
+    IndexedResourcePaletteBank const * data;
     u16 byte_count;
 };
 
@@ -78,10 +78,10 @@ struct IndexedResourcePaletteRange
 struct IndexedResourceGroupResult
 {
     IndexedResourceGroupResult(
-        HardwareSpriteOamRecord * sprite_data = nullptr, u16 sprite_count = 0,
-        IndexedResourceTileUnit * tile_data = nullptr, u16 tile_byte_count = 0,
-        IndexedResourcePaletteBank * palette_data = nullptr, u16 palette_byte_count = 0,
-        IndexedResourceAuxiliaryRecord * auxiliary_data = nullptr, u16 auxiliary_count = 0)
+        HardwareSpriteOamRecord const * sprite_data = nullptr, u16 sprite_count = 0,
+        IndexedResourceTileUnit const * tile_data = nullptr, u16 tile_byte_count = 0,
+        IndexedResourcePaletteBank const * palette_data = nullptr, u16 palette_byte_count = 0,
+        IndexedResourceAuxiliaryRecord const * auxiliary_data = nullptr, u16 auxiliary_count = 0)
         : sprites(sprite_data, sprite_count), tiles(tile_data, tile_byte_count),
           palettes(palette_data, palette_byte_count), auxiliary(auxiliary_data, auxiliary_count) {}
 
@@ -106,13 +106,13 @@ struct IndexedResourceArchive : IndexedResourceProvider
     IndexedResourceArchive(void const * data);
     virtual inline ~IndexedResourceArchive();
 
-    IndexedResourceArchiveEntry * entry_descriptors;
-    IndexedResourceArchiveGroupDescriptor * group_descriptors;
-    HardwareSpriteOamRecord * sprite_descriptors;
-    IndexedResourceTileUnit * tile_units;
-    IndexedResourcePaletteBank * palette_banks;
-    IndexedResourceAuxiliaryRecord * auxiliary_records;
-    IndexedResourceEntry * entries;
+    IndexedResourceArchiveEntry const * entry_descriptors;
+    IndexedResourceArchiveGroupDescriptor const * group_descriptors;
+    HardwareSpriteOamRecord const * sprite_descriptors;
+    IndexedResourceTileUnit const * tile_units;
+    IndexedResourcePaletteBank const * palette_banks;
+    IndexedResourceAuxiliaryRecord const * auxiliary_records;
+    IndexedResourceEntry const * entries;
     u16 entry_descriptor_count;
     u16 group_descriptor_count;
     u16 sprite_descriptor_count;

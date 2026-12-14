@@ -609,7 +609,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         u32 entry = 0;
         u32 count;
         {
-            IndexedResourceEntry * data = resolved->entries;
+            IndexedResourceEntry const * data = resolved->entries;
             u32 present = 0;
             if (data != nullptr)
                 present = snapshot->entry_count;

@@ -8,36 +8,37 @@ IndexedResourceArchive::IndexedResourceArchive(void const * data)
         // Each count occupies a word in the archive. The loader reads its low halfword.
         entry_descriptor_count = *static_cast<u16 const *>(data);
         data = static_cast<u32 const *>(data) + 1;
-        entry_descriptors = (IndexedResourceArchiveEntry *)data;
+        entry_descriptors = static_cast<IndexedResourceArchiveEntry const *>(data);
         data = entry_descriptors + entry_descriptor_count;
 
         group_descriptor_count = *static_cast<u16 const *>(data);
         data = static_cast<u32 const *>(data) + 1;
-        group_descriptors = (IndexedResourceArchiveGroupDescriptor *)data;
+        group_descriptors = static_cast<IndexedResourceArchiveGroupDescriptor const *>(data);
         data = group_descriptors + group_descriptor_count;
 
         sprite_descriptor_count = *static_cast<u16 const *>(data);
         data = static_cast<u32 const *>(data) + 1;
-        sprite_descriptors = (HardwareSpriteOamRecord *)data;
+        sprite_descriptors = static_cast<HardwareSpriteOamRecord const *>(data);
         data = sprite_descriptors + sprite_descriptor_count;
 
         tile_unit_count = *static_cast<u16 const *>(data);
         data = static_cast<u32 const *>(data) + 1;
-        tile_units = (IndexedResourceTileUnit *)data;
+        tile_units = static_cast<IndexedResourceTileUnit const *>(data);
         data = tile_units + tile_unit_count;
 
         palette_bank_count = *static_cast<u16 const *>(data);
         data = static_cast<u32 const *>(data) + 1;
-        palette_banks = (IndexedResourcePaletteBank *)data;
+        palette_banks = static_cast<IndexedResourcePaletteBank const *>(data);
         data = palette_banks + palette_bank_count;
 
         auxiliary_count = *static_cast<u16 const *>(data);
         data = static_cast<u32 const *>(data) + 1;
-        auxiliary_records = (IndexedResourceAuxiliaryRecord *)data;
+        auxiliary_records = static_cast<IndexedResourceAuxiliaryRecord const *>(data);
         data = auxiliary_records + auxiliary_count;
 
         entry_count = *static_cast<u16 const *>(data);
-        entries = (IndexedResourceEntry *)(static_cast<u32 const *>(data) + 1);
+        void const * frames = static_cast<u32 const *>(data) + 1;
+        entries = static_cast<IndexedResourceEntry const *>(frames);
     } else {
         entry_descriptor_count = 0;
         entry_descriptors = nullptr;
@@ -89,9 +90,9 @@ IndexedResourceGroupResult IndexedResourceArchive::GetGroupData(u32 index) const
             + (uptr)sprite_descriptors;
 
         return IndexedResourceGroupResult(
-            (HardwareSpriteOamRecord *)sprite_address, sprite_count,
-            (IndexedResourceTileUnit *)tile_address, tile_unit_count * sizeof(IndexedResourceTileUnit),
-            (IndexedResourcePaletteBank *)palette_address, palette_bank_count * sizeof(IndexedResourcePaletteBank),
+            (HardwareSpriteOamRecord const *)sprite_address, sprite_count,
+            (IndexedResourceTileUnit const *)tile_address, tile_unit_count * sizeof(IndexedResourceTileUnit),
+            (IndexedResourcePaletteBank const *)palette_address, palette_bank_count * sizeof(IndexedResourcePaletteBank),
             auxiliary_records + auxiliary_first_index, auxiliary_count);
     }
 

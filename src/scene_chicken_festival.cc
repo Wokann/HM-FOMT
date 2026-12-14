@@ -1487,10 +1487,7 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
     {
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         // Retain the record pointer while resolving the optional sprite count.
-        HardwareSpriteOamRecord * records = group.sprites.data;
-        HardwareSpriteOamRecord * data = records;
-        u32 count = group.sprites.Count();
-        DrawIndexedResourceSprites(buffer, data, count, &parameters);
+        DrawIndexedResourceSprites(buffer, group.sprites.Data(), group.sprites.Count(), &parameters);
     }
 
     // Keep queue acquisition separate from the tile and palette lookups.
@@ -2522,9 +2519,8 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
             TransferChickenGraphics(queue, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->groups_7DC[i].sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->groups_7DC[i].sprites.Count(),
-                                   core->parameters_7C8[i].Get());
+        DrawIndexedResourceSprites(buffer, core->groups_7DC[i].sprites.Data(),
+            core->groups_7DC[i].sprites.Count(), core->parameters_7C8[i].Get());
     }
 
     for (u32 i = 0; i < 2; ++i) {
@@ -2539,18 +2535,16 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
             queue->Append<true>(transfer);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->groups_88C[i].sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->groups_88C[i].sprites.Count(),
-                                   core->parameters_884[i].Get());
+        DrawIndexedResourceSprites(buffer, core->groups_88C[i].sprites.Data(),
+            core->groups_88C[i].sprites.Count(), core->parameters_884[i].Get());
     }
 
     TransferChickenGraphics(
         GetHardwareDmaQueue(&core->state), transfer, core->sprite_8CC_group.tiles.GetData(), first_tile,
         OBJ_VRAM_TILES + ArenaMatchBanner, core->sprite_8CC_group.tiles.GetByteCount());
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-    HardwareSpriteOamRecord * sprites = core->sprite_8CC_group.sprites.Data();
-    DrawIndexedResourceSprites(buffer, sprites, core->sprite_8CC_group.sprites.Count(),
-                               core->sprite_8CC_parameters.Get());
+    DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
+        core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
 
     // Empty statements retain the spill order of the two sets of row indices in agbcp.
     asm(""); asm(""); asm(""); asm("");
@@ -2635,9 +2629,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->groups_7DC[i].sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->groups_7DC[i].sprites.Count(),
-                                   core->parameters_7C8[i].Get());
+        DrawIndexedResourceSprites(buffer, core->groups_7DC[i].sprites.Data(),
+            core->groups_7DC[i].sprites.Count(), core->parameters_7C8[i].Get());
     }
 
     for (i = 0; i < 2; ++i) {
@@ -2663,9 +2656,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             TransferChickenGraphics(queue, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->groups_88C[i].sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->groups_88C[i].sprites.Count(),
-                                   core->parameters_884[i].Get());
+        DrawIndexedResourceSprites(buffer, core->groups_88C[i].sprites.Data(),
+            core->groups_88C[i].sprites.Count(), core->parameters_884[i].Get());
     }
 
     {
@@ -2688,9 +2680,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
             TransferChickenGraphics(pending, transfer, palette, bank, OBJ_PLTT_BANKS, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->sprite_8CC_group.sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->sprite_8CC_group.sprites.Count(),
-                                   core->sprite_8CC_parameters.Get());
+        DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
+            core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
     }
 }
 
@@ -2741,9 +2732,8 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         }
 
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->groups_7DC[i].sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->groups_7DC[i].sprites.Count(),
-                                   core->parameters_7C8[i].Get());
+        DrawIndexedResourceSprites(buffer, core->groups_7DC[i].sprites.Data(),
+            core->groups_7DC[i].sprites.Count(), core->parameters_7C8[i].Get());
     }
 
     for (i = 0; i < 2; ++i) {
@@ -2778,9 +2768,8 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         }
 
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamRecord * sprites = core->groups_88C[i].sprites.Data();
-        DrawIndexedResourceSprites(buffer, sprites, core->groups_88C[i].sprites.Count(),
-                                   core->parameters_884[i].Get());
+        DrawIndexedResourceSprites(buffer, core->groups_88C[i].sprites.Data(),
+            core->groups_88C[i].sprites.Count(), core->parameters_884[i].Get());
     }
 
     if (core->cached_match_sprite_frame != core->match_sprite_frame) {
@@ -2811,9 +2800,8 @@ extern "C" void DrawChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
     }
 
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-    HardwareSpriteOamRecord * sprites = core->sprite_8CC_group.sprites.Data();
-    DrawIndexedResourceSprites(buffer, sprites, core->sprite_8CC_group.sprites.Count(),
-                               core->sprite_8CC_parameters.Get());
+    DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
+        core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
 }
 
 extern "C" char * CopyChickenFestivalNamePart(ChickenFestivalMinigameCore * self, i32 pair_count,
@@ -2895,7 +2883,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
             current->Get()->palette_offset = palette.GetIndex();
             current->Get()->priority = 2;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-            HardwareSpriteOamRecord * sprites = core->group_ACC.sprites.Data();
+            HardwareSpriteOamRecord const * sprites = core->group_ACC.sprites.Data();
             u32 count = 0;
             // Compute the owner stride before the member offset, independently of the write cursor.
             uptr base = offset + reinterpret_cast<uptr>(core);
@@ -2916,7 +2904,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
             current->Get()->y = slot.x_q8 >> 8;
             current->Get()->priority = slot.unk_29;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-            HardwareSpriteOamRecord * sprites = core->group_AA8.sprites.Data();
+            HardwareSpriteOamRecord const * sprites = core->group_AA8.sprites.Data();
             u32 count = 0;
             uptr base = offset + reinterpret_cast<uptr>(core);
             if (sprites != nullptr)

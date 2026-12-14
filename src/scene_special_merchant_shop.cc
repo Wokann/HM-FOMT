@@ -81,9 +81,9 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
                 ResolveIndexedResourceHandle(&article_sprite.handle, icon_id);
 
                 AssignArticleIcon(current_group, article_sprite.handle.GetGroupData());
-                row.tiles = static_cast<IndexedResourceTileUnit * const volatile &>(
+                row.tiles = static_cast<IndexedResourceTileUnit const * const volatile &>(
                     current_group.tiles.data);
-                row.palette = static_cast<IndexedResourcePaletteBank * const volatile &>(
+                row.palette = static_cast<IndexedResourcePaletteBank const * const volatile &>(
                     current_group.palettes.data);
                 rows.PushBack(row);
             } else {
@@ -93,9 +93,9 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
                     ShopScreenSprite player_sprite(&player_archive);
 
                     current_group = player_sprite.handle.GetGroupData();
-                    row.tiles = static_cast<IndexedResourceTileUnit * const volatile &>(
+                    row.tiles = static_cast<IndexedResourceTileUnit const * const volatile &>(
                         current_group.tiles.data);
-                    row.palette = static_cast<IndexedResourcePaletteBank * const volatile &>(
+                    row.palette = static_cast<IndexedResourcePaletteBank const * const volatile &>(
                         current_group.palettes.data);
                     rows.PushBack(row);
                 });
