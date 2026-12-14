@@ -3889,10 +3889,6 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
     }
 }
 
-// The native constructor receives a packed Food in one argument word.
-extern "C" void ConstructPickupRucksackItem(RucksackItem * item, u32 packed_food)
-    asm("__12RucksackItemG4Food");
-
 struct PrimaryActionFieldPickup {
     RucksackItem item;
     Location location;
@@ -3902,10 +3898,7 @@ struct PrimaryActionFieldPickup {
 typedef Location PrimaryActionLocation ALIGN(4);
 
 struct PrimaryActionInputFrame {
-    Location position;
-    // The action uses this slot for only one returned view or pickup at a time.
-    u8 pickup_storage[sizeof(MapTerrainView)] ALIGN(4);
-    u8 terrain_storage[sizeof(MapTerrainView)] ALIGN(4);
+    MapTerrainView terrain;
     GameSceneScriptRequest keyboard;
     HardwareKeySnapshot pressed;
     Box front;
@@ -3937,10 +3930,17 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         NoOverlappingEntity = 100,
         MountingFrames = 24,
     };
-    PrimaryActionInputFrame frame;
+    Location origin;
 
+    // Reserve a reusable stack slot for mutually exclusive terrain and pickup temporaries.
+    {
+        MapTerrainView terrain;
+    }
+
+    PrimaryActionInputFrame frame;
     u32 held = 0;
-    frame.pressed.value = held;
+    // Address the key snapshot directly to keep the initial store SP-relative.
+    (&frame.pressed)->value = held;
     if (input != nullptr) {
         held = input->held;
         frame.pressed.value = input->pressed;
@@ -3971,7 +3971,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
 
     player->action_state = 0;
     GameObject * world = GetGameWorld(*player);
-    Location const & location = *new (&frame.position) Location(player->AEntity::GetLocation());
+    Location const & location = *new (&origin) Location(player->AEntity::GetLocation());
     u32 facing = player->facing;
     new (&frame.front) Box(GetActorInteractionBounds(*player, facing));
     frame.front_query = frame.front;
@@ -3988,8 +3988,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         if (player->save_image->farm.GetHorse()->GetGrowthStage() == Horse::STAGE_1) {
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 u32 map_id = player->location_map;
-                MapTerrainView * terrain =
-                    new (frame.pickup_storage) MapTerrainView(world->GetMapTerrain(map_id));
+                MapTerrainView terrain(world->GetMapTerrain(map_id));
                 i32 x = player->x_q16 >> 16;
                 i32 y = player->y_q16 >> 16;
                 Box * bounds = &frame.mount_bounds;
@@ -3998,8 +3997,8 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                 bounds->x2 = x + 7;
                 bounds->y2 = y + 5;
                 frame.mount_query = frame.mount_bounds;
-                if (static_cast<u8>(IsMapTerrainBoxBlocked(*terrain, frame.mount_query) ^ 1) == 0) {
-                    new (&frame.escape) Vec2(GetTerrainEscapeOffset(*terrain, frame.mount_query));
+                if (static_cast<u8>(IsMapTerrainBoxBlocked(terrain, frame.mount_query) ^ 1) == 0) {
+                    new (&frame.escape) Vec2(GetTerrainEscapeOffset(terrain, frame.mount_query));
                     frame.escape_step = frame.escape;
                     Vec2 const * step = &frame.escape_step;
                     x += step->x;
@@ -4009,7 +4008,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
                     bounds->y1 = y - 9;
                     bounds->x2 = x + 7;
                     bounds->y2 = y + 5;
-                    if (static_cast<u8>(IsMapTerrainBoxBlocked(*terrain, frame.adjusted_mount_bounds) ^ 1) == 0)
+                    if (static_cast<u8>(IsMapTerrainBoxBlocked(terrain, frame.adjusted_mount_bounds) ^ 1) == 0)
                         break;
                 }
 
@@ -4181,15 +4180,8 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         }
         GetGameWorld(*player)->RemoveEntity(slot);
         player->save_image->farm.coop.method_0800C9B8(egg_slot);
-        RucksackItem * item = reinterpret_cast<RucksackItem *>(frame.pickup_storage);
-        Food * food = reinterpret_cast<Food *>(frame.pickup_storage + sizeof(*item));
-        new (food) Food(food_id);
-        u32 id = food->id;
-        i8 const & stamina = food->stamina_bonus;
-        u32 id_and_stamina = (static_cast<u8>(stamina) << 8) | id;
-        i8 const & fatigue = food->fatigue_bonus;
-        ConstructPickupRucksackItem(item, (static_cast<u8>(fatigue) << 16) | id_and_stamina);
-        player->PickUpRucksackItem(*item, false);
+        RucksackItem item = Food(food_id);
+        player->PickUpRucksackItem(item, false);
         return;
     }
 
@@ -4201,7 +4193,10 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         if (ball->IsInFlight())
             break;
         GetGameWorld(*player)->RemoveEntity(slot);
-        RucksackItem * item = reinterpret_cast<RucksackItem *>(frame.pickup_storage);
+
+        // Take both addresses before constructing the ball to preserve the Thumb call sequence.
+        u8 storage[sizeof(RucksackItem)] ALIGN(4);
+        RucksackItem * item = reinterpret_cast<RucksackItem *>(storage);
         Article * article = reinterpret_cast<Article *>(frame.ball_article_storage);
         new (article) Article(ITEM_ARTICLE_BALL);
         new (item) RucksackItem(*article);
@@ -4224,43 +4219,39 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
     if (handled)
         return;
     if (!script_id) {
-        PrimaryActionLocation * target = new (frame.pickup_storage) PrimaryActionLocation(location);
+        PrimaryActionLocation point(location);
 
-        // Separate branch targets keep the vertical and horizontal tests in distinct Thumb registers.
-        register i32 direction asm("r0") = player->facing;
-        i32 horizontal = direction;
-        asm("" : "+l"(horizontal) : "l"(direction));
+        // Keep separate branch targets so the coordinate updates share the original Thumb tail.
+        i32 const direction = player->facing;
         if (direction == FACING_UP)
             goto tile_up;
         if (direction < FACING_LEFT) {
             if (direction == FACING_DOWN)
                 goto tile_down;
-        } else if (horizontal == FACING_LEFT) {
+        } else if (direction == FACING_LEFT) {
             goto tile_left;
-        } else if (horizontal == FACING_RIGHT) {
+        } else if (direction == FACING_RIGHT) {
             goto tile_right;
         }
         goto tile_ready;
 
 tile_up:
-        target->y -= InteractionDistance;
+        point.y -= InteractionDistance;
         goto tile_ready;
 tile_down:
-        target->y += InteractionDistance;
+        point.y += InteractionDistance;
         goto tile_ready;
 tile_left:
-        target->x -= InteractionDistance;
+        point.x -= InteractionDistance;
         goto tile_ready;
 tile_right:
-        target->x += InteractionDistance;
+        point.x += InteractionDistance;
 tile_ready:
         u32 map_id = player->location_map;
         GameObject * current_world = GetGameWorld(*player);
         MapTerrainView * terrain =
-            new (frame.terrain_storage) MapTerrainView(current_world->GetMapTerrain(map_id));
+            new (&frame.terrain) MapTerrainView(current_world->GetMapTerrain(map_id));
 
-        // Reacquire the constructed position after the terrain call to read it from the stack.
-        PrimaryActionLocation & point = *reinterpret_cast<PrimaryActionLocation *>(frame.pickup_storage);
         u32 const x = point.x >> 3;
         u32 const y = point.y >> 3;
         FieldRenderTileAttributes const * tile = FindInteractionTile(*terrain, x, y);
@@ -4320,8 +4311,8 @@ tile_ready:
             player->HideHeldGraphic();
             ::ClearHeldItem(&player->farmer->held_item);
             Location * saved = &player->save_image->ball_location;
-            Location * position = new (frame.pickup_storage) Location(player->AEntity::GetLocation());
-            *saved = *position;
+            Location position(player->AEntity::GetLocation());
+            *saved = position;
             GetGameWorld(*player)->vfunc_38(ENTITY_BALL);
             DogBallEntity * ball = static_cast<DogBallEntity *>(GetGameWorld(*player)->GetEntity(ENTITY_BALL));
             if (ball == nullptr)
@@ -4348,19 +4339,19 @@ tile_ready:
             x += InteractionDistance;
             break;
         }
-        PrimaryActionFieldPickup * pickup = new (frame.pickup_storage) PrimaryActionFieldPickup;
+        PrimaryActionFieldPickup pickup;
         GameObject * current_world = GetGameWorld(*player);
         current_world->vfunc_E0(*({
             u32 const map_id = player->location_map;
             // Keep the destination address live across the packed coordinate writes.
             Location * position;
             do {
-                position = &pickup->location;
+                position = &pickup.location;
             } while (0);
             new (position) Location(map_id, x, y);
-        }), pickup->item);
-        if (!pickup->item.IsEmpty())
-            player->PickUpRucksackItem(pickup->item, false);
+        }), pickup.item);
+        if (!pickup.item.IsEmpty())
+            player->PickUpRucksackItem(pickup.item, false);
     }
 }
 
