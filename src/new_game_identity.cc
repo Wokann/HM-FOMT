@@ -211,7 +211,7 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
     FillHardwareDma3(0, reinterpret_cast<void *>(VRAM + 0xFFC000), TILE_SIZE_4BPP);
 
     u32 index;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     for (index = 0; index < 2 * FieldCount; ++index)
         core->buffers[index].Clear();
 
@@ -236,7 +236,7 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
                 index * ValueTiles * TILE_SIZE_4BPP, bytes);
         }
     }
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     for (index = 0; index < FieldCount; ++index)
         core->value_buffers[index].Clear();
     for (index = 0; index < FieldCount; ++index)

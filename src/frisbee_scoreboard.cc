@@ -84,7 +84,7 @@ SceneTransitionOwner FrisbeeScoreboardCore::Run()
 
 namespace {
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 enum {
     RankGlyphWidth = 2,
     HeadingWidth = 22,

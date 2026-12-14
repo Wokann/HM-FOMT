@@ -1086,9 +1086,9 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->runners)); ++index, ++runner)
     {
         i32 y = 48 + index * 16;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         AppendHorseRaceNumber(core, 136, y, 2, runner->odds, 2, RACE_ODDS_UNIT);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         AppendHorseRaceGlyph(core, 136, y, RACE_ODDS_UNIT, 2);
 #ifdef UNIFY_REGIONS
         i32 const unit_width = gHorseRaceTicketCharacterCodes[RACE_ODDS_UNIT] > 0xFF ? 16 : 8;

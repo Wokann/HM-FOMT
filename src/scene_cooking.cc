@@ -322,14 +322,14 @@ extern "C" void DrawCookingRecipeListPage(CookingSceneCore * core)
             } else {
                 // Names from the retail item tables fit in this row buffer.
                 // JP replaces each two-byte glyph; overseas uses one byte.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                 char concealed[24];
 #else
                 char concealed[28];
 #endif
                 i32 written = 0;
                 while (*name) {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                     concealed[written] = static_cast<char>(0x81);
                     concealed[written + 1] = 0x48;
                     name += 2;
@@ -2427,7 +2427,7 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     if (core->page_glyphs[0] != 0) {
         title.size = ST_OAM_SIZE_0;
         title.y = 24;
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         title.shape = ST_OAM_SQUARE;
 #endif
         for (i32 i = 0; i < 3; ++i) {

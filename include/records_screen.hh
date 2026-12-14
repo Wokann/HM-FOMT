@@ -117,15 +117,15 @@ struct FishingRecordsPage : RecordsScreenPage {
     virtual u32 Draw();
 
     UiTextTileBuffer<4> name_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<10> maximum_size_heading;
     UiTextTileBuffer<4> results_heading;
     UiTextTileBuffer<2> fish_unit;
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     UiTextTileBuffer<12> maximum_size_heading;
     UiTextTileBuffer<8> results_heading;
     UiTextTileBuffer<4> fish_unit;
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     UiTextTileBuffer<14> maximum_size_heading;
     UiTextTileBuffer<10> results_heading;
     UiTextTileBuffer<6> fish_unit;
@@ -140,17 +140,17 @@ struct OtherRecordsPage : RecordsScreenPage {
     virtual u32 Draw();
     void DrawAnimalLifetime(u32 days, u32 row);
     UiTextTileBuffer<26> mini_game_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<4> harvest_label;
     UiTextTileBuffer<8> animal_care_label;
     UiTextTileBuffer<6> watering_label;
     UiTextTileBuffer<10> frisbee_label;
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     UiTextTileBuffer<8> harvest_label;
     UiTextTileBuffer<16> animal_care_label;
     UiTextTileBuffer<8> watering_label;
     UiTextTileBuffer<8> frisbee_label;
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     UiTextTileBuffer<8> harvest_label;
     UiTextTileBuffer<16> animal_care_label;
     UiTextTileBuffer<12> watering_label;
@@ -159,32 +159,32 @@ struct OtherRecordsPage : RecordsScreenPage {
     UiTextTileBuffer<2> count_suffix;
     UiTextTileBuffer<2> meter_unit;
     UiTextTileBuffer<4> centimeter_unit;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<2> seconds_unit;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     UiTextTileBuffer<4> seconds_unit;
 #endif
     UiTextTileBuffer<26> income_expenses_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<8> highest_amount_label;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     UiTextTileBuffer<14> highest_amount_label;
 #endif
     UiTextTileBuffer<8> income_label;
-#if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#if defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     UiTextTileBuffer<8> expense_label;
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     UiTextTileBuffer<10> expense_label;
 #endif
     UiTextTileBuffer<2> gold_unit;
     UiTextTileBuffer<26> longest_lived_animal_heading;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<2> chicken_label;
     UiTextTileBuffer<2> cow_label;
     UiTextTileBuffer<2> sheep_label;
     UiTextTileBuffer<2> year_unit;
     UiTextTileBuffer<4> month_unit;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     UiTextTileBuffer<8> chicken_label;
     UiTextTileBuffer<4> cow_label;
     UiTextTileBuffer<6> sheep_label;

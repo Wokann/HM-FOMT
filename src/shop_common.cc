@@ -68,7 +68,7 @@ void DrawShopMoney(ShopScreenCore * shop)
 
     u32 const balance = shop->save->money_account.balance;
 
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
     DrawDecimalTo2x2Tilemap(balance,
         &BG_SCREEN_BLOCKS[31][30 * 32 + 25], 0xA0, 0, 0x20);
 #else
@@ -107,7 +107,7 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     GetHardwareDisplayState(&shop->state)->SetVerticalOffset(3, 0x1EB);
 
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
     UiTextTileBuffer<2> digits;
 #else
     UiTextTileBuffer<1> digits;
@@ -1085,12 +1085,12 @@ extern "C" void UpdateUiVCount(ShopScreenCore * core)
     }
 }
 
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
 u16 const gShopDigitGlyphs[10] = {
         0x824F, 0x8250, 0x8251, 0x8252, 0x8253,
         0x8254, 0x8255, 0x8256, 0x8257, 0x8258,
     };
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
 u16 const gShopDigitGlyphs[10] = {
         0x0030, 0x0031, 0x0032, 0x0033, 0x0034,
         0x0035, 0x0036, 0x0037, 0x0038, 0x0039,

@@ -105,9 +105,9 @@ typedef UiTextTileBuffer<2> UiMenuGlyphCell;
 typedef UiTextTileBuffer<1> UiMenuGlyphCell;
 #endif
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 typedef UiTextTileBuffer<2> UiSpriteGlyphBuffer;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 typedef UiTextTileBuffer<1> UiSpriteGlyphBuffer;
 #endif
 

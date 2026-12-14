@@ -46,7 +46,7 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
     i32 glyph_width = 0;
     i32 glyph_index = -1;
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if !defined(REGION_JP) || !defined(LANGUAGE_JP)
     switch (character - 0xB1) {
     // Preserve the original physical case order; the switch table still maps
     // each encoded character to its corresponding glyph.
@@ -96,7 +96,8 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
         DrawGlyph1Tile(&gFontSpecialGlyphC3, destination);
         return 1;
     }
-#elif defined(REGION_JP)
+#endif
+#if defined(REGION_JP) || defined(LANGUAGE_JP)
     if (character == 0x81CD) {
         FontDoubleWidthGlyph const *glyph = &gFontSpecialGlyph81CD;
         FontGlyphTiles *output = destination;

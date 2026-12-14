@@ -21,12 +21,10 @@ EXTERN_C_END
 enum { MENU_MAX_DIGIT_WIDTH = 2 };
 
 // Japanese menu digits occupy two bytes and two tiles per character.
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
 #define FormatMenuDecimal FormatFullWidthDecimal
-enum { MENU_DIGIT_WIDTH = MENU_MAX_DIGIT_WIDTH };
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
 #define FormatMenuDecimal FormatSignedDecimal
-enum { MENU_DIGIT_WIDTH = 1 };
 #endif
 
 // These native objects physically precede the layout-position table.  The

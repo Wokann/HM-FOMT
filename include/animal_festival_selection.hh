@@ -190,7 +190,7 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     FestivalSelectionCursor cursor;
     UiStateOwner ui;
     FestivalSelectionEligibility eligibility;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<6> healthy_label;
     UiTextTileBuffer<6> unhappy_label;
     UiTextTileBuffer<6> sick_label;
@@ -200,7 +200,7 @@ struct FestivalAnimalSelectionCore : HardwareContext {
     UiTextTileBuffer<2> winter_label;
     UiTextTileBuffer<2> age_label;
     UiTextTileBuffer<2> day_label;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     UiTextTileBuffer<8> healthy_label;
     UiTextTileBuffer<8> unhappy_label;
     UiTextTileBuffer<8> sick_label;

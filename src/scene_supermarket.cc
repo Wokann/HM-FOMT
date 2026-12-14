@@ -191,9 +191,9 @@ void SupermarketSceneCore::Run()
         AppendSupermarketEntry(entries, icon);
         {
             u16 * tilemap = &scroll->rows[tile_row][25];
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(offer.price, tilemap, SeedPriceFirstTile, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
             DrawDecimalTo1x2Tilemap(offer.price, tilemap, SeedPriceFirstTile, 0, 32);
 #endif
         }
@@ -473,9 +473,9 @@ void SupermarketPurchaseSceneCore::Run()
 
     {
         u16 * price_tile = &scroll->rows[tile_row][25];
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
         DrawDecimalTo2x2Tilemap(selected->price, price_tile, SeedPriceFirstTile, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
         DrawDecimalTo1x2Tilemap(selected->price, price_tile, SeedPriceFirstTile, 0, 32);
 #endif
     }

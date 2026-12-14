@@ -1107,8 +1107,7 @@ extern "C" void HideUiPortrait(UiStatePayload * payload)
 }
 
 // The encoded input must contain 1..12 bytes. Invalid text only disables the
-// nameplate; valid input clears three owned buffers and draws up to four bytes
-// into each. The portrait and the text-window state are independent.
+// nameplate. The three sprites each hold four columns of the name.
 extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
 {
     u32 remaining = text != nullptr ? strlen(text) : 0;
@@ -1116,6 +1115,27 @@ extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
         HideUiNameplate(payload);
         return;
     }
+#ifdef UNIFY_REGIONS
+    for (u32 i = 0; i < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++i)
+        payload->nameplate_tiles[i].Clear();
+
+    // A double-width name glyph may span two adjacent four-tile sprites.
+    u32 column = 0;
+    u32 code = 0;
+    while (*text) {
+        code = (code << 8) | static_cast<u8>(*text++);
+        FontGlyphTiles glyph;
+        i32 width = DrawCharacterGlyph(&glyph, code);
+        if (!width)
+            continue;
+        for (i32 half = 0; half < width; ++half, ++column) {
+            u32 * tiles = payload->nameplate_tiles[column / 4].tiles + (column % 4) * FONT_TILE_ROWS;
+            CpuFastSet(glyph + half * FONT_TILE_ROWS, tiles, FONT_TILE_ROWS);
+            CpuFastSet(glyph + (half + 2) * FONT_TILE_ROWS, tiles + 4 * FONT_TILE_ROWS, FONT_TILE_ROWS);
+        }
+        code = 0;
+    }
+#else
     char const * cursor = text;
     for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
         UiTextTileBuffer<4> * buffer = payload->nameplate_tiles + index;
@@ -1131,6 +1151,7 @@ extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
             buffer->DrawString(0, 0, part);
         }
     }
+#endif
     payload->nameplate_flags.active = 1;
     payload->nameplate_flags.changed = 1;
 }

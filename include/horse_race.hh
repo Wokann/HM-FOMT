@@ -274,9 +274,9 @@ struct HorseRaceCore : HardwareContext {
     ObjTileCollectionEntry tiles_650;
     HorseRaceContestantTiles contestant_tiles[4];
     HorseRaceDustPoint dust_points[32];
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     HorseRaceGlyph glyphs[48];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     HorseRaceGlyph glyphs[148];
 #endif
     i16 glyph_count;

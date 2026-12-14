@@ -2918,11 +2918,11 @@ const u8 gIntroStoryBackgroundTiles[] = INCBIN_U8("graphics/others/intro_story/b
 const u16 gIntroStoryBackgroundPalettes[] = INCBIN_U16("graphics/others/intro_story/background_palettes.gbapal");
 
 const u8 gIntroSceneIndexedArchiveCompressed[] = INCBIN_U8(
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     "graphics/archives/intro_title_screen/archive.jp.bin.lz"
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     "graphics/archives/intro_title_screen/archive.us.bin.lz"
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     "graphics/archives/intro_title_screen/archive.de.bin.lz"
 #endif
 );
@@ -2942,31 +2942,31 @@ const u16 gIntroSceneStartupPaletteBanks[] = INCBIN_U16("graphics/others/intro_s
 #include "graphics/archives/intro_sprites/intro_sprites.c"
 
 const u8 gSharedSceneBackgroundTiles[] = INCBIN_U8(
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     "graphics/others/intro_credits_background/credits_background_tiles.jp.4bpp.lz"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     "graphics/others/intro_credits_background/credits_background_tiles.us.4bpp.lz"
 #endif
 );
 
 const u16 gSharedSceneBackgroundPalette[] = INCBIN_U16(
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     "graphics/others/intro_credits_background/credits_background_tiles.jp.gbapal"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     "graphics/others/intro_credits_background/credits_background_tiles.us.gbapal"
 #endif
 );
 
 const u8 gSharedSceneBackgroundLayer1Tilemap[] = INCBIN_U8(
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     "graphics/others/intro_credits_background/credits_background_layer_1.jp.map.lz"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     "graphics/others/intro_credits_background/credits_background_layer_1.us.map.lz"
 #endif
 );
 
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_JP)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 const u8 gSharedSceneBackgroundLayer0Tilemap[] = INCBIN_U8("graphics/others/intro_credits_background/credits_background_layer_0.map.lz");
 #endif
 
@@ -3244,14 +3244,14 @@ const u16 gTownMapSeasideCottageWinterTilemap[] = INCBIN_U16("graphics/others/to
 const u16 gTownMapTownCottageWinterTilemap[] = INCBIN_U16("graphics/others/town_map/town_map_town_cottage_winter_tilemap.map");
 
 const u8 gMapClockStatusGlyphTiles[] =
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     INCBIN_U8("graphics/others/clock_font/clock_status_glyphs.jp.4bpp")
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     INCBIN_U8(
         "graphics/others/clock_font/clock_status_glyphs.us.4bpp",
         "graphics/others/clock_font/tail.bin"
     )
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     INCBIN_U8(
         "graphics/others/clock_font/clock_status_glyphs.de.4bpp",
         "graphics/others/clock_font/tail.bin"

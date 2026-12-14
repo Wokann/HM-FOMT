@@ -1,10 +1,12 @@
 #ifndef CALENDAR_INTERFACE_LAYOUT_H
 #define CALENDAR_INTERFACE_LAYOUT_H
 
+#include "localization.h"
+
 enum {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     CALENDAR_WEEKDAY_X = 10,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     CALENDAR_WEEKDAY_X = 6,
 #endif
     CALENDAR_WEEKDAY_Y    = 21,

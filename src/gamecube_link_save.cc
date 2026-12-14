@@ -132,7 +132,7 @@ void CopyGameCubeLinkPayloadBytes(GameCubeLinkSaveData const *, u8 * output, u8 
         output[i] = input[i];
 }
 
-#include FOMT_TEXT_INCLUDE(gamecube_link_save.cc)
+#include FOMT_BASE_TEXT_INCLUDE(gamecube_link_save.cc)
 
 void EncodeGameCubeLinkName(GameCubeLinkSaveData const *, u8 * output, char const * input)
 {

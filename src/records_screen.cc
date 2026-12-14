@@ -133,9 +133,9 @@ ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage *
         u32 shipped = 0;
         if (save_image->farm.shipping_bin.IsDisplayEnabled(product_id))
             shipped = save_image->farm.shipping_bin.GetAmountShipped(product_id);
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
         DrawDecimalTo2x2Tilemap(shipped, &state->rows[y + 2][25], NumberTile, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
         DrawDecimalTo1x2Tilemap(shipped, &state->rows[y + 2][25], NumberTile, 0, 32);
 #endif
         Fill2DGfxTilemapRect(&state->rows[y + 2][26],
@@ -164,9 +164,9 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
         MeterUnitTile      = FishUnitTile + fish_unit.TileCount,
         CentimeterUnitTile = MeterUnitTile + meter_unit.TileCount,
         CountSuffixTile    = CentimeterUnitTile + centimeter_unit.TileCount,
-#if defined(REGION_DE)
+#if defined(LANGUAGE_DE)
         FishUnitColumn     = 25,
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_JP) || defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         FishUnitColumn     = 26,
 #endif
         NumberTile         = 288,
@@ -261,9 +261,9 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
             i32 column = 24;
             u32 const centimeters = length % 100;
             if (centimeters != 0) {
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(centimeters, &state->rows[middle][column - 1], NumberTile, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
                 DrawDecimalTo1x2Tilemap(centimeters, &state->rows[middle][column - 1], NumberTile, 0, 32);
 #endif
                 Fill2DGfxTilemapRect(&state->rows[middle][column],
@@ -272,9 +272,9 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
             }
             u32 const meters = length / 100;
             if (meters != 0) {
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(meters, &state->rows[middle][column - 1], NumberTile, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
                 DrawDecimalTo1x2Tilemap(meters, &state->rows[middle][column - 1], NumberTile, 0, 32);
 #endif
                 Fill2DGfxTilemapRect(&state->rows[middle][column],
@@ -286,9 +286,9 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
         Fill2DGfxTilemapRect(&state->rows[bottom][2],
             ResultsTile, results_heading.TileWidth, 2, 0, 32);
         u32 const count = save_image->fishing_records.GetCatchCount(fish);
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
         DrawDecimalTo2x2Tilemap(count, &state->rows[bottom][FishUnitColumn - 1], NumberTile, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
         DrawDecimalTo1x2Tilemap(count, &state->rows[bottom][FishUnitColumn - 1], NumberTile, 0, 32);
 #endif
         if (i < FISHING_RECORD_ROCK_TROUT)
@@ -311,9 +311,9 @@ u32 FishingRecordsPage::Draw()
     return 1;
 }
 
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
 #define DRAW_RECORD_NUMBER DrawDecimalTo2x2Tilemap
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
 #define DRAW_RECORD_NUMBER DrawDecimalTo1x2Tilemap
 #endif
 
@@ -375,9 +375,9 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         AnimalCareTile         = HarvestTile + harvest_label.TileCount,
         WateringTile           = AnimalCareTile + animal_care_label.TileCount,
         FrisbeeTile            = WateringTile + watering_label.TileCount,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         IncomeExpensesTile     = FrisbeeTile + frisbee_label.TileCount + 20,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         IncomeExpensesTile     = FrisbeeTile + frisbee_label.TileCount,
 #endif
         HighestAmountTile      = IncomeExpensesTile + income_expenses_heading.TileCount,
@@ -389,11 +389,11 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
         ChickenNameTile        = MolesTile + moles_heading.TileCount,
         CowNameTile            = ChickenNameTile + chicken_name.TileCount,
         SheepNameTile          = CowNameTile + cow_name.TileCount,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         ChickenNameColumn      = 8,
         CowNameColumn          = 8,
         SheepNameColumn        = 8,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         ChickenNameColumn      = 4 + chicken_label.TileWidth,
         CowNameColumn          = 4 + cow_label.TileWidth,
         SheepNameColumn        = 4 + sheep_label.TileWidth,
@@ -722,7 +722,7 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
 #undef QUEUE_RECORD_LABEL
 #undef DRAW_RECORD_NUMBER
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
 {
     u32 column = 26;
@@ -749,7 +749,7 @@ void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
         }
     }
 }
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 void OtherRecordsPage::DrawAnimalLifetime(u32 days, u32 row)
 {
     u32 column = 26;

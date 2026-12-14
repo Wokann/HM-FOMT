@@ -9,14 +9,14 @@
 #define INTRO_TITLE_SCREEN_PALETTE_FILES \
     "graphics/archives/intro_title_screen/title_logo_palette.jp.gbapal", \
     "graphics/archives/intro_title_screen/title_frame_palettes.jp.gbapal"
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
 #define INTRO_TITLE_SCREEN_TILE_FILES \
     "graphics/archives/intro_title_screen/title_tiles.us.8bpp", \
     "graphics/archives/intro_title_screen/title_frame_tiles.us.4bpp"
 #define INTRO_TITLE_SCREEN_PALETTE_FILES \
     "graphics/archives/intro_title_screen/title_logo_palette.us.gbapal", \
     "graphics/archives/intro_title_screen/title_frame_palettes.us.gbapal"
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
 #define INTRO_TITLE_SCREEN_TILE_FILES \
     "graphics/archives/intro_title_screen/title_tiles.us.8bpp", \
     "graphics/archives/intro_title_screen/title_frame_tiles.de.4bpp"
@@ -30,21 +30,21 @@ const struct IntroTitleScreenArchive
     u32 selection_count;
 #if TITLE_HAS_SUBTITLE
     struct IndexedResourceArchiveEntry selections[9];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     struct IndexedResourceArchiveEntry selections[8];
 #endif
     u32 group_count;
 #if TITLE_HAS_SUBTITLE
     struct IndexedResourceArchiveGroupDescriptor groups[11];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     struct IndexedResourceArchiveGroupDescriptor groups[10];
 #endif
     u32 sprite_count;
 #if TITLE_HAS_SUBTITLE
     struct HardwareSpriteOamRecord sprites[38];
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     struct HardwareSpriteOamRecord sprites[46];
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     struct HardwareSpriteOamRecord sprites[49];
 #endif
     u32 tile_count;
@@ -55,7 +55,7 @@ const struct IntroTitleScreenArchive
     u32 frame_count;
 #if TITLE_HAS_SUBTITLE
     struct IndexedResourceEntry frames[17];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     struct IndexedResourceEntry frames[16];
 #endif
 } gIntroTitleScreenArchive ALIGN(4) = {
@@ -72,7 +72,7 @@ const struct IntroTitleScreenArchive
         { 4, 10 },
         { 2, 14 },
         { 1, 16 },
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         { 4,  2 },
         { 2,  6 },
         { 1,  8 },
@@ -90,12 +90,12 @@ const struct IntroTitleScreenArchive
         {  3, 23,  20, 722,  1, 16, 0, 0 },
         {  3, 26,  20, 722,  1, 16, 0, 0 },
         {  3, 29,  20, 722,  1, 16, 0, 0 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { 17,  0, 474,   0, 16,  0, 0, 0 },
         {  3, 17,  14, 474,  1, 16, 0, 0 },
         {  3, 20,  14, 474,  1, 16, 0, 0 },
         {  3, 23,  14, 474,  1, 16, 0, 0 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { 17,  0, 474,   0, 16,  0, 0, 0 },
         {  4, 17,  16, 474,  1, 16, 0, 0 },
         {  4, 21,  16, 474,  1, 16, 0, 0 },
@@ -106,11 +106,11 @@ const struct IntroTitleScreenArchive
         {  3, 23,  20, 742,  1, 16, 0, 0 },
         {  3, 26,  20, 742,  1, 16, 0, 0 },
         {  3, 29,  20, 742,  1, 16, 0, 0 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         {  4, 26,  21, 488,  1, 17, 0, 0 },
         {  4, 30,  21, 488,  1, 17, 0, 0 },
         {  4, 34,  21, 488,  1, 17, 0, 0 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         {  4, 29,  21, 490,  1, 17, 0, 0 },
         {  4, 33,  21, 490,  1, 17, 0, 0 },
         {  4, 37,  21, 490,  1, 17, 0, 0 },
@@ -118,9 +118,9 @@ const struct IntroTitleScreenArchive
         {  0,  0,   0,   0,  0,  0, 0, 0 },
 #if TITLE_HAS_SUBTITLE
         {  6, 32,  48, 762,  1, 17, 0, 0 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         {  8, 38,  60, 509,  1, 18, 0, 0 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         {  8, 41,  60, 511,  1, 18, 0, 0 },
 #endif
     },
@@ -150,7 +150,7 @@ const struct IntroTitleScreenArchive
         { .x = -120, .y = -24, .shape = ST_OAM_V_RECTANGLE, .size = ST_OAM_SIZE_1, .color_mode = 1, .tile_index = 432 },
         { .x = -112, .size = ST_OAM_SIZE_1, .color_mode = 1, .tile_index = 440 },
         { .x = -112, .y = 16, .shape = ST_OAM_H_RECTANGLE, .color_mode = 1, .tile_index = 448 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = -39, .size = ST_OAM_SIZE_2, .color_mode = 1 },
         { .x = -7, .size = ST_OAM_SIZE_2, .color_mode = 1, .tile_index = 32 },
         { .x = -79, .y = 32, .size = ST_OAM_SIZE_2, .color_mode = 1, .tile_index = 64 },
@@ -177,7 +177,7 @@ const struct IntroTitleScreenArchive
         { .y = 2, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 8 },
         { .x = 48, .y = 2, .shape = ST_OAM_V_RECTANGLE, .tile_index = 12 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { .x = -39, .size = ST_OAM_SIZE_2, .color_mode = 1 },
         { .x = -7, .size = ST_OAM_SIZE_2, .color_mode = 1, .tile_index = 32 },
         { .x = -79, .y = 32, .size = ST_OAM_SIZE_2, .color_mode = 1, .tile_index = 64 },
@@ -212,10 +212,10 @@ const struct IntroTitleScreenArchive
         { .x = 32, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
 #if TITLE_HAS_SUBTITLE
         { .x = 64, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = 64, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = 41, .y = -8, .tile_index = 20 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { .y = -8, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = 32, .y = -8, .tile_index = 20 },
 #endif
@@ -223,10 +223,10 @@ const struct IntroTitleScreenArchive
         { .x = 32, .y = 1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
 #if TITLE_HAS_SUBTITLE
         { .x = 64, .y = 1, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = 64, .y = 1, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = 41, .y = -7, .tile_index = 20 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { .y = -7, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = 32, .y = -7, .tile_index = 20 },
 #endif
@@ -240,7 +240,7 @@ const struct IntroTitleScreenArchive
         { .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 24 },
         { .x = 32, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 32 },
         { .x = 64, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 40 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = 41, .y = -6, .tile_index = 20 },
         { .x = -120, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
@@ -251,7 +251,7 @@ const struct IntroTitleScreenArchive
         { .x = 40, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 40 },
         { .x = 72, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 48 },
         { .x = 104, .size = ST_OAM_SIZE_1, .tile_index = 56 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { .y = -6, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
         { .x = 32, .y = -6, .tile_index = 20 },
         { .x = -120, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
@@ -290,7 +290,7 @@ const struct IntroTitleScreenArchive
         {  6,  4 },
         {  9,  4 },
         { 10,  0 },
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         { 0,  4 },
         { 1,  4 },
         { 1, 10 },

@@ -122,4 +122,4 @@ u32 GetLastUsedSramSaveSlot(SramAccess *source)
 // The persisted signature and its physically adjacent runtime strings are
 // region-owned text.  Keeping the include here preserves their exact ROM
 // order after the SRAM routines above.
-#include FOMT_TEXT_INCLUDE(sram_image.cc)
+#include FOMT_BASE_TEXT_INCLUDE(sram_image.cc)

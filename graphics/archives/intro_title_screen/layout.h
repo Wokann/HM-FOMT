@@ -1,11 +1,13 @@
 #ifndef INTRO_TITLE_SCREEN_LAYOUT_H
 #define INTRO_TITLE_SCREEN_LAYOUT_H
 
+#include "localization.h"
+
 // Animation indices in the title archive. Only the Japanese logo has a separate subtitle.
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define TITLE_HAS_SUBTITLE 1
 #define TITLE_LOGO_START_Y (-56)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 #define TITLE_HAS_SUBTITLE 0
 #define TITLE_LOGO_START_Y (-96)
 #endif

@@ -128,9 +128,9 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     u32 const * DrawAnimalName(u32 index, char const * text);
     void AddAnimalRow(u32 row, Livestock const & animal,
         u8 const * tiles, u16 const * palette);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { CONDITION_LABEL_WIDTH = 6, SEASON_LABEL_WIDTH = 2, SEASON_COLUMN = 21 };
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     enum { CONDITION_LABEL_WIDTH = 8, SEASON_LABEL_WIDTH = 6, SEASON_COLUMN = 17 };
 #endif
     enum {
@@ -145,7 +145,7 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     UiTextTileBuffer<CONDITION_LABEL_WIDTH> healthy_label;
     UiTextTileBuffer<CONDITION_LABEL_WIDTH> unhappy_label;
     UiTextTileBuffer<CONDITION_LABEL_WIDTH> sick_label;
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     UiTextTileBuffer<2> age_label;
     UiTextTileBuffer<2> count_label;
 #endif
@@ -153,7 +153,7 @@ struct FarmStatusAnimalPage : ScrollMenuPage {
     UiTextTileBuffer<SEASON_LABEL_WIDTH> summer_label;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn_label;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> winter_label;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     UiTextTileBuffer<2> age_label;
     UiTextTileBuffer<2> count_label;
 #endif
@@ -205,7 +205,7 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
         }
         return 1;
     }
-#if defined(REGION_DE)
+#if defined(LANGUAGE_DE)
     enum { DAYS_REMAINING_WIDTH = 6, WORK_ASSIGNMENT_WIDTH = 6 };
 #else
     enum { DAYS_REMAINING_WIDTH = 4, WORK_ASSIGNMENT_WIDTH = 8 };

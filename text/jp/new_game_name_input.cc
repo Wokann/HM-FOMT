@@ -1,35 +1,7 @@
-NewGameNameEntryCharacterTable const gNewGameNameEntryCharacterRows ALIGN(1) = {{
-    // Hiragana keyboard.
-    "あいうえおまみむめもがぎぐげご",
-    "かきくけこや　ゆ　よざじずぜぞ",
-    "さしすせそらりるれろだぢづでど",
-    "たちつてとわ　を　んばびぶべぼ",
-    "なにぬねのゃゅょっーぱぴぷぺぽ",
-    "はひふへほぁぃぅぇぉ　　　　　",
-
-    // Katakana keyboard.
-    "アイウエオマミムメモガギグゲゴ",
-    "カキクケコヤ　ユ　ヨザジズゼゾ",
-    "サシスセソラリルレロダヂヅデド",
-    "タチツテトワ　ヲ　ンバビブベボ",
-    "ナニヌネノャュョッーパピプペポ",
-    "ハヒフヘホァィゥェォ　　　　　",
-
-    // Full-width Latin keyboard.
-    "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯ",
-    "ＰＱＲＳＴＵＶＷＸＹＺ○☆★％",
-    "ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏ",
-    "ｐｑｒｓｔｕｖｗｘｙｚ’．·＊",
-    "０１２３４５６７８９＋－×～／",
-    "＜＞（）「」＆！？♀♂♪♡　　",
-}};
-
-char const gText_NewGameNameEntry_Placeholder[] =
-    "＿＿＿＿＿＿";
-
 char const gText_NewGameNameEntry_NameLabel[] ALIGN(4) =
     "なまえ";
 
+#if defined(REGION_JP)
 char const gText_NewGameNameEntry_Page1Buttons[] ALIGN(4) =
     "カナ　　　記号　　　終了";
 
@@ -38,6 +10,16 @@ char const gText_NewGameNameEntry_Page2Buttons[] ALIGN(4) =
 
 char const gText_NewGameNameEntry_Page3Buttons[] ALIGN(4) =
     "かな　　　カナ　　　終了";
+#else
+char const gText_NewGameNameEntry_Page1Buttons[] ALIGN(4) =
+    "　　　　　　　　　　終了";
+
+char const gText_NewGameNameEntry_Page2Buttons[] ALIGN(4) =
+    "　　　　　　　　　　終了";
+
+char const gText_NewGameNameEntry_Page3Buttons[] ALIGN(4) =
+    "　　　　　　　　　　終了";
+#endif
 
 char const gText_NewGameNameEntry_Confirm[] ALIGN(4) =
     "この名前でいい？";

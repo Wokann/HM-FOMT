@@ -30,10 +30,11 @@ extern i16 const gFontSingleByteGlyphIndices[256];
 extern FontDoubleWidthGlyph const gFontDoubleWidthGlyphData[];
 extern i16 const gFontShiftJisGlyphIndices[7938];
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if !defined(REGION_JP) || !defined(LANGUAGE_JP)
 extern FontSingleWidthGlyph const gFontSpecialGlyphBlocks[14];
 extern FontSingleWidthGlyph const gFontSpecialGlyphC3;
-#elif defined(REGION_JP)
+#endif
+#if defined(REGION_JP) || defined(LANGUAGE_JP)
 extern FontDoubleWidthGlyph const gFontSpecialGlyph81CD;
 #endif
 

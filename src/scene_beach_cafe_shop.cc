@@ -124,7 +124,7 @@ void BeachCafeShopSceneCore::Run()
                 {
                     ScrollBufferRow * rows = this->scroll->rows.first;
                     u16 * destination = &rows[row_index].tiles[25];
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
                     ::DrawDecimalTo2x2Tilemap(selected_entry->price, destination, 160, 0, 32);
 #else
                     ::DrawDecimalTo1x2Tilemap(selected_entry->price, destination, 160, 0, 32);

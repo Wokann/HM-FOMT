@@ -39,12 +39,12 @@ NewGameBirthdayInputCore::NewGameBirthdayInputCore(GameDate initial_date)
     dialogue_state = 2;
     switch (birthday.season)
     {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     case SEASON_SPRING: season_column = 0; break;
     case SEASON_SUMMER: season_column = 1; break;
     case SEASON_FALL: season_column = 2; break;
     case SEASON_WINTER: season_column = 3; break;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     case SEASON_SPRING: season_column = 0; break;
     case SEASON_SUMMER: season_column = 4; break;
     case SEASON_FALL: season_column = 8; break;
@@ -111,10 +111,10 @@ SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore * core)
                     switch (core->season_column)
                     {
                     case 0: season = SEASON_SPRING; break;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                     case 1: season = SEASON_SUMMER; break;
                     case 2: season = SEASON_FALL; break;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     case 4: season = SEASON_SUMMER; break;
                     case 8: season = SEASON_FALL; break;
 #endif
@@ -202,12 +202,12 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
             if (core->cursor_row > 1)
                 core->cursor_row--;
             else if (core->cursor_row == 1) {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                 if (core->cursor_column > 1)
                     core->cursor_row = 4;
                 else
                     core->cursor_row = 5;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                 if (core->cursor_column > 3)
                     core->cursor_row = 4;
                 else
@@ -220,16 +220,16 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
             core->music_player_2.Start(0xCB);
             core->cursor_row++;
             if (core->cursor_row == 6 || (core->cursor_row == 5 &&
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
                     core->cursor_column > 1))
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
                     core->cursor_column > 3))
 #endif
                 core->cursor_row = 1;
         }
     } else if (reinterpret_cast<u8 const *>(&input)[0] & 0x20) {
         core->music_player_2.Start(0xCB);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         core->cursor_column--;
         if (core->cursor_row == 0) {
             if (core->cursor_column < 0)
@@ -242,7 +242,7 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
             } else
                 core->cursor_column = 6;
         }
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         if (core->cursor_row == 0) {
             core->cursor_column -= 4;
             if (core->cursor_column < 0)
@@ -261,7 +261,7 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #endif
     } else if (reinterpret_cast<u8 const *>(&input)[0] & 0x10) {
         core->music_player_2.Start(0xCB);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         core->cursor_column++;
         if (core->cursor_row == 0) {
             if (core->cursor_column > 3)
@@ -275,7 +275,7 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
             core->cursor_row++;
             core->cursor_column = 0;
         }
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         if (core->cursor_row == 0) {
             core->cursor_column += 4;
             if (core->cursor_column > 12)
@@ -303,7 +303,7 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 enum {
     BirthdayBlankGlyph = -1,
     BirthdayFirstSeason = 10,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     BirthdaySeasonStep = 1,
     BirthdaySeasonCodes = 1,
     BirthdaySeasonCells = 1,
@@ -313,7 +313,7 @@ enum {
     BirthdayCaptionX = 80,
     BirthdayCaptionCells = 3,
     BirthdayCaptionPriority = 1,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     BirthdaySeasonStep = 4,
     BirthdaySeasonCodes = 6,
     BirthdaySeasonCells = 3,
@@ -328,12 +328,12 @@ enum {
     BirthdayDayOnes = BirthdayDayTens + 1,
     BirthdayAfterSeasons = BirthdayFirstSeason + NUM_SEASONS * BirthdaySeasonCells,
     BirthdayAfterSeasonCodes = BirthdayFirstSeason + NUM_SEASONS * BirthdaySeasonCodes,
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     BirthdayCaption = BirthdayAfterSeasons,
     BirthdayMonthLabel = BirthdayCaption + BirthdayCaptionCells,
     BirthdayDayLabel = BirthdayMonthLabel + 2,
     BirthdayPlaceholder = BirthdayDayLabel + 1,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     BirthdayPlaceholder = BirthdayAfterSeasons,
     BirthdayCaption = BirthdayPlaceholder + 1,
 #endif
@@ -348,11 +348,11 @@ enum { BirthdayBlankGlyph = 26 };
 
 void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
 {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     i32 cell_width = core->cursor_column * 32;
     i32 gutter = core->cursor_column * 2 + 2;
     core->cursor_attributes.bits.x = cell_width + gutter;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     core->cursor_attributes.bits.x = core->cursor_column * 16;
 #endif
     if (core->cursor_row > 0)
@@ -394,9 +394,9 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
     else
     {
         i8 const & column = core->cursor_column;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         core->day = (core->cursor_row - 1) * 7 + static_cast<u8>(column) + 1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         core->day = column / 2 + (core->cursor_row - 1) * 7 + 1;
 #endif
         i32 day_digits[2];
@@ -428,9 +428,9 @@ bool ConfirmBirthdayInputSelection(NewGameBirthdayInputCore * core)
         if (core->cursor_row == 0) {
             core->saved_season_column = core->cursor_column;
             core->cursor_row = (core->day - 1) / 7 + 1;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             core->cursor_column = (core->day - 1) % 7;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             core->cursor_column = ((core->day - 1) % 7) * 2 + 1;
 #endif
         } else complete = true;
@@ -503,9 +503,9 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
             gNewGameBirthdayInputGlyphs + code, BirthdaySeasonCodes);
     }
     u16 const * tail = gNewGameBirthdayInputGlyphs + BirthdayAfterSeasonCodes;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     LoadUiSpriteGlyphs(first + BirthdayCaption * stride, tail, BirthdayPlaceholder - BirthdayCaption + 1);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     LoadUiSpriteGlyphs(first + BirthdayPlaceholder * stride, tail, 1);
     DrawUiSpriteLabel(first + BirthdayCaption * stride, BirthdayCaptionCells * 2,
         tail + 1, ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - BirthdayAfterSeasonCodes - 1);
@@ -531,10 +531,10 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
         OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()], PLTT_SIZE_4BPP);
     OBJ_PLTT_BANKS[core->cursor_palette.GetIndex()][7] = RGB(31, 19, 0);
     FillHardwareDma3(0, &core->cursor_attributes, sizeof(core->cursor_attributes));
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     core->cursor_attributes.bits.size = 2;
     core->cursor_attributes.bits.shape = 1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     core->cursor_attributes.bits.size = 1;
     core->cursor_attributes.bits.shape = 0;
 #endif
@@ -547,11 +547,11 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
             OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex() + tile][row] = 0x77777777;
         }
     }
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     i32 cell_width = core->cursor_column * 32;
     i32 gutter = core->cursor_column * 2 + 2;
     core->cursor_attributes.bits.x = cell_width + gutter;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     core->cursor_attributes.bits.x = core->cursor_column * 16;
 #endif
     core->cursor_attributes.bits.y = 40;
@@ -569,7 +569,7 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     AppendBirthdayInputGlyph(core, 192 + MENU_DIGIT_WIDTH * 8, 8, core->day % 10, 1);
     for (i32 i = 0; i < BirthdayCaptionCells; ++i)
         AppendBirthdayInputGlyph(core, BirthdayCaptionX + 16 * i, 8, BirthdayCaption + i, BirthdayCaptionPriority);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     AppendBirthdayInputGlyph(core, 160, 8, BirthdayMonthLabel, 1);
     AppendBirthdayInputGlyph(core, 176, 8, BirthdayMonthLabel + 1, 1);
     AppendBirthdayInputGlyph(core, 224, 8, BirthdayDayLabel, 1);
@@ -629,10 +629,10 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     u8 day = 1;
     for (int row = 0; row < 5; ++row) {
         for (int column = 0; column < 7; ++column) {
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
             if (day > 9) AppendBirthdayInputGlyph(core, column * 34 + 2, row * 18 + 64, static_cast<u8>(day / 10u), 3);
             AppendBirthdayInputGlyph(core, column * 34 + 18, row * 18 + 64, static_cast<u8>(day % 10u), 3);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
             if (day > 9) AppendBirthdayInputGlyph(core, column * 32 + 16, row * 18 + 64, static_cast<u8>(day / 10u), 3);
             AppendBirthdayInputGlyph(core, column * 32 + 24, row * 18 + 64, static_cast<u8>(day % 10u), 3);
 #endif
@@ -720,7 +720,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
                 buffer->sprite_count = count + 1;
             }
         }
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         if (core->cursor_row == 0) {
             core->cursor_attributes.bits.x = core->cursor_column * 16 + 16;
             {

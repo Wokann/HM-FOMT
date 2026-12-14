@@ -60,4 +60,26 @@ else
   $(error Unsupported GAME_REGION '$(GAME_REGION)'; expected US, JP, EU, or DE)
 endif
 
+# An explicit language selects the shared UI even for a same-language build.
+LANGUAGE_DIR := $(REGION_DIR)
+LANGUAGE_CODE := $(GAME_REGION)
+BUILD_VARIANT := $(REGION_DIR)
+ifneq ($(origin LOCALIZATION),undefined)
+  ifneq ($(words $(LOCALIZATION)),1)
+    $(error Select one LOCALIZATION: jp, us, eu or de)
+  endif
+  language_jp := JP
+  language_us := US
+  language_eu := EU
+  language_de := DE
+  LANGUAGE_CODE := $(or $(language_$(LOCALIZATION)),$(filter JP US EU DE,$(LOCALIZATION)))
+  ifneq ($(words $(LANGUAGE_CODE)),1)
+    $(error Unsupported LOCALIZATION '$(LOCALIZATION)'; expected jp, us, eu or de)
+  endif
+  LANGUAGE_DIR := $(shell echo $(LANGUAGE_CODE) | tr A-Z a-z)
+  BUILD_VARIANT := $(REGION_DIR)-$(LANGUAGE_DIR)
+  BUILD_NAME := fomt_$(BUILD_VARIANT)
+  LOCALIZATION_FLAGS := -DUNIFY_REGIONS -DLOCALIZED_BUILD
+endif
+
 LDS_LINK_PATH := ../../$(LDS)

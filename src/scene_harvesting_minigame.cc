@@ -350,13 +350,13 @@ extern "C" void UpdateHarvestingCountdown(HarvestSpriteHarvestingCore * core, i3
         char text[3 * MENU_DIGIT_WIDTH + 1];
         FormatMenuDecimal(core->seconds_remaining, text, 0);
         if (core->seconds_remaining <= 9) {
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
             char const zero[] = "０";
             text[2] = text[0];
             text[3] = text[1];
             text[0] = zero[0];
             text[1] = zero[1];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
             char const zero[] = "0";
             text[1] = text[0];
             text[0] = zero[0];

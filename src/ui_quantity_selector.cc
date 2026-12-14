@@ -31,7 +31,7 @@ void UiPurchaseQuantitySelector::Configure(u32 price, u32 available, u32 new_col
     if (affordable < maximum) maximum = affordable;
     Fill2DGfxTilemapRect(&owner->scroll->rows[row + 1][new_column], 0x2E, 1, 1, 0, 32);
     DrawDecimalToTilemap(quantity, &scene->scroll->rows[row + 1][new_column + 2], 0x24, 0, 32);
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
     // JP draws one additional tile before the final separator.
     Fill2DGfxTilemapRect(&scene->scroll->rows[row + 1][new_column + 3], 0x30, 1, 1, 0, 32);
 #endif
@@ -69,9 +69,9 @@ void UiPurchaseQuantitySelector::Update()
         FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row][12], 28);
         FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row + 1][12], 28);
         DrawDecimalToTilemap(quantity, &scene->scroll->rows[row + 1][column + 2], 0x24, 0, 32);
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
         DrawDecimalTo2x2Tilemap(quantity * unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
         DrawDecimalTo1x2Tilemap(quantity * unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
 #endif
         ScrollState * scroll = scene->scroll.Get();
@@ -85,9 +85,9 @@ void UiPurchaseQuantitySelector::Hide()
     FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row + 1][column], 16);
     FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row][12], 28);
     FillHardwareDma3(0x03FF03FF, &scene->scroll->rows[row + 1][12], 28);
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
     DrawDecimalTo2x2Tilemap(unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
     DrawDecimalTo1x2Tilemap(unit_price, &scene->scroll->rows[row][25], 0xA0, 0, 32);
 #endif
     ScrollState * scroll = scene->scroll.Get();

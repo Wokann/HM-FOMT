@@ -69,7 +69,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
             // Preserve the old compiler's catalogue-index lifetime across the price branch.
             __asm__ volatile ("" : : : "r7");
             if (catalog[index] <= 6) {
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
 #else
                 DrawDecimalTo1x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);

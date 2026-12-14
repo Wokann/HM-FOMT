@@ -1,13 +1,15 @@
 #ifndef NEW_GAME_IDENTITY_HH
 #define NEW_GAME_IDENTITY_HH
 
+#include "localization.h"
+
 // Values and captions occupy two tile rows per field.
 #define NEW_GAME_IDENTITY_FIELD_COUNT 4
 #define NEW_GAME_IDENTITY_TILE_HEIGHT 2
 #define NEW_GAME_IDENTITY_VALUE_WIDTH 12
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define NEW_GAME_IDENTITY_LABEL_WIDTH NEW_GAME_IDENTITY_VALUE_WIDTH
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 #define NEW_GAME_IDENTITY_LABEL_WIDTH 14
 #endif
 
@@ -55,9 +57,9 @@ struct NewGameIdentityCore : HardwareContext {
     NewGameIdentityCore(char const * player_name, GameDate birthday,
         char const * farm_name, char const * dog_name);
     virtual ~NewGameIdentityCore();
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     NewGameIdentityValueBuffer buffers[2 * NEW_GAME_IDENTITY_FIELD_COUNT];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     NewGameIdentityValueBuffer value_buffers[NEW_GAME_IDENTITY_FIELD_COUNT];
     NewGameIdentityLabelBuffer label_buffers[NEW_GAME_IDENTITY_FIELD_COUNT];
 #endif

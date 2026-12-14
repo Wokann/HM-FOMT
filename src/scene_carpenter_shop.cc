@@ -122,9 +122,9 @@ i32 CarpenterShopSceneCore::DrawCatalog()
             u32 index = catalog[i];
             *item = gCarpenterCatalog[index];
             if (index <= CARPENTER_BUY_GOLDEN_LUMBER) {
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(item->gold_cost, &scroll->rows[tile_row][25], 0xA0, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
                 DrawDecimalTo1x2Tilemap(item->gold_cost, &scroll->rows[tile_row][25], 0xA0, 0, 32);
 #endif
                 Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);

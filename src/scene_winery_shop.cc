@@ -83,9 +83,9 @@ void WineryShopSceneCore::Run()
             u32 price;
             // Keep the offer address live across icon resolution.
             THUMB_REGISTER_SCOPE(3, price = selected->price);
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(price, price_tile, 160, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
             DrawDecimalTo1x2Tilemap(price, price_tile, 160, 0, 32);
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[tile_y][26], 32, 2, 2, 0, 32);

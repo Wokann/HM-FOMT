@@ -259,7 +259,11 @@
 <a id="non-script-region-selection"></a>
 ## 非脚本地区选择边界
 
-[地区设置](include/region.h)要求选择一个地区，决定从 `text/jp`、`text/us`、`text/eu`、`text/de` 中读取哪一套文本。默认和仅启用 `BUGFIX` 时保留各版的资源布局。启用 `UNIFY_REGIONS` 后，共用的界面逻辑按用途引用文本，各语言保留自己的正文、前后缀和语序。没有内容的前缀或后缀可以留空。指南和片尾名单按实际行数排版。
+[地区设置](include/region.h)选择卡带基底。省略 `LOCALIZATION` 时，显示语言跟随基底。指定 `make jp LOCALIZATION=de` 会自动启用 `UNIFY_REGIONS` 和 `BUGFIX`，生成 `fomt_jp-de.gba`，中间文件保存在 `build/jp-de/`。`make clean_jp LOCALIZATION=de` 仅清理这一组合。
+
+[本地化配置](include/localization.h)控制数字、时钟和排版。脚本、正文、指南、片尾和带文字的图形使用所选语言。原名键盘的可输入字符、存档签名、NGC 姓名表、通信、音乐及卡带标识跟随基底。原名保持原编码，字形解析同时提供基底键盘及显示文本需要的字符。固定称呼仍使用原存档字段，不分配额外姓名空间。
+
+默认和仅启用 `BUGFIX` 时保留各版的资源布局。启用 `UNIFY_REGIONS` 后，共用的界面逻辑按用途引用文本，各语言保留自己的正文、前后缀和语序。没有内容的前缀或后缀可以留空。指南和片尾名单按实际行数排版。
 
 | 场景 | 统一模式下的处理 |
 | --- | --- |

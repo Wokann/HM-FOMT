@@ -3,7 +3,7 @@
 #include "new_game_name_entry.hh"
 #include "new_game_menu.hh"
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if !defined(UNIFY_REGIONS) && !defined(REGION_JP)
 #include FOMT_TEXT_INCLUDE(intro_scene_factory.cc)
 #endif
 

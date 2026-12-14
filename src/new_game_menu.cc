@@ -59,22 +59,22 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
     GameCalendar const & calendar = snapshot->clock.calendar;
     char number[24];
     FormatMenuDecimal(calendar.GetYear(200), number, 0);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     output.text += number;
     output.text += gText_NewGameStatus_YearSuffix;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     ((output.text += gText_NewGameStatus_YearSuffix) += number)
         += gText_NewGameStatus_SeasonSeparator;
 #endif
 
     char const * const & season = GetCalendarSeasonLabel(calendar.date.GetSeason());
     output.text += season;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     output.text += gText_NewGameStatus_SeasonSeparator;
     FormatMenuDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += number;
     output.text += gText_NewGameStatus_DaySuffix;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     FormatMenuDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += gText_NewGameStatus_DaySuffix;
     output.text += number;

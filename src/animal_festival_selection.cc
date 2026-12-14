@@ -118,9 +118,9 @@ static inline void AddFestivalSlot(FestivalSelectionAnimalSlots * list, u32 inde
     }
 }
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 enum { CONDITION_WIDTH = 6, SEASON_WIDTH = 2, DIGIT_WIDTH = 2 };
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 enum { CONDITION_WIDTH = 8, SEASON_WIDTH = 6, DIGIT_WIDTH = 1 };
 #endif
 
@@ -136,7 +136,7 @@ struct FestivalTransitionSlot {
     u8 aggregate_storage[0];
 };
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 
 // The barn path subtracts whole seasons and the remaining days from a packed date.
 static inline u8 BarnBirthDate(GameDate * date, u32 total)
@@ -332,15 +332,15 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
             u16 const * label = labels + condition;
             Fill2DGfxTilemapRect(condition_text, *label, CONDITION_WIDTH, 2, 0, 32);
         }
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
         DrawDecimalTo2x2Tilemap(
             animal->GetAge() / 120, &core->scroll->rows[row][26], DIGIT_TILE, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
         DrawDecimalTo1x2Tilemap(
             animal->GetAge() / 120, &core->scroll->rows[row][26], DIGIT_TILE, 0, 32);
 #endif
         Fill2DGfxTilemapRect(&core->scroll->rows[row][27], static_cast<u16>(age_tile), 2, 2, 0, 32);
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         if (kind == FESTIVAL_ANIMAL_CHICKEN) {
             u32 total = animal->GetAge();
             GameDate birthday = core->save->clock.calendar.date - total;
@@ -367,7 +367,7 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
                 &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
         }
     }
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         u32 total = animal->GetAge();
         GameDate birthday = core->save->clock.calendar.date - total;
         Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][17],

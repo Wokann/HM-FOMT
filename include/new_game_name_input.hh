@@ -15,9 +15,9 @@
 #elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
 #define NEW_GAME_NAME_INPUT_BUTTON_ROW 17
 #endif
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 6
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 #define NEW_GAME_NAME_INPUT_PROMPT_WIDTH 9
 #endif
 

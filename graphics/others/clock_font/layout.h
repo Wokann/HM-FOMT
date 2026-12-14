@@ -1,6 +1,8 @@
 #ifndef CLOCK_FONT_LAYOUT_H
 #define CLOCK_FONT_LAYOUT_H
 
+#include "localization.h"
+
 // Source tiles in clock_status_glyphs. Each season occupies two tiles.
 enum {
     CLOCK_DIGITS = 0,
@@ -12,7 +14,7 @@ enum {
     CLOCK_HOUR_LABEL = 28,
 };
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define CLOCK_WEEKDAY_WIDTH 1
 enum {
     CLOCK_WEEKDAYS = 21,
@@ -20,7 +22,7 @@ enum {
     CLOCK_WEEKDAY_RIGHT = 20,
     MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE = 2,
 };
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 #define CLOCK_WEEKDAY_WIDTH 3
 enum {
     CLOCK_WEEKDAYS = 96,
@@ -30,9 +32,9 @@ enum {
 
 // The bottom row spans two four-column sprites. A three-tile label
 // moves the hour units into the first column of the second sprite.
-#if defined(REGION_DE)
+#if CLOCK_24_HOUR
 #define CLOCK_HOUR_LABEL_WIDTH 3
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#else
 #define CLOCK_HOUR_LABEL_WIDTH 2
 #endif
 

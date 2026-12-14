@@ -129,9 +129,9 @@ i32 WonShopSceneCore::DrawCatalog()
                 rows.PushBack(row);
             }
 
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(current_entry->price, &scroll->rows[tile_row][25], 160, 0, 32);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif MENU_DIGIT_WIDTH == 1
             DrawDecimalTo1x2Tilemap(current_entry->price, &scroll->rows[tile_row][25], 160, 0, 32);
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);

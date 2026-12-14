@@ -65,11 +65,11 @@ struct NewGameBirthdayInputCore : HardwareContext {
     NewGameMenuSpriteAttributes cursor_attributes;
     u8 cursor_visible;
     u8 unk_45;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     NewGameBirthdayInputGlyph glyphs[70];
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     NewGameBirthdayInputGlyph glyphs[131];
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     NewGameBirthdayInputGlyph glyphs[128];
 #endif
     i16 glyph_count;

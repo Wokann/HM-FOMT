@@ -2,6 +2,7 @@
 #define SCENE_TEXT_VARIABLES_HH
 
 #include "scene_text_variable_lifetimes.hh"
+#include "localization.h"
 
 struct GameStateSaveImage;
 
@@ -20,9 +21,9 @@ struct GameSceneTextVariables : ScriptTextVariableStore
         PLAYER = 0xFF21, HORSE, DOG, PLACE1, VAR1, VAR2, VAR3, VAR4,
         NICKNAME, BABY, PLACE2, PASSERBY1, PASSERBY2,
     };
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     enum { MAX_VALUE_BYTES = 20 };
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     enum { MAX_VALUE_BYTES = 22 };
 #endif
     GameSceneTextVariables(GameStateSaveImage * image);

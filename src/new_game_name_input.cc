@@ -18,6 +18,9 @@
 #include <string.h>
 
 #include <new>
+#ifndef LOCALIZED_BUILD
+#include FOMT_BASE_TEXT_INCLUDE(name_keyboard.h)
+#endif
 #include FOMT_TEXT_INCLUDE(new_game_name_input.cc)
 
 NewGameNameInputCore::NewGameNameInputCore(char const * prompt,
@@ -205,9 +208,9 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
         SetNameInputMapTile(x, 1, count * row_tiles + x);
         SetNameInputMapTile(x, 2, count * row_tiles + x + width);
     }
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     unsigned const prompt_x = 4, name_label_x = 80;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     unsigned const prompt_x = 1, name_label_x = 88;
 #endif
     if (core->prompt) {

@@ -16,7 +16,7 @@ INCLUDE_DIRS := \
   tools/libagbc++
 
 SRC_DIR = src
-BUILD_DIR = build/$(REGION_DIR)
+BUILD_DIR = build/$(BUILD_VARIANT)
 DATA_ASM_SUBDIR = data
 MID_SUBDIR = sound/songs/midi
 
@@ -73,7 +73,7 @@ include make_tools.mk
 
 INCFLAGS     := $(foreach dir, $(INCLUDE_DIRS), -I "$(dir)")
 
-CPPFLAGS := $(INCFLAGS) -iquote $(BUILD_DIR) -I . -iquote . -iquote include -Wno-trigraphs -fno-exceptions -D$(REGION_DEFINE)=1
+CPPFLAGS := $(INCFLAGS) -iquote $(BUILD_DIR) -I . -iquote . -iquote include -Wno-trigraphs -fno-exceptions -D$(REGION_DEFINE)=1 -DLANGUAGE_$(LANGUAGE_CODE)=1 $(LOCALIZATION_FLAGS)
 CFLAGS   := -g -mthumb-interwork -Wimplicit -Wparentheses -Werror -O2 -fhex-asm
 CXXFLAGS := -quiet -fno-exceptions -fno-rtti -fvtable-thunks $(CFLAGS)
 ASFLAGS  := $(INCFLAGS) -I . -I include -mcpu=arm7tdmi --defsym $(REGION_DEFINE)=1
@@ -145,22 +145,36 @@ clean_all: $(REGION_CLEAN_TARGETS)
 
 # Check the selected build against its original ROM checksum.
 
+ifeq ($(origin LOCALIZATION),undefined)
 compare: all
 	tr -d '\r' < $(BUILD_NAME).sha1 | sha1sum -c -
+else
+compare:
+	@echo "compare requires the original build without LOCALIZATION" >&2
+	@exit 1
+endif
 
 .PHONY: all tools compare clean_all $(REGION_TARGETS) $(REGION_COMPARE_TARGETS) \
         $(REGION_CLEAN_TARGETS) $(LEGACY_REGION_TARGETS)
 
 # Select one encoding table for C/C++, guides, and FoMTScript scripts.
 TEXT_CHARMAP ?= charmap.txt
+SOURCE_CHARMAP := $(TEXT_CHARMAP)
+SOURCE_LANGUAGE := $(LANGUAGE_CODE)
+
+# Only the cartridge encoding is valid for persisted data and the link protocol.
+BASE_TEXT_OBJS := $(addprefix $(BUILD_DIR)/src/,sram_image.o gamecube_link_save.o new_game_name_input_lifetimes.o)
+$(BASE_TEXT_OBJS): private SOURCE_LANGUAGE := $(GAME_REGION)
+$(BASE_TEXT_OBJS): private SOURCE_CHARMAP := charmap.txt
+$(BASE_TEXT_OBJS): charmap.txt
 
 TEXT_DIR := text
-REGION_TEXT_DIR := $(TEXT_DIR)/$(REGION_DIR)
+REGION_TEXT_DIR := $(TEXT_DIR)/$(LANGUAGE_DIR)
 
 # Exclude fragments compiled inside src owners from the standalone text objects.
 REGION_TEXT_SOURCES := $(wildcard $(REGION_TEXT_DIR)/*.cc)
 REGION_TEXT_FRAGMENTS := $(addprefix $(REGION_TEXT_DIR)/, \
-    $(sort $(shell grep -RhoE '^#include FOMT_TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
+    $(sort $(shell grep -RhoE '^#include FOMT_(BASE_)?TEXT_INCLUDE\([[:alnum:]_]+\.cc\)' \
     $(SRC_DIR) include | sed -e 's/^.*INCLUDE.//' -e 's/.$$//')))
 STAFF_CREDITS_SOURCE := $(REGION_TEXT_DIR)/staff_credits.cc
 REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/%.o,\
@@ -168,7 +182,7 @@ REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/
 REGION_TEXT_DEPS := $(REGION_TEXT_OBJS:.o=.d)
 
 SCRIPT_SOURCE_DIR := data/scripts
-SCRIPT_TEXT_DIR := text/$(REGION_DIR)/script
+SCRIPT_TEXT_DIR := text/$(LANGUAGE_DIR)/script
 SCRIPT_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
 SCRIPT_LIBRARY := include/fomt_callables.h
 SCRIPT_TABLE := include/fomt_scripts.h
@@ -196,13 +210,13 @@ $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 # explicit inputs: callables and slot names live with the selected scripts,
 # while the C/C++-shared constant table lives in include/.
 # Use the same optional configuration for native code and FoMTScript.
-CONFIG_DEFINES = $(shell $(CPP) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
+CONFIG_DEFINES = $(shell $(CPP) $(LOCALIZATION_FLAGS) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
 $(SCRIPT_BUNDLE_STAMP): Makefile include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)
 	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
 		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
 		--charmap $(TEXT_CHARMAP) -I include -I $(SCRIPT_TEXT_DIR) \
-		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_FOMT -D REGION_$(GAME_REGION) $(CONFIG_DEFINES)
+		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_FOMT -D REGION_$(LANGUAGE_CODE) $(CONFIG_DEFINES)
 	@touch $@
 
 $(SCRIPT_BUNDLE_OUTPUTS): $(SCRIPT_BUNDLE_STAMP)
@@ -221,7 +235,7 @@ define FOMT_COMPILE
 @mkdir -p $(dir $@)
 @$(CPP) $(CPPFLAGS) $< > $(@:.o=.fomt-preprocessed.$(1))
 $(if $(FOMT_C_INCBIN),@$(TEXT_PREPROC) incbin $(@:.o=.fomt-preprocessed.$(1)))
-@$(TEXT_TOOL) source $(TEXT_CHARMAP) $(GAME_REGION) $(@:.o=.fomt-preprocessed.$(1)) $(@:.o=.fomt-text.$(1)) $(FOMT_TEXT_SOURCE_ARGS)
+@$(TEXT_TOOL) source $(SOURCE_CHARMAP) $(SOURCE_LANGUAGE) $(@:.o=.fomt-preprocessed.$(1)) $(@:.o=.fomt-text.$(1)) $(FOMT_TEXT_SOURCE_ARGS)
 @$(2) $(3) -o $(@:.o=.s) $(@:.o=.fomt-text.$(1))
 @$(TEXT_PREPROC) asm $(@:.o=.fomt-text.$(1)) $(@:.o=.s)
 @$(AS) $(ASFLAGS) $(@:.o=.s) -o $@

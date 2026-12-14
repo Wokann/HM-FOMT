@@ -1,7 +1,7 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define CLOCK_INDICATORS_TILE_FILES \
     "graphics/archives/clock_indicators/clock_indicators_000.jp.4bpp", \
     "graphics/archives/clock_indicators/clock_indicators_001.jp.4bpp", \
@@ -10,7 +10,7 @@
     "graphics/archives/clock_indicators/clock_indicators_004.jp.4bpp", \
     "graphics/archives/clock_indicators/clock_indicators_005.jp.4bpp"
 #define CLOCK_INDICATORS_PALETTE_FILES "graphics/archives/clock_indicators/clock_indicators_000.jp.gbapal"
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 #define CLOCK_INDICATORS_TILE_FILES \
     "graphics/archives/clock_indicators/clock_indicators_000.us.4bpp", \
     "graphics/archives/clock_indicators/clock_indicators_001.us.4bpp", \

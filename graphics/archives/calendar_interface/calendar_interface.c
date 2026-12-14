@@ -1,11 +1,11 @@
 #include "hardware_sprite_buffer.hh"
 #include "resource_archive_records.h"
 
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
 #define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.jp.4bpp"
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
 #define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.us.4bpp"
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
 #define CALENDAR_INTERFACE_TILE_FILES "graphics/archives/calendar_interface/calendar_interface_tiles.de.4bpp"
 #endif
 #define CALENDAR_INTERFACE_PALETTE_FILES "graphics/archives/calendar_interface/calendar_interface_palettes.gbapal"
@@ -17,11 +17,11 @@ const struct CalendarInterfaceArchive
     u32 group_count;
     struct IndexedResourceArchiveGroupDescriptor groups[22];
     u32 sprite_count;
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
     struct HardwareSpriteOamRecord sprites[3];
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
     struct HardwareSpriteOamRecord sprites[9];
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
     struct HardwareSpriteOamRecord sprites[7];
 #endif
     u32 tile_count;
@@ -61,7 +61,7 @@ const struct CalendarInterfaceArchive
     .group_count = ARRAY_COUNT(gCalendarUiIndexedResourceArchive.groups),
     .groups = {
         // OAM count/start, tile count/start, palette count/start, auxiliary count/start
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { 1, 0, 4,  0, 1, 0, 0, 0 },
         { 1, 0, 4,  4, 1, 0, 0, 0 },
         { 1, 0, 4,  8, 1, 0, 0, 0 },
@@ -84,7 +84,7 @@ const struct CalendarInterfaceArchive
         { 1, 0, 4, 80, 1, 0, 0, 0 },
         { 1, 0, 4, 84, 1, 0, 0, 0 },
         { 1, 0, 4, 88, 1, 2, 0, 0 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { 1, 0,  4,   0, 1, 0, 0, 0 },
         { 1, 0,  4,   4, 1, 0, 0, 0 },
         { 1, 0,  4,   8, 1, 0, 0, 0 },
@@ -107,7 +107,7 @@ const struct CalendarInterfaceArchive
         { 2, 7,  6, 116, 1, 0, 0, 0 },
         { 2, 7,  6, 122, 1, 0, 0, 0 },
         { 2, 7,  6, 128, 1, 2, 0, 0 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { 1, 0,  4,   0, 1, 0, 0, 0 },
         { 1, 0,  4,   4, 1, 0, 0, 0 },
         { 1, 0,  4,   8, 1, 0, 0, 0 },
@@ -136,9 +136,9 @@ const struct CalendarInterfaceArchive
     .sprites = {
         { .size = ST_OAM_SIZE_1 },
         { .y = -1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
-#if defined(REGION_JP)
+#if defined(LANGUAGE_JP)
         { .y = -1, .size = ST_OAM_SIZE_1 },
-#elif defined(REGION_US) || defined(REGION_EU)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .y = -1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = -1, .size = ST_OAM_SIZE_1, .tile_index = 8 },
         { .y = -1, .size = ST_OAM_SIZE_1 },
@@ -146,7 +146,7 @@ const struct CalendarInterfaceArchive
         { .x = 24, .y = -1, .shape = ST_OAM_V_RECTANGLE, .tile_index = 6 },
         { .size = ST_OAM_SIZE_1 },
         { .x = 16, .shape = ST_OAM_V_RECTANGLE, .tile_index = 4 },
-#elif defined(REGION_DE)
+#elif defined(LANGUAGE_DE)
         { .y = -1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = -1, .size = ST_OAM_SIZE_1, .tile_index = 8 },
         { .x = 48, .y = -1, .shape = ST_OAM_V_RECTANGLE, .tile_index = 12 },

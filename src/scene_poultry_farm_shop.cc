@@ -94,7 +94,7 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
             }
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id), 12, 2, 0, 32);
             if (catalog[index] <= 2) {
-#if defined(REGION_JP)
+#if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
 #else
                 DrawDecimalTo1x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);

@@ -13,8 +13,8 @@ INTRO_STARTUP_TILEMAPS_SOURCE_DIR := graphics/others/intro_startup
 # ConstructIntroSceneCore expands this regional IndexedResourceArchive immediately
 # after the Intro Scene background data. Complete frames are composed from
 # the archive's own OAM records, so no JSON layout sidecar is necessary.
-INTRO_INDEXED_ARCHIVE_REGION := $(if $(filter EU,$(GAME_REGION)),us,$(REGION_DIR))
-INTRO_INDEXED_ARCHIVE_ART_REGION := $(if $(filter JP,$(GAME_REGION)),jp,us)
+INTRO_INDEXED_ARCHIVE_REGION := $(if $(filter EU,$(LANGUAGE_CODE)),us,$(LANGUAGE_DIR))
+INTRO_INDEXED_ARCHIVE_ART_REGION := $(if $(filter JP,$(LANGUAGE_CODE)),jp,us)
 INTRO_INDEXED_ARCHIVE_SOURCE_DIR := graphics/archives/intro_title_screen
 INTRO_INDEXED_ARCHIVE_BINS := $(addprefix $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.,jp.bin us.bin de.bin)
 INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
@@ -532,7 +532,7 @@ graphics/archives/intro_title_screen/title_frame_palettes.us.gbapal: GFX_PALETTE
 $(INTRO_SCENE_SIZE_HEADER): $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN) $(GRAPHICS_RULES)
 	@mkdir -p $(dir $@)
 	@printf '#define INTRO_SCENE_RESOURCE_BYTES %s\n' "$$(wc -c < $<)" > $@
-ifeq ($(GAME_REGION),JP)
+ifeq ($(LANGUAGE_CODE),JP)
 $(INTRO_INDEXED_ARCHIVE_OUTPUT): FOMT_LZ_ENCODE := encode-huff4-lz2 3,6,8,10,12,13,15
 else
 $(INTRO_INDEXED_ARCHIVE_OUTPUT): FOMT_LZ_ENCODE := encode-huff8-lz2 3,6,8,10,11,13,15 --tie=exchange
