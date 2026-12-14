@@ -1,3 +1,4 @@
+#include "config.h"
 #include "new_game_name_input.hh"
 #include "utility/algorithm.hh"
 #include "utility/container_algorithms.hh"
@@ -174,13 +175,18 @@ void InitializeNameInputScreen(NewGameNameInputCore * core)
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[31], 0, 0, 30, 20, frame, 0);
     u32 x, y;
     FillHardwareDma3(~u32(0), sNameInputTilemap, BG_SCREEN_SIZE);
+#if defined(UNIFY_REGIONS)
+    // Changing keyboards must not change the tile used between rows.
+    u16 const blank = frame - 1;
+    FillHardwareDma3(0, BG_VRAM_TILES[blank], TILE_SIZE_4BPP);
+#elif defined(REGION_DE)
+    u16 const blank = 28;
+#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+    u16 const blank = (count - 2) * row_tiles + width + 28;
+#endif
     for (y = 0; y < 20; ++y)
         for (x = 0; x < width; ++x)
-#if defined(REGION_DE)
-            sNameInputTilemap[y][x] = 28;
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-            sNameInputTilemap[y][x] = (count - 2) * row_tiles + width + 28;
-#endif
+            sNameInputTilemap[y][x] = blank;
     for (x = 10; x < 16; ++x) {
         sNameInputTilemap[1][x] = x;
         sNameInputTilemap[2][x] = x + width;
@@ -294,7 +300,11 @@ void RenderNameInputName(NewGameNameInputCore * core)
 {
     u32 bytes = sizeof(core->name_buffer.tiles);
     NewGameNameInputKeyboardBuffer & buffer = core->name_buffer;
+#ifdef UNIFY_REGIONS
+    buffer.Clear();
+#else
     buffer.ClearRect(0, 0, 96, 16, 0);
+#endif
     buffer.DrawString(144, 0, core->name);
     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
     DmaTransferDescriptor transfer;
@@ -323,31 +333,25 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
     }
     enum { Buttons = NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT - 1 };
     core->keyboard_buffers[Buttons].Clear();
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+    char const * const page2_buttons = gText_NewGameNameEntry_Page2Buttons;
+    char const * const page3_buttons = gText_NewGameNameEntry_Page3Buttons;
+#elif defined(REGION_US) || defined(REGION_EU)
+    char const * const page2_buttons = gText_NewGameNameEntry_Page2Buttons;
+    char const * const page3_buttons = gText_NewGameNameEntry_Page2Buttons;
+#elif defined(REGION_DE)
+    char const * const page2_buttons = gText_NewGameNameEntry_Page1Buttons;
+    char const * const page3_buttons = gText_NewGameNameEntry_Page1Buttons;
+#endif
     switch (static_cast<i32>(core->keyboard_page)) {
     case 0:
-#if defined(REGION_JP)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_ModeKatakana);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_EndLatin);
-#endif
+        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_Page1Buttons);
         break;
     case 1:
-#if defined(REGION_JP)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_ModeSymbols);
-#elif defined(REGION_DE)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_EndLatin);
-#elif defined(REGION_US) || defined(REGION_EU)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_EndFullWidth);
-#endif
+        core->keyboard_buffers[Buttons].DrawString(24, 0, page2_buttons);
         break;
     case 2:
-#if defined(REGION_JP)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_ModeHiragana);
-#elif defined(REGION_DE)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_EndLatin);
-#elif defined(REGION_US) || defined(REGION_EU)
-        core->keyboard_buffers[Buttons].DrawString(24, 0, gText_NewGameNameEntry_EndFullWidth);
-#endif
+        core->keyboard_buffers[Buttons].DrawString(24, 0, page3_buttons);
         break;
     }
     QueueNameInputTiles(GetHardwareDmaQueue(&core->state),

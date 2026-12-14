@@ -461,6 +461,9 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     for (i32 digit = 0; digit <= 9; ++digit) {
         u32 glyph = gAnimalStatusScreenDigitGlyphs[digit];
         UiTextTileDimensions size(DIGIT_WIDTH, 2);
+#ifdef UNIFY_REGIONS
+        memset(tiles, 0, sizeof(tiles));
+#endif
         DrawFestivalDigit(reinterpret_cast<u32 const &>(size), tiles, glyph, 0, 1);
         CopyHardwareDma3(tiles, BG_VRAM_TILES[DIGIT_TILE + digit * DIGIT_WIDTH * 2], sizeof(tiles));
     }
@@ -469,6 +472,16 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     KeepFestivalTemporaries<53>();
     i32 tile_offset = 0;
     condition_tiles[0] = tile_offset + 32;
+#ifdef UNIFY_REGIONS
+    // The original labels rely on trailing spaces to overwrite the whole row.
+    core->unhappy_label.Clear();
+    core->spring_label.Clear();
+    core->summer_label.Clear();
+    core->autumn_label.Clear();
+    core->winter_label.Clear();
+    core->age_label.Clear();
+    core->day_label.Clear();
+#endif
     core->healthy_label.Clear();
     core->healthy_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Healthy, 0, 1);
     QueueFestivalLabel<true>(GetHardwareDmaQueue(&core->state), core->healthy_label.TileData(),
@@ -941,18 +954,23 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             core->phase = FESTIVAL_SELECTION_BROWSE;
             CloseUiWindow(&core->ui);
             break;
-        case FESTIVAL_SELECTION_CONFIRM_ANIMAL:
+        case FESTIVAL_SELECTION_CONFIRM_ANIMAL: {
             if (response != 3)
                 break;
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+            char const * const chicken_accepted = gText_AnimalContest_ChickenEntryAccepted;
+            char const * const cow_accepted = gText_AnimalContest_CowEntryAccepted;
+            char const * const sheep_accepted = gText_AnimalContest_SheepEntryAccepted;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+            char const * const chicken_accepted = gText_AnimalContest_EntryAccepted;
+            char const * const cow_accepted = gText_AnimalContest_EntryAccepted;
+            char const * const sheep_accepted = gText_AnimalContest_EntryAccepted;
+#endif
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:
                 switch (core->ui.GetChoiceResult()) {
                 case 1:
-#if defined(REGION_JP)
-                    SetUiWindowText(&core->ui, gText_AnimalContest_ChickenEntryAccepted);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    SetUiWindowText(&core->ui, gText_AnimalContest_EntryAccepted);
-#endif
+                    SetUiWindowText(&core->ui, chicken_accepted);
                     core->phase = FESTIVAL_SELECTION_FINISH_ACCEPTED;
                     break;
                 case 2:
@@ -964,11 +982,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             case FESTIVAL_ANIMAL_COW:
                 switch (core->ui.GetChoiceResult()) {
                 case 1:
-#if defined(REGION_JP)
-                    SetUiWindowText(&core->ui, gText_AnimalContest_CowEntryAccepted);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    SetUiWindowText(&core->ui, gText_AnimalContest_EntryAccepted);
-#endif
+                    SetUiWindowText(&core->ui, cow_accepted);
                     core->phase = FESTIVAL_SELECTION_FINISH_ACCEPTED;
                     break;
                 case 2:
@@ -980,11 +994,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             case FESTIVAL_ANIMAL_SHEEP:
                 switch (core->ui.GetChoiceResult()) {
                 case 1:
-#if defined(REGION_JP)
-                    SetUiWindowText(&core->ui, gText_AnimalContest_SheepEntryAccepted);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    SetUiWindowText(&core->ui, gText_AnimalContest_EntryAccepted);
-#endif
+                    SetUiWindowText(&core->ui, sheep_accepted);
                     core->phase = FESTIVAL_SELECTION_FINISH_ACCEPTED;
                     break;
                 case 2:
@@ -995,39 +1005,36 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 break;
             }
             break;
-        case FESTIVAL_SELECTION_ASK_TO_CANCEL:
+        }
+        case FESTIVAL_SELECTION_ASK_TO_CANCEL: {
             if (response != 3)
                 break;
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+            char const * const chicken_question = gText_AnimalContest_ChickenEntryDeclinedQuestion;
+            char const * const livestock_question = gText_AnimalContest_LivestockEntryDeclinedQuestion;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+            char const * const chicken_question = gText_AnimalContest_EntryDeclinedQuestion;
+            char const * const livestock_question = gText_AnimalContest_EntryDeclinedQuestion;
+#endif
             switch (core->kind) {
             case FESTIVAL_ANIMAL_CHICKEN:
-#if defined(REGION_JP)
-                SetUiWindowPromptChoices(&core->ui, gText_AnimalContest_ChickenEntryDeclinedQuestion,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                SetUiWindowPromptChoices(&core->ui, gText_AnimalContest_EntryDeclinedQuestion,
-#endif
+                SetUiWindowPromptChoices(&core->ui, chicken_question,
                     gText_AnimalContest_Yes, gText_AnimalContest_No, nullptr, nullptr, nullptr);
                 core->phase = FESTIVAL_SELECTION_CONFIRM_CANCEL;
                 break;
             case FESTIVAL_ANIMAL_COW:
-#if defined(REGION_JP)
-                SetUiWindowPromptChoices(&core->ui, gText_AnimalContest_LivestockEntryDeclinedQuestion,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                SetUiWindowPromptChoices(&core->ui, gText_AnimalContest_EntryDeclinedQuestion,
-#endif
+                SetUiWindowPromptChoices(&core->ui, livestock_question,
                     gText_AnimalContest_Yes, gText_AnimalContest_No, nullptr, nullptr, nullptr);
                 core->phase = FESTIVAL_SELECTION_CONFIRM_CANCEL;
                 break;
             case FESTIVAL_ANIMAL_SHEEP:
-#if defined(REGION_JP)
-                SetUiWindowPromptChoices(&core->ui, gText_AnimalContest_LivestockEntryDeclinedQuestion,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                SetUiWindowPromptChoices(&core->ui, gText_AnimalContest_EntryDeclinedQuestion,
-#endif
+                SetUiWindowPromptChoices(&core->ui, livestock_question,
                     gText_AnimalContest_Yes, gText_AnimalContest_No, nullptr, nullptr, nullptr);
                 core->phase = FESTIVAL_SELECTION_CONFIRM_CANCEL;
                 break;
             }
             break;
+        }
         case FESTIVAL_SELECTION_CONFIRM_CANCEL:
             if (response != 3)
                 break;

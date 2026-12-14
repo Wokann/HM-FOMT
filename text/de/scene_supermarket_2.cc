@@ -6,5 +6,13 @@ char const gText_Supermarket_FoodDelivery[] =
     "Dein Rucksack ist voll.\r\n"
     "Ich lasse es liefern.{Press}";
 
+#ifdef UNIFY_REGIONS
+char const gText_Supermarket_FoodDelivery_2[] =
+    "Vielen Dank.{Press}\p"
+    "Warte.\r\n"
+    "Nicht alles passt hinein.\r\n"
+    "Ich lasse es liefern.{Press}";
+#endif
+
 char const gText_Supermarket_FoodPurchaseConfirmation[] =
     "Bist du sicher?{Press}";

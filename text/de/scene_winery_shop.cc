@@ -22,11 +22,20 @@ char const gText_WineryShop_NoPurchase[] =
     "Hilfe brauchst.{Press}";
 
 char const gText_WineryShop_Delivery[] =
+#ifdef BUGFIX
+    // The player already took part of the order.
+    "Danke noch mal!\r\n"
+    "Was ist das? Du kannst wohl\r\n"
+    "nicht alles tragen.{Press}\p"
+    "Kein Problem, mein Mann\r\n"
+    "liefert den Rest!{Press}";
+#else
     "Danke noch mal!\r\n"
     "Was ist das? Du kannst wohl\r\n"
     "nichts mehr halten.{Press}\p"
     "Kein Problem, mein Mann\r\n"
     "wird es ausliefern!{Press}";
+#endif
 
 char const gText_WineryShop_Delivery_2[] =
     "Danke noch mal!\r\n"

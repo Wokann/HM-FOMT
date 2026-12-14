@@ -51,6 +51,11 @@ char const gText_FarmStatus_AgeUnit[] =
 char const gText_FarmStatus_DayUnit[] =
     "日";
 
+#ifdef UNIFY_REGIONS
+char const gText_FarmStatus_CounterDays[] =
+    "日";
+#endif
+
 char const gText_FarmStatus_ChickenList[] =
     "鶏一覧";
 

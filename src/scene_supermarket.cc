@@ -1,3 +1,5 @@
+#include "decimal_text.hh"
+#include "config.h"
 #include "constants/calendar.h"
 #include "constants/food.h"
 #include "constants/portraits.h"
@@ -65,7 +67,6 @@ enum SupermarketSeedPhase {
 enum {
     SeedShippingRequirement = 100,
     SeedPriceFirstTile = 160,
-    OwnedQuantityDigits = 7,
     QuantitySelectorColumn = 5,
     SeedShopFadeStep = 0x889,
     SeedShopNoticeComplete = 3,
@@ -257,12 +258,8 @@ void SupermarketSceneCore::Run()
                             held_count = save->farmer.held_tool.GetAmount();
                     }
 
-                    char number[2 * OwnedQuantityDigits + 1];
-#if defined(REGION_JP)
-                    FormatFullWidthDecimal(in_rucksack + held_count + in_chest, number, OwnedQuantityDigits);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    FormatSignedDecimal(in_rucksack + held_count + in_chest, number, OwnedQuantityDigits);
-#endif
+                    char number[SHOP_QUANTITY_BUFFER_SIZE];
+                    FormatMenuDecimal(in_rucksack + held_count + in_chest, number, SHOP_QUANTITY_DIGITS);
                     bool const can_afford = (save->money_account.GetBalance() >= offer.price);
                     if (can_afford) {
                         if (capacity == 0) {
@@ -528,12 +525,8 @@ void SupermarketPurchaseSceneCore::Run()
             held_count = 1;
     }
 
-    char owned_quantity[2 * OwnedQuantityDigits + 1];
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
-#endif
+    char owned_quantity[SHOP_QUANTITY_BUFFER_SIZE];
+    FormatMenuDecimal(bag_count + held_count + fridge_count, owned_quantity, SHOP_QUANTITY_DIGITS);
 
     Food described_food(selected->item_id);
     description.Clear();
@@ -593,19 +586,20 @@ void SupermarketPurchaseSceneCore::Run()
 
 deliver_food:
                     save->farm.farm_house.GetFridge()->AddAmountOf(selected->item_id, unplaced);
-                    if (all_delivered) {
-#if defined(REGION_JP)
-                        SetShopMessageText(this, gText_Supermarket_FoodDelivery);
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+                    char const * const full_delivery = gText_Supermarket_FoodDelivery;
+                    char const * const partial_delivery = gText_Supermarket_FoodDelivery_2;
+#elif defined(BUGFIX)
+                    char const * const full_delivery = gText_Supermarket_FoodDelivery;
+                    char const * const partial_delivery = gText_Supermarket_DeliveryPartial;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        SetShopMessageText(this, gText_Supermarket_DeliveryPartial);
+                    char const * const full_delivery = gText_Supermarket_DeliveryPartial;
+                    char const * const partial_delivery = gText_Supermarket_FoodDelivery;
 #endif
-                    } else {
-#if defined(REGION_JP)
-                        SetShopMessageText(this, gText_Supermarket_FoodDelivery_2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        SetShopMessageText(this, gText_Supermarket_FoodDelivery);
-#endif
-                    }
+                    if (all_delivered)
+                        SetShopMessageText(this, full_delivery);
+                    else
+                        SetShopMessageText(this, partial_delivery);
                     dialog.ShowPortrait(TALK_PORTRAIT_JEFF_HAPPY);
                     phase = receipt_phase;
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {

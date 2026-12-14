@@ -6,6 +6,11 @@ char const gText_Records_NumberShipped[] =
 char const gText_Records_ShippedCountSuffix[] =
     "  ";
 
+#ifdef UNIFY_REGIONS
+char const gText_Records_MoleCountSuffix[] =
+    "  ";
+#endif
+
 char const gText_Records_Fishing[] =
     "Fishing ";
 
@@ -27,8 +32,10 @@ char const gText_Records_MeterUnit[] =
 char const gText_Records_CentimeterUnit[] =
     "cm  ";
 
+#ifndef UNIFY_REGIONS
 char const gText_Records_Separator[] =
     " ";
+#endif
 
 char const gText_Records_Other[] =
     "Other ";
@@ -90,10 +97,14 @@ char const gText_Records_DaysUnit[] =
 char const gText_Records_MineDepth[] =
     "Lowest Level in Mine■■■";
 
-char const gText_Records_MineDepthPadding[] =
-    "    ";
-
 char const gText_Records_BelowGround[] =
+#ifdef UNIFY_REGIONS
+    "";
+#else
+    "    ";
+#endif
+
+char const gText_Records_FloorUnit[] =
     "levels below ground ";
 
 char const gText_Records_MolesWhacked[] =

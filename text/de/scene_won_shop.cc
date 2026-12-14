@@ -21,12 +21,30 @@ char const gText_WonShop_Delivery[] =
     "Ich lasse es dir schicken.\r\n"
     "Kein Problem, kein Problem!{Press}";
 
+#ifdef UNIFY_REGIONS
+char const gText_WonShop_Delivery_2[] =
+    "Danke!\r\n"
+    "Ach! In deinen Rucksack\r\n"
+    "passt nichts mehr rein!{Press}\p"
+    "Ich lasse es dir schicken.\r\n"
+    "Kein Problem, kein Problem!{Press}";
+#endif
+
 char const gText_WonShop_DeliveryMultiple[] =
     "Danke!\r\n"
     "Ach! Einiges passt nicht in\r\n"
     "deinen Rucksack!{Press}\p"
     "Ich lasse es dir schicken.\r\n"
     "Kein Problem, kein Problem!{Press}";
+
+#ifdef UNIFY_REGIONS
+char const gText_WonShop_DeliveryMultiple_2[] =
+    "Danke!\r\n"
+    "Ach! Einiges passt nicht in\r\n"
+    "deinen Rucksack!{Press}\p"
+    "Ich lasse es dir schicken.\r\n"
+    "Kein Problem, kein Problem!{Press}";
+#endif
 
 char const gText_WonShop_PurchaseComplete[] =
     "Vielen Dank!\r\n"

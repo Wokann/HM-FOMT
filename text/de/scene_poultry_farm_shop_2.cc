@@ -1,13 +1,23 @@
+#include "config.h"
 #include "scene_poultry_farm_shop.hh"
 
 char const gText_PoultryShop_PageBreak[] =
     "\p";
 
 char const gText_PoultryShop_StatusSick[] =
+#ifdef BUGFIX
+    "　　　Krank ";
+#else
     "　　　Krank";
+#endif
 
 char const gText_PoultryShop_StatusUnhappy[] =
+// The unhappy and sick states have separate labels.
+#ifdef BUGFIX
+    " Unglücklich";
+#else
     "　　　Ungesund  ";
+#endif
 
 char const gText_PoultryShop_StatusHealthy[] =
     "　　　Gesund  ";
@@ -15,9 +25,21 @@ char const gText_PoultryShop_StatusHealthy[] =
 char const gText_PoultryShop_StatusSpacer[] =
     " ";
 
+#ifdef BUGFIX
+char const gText_PoultryShop_AgeSingular[] =
+    " Jahr alt\r\n"
+    "          ";
+#endif
+
 char const gText_PoultryShop_Age[] =
+// The unpadded age is followed by a word.
+#ifdef BUGFIX
+    " Jahre alt\r\n"
+    "          ";
+#else
     "Jahre alt\r\n"
     "          ";
+#endif
 
 char const gText_PoultryShop_Spring[] =
     "Frühling";
@@ -73,10 +95,15 @@ char const gText_PoultryShop_NotInterested[] =
 char const gText_PoultryShop_PurchaseDeclined[] =
     "Also kaufst du kein...?{Press}";
 
-char const gText_PoultryShop_PricePrompt[] =
+char const gText_PoultryShop_PricePromptPrefix[] =
+// Separate the offer from the unpadded price.
+#ifdef BUGFIX
+    "Ich kaufe es für ";
+#else
     "Ich kaufe es für";
+#endif
 
-char const gText_PoultryShop_PricePrompt_2[] =
+char const gText_PoultryShop_PricePromptSuffix[] =
     "G.";
 
 char const gText_PoultryShop_Yes[] =

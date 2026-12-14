@@ -22,6 +22,10 @@
 #include "hardware_context.hh"
 #include "thumb_register_scope.h"
 
+#ifdef UNIFY_REGIONS
+#include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
+#endif
+
 enum WateringMinigamePhase {
     WATERING_INSTRUCTIONS = 0,
     WATERING_TARGET_SCORE = 1,
@@ -208,15 +212,9 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     *timer_palette = RGB(30, 26, 25);
     FillHardwareDma3(0, &core->timer_sprite, sizeof(core->timer_sprite));
 
-#if defined(REGION_JP)
-    char countdown_text[7];
-    FormatFullWidthDecimal(core->seconds_remaining, countdown_text, 0);
-    const u32 timer_x = 200;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    char countdown_text[4];
-    FormatSignedDecimal(core->seconds_remaining, countdown_text, 0);
-    const u32 timer_x = 208;
-#endif
+    char countdown_text[3 * MENU_DIGIT_WIDTH + 1];
+    FormatMenuDecimal(core->seconds_remaining, countdown_text, 0);
+    const u32 timer_x = 216 - 8 * MENU_DIGIT_WIDTH;
     timer_palette = OBJ_PLTT_BANKS[2];
     *timer_palette++ = RGB(0, 31, 0);
     *timer_palette++ = RGB(3, 24, 0);
@@ -549,13 +547,8 @@ extern "C" void UpdateWateringCountdown(HarvestSpriteWateringCore * core, i32 fr
         --core->seconds_remaining;
         if (core->seconds_remaining == 9)
             core->music_player_0.SetTempo(384);
-#if defined(REGION_JP)
-        char text[7]; // Three full-width digits and a terminator cover every u8 value.
-        FormatFullWidthDecimal(core->seconds_remaining, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        char text[4];
-        FormatSignedDecimal(core->seconds_remaining, text, 0);
-#endif
+        char text[3 * MENU_DIGIT_WIDTH + 1];
+        FormatMenuDecimal(core->seconds_remaining, text, 0);
         if (core->seconds_remaining <= 9) {
 #if defined(REGION_JP)
             char const zero[] = "０";
@@ -1340,6 +1333,21 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
 
 extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
 {
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && defined(REGION_DE))
+    char digits[3 * MENU_DIGIT_WIDTH + 1];
+#ifdef UNIFY_REGIONS
+    char message[sizeof(gText_HarvestSpriteMiniGame_Watering_ScorePrefix) - 1
+        + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix)];
+#else
+    char message[36];
+#endif
+    u16 display_flags;
+
+    FormatMenuDecimal(core->target_score, digits, 0);
+    strcpy(message, gText_HarvestSpriteMiniGame_Watering_ScorePrefix);
+    strcat(message, digits);
+    strcat(message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
+#else
 #if defined(REGION_JP)
     enum {
         DigitCapacity = 8,
@@ -1370,11 +1378,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     char message[36] ALIGN(4);
     u16 display_flags;
 
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(core->target_score, digits, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(core->target_score, digits, 0);
-#endif
+    FormatMenuDecimal(core->target_score, digits, 0);
 
 #if defined(REGION_JP) || defined(REGION_DE)
     // The score follows the translated prefix directly in JP and DE.
@@ -1418,6 +1422,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix);
     strcat(building_message, digits);
     strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
+#endif
 #endif
 
     i32 elapsed_frames = 0;
@@ -1736,11 +1741,7 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
         PlaybackDelta = 256,
         BlendStep = 0x889,
     };
-#if defined(REGION_JP)
-    char text[7];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    char text[4];
-#endif
+    char text[3 * MENU_DIGIT_WIDTH + 1];
     i32 frame;
     u32 reset;
     frame = 0;
@@ -1826,11 +1827,7 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
             core->sprite_5A0_handle->scroll_delta = delta;
             core->sprite_728_handle->scroll_delta = delta;
             core->seconds_remaining = RoundSeconds;
-#if defined(REGION_JP)
-            FormatFullWidthDecimal(RoundSeconds, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            FormatSignedDecimal(RoundSeconds, text, 0);
-#endif
+            FormatMenuDecimal(RoundSeconds, text, 0);
             core->timer_tiles.Clear();
             core->timer_tiles.DrawStringExt(0, 0, text, background, 1);
             {
@@ -1894,11 +1891,7 @@ static inline void WriteWateringResultsDisplay(u16 * destination)
 
 static inline void DrawWateringResultsNumber(HarvestSpriteWateringCore * const core, u32 row, i32 value, char * text)
 {
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(value, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(value, text, 0);
-#endif
+    FormatMenuDecimal(value, text, 0);
     core->result_tiles[row].Clear();
     if (row != 2) {
         u32 x = 32 - strlen(text) * 8;
@@ -2448,7 +2441,9 @@ HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder = 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
+#ifndef UNIFY_REGIONS
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
+#endif
 
 u16 const gWateringSpriteMotionResourceIndices[10] = {
         0x03E2, 0x03E3, 0x03E1, 0x03E0, 0x03E6,

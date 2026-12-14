@@ -1,12 +1,14 @@
 #ifndef UI_TEXT_ROWS_HH
 #define UI_TEXT_ROWS_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "smart_ptr.hh"
 #include "font_draw.hh"
 #include "gbaio.h"
 #include "gbasvc.h"
 #include "hardware_dma.hh"
+#include "hardware_sprite_buffer.hh"
 #include "hardware_linked_list.hh"
 #include "obj_palette_pool.hh"
 #include "obj_tile_collection.hh"
@@ -63,6 +65,15 @@ struct UiTextTileBuffer {
             x, y, text);
     }
 
+    // A label owns the whole cell. Short translations need no padding.
+    void DrawLabel(char const * text)
+    {
+#ifdef UNIFY_REGIONS
+        Clear();
+#endif
+        DrawString(0, 0, text);
+    }
+
     void DrawStringExt(i32 x, i32 y, char const * text, i32 background, i32 foreground)
     {
         UiTextTileDimensions size(Width, Height);
@@ -88,10 +99,31 @@ struct UiTextTileBuffer {
     u32 tiles[TileCount * (TILE_SIZE_4BPP / sizeof(u32))];
 };
 
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+typedef UiTextTileBuffer<2> UiMenuGlyphCell;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+typedef UiTextTileBuffer<1> UiMenuGlyphCell;
+#endif
+
 #if defined(REGION_JP)
 typedef UiTextTileBuffer<2> UiSpriteGlyphBuffer;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 typedef UiTextTileBuffer<1> UiSpriteGlyphBuffer;
+#endif
+
+// Menu headings use 16x16 sprites for full-width or mixed text, 8x16 otherwise.
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+enum { MENU_TEXT_SHAPE = ST_OAM_SQUARE, MENU_TEXT_SIZE = ST_OAM_SIZE_1, MENU_TEXT_TILE_WIDTH = 2 };
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+enum { MENU_TEXT_SHAPE = ST_OAM_V_RECTANGLE, MENU_TEXT_SIZE = ST_OAM_SIZE_0, MENU_TEXT_TILE_WIDTH = 1 };
+#endif
+
+#ifdef UNIFY_REGIONS
+// Each 16x16 OBJ holds two columns, independent of the text encoding.
+void DrawUiSpriteText(u32 first_tile, u32 columns, char const * text);
+// These tables store one encoded character per halfword, including padding.
+void DrawUiSpriteLabel(u32 first_tile, u32 columns, u16 const * codes, u32 count);
+void LoadUiSpriteGlyphs(u32 first_tile, u16 const * codes, u32 count);
 #endif
 
 // Dialogue output owns three rows of seven glyph buffers.

@@ -5,12 +5,14 @@ ReferenceGuide gReferenceGuide_NGCAWLProfilesTakakura = {
     "Arbeitet mit <cp>",
     "auf der Farm.",
     "Es wird gesagt, dass",
+    "er ein Freund von",
+    "<cp>s Vater war.",
 #else
     "Arbeitet mit <cp> auf der",
     "Farm. Es wird gesagt, dass",
-#endif
     "er ein Freund von <cp>s",
     "Vater war.",
+#endif
     "<001> ",
     "",
     "Es gibt Gerüchte, dass",

@@ -58,10 +58,19 @@ char const gText_HarvestSpriteMiniGame_Watering_Start[] =
 char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[] =
     "\p"
     "\r\n"
+#ifdef BUGFIX
+    // Use the same word order as the other two score prompts.
+    "  Beendet mit ";
+#else
     "　　";
+#endif
 
 char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[] =
+#ifdef BUGFIX
+    " Punkten.{Press}";
+#else
     " Nach Punkten!{Press}";
+#endif
 
 char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[] =
     "\p"

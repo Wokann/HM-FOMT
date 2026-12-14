@@ -55,5 +55,13 @@ extern char const gText_NewGameSave_LoadFailed[] ALIGN(4) =
 extern char const gText_NewGameSave_LoadPrompt[] ALIGN(4) =
     "Load?";
 
+#ifdef UNIFY_REGIONS
+extern char const gText_NewGameMenu_Yes_2[] ALIGN(4) =
+    "Yes";
+
+extern char const gText_NewGameMenu_No_2[] ALIGN(4) =
+    "No";
+#endif
+
 extern char const gText_NewGameSave_OverwritePrompt[] ALIGN(4) =
     "Overwrite?";

@@ -37,7 +37,13 @@ CookingSceneCore::CookingSceneCore(GameStateSaveImage * input, u8 show)
       hand_cursor(&hand_cursor_archive, 0), selection_marks(&selection_highlight_archive, 1),
       seasoning_marks(&seasoning_mark_archive, 0),
       page_arrow_tiles(2), page_arrow_palette(false), hand_cursor_tiles(2), hand_cursor_palette(),
-      label_tiles(6), label_palette(false), page_glyph_tiles(4), selection_highlight_tiles(4),
+#ifdef UNIFY_REGIONS
+      // Five seasoning rows of ten columns need 100 tiles in one allocation.
+      label_tiles(7),
+#else
+      label_tiles(6),
+#endif
+      label_palette(false), page_glyph_tiles(4), selection_highlight_tiles(4),
       selection_highlight_palette(false), seasoning_mark_tiles(7)
 {
     show_recipes = show;
@@ -1730,9 +1736,9 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 break;
             case 1:
                 SetUiWindowPromptChoices(&core->ui, gText_Cooking_NotEnoughIngredients,
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
                     gText_Cooking_ImproviseRecipe,
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                     gText_Cooking_ImproviseRecipe_2,
 #endif
                     gText_Cooking_MakeAnotherRecipe, nullptr, nullptr, nullptr);
@@ -1789,7 +1795,7 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
                 break;
             case 9:
                 SetUiWindowChoices(&core->ui, gText_Cooking_Recipe_Rewrite,
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     gText_Cooking_Recipe_LeaveAsIs_2,
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                     gText_Cooking_Recipe_LeaveAsIs,
@@ -1886,6 +1892,9 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
         void * destination = OBJ_VRAM_TILES[core->hand_cursor_tiles.GetTileIndex()];
         CopyHardwareDma3(source, destination, group.tiles.GetByteCount());
     }
+#ifdef UNIFY_REGIONS
+    DrawUiSpriteText(core->label_tiles.GetTileIndex(), 22, gText_Cooking_Recipe_ListTitle);
+#else
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()], 1792);
     UiSpriteGlyphBuffer glyph;
 #if defined(REGION_JP)
@@ -1914,6 +1923,7 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
         }
     }
 #endif
+#endif
     OBJ_PLTT_BANKS[core->label_palette.GetIndex()][0] = RGB(0, 31, 0);
     OBJ_PLTT_BANKS[core->label_palette.GetIndex()][1] = 0;
     OBJ_PLTT_BANKS[core->label_palette.GetIndex()][2] = RGB(24, 16, 16);
@@ -1929,32 +1939,18 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
     title.object_mode = ST_OAM_OBJ_NORMAL;
     title.mosaic = 1;
     title.color_mode = 0;
-#if defined(REGION_JP)
-    title.shape = ST_OAM_SQUARE;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    title.shape = ST_OAM_V_RECTANGLE;
-#endif
+    title.shape = MENU_TEXT_SHAPE;
     title.affine_index_low = 0;
     title.horizontal_flip = 0;
     title.vertical_flip = 0;
-#if defined(REGION_JP)
-    title.size = ST_OAM_SIZE_1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    title.size = ST_OAM_SIZE_0;
-#endif
+    title.size = MENU_TEXT_SIZE;
     title.palette_bank = static_cast<u16>(core->label_palette.GetIndex());
     title.affine_coefficient = 0;
     title.priority = 1;
     title.y = 4;
-#if defined(REGION_JP)
-    for (i32 i = 0; i < 11; ++i) {
-        title.x = i * 16 + 8;
-        title.tile_index = core->label_tiles.GetTileIndex() + i * 4;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    for (i32 i = 0; i < 22; ++i) {
-        title.x = i * 8 + 8;
-        title.tile_index = core->label_tiles.GetTileIndex() + i * 2;
-#endif
+    for (i32 i = 0; i < 22 / MENU_TEXT_TILE_WIDTH; ++i) {
+        title.x = i * (MENU_TEXT_TILE_WIDTH * 8) + 8;
+        title.tile_index = core->label_tiles.GetTileIndex() + i * (MENU_TEXT_TILE_WIDTH * 2);
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
     }
     page.affine_mode = 0;
@@ -2097,6 +2093,11 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
             OBJ_VRAM_TILES[core->hand_cursor_tiles.GetTileIndex()],
             group.tiles.GetByteCount());
     }
+#ifdef UNIFY_REGIONS
+    for (u32 row = 0; row < 5; ++row)
+        DrawUiSpriteText(core->label_tiles.GetTileIndex() + row * 20, 10,
+            gText_Cooking_Recipe_SelectionNames[row + 8]);
+#else
     i32 row;
     FillHardwareDma3(0,
         OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()], 1792);
@@ -2122,6 +2123,7 @@ extern "C" void InitializeCookingUtensilSelection(CookingSceneCore * core, Cooki
                 glyph.TileBytes());
         }
     }
+#endif
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][0]) = RGB(0, 31, 0);
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][1]) = 0;
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][2]) = RGB(24, 16, 16);
@@ -2136,30 +2138,23 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
         attributes.object_mode = ST_OAM_OBJ_NORMAL;
         attributes.mosaic = 1;
         attributes.color_mode = 0;
-#if defined(REGION_JP)
-        attributes.shape = ST_OAM_SQUARE;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        attributes.shape = ST_OAM_V_RECTANGLE;
-#endif
+        attributes.shape = MENU_TEXT_SHAPE;
         attributes.affine_index_low = 0;
         attributes.horizontal_flip = 0;
         attributes.vertical_flip = 0;
-#if defined(REGION_JP)
-        attributes.size = ST_OAM_SIZE_1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        attributes.size = ST_OAM_SIZE_0;
-#endif
+        attributes.size = MENU_TEXT_SIZE;
         attributes.palette_bank = core->label_palette.GetIndex();
         attributes.affine_coefficient = 0;
         attributes.priority = 1;
         typedef UiTextTileBuffer<10> SeasoningNameRow;
-        enum { GlyphsPerRow = SeasoningNameRow::TileCount / UiSpriteGlyphBuffer::TileCount };
+        typedef UiTextTileBuffer<MENU_TEXT_TILE_WIDTH> SeasoningSprite;
+        enum { GlyphsPerRow = SeasoningNameRow::TileCount / SeasoningSprite::TileCount };
         for (i32 row = 0; row < 5; ++row) {
             for (i32 column = 0; column < GlyphsPerRow; ++column) {
-                attributes.x = 152 + column * (UiSpriteGlyphBuffer::TileWidth * 8);
+                attributes.x = 152 + column * (SeasoningSprite::TileWidth * 8);
                 attributes.y = 16 + row * 16;
                 attributes.tile_index = core->label_tiles.GetTileIndex() +
-                    (row * SeasoningNameRow::TileCount + column * UiSpriteGlyphBuffer::TileCount);
+                    (row * SeasoningNameRow::TileCount + column * SeasoningSprite::TileCount);
                 GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
             }
         }
@@ -2291,6 +2286,11 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
             OBJ_VRAM_TILES[core->hand_cursor_tiles.GetTileIndex()],
             group.tiles.GetByteCount());
     }
+#ifdef UNIFY_REGIONS
+    u32 first_tile = core->label_tiles.GetTileIndex();
+    DrawUiSpriteText(first_tile, 6, gText_Cooking_Recipe_StorageItems);
+    DrawUiSpriteText(first_tile + 12, 12, gText_Cooking_Recipe_StorageFridge);
+#else
     FillHardwareDma3(0,
         OBJ_VRAM_TILES[core->label_tiles.GetTileIndex()], 1792);
     UiSpriteGlyphBuffer glyph;
@@ -2321,6 +2321,7 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
                 glyph.TileBytes());
         }
     }
+#endif
 #endif
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][0]) = RGB(0, 31, 0);
     static_cast<volatile u16 &>(OBJ_PLTT_BANKS[core->label_palette.GetIndex()][1]) = 0;
@@ -2355,6 +2356,9 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     RenderCookingCursor(core);
     u8 first = core->page_glyphs[0];
+#ifdef UNIFY_REGIONS
+    u32 heading_offset = first ? 12 : 0;
+#else
     i32 heading_offset = 0;
 #if defined(REGION_JP)
     if (first != 0)
@@ -2366,29 +2370,29 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     if (first == 0)
         heading_offset = 22;
 #endif
+#endif
     HardwareSpriteOamRecord title;
     title.affine_mode = 0;
     title.object_mode = ST_OAM_OBJ_NORMAL;
     title.mosaic = 1;
     title.color_mode = 0;
-#if defined(REGION_JP)
-    title.shape = ST_OAM_SQUARE;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    title.shape = ST_OAM_V_RECTANGLE;
-#endif
+    title.shape = MENU_TEXT_SHAPE;
     title.affine_index_low = 0;
     title.horizontal_flip = 0;
     title.vertical_flip = 0;
-#if defined(REGION_JP)
-    title.size = ST_OAM_SIZE_1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    title.size = ST_OAM_SIZE_0;
-#endif
+    title.size = MENU_TEXT_SIZE;
     title.palette_bank = static_cast<u16>(core->label_palette.GetIndex());
     title.affine_coefficient = 0;
     title.priority = 1;
     title.y = 0;
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    u32 count = first ? 6 : 3;
+    for (u32 i = 0; i < count; ++i) {
+        title.x = (first ? 136 : 184) + i * 16;
+        title.tile_index = core->label_tiles.GetTileIndex() + heading_offset + i * 4;
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
+    }
+#elif defined(REGION_JP)
     for (i32 i = 0; i < 3; ++i) {
         title.x = i * 16 + 184;
         title.tile_index = core->label_tiles.GetTileIndex() + i * 4 + heading_offset;

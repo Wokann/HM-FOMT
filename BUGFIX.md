@@ -28,12 +28,12 @@
 | --- | --- | ---: |
 | [流程控制、读取边界与联机](#category-control) | 循环终止、表读取边界、频道输入、协议和窗口状态。 | 8 |
 | [养成、经济与事件条件](#category-mechanics) | 实际恢复、价格、好感度、种植、矿层掉落及事件条件。 | 11 |
-| [菜单选项、记录与显示](#category-interface) | 选项对应、图标、计数标签、帮助与操作提示。 | 19 |
+| [菜单选项、记录与显示](#category-interface) | 选项对应、图标、计数标签、帮助与操作提示。 | 34 |
 | [道具身份、名称与说明](#category-items) | 道具指针复用、物品名称、用途、配料与说明文字。 | 24 |
 | [剧情对话、人物与称呼](#category-dialogue) | 对话调用、人物身份、时间和剧情含义。 | 51 |
-| [指南结构、正文与玩法说明](#category-guides) | 标题、解锁边界、缺失介绍及指南规则。 | 34 |
+| [指南结构、正文与玩法说明](#category-guides) | 标题、解锁边界、缺失介绍及指南规则。 | 35 |
 | [电视节目内容](#category-television) | 节目错序、成绩、机制提示和故事文字。 | 27 |
-| **合计** | | **173** |
+| **合计** | | **190** |
 
 <a id="category-control"></a>
 ## 流程控制、读取边界与联机
@@ -109,11 +109,11 @@ RIFF 的 `length` 是从脚本开头起算的结束位置；原循环仍在 `off
 
 **修复方式：**
 
-JP 仅在 BUGFIX 下删除联机玩家介绍标题的尾部全角空格；接收名称占满 14 字节时，标题含结束符为 25 字节。海外保留原来的双字节复制、名称展开及 14 次循环上限，仅在普通内容第二字节为 `00` 时复制首字节后结束，为 `<` 时只复制首字节并前进一字节，让下一轮识别完整标记。`00`／`3C` 均不是合法 Shift-JIS 尾字节。DE 高仓介绍前两行按原用词重新分为三行，为正常展开的姓名留出空间。
+JP 仅在 BUGFIX 下删除联机玩家介绍标题的尾部全角空格；接收名称占满 14 字节时，标题含结束符为 25 字节。海外保留原来的双字节复制、名称展开及 14 次循环上限，仅在普通内容第二字节为 `00` 时复制首字节后结束，为 `<` 时只复制首字节并前进一字节，让下一轮识别完整标记。`00`／`3C` 均不是合法 Shift-JIS 尾字节。DE 高仓介绍前两行按原用词重新分为三行。后文“他曾是联机玩家父亲的朋友”还有一次姓名替换，原行含姓名以外的 19 格，姓名达到 10 个字符时就超过 28 格显示宽度，最长会截去 3 格。把姓名及其所有格后缀一起移到下一行，最长为 24 格。
 
 现有名称标记包括 `<p>`、`<f>`、`<cp>`、`<cf>`、`<cs>`。例 `Dear <p> and` 中 `<` 落在普通两字节步进的第二字节时会被跳过。保持原14次循环，不添加通用截断或自动换行；JP尾空格与DE高仓介绍按现有名称长度调整。
 
-**相关文件：** [实现与调用者](src/scene_reference_page.cc) · [名称字段](include/game_state_types.hh)
+**相关文件：** [实现与调用者](src/scene_reference_page.cc) · [名称字段](include/game_state_types.hh) · [德版高仓介绍](text/de/reference_guide/ngc_awl_profiles_takakura.h)
 
 <a id="tv-444"></a>
 ### 海外 4:44 电视反复重入
@@ -472,6 +472,21 @@ JP 同时采用海外版的入冬重置和冬季停长逻辑。
 | [赛马购票帮助指向不存在的 OK 选项](#horse-race-ticket-confirm-help) | US、EU、DE | 已接入 |
 | [鸡祭出界警告多出否定词](#chicken-festival-ring-warning) | US、EU | 已接入 |
 | [德版酒庄帮工选项把拒绝拆成两项](#de-winery-work-options) | DE | 已接入 |
+| [买牛菜单多出句号](#de-shop-buy-cow) | DE | 已接入 |
+| [蓝色狗屋的千位分隔符不一致](#de-blue-doghouse-cost) | DE | 已接入 |
+| [收购报价中单词与金额相连](#animal-sale-price-spacing) | US、EU、DE | 已接入 |
+| [出售牛羊后误称从牧师的畜舍带走](#livestock-sale-barn) | US、EU、DE | 已接入 |
+| [养鸡场部分送货时告别语漏字](#poultry-shop-come-again) | US、EU | 已接入 |
+| [杂货店食品全送和部分送货的提示混用](#supermarket-delivery-split) | US、EU、DE | 已接入 |
+| [动物悼词拼接错位和死因遗漏](#animal-memorial-text) | US、EU、DE | 已接入 |
+| [料理选材画面的冰箱拼写错误](#kitchen-fridge-heading) | US、EU | 已接入 |
+| [数量为 1 时仍显示复数单位](#singular-count-units) | US、EU、DE | 已接入 |
+| [德版浇水小游戏的目标分数语序错误](#de-watering-score) | DE | 已接入 |
+| [酒庄未区分部分送货和全部送货](#winery-delivery-split) | US、EU、DE | 已接入 |
+| [动物出售列表的年龄数字与单词连写](#shop-animal-age-spacing) | US、EU、DE | 已接入 |
+| [出售鸡时把不高兴显示成不健康](#poultry-unhappy-status) | US、EU、DE | 已接入 |
+| [工具名称的结束引号前多出空格](#tool-description-closing-quote) | US、EU、DE | 已接入 |
+| [锻造报价的连接词后误用大写](#work-order-capitalization) | US、EU | 已接入 |
 
 <a id="de-goddess-farewell-page"></a>
 ### 德版女神三处告别遗漏末尾分页
@@ -860,6 +875,291 @@ JP 和 DE 都提醒玩家助威时小心别把自家的鸡赶出擂台。英文�
 仅在BUGFIX开启时把DE两个选项改为 `Gerne.`／`Sorry, ich kann nicht.`（乐意帮忙／抱歉，我不能帮忙）；不调整选项引用顺序、帮工流程、报酬或克里夫的在场条件。
 
 **相关文件：** [共享脚本](data/scripts/EventScript_0717_NPCEvent_Cliff_PermanentWineryJob.script.c)
+
+<a id="de-shop-buy-cow"></a>
+### 买牛菜单多出句号
+
+**受影响版本：** DE。
+
+**原版内容与差异：**
+
+买牛条目的两个文本指针分别显示“买牛。”和“买牛”。德版买羊、卖牛、卖羊均无句号，JP、US、EU 的两处买牛显示也都引用同一条。
+
+**判断依据：**
+
+两处指针属于同一个售价 5,000 G 的菜单项，句号不表示不同操作。
+
+**修复方式：**
+
+仅原版 DE 保留带句号的第二个符号。修复后两处都指向不带句号的 BuyCow。
+
+**相关文件：** [src/scene_yodel_ranch_shop.cc](src/scene_yodel_ranch_shop.cc) · [text/de/scene_yodel_ranch_shop_1.cc](text/de/scene_yodel_ranch_shop_1.cc)
+
+<a id="de-blue-doghouse-cost"></a>
+### 蓝色狗屋的千位分隔符不一致
+
+**受影响版本：** DE。
+
+**原版内容与差异：**
+
+蓝色狗屋标为 20,000 G，红色和奇特狗屋为 20.000 G。JP、US、EU 的三种款式各共用同一价格说明。
+
+**判断依据：**
+
+三条施工记录均需 20,000 G 和 500 根木材。德版同店其他价格用点号分隔千位。
+
+**修复方式：**
+
+蓝色狗屋也引用其余两款的价格说明。扣款和木材消耗保持不变。
+
+**相关文件：** [src/scene_carpenter_shop.cc](src/scene_carpenter_shop.cc) · [text/de/scene_carpenter_shop_1.cc](text/de/scene_carpenter_shop_1.cc)
+
+<a id="animal-sale-price-spacing"></a>
+### 收购报价中单词与金额相连
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+养鸡场的英德文报价都把最后一个单词和数字连在一起，牛羊店仅 DE 如此。JP 先显示数字再接报价后缀，牛羊店英文前缀已留空格。
+
+**判断依据：**
+
+两家店都以宽度 0 格式化价格，数字前没有自动填充的空格。
+
+**修复方式：**
+
+只给缺空格的报价前缀补一个末尾空格。
+
+**相关文件：** [src/decimal_text.cc](src/decimal_text.cc) · [src/scene_poultry_farm_shop.cc](src/scene_poultry_farm_shop.cc) · [src/scene_yodel_ranch_shop.cc](src/scene_yodel_ranch_shop.cc) · [text/us/scene_poultry_farm_shop_2.cc](text/us/scene_poultry_farm_shop_2.cc) · [text/de/scene_yodel_ranch_shop_2.cc](text/de/scene_yodel_ranch_shop_2.cc)
+
+<a id="livestock-sale-barn"></a>
+### 出售牛羊后误称从牧师的畜舍带走
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+JP 在玩家牧场名之后说明从该牧场的畜舍带走。英德文都说从牧师的畜舍带走。
+
+**判断依据：**
+
+这段台词紧接出售确认、入账和移除自家动物，传入的是玩家的牧场名。养鸡场同类台词也指向自己的鸡舍。
+
+**修复方式：**
+
+保留牧场名插入点，改为从玩家的畜舍带走，德文仍在牧场名后换行。
+
+**相关文件：** [src/scene_yodel_ranch_shop.cc](src/scene_yodel_ranch_shop.cc) · [text/jp/scene_yodel_ranch_shop_2.cc](text/jp/scene_yodel_ranch_shop_2.cc) · [text/us/scene_yodel_ranch_shop_2.cc](text/us/scene_yodel_ranch_shop_2.cc) · [text/de/scene_yodel_ranch_shop_2.cc](text/de/scene_yodel_ranch_shop_2.cc)
+
+<a id="poultry-shop-come-again"></a>
+### 养鸡场部分送货时告别语漏字
+
+**受影响版本：** US、EU。
+
+**原版内容与差异：**
+
+部分物品需要送货时英文把 Come again（欢迎再来）写成 Come gain。JP 和 DE 仍是正常告别。
+
+**判断依据：**
+
+本店普通成交和购买药品的英文台词均使用 Come again。
+
+**修复方式：**
+
+仅补回漏掉的字母 a，保留控制符。
+
+**相关文件：** [src/scene_poultry_farm_shop.cc](src/scene_poultry_farm_shop.cc) · [text/us/scene_poultry_farm_shop_2.cc](text/us/scene_poultry_farm_shop_2.cc) · [text/eu/scene_poultry_farm_shop_2.cc](text/eu/scene_poultry_farm_shop_2.cc)
+
+<a id="supermarket-delivery-split"></a>
+### 杂货店食品全送和部分送货的提示混用
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+JP 区分全部送货与只送余下物品。海外版食品全部送货时借用装备部分送货提示，部分送货时反而说背包已满。德版装备全送提示还在等待按键后多出句号。
+
+**判断依据：**
+
+物品进手或进背包后，all_delivered 变为假。只有未装下的数量送到冰箱。装备另有自己的全部送货提示。
+
+**修复方式：**
+
+食品全送使用背包已满的提示，部分送货说明无法全部装下，英德文沿用与装备共用的部分送货提示。删去 DE 等待按键后的句号。
+
+**相关文件：** [src/scene_supermarket.cc](src/scene_supermarket.cc) · [text/jp/scene_supermarket_2.cc](text/jp/scene_supermarket_2.cc) · [text/us/scene_supermarket_1.cc](text/us/scene_supermarket_1.cc) · [text/de/scene_supermarket_1.cc](text/de/scene_supermarket_1.cc)
+
+<a id="animal-memorial-text"></a>
+### 动物悼词拼接错位和死因遗漏
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+JP 按病死、寿终分别说明死因。US 和 EU 两者均只说动物去世。DE 病死时把疾病一词放在牧场名前，寿终时缺少完整的死因句。
+
+**判断依据：**
+
+两种汇总分别筛选因疏于照顾死亡和自然死亡的动物。牧场名是动态插入字段，后面才是死因与名单。
+
+**修复方式：**
+
+将固定开场和牧场名之前的片段合并，牧场名之后按实际分支说明死因。保留各版原有的名单、停顿及祈祷词。
+
+**相关文件：** [src/game_scene.cc](src/game_scene.cc) · [text/jp/game_scene.cc](text/jp/game_scene.cc) · [text/us/game_scene.cc](text/us/game_scene.cc) · [text/de/game_scene.cc](text/de/game_scene.cc)
+
+<a id="kitchen-fridge-heading"></a>
+### 料理选材画面的冰箱拼写错误
+
+**受影响版本：** US、EU。
+
+**原版内容与差异：**
+
+日文和德文均显示冰箱。英文选材标题拼作 Frige，冰箱本身的标题为 Fridge。
+
+**判断依据：**
+
+英版标题前 12 字符给冰箱，后 4 字符给随身物品。直接插入字母会把物品标题推后一格。
+
+**修复方式：**
+
+补入 d 并减去一个填充空格，保持 Item 起点和原始总长度。
+
+**相关文件：** [src/scene_cooking.cc](src/scene_cooking.cc) · [text/us/scene_refrigerator.cc](text/us/scene_refrigerator.cc) · [text/us/scene_cooking_2.cc](text/us/scene_cooking_2.cc) · [text/eu/scene_cooking_2.cc](text/eu/scene_cooking_2.cc)
+
+<a id="singular-count-units"></a>
+### 数量为 1 时仍显示复数单位
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+篮子只装一件物品、出售列表中的动物刚满一岁、锻造只需一天时，英德版仍显示复数。例如英文写成 1 items、1 years old、1 days，德文写成 1 Dinge、1 Jahre alt、1 Tage。JP 的量词不区分单复数。
+
+**判断依据：**
+
+篮子按实际装入件数显示，动物年龄按日龄除以 120 取整，锻造报价使用本次工期。三处都能显示 1。年龄前后的空格和单位的单复数是两个独立问题。
+
+**修复方式：**
+
+仅当显示数值为 1 时选用单数。英文分别使用 item、year old、day，德文使用 Ding、Jahr alt、Tag。保留各版原有语序和报价确认句。
+
+**相关文件：** [篮子](src/game_menu.cc) · [鸡](src/scene_poultry_farm_shop.cc) · [牛羊](src/scene_yodel_ranch_shop.cc) · [锻造](src/scene_blacksmith_upgrade.cc)
+
+<a id="de-watering-score"></a>
+### 德版浇水小游戏的目标分数语序错误
+
+**受影响版本：** DE。
+
+**原版内容与差异：**
+
+德文将分数放在“Nach Punkten!”前，拼成类似“10 Nach Punkten!”的残句。其他两项精灵小游戏已有完整的目标分数句式。
+
+**判断依据：**
+
+浇水小游戏在开始前显示目标分数，数字应置于结束条件和分数单位之间。原先写入前缀的固定长度容不下完整德文。
+
+**修复方式：**
+
+沿用同版其他小游戏的句式，按前缀、目标分数、后缀拼接，如“Beendet mit 10 Punkten.”（达到 10 分结束）。
+
+**相关文件：** [浇水小游戏](src/scene_watering_minigame.cc) · [德文提示](text/de/scene_watering_minigame_2.cc)
+
+<a id="winery-delivery-split"></a>
+### 酒庄未区分部分送货和全部送货
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+JP 在玩家拿到部分商品时只说送去剩下的，全部送货时另有一句。US、EU 两种情况共用一句，DE 虽有两条，但内容只差一个空格。
+
+**判断依据：**
+
+店员先将商品交给玩家，再把未拿走的部分放入冰箱。仍有余量时，已经拿到商品和一件也没拿到是两种结果。
+
+**修复方式：**
+
+按是否已拿到商品选择台词。部分送货明确说明只配送余下的商品，全部送货沿用原句。商品数量和入库流程不变。
+
+**相关文件：** [交付判断](src/scene_winery_shop.cc) · [日文](text/jp/scene_winery_shop.cc) · [美版](text/us/scene_winery_shop.cc) · [欧版](text/eu/scene_winery_shop.cc) · [德文](text/de/scene_winery_shop.cc)
+
+<a id="shop-animal-age-spacing"></a>
+### 动物出售列表的年龄数字与单词连写
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+养鸡场、牛羊店把年龄数字直接接到 years old（岁）或 Jahre alt（岁）上。羊的额外空格出现在换行之前。日文的数字与才可直接相接。
+
+**判断依据：**
+
+年龄按日龄除以 120 计算，宽度为 0 的数字转换不会添加尾空格。羊的年龄和生病状态变体与牛仅有空白差别。
+
+**修复方式：**
+
+在年龄单位前补一个半角空格，牛羊共用年龄和生病标签。德版鸡生病状态末尾也补足数字前的间隔。
+
+**相关文件：** [src/scene_poultry_farm_shop.cc](src/scene_poultry_farm_shop.cc) · [src/scene_yodel_ranch_shop.cc](src/scene_yodel_ranch_shop.cc) · [text/us/scene_yodel_ranch_shop_2.cc](text/us/scene_yodel_ranch_shop_2.cc) · [text/de/scene_poultry_farm_shop_2.cc](text/de/scene_poultry_farm_shop_2.cc)
+
+<a id="poultry-unhappy-status"></a>
+### 出售鸡时把不高兴显示成不健康
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+JP 分开显示生病和不高兴。英德版不高兴时显示 Unhealthy 或 Ungesund（不健康），同一状态在牛羊店显示为不高兴。
+
+**判断依据：**
+
+界面先检查 IsSick，再检查 IsUnhappy。第二个分支显示的是情绪。
+
+**修复方式：**
+
+不高兴时沿用本版牛羊店的 Unhappy 或 Unglücklich（不高兴），保留生病的独立标签。
+
+**相关文件：** [src/scene_poultry_farm_shop.cc](src/scene_poultry_farm_shop.cc) · [src/scene_yodel_ranch_shop.cc](src/scene_yodel_ranch_shop.cc) · [text/us/scene_poultry_farm_shop_2.cc](text/us/scene_poultry_farm_shop_2.cc) · [text/de/scene_poultry_farm_shop_2.cc](text/de/scene_poultry_farm_shop_2.cc)
+
+<a id="tool-description-closing-quote"></a>
+### 工具名称的结束引号前多出空格
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+JP 开闭引号分开。海外版复用带前导空格的开引号，导致名称和结束引号之间多出一个空格。
+
+**判断依据：**
+
+菜单在工具说明的第一个换行处追加结束引号。开头用于缩进的空格在这里会进入引文。
+
+**修复方式：**
+
+两个工具说明分支都改用无前导空格的结束引号，原有开头缩进不变。
+
+**相关文件：** [src/game_menu.cc](src/game_menu.cc) · [text/jp/game_menu_1.cc](text/jp/game_menu_1.cc) · [text/us/game_menu_1.cc](text/us/game_menu_1.cc) · [text/de/game_menu_1.cc](text/de/game_menu_1.cc)
+
+<a id="work-order-capitalization"></a>
+### 锻造报价的连接词后误用大写
+
+**受影响版本：** US、EU。
+
+**原版内容与差异：**
+
+US、EU 把价格和所需天数连接成同一句，换行后写成 and It will take（并且需要）。JP、DE 没有此大小写错误。
+
+**判断依据：**
+
+价格末尾为逗号，and 后的 it 仍在句中。
+
+**修复方式：**
+
+只把 It 改为 it。保留价格、天数和确认问句的顺序。
+
+**相关文件：** [src/scene_blacksmith_upgrade.cc](src/scene_blacksmith_upgrade.cc) · [text/us/scene_blacksmith_upgrade.cc](text/us/scene_blacksmith_upgrade.cc) · [text/eu/scene_blacksmith_upgrade.cc](text/eu/scene_blacksmith_upgrade.cc)
 
 <a id="category-items"></a>
 ## 道具身份、名称与说明
@@ -2555,6 +2855,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 | 问题 | 受影响版本 | 开关支持 |
 | --- | --- | --- |
 | [文章中间的空指针截断正文](#guide-early-terminator) | US、EU、DE | 已接入 |
+| [德版铁匠铺指南行末句点被截断](#de-blacksmith-guide-wrap) | DE | 已接入 |
 | [出荷价格指南：按道具名称列出三个品质的鸡蛋并修正海外胡萝卜价格](#audit-b01) | JP、US、EU、DE | 已接入 |
 | [海外三版：图书馆休馆日变更方向写反](#audit-b02) | US、EU、DE | 已接入 |
 | [海外三版：牛羊牧场指南说可以卖鸡](#audit-b03) | US、EU、DE | 已接入 |
@@ -2611,6 +2912,25 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 `BUGFIX` 仅移除这四处中间的空指针，沿用原有行文、空行和篇末终止符。各版共用目录和文章名，正文按各自语言分行。
 
 **相关文件：** [目录](src/reference_guide.cc) · [阅读逻辑](src/scene_reference_page.cc) · [US 道具操作](text/us/reference_guide/tool_and_item_controls.h) · [EU 道具操作](text/eu/reference_guide/tool_and_item_controls.h) · [DE 使用工具](text/de/reference_guide/using_tools.h) · [DE 新生儿贺信](text/de/reference_guide/newborn_congratulations_cliff_and_ann.h)
+
+<a id="de-blacksmith-guide-wrap"></a>
+### 德版铁匠铺指南行末句点被截断
+
+**受影响版本：** DE。
+
+**原版内容与差异：**
+
+铁匠铺指南说明升级所需矿石时，含行首缩进在内一行占 29 格，末尾句点不显示。
+
+**判断依据：**
+
+每行最多显示 28 格。这一行没有待展开的名称，按原排版就会超宽。
+
+**修复方式：**
+
+把“Erz,”（矿石及其后的逗号）移至上一行，保留原句、两行的缩进及行数。
+
+**相关文件：** [德版铁匠铺指南](text/de/reference_guide/saibara_blacksmith.h) · [指南显示](src/scene_reference_page.cc)
 
 <a id="audit-b01"></a>
 ### 出荷价格指南：按道具名称列出三个品质的鸡蛋并修正海外胡萝卜价格

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
@@ -241,12 +242,14 @@ void PoultryFarmShopSceneCore::UpdateDescription(u32 selection)
         i32 value = chicken->GetAge() / 120;
         if (value < 10)
             description += gText_PoultryShop_StatusSpacer;
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(value, number, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(value, number, 0);
+        FormatMenuDecimal(value, number, 0);
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+        char const * const age_unit = (value == 1
+            ? gText_PoultryShop_AgeSingular : gText_PoultryShop_Age);
+#else
+        char const * const age_unit = gText_PoultryShop_Age;
 #endif
-        (description += number) += gText_PoultryShop_Age;
+        (description += number) += age_unit;
         GameDate birthday = save->clock.calendar.date - chicken->GetAge();
         switch (birthday.GetSeason()) {
         case SEASON_SPRING: description += gText_PoultryShop_Spring; break;
@@ -257,21 +260,13 @@ void PoultryFarmShopSceneCore::UpdateDescription(u32 selection)
         value = birthday.GetDay() + 1;
         if (value < 10)
             description += gText_PoultryShop_StatusSpacer;
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(birthday.GetDay() + 1, number, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(birthday.GetDay() + 1, number, 0);
-#endif
+        FormatMenuDecimal(birthday.GetDay() + 1, number, 0);
         ((description += gText_PoultryShop_StatusSpacer) += number)
             += gText_PoultryShop_DailySellingPrice;
         value = chickens[selected_row].price;
         if (value < 1000)
             description += gText_PoultryShop_StatusSpacer;
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(value, number, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(value, number, 0);
-#endif
+        FormatMenuDecimal(value, number, 0);
         (description += number) += gText_PoultryShop_Currency;
         SetShopDescriptionText(this, description);
         break;
@@ -397,12 +392,8 @@ i32 PoultryFarmShopSceneCore::Run()
                         }
                         available = Coop::MAX_STORED_BUSHELS - save->farm.coop.GetStoredBushelCount();
                         quantity_selector.Configure(product->price, available, 5);
-                        char number[16];
-#if defined(REGION_JP)
-                        FormatFullWidthDecimal(save->farm.coop.GetStoredBushelCount(), number, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        FormatSignedDecimal(save->farm.coop.GetStoredBushelCount(), number, 7);
-#endif
+                        char number[SHOP_QUANTITY_BUFFER_SIZE];
+                        FormatMenuDecimal(save->farm.coop.GetStoredBushelCount(), number, SHOP_QUANTITY_DIGITS);
                         Article article(order.entry.code);
                         purchase_description.Clear();
                         AppendPoultryStock(purchase_description, article.GetName(), number);
@@ -447,12 +438,8 @@ i32 PoultryFarmShopSceneCore::Run()
                             if (same_tool)
                                 held_amount = save->farmer.held_tool.GetAmount();
                         }
-                        char number[12];
-#if defined(REGION_JP)
-                        FormatFullWidthDecimal(rucksack_amount + held_amount + chest_amount, number, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        FormatSignedDecimal(rucksack_amount + held_amount + chest_amount, number, 7);
-#endif
+                        char number[SHOP_QUANTITY_BUFFER_SIZE];
+                        FormatMenuDecimal(rucksack_amount + held_amount + chest_amount, number, SHOP_QUANTITY_DIGITS);
                         Tool tool(order.entry.code);
                         purchase_description.Clear();
                         AppendPoultryStock(purchase_description, tool.GetName(), number);
@@ -555,21 +542,16 @@ i32 PoultryFarmShopSceneCore::Run()
                 if (confirm_ready) {
                     description.Clear();
                     char number[12];
-#if defined(REGION_JP)
-                    FormatFullWidthDecimal(chickens[selected_row].price, number, 0);
+                    FormatMenuDecimal(chickens[selected_row].price, number, 0);
                     FixedStr<127> & prompt = description;
+#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+                    prompt += gText_PoultryShop_PricePromptPrefix;
+#endif
                     prompt += number;
-                    prompt += gText_PoultryShop_PricePrompt;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    FormatSignedDecimal(chickens[selected_row].price, number, 0);
-                    FixedStr<127> & prompt = description;
-                    prompt += gText_PoultryShop_PricePrompt;
-                    prompt += number;
-#if defined(REGION_DE)
-                    prompt += gText_PoultryShop_PricePrompt_2;
+#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+                    prompt += gText_PoultryShop_PricePromptSuffix;
 #elif defined(REGION_US) || defined(REGION_EU)
                     prompt += gText_PoultryShop_Currency;
-#endif
 #endif
                     SetUiWindowPromptChoices(&dialog, description, gText_PoultryShop_Yes, gText_PoultryShop_No, 0, 0, 0);
                     dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_HAPPY);

@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "config.h"
 #include "hardware_blend.hh"
 #include "scroll_menu.hh"
 #include "hardware_dma_queue.hh"
@@ -41,6 +42,9 @@ ScrollMenu::ScrollMenu(u8 select_exit)
 
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < 10; ++index) {
+#ifdef UNIFY_REGIONS
+        glyph.Clear();
+#endif
         glyph.DrawCharacter(0, 0, gScrollMenuDigitGlyphs[index]);
         CopyHardwareDma3(glyph.TileData(),
             BG_VRAM_TILES[0x2400 / TILE_SIZE_4BPP + index * UiSpriteGlyphBuffer::TileCount],
@@ -220,7 +224,10 @@ ScrollMenuPage::ScrollMenuPage(ScrollMenu * owner, GameStateSaveImage const * sa
 {
     title.Clear();
     u32 length = strlen(text);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS)
+    u32 const margin = length < title.TileWidth ? (title.TileWidth - length) / 2 : 0;
+    title.DrawString(margin * 8, 0, text);
+#elif defined(REGION_JP)
     title.DrawString((22 - length) * 4, 0, text);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     if ((length & 1) == 0)

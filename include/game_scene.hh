@@ -1,6 +1,7 @@
 #ifndef GAME_SCENE_HH
 #define GAME_SCENE_HH
 
+#include "config.h"
 #include "scene.hh"
 
 // Memorial pieces are assembled by this scene and its save-image helper.
@@ -8,7 +9,10 @@ extern char const gText_AnimalMemorial_LineBreak[];
 extern char const gText_AnimalMemorial_Continue[];
 extern char const gText_AnimalMemorial_PageBreak[];
 extern char const gText_AnimalMemorial_Header[];
+#if !defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
 extern char const gText_AnimalMemorial_FarmPrefix[];
+#endif
+extern char const gText_AnimalMemorial_FarmSuffix[];
 extern char const gText_AnimalMemorial_PassedAway[];
 extern char const gText_AnimalMemorial_NamesIntro[];
 extern char const gText_AnimalMemorial_PrayerIntro[];
@@ -325,10 +329,7 @@ EXTERN_C_END
 
 #pragma interface "game_scene.hh"
 
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_AnimalMemorial_FarmSuffix[];
-#endif
-#if defined(REGION_DE)
+#if defined(REGION_DE) && !defined(BUGFIX)
 extern char const gText_AnimalMemorial_Header_2[];
 extern char const gText_AnimalMemorial_FarmPrefix_2[];
 #endif

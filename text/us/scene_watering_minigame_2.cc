@@ -54,12 +54,18 @@ char const gText_HarvestSpriteMiniGame_Watering_Start[] =
 
 
 char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[] =
+#ifdef UNIFY_REGIONS
+    "\p"
+    "\r\n"
+    "　 Cleared with ";
+#else
     "\p"
     "\r\n"
     "　";
 
 char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[] =
     " Cleared with ";
+#endif
 
 char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[] =
     " points.{Press}";

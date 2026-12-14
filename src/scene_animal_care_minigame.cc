@@ -18,6 +18,10 @@
 #include "hardware_dma_queue.hh"
 #include "hardware_dma.hh"
 
+#ifdef UNIFY_REGIONS
+#include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
+#endif
+
 extern HarvestSpriteInstructionPortraitOrder const gAnimalCareInstructionPortraitOrder;
 
 HarvestSpriteAnimalCareCore::HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCareSetup const & setup)
@@ -181,15 +185,9 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     *timer_palette = RGB(30, 26, 25);
     FillHardwareDma3(0, &core->timer_sprite, sizeof(core->timer_sprite));
 
-#if defined(REGION_JP)
-    char countdown_text[7];
-    FormatFullWidthDecimal(core->seconds_remaining, countdown_text, 0);
-    const u32 timer_x = 200;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    char countdown_text[4];
-    FormatSignedDecimal(core->seconds_remaining, countdown_text, 0);
-    const u32 timer_x = 208;
-#endif
+    char countdown_text[3 * MENU_DIGIT_WIDTH + 1];
+    FormatMenuDecimal(core->seconds_remaining, countdown_text, 0);
+    const u32 timer_x = 216 - 8 * MENU_DIGIT_WIDTH;
     timer_palette = OBJ_PLTT_BANKS[2];
     *timer_palette++ = RGB(0, 31, 0);
     *timer_palette++ = RGB(3, 24, 0);
@@ -564,13 +562,8 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
         --core->seconds_remaining;
         if (core->seconds_remaining == 9)
             core->music_player_0.SetTempo(384);
-#if defined(REGION_JP)
-        char text[7]; // Three full-width digits and a terminator cover every u8 value.
-        FormatFullWidthDecimal(core->seconds_remaining, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        char text[4];
-        FormatSignedDecimal(core->seconds_remaining, text, 0);
-#endif
+        char text[3 * MENU_DIGIT_WIDTH + 1];
+        FormatMenuDecimal(core->seconds_remaining, text, 0);
         if (core->seconds_remaining <= 9) {
 #if defined(REGION_JP)
             char const zero[] = "０";
@@ -1257,6 +1250,21 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
 
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core)
 {
+#ifdef UNIFY_REGIONS
+    struct ScorePrompt {
+        char digits[3 * MENU_DIGIT_WIDTH + 1];
+        char message[sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix) - 1
+            + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix)];
+        u16 display_flags;
+        i32 score_pending;
+        i32 elapsed_frames;
+    } prompt;
+
+    FormatMenuDecimal(core->target_score, prompt.digits, 0);
+    strcpy(prompt.message, gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix);
+    strcat(prompt.message, prompt.digits);
+    strcat(prompt.message, gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix);
+#else
 #if defined(REGION_JP)
     enum {
         DigitCapacity = 8,
@@ -1291,11 +1299,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         i32 elapsed_frames;
     } prompt;
 
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(core->target_score, prompt.digits, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(core->target_score, prompt.digits, 0);
-#endif
+    FormatMenuDecimal(core->target_score, prompt.digits, 0);
 
     // Form each stack-buffer argument before loading its source symbol.
     char * const prefix_copy_buffer = prompt.prefix_copy;
@@ -1321,6 +1325,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
 #endif
     strcat(message, prompt.digits);
     strcat(message, suffix);
+#endif
 
     // Store the pending flag through r3 before clearing the frame counter.
     register i32 pending_value asm("r3") = 1;
@@ -1610,11 +1615,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 
     // Start each score row at zero before counting up to its final value.
     char score_text[8];
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(0, score_text, 0);
-#else
-    FormatSignedDecimal(0, score_text, 0);
-#endif
+    FormatMenuDecimal(0, score_text, 0);
     for (i = 0; i < NUM_SCORE_ROWS; ++i) {
         core->result_tiles[i].Clear();
         if (i != 1) {
@@ -1810,11 +1811,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                         count_frame = 0;
                         ++displayed_scores[score_row];
                         core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
-#if defined(REGION_JP)
-                        FormatFullWidthDecimal(displayed_scores[score_row], score_text, 0);
-#else
-                        FormatSignedDecimal(displayed_scores[score_row], score_text, 0);
-#endif
+                        FormatMenuDecimal(displayed_scores[score_row], score_text, 0);
                         core->result_tiles[score_row].Clear();
                         if (score_row != 1) {
                             i32 x = 32 - strlen(score_text) * 8;
@@ -1837,11 +1834,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                     if (keys & (A_BUTTON | START_BUTTON)) {
                         for (i = 0; i < NUM_SCORE_ROWS; ++i) {
                             displayed_scores[i] = final_scores[i];
-#if defined(REGION_JP)
-                            FormatFullWidthDecimal(displayed_scores[i], score_text, 0);
-#else
-                            FormatSignedDecimal(displayed_scores[i], score_text, 0);
-#endif
+                            FormatMenuDecimal(displayed_scores[i], score_text, 0);
                             core->result_tiles[i].Clear();
                             if (i != 1) {
                                 i32 x = 32 - strlen(score_text) * 8;
@@ -2185,7 +2178,9 @@ i32 const gAnimalCareTutorialFeedingOrder[5] = {
     4, 0, 2, 1, 3,
 };
 
+#ifndef UNIFY_REGIONS
 #include FOMT_TEXT_INCLUDE(scene_animal_care_minigame_2.cc)
+#endif
 
 // Horizontal positions of the five feeding slots.
 u8 const gAnimalCareFeedSlotXPositions[5] = {

@@ -1,3 +1,4 @@
+#include "decimal_text.hh"
 #include "constants/food.h"
 #include "constants/portraits.h"
 #include "thumb_register_scope.h"
@@ -52,7 +53,6 @@ enum ClinicShopPhase {
 enum {
     HerbShippingRequirement = 50,
     PriceFirstTile = 160,
-    OwnedQuantityDigits = 7,
     QuantitySelectorColumn = 5,
     ClinicFadeStep = 0x889,
     ClinicNoticeComplete = 3,
@@ -181,12 +181,8 @@ void ClinicShopSceneCore::Run()
                             held_count = 1;
                     }
 
-                    char owned_quantity[2 * OwnedQuantityDigits + 1];
-#if defined(REGION_JP)
-                    FormatFullWidthDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                    FormatSignedDecimal(bag_count + held_count + fridge_count, owned_quantity, OwnedQuantityDigits);
-#endif
+                    char owned_quantity[SHOP_QUANTITY_BUFFER_SIZE];
+                    FormatMenuDecimal(bag_count + held_count + fridge_count, owned_quantity, SHOP_QUANTITY_DIGITS);
 
                     // Folded away before emission. The two catalog accesses keep the
                     // offer address in a high register across the stock and price checks.

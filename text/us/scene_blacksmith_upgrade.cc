@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_blacksmith_upgrade.hh"
 
 char const gText_BlacksmithUpgrade_EmptyDescription[] =
@@ -51,16 +52,40 @@ char const gText_BlacksmithUpgrade_WorkOrderPrefix[] =
     "That Tool is ";
 
 char const gText_BlacksmithUpgrade_WorkOrderGoldSuffix[] =
+#ifdef UNIFY_REGIONS
+    "G, \r\n"
+    "and it will take ";
+#else
     "G, \r\n";
 
 char const gText_BlacksmithUpgrade_WorkOrderDaysPrefix[] =
+#ifdef BUGFIX
+    "and it will take ";
+#else
     "and It will take ";
+#endif
+#endif
+
+#ifdef BUGFIX
+char const gText_BlacksmithUpgrade_WorkOrderDaySuffix[] =
+#ifdef UNIFY_REGIONS
+    " day.\r\n"
+    "Is that okay?{Press}";
+#else
+    " day.\r\n";
+#endif
+#endif
 
 char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[] =
+#ifdef UNIFY_REGIONS
+    " days.\r\n"
+    "Is that okay?{Press}";
+#else
     " days.\r\n";
 
-char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2[] =
+char const gText_BlacksmithUpgrade_WorkOrderConfirmation[] =
     "Is that okay?{Press}";
+#endif
 
 char const gText_BlacksmithUpgrade_InsufficientGoldPageBreak[] =
     "\p";

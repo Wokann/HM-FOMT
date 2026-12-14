@@ -1,6 +1,7 @@
 #ifndef SCENE_POULTRY_FARM_SHOP_HH
 #define SCENE_POULTRY_FARM_SHOP_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 #include "shop_common.hh"
@@ -78,6 +79,9 @@ extern char const gText_PoultryShop_StatusUnhappy[];
 extern char const gText_PoultryShop_StatusHealthy[];
 extern char const gText_PoultryShop_StatusSpacer[];
 extern char const gText_PoultryShop_Age[];
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+extern char const gText_PoultryShop_AgeSingular[];
+#endif
 extern char const gText_PoultryShop_Spring[];
 extern char const gText_PoultryShop_Summer[];
 extern char const gText_PoultryShop_Autumn[];
@@ -104,9 +108,11 @@ extern char const gText_PoultryShop_ChickenPurchaseComplete[];
 extern char const gText_PoultryShop_PurchaseMorePrompt[];
 extern char const gText_PoultryShop_ChickenSold[];
 
-extern char const gText_PoultryShop_PricePrompt[];
-#if defined(REGION_DE)
-extern char const gText_PoultryShop_PricePrompt_2[];
+#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+extern char const gText_PoultryShop_PricePromptPrefix[];
+#endif
+#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+extern char const gText_PoultryShop_PricePromptSuffix[];
 #endif
 
 #endif // SCENE_POULTRY_FARM_SHOP_HH

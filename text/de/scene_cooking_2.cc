@@ -92,6 +92,11 @@ char const gText_Cooking_Recipe_MakeThis[] =
 char const gText_Cooking_Recipe_LeaveAsIs[] =
     "Rezept lassen wie gehabt.";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_LeaveAsIs_2[] =
+    "Rezept lassen wie gehabt.";
+#endif
+
 char const gText_Cooking_Recipe_ViewCurrent[] =
     "Aktuelles Rezept ansehen.";
 
@@ -120,8 +125,16 @@ char const gText_Cooking_Recipe_UseIngredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_StorageItems[] =
+    "Dinge";
+
+char const gText_Cooking_Recipe_StorageFridge[] =
+    "Kühlschrank";
+#else
 char const gText_Cooking_Recipe_StorageHeader[] =
     "KühlschrankDinge";
+#endif
 
 char const gText_Cooking_Recipe_SelectionNames[13][11] = {
     "          ",

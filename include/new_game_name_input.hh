@@ -124,18 +124,11 @@ EXTERN_C_END
 extern NewGameNameEntryCharacterTable const gNewGameNameEntryCharacterRows;
 extern char const gText_NewGameNameEntry_Placeholder[] ALIGN(4);
 extern char const gText_NewGameNameEntry_NameLabel[];
-extern char const gText_NewGameNameEntry_ModeKatakana[];
-extern char const gText_NewGameNameEntry_ModeSymbols[];
-extern char const gText_NewGameNameEntry_ModeHiragana[];
+extern char const gText_NewGameNameEntry_Page1Buttons[];
+extern char const gText_NewGameNameEntry_Page2Buttons[];
+extern char const gText_NewGameNameEntry_Page3Buttons[];
 extern char const gText_NewGameNameEntry_Confirm[];
 extern char const gText_NewGameNameEntry_Yes[];
 extern char const gText_NewGameNameEntry_No[];
-
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_NewGameNameEntry_EndLatin[];
-#endif
-#if defined(REGION_US) || defined(REGION_EU)
-extern char const gText_NewGameNameEntry_EndFullWidth[];
-#endif
 
 #endif // NEW_GAME_NAME_INPUT_HH

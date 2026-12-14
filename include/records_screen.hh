@@ -1,6 +1,7 @@
 #ifndef RECORDS_SCREEN_HH
 #define RECORDS_SCREEN_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "utility/container_algorithms.hh"
 
@@ -192,7 +193,10 @@ struct OtherRecordsPage : RecordsScreenPage {
 #endif
     UiTextTileBuffer<2> day_unit;
     UiTextTileBuffer<26> mine_depth_heading;
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    UiTextTileBuffer<4> below_ground_label;
+    UiTextTileBuffer<20> floor_unit;
+#elif defined(REGION_JP)
     UiTextTileBuffer<4> below_ground_label;
     UiTextTileBuffer<2> floor_unit;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -238,9 +242,14 @@ extern char const gText_Records_Name[];
 extern char const gText_Records_MaximumSize[];
 extern char const gText_Records_Results[];
 extern char const gText_Records_FishUnit[];
+#ifdef UNIFY_REGIONS
+extern char const gText_Records_MoleCountSuffix[];
+#endif
 extern char const gText_Records_MeterUnit[];
 extern char const gText_Records_CentimeterUnit[];
+#ifndef UNIFY_REGIONS
 extern char const gText_Records_Separator[];
+#endif
 extern char const gText_Records_Other[];
 extern char const gText_Records_MiniGameRecords[];
 extern char const gText_Records_Harvest[];
@@ -262,12 +271,8 @@ extern char const gText_Records_MonthsUnit[];
 extern char const gText_Records_DaysUnit[];
 extern char const gText_Records_MineDepth[];
 extern char const gText_Records_BelowGround[];
+extern char const gText_Records_FloorUnit[];
 extern char const gText_Records_MolesWhacked[];
 
-#if defined(REGION_JP)
-extern char const gText_Records_FloorUnit[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_Records_MineDepthPadding[];
-#endif
 
 #endif // RECORDS_SCREEN_HH

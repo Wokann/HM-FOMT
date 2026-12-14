@@ -1,6 +1,7 @@
 #ifndef SCENE_HARVESTING_MINIGAME_HH
 #define SCENE_HARVESTING_MINIGAME_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "scene.hh"
 #include "ui_state.hh"
@@ -149,7 +150,7 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_Start[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScorePrefix[];
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)) && !defined(UNIFY_REGIONS)
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix[];

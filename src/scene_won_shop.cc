@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/portraits.h"
@@ -225,7 +226,7 @@ void WonShopSceneCore::Run()
                     u32 hand_article_available = 0;
                     u32 shelf_available = 0;
                     u32 hand_amount = 0;
-                    char owned[16];
+                    char owned[SHOP_QUANTITY_BUFFER_SIZE];
                     Rucksack * const bag = &save->farmer.rucksack;
                     bool const article_selected = (index <= 2);
                     if (!article_selected) {
@@ -250,11 +251,7 @@ void WonShopSceneCore::Run()
                         if (!save->farmer.held_tool.IsEmpty()
                             && save->farmer.held_tool.GetTool().GetId() == static_cast<i32>(entry.item_id))
                             hand_amount = save->farmer.held_tool.GetAmount();
-#if defined(REGION_JP)
-                        FormatFullWidthDecimal(bag_amount + hand_amount + chest_amount, owned, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        FormatSignedDecimal(bag_amount + hand_amount + chest_amount, owned, 7);
-#endif
+                        FormatMenuDecimal(bag_amount + hand_amount + chest_amount, owned, SHOP_QUANTITY_DIGITS);
                     } else {
                         u32 bag_available = bag->GetEmptyItemSlotCount();
                         if (save->farm.farm_house.GetShelf() != nullptr)
@@ -395,17 +392,17 @@ void WonShopSceneCore::Run()
                     }
                     if (quantity != 0) {
                         save->farm.farm_house.tool_chest.AddAmountOf(entry.item_id, quantity);
-#if defined(REGION_JP)
-                        if (all_delivered)
-                            SetShopMessageText(this, gText_WonShop_Delivery_2);
-                        else
-                            SetShopMessageText(this, gText_WonShop_DeliveryMultiple_2);
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+                        char const * const full_delivery = gText_WonShop_Delivery_2;
+                        char const * const partial_delivery = gText_WonShop_DeliveryMultiple_2;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        if (all_delivered)
-                            SetShopMessageText(this, gText_WonShop_Delivery);
-                        else
-                            SetShopMessageText(this, gText_WonShop_DeliveryMultiple);
+                        char const * const full_delivery = gText_WonShop_Delivery;
+                        char const * const partial_delivery = gText_WonShop_DeliveryMultiple;
 #endif
+                        if (all_delivered)
+                            SetShopMessageText(this, full_delivery);
+                        else
+                            SetShopMessageText(this, partial_delivery);
                     } else {
                         SetShopMessageText(this, gText_WonShop_PurchaseComplete);
                     }

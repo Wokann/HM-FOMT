@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/portraits.h"
@@ -549,22 +550,26 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             u8 terminator = 0;
             *start = terminator;
             work_order_description += gText_BlacksmithUpgrade_WorkOrderPrefix;
-#if defined(REGION_JP)
-            FormatFullWidthDecimal(price, number, 0);
+            FormatMenuDecimal(price, number, 0);
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
             (work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderGoldSuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            FormatSignedDecimal(price, number, 0);
             ((work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderGoldSuffix)
                 += gText_BlacksmithUpgrade_WorkOrderDaysPrefix;
 #endif
             days = GetUpgradeWorkDays(tool_id, ore_id);
-#if defined(REGION_JP)
-            FormatFullWidthDecimal(days, number, 0);
-            (work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderDaysSuffix;
+            FormatMenuDecimal(days, number, 0);
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+            // A single upgrade step can take just one day.
+            char const * const days_suffix = days == 1
+                ? gText_BlacksmithUpgrade_WorkOrderDaySuffix : gText_BlacksmithUpgrade_WorkOrderDaysSuffix;
+#else
+            char const * const days_suffix = gText_BlacksmithUpgrade_WorkOrderDaysSuffix;
+#endif
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+            (work_order_description += number) += days_suffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            FormatSignedDecimal(days, number, 0);
-            ((work_order_description += number) += gText_BlacksmithUpgrade_WorkOrderDaysSuffix)
-                += gText_BlacksmithUpgrade_WorkOrderDaysSuffix_2;
+            ((work_order_description += number) += days_suffix) += gText_BlacksmithUpgrade_WorkOrderConfirmation;
 #endif
             u32 const balance = save->money_account.GetBalance();
             // Materialize the comparison before choosing the warning page.

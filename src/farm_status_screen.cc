@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/events.h"
@@ -170,58 +171,50 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
 {
     ScrollState * view = scroll.Get();
 
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+    char const * const bird_unit = gText_FarmStatus_CounterBirds;
+    char const * const head_unit = gText_FarmStatus_CounterHeads;
+    char const * const animal_unit = gText_FarmStatus_CounterAnimals;
+    char const * const sheet_unit = gText_FarmStatus_CounterSheets;
+    char const * const piece_unit = gText_FarmStatus_CounterPieces;
+    char const * const lumber_unit = gText_FarmStatus_CounterLongObjects;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    char const * const bird_unit = gText_FarmStatus_CountFieldPadding;
+    char const * const head_unit = gText_FarmStatus_CountFieldPadding;
+    char const * const animal_unit = gText_FarmStatus_CountFieldPadding;
+    char const * const sheet_unit = gText_FarmStatus_CountFieldPadding;
+    char const * const piece_unit = gText_FarmStatus_CountFieldPadding;
+    char const * const lumber_unit = gText_FarmStatus_CountFieldPadding;
+#endif
+
     // Keep the first counter buffer separate from its tile index in agbcp.
     UiTextTileBuffer<2> & birds = bird_count_label;
     i32 bird_tile = 0x38;
-#if defined(REGION_JP)
-    birds.DrawString(0, 0, gText_FarmStatus_CounterBirds);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    birds.DrawString(0, 0, gText_FarmStatus_CountFieldPadding);
-#endif
+    birds.DrawLabel(bird_unit);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), birds.TileData(),
         BG_VRAM_TILES[bird_tile], birds.TileBytes());
 
     i32 head_tile = 0x3C;
-#if defined(REGION_JP)
-    head_count_label.DrawString(0, 0, gText_FarmStatus_CounterHeads);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    head_count_label.DrawString(0, 0, gText_FarmStatus_CountFieldPadding);
-#endif
+    head_count_label.DrawLabel(head_unit);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), head_count_label.TileData(),
         BG_VRAM_TILES[head_tile], head_count_label.TileBytes());
-#if defined(REGION_JP)
-    animal_count_label.DrawString(0, 0, gText_FarmStatus_CounterAnimals);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    animal_count_label.DrawString(0, 0, gText_FarmStatus_CountFieldPadding);
-#endif
+    animal_count_label.DrawLabel(animal_unit);
     i32 animal_tile = 0x40;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), animal_count_label.TileData(),
         BG_VRAM_TILES[animal_tile], animal_count_label.TileBytes());
-#if defined(REGION_JP)
-    sheet_count_label.DrawString(0, 0, gText_FarmStatus_CounterSheets);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    sheet_count_label.DrawString(0, 0, gText_FarmStatus_CountFieldPadding);
-#endif
+    sheet_count_label.DrawLabel(sheet_unit);
     i32 sheet_tile = 0x44;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), sheet_count_label.TileData(),
         BG_VRAM_TILES[sheet_tile], sheet_count_label.TileBytes());
-#if defined(REGION_JP)
-    piece_count_label.DrawString(0, 0, gText_FarmStatus_CounterPieces);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    piece_count_label.DrawString(0, 0, gText_FarmStatus_CountFieldPadding);
-#endif
+    piece_count_label.DrawLabel(piece_unit);
     i32 piece_tile = 0x48;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), piece_count_label.TileData(),
         BG_VRAM_TILES[piece_tile], piece_count_label.TileBytes());
-#if defined(REGION_JP)
-    lumber_count_label.DrawString(0, 0, gText_FarmStatus_CounterLongObjects);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    lumber_count_label.DrawString(0, 0, gText_FarmStatus_CountFieldPadding);
-#endif
+    lumber_count_label.DrawLabel(lumber_unit);
     i32 lumber_tile = 0x4C;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), lumber_count_label.TileData(),
         BG_VRAM_TILES[lumber_tile], lumber_count_label.TileBytes());
-    gold_unit.DrawString(0, 0, gText_FarmStatus_GoldUnit);
+    gold_unit.DrawLabel(gText_FarmStatus_GoldUnit);
     i32 gold_tile = 0x50;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
         BG_VRAM_TILES[gold_tile], gold_unit.TileBytes());
@@ -498,7 +491,7 @@ template <u32 Width>
 static inline void DrawAnimalStatusLabel(HardwareDmaQueue * queue,
     UiTextTileBuffer<Width> & label, char const * text, u32 tile)
 {
-    label.DrawString(0, 0, text);
+    label.DrawLabel(text);
     QueueAnimalPageTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
 }
 
@@ -525,7 +518,9 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
         SEASON_TILE + SEASON_LABEL_WIDTH * 6);
 
     DrawAnimalStatusLabel(queue, age_label, gText_FarmStatus_AgeUnit, YEAR_TILE);
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    char const * day_unit = gText_FarmStatus_CounterDays;
+#elif defined(REGION_JP)
     char const * day_unit = gText_FarmStatus_DayUnit;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     char const * day_unit = gText_FarmStatus_CountFieldPadding;
@@ -759,19 +754,19 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
     : ScrollMenuPage(owner, image, 53, gText_FarmStatus_HarvestSpriteList)
 {
     ScrollState * view = scroll.Get();
-    day_unit.DrawString(0, 0, gText_FarmStatus_DayUnit);
+    day_unit.DrawLabel(gText_FarmStatus_DayUnit);
     i32 day_tile = 0x38;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
         BG_VRAM_TILES[day_tile], day_unit.TileBytes());
-    days_remaining.DrawString(0, 0, gText_FarmStatus_DaysRemaining);
+    days_remaining.DrawLabel(gText_FarmStatus_DaysRemaining);
     i32 remaining_tile = 0x3C;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), days_remaining.TileData(),
         BG_VRAM_TILES[remaining_tile], days_remaining.TileBytes());
-    work_assignment.DrawString(0, 0, gText_FarmStatus_WorkAssignment);
+    work_assignment.DrawLabel(gText_FarmStatus_WorkAssignment);
     i32 assignment_tile = 0x3C + 2 * DAYS_REMAINING_WIDTH;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), work_assignment.TileData(),
         BG_VRAM_TILES[assignment_tile], work_assignment.TileBytes());
-    not_assigned.DrawString(0, 0, gText_FarmStatus_NotAssigned);
+    not_assigned.DrawLabel(gText_FarmStatus_NotAssigned);
     i32 idle_tile = 0x54;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), not_assigned.TileData(),
         BG_VRAM_TILES[idle_tile], not_assigned.TileBytes());
@@ -1005,49 +1000,64 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     ScrollState * view = scroll.Get();
 
 #if defined(REGION_JP)
-    enum { INCOME_BAR_TILE = 0x80, SIGN_COLUMN = 5 };
+    // The Japanese sign follows the two visible columns, even in a wider tile buffer.
+    enum { SIGN_COLUMN = 5 };
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    enum { INCOME_BAR_TILE = 0x9C, SIGN_COLUMN = 9 };
+    enum { SIGN_COLUMN = 9 };
+#endif
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+    enum { INCOME_BAR_TILE = 0x80 };
+#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    enum { INCOME_BAR_TILE = 0x9C };
 #endif
     enum { EXPENSE_BAR_TILE = INCOME_BAR_TILE + 9 };
 
     i32 day_tile = 0x38;
-    day_unit.DrawString(0, 0, gText_FarmStatus_DayUnit);
+    day_unit.DrawLabel(gText_FarmStatus_DayUnit);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
         BG_VRAM_TILES[day_tile], day_unit.TileBytes());
     i32 gold_tile = 0x3C;
-    gold_unit.DrawString(0, 0, gText_FarmStatus_GoldUnit);
+    gold_unit.DrawLabel(gText_FarmStatus_GoldUnit);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
         BG_VRAM_TILES[gold_tile], gold_unit.TileBytes());
     i32 plus_tile = 0x40;
-    plus_sign.DrawString(0, 0, gText_FarmStatus_PlusSign);
+    plus_sign.DrawLabel(gText_FarmStatus_PlusSign);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), plus_sign.TileData(),
         BG_VRAM_TILES[plus_tile], plus_sign.TileBytes());
     i32 minus_tile = 0x44;
-    minus_sign.DrawString(0, 0, gText_FarmStatus_MinusSign);
+    minus_sign.DrawLabel(gText_FarmStatus_MinusSign);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), minus_sign.TileData(),
         BG_VRAM_TILES[minus_tile], minus_sign.TileBytes());
 
     i32 season_tile = 0x48;
-    spring.DrawString(0, 0, gText_FarmStatus_Spring);
+    spring.DrawLabel(gText_FarmStatus_Spring);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), spring.TileData(),
         BG_VRAM_TILES[season_tile], spring.TileBytes());
     i32 summer_tile = 0x48 + SEASON_LABEL_WIDTH * 2;
-    summer.DrawString(0, 0, gText_FarmStatus_Summer);
+    summer.DrawLabel(gText_FarmStatus_Summer);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), summer.TileData(),
         BG_VRAM_TILES[summer_tile], summer.TileBytes());
     i32 autumn_tile = 0x48 + SEASON_LABEL_WIDTH * 4;
-    autumn.DrawString(0, 0, gText_FarmStatus_Autumn);
+    autumn.DrawLabel(gText_FarmStatus_Autumn);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), autumn.TileData(),
         BG_VRAM_TILES[autumn_tile], autumn.TileBytes());
     i32 winter_tile = 0x48 + SEASON_LABEL_WIDTH * 6;
-    winter.DrawString(0, 0, gText_FarmStatus_Winter);
+    winter.DrawLabel(gText_FarmStatus_Winter);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), winter.TileData(),
         BG_VRAM_TILES[winter_tile], winter.TileBytes());
 
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    enum { YEAR_TILE = 0x78, INCOME_TILE = 0x80, EXPENSE_TILE = 0x8C };
+    // The four six-column season labels occupy 0x48..0x77. Keep the suffix after the bars.
+    i32 month_tile = EXPENSE_BAR_TILE + 9;
+    if (*gText_FarmStatus_MonthSuffix) {
+        month.DrawLabel(gText_FarmStatus_MonthSuffix);
+        QueueReportTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
+            BG_VRAM_TILES[month_tile], month.TileBytes());
+    }
+#elif defined(REGION_JP)
     i32 month_tile = 0x58;
-    month.DrawString(0, 0, gText_FarmStatus_MonthSuffix);
+    month.DrawLabel(gText_FarmStatus_MonthSuffix);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
         BG_VRAM_TILES[month_tile], month.TileBytes());
     enum { YEAR_TILE = 0x60, INCOME_TILE = 0x68, EXPENSE_TILE = 0x70 };
@@ -1055,15 +1065,15 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     enum { YEAR_TILE = 0x78, INCOME_TILE = 0x80, EXPENSE_TILE = 0x8C };
 #endif
     i32 year_tile = YEAR_TILE;
-    year.DrawString(0, 0, gText_FarmStatus_YearLabel);
+    year.DrawLabel(gText_FarmStatus_YearLabel);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), year.TileData(),
         BG_VRAM_TILES[year_tile], year.TileBytes());
     i32 income_tile = INCOME_TILE;
-    income.DrawString(0, 0, gText_FarmStatus_Income);
+    income.DrawLabel(gText_FarmStatus_Income);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), income.TileData(),
         BG_VRAM_TILES[income_tile], income.TileBytes());
     i32 expense_tile = EXPENSE_TILE;
-    expenses.DrawString(0, 0, gText_FarmStatus_Expenses);
+    expenses.DrawLabel(gText_FarmStatus_Expenses);
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), expenses.TileData(),
         BG_VRAM_TILES[expense_tile], expenses.TileBytes());
 
@@ -1100,7 +1110,11 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     Fill2DGfxTilemapRect(&view->rows[row][13],
         static_cast<u16>(season_tile + date.GetSeason() * SEASON_LABEL_WIDTH * 2),
         SEASON_LABEL_WIDTH, 2, 0, 32);
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    if (*gText_FarmStatus_MonthSuffix)
+        Fill2DGfxTilemapRect(&view->rows[row][15],
+            static_cast<u16>(month_tile), month.TileWidth, 2, 0, 32);
+#elif defined(REGION_JP)
     Fill2DGfxTilemapRect(&view->rows[row][15], static_cast<u16>(month_tile), 4, 2, 0, 32);
 #endif
     Fill2DGfxTilemapRect(&view->rows[row + 3][5], static_cast<u16>(plus_tile), 2, 2, 0, 32);
@@ -1258,23 +1272,15 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
       archive(&gCommonIndexedResourceArchive)
 {
     ScrollState * view = scroll.Get();
-#if defined(REGION_JP)
-    upgrade_status_label.DrawString(0, 0, gText_FarmStatus_ToolUpgradeInProgress);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    upgrade_status_label.DrawString(0, 0, gText_FarmStatus_ToolShopLabel);
-#endif
+    upgrade_status_label.DrawLabel(gText_FarmStatus_ToolUpgradeInProgress);
     i32 shop_tile = 0x38;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), upgrade_status_label.TileData(),
         BG_VRAM_TILES[shop_tile], upgrade_status_label.TileBytes());
-#if defined(REGION_JP)
-    upgrade_offer_label.DrawString(0, 0, gText_FarmStatus_ToolUpgradeAvailable);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    upgrade_offer_label.DrawString(0, 0, gText_FarmStatus_ToolUpgradeQuestion);
-#endif
+    upgrade_offer_label.DrawLabel(gText_FarmStatus_ToolUpgradeAvailable);
     i32 offer_tile = 0x44;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), upgrade_offer_label.TileData(),
         BG_VRAM_TILES[offer_tile], upgrade_offer_label.TileBytes());
-    percent_sign.DrawString(0, 0, gText_FarmStatus_PercentSign);
+    percent_sign.DrawLabel(gText_FarmStatus_PercentSign);
     i32 percent_tile = 0x54;
     QueueReportTransfer(GetHardwareDmaQueue(&menu->state), percent_sign.TileData(),
         BG_VRAM_TILES[percent_tile], percent_sign.TileBytes());

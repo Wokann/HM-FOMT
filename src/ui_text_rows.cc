@@ -1,3 +1,4 @@
+#include "config.h"
 #include <new>
 #include "ui_text_rows.hh"
 #include "ui_state.hh"
@@ -33,6 +34,57 @@ bool UiTextTileCopyCommand::Run()
     return false;
 }
 
+#ifdef UNIFY_REGIONS
+static u32 DrawSpriteGlyph(u32 first_tile, u32 columns, u32 column, u32 code)
+{
+    UiTextTileBuffer<2> glyph;
+    UiTextTileDimensions size(2, 2);
+    u32 width = DrawCharacterGlyphTo2DGfxBufferExt(size.Pack(), glyph.tiles, 0, 0, code, 0, 1);
+    if (column + width > columns)
+        return columns;
+
+    // In 1D OBJ order the lower two tiles follow the upper pair.
+    for (u32 half = 0; half < width; ++half, ++column) {
+        u32 tile = first_tile + (column / 2) * 4 + column % 2;
+        CpuFastSet(glyph.tiles + half * FONT_TILE_ROWS, OBJ_VRAM_TILES[tile], FONT_TILE_ROWS);
+        CpuFastSet(glyph.tiles + (half + 2) * FONT_TILE_ROWS, OBJ_VRAM_TILES[tile + 2], FONT_TILE_ROWS);
+    }
+    return column;
+}
+
+void DrawUiSpriteText(u32 first_tile, u32 columns, char const * text)
+{
+    FillHardwareDma3(0, OBJ_VRAM_TILES[first_tile], columns * 2 * TILE_SIZE_4BPP);
+    u32 column = 0;
+    u32 code = 0;
+    while (*text && column < columns) {
+        code = (code << 8) | static_cast<u8>(*text++);
+        u32 next = DrawSpriteGlyph(first_tile, columns, column, code);
+        if (next != column) {
+            column = next;
+            code = 0;
+        }
+    }
+}
+
+void DrawUiSpriteLabel(u32 first_tile, u32 columns, u16 const * codes, u32 count)
+{
+    FillHardwareDma3(0, OBJ_VRAM_TILES[first_tile], columns * 2 * TILE_SIZE_4BPP);
+    u32 column = 0;
+    for (u32 i = 0; i < count && column < columns; ++i)
+        column = DrawSpriteGlyph(first_tile, columns, column, codes[i]);
+}
+
+void LoadUiSpriteGlyphs(u32 first_tile, u16 const * codes, u32 count)
+{
+    UiTextTileBuffer<2> glyph;
+    for (u32 i = 0; i < count; ++i) {
+        glyph.Clear();
+        glyph.DrawCharacterExt(0, 0, codes[i], 0, 1);
+        CopyHardwareDma3(glyph.TileData(), OBJ_VRAM_TILES[first_tile + i * glyph.TileCount], glyph.TileBytes());
+    }
+}
+#else
 // Keep the four-column tile check local so the glyph result stays live for the dirty flag.
 static inline u32 DrawUiTextEntry(UiTextRowEntry & entry, u32 code, u32 column)
 {
@@ -46,17 +98,37 @@ static inline u32 DrawUiTextEntry(UiTextRowEntry & entry, u32 code, u32 column)
     }
     return 0;
 }
+#endif
 
 bool UiTextRowOutput::Emit(u32 code)
 {
     u32 column = cursor_column;
     UiTextRow * row = rows[GetUiTextPhysicalRow(this, cursor_row)].Get();
+#ifdef UNIFY_REGIONS
+    FontGlyphTiles glyph;
+    u32 advanced = DrawCharacterGlyph(&glyph, code);
+    if (!advanced)
+        return false;
+
+    // A wide glyph can straddle two four-column sprites.
+    for (u32 half = 0; half < advanced; ++half) {
+        u32 x = column + half;
+        if (x == 28)
+            x = 0;
+        UiTextRowEntry & entry = row->Entry(x / 4);
+        u32 * pixels = entry.pixels->tiles + (x % 4) * FONT_TILE_ROWS;
+        CpuFastSet(glyph + half * FONT_TILE_ROWS, pixels, FONT_TILE_ROWS);
+        CpuFastSet(glyph + (half + 2) * FONT_TILE_ROWS, pixels + 4 * FONT_TILE_ROWS, FONT_TILE_ROWS);
+        entry.changed = entry.state.HasHandle();
+    }
+#else
     UiTextRowEntry & entry = row->Entry(column >> 2);
     u32 advanced = DrawUiTextEntry(entry, code, column & 3);
     if (advanced == 0)
         return false;
     if (advanced > 2)
         return false;
+#endif
     u32 next = column + advanced;
     if (next > 27)
         next %= 28;

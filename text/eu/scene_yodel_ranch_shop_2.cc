@@ -16,8 +16,18 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     " ";
 
+#ifdef BUGFIX
+char const gText_LivestockShop_AgeSingular[] =
+    " year old\r\n　　　　　    ";
+#endif
+
 char const gText_LivestockShop_Age[] =
+// The unpadded age is followed by a word.
+#ifdef BUGFIX
+    " years old\r\n　　　　　    ";
+#else
     "years old\r\n　　　　　    ";
+#endif
 
 char const gText_LivestockShop_Spring[] =
     "Spring";
@@ -37,11 +47,13 @@ char const gText_LivestockShop_DailySellingPrice[] =
 char const gText_LivestockShop_Currency[] =
     "G";
 
+#ifndef BUGFIX
 char const gText_LivestockShop_SecondaryStatusSick[] =
     "　　　Sick  　";
 
 char const gText_LivestockShop_SecondaryAge[] =
     "years old \r\n　　　　　    ";
+#endif
 
 char const gText_LivestockShop_SecondaryDailySellingPrice[] =
     "D \r\nSelling Price　　 ";
@@ -83,10 +95,10 @@ char const gText_LivestockShop_ComeAgain[] =
 char const gText_LivestockShop_PurchaseConfirmation[] =
     "You're sure now?{Press}";
 
-char const gText_LivestockShop_PricePrompt[] =
+char const gText_LivestockShop_PricePromptPrefix[] =
     "How about ";
 
-char const gText_LivestockShop_PricePrompt_2[] =
+char const gText_LivestockShop_PricePromptSuffix[] =
     " G?";
 
 char const gText_LivestockShop_Yes[] =
@@ -128,10 +140,19 @@ char const gText_LivestockShop_PurchaseMorePrompt[] =
     "Not interested in anything\r\n"
     "else?{Press}";
 
-char const gText_LivestockShop_PurchaseDeclinedPrefix[] =
+char const gText_LivestockShop_AnimalSalePrefix[] =
     "Alright...{Press}\p"
+#ifdef BUGFIX
+    "Then, I'll take it from\r\n";
+#else
     "Then, ";
+#endif
 
 char const gText_LivestockShop_AnimalDelivery[] =
+// The animal is collected from the player's barn.
+#ifdef BUGFIX
+    " Farm's barn.{Press}";
+#else
     " I'll take\r\n"
     "it from the pastor's barn.{Press}";
+#endif

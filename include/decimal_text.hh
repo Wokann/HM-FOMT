@@ -17,6 +17,18 @@ void FormatSignedDecimal(i32 value, char * output, u32 width);
 
 EXTERN_C_END
 
+// Shared buffers must also fit full-width Japanese digits.
+enum { MENU_MAX_DIGIT_WIDTH = 2 };
+
+// Japanese menu digits occupy two bytes and two tiles per character.
+#if defined(REGION_JP)
+#define FormatMenuDecimal FormatFullWidthDecimal
+enum { MENU_DIGIT_WIDTH = MENU_MAX_DIGIT_WIDTH };
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#define FormatMenuDecimal FormatSignedDecimal
+enum { MENU_DIGIT_WIDTH = 1 };
+#endif
+
 // These native objects physically precede the layout-position table.  The
 // full-width decimal formatter FormatFullWidthDecimal reads two encoded bytes from
 // each three-byte digit row, or from the space/hyphen strings.  Its checked

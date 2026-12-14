@@ -16,8 +16,18 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     " ";
 
+#ifdef BUGFIX
+char const gText_LivestockShop_AgeSingular[] =
+    " Jahr alt\r\n　　　　　";
+#endif
+
 char const gText_LivestockShop_Age[] =
+// The unpadded age is followed by a word.
+#ifdef BUGFIX
+    " Jahre alt\r\n　　　　　";
+#else
     "Jahre alt\r\n　　　　　";
+#endif
 
 char const gText_LivestockShop_Spring[] =
     "Frühling";
@@ -37,11 +47,13 @@ char const gText_LivestockShop_DailySellingPrice[] =
 char const gText_LivestockShop_Currency[] =
     "G";
 
+#ifndef BUGFIX
 char const gText_LivestockShop_SecondaryStatusSick[] =
     "　　　Krank 　";
 
 char const gText_LivestockShop_SecondaryAge[] =
     "Jahre alt \r\n　　　　  ";
+#endif
 
 char const gText_LivestockShop_SecondaryDailySellingPrice[] =
     "D \r\nVerkaufspreis　　 ";
@@ -83,10 +95,15 @@ char const gText_LivestockShop_ComeAgain[] =
 char const gText_LivestockShop_PurchaseConfirmation[] =
     "Bist du sicher?{Press}";
 
-char const gText_LivestockShop_PricePrompt[] =
+char const gText_LivestockShop_PricePromptPrefix[] =
+// Separate the offer from the unpadded price.
+#ifdef BUGFIX
+    "Wie wären ";
+#else
     "Wie wären";
+#endif
 
-char const gText_LivestockShop_PricePrompt_2[] =
+char const gText_LivestockShop_PricePromptSuffix[] =
     " G?";
 
 char const gText_LivestockShop_Yes[] =
@@ -127,13 +144,25 @@ char const gText_LivestockShop_PurchaseMorePrompt[] =
     "An nichts anderem\r\n"
     "interessiert?{Press}";
 
-char const gText_LivestockShop_PurchaseDeclinedPrefix[] =
+char const gText_LivestockShop_AnimalSalePrefix[] =
     "Na gut...{Press}\p"
+#ifdef BUGFIX
+    "Auf der Farm ";
+#else
     "Dann, ";
+#endif
 
+#ifndef BUGFIX
 char const gText_LivestockShop_AnimalDeliveryLineBreak[] =
     "\r\n";
+#endif
 
 char const gText_LivestockShop_AnimalDelivery[] =
+// The animal is collected from the player's barn.
+#ifdef BUGFIX
+    "\r\n"
+    "hole ich es aus dem Stall.{Press}";
+#else
     "Ich hole es von der Scheune\r\n"
     "des Priesters.{Press}";
+#endif

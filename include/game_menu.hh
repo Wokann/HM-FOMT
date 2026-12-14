@@ -1,6 +1,7 @@
 #ifndef GAME_MENU_HH
 #define GAME_MENU_HH
 
+#include "config.h"
 #include "prelude.h"
 #include "hardware_context.hh"
 #include "utility/fixed_str.hh"
@@ -27,8 +28,10 @@ extern char const gText_ToolStatus_PedometerLabel[];
 extern char const gText_ToolStatus_PedometerStepsSuffix[];
 
 extern char const gText_ToolStatus_DescriptionQuoteOpen[];
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
 extern char const gText_ToolStatus_DescriptionQuoteClose[];
+#endif
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_ToolStatus_RemainingSquaresPrefix[];
 #endif
 extern char const gText_ToolStatus_RemainingSquaresSuffix[];
@@ -43,11 +46,12 @@ extern char const gText_AnimalStatus_Healthy[];
 
 extern char const gText_ItemStatus_BasketName[];
 extern char const gText_ItemStatus_BasketDescription[];
-#if defined(REGION_JP)
-extern char const gText_ItemStatus_BasketHoldingSuffix[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern char const gText_ItemStatus_BasketHoldingPrefix[];
+#endif
 extern char const gText_ItemStatus_BasketHoldingSuffix[];
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+extern char const gText_ItemStatus_BasketHoldingSingularSuffix[];
 #endif
 extern char const gText_ItemStatus_WrappedAsPresent[];
 extern char const * const gItemStatusWrappedAsPresentTextRef;

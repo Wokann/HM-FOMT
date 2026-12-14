@@ -1,6 +1,7 @@
 #ifndef SCENE_REFERENCE_PAGE_HH
 #define SCENE_REFERENCE_PAGE_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -16,7 +17,7 @@ struct HardwareKeySnapshot;
 
 // Native sprite state contains a resolved handle, OAM parameters, and flag.
 struct ReferencePageTitleBuffer : UiTextTileBuffer<28> {
-    enum { GlyphCount = TileCount / UiSpriteGlyphBuffer::TileCount };
+    enum { GlyphCount = TileWidth / MENU_TEXT_TILE_WIDTH };
 
     ReferencePageTitleBuffer() { Clear(); }
 };
@@ -145,10 +146,13 @@ extern u32 const gReferencePageInitialEntryIds[];
 
 // The native selector uses two fixed fields: 9 encoded bytes in JP,
 // 12 in the overseas versions, including the C string terminator.
-#if defined(REGION_JP)
-extern char const gText_ReferencePage_Menu[2][9];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-extern char const gText_ReferencePage_Menu[2][12];
+enum {
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
+    REFERENCE_PAGE_MENU_WIDTH = 9,
+#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    REFERENCE_PAGE_MENU_WIDTH = 12,
 #endif
+};
+extern char const gText_ReferencePage_Menu[2][REFERENCE_PAGE_MENU_WIDTH];
 
 #endif // SCENE_REFERENCE_PAGE_HH

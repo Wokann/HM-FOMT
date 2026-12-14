@@ -56,12 +56,18 @@ char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[] =
     "OK, let's start!{Press}";
 
 char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[] =
+#ifdef UNIFY_REGIONS
+    "\p"
+    "\r\n"
+    "　Cleared with ";
+#else
     "\p"
     "\r\n"
     "　";
 
 char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[] =
     "Cleared with ";
+#endif
 
 char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[] =
     " points.{Press}";

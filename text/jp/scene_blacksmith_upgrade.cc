@@ -52,6 +52,12 @@ char const gText_BlacksmithUpgrade_WorkOrderPrefix[] =
 char const gText_BlacksmithUpgrade_WorkOrderGoldSuffix[] =
     "Ｇで";
 
+#ifdef UNIFY_REGIONS
+char const gText_BlacksmithUpgrade_WorkOrderDaySuffix[] =
+    "日かかるぞ。\r\n"
+    "よろしいかな？{Press}";
+#endif
+
 char const gText_BlacksmithUpgrade_WorkOrderDaysSuffix[] =
     "日かかるぞ。\r\n"
     "よろしいかな？{Press}";

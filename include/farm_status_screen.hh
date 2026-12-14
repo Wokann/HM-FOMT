@@ -1,6 +1,7 @@
 #ifndef FARM_STATUS_SCREEN_HH
 #define FARM_STATUS_SCREEN_HH
 
+#include "config.h"
 #include "prelude.h"
 
 #include "scene.hh"
@@ -288,7 +289,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     UiTextTileBuffer<2> plus_sign;
     UiTextTileBuffer<2> minus_sign;
     UiTextTileBuffer<2> day_unit;
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
     enum { SEASON_LABEL_WIDTH = 2, INCOME_LABEL_WIDTH = 4, EXPENSE_LABEL_WIDTH = 4 };
 #else
     enum { SEASON_LABEL_WIDTH = 6, INCOME_LABEL_WIDTH = 6, EXPENSE_LABEL_WIDTH = 8 };
@@ -298,7 +299,9 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
     UiTextTileBuffer<SEASON_LABEL_WIDTH> summer;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> autumn;
     UiTextTileBuffer<SEASON_LABEL_WIDTH> winter;
-#if defined(REGION_JP)
+#ifdef UNIFY_REGIONS
+    UiTextTileBuffer<4> month;
+#elif defined(REGION_JP)
     UiTextTileBuffer<4> month;
     UiTextTileBuffer<4> year;
 #endif
@@ -347,20 +350,21 @@ extern char const gText_FarmStatus_Expenses[];
 extern char const gText_FarmStatus_ToolLevelList[];
 extern char const gText_FarmStatus_PercentSign[];
 extern char const gText_FarmStatus_DayUnit[];
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_FarmStatus_CounterBirds[];
 extern char const gText_FarmStatus_CounterHeads[];
 extern char const gText_FarmStatus_CounterAnimals[];
 extern char const gText_FarmStatus_CounterSheets[];
 extern char const gText_FarmStatus_CounterPieces[];
 extern char const gText_FarmStatus_CounterLongObjects[];
+#ifdef UNIFY_REGIONS
+extern char const gText_FarmStatus_CounterDays[];
+#endif
 extern char const gText_FarmStatus_MonthSuffix[];
-extern char const gText_FarmStatus_ToolUpgradeInProgress[];
-extern char const gText_FarmStatus_ToolUpgradeAvailable[];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern char const gText_FarmStatus_CountFieldPadding[];
-extern char const gText_FarmStatus_ToolShopLabel[];
-extern char const gText_FarmStatus_ToolUpgradeQuestion[];
 #endif
+extern char const gText_FarmStatus_ToolUpgradeInProgress[];
+extern char const gText_FarmStatus_ToolUpgradeAvailable[];
 
 #endif // FARM_STATUS_SCREEN_HH

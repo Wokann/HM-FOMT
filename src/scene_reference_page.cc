@@ -454,6 +454,10 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
             BG_VRAM_TILES[0xC00 / TILE_SIZE_4BPP + slot * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
             sizeof(core->title.tiles));
     }
+#ifdef UNIFY_REGIONS
+    DrawUiSpriteText(core->title_sprite_tiles.GetTileIndex(), core->title.TileWidth,
+        gText_ReferencePage_Menu[core->letter_list & 1]);
+#else
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     UiSpriteGlyphBuffer glyph;
     for (i32 index = 0; index < static_cast<i32>(sizeof(gText_ReferencePage_Menu[0])); ++index)
@@ -488,6 +492,7 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
         else
             break;
     }
+#endif
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
@@ -618,6 +623,12 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
             BG_VRAM_TILES[0x1A00 / TILE_SIZE_4BPP + row * (sizeof(core->title.tiles) / TILE_SIZE_4BPP)],
             sizeof(core->title.tiles));
     }
+#ifdef UNIFY_REGIONS
+    char title[32] = "";
+    if (core->lines[0])
+        ExpandReferencePageText(core, core->lines[0], title);
+    DrawUiSpriteText(core->title_sprite_tiles.GetTileIndex(), core->title.TileWidth, title);
+#else
     FillHardwareDma3(0, OBJ_VRAM_TILES[core->title_sprite_tiles.GetTileIndex()], sizeof(core->title.tiles));
     if (core->lines[0])
     {
@@ -651,6 +662,7 @@ void InitializeReferenceArticle(ReferencePageSceneCore * core)
                 break;
         }
     }
+#endif
     GetHardwareDisplayState(&core->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
 }
@@ -773,7 +785,7 @@ void ExpandReferencePageText(ReferencePageSceneCore * core, char const * text, c
         else
         {
             output[0] = bytes[0];
-#if defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)))
             // Neither NUL nor '<' can be a Shift-JIS trailing byte.
             if (bytes[1] == 0)
             {
@@ -825,28 +837,19 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
     attributes.object_mode = 0;
     attributes.mosaic = 1;
     attributes.color_mode = 0;
-#if defined(REGION_JP)
-    attributes.shape = ST_OAM_SQUARE;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    attributes.shape = ST_OAM_V_RECTANGLE;
-#endif
+    attributes.shape = MENU_TEXT_SHAPE;
     attributes.affine_index_low = 0;
     attributes.horizontal_flip = 0;
     attributes.vertical_flip = 0;
-#if defined(REGION_JP)
-    attributes.size = ST_OAM_SIZE_1;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    attributes.size = ST_OAM_SIZE_0;
-#endif
+    attributes.size = MENU_TEXT_SIZE;
     attributes.palette_bank = static_cast<u16>(core->title_sprite_palette.GetIndex());
     attributes.affine_coefficient = 0;
     attributes.priority = 1;
     attributes.y = 4;
     for (i32 index = 0; index < ReferencePageTitleBuffer::GlyphCount; ++index)
     {
-        attributes.x = 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8);
-        attributes.tile_index = core->title_sprite_tiles.GetTileIndex() +
-            index * UiSpriteGlyphBuffer::TileCount;
+        attributes.x = 8 + index * (MENU_TEXT_TILE_WIDTH * 8);
+        attributes.tile_index = core->title_sprite_tiles.GetTileIndex() + index * (MENU_TEXT_TILE_WIDTH * 2);
         GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
     }
     if (core->scroll_y_fixed > 0)

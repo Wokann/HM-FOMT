@@ -86,6 +86,19 @@ char const gText_AnimalContest_ShornSheepIneligible[] =
     "Shorn Sheep can't enter.\r\n"
     "Please select another.{Press}";
 
+#ifdef UNIFY_REGIONS
+char const gText_AnimalContest_ChickenEntryAccepted[] =
+    "It's a deal, then. I'll\r\n"
+    "take it with me.{Press}";
+
+char const gText_AnimalContest_CowEntryAccepted[] =
+    "It's a deal, then. I'll\r\n"
+    "take it with me.{Press}";
+
+char const gText_AnimalContest_SheepEntryAccepted[] =
+    "It's a deal, then. I'll\r\n"
+    "take it with me.{Press}";
+#else
 char const gText_AnimalContest_EntryAccepted[] =
 // The selected animal is being taken to the contest, not returned to the player.
 #ifdef BUGFIX
@@ -94,6 +107,7 @@ char const gText_AnimalContest_EntryAccepted[] =
 #else
     "It's a deal, then. I'll\r\n"
     "bring it to you.{Press}";
+#endif
 #endif
 
 char const gText_AnimalContest_ChickenSelectionPrompt[] =
@@ -108,8 +122,16 @@ char const gText_AnimalContest_SheepSelectionPrompt[] =
     "In that case, select a \r\n"
     "Sheep to enter.{Press}";
 
+#ifdef UNIFY_REGIONS
+char const gText_AnimalContest_ChickenEntryDeclinedQuestion[] =
+    "So you don't want to enter?";
+
+char const gText_AnimalContest_LivestockEntryDeclinedQuestion[] =
+    "So you don't want to enter?";
+#else
 char const gText_AnimalContest_EntryDeclinedQuestion[] =
     "So you don't want to enter?";
+#endif
 
 char const gText_AnimalContest_ChickenEntryDeclinedResponse[] =
     "Alright. Think about\r\n"

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "game_menu.hh"
 
 char const gText_ToolStatus_GemOfTruth[] =
@@ -27,8 +28,18 @@ char const gText_ToolStatus_PedometerStepsSuffix[] =
 char const gText_ToolStatus_DescriptionQuoteOpen[] =
     " \"";
 
+#ifdef BUGFIX
+char const gText_ToolStatus_DescriptionQuoteClose[] =
+    "\"";
+#endif
+
 char const gText_ToolStatus_RemainingSquaresSuffix[] =
     " übrige Quadrate";
+
+#ifdef UNIFY_REGIONS
+char const gText_ToolStatus_RemainingSquaresPrefix[] =
+    "";
+#endif
 
 char const gText_AnimalStatus_Dog[] =
     "Hund\r\n";
@@ -62,6 +73,11 @@ char const gText_ItemStatus_BasketDescription[] =
 
 char const gText_ItemStatus_BasketHoldingPrefix[] =
     "Hält ";
+
+#ifdef BUGFIX
+char const gText_ItemStatus_BasketHoldingSingularSuffix[] =
+    " Ding.";
+#endif
 
 char const gText_ItemStatus_BasketHoldingSuffix[] =
     " Dinge.";

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_cooking.hh"
 
 char const gText_StaminaRecoveryStatus[9][29] = {
@@ -91,6 +92,11 @@ char const gText_Cooking_Recipe_MakeThis[] =
 char const gText_Cooking_Recipe_LeaveAsIs[] =
     "Leave recipe as is.";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_LeaveAsIs_2[] =
+    "Leave recipe as is.";
+#endif
+
 char const gText_Cooking_Recipe_ViewCurrent[] =
     "View current recipe.";
 
@@ -119,8 +125,21 @@ char const gText_Cooking_Recipe_UseIngredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_StorageItems[] =
+    "Item";
+
+char const gText_Cooking_Recipe_StorageFridge[] =
+    "Fridge";
+#else
 char const gText_Cooking_Recipe_StorageHeader[] =
+// The item heading starts at column 12.
+#ifdef BUGFIX
+    "Fridge      Item";
+#else
     "Frige       Item";
+#endif
+#endif
 
 char const gText_Cooking_Recipe_SelectionNames[13][11] = {
     "　　　　　",

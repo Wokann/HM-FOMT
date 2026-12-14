@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/food.h"
 #include "constants/portraits.h"
 #include "decimal_text.hh"
@@ -171,12 +172,8 @@ void WineryShopSceneCore::Run()
                                 && GetHeldFood(&save->farmer.held_item).GetId() == offer->food_id)
                                 held_amount = 1;
 
-                            char amount[16];
-#if defined(REGION_JP)
-                            FormatFullWidthDecimal(bag_amount + held_amount + fridge_amount, amount, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            FormatSignedDecimal(bag_amount + held_amount + fridge_amount, amount, 7);
-#endif
+                            char amount[SHOP_QUANTITY_BUFFER_SIZE];
+                            FormatMenuDecimal(bag_amount + held_amount + fridge_amount, amount, SHOP_QUANTITY_DIGITS);
 
                             Food selected(offer->food_id);
                             description.Clear();
@@ -235,9 +232,9 @@ void WineryShopSceneCore::Run()
                             carried = true;
                         if (remainder != 0) {
                             save->farm.farm_house.GetFridge()->AddAmountOf(entry.food_id, remainder);
-#if defined(REGION_US) || defined(REGION_EU)
+#if (defined(REGION_US) || defined(REGION_EU)) && !defined(BUGFIX)
                             SetShopMessageText(this, gText_WineryShop_Delivery);
-#elif defined(REGION_JP) || defined(REGION_DE)
+#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
                             if (carried)
                                 SetShopMessageText(this, gText_WineryShop_Delivery);
                             else

@@ -3,8 +3,31 @@
 char const gText_FarmStatus_OverviewTitle[] =
     " Property ";
 
+#ifdef UNIFY_REGIONS
+char const gText_FarmStatus_CounterBirds[] =
+    "  ";
+
+char const gText_FarmStatus_CounterHeads[] =
+    "  ";
+
+char const gText_FarmStatus_CounterAnimals[] =
+    "  ";
+
+char const gText_FarmStatus_CounterSheets[] =
+    "  ";
+
+char const gText_FarmStatus_CounterPieces[] =
+    "  ";
+
+char const gText_FarmStatus_CounterLongObjects[] =
+    "  ";
+
+char const gText_FarmStatus_CounterDays[] =
+    "  ";
+#else
 char const gText_FarmStatus_CountFieldPadding[] =
     "  ";
+#endif
 
 char const gText_FarmStatus_GoldUnit[] =
     "G ";
@@ -29,6 +52,11 @@ char const gText_FarmStatus_Autumn[] =
 
 char const gText_FarmStatus_Winter[] =
     "Winter";
+
+#ifdef UNIFY_REGIONS
+char const gText_FarmStatus_MonthSuffix[] =
+    "";
+#endif
 
 char const gText_FarmStatus_AgeUnit[] =
     "yr";
@@ -78,10 +106,10 @@ char const gText_FarmStatus_Expenses[] =
 char const gText_FarmStatus_ToolLevelList[] =
     "Tool Level List ";
 
-char const gText_FarmStatus_ToolShopLabel[] =
+char const gText_FarmStatus_ToolUpgradeInProgress[] =
     "Shop  ";
 
-char const gText_FarmStatus_ToolUpgradeQuestion[] =
+char const gText_FarmStatus_ToolUpgradeAvailable[] =
     "Upgrade?";
 
 char const gText_FarmStatus_PercentSign[] =

@@ -1,6 +1,7 @@
 #ifndef SCENE_WATERING_MINIGAME_HH
 #define SCENE_WATERING_MINIGAME_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "scene.hh"
 #include "ui_state.hh"
@@ -218,7 +219,7 @@ extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_Watering_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_Watering_Start[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[];
-#if defined(REGION_US) || defined(REGION_EU)
+#if (defined(REGION_US) || defined(REGION_EU)) && !defined(UNIFY_REGIONS)
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];

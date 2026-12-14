@@ -1,3 +1,5 @@
+#include "decimal_text.hh"
+#include "config.h"
 #include "constants/songs.h"
 #include "new_game_data.hh"
 #include FOMT_TEXT_INCLUDE(new_game_menu_1.cc)
@@ -7,9 +9,9 @@
 extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
     { gText_NewGameMenu_Diary          , gText_NewGameMenu_Save          , gText_NewGameMenu_Load },
     { gText_NewGameMenu_Blank          , gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2 },
-#if defined(REGION_JP)
+#if defined(REGION_JP) && !defined(UNIFY_REGIONS)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ChoiceNumber1 , gText_NewGameMenu_ChoiceNumber2},
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     { gText_NewGameMenu_ControlSettings, gText_NewGameMenu_ControlOption1, gText_NewGameMenu_ControlOption2},
 #endif
     { gText_NewGameMenu_ClockDisplay   , gText_NewGameMenu_Yes           , gText_NewGameMenu_No },
@@ -56,12 +58,11 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
     output.text.Clear();
     GameCalendar const & calendar = snapshot->clock.calendar;
     char number[24];
+    FormatMenuDecimal(calendar.GetYear(200), number, 0);
 #if defined(REGION_JP)
-    FormatFullWidthDecimal(calendar.GetYear(200), number, 0);
     output.text += number;
     output.text += gText_NewGameStatus_YearSuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(calendar.GetYear(200), number, 0);
     ((output.text += gText_NewGameStatus_YearSuffix) += number)
         += gText_NewGameStatus_SeasonSeparator;
 #endif
@@ -70,11 +71,11 @@ void FormatNewGameSaveSlotSummary(NewGameMenuCore *,
     output.text += season;
 #if defined(REGION_JP)
     output.text += gText_NewGameStatus_SeasonSeparator;
-    FormatFullWidthDecimal(calendar.date.GetDay() + 1, number, 0);
+    FormatMenuDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += number;
     output.text += gText_NewGameStatus_DaySuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(calendar.date.GetDay() + 1, number, 0);
+    FormatMenuDecimal(calendar.date.GetDay() + 1, number, 0);
     output.text += gText_NewGameStatus_DaySuffix;
     output.text += number;
 #endif
@@ -434,7 +435,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
     RunNewGameMenuOpeningBlend(core);
 
     NewGameMenuPhase * phase = &core->phase;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     char const * const yes = gText_NewGameMenu_Yes_2;
     char const * const no = gText_NewGameMenu_No_2;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)

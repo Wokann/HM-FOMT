@@ -1,6 +1,7 @@
 #ifndef SCENE_WINERY_SHOP_HH
 #define SCENE_WINERY_SHOP_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -49,7 +50,7 @@ extern char const gText_WineryShop_InsufficientGold[];
 extern char const gText_WineryShop_ReturnCustomer[];
 extern char const gText_WineryShop_NoPurchase[];
 extern char const gText_WineryShop_Delivery[];
-#if defined(REGION_JP) || defined(REGION_DE)
+#if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
 extern char const gText_WineryShop_Delivery_2[];
 #endif
 extern char const gText_WineryShop_PurchaseComplete[];

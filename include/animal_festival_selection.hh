@@ -1,6 +1,7 @@
 #ifndef ANIMAL_FESTIVAL_SELECTION_HH
 #define ANIMAL_FESTIVAL_SELECTION_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "constants/festivals.h"
 
@@ -38,7 +39,7 @@ extern char const gText_AnimalContest_SheepSelectionPrompt[];
 extern char const gText_AnimalContest_ChickenEntryDeclinedResponse[];
 extern char const gText_AnimalContest_LivestockEntryDeclinedResponse[];
 
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
 extern char const gText_AnimalContest_ChickenEntryAccepted[];
 extern char const gText_AnimalContest_CowEntryAccepted[];
 extern char const gText_AnimalContest_SheepEntryAccepted[];

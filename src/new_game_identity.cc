@@ -1,3 +1,5 @@
+#include "decimal_text.hh"
+#include "config.h"
 #include "allocation_failure.hh"
 #include "utility/container_algorithms.hh"
 #include "hardware_blend_owner.hh"
@@ -30,20 +32,16 @@ NewGameIdentityCore::NewGameIdentityCore(char const * player_name,
 {
     fields[NEW_GAME_IDENTITY_PLAYER_NAME] = player_name;
     char day[16];
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(birthday.GetDay() + 1, day, 2);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(birthday.GetDay() + 1, day, 2);
-#endif
+    FormatMenuDecimal(birthday.GetDay() + 1, day, 2);
     CalendarSeasonLabel season_name = GetCalendarSeasonLabel(birthday.GetSeason());
     FixedStr<15> & birthday_text = fields[NEW_GAME_IDENTITY_BIRTHDAY];
     birthday_text += season_name;
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
     birthday_text += gText_NewGameIdentity_BirthMonthSuffix;
-#endif
     birthday_text += day;
-#if defined(REGION_JP)
     birthday_text += gText_NewGameIdentity_BirthDaySuffix;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    birthday_text += day;
 #endif
     fields[NEW_GAME_IDENTITY_FARM_NAME] = farm_name;
     fields[NEW_GAME_IDENTITY_DOG_NAME] = dog_name;
@@ -238,9 +236,6 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
                 index * ValueTiles * TILE_SIZE_4BPP, bytes);
         }
     }
-
-    // The dog name label supplies a full-width space for the blank tile.
-    u16 const blank = FirstLabelTile + NEW_GAME_IDENTITY_DOG_NAME * LabelTiles + 2;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     for (index = 0; index < FieldCount; ++index)
         core->value_buffers[index].Clear();
@@ -280,7 +275,15 @@ void InitializeNewGameIdentityScreen(NewGameIdentityCore * core)
                 value_span + index * LabelTiles * TILE_SIZE_4BPP, bytes);
         }
     }
+#endif
 
+#if defined(UNIFY_REGIONS)
+    // Keep the background independent of the spaces in translated labels.
+    u16 const blank = FrameTileBase - 1;
+    FillHardwareDma3(0, BG_VRAM_TILES[blank], TILE_SIZE_4BPP);
+#elif defined(REGION_JP)
+    u16 const blank = FirstLabelTile + NEW_GAME_IDENTITY_DOG_NAME * LabelTiles + 2;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     u16 const blank = FirstLabelTile + 4;
 #endif
 

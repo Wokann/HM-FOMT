@@ -51,6 +51,11 @@ char const gText_Cooking_FollowRecipe[] =
 char const gText_Cooking_ImproviseRecipe[] =
     "アレンジしてみる";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_ImproviseRecipe_2[] =
+    "アレンジしてみる";
+#endif
+
 char const gText_Cooking_MakeAnotherRecipe[] =
     "別のお料理を作る";
 
@@ -120,8 +125,16 @@ char const gText_Cooking_Recipe_UseIngredients[] =
 char const gText_Cooking_Recipe_Empty[] =
     "";
 
+#ifdef UNIFY_REGIONS
+char const gText_Cooking_Recipe_StorageItems[] =
+    "持ち物";
+
+char const gText_Cooking_Recipe_StorageFridge[] =
+    "　　　冷蔵庫";
+#else
 char const gText_Cooking_Recipe_StorageHeader[] =
     "持ち物冷蔵庫";
+#endif
 
 char const gText_Cooking_Recipe_SelectionNames[13][11] = {
     "　　　　　",

@@ -1,3 +1,5 @@
+#include "decimal_text.hh"
+#include "config.h"
 #include "constants/tools.h"
 #include "hardware_display_state.hh"
 #include "hardware_dma.hh"
@@ -721,15 +723,9 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
             char stamina_text[8];
             char fatigue_text[8];
             char maximum_stamina_text[8];
-#if defined(REGION_JP)
-            FormatFullWidthDecimal(stamina, stamina_text, 3);
-            FormatFullWidthDecimal(fatigue, fatigue_text, 3);
-            FormatFullWidthDecimal(maximum_stamina, maximum_stamina_text, 3);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            FormatSignedDecimal(stamina, stamina_text, 3);
-            FormatSignedDecimal(fatigue, fatigue_text, 3);
-            FormatSignedDecimal(maximum_stamina, maximum_stamina_text, 3);
-#endif
+            FormatMenuDecimal(stamina, stamina_text, 3);
+            FormatMenuDecimal(fatigue, fatigue_text, 3);
+            FormatMenuDecimal(maximum_stamina, maximum_stamina_text, 3);
             ((((((((output += gText_ToolStatus_GemOfTruth)
                 += gText_ToolStatus_EnergyLabel) += stamina_text)
                 += gText_ToolStatus_ValueSeparator) += maximum_stamina_text)
@@ -742,11 +738,7 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         }
     } else if (id == ITEM_TOOL_PEDOMETER) {
         char number[24];
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(core->save->farmer.GetStepCount(), number, 10);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(core->save->farmer.GetStepCount(), number, 10);
-#endif
+        FormatMenuDecimal(core->save->farmer.GetStepCount(), number, 10);
         ((output += gText_ToolStatus_PedometerLabel) += number)
             += gText_ToolStatus_PedometerStepsSuffix;
         result = output;
@@ -757,7 +749,7 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         output += gText_ToolStatus_DescriptionQuoteOpen;
         while (*description != '\r')
             output.AppendByte(*description++);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
         output += gText_ToolStatus_DescriptionQuoteClose;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         output += gText_ToolStatus_DescriptionQuoteOpen;
@@ -771,33 +763,28 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
         output += gText_ToolStatus_DescriptionQuoteOpen;
         while (*description != '\r')
             output.AppendByte(*description++);
-#if defined(REGION_JP)
+#if defined(BUGFIX) || defined(REGION_JP)
         output += gText_ToolStatus_DescriptionQuoteClose;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         output += gText_ToolStatus_DescriptionQuoteOpen;
 #endif
         while (*description)
             output.AppendByte(*description++);
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(func_0800E94C(core->save->farmer), number, 3);
+        FormatMenuDecimal(func_0800E94C(core->save->farmer), number, 3);
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         ((output += gText_ToolStatus_RemainingSquaresPrefix) += number)
             += gText_ToolStatus_RemainingSquaresSuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(func_0800E94C(core->save->farmer), number, 3);
         (output += number) += gText_ToolStatus_RemainingSquaresSuffix;
 #endif
         result = output;
     } else if ((id >= ITEM_TOOL_WATERING_CAN_COPPER && id <= ITEM_TOOL_WATERING_CAN_MYSTRILE)
         || id == ITEM_TOOL_WATERING_CAN_BLESSED || id == ITEM_TOOL_WATERING_CAN_MYTHIC) {
         char number[8];
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(func_0800E94C(core->save->farmer), number, 3);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(func_0800E94C(core->save->farmer), number, 3);
-#endif
+        FormatMenuDecimal(func_0800E94C(core->save->farmer), number, 3);
         char const * const & description = tool.GetDesc();
         FixedStr<99> & text = (output += description);
-#if defined(REGION_JP)
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
         ((text += gText_ToolStatus_RemainingSquaresPrefix) += number)
             += gText_ToolStatus_RemainingSquaresSuffix;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -872,19 +859,21 @@ extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * 
     case HELD_ITEM_KIND_BASKET: {
         char count[12];
         output = gText_ItemStatus_BasketName;
-#if defined(REGION_JP)
-        FormatFullWidthDecimal(core->save->shipping_basket.GetSize(), count, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        FormatSignedDecimal(core->save->shipping_basket.GetSize(), count, 0);
-#endif
+        u32 const size = core->save->shipping_basket.GetSize();
+        FormatMenuDecimal(size, count, 0);
         FixedStr<99> & basket_text = (output += gText_ItemStatus_BasketDescription);
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if defined(UNIFY_REGIONS) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         basket_text += gText_ItemStatus_BasketHoldingPrefix;
 #endif
         // Keep the count destination separate from the optional prefix.
         FixedStr<99> & quantity = basket_text;
         quantity += count;
+#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && !defined(REGION_JP))
+        quantity += (size == 1 ? gText_ItemStatus_BasketHoldingSingularSuffix
+                               : gText_ItemStatus_BasketHoldingSuffix);
+#else
         quantity += gText_ItemStatus_BasketHoldingSuffix;
+#endif
         result = output;
         break;
     }

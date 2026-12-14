@@ -13,8 +13,18 @@ extern char const gText_NewGameMenu_Blank[] ALIGN(4) =
 extern char const gText_NewGameMenu_ChoiceNumber1[] ALIGN(4) =
     "その１";
 
+#ifdef UNIFY_REGIONS
+extern char const gText_NewGameMenu_ControlOption1[] ALIGN(4) =
+    "その１";
+#endif
+
 extern char const gText_NewGameMenu_ChoiceNumber2[] ALIGN(4) =
     "その２";
+
+#ifdef UNIFY_REGIONS
+extern char const gText_NewGameMenu_ControlOption2[] ALIGN(4) =
+    "その２";
+#endif
 
 extern char const gText_NewGameMenu_ControlSettings[] ALIGN(4) =
     "移動設定";

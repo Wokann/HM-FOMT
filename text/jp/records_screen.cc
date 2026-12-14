@@ -21,14 +21,21 @@ char const gText_Records_Results[] =
 char const gText_Records_FishUnit[] =
     "匹";
 
+#ifdef UNIFY_REGIONS
+char const gText_Records_MoleCountSuffix[] =
+    "匹";
+#endif
+
 char const gText_Records_MeterUnit[] =
     "ｍ";
 
 char const gText_Records_CentimeterUnit[] =
     "ｃｍ";
 
+#ifndef UNIFY_REGIONS
 char const gText_Records_Separator[] =
     " ";
+#endif
 
 char const gText_Records_Other[] =
     "その他";

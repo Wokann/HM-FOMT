@@ -1,3 +1,4 @@
+#include "config.h"
 #include "scene_carpenter_shop.hh"
 
 char const gText_Carpenter_Lumber[] =
@@ -87,9 +88,12 @@ char const gText_Carpenter_DoghouseCost[] =
 char const gText_Carpenter_BlueDoghouse[] =
     "Blaue Hundehütte";
 
+// All three doghouses cost the same. The blue one uses the wrong thousands separator.
+#ifndef BUGFIX
 char const gText_Carpenter_BlueDoghouseCost[] =
     "Gold           20,000G\r\n"
     "Nutzholz       500 Stück";
+#endif
 
 char const gText_Carpenter_StrangeDoghouse[] =
     "Seltsame Hundeh.";

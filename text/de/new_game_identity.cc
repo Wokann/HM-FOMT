@@ -4,6 +4,14 @@ extern char const gText_NewGameIdentity_PlayerName[] ALIGN(4) =
 extern char const gText_NewGameIdentity_PlayerBirthday[] ALIGN(4) =
     "Dein Geburtst.";
 
+#ifdef UNIFY_REGIONS
+extern char const gText_NewGameIdentity_BirthMonthSuffix[] ALIGN(4) =
+    "";
+
+extern char const gText_NewGameIdentity_BirthDaySuffix[] ALIGN(4) =
+    "";
+#endif
+
 extern char const gText_NewGameIdentity_FarmName[] ALIGN(4) =
     "Name der Farm ";
 

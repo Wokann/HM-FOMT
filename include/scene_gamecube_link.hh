@@ -1,6 +1,7 @@
 #ifndef SCENE_GAMECUBE_LINK_HH
 #define SCENE_GAMECUBE_LINK_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -375,7 +376,7 @@ extern char const gText_LinkCommunication_OtherPlayerCanceled[];
 extern char const gText_LinkCommunication_IncompatibleGameData[];
 extern char const gText_LinkCommunication_ExchangeRestriction[];
 extern char const gText_LinkCommunication_ActionQuestion[];
-#if defined(REGION_DE)
+#if defined(REGION_DE) && !defined(UNIFY_REGIONS)
 extern char const gText_LinkCommunication_Yes_2[];
 extern char const gText_LinkCommunication_No_2[];
 #endif

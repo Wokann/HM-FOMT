@@ -1,3 +1,4 @@
+#include "decimal_text.hh"
 #include "constants/articles.h"
 #include "constants/portraits.h"
 #include "money_account.hh"
@@ -210,12 +211,8 @@ void SpecialMerchantShopSceneCore::Run()
                                     && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_ARTICLE
                                     && save->farmer.held_item.GetArticle().GetId() == entry.item_id)
                                     held_amount = 1;
-                                char amount[16];
-#if defined(REGION_JP)
-                                FormatFullWidthDecimal(bag_amount + held_amount + shelf_amount, amount, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                FormatSignedDecimal(bag_amount + held_amount + shelf_amount, amount, 7);
-#endif
+                                char amount[SHOP_QUANTITY_BUFFER_SIZE];
+                                FormatMenuDecimal(bag_amount + held_amount + shelf_amount, amount, SHOP_QUANTITY_DIGITS);
                                 Article article(entry.item_id);
                                 description.Clear();
                                 char const * const & name = article.GetName();

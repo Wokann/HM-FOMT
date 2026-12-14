@@ -1323,10 +1323,12 @@ char const gText_Item_Food_FailedDrink_Name[] =
     "Failed Drink";
 #endif
 
+#ifndef UNIFY_REGIONS
 char const gText_Item_Food_FailedRecipe_Description[] =
     "Failure\r\n"
     "Too bad the recipe didn't\r\n"
     "work out...";
+#endif
 
 char const gText_Item_Food_FailedPotDish_Name[] =
 // Follow the existing Missl. Gericht naming; translate the missing subtype from JP.

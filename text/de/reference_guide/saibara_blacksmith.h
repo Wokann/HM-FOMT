@@ -33,8 +33,14 @@ ReferenceGuide gReferenceGuide_SaibaraBlacksmith = {
     " Werkzeuge aufrüsten, wenn",
     " er fragt, was du willst.",
     " Dann wähle das Werkzeug",
+#ifdef BUGFIX
+    // Move the ore to the previous line so the final period fits.
+    " zum Aufrüsten und das Erz,",
+    " das du benutzen willst.",
+#else
     " zum Aufrüsten und das ",
     " Erz, das du benutzen willst.",
+#endif
     " Während das Werkzeug",
     " aufgerüstet wird, kannst du",
     " es nicht benutzen, also ",

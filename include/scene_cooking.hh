@@ -1,6 +1,7 @@
 #ifndef SCENE_COOKING_HH
 #define SCENE_COOKING_HH
 
+#include "config.h"
 #include "scene.hh"
 #include "smart_ptr.hh"
 
@@ -159,7 +160,12 @@ extern char const gText_Cooking_Recipe_Ingredients[];
 extern char const gText_Cooking_Recipe_UseIngredients[];
 extern char const gText_Cooking_Recipe_IngredientsRequired[];
 extern char const gText_Cooking_Recipe_Empty[];
+#ifdef UNIFY_REGIONS
+extern char const gText_Cooking_Recipe_StorageItems[];
+extern char const gText_Cooking_Recipe_StorageFridge[];
+#else
 extern char const gText_Cooking_Recipe_StorageHeader[];
+#endif
 extern char const gText_Cooking_Recipe_SelectionNames[13][11];
 extern char const gText_Cooking_ResultFailure[];
 extern char const gText_Cooking_ResultSuccessNewRecipe[];
@@ -167,11 +173,8 @@ extern char const gText_Cooking_ResultSuccess[];
 extern char const gText_Cooking_ResultComparison[];
 
 extern char const gText_Cooking_Recipe_LeaveAsIs[];
-#if defined(REGION_JP)
 extern char const gText_Cooking_Recipe_LeaveAsIs_2[];
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 extern char const gText_Cooking_ImproviseRecipe_2[];
-#endif
 
 #pragma interface "scene_cooking.hh"
 inline UiTextSubstitution CookingTextVariables::Lookup(u32 code)

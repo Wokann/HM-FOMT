@@ -13,7 +13,7 @@ char const gText_AnimalMemorial_PageBreak[] =
 char const gText_AnimalMemorial_Header[] =
     "今日";
 
-char const gText_AnimalMemorial_FarmPrefix[] =
+char const gText_AnimalMemorial_FarmSuffix[] =
     "牧場の動物が";
 
 char const gText_AnimalMemorial_PassedAway[] =

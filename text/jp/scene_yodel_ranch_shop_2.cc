@@ -15,6 +15,11 @@ char const gText_LivestockShop_StatusHealthy[] =
 char const gText_LivestockShop_StatusSpacer[] =
     "　";
 
+#ifdef UNIFY_REGIONS
+char const gText_LivestockShop_AgeSingular[] =
+    "才\r\n　　　　　　　　　";
+#endif
+
 char const gText_LivestockShop_Age[] =
     "才\r\n　　　　　　　　　";
 
@@ -74,7 +79,12 @@ char const gText_LivestockShop_ComeAgain[] =
 char const gText_LivestockShop_PurchaseConfirmation[] =
     "おや、いいのかの？{Press}";
 
-char const gText_LivestockShop_PricePrompt[] =
+#ifdef UNIFY_REGIONS
+char const gText_LivestockShop_PricePromptPrefix[] =
+    "";
+#endif
+
+char const gText_LivestockShop_PricePromptSuffix[] =
     "Ｇでどうかの？";
 
 char const gText_LivestockShop_Yes[] =
@@ -109,7 +119,7 @@ char const gText_LivestockShop_AnimalPurchaseComplete[] =
 char const gText_LivestockShop_PurchaseMorePrompt[] =
     "他に買うもんはないのかの？{Press}";
 
-char const gText_LivestockShop_PurchaseDeclinedPrefix[] =
+char const gText_LivestockShop_AnimalSalePrefix[] =
     "そうか…{Press}\p"
     "じゃあ、";
 

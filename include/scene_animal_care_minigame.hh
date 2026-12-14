@@ -1,6 +1,7 @@
 #ifndef SCENE_ANIMAL_CARE_MINIGAME_HH
 #define SCENE_ANIMAL_CARE_MINIGAME_HH
 
+#include "config.h"
 #include "hardware_blend_owner.hh"
 #include "scene.hh"
 #include "ui_state.hh"
@@ -191,7 +192,7 @@ extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandYes[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_UnderstandAgain[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_Start[];
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix[];
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#if (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)) && !defined(UNIFY_REGIONS)
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix[];

@@ -1,3 +1,4 @@
+#include "config.h"
 #include "constants/articles.h"
 #include "constants/portraits.h"
 #include "decimal_text.hh"
@@ -307,6 +308,11 @@ static inline void ResetRemodelRange(ShopScreenList<u32, 3> * list, u32 * first,
 
 void CarpenterShopSceneCore::Run()
 {
+#if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
+    char const * const cancel_prompt = gText_Carpenter_AreYouSureNow;
+#elif defined(REGION_US) || defined(REGION_EU)
+    char const * const cancel_prompt = gText_Carpenter_AreYouSureNow_2;
+#endif
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
 
@@ -382,7 +388,7 @@ void CarpenterShopSceneCore::Run()
                 u32 index = catalog[selected_row];
                 *current = gCarpenterCatalog[index];
                 CarpenterCatalogEntry * entry = current;
-                char quantity_text[16];
+                char quantity_text[SHOP_QUANTITY_BUFFER_SIZE];
                 u32 space;
                 FixedStr<99> * description;
 
@@ -407,11 +413,7 @@ void CarpenterShopSceneCore::Run()
                         space = Farm::MAX_STORED_LUMBER - save->farm.GetStoredLumberCount();
                         quantity_selector.Configure(entry->gold_cost, space, 5);
                         phase = CHOOSE_QUANTITY;
-#if defined(REGION_JP)
-                        FormatFullWidthDecimal(save->farm.GetStoredLumberCount(), quantity_text, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                        FormatSignedDecimal(save->farm.GetStoredLumberCount(), quantity_text, 7);
-#endif
+                        FormatMenuDecimal(save->farm.GetStoredLumberCount(), quantity_text, SHOP_QUANTITY_DIGITS);
 
                         quantity_description[0] = terminator;
                         description = &quantity_description;
@@ -457,11 +459,7 @@ void CarpenterShopSceneCore::Run()
                                 held_one = 1;
                             if (save->farm.farm_house.GetShelf() != nullptr)
                                 owned_shelf = save->farm.farm_house.GetShelf()->GetAmountOf(ITEM_ARTICLE_GOLDEN_LUMBER);
-#if defined(REGION_JP)
-                            FormatFullWidthDecimal(owned_pack + held_one + owned_shelf, quantity_text, 7);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            FormatSignedDecimal(owned_pack + held_one + owned_shelf, quantity_text, 7);
-#endif
+                            FormatMenuDecimal(owned_pack + held_one + owned_shelf, quantity_text, SHOP_QUANTITY_DIGITS);
 
                             char * buffer = &quantity_description[0];
                             u32 terminator = 0;
@@ -790,11 +788,7 @@ void CarpenterShopSceneCore::Run()
                 }
 
                 case 2:
-#if defined(REGION_US) || defined(REGION_EU)
-                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow_2);
-#elif defined(REGION_JP) || defined(REGION_DE)
-                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow);
-#endif
+                    SetShopMessageText(this, cancel_prompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                     phase = OFFER_MORE;
                     break;
@@ -831,11 +825,7 @@ void CarpenterShopSceneCore::Run()
                 }
 
                 case 2:
-#if defined(REGION_US) || defined(REGION_EU)
-                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow_2);
-#elif defined(REGION_JP) || defined(REGION_DE)
-                    SetShopMessageText(this, gText_Carpenter_AreYouSureNow);
-#endif
+                    SetShopMessageText(this, cancel_prompt);
                     dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                     phase = REBUILD_MAIN_CATALOG;
                     break;
@@ -897,9 +887,9 @@ CarpenterCatalogEntry const gCarpenterCatalog[] = {
     { gText_Carpenter_SquareWindowWithoutShutters, 25000    , 300, Gotz::CONSTRUCTION_WINDOW_WITHOUT_SHUTTERS, gText_Carpenter_WindowCost },
     { gText_Carpenter_RoundWindow                , 25000    , 300, Gotz::CONSTRUCTION_ROUND_WINDOW           , gText_Carpenter_WindowCost },
     { gText_Carpenter_RedDoghouse                , 20000    , 500, Gotz::CONSTRUCTION_RED_DOGHOUSE           , gText_Carpenter_DoghouseCost },
-#if defined(REGION_DE)
+#if defined(REGION_DE) && !defined(BUGFIX)
     { gText_Carpenter_BlueDoghouse               , 20000    , 500, Gotz::CONSTRUCTION_BLUE_DOGHOUSE          , gText_Carpenter_BlueDoghouseCost },
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
+#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     { gText_Carpenter_BlueDoghouse               , 20000    , 500, Gotz::CONSTRUCTION_BLUE_DOGHOUSE          , gText_Carpenter_DoghouseCost },
 #endif
     { gText_Carpenter_StrangeDoghouse            , 20000    , 500, Gotz::CONSTRUCTION_STRANGE_DOGHOUSE       , gText_Carpenter_DoghouseCost },

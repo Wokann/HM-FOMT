@@ -19,6 +19,10 @@
 #include "decimal_text.hh"
 #include "hardware_dma_queue.hh"
 
+#ifdef UNIFY_REGIONS
+#include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
+#endif
+
 extern HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder;
 
 HarvestSpriteHarvestingCore::HarvestSpriteHarvestingCore(HarvestSpriteHarvestingSetup const & setup)
@@ -163,15 +167,9 @@ extern "C" void InitializeHarvestingMinigameDisplay(HarvestSpriteHarvestingCore 
     *timer_palette = RGB(30, 26, 25);
     FillHardwareDma3(0, &core->timer_sprite, sizeof(core->timer_sprite));
 
-#if defined(REGION_JP)
-    char countdown_text[7];
-    FormatFullWidthDecimal(core->seconds_remaining, countdown_text, 0);
-    const u32 timer_x = 200;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    char countdown_text[4];
-    FormatSignedDecimal(core->seconds_remaining, countdown_text, 0);
-    const u32 timer_x = 208;
-#endif
+    char countdown_text[3 * MENU_DIGIT_WIDTH + 1];
+    FormatMenuDecimal(core->seconds_remaining, countdown_text, 0);
+    const u32 timer_x = 216 - 8 * MENU_DIGIT_WIDTH;
     timer_palette = OBJ_PLTT_BANKS[2];
     *timer_palette++ = RGB(0, 31, 0);
     *timer_palette++ = RGB(3, 24, 0);
@@ -349,13 +347,8 @@ extern "C" void UpdateHarvestingCountdown(HarvestSpriteHarvestingCore * core, i3
         --core->seconds_remaining;
         if (core->seconds_remaining == 9)
             core->music_player_0.SetTempo(384);
-#if defined(REGION_JP)
-        char text[7]; // Three full-width digits and a terminator cover every u8 value.
-        FormatFullWidthDecimal(core->seconds_remaining, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        char text[4];
-        FormatSignedDecimal(core->seconds_remaining, text, 0);
-#endif
+        char text[3 * MENU_DIGIT_WIDTH + 1];
+        FormatMenuDecimal(core->seconds_remaining, text, 0);
         if (core->seconds_remaining <= 9) {
 #if defined(REGION_JP)
             char const zero[] = "０";
@@ -663,6 +656,21 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 
 extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core)
 {
+#ifdef UNIFY_REGIONS
+    struct ScorePrompt {
+        char digits[3 * MENU_DIGIT_WIDTH + 1];
+        char message[sizeof(gText_HarvestSpriteMiniGame_Harvest_ScorePrefix) - 1
+            + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix)];
+        u16 display_flags;
+        i32 score_pending;
+        i32 elapsed_frames;
+    } prompt;
+
+    FormatMenuDecimal(core->target_score, prompt.digits, 0);
+    strcpy(prompt.message, gText_HarvestSpriteMiniGame_Harvest_ScorePrefix);
+    strcat(prompt.message, prompt.digits);
+    strcat(prompt.message, gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix);
+#else
 #if defined(REGION_JP)
     enum {
         DigitCapacity = 8,
@@ -697,11 +705,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         i32 elapsed_frames;
     } prompt;
 
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(core->target_score, prompt.digits, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(core->target_score, prompt.digits, 0);
-#endif
+    FormatMenuDecimal(core->target_score, prompt.digits, 0);
 
     // Form each stack-buffer argument before loading its source symbol.
     char * const prefix_copy_buffer = prompt.prefix_copy;
@@ -727,6 +731,7 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
 #endif
     strcat(message, prompt.digits);
     strcat(message, suffix);
+#endif
 
     // Store the pending flag through r3 before clearing the frame counter.
     register i32 pending_value asm("r3") = 1;
@@ -969,11 +974,7 @@ static inline void DrawHarvestingResultNumber(HarvestSpriteHarvestingCore * core
                                               char * text,
                                               ObjTileCollectionEntry const * tile_slot = nullptr)
 {
-#if defined(REGION_JP)
-    FormatFullWidthDecimal(value, text, 0);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    FormatSignedDecimal(value, text, 0);
-#endif
+    FormatMenuDecimal(value, text, 0);
     core->result_tiles[row].Clear();
     if (row != 1) {
         i32 x = UiTextTileBuffer<4>::TileWidth * 8 - strlen(text) * 8;
@@ -1420,7 +1421,9 @@ HarvestSpriteInstructionPortraitOrder const gHarvestingInstructionPortraitOrder 
     { 4, 0, 1, 6, 3, 2, 5 },
 };
 
+#ifndef UNIFY_REGIONS
 #include FOMT_TEXT_INCLUDE(scene_harvesting_minigame_2.cc)
+#endif
 
 // The first three entries select the success and alternate result animations.
 // The remaining entries are two rows of four action stages.
