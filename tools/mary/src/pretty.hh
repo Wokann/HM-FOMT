@@ -19,7 +19,8 @@ std::string format_statements(const std::vector<Statement> &statements,
 std::string format_mary_c(const std::string &name,
                           const std::vector<Statement> &statements,
                           const Charmap *map = nullptr,
-                          std::optional<Integer> id = std::nullopt);
+                          std::optional<Integer> id = std::nullopt,
+                          std::string *text_table = nullptr);
 std::string format_legacy(Integer id,
                           const std::string &name,
                           const std::vector<Statement> &statements,

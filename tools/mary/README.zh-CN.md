@@ -38,7 +38,7 @@ Mary-C 是主要维护格式。`.mary.c`／`.mary.h` 后缀用于 C 语法高亮
 编译，不能交给普通 C 编译器。旧 DSL 的编译功能也保留。
 
 ```sh
-./mary compile decompiled_text/fomt_us/script_1.mary.c --mary-c \
+./mary compile decompiled_text/fomt_us/script/EventScript_0001.mary.c --mary-c \
   --charmap charmap.txt --binary -o script.riff
 
 ./mary compile script.mary --binary -o script.riff
@@ -63,12 +63,12 @@ Mary-C 是主要维护格式。`.mary.c`／`.mary.h` 后缀用于 C 语法高亮
   -o decompiled_text/fomt_us
 ```
 
-默认不加载原版命名或常量适配表，使用 `script_N` 等通用名称，并通过 `mary_ir`
+默认不加载原版命名或常量适配表，使用 `EventScript_NNNN` 等通用名称，并通过 `mary_ir`
 显式列出编号指令。文本仍由选定码表转为可编辑内容。
 这样不会假设改版的调用编号、常量和脚本顺序仍具有原版含义。
 
 ```c
-mary_script(1) void script_1(void)
+void EventScript_0001(void)
 {
     mary_ir
     {
@@ -82,8 +82,29 @@ mary_script(1) void script_1(void)
 编号形式保留物理 STR 表、标签、跳转、switch 分支及栈指令，不猜测函数参数和用途。
 旧 DSL 用 `ir` 表示同一套无损指令。
 
-若显式提供 `--library`，可以根据其调用形状生成结构化的通用源码；函数名称仍会转为
-`func_N`／`proc_N`，不会套用原版常量名。
+### 导出脚本和头文件
+
+`--all --mary-c` 把常量表、调用表和脚本编号表放在 `include/`，脚本放在
+`script/`。函数通过脚本表取得编号。显式提供 `--library` 时保留表中的函数名
+和参数形态，其余编号保持数字形式。请选择与目标游戏调用编号一致的表。
+
+```sh
+./mary decompile rom/fomt_us.gba --all --mary-c --split-text \
+  --library goodies/fomt_callables.mary.h --charmap charmap.txt -o exported
+./mary bundle exported/script --charmap charmap.txt -o rebuilt
+```
+
+默认将文本写在脚本中。`--split-text` 将存在的文本表写入同名的
+`text/*.mary.h`，需要 `-o` 和调用表（`--library` 或 `--vanilla-names`）。
+原始 `mary_ir` 中的字符串随指令保存。指定单个输出文件时保留文件名，
+`include/` 和可选的 `text/` 建在该文件旁。标准输出仍用 `mary_script(ID)`
+标明编号。
+
+整套导出使用 `#include "../include/fomt_callables.mary.h"` 和
+`#include "../text/EventScript_0001.mary.h"` 等相对路径。移动文件时可相应修改
+路径，也可改用文件名并在编译时指定 `-I exported/include -I exported/text`。
+引号中的路径相对于当前引用文件解析，然后按 `-I` 顺序查找。显式指定的元数据
+表也可以满足找不到文件的短名称引用，但不会覆盖显式相对路径。
 
 ### 显式启用原版适配
 
@@ -132,10 +153,10 @@ Mary 按显式路径读取，不安装另一份表去覆盖它们。
 ## 导入 ROM 副本
 
 ```sh
-./mary import rom/fomt_us.gba decompiled_text/fomt_us -o edited.gba \
+./mary import rom/fomt_us.gba decompiled_text/fomt_us/script -o edited.gba \
   --charmap charmap.txt --dry-run
 
-./mary import rom/fomt_us.gba decompiled_text/fomt_us -o edited.gba \
+./mary import rom/fomt_us.gba decompiled_text/fomt_us/script -o edited.gba \
   --charmap charmap.txt
 ```
 

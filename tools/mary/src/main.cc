@@ -94,7 +94,7 @@ Arguments arguments(const std::vector<std::string> &input)
                                         "relocate-pointer-table",
                                         "layout" };
     const std::set<std::string> flags{ "binary",  "print-ir",      "mary-c", "all",    "force",
-                                       "dry-run", "vanilla-names", "help",   "version" };
+                                       "dry-run", "vanilla-names", "split-text", "help", "version" };
     for (std::size_t i = 1; i < input.size(); ++i)
     {
         auto item = input[i];
@@ -181,8 +181,10 @@ void help()
            "  Use --source-map-version 2 for file-aware code, text, and include locations.\n"
            "Bundle: --dep-target path also makes that target depend on the bundle inputs.\n"
            "Decompile: --mary-c selects .mary.c; --print-ir adds a listing.\n"
-           "  Default: neutral script/variable/callable IDs, with lossless numbered IR\n"
-           "  when callable shapes are unavailable. --library explicitly supplies shapes.\n"
+           "  --all --mary-c writes script/ and include/ under the output directory.\n"
+           "  --library supplies callable names and signatures for structured Mary-C.\n"
+           "  --split-text writes structured Mary-C text tables to text/ (requires -o).\n"
+           "  Without callable signatures, export numbered IR with inline strings.\n"
            "  --vanilla-names opts into the original game's names/constants. Optional\n"
            "  --symbols path overrides the original adaptation's text/local metadata.\n"
            "  --pointer-table N --pointer-count N select a modified ROM's script table.\n"
@@ -584,7 +586,7 @@ fs::path adaptation_file(const fs::path &tool, const std::string &name)
     throw std::runtime_error("original adaptation is unavailable: " + name +
                              "; provide the matching header path explicitly");
 }
-ConstScope generic_scope(const ConstScope &source)
+ConstScope generic_scope(const ConstScope &source, bool keep_names)
 {
     ConstScope result;
     for (auto &entry : source.callables)
@@ -595,7 +597,9 @@ ConstScope generic_scope(const ConstScope &source)
                 type = ValueType::Integer;
         if (callable.return_type.kind == ValueType::User)
             callable.return_type = ValueType::Integer;
-        auto name = (callable.is_function() ? "func_" : "proc_") + std::to_string(callable.id);
+        auto name = keep_names ? entry.first
+                               : (callable.is_function() ? "func_" : "proc_") +
+                                     std::to_string(callable.id);
         result.callables[name] = std::move(callable);
     }
     return result;
@@ -717,7 +721,7 @@ void decompile(const Arguments &args, const fs::path &tool)
             named_table->add_constants(scope);
     }
     else
-        scope = generic_scope(scope);
+        scope = generic_scope(scope, args.flag("mary-c"));
     auto table = args.number("pointer-table"), count = args.number("pointer-count"),
          offset = args.number("offset"), id = args.number("script-id");
     if (table.has_value() != count.has_value())
@@ -726,6 +730,21 @@ void decompile(const Arguments &args, const fs::path &tool)
         throw std::runtime_error("--offset cannot be combined with table selection or --all");
     if (args.flag("all") && id)
         throw std::runtime_error("--all cannot be combined with --script-id");
+    auto destination = args.path("output");
+    const bool split_text = args.flag("split-text");
+    if (split_text && (!args.flag("mary-c") || !destination || scope.callables.empty()))
+        throw std::runtime_error("--split-text requires --mary-c, -o and a callable library");
+    if (args.flag("all") && !destination)
+        throw std::runtime_error("--all requires -o output-directory");
+    const auto script_name = [&](std::size_t slot)
+    {
+        auto number = std::to_string(slot);
+        if (!destination || !args.flag("mary-c"))
+            return "script_" + number;
+        if (number.size() < 4)
+            number.insert(0, 4 - number.size(), '0');
+        return "EventScript_" + number;
+    };
     std::vector<DecompileEntry> entries;
     ScriptTable output_table;
     if (args.flag("all") || id)
@@ -749,7 +768,7 @@ void decompile(const Arguments &args, const fs::path &tool)
             auto &where = layout.scripts[i];
             output_table.slots.push_back(
                 where ? std::optional<std::string>(named_table ? *named_table->slots[i]
-                                                               : "script_" + std::to_string(i))
+                                                               : script_name(i))
                       : std::nullopt);
             if (id && *id != i)
                 continue;
@@ -773,34 +792,39 @@ void decompile(const Arguments &args, const fs::path &tool)
             throw std::runtime_error("offset is outside input");
         Bytes backing(bytes.begin() + at, bytes.end());
         entries.push_back({ 0, decode_script(backing) });
-        output_table.slots.push_back(std::string("script_0"));
+        output_table.slots.push_back(script_name(0));
     }
-    auto destination = args.path("output");
-    if (args.flag("all") && !destination)
-        throw std::runtime_error("--all requires -o output-directory");
-    std::optional<fs::path> directory;
+    fs::path root, script_dir;
     if (destination)
     {
-        directory = args.flag("all") ? *destination : destination->parent_path();
-        if (directory->empty())
-            *directory = ".";
-        fs::create_directories(*directory);
+        root = args.flag("all") ? *destination : destination->parent_path();
+        if (root.empty())
+            root = ".";
+        script_dir = args.flag("all") && args.flag("mary-c") ? root / "script" : root;
+        fs::create_directories(script_dir);
     }
+    const auto include = [&](const fs::path &file)
+    {
+        return "#include \"" + file.lexically_relative(script_dir).generic_u8string() + "\"\n";
+    };
     bool raw = scope.callables.empty();
     std::string includes;
     if (args.flag("mary-c"))
     {
         includes = "#define " + *target + "\n";
-        if (directory)
+        if (destination)
         {
-            write_text(*directory / names.constants,
+            auto headers = root / "include";
+            fs::create_directories(headers);
+            write_text(headers / names.constants,
                        vanilla ? constant_source
                                : "/* Neutral export has no original named constants. */\n");
-            write_text(*directory / names.callables,
+            write_text(headers / names.callables,
                        vanilla ? library_source : callable_header(scope));
-            write_text(*directory / names.scripts, render_script_table(output_table));
-            includes += "#include \"" + names.constants + "\"\n#include \"" + names.callables +
-                        "\"\n#include \"" + names.scripts + "\"\n\n";
+            write_text(headers / names.scripts, render_script_table(output_table));
+            includes += include(headers / names.constants);
+            includes += include(headers / names.callables);
+            includes += include(headers / names.scripts) + "\n";
         }
         else if (vanilla)
         {
@@ -815,17 +839,20 @@ void decompile(const Arguments &args, const fs::path &tool)
         includes = "#include \"" + assembler_path(*library) + "\"\n\n";
     for (auto &entry : entries)
     {
-        std::string name = output_table.slots[entry.id] ? *output_table.slots[entry.id]
-                                                        : "script_" + std::to_string(entry.id);
+        const auto name = output_table.slots[entry.id].value_or(script_name(entry.id));
         std::string text = includes;
         if (!entry.script)
             text += "/* Script slot " + std::to_string(entry.id) + " is NULL. */\n";
         else if (raw)
         {
-            text += args.flag("mary-c") ? "mary_script(" + std::to_string(entry.id) + ") void " +
-                                              name + "(void)\n{\n    mary_ir\n    {\n"
-                                        : "script " + std::to_string(entry.id) + " " + name +
-                                              "\n{\n    ir\n    {\n";
+            if (args.flag("mary-c"))
+            {
+                if (!destination)
+                    text += "mary_script(" + std::to_string(entry.id) + ") ";
+                text += "void " + name + "(void)\n{\n    mary_ir\n    {\n";
+            }
+            else
+                text += "script " + std::to_string(entry.id) + " " + name + "\n{\n    ir\n    {\n";
             text += format_ir(*entry.script, 2, map ? &*map : nullptr) + "    }\n}\n";
         }
         else
@@ -845,18 +872,29 @@ void decompile(const Arguments &args, const fs::path &tool)
                 }
             }
             auto body = decompile_script(*entry.script, scope, name, text_names, local_types);
-            text += args.flag("mary-c")
-                        ? format_mary_c(name,
-                                        body,
-                                        map ? &*map : nullptr,
-                                        directory ? std::nullopt
-                                                  : std::optional<Integer>(Integer(entry.id)))
-                        : format_legacy(Integer(entry.id), name, body, map ? &*map : nullptr);
+            if (args.flag("mary-c"))
+            {
+                std::string table;
+                auto code = format_mary_c(name, body, map ? &*map : nullptr,
+                                          destination ? std::nullopt
+                                                      : std::optional<Integer>(Integer(entry.id)),
+                                          split_text ? &table : nullptr);
+                if (!table.empty())
+                {
+                    auto header = root / "text" / (name + ".mary.h");
+                    fs::create_directories(header.parent_path());
+                    write_text(header, table);
+                    text += include(header) + "\n";
+                }
+                text += code;
+            }
+            else
+                text += format_legacy(Integer(entry.id), name, body, map ? &*map : nullptr);
         }
         if (entry.script && args.flag("print-ir"))
             text += '\n' + ir_comment(*entry.script, map ? &*map : nullptr);
         if (args.flag("all"))
-            write_text(*directory / (name + (args.flag("mary-c") ? ".mary.c" : ".mary")), text);
+            write_text(script_dir / (name + (args.flag("mary-c") ? ".mary.c" : ".mary")), text);
         else
             output(args, text);
     }

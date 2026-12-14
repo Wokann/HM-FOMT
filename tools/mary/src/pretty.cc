@@ -396,7 +396,8 @@ std::string format_statements(const std::vector<Statement> &statements,
 std::string format_mary_c(const std::string &name,
                           const std::vector<Statement> &statements,
                           const Charmap *map,
-                          std::optional<Integer> id)
+                          std::optional<Integer> id,
+                          std::string *text_table)
 {
     std::ostringstream out;
     std::size_t texts = 0;
@@ -422,8 +423,15 @@ std::string format_mary_c(const std::string &name,
             if (i + 1 != texts)
                 out << '\n';
         }
-        out << "};\n\n";
+        out << "};\n";
     }
+    if (text_table)
+    {
+        *text_table = out.str();
+        out.str("");
+    }
+    else if (texts)
+        out << '\n';
     if (id)
         out << "mary_script(" << *id << ") ";
     out << "void " << name << "(void)\n{\n";

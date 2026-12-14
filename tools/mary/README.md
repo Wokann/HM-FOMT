@@ -42,7 +42,7 @@ suffixes enable C highlighting; the language is compiled by Mary, not by a C
 compiler. The original DSL is also supported.
 
 ```sh
-./mary compile decompiled_text/fomt_us/script_1.mary.c --mary-c \
+./mary compile decompiled_text/fomt_us/script/EventScript_0001.mary.c --mary-c \
   --charmap charmap.txt --binary -o script.riff
 
 ./mary compile script.mary --binary -o script.riff
@@ -59,8 +59,9 @@ includes. Relative CLI paths, including `-I`, are resolved from the process
 working directory.
 
 `--constants`, `--library` and `--script-table` load metadata explicitly. Each
-supplied table is loaded once per request. Includes matching its standard
-metadata name or supplied filename use the explicit path.
+supplied table is loaded once per request. A bare include that cannot be
+resolved locally or through `-I` can use the supplied table by its standard
+name or filename. Explicit relative paths keep their own meaning.
 
 If `include/ready.mary.h` contains `#define READY 1`, use it in
 `src/example.mary.c` as follows.
@@ -101,13 +102,13 @@ token pasting and variadic macros are not supported.
 ```
 
 The default does **not** load original-game naming or constant tables. It writes
-neutral `script_N` names and explicit numbered instructions in a `mary_ir`
+neutral `EventScript_NNNN` names and explicit numbered instructions in a `mary_ir`
 block. Text remains editable through the selected character map. This form can
 be compiled without assuming that a modified game's callable IDs, constants or
 script names still mean what they meant in the original game.
 
 ```c
-mary_script(1) void script_1(void)
+void EventScript_0001(void)
 {
     mary_ir
     {
@@ -122,9 +123,30 @@ The numbered form preserves the physical STR table, labels, branches, switch
 cases and stack operations. It is not a guess at a callable's arguments or
 meaning. The legacy DSL uses `ir` for the same instruction representation.
 
-An explicitly supplied `--library` provides callable shapes for structured
-neutral output. Names are still replaced with `func_N` / `proc_N`, and original
-constant names are not applied.
+### Export scripts and headers
+
+`--all --mary-c` writes the constants, callable and script headers to `include/`
+and the scripts to `script/`. The script table supplies the function IDs.
+An explicit `--library` preserves callable names and signatures while leaving
+other IDs numeric. Choose a library matching the target game's callable IDs.
+
+```sh
+./mary decompile rom/fomt_us.gba --all --mary-c --split-text \
+  --library goodies/fomt_callables.mary.h --charmap charmap.txt -o exported
+./mary bundle exported/script --charmap charmap.txt -o rebuilt
+```
+
+Text stays in each script by default. `--split-text` writes each nonempty
+text table to a matching `text/*.mary.h` file. It requires `-o` and a callable
+library (`--library` or `--vanilla-names`). Raw `mary_ir` retains its strings
+in the instruction stream. For a single output file, Mary keeps the chosen
+filename and places `include/` and the optional `text/` beside it. Standard
+output uses `mary_script(ID)` to record the script number.
+
+A full export uses relative paths such as `#include "../include/fomt_callables.mary.h"`
+and `#include "../text/EventScript_0001.mary.h"`. After moving files, adjust the
+relative paths or use bare filenames and compile with
+`-I exported/include -I exported/text`.
 
 ### Opt into original adaptation tables
 
@@ -183,10 +205,10 @@ those explicit paths and expands numbered script text headers from
 ## Import into a ROM copy
 
 ```sh
-./mary import rom/fomt_us.gba decompiled_text/fomt_us -o edited.gba \
+./mary import rom/fomt_us.gba decompiled_text/fomt_us/script -o edited.gba \
   --charmap charmap.txt --dry-run
 
-./mary import rom/fomt_us.gba decompiled_text/fomt_us -o edited.gba \
+./mary import rom/fomt_us.gba decompiled_text/fomt_us/script -o edited.gba \
   --charmap charmap.txt
 ```
 

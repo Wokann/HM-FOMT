@@ -95,6 +95,12 @@ void Example(void)
     auto c = format_mary_c("Example", statements, &map, 1);
     auto again = parse_mary_c(c, options, calls.scope, nullptr, &map);
     require(encode_script(again.at(0).script) == expected, "Mary-C source round trip changed bytes");
+    std::string header;
+    auto body = format_mary_c("Example", statements, &map, 1, &header);
+    require(header.find("mary_text_table") == 0 && body.find("mary_script(1)") == 0,
+            "separate text table did not leave a plain script body");
+    auto split = parse_mary_c(header + body, options, calls.scope, nullptr, &map);
+    require(encode_script(split.at(0).script) == expected, "separate text table changed bytes");
     auto legacy = format_legacy(1, "Example", statements, &map);
     auto old = parse_legacy(legacy, &map, calls.scope);
     require(encode_script(old.scripts.at(0).script) == expected, "legacy source round trip changed bytes");

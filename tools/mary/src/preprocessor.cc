@@ -546,30 +546,28 @@ class Preprocessing
             return;
         }
         const auto provided = options->provided.find(name.filename());
-        fs::path path;
-        if (provided != options->provided.end())
-            path = provided->second;
-        else if (name.is_absolute())
-            path = name;
-        else
+        auto path = result.locations.files.at(file).parent_path() / name;
+        if (!name.is_absolute() && !fs::is_regular_file(path))
         {
-            path = result.locations.files.at(file).parent_path() / name;
-            if (!fs::is_regular_file(path))
-                for (const auto &directory : options->directories)
+            for (const auto &directory : options->directories)
+            {
+                auto candidate = directory / name;
+                if (fs::is_regular_file(candidate))
                 {
-                    auto candidate = directory / name;
-                    if (fs::is_regular_file(candidate))
-                    {
-                        path = std::move(candidate);
-                        break;
-                    }
+                    path = std::move(candidate);
+                    break;
                 }
+            }
+            // Explicitly supplied metadata can also satisfy a bare include.
+            if (!name.has_parent_path() && !fs::is_regular_file(path) &&
+                provided != options->provided.end())
+                path = provided->second;
         }
         if (!fs::is_regular_file(path))
             fail(line, "include not found: " + name.generic_u8string());
         path = path.lexically_normal();
         const auto target = file_id(path), start = result.text.size();
-        if (provided == options->provided.end())
+        if (provided == options->provided.end() || !fs::equivalent(path, provided->second))
         {
             // A guard changes the macro state before a valid recursive include.
             const auto entry = std::make_pair(fs::weakly_canonical(path), macro_changes);
