@@ -38,14 +38,14 @@ HarvestSpriteAnimalCareCore::HarvestSpriteAnimalCareCore(HarvestSpriteAnimalCare
       clear_banner_archive(new IndexedResourceArchive(gMinigameClearBannerArchive)),
       miss_banner_archive(new IndexedResourceArchive(gMinigameMissBannerArchive)),
       blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state))),
-      sprite_460_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_488_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      feed_icon_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      mistake_icon_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       round_banner_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_4D8_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_500_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_528_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      golden_swirl_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      feed_cursor_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      feed_marker_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       sprite_7BC_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
-      sprite_7E4_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
+      reaction_group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0),
       music_player_0(0),
       music_player_1(1),
       music_player_2(2),
@@ -137,14 +137,14 @@ EC void ResetAnimalCareMinigameTiles(HarvestSpriteAnimalCareCore * core)
 {
     core->tiles.timer.Reset(3);
     core->tiles.round_banner.Reset(6);
-    core->tiles.unk_18.Reset(5);
-    core->tiles.unk_20.Reset(2);
-    core->tiles.unk_28.Reset(4);
-    core->tiles.unk_30.Reset(5);
-    core->tiles.unk_38.Reset(5);
-    core->tiles.unk_40.Reset(5);
+    core->tiles.golden_swirl.Reset(5);
+    core->tiles.feed_marker.Reset(2);
+    core->tiles.feed_cursor.Reset(4);
+    core->tiles.feed.Reset(5);
+    core->tiles.chicken.Reset(5);
+    core->tiles.emotion_bubble.Reset(5);
     core->tiles.result_score.Reset(6);
-    core->tiles.unk_50.Reset(6);
+    core->tiles.reaction.Reset(6);
 }
 
 extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * core)
@@ -166,12 +166,11 @@ extern "C" void LoadAnimalCareMinigameGraphics(HarvestSpriteAnimalCareCore * cor
 
 // Index the scene before selecting the field. The Thumb loops keep one byte
 // offset per stride and reload each range separately for its address and count.
-#define FRAME_ELEMENT(table, index, field)                                                             \
-    ({                                                                                                 \
-        u8 * row =                                                                                     \
-            reinterpret_cast<u8 *>((index) * sizeof(core->table[0]) + reinterpret_cast<uptr>(core));   \
-        row += offsetof(HarvestSpriteAnimalCareCore, field);                                           \
-        reinterpret_cast<__typeof__(core->field) *>(row);                                              \
+#define FRAME_ELEMENT(table, index, field) \
+    ({ \
+        uptr row = (index) * sizeof(core->table[0]) + reinterpret_cast<uptr>(core); \
+        row += offsetof(HarvestSpriteAnimalCareCore, field); \
+        reinterpret_cast<__typeof__(core->field) *>(row); \
     })
 #define FRAME_SLOT(table, index) FRAME_ELEMENT(table, index, table[0])
 #define FRAME_GROUP_RANGE(table, index, field) FRAME_ELEMENT(table, index, table[0].field)
@@ -222,116 +221,116 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
     UPLOAD_MINIGAME_GROUP(&core->state, core->round_banner_group,
         core->tiles.round_banner, 3);
 
-    core->sprite_4D8_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
-    core->sprite_4D8_parameters = new IndexedResourceSpriteParameters;
-    ResolveIndexedResourceHandle(core->sprite_4D8_handle.Get(), 0);
-    core->sprite_4D8_parameters->x = 192;
-    core->sprite_4D8_parameters->y = 0;
-    IndexedResourceSpriteParameters * const swirl_parameters = core->sprite_4D8_parameters.Get();
-    swirl_parameters->tile_offset = core->tiles.unk_18.GetTileIndex();
-    core->sprite_4D8_parameters->palette_offset = 4;
-    core->sprite_4D8_parameters->priority = 1;
-    core->sprite_4D8_parameters->mosaic = 1;
-    core->sprite_4D8_group = core->sprite_4D8_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->sprite_4D8_group.tiles.GetData(),
-                         core->tiles.unk_18.GetTileIndex(), 0,
-                         core->sprite_4D8_group.tiles.GetByteCount());
+    core->golden_swirl_handle = new IndexedResourceHandle(core->golden_swirl_archive.Get(), 0, 256);
+    core->golden_swirl_parameters = new IndexedResourceSpriteParameters;
+    ResolveIndexedResourceHandle(core->golden_swirl_handle.Get(), 0);
+    core->golden_swirl_parameters->x = 192;
+    core->golden_swirl_parameters->y = 0;
+    IndexedResourceSpriteParameters * const swirl_parameters = core->golden_swirl_parameters.Get();
+    swirl_parameters->tile_offset = core->tiles.golden_swirl.GetTileIndex();
+    core->golden_swirl_parameters->palette_offset = 4;
+    core->golden_swirl_parameters->priority = 1;
+    core->golden_swirl_parameters->mosaic = 1;
+    core->golden_swirl_group = core->golden_swirl_handle->GetGroupData();
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->golden_swirl_group.tiles.GetData(),
+                         core->tiles.golden_swirl.GetTileIndex(), 0,
+                         core->golden_swirl_group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                             core->sprite_4D8_group.palettes.GetData(), OBJ_PLTT_BANKS[4],
-                             core->sprite_4D8_group.palettes.GetByteCount());
+                             core->golden_swirl_group.palettes.GetData(), OBJ_PLTT_BANKS[4],
+                             core->golden_swirl_group.palettes.GetByteCount());
 
-    core->sprite_500_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
-    core->sprite_500_parameters = new IndexedResourceSpriteParameters;
-    core->sprite_500_handle->SetScrollDelta(256);
-    core->sprite_500_parameters->x = core->feed_cursor_x;
-    core->sprite_500_parameters->y = 64;
-    IndexedResourceSpriteParameters * const cursor_parameters = core->sprite_500_parameters.Get();
-    cursor_parameters->tile_offset = core->tiles.unk_28.GetTileIndex();
-    core->sprite_500_parameters->palette_offset = 5;
-    core->sprite_500_parameters->priority = 1;
-    core->sprite_500_parameters->mosaic = 1;
+    core->feed_cursor_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
+    core->feed_cursor_parameters = new IndexedResourceSpriteParameters;
+    core->feed_cursor_handle->SetScrollDelta(256);
+    core->feed_cursor_parameters->x = core->feed_cursor_x;
+    core->feed_cursor_parameters->y = 64;
+    IndexedResourceSpriteParameters * const cursor_parameters = core->feed_cursor_parameters.Get();
+    cursor_parameters->tile_offset = core->tiles.feed_cursor.GetTileIndex();
+    core->feed_cursor_parameters->palette_offset = 5;
+    core->feed_cursor_parameters->priority = 1;
+    core->feed_cursor_parameters->mosaic = 1;
 
     IndexedResourceHandle * feed_graphic = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
-    core->sprite_528_handle = feed_graphic;
+    core->feed_marker_handle = feed_graphic;
     ResolveIndexedResourceHandle(feed_graphic, ANIMATION_ID_2330);
-    core->sprite_528_group = core->sprite_528_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->sprite_528_group.tiles.GetData(),
-                         core->tiles.unk_20.GetTileIndex(), 0,
-                         core->sprite_528_group.tiles.GetByteCount());
+    core->feed_marker_group = core->feed_marker_handle->GetGroupData();
+    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state), core->feed_marker_group.tiles.GetData(),
+                         core->tiles.feed_marker.GetTileIndex(), 0,
+                         core->feed_marker_group.tiles.GetByteCount());
     QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-                             core->sprite_528_group.palettes.GetData(), OBJ_PLTT_BANKS[13],
-                             core->sprite_528_group.palettes.GetByteCount());
+                             core->feed_marker_group.palettes.GetData(), OBJ_PLTT_BANKS[13],
+                             core->feed_marker_group.palettes.GetByteCount());
 
     IndexedResourceSpriteParameters * feed_preview = new IndexedResourceSpriteParameters;
-    core->sprite_528_parameters = feed_preview;
-    feed_preview->tile_offset = core->tiles.unk_20.GetTileIndex();
-    core->sprite_528_parameters->palette_offset = 13;
-    core->sprite_528_parameters->priority = 1;
-    core->sprite_528_parameters->mosaic = 1;
-    core->sprite_528_parameters->y = 64;
+    core->feed_marker_parameters = feed_preview;
+    feed_preview->tile_offset = core->tiles.feed_marker.GetTileIndex();
+    core->feed_marker_parameters->palette_offset = 13;
+    core->feed_marker_parameters->priority = 1;
+    core->feed_marker_parameters->mosaic = 1;
+    core->feed_marker_parameters->y = 64;
 
     u32 slot_positions[5];
     memcpy(slot_positions, gAnimalCareInitialSpriteXPositions, sizeof(slot_positions));
     i32 i;
     for (i = 0; i < 5; ++i) {
-        IndexedResourceSpriteParameters * feed_parameters = new IndexedResourceSpriteParameters;
+        IndexedResourceSpriteParameters * marker = new IndexedResourceSpriteParameters;
         // Staging the mosaic halfword keeps the slot base ahead of the tile handle in Thumb code.
         u16 mosaic[1] = { 1 };
-        SmartPtr<IndexedResourceSpriteParameters> * owner = &core->parameters_6E0[i];
-        ObjTileCollectionEntry * tiles = &core->tiles.unk_20;
+        SmartPtr<IndexedResourceSpriteParameters> * owner = &core->slot_marker_parameters[i];
+        ObjTileCollectionEntry * tiles = &core->tiles.feed_marker;
         u32 * positions = slot_positions;
-        *owner = feed_parameters;
-        feed_parameters->tile_offset = tiles->GetTileIndex();
-        core->parameters_6E0[i]->palette_offset = 13;
-        core->parameters_6E0[i]->priority = 1;
-        core->parameters_6E0[i]->mosaic = mosaic[0];
-        core->parameters_6E0[i]->x = positions[i];
+        *owner = marker;
+        marker->tile_offset = tiles->GetTileIndex();
+        core->slot_marker_parameters[i]->palette_offset = 13;
+        core->slot_marker_parameters[i]->priority = 1;
+        core->slot_marker_parameters[i]->mosaic = mosaic[0];
+        core->slot_marker_parameters[i]->x = positions[i];
     }
 
     AnimalCareSpritePosition sprite_layout[5];
     memcpy(sprite_layout, gAnimalCareInitialFeedPositions, sizeof(sprite_layout));
     for (i = 0; i < 5; ++i) {
         IndexedResourceHandle * handle = new IndexedResourceHandle(core->feed_archive.Get(), 0, 256);
-        core->handles_550[i] = handle;
+        core->feed_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
-        core->parameters_564[i] = replacement;
-        core->parameters_564[i]->x = sprite_layout[i].x;
-        core->parameters_564[i]->y = sprite_layout[i].y;
-        IndexedResourceSpriteParameters * const sprite = core->parameters_564[i].Get();
-        sprite->tile_offset = core->tiles.unk_30.GetTileIndex() + i * 4;
-        core->parameters_564[i]->palette_offset = 9;
-        core->parameters_564[i]->priority = 1;
-        core->parameters_564[i]->mosaic = 1;
+        core->feed_parameters[i] = replacement;
+        core->feed_parameters[i]->x = sprite_layout[i].x;
+        core->feed_parameters[i]->y = sprite_layout[i].y;
+        IndexedResourceSpriteParameters * const sprite = core->feed_parameters[i].Get();
+        sprite->tile_offset = core->tiles.feed.GetTileIndex() + i * 4;
+        core->feed_parameters[i]->palette_offset = 9;
+        core->feed_parameters[i]->priority = 1;
+        core->feed_parameters[i]->mosaic = 1;
     }
 
     for (i = 0; i < 5; ++i) {
         IndexedResourceHandle * handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
-        core->handles_618[i] = handle;
+        core->chicken_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
-        core->parameters_62C[i] = replacement;
-        core->handles_618[i]->SetScrollDelta(256);
-        core->parameters_62C[i]->x = slot_positions[i];
-        core->parameters_62C[i]->y = core->chicken_y[i];
-        IndexedResourceSpriteParameters * const chicken = core->parameters_62C[i].Get();
-        chicken->tile_offset = core->tiles.unk_38.GetTileIndex() + i * 4;
-        core->parameters_62C[i]->palette_offset = 10;
-        core->parameters_62C[i]->priority = 1;
-        core->parameters_62C[i]->mosaic = 1;
+        core->chicken_parameters[i] = replacement;
+        core->chicken_handles[i]->SetScrollDelta(256);
+        core->chicken_parameters[i]->x = slot_positions[i];
+        core->chicken_parameters[i]->y = core->chicken_y[i];
+        IndexedResourceSpriteParameters * const chicken = core->chicken_parameters[i].Get();
+        chicken->tile_offset = core->tiles.chicken.GetTileIndex() + i * 4;
+        core->chicken_parameters[i]->palette_offset = 10;
+        core->chicken_parameters[i]->priority = 1;
+        core->chicken_parameters[i]->mosaic = 1;
     }
 
     for (i = 0; i < 5; ++i) {
         IndexedResourceHandle * handle =
             new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
-        core->handles_6F4[i] = handle;
+        core->emotion_bubble_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
-        core->parameters_708[i] = replacement;
-        core->parameters_708[i]->x = slot_positions[i] - 17;
-        core->parameters_708[i]->y = core->chicken_y[i] - 24;
-        IndexedResourceSpriteParameters * const emotion = core->parameters_708[i].Get();
-        emotion->tile_offset = core->tiles.unk_40.GetTileIndex() + i * 4;
-        core->parameters_708[i]->palette_offset = 11;
-        core->parameters_708[i]->priority = 1;
-        core->parameters_708[i]->mosaic = 1;
+        core->emotion_bubble_parameters[i] = replacement;
+        core->emotion_bubble_parameters[i]->x = slot_positions[i] - 17;
+        core->emotion_bubble_parameters[i]->y = core->chicken_y[i] - 24;
+        IndexedResourceSpriteParameters * const emotion = core->emotion_bubble_parameters[i].Get();
+        emotion->tile_offset = core->tiles.emotion_bubble.GetTileIndex() + i * 4;
+        core->emotion_bubble_parameters[i]->palette_offset = 11;
+        core->emotion_bubble_parameters[i]->priority = 1;
+        core->emotion_bubble_parameters[i]->mosaic = 1;
     }
 }
 
@@ -359,11 +358,11 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
             ++i;
         } while (i < 3);
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->sprite_460_group.sprites.Data(),
-            core->sprite_460_group.sprites.Count(), core->sprite_460_parameters.Get());
+            core->feed_icon_group.sprites.Data(),
+            core->feed_icon_group.sprites.Count(), core->feed_icon_parameters.Get());
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->sprite_488_group.sprites.Data(),
-            core->sprite_488_group.sprites.Count(), core->sprite_488_parameters.Get());
+            core->mistake_icon_group.sprites.Data(),
+            core->mistake_icon_group.sprites.Count(), core->mistake_icon_parameters.Get());
     }
 
     {
@@ -387,33 +386,33 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
             core->round_banner_group.sprites.Count(), core->round_banner_parameters.Get());
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-        core->sprite_4D8_group.sprites.Data(),
-        core->sprite_4D8_group.sprites.Count(), core->sprite_4D8_parameters.Get());
+        core->golden_swirl_group.sprites.Data(),
+        core->golden_swirl_group.sprites.Count(), core->golden_swirl_parameters.Get());
 
-    core->sprite_500_parameters->x = core->feed_cursor_x;
+    core->feed_cursor_parameters->x = core->feed_cursor_x;
     if ((core->phase != 3 || !core->animations_paused) && core->animation_dirty) {
-        ResolveIndexedResourceHandle(core->sprite_500_handle.Get(),
+        ResolveIndexedResourceHandle(core->feed_cursor_handle.Get(),
                                      GetAnimalCareSpriteResourceIndex(core));
         core->animation_dirty = 0;
     }
-    if (UpdateIndexedResourceHandle(core->sprite_500_handle.Get()).flags.group_changed) {
-        core->sprite_500_group = core->sprite_500_handle->GetGroupData();
+    if (UpdateIndexedResourceHandle(core->feed_cursor_handle.Get()).flags.group_changed) {
+        core->feed_cursor_group = core->feed_cursor_handle->GetGroupData();
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-            IndexedResourceTileRange const & tiles = core->sprite_500_group.tiles;
+            IndexedResourceTileRange const & tiles = core->feed_cursor_group.tiles;
             IndexedResourceTileUnit const * data = tiles.data;
-            u32 index = core->tiles.unk_28.GetTileIndex();
+            u32 index = core->tiles.feed_cursor.GetTileIndex();
             UploadMinigameTiles(queue, data, index, tiles.GetByteCount());
         }
         UploadMinigamePalette(GetHardwareDmaQueue(&core->state),
-            core->sprite_500_group.palettes, OBJ_PLTT_BANKS[5]);
+            core->feed_cursor_group.palettes, OBJ_PLTT_BANKS[5]);
     }
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-        core->sprite_500_group.sprites.Data(),
-        core->sprite_500_group.sprites.Count(), core->sprite_500_parameters.Get());
+        core->feed_cursor_group.sprites.Data(),
+        core->feed_cursor_group.sprites.Count(), core->feed_cursor_parameters.Get());
 
     {
-        SmartPtr<IndexedResourceSpriteParameters> * parameters = core->parameters_708;
+        SmartPtr<IndexedResourceSpriteParameters> * parameters = core->emotion_bubble_parameters;
         for (i = 0; i < 5; ++i) {
 
             parameters[i]->y = core->chicken_y[i] - 24;
@@ -421,13 +420,13 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 u8 * flags = core->phase_flags;
                 u8 * dirty = flags + i;
                 if (*dirty) {
-                    ResolveIndexedResourceHandle(core->handles_6F4[i].Get(),
+                    ResolveIndexedResourceHandle(core->emotion_bubble_handles[i].Get(),
                                                  GetAnimalCareTimerResourceIndex(core, i));
                     *dirty = 0;
                 }
-                SmartPtr<IndexedResourceHandle> & handle = *FRAME_SLOT(handles_6F4, i);
+                SmartPtr<IndexedResourceHandle> & handle = *FRAME_SLOT(emotion_bubble_handles, i);
                 if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
-                    IndexedResourceGroupResult * group = &core->groups_71C[i];
+                    IndexedResourceGroupResult * group = &core->emotion_bubble_groups[i];
                     *group = handle->GetGroupData();
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
 
@@ -435,15 +434,15 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                     IndexedResourceTileUnit const * tile_source = group->tiles.data;
                     IndexedResourceTileUnit const * data;
                     asm("" : "=l"(data) : "0"(tile_source));
-                    u32 offset = i * 4 + core->tiles.unk_40.GetTileIndex();
+                    u32 offset = i * 4 + core->tiles.emotion_bubble.GetTileIndex();
                     UploadMinigameTiles(queue, data, offset,
-                        core->groups_71C[i].tiles.GetByteCount());
+                        core->emotion_bubble_groups[i].tiles.GetByteCount());
                     {
                         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                         IndexedResourcePaletteBank const * source =
-                            FRAME_GROUP_RANGE(groups_71C, i, palettes)->data;
+                            FRAME_GROUP_RANGE(emotion_bubble_groups, i, palettes)->data;
                         IndexedResourcePaletteRange const * range =
-                            FRAME_GROUP_RANGE(groups_71C, i, palettes);
+                            FRAME_GROUP_RANGE(emotion_bubble_groups, i, palettes);
                         u32 size = range->GetByteCount();
                         HardwareDmaQueue * target = queue;
                         DmaTransferDescriptor transfer;
@@ -454,9 +453,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 {
                     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
                     HardwareSpriteOamRecord const * sprites =
-                        FRAME_GROUP_RANGE(groups_71C, i, sprites)->data;
+                        FRAME_GROUP_RANGE(emotion_bubble_groups, i, sprites)->data;
                     IndexedResourceSpriteRange const * range =
-                        FRAME_GROUP_RANGE(groups_71C, i, sprites);
+                        FRAME_GROUP_RANGE(emotion_bubble_groups, i, sprites);
                     u16 count = range->Count();
                     DrawIndexedResourceSprites(buffer, sprites, count, parameters[i].Get());
                 }
@@ -465,7 +464,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
     }
 
     {
-        SmartPtr<IndexedResourceSpriteParameters> * parameters = core->parameters_62C;
+        SmartPtr<IndexedResourceSpriteParameters> * parameters = core->chicken_parameters;
         for (i = 0; i < 5; ++i) {
 
             parameters[i]->y = core->chicken_y[i];
@@ -473,13 +472,13 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 u8 * flags = core->chicken_graphics_dirty;
                 u8 * dirty = flags + i;
                 if (*dirty) {
-                    ResolveIndexedResourceHandle(core->handles_618[i].Get(),
+                    ResolveIndexedResourceHandle(core->chicken_handles[i].Get(),
                                                  GetAnimalCareChickenResourceIndex(core, i));
                     *dirty = 0;
                 }
-                SmartPtr<IndexedResourceHandle> & handle = *FRAME_SLOT(handles_618, i);
+                SmartPtr<IndexedResourceHandle> & handle = *FRAME_SLOT(chicken_handles, i);
                 if (UpdateIndexedResourceHandle(handle.Get()).flags.group_changed) {
-                    IndexedResourceGroupResult * group = &core->groups_640[i];
+                    IndexedResourceGroupResult * group = &core->chicken_groups[i];
                     *group = handle->GetGroupData();
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
 
@@ -487,15 +486,15 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                     IndexedResourceTileUnit const * tile_source = group->tiles.data;
                     IndexedResourceTileUnit const * data;
                     asm("" : "=l"(data) : "0"(tile_source));
-                    u32 offset = i * 4 + core->tiles.unk_38.GetTileIndex();
+                    u32 offset = i * 4 + core->tiles.chicken.GetTileIndex();
                     UploadMinigameTiles(queue, data, offset,
-                        core->groups_640[i].tiles.GetByteCount());
+                        core->chicken_groups[i].tiles.GetByteCount());
                     {
                         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                         IndexedResourcePaletteBank const * source =
-                            FRAME_GROUP_RANGE(groups_640, i, palettes)->data;
+                            FRAME_GROUP_RANGE(chicken_groups, i, palettes)->data;
                         IndexedResourcePaletteRange const * range =
-                            FRAME_GROUP_RANGE(groups_640, i, palettes);
+                            FRAME_GROUP_RANGE(chicken_groups, i, palettes);
                         u32 size = range->GetByteCount();
                         HardwareDmaQueue * target = queue;
                         DmaTransferDescriptor transfer;
@@ -506,9 +505,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 {
                     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
                     HardwareSpriteOamRecord const * sprites =
-                        FRAME_GROUP_RANGE(groups_640, i, sprites)->data;
+                        FRAME_GROUP_RANGE(chicken_groups, i, sprites)->data;
                     IndexedResourceSpriteRange const * range =
-                        FRAME_GROUP_RANGE(groups_640, i, sprites);
+                        FRAME_GROUP_RANGE(chicken_groups, i, sprites);
                     u16 count = range->Count();
                     DrawIndexedResourceSprites(buffer, sprites, count, parameters[i].Get());
                 }
@@ -516,39 +515,39 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
         }
     }
 
-    core->sprite_528_parameters->x = core->feed_cursor_x;
+    core->feed_marker_parameters->x = core->feed_cursor_x;
     DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-        core->sprite_528_group.sprites.Data(),
-        core->sprite_528_group.sprites.Count(), core->sprite_528_parameters.Get());
+        core->feed_marker_group.sprites.Data(),
+        core->feed_marker_group.sprites.Count(), core->feed_marker_parameters.Get());
     for (i = 0; i < 5; ++i) {
-        core->parameters_6E0[i]->y = core->chicken_y[i];
+        core->slot_marker_parameters[i]->y = core->chicken_y[i];
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->sprite_528_group.sprites.Data(),
-            core->sprite_528_group.sprites.Count(), core->parameters_6E0[i].Get());
+            core->feed_marker_group.sprites.Data(),
+            core->feed_marker_group.sprites.Count(), core->slot_marker_parameters[i].Get());
     }
 
     for (i = 0; i < 5; ++i) {
         if (core->feed_states[i] == ANIMAL_CARE_FEED_HIDDEN)
             continue;
-        ResolveIndexedResourceHandle(core->handles_550[i].Get(),
+        ResolveIndexedResourceHandle(core->feed_handles[i].Get(),
                                      GetAnimalCareFeedResourceIndex(core, i));
-        if (UpdateIndexedResourceHandle(core->handles_550[i].Get()).flags.group_changed) {
+        if (UpdateIndexedResourceHandle(core->feed_handles[i].Get()).flags.group_changed) {
             // Apply the row stride before the group offset so both calls share the base.
-            uptr const row = i * sizeof(core->groups_578[0]) + reinterpret_cast<uptr>(core);
+            uptr const row = i * sizeof(core->feed_groups[0]) + reinterpret_cast<uptr>(core);
             IndexedResourceGroupResult * group = reinterpret_cast<IndexedResourceGroupResult *>(
-                row + offsetof(HarvestSpriteAnimalCareCore, groups_578));
-            *group = core->handles_550[i]->GetGroupData();
+                row + offsetof(HarvestSpriteAnimalCareCore, feed_groups));
+            *group = core->feed_handles[i]->GetGroupData();
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
 
             IndexedResourceTileRange const & range = group->tiles;
             IndexedResourceTileUnit const * data = range.data;
-            u32 offset = i * 4 + core->tiles.unk_30.GetTileIndex();
+            u32 offset = i * 4 + core->tiles.feed.GetTileIndex();
             UploadMinigameTiles(queue, data, offset, range.GetByteCount());
             {
                 HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
                 IndexedResourcePaletteBank const * source =
-                    FRAME_GROUP_RANGE(groups_578, i, palettes)->data;
-                IndexedResourcePaletteRange const * range = FRAME_GROUP_RANGE(groups_578, i, palettes);
+                    FRAME_GROUP_RANGE(feed_groups, i, palettes)->data;
+                IndexedResourcePaletteRange const * range = FRAME_GROUP_RANGE(feed_groups, i, palettes);
                 u32 size = range->GetByteCount();
                 HardwareDmaQueue * target = queue;
                 DmaTransferDescriptor transfer;
@@ -560,18 +559,18 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
             // Preserve the output buffer across the count lookup.
             HardwareSpriteBufferState * buffer =
                 GetHardwareSpriteBuffer(&core->state);
-            HardwareSpriteOamRecord const * sprites = FRAME_GROUP_RANGE(groups_578, i, sprites)->data;
+            HardwareSpriteOamRecord const * sprites = FRAME_GROUP_RANGE(feed_groups, i, sprites)->data;
             IndexedResourceSpriteRange const * const range =
-                FRAME_GROUP_RANGE(groups_578, i, sprites);
+                FRAME_GROUP_RANGE(feed_groups, i, sprites);
             u16 count = range->Count();
-            DrawIndexedResourceSprites(buffer, sprites, count, core->parameters_564[i].Get());
+            DrawIndexedResourceSprites(buffer, sprites, count, core->feed_parameters[i].Get());
         }
     }
 
     if (core->show_result_sprite) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
-            core->sprite_7E4_group.sprites.Data(),
-            core->sprite_7E4_group.sprites.Count(), core->sprite_7E4_parameters.Get());
+            core->reaction_group.sprites.Data(),
+            core->reaction_group.sprites.Count(), core->reaction_parameters.Get());
     }
 }
 
@@ -635,19 +634,19 @@ extern "C" void UpdateAnimalCareCountdown(HarvestSpriteAnimalCareCore * core, i3
 
 extern "C" void PauseAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->sprite_500_handle->SetScrollDelta(0);
+    core->feed_cursor_handle->SetScrollDelta(0);
     for (i32 i = 0; i < 5; ++i) {
-        core->handles_618[i]->SetScrollDelta(0);
-        core->handles_6F4[i]->SetScrollDelta(0);
+        core->chicken_handles[i]->SetScrollDelta(0);
+        core->emotion_bubble_handles[i]->SetScrollDelta(0);
     }
 }
 
 extern "C" void ResumeAnimalCareAnimations(HarvestSpriteAnimalCareCore * core)
 {
-    core->sprite_500_handle->SetScrollDelta(0x100);
+    core->feed_cursor_handle->SetScrollDelta(0x100);
     for (i32 i = 0; i < 5; ++i) {
-        core->handles_618[i]->SetScrollDelta(0x100);
-        core->handles_6F4[i]->SetScrollDelta(0x100);
+        core->chicken_handles[i]->SetScrollDelta(0x100);
+        core->emotion_bubble_handles[i]->SetScrollDelta(0x100);
     }
 }
 
@@ -1693,20 +1692,20 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     }
 
     IndexedResourceHandle * feed_icon = new IndexedResourceHandle(core->feed_archive.Get(), 0, 256);
-    core->sprite_460_handle = feed_icon;
+    core->feed_icon_handle = feed_icon;
     IndexedResourceSpriteParameters * feed_parameters = new IndexedResourceSpriteParameters;
-    core->sprite_460_parameters = feed_parameters;
-    ResolveIndexedResourceHandle(core->sprite_460_handle.Get(), 1);
-    core->sprite_460_parameters->x = 112;
-    core->sprite_460_parameters->y = 117;
-    IndexedResourceSpriteParameters * feed_sprite = core->sprite_460_parameters.Get();
+    core->feed_icon_parameters = feed_parameters;
+    ResolveIndexedResourceHandle(core->feed_icon_handle.Get(), 1);
+    core->feed_icon_parameters->x = 112;
+    core->feed_icon_parameters->y = 117;
+    IndexedResourceSpriteParameters * feed_sprite = core->feed_icon_parameters.Get();
     feed_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + LEFT_SCORE_SPRITE_TILES;
-    core->sprite_460_parameters->palette_offset = 9;
-    core->sprite_460_parameters->mosaic = 1;
-    core->sprite_460_group = core->sprite_460_handle->GetGroupData();
+    core->feed_icon_parameters->palette_offset = 9;
+    core->feed_icon_parameters->mosaic = 1;
+    core->feed_icon_group = core->feed_icon_handle->GetGroupData();
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & tiles = core->sprite_460_group.tiles;
+        IndexedResourceTileRange const & tiles = core->feed_icon_group.tiles;
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
@@ -1715,7 +1714,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourcePaletteRange const & palette = core->sprite_460_group.palettes;
+        IndexedResourcePaletteRange const & palette = core->feed_icon_group.palettes;
         IndexedResourcePaletteBank const * data = palette.data;
         IndexedResourcePaletteBank const * source = data;
         u32 bytes = palette.GetByteCount();
@@ -1727,20 +1726,20 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
 
     IndexedResourceHandle * mistake_icon =
         new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
-    core->sprite_488_handle = mistake_icon;
+    core->mistake_icon_handle = mistake_icon;
     IndexedResourceSpriteParameters * mistake_parameters = new IndexedResourceSpriteParameters;
-    core->sprite_488_parameters = mistake_parameters;
-    ResolveIndexedResourceHandle(core->sprite_488_handle.Get(), 0);
-    core->sprite_488_parameters->x = 104;
-    core->sprite_488_parameters->y = 125;
-    IndexedResourceSpriteParameters * mistake_sprite = core->sprite_488_parameters.Get();
+    core->mistake_icon_parameters = mistake_parameters;
+    ResolveIndexedResourceHandle(core->mistake_icon_handle.Get(), 0);
+    core->mistake_icon_parameters->x = 104;
+    core->mistake_icon_parameters->y = 125;
+    IndexedResourceSpriteParameters * mistake_sprite = core->mistake_icon_parameters.Get();
     mistake_sprite->tile_offset = core->tiles.result_score.GetTileIndex() + RIGHT_SCORE_SPRITE_TILES;
-    core->sprite_488_parameters->palette_offset = 11;
-    core->sprite_488_parameters->mosaic = 1;
-    core->sprite_488_group = core->sprite_488_handle->GetGroupData();
+    core->mistake_icon_parameters->palette_offset = 11;
+    core->mistake_icon_parameters->mosaic = 1;
+    core->mistake_icon_group = core->mistake_icon_handle->GetGroupData();
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & tiles = core->sprite_488_group.tiles;
+        IndexedResourceTileRange const & tiles = core->mistake_icon_group.tiles;
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
@@ -1749,7 +1748,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourcePaletteRange const & palette = core->sprite_488_group.palettes;
+        IndexedResourcePaletteRange const & palette = core->mistake_icon_group.palettes;
         IndexedResourcePaletteBank const * data = palette.data;
         IndexedResourcePaletteBank const * source = data;
         u32 bytes = palette.GetByteCount();
@@ -1762,34 +1761,34 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     if (core->score < core->target_score) {
         IndexedResourceHandle * reaction =
             new IndexedResourceHandle(core->miss_banner_archive.Get(), 0, 256);
-        core->sprite_7E4_handle = reaction;
+        core->reaction_handle = reaction;
     } else {
         IndexedResourceHandle * reaction =
             new IndexedResourceHandle(core->clear_banner_archive.Get(), 0, 256);
-        core->sprite_7E4_handle = reaction;
+        core->reaction_handle = reaction;
         core->succeeded = true;
     }
     IndexedResourceSpriteParameters * reaction_parameters = new IndexedResourceSpriteParameters;
-    core->sprite_7E4_parameters = reaction_parameters;
-    ResolveIndexedResourceHandle(core->sprite_7E4_handle.Get(), 0);
-    core->sprite_7E4_parameters->x = 64;
-    core->sprite_7E4_parameters->y = 64;
-    IndexedResourceSpriteParameters * reaction_sprite = core->sprite_7E4_parameters.Get();
-    reaction_sprite->tile_offset = core->tiles.unk_50.GetTileIndex();
-    core->sprite_7E4_parameters->palette_offset = 12;
-    core->sprite_7E4_parameters->mosaic = 1;
-    core->sprite_7E4_group = core->sprite_7E4_handle->GetGroupData();
+    core->reaction_parameters = reaction_parameters;
+    ResolveIndexedResourceHandle(core->reaction_handle.Get(), 0);
+    core->reaction_parameters->x = 64;
+    core->reaction_parameters->y = 64;
+    IndexedResourceSpriteParameters * reaction_sprite = core->reaction_parameters.Get();
+    reaction_sprite->tile_offset = core->tiles.reaction.GetTileIndex();
+    core->reaction_parameters->palette_offset = 12;
+    core->reaction_parameters->mosaic = 1;
+    core->reaction_group = core->reaction_handle->GetGroupData();
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourceTileRange const & tiles = core->sprite_7E4_group.tiles;
+        IndexedResourceTileRange const & tiles = core->reaction_group.tiles;
         IndexedResourceTileUnit const * source = tiles.data;
-        u32 tile = core->tiles.unk_50.GetTileIndex();
+        u32 tile = core->tiles.reaction.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
         QueueResultTransfer(queue, ResultTileTransfer(source, OBJ_VRAM_TILES[tile], bytes));
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-        IndexedResourcePaletteRange const & palette = core->sprite_7E4_group.palettes;
+        IndexedResourcePaletteRange const & palette = core->reaction_group.palettes;
         IndexedResourcePaletteBank const * data = palette.data;
         IndexedResourcePaletteBank const * source = data;
         u32 bytes = palette.GetByteCount();

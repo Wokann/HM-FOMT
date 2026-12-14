@@ -1908,18 +1908,6 @@ static inline void WriteWateringResultsDisplay(u16 * destination)
     *destination = *flags;
 }
 
-// Keep the hardware accessors and UI call in one expression scope.
-#define WATERING_RESULTS_WINDOW_STEP(scene) ({ \
-    UiStateOwner * dialog = (scene)->ui_state.Get(); \
-    HardwareCoreState * input = GetHardwareCoreState(&(scene)->state); \
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&(scene)->state); \
-    HardwareDisplayState * display = GetHardwareDisplayState(&(scene)->state); \
-    HardwareLinkedList * commands = GetHardwareCommandList(&(scene)->state); \
-    HardwareInterruptList * events = GetHardwareInterruptList(&(scene)->state); \
-    HardwareMusicPlayerSlot * music = &(scene)->music_player_1; \
-    dialog->Update(&input->input, sprites, display, commands, events, music); \
-})
-
 static inline void DrawWateringResultsNumber(HarvestSpriteWateringCore * const core, u32 row, i32 value, char * text)
 {
 #if defined(REGION_JP)
@@ -1987,7 +1975,16 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         ObjPaletteCollection palettes;
         core->ui_state = new (InPlace, storage) UiStateOwner(0, 24, 0, 0, tiles, palettes);
     }
-    WATERING_RESULTS_WINDOW_STEP(core);
+    {
+        UiStateOwner * dialog = core->ui_state.Get();
+        HardwareInputState * input = &GetHardwareCoreState(&core->state)->input;
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+        HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+        HardwareInterruptList * events = GetHardwareInterruptList(&core->state);
+        HardwareMusicPlayerSlot * music = &core->music_player_1;
+        dialog->Update(input, sprites, display, commands, events, music);
+    }
 
     // Declare the shared row index before banner setup to preserve spill order.
     i32 row;
@@ -2101,7 +2098,14 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         } else {
             u32 keys = GetHardwareRepeatedKeys(&core->state);
             u32 previous_window_state = core->ui_state->GetState();
-            switch (WATERING_RESULTS_WINDOW_STEP(core)) {
+            UiStateOwner * dialog = core->ui_state.Get();
+            HardwareInputState * input = &GetHardwareCoreState(&core->state)->input;
+            HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+            HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
+            HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
+            HardwareInterruptList * events = GetHardwareInterruptList(&core->state);
+            HardwareMusicPlayerSlot * music = &core->music_player_1;
+            switch (dialog->Update(input, sprites, display, commands, events, music)) {
             case 0:
                 OpenUiWindow(core->ui_state.Get());
                 break;
@@ -2170,10 +2174,6 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
         DrawWateringMinigameFrame(core);
     }
 }
-
-#undef WATERING_RESULTS_WINDOW_STEP
-
-#undef WATERING_RESULTS_WINDOW_STEP
 
 void HarvestSpriteWateringCore::UpdateMotion()
 {
