@@ -717,10 +717,6 @@ struct TownMapRunState {
     Location location;
 };
 
-// Stage each display value as a halfword before copying it to the register shadow.
-#define STORE_TOWN_MAP_DISPLAY(register_shadow, value) \
-    ({ *(register_shadow) = (static_cast<volatile u16 &>(state.first_slot.display_flags) = (value)); })
-
 // Keep the call arguments in the same order as the original register setup.
 static inline void FillTownMapBackground(i32 value, void * address, u32 length)
 {
@@ -760,17 +756,27 @@ SceneTransitionOwner TownMapUiScene::Run()
         DisplayControl = DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP,
         ClockScreenBlock = 28,
     };
-    STORE_TOWN_MAP_DISPLAY(&registers->control.dispcnt, DisplayControl);
-    GameStateSaveImage * save = core->save;
-    if (save->display_options.show_clock) {
-        u16 control = DisplayControl | DISPCNT_BG1_ON;
-        registers->control.dispcnt = control;
-    }
-    STORE_TOWN_MAP_DISPLAY(&background->background_control[3], BGCNT_SCREENBASE(30) | BGCNT_MOSAIC);
-    STORE_TOWN_MAP_DISPLAY(&background->background_control[2], BGCNT_SCREENBASE(29) | BGCNT_MOSAIC);
+
+    // Keep a separate halfword reference for each register and reuse the staging slot.
+    u16 & staged = state.first_slot.display_flags;
+    u16 & display_control = registers->control.dispcnt;
+    staged = DisplayControl;
+    display_control = staged;
+    if (core->save->display_options.show_clock)
+        registers->control.dispcnt = DisplayControl | DISPCNT_BG1_ON;
+
+    u16 & bg3_control = background->background_control[3];
+    staged = BGCNT_SCREENBASE(30) | BGCNT_MOSAIC;
+    bg3_control = staged;
+
+    u16 & bg2_control = background->background_control[2];
+    staged = BGCNT_SCREENBASE(29) | BGCNT_MOSAIC;
+    bg2_control = staged;
+
     LoadTownMapBackground(core);
-    STORE_TOWN_MAP_DISPLAY(&background->background_control[1],
-        BGCNT_SCREENBASE(ClockScreenBlock) | BGCNT_MOSAIC | BGCNT_CHARBASE(2));
+    u16 & bg1_control = background->background_control[1];
+    staged = BGCNT_SCREENBASE(ClockScreenBlock) | BGCNT_MOSAIC | BGCNT_CHARBASE(2);
+    bg1_control = staged;
 
     {
         u32 const * tiles = gUiSharedTiles;
@@ -785,8 +791,8 @@ SceneTransitionOwner TownMapUiScene::Run()
     SetMapClockStatusHudWeather(&core->clock, core->save->clock.weather_today);
     OpenUiWindowImmediately(&core->ui);
     {
-        u16 * control = &background->background_control[0];
-        *control |= BGCNT_MOSAIC;
+        u16 & control = background->background_control[0];
+        control |= BGCNT_MOSAIC;
     }
     SetInitialTownMapHotspot(core, 120 << 8, 50 << 8);
     FadeInTownMap(core);
@@ -880,8 +886,6 @@ SceneTransitionOwner TownMapUiScene::Run()
 
     result_slot.value = SceneTransitionOwnerTransfer(continuation).release();
 }
-
-#undef STORE_TOWN_MAP_DISPLAY
 
 // Preload the resource groups used by the four town map markers.
 u16 const gTownMapResourceIds[] = {
