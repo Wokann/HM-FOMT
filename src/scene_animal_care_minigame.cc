@@ -1322,7 +1322,7 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
 
     // Form each stack-buffer argument before loading its source symbol.
     char * const prefix_copy_buffer = prompt.prefix_copy;
-    register char const * prefix asm("r4") = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix;
+    char const * const & prefix = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScorePrefix;
     memcpy(prefix_copy_buffer, prefix, PrefixBytes);
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     char * const lead_copy_buffer = prompt.lead_copy;
@@ -1333,29 +1333,14 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
     char const * suffix = gText_HarvestSpriteMiniGame_AnimalHusbandry_ScoreResultSuffix;
     memcpy(suffix_copy_buffer, suffix, SuffixBytes);
 
-    // Keep the concatenation pointer separate from the later window argument.
-    char * message = prompt.message;
-    asm("" : "+l"(message));
-#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    // Write the command prefix twice, reusing its word and tail.
+    // The command prefix is written twice before the score is appended.
     typedef char AlignedChar ALIGN(4);
-    AlignedChar const * const source = prefix;
-    u32 control;
-    memcpy(&control, source, sizeof(control));
-    memcpy(prompt.message, &control, sizeof(control));
-    u16 const tail = *reinterpret_cast<u16 const *>(source + sizeof(control));
-    u16 & ending = *reinterpret_cast<u16 *>(message + sizeof(control));
-    ending = tail;
-    memcpy(prompt.message, &control, sizeof(control));
-    ending = tail;
-    strcat(message, lead);
-#elif defined(REGION_JP)
-    // Write the word-aligned prefix twice, as in the original score message.
-    typedef char AlignedChar ALIGN(4);
-    AlignedChar * const text = message;
     AlignedChar const * const control = prefix;
-    memcpy(text, control, PrefixBytes);
-    memcpy(text, control, PrefixBytes);
+    AlignedChar * const message = prompt.message;
+    memcpy(message, control, PrefixBytes);
+    memcpy(message, control, PrefixBytes);
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    strcat(message, lead);
 #endif
     strcat(message, prompt.digits);
     strcat(message, suffix);
@@ -1379,11 +1364,10 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
 
     {
         HideUiWindowPortrait(core->ui_state.Get());
-        // Preserve the callee-saved registers for the first frame arguments.
-        register UiStateOwner * window asm("sl") = core->ui_state.Get();
-        register HardwareCoreState * hardware asm("sb") = GetHardwareCoreState(&core->state);
-        register HardwareSpriteBufferState * sprites asm("r8") = GetHardwareSpriteBuffer(&core->state);
-        register HardwareDisplayState * display asm("r6") = GetHardwareDisplayState(&core->state);
+        UiStateOwner * window = core->ui_state.Get();
+        HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
+        HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
+        HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
         HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
