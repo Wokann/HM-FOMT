@@ -2,9 +2,9 @@
 
 Vendored from Wokann/mary, branch `c++`, commit
 `a7fccf142b5c6d02cd83a612a1ceea591168cdfc`.
-FoMT builds this tool from source through its ordinary Makefile. Compilation
-uses `include/fomt_constants.mary.h` and the two headers beside each region's
-scripts; `goodies/` is only the optional original-game decompilation adaptation.
+FoMT builds Mary from source. The host tool reads the game's three tables
+from [include/](../../include/) and tracks headers included by those tables.
+The optional `goodies/` snapshots belong to the original-game decompiler.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -123,6 +123,34 @@ The numbered form preserves the physical STR table, labels, branches, switch
 cases and stack operations. It is not a guess at a callable's arguments or
 meaning. The legacy DSL uses `ir` for the same instruction representation.
 
+### Choosing tables for standalone work
+
+Pass each input by path. Mary loads only the requested tables. Use FoMT
+tables for the boys' game and MFoMT tables for the girls' game. A function
+can have a different call ID in each game.
+
+| Decompiler options | Information recovered |
+|---|---|
+| No tables | Numbered IR with inline strings |
+| `--library` | Callable names and signatures |
+| `--library --constants` | Calls and typed constant names |
+| `--library --symbols` | Calls, script names and text names |
+| `--library --constants --symbols` | All of the above plus local type hints |
+
+Both optional tables require a callable library. Each works without the other.
+Local type hints in the symbol table use the constant domains and apply only
+when both tables are present. `--text-names` is an alias for `--symbols`.
+If you only have an ordered script header, use `--script-table` to set script
+names. It takes precedence over the script names in `--symbols`. Script slots
+and NULL entries must agree with the ROM.
+
+Mary copies the active dependencies of the exported tables to `include/`,
+preserving nested relative paths. The exported script header is self-contained.
+
+After exporting, keep `include/`, `script/` and any `text/` together. Rebuilding
+requires Mary and the same character map. The original tables and ROM are no
+longer inputs to `compile` or `bundle`.
+
 ### Export scripts and headers
 
 `--all --mary-c` writes the constants, callable and script headers to `include/`
@@ -137,8 +165,8 @@ other IDs numeric. Choose a library matching the target game's callable IDs.
 ```
 
 Text stays in each script by default. `--split-text` writes each nonempty
-text table to a matching `text/*.mary.h` file. It requires `-o` and a callable
-library (`--library` or `--vanilla-names`). Raw `mary_ir` retains its strings
+text table to `text/*.mary.h` and adds its `#include` to the script. It requires
+`-o` and a callable library. Raw `mary_ir` retains its strings
 in the instruction stream. For a single output file, Mary keeps the chosen
 filename and places `include/` and the optional `text/` beside it. Standard
 output uses `mary_script(ID)` to record the script number.
@@ -148,23 +176,19 @@ and `#include "../text/EventScript_0001.mary.h"`. After moving files, adjust the
 relative paths or use bare filenames and compile with
 `-I exported/include -I exported/text`.
 
-### Opt into original adaptation tables
+### Using the original tables
 
 ```sh
-./mary decompile rom/fomt_us.gba --all --mary-c --vanilla-names \
+./mary decompile rom/fomt_us.gba --all --mary-c --split-text \
+  --library goodies/fomt_callables.mary.h \
+  --constants goodies/fomt_constants.mary.h \
+  --symbols goodies/fomt_scripts_text.mary.sym \
   --charmap charmap.txt -o decompiled_text/fomt_us
 ```
 
-Use `--vanilla-names` only for an original ROM or a modification that preserves
-the relevant original definitions. Mary then reads the matching adaptation in
-`goodies/`, including callable signatures, typed constants, script/text names
-and local type hints. The result is structured Mary-C with semantic names.
-
-`--library`, `--constants`, `--script-table` and `--symbols` can select explicit
-adaptation files. `--text-names` is an alias for `--symbols`. A mismatch is
-reported rather than silently assigning unrelated original names. A raw RIFF
-without an identifiable ROM header needs `-D MARY_FOMT_US` or another target
-when exporting Mary-C or using original names.
+Select the tables that still match the input game. For MFoMT, supply the three
+`mfomt_*` files instead. Exporting a standalone RIFF as Mary-C requires a
+target such as `-D MARY_FOMT_US` because it has no ROM header.
 
 Use `--script-id N` to export one ROM table entry, or `--offset 0xADDRESS` for a
 RIFF at an explicit file offset / GBA ROM address. These selectors are mutually
@@ -175,9 +199,9 @@ is interpreted as one RIFF. `--print-ir` appends an instruction listing.
 ## Bundle for a decompilation project
 
 ```sh
-./mary bundle data/scripts -o build/us/data/scripts --layout packed \
-  --library data/scripts/fomt_callables.mary.h \
-  --script-table data/scripts/fomt_scripts.mary.h \
+tools/mary/mary bundle data/scripts -o build/us/data/scripts --layout packed \
+  --library include/fomt_callables.mary.h \
+  --script-table include/fomt_scripts.mary.h \
   --constants include/fomt_constants.mary.h \
   -I include -I text/us/script \
   --charmap charmap.txt -D MARY_FOMT_US
@@ -194,13 +218,21 @@ Use `--dep-target PATH` when a Make stamp or another target runs the bundle
 command. Mary adds the target to `scripts.d` with the same active inputs,
 including transitive headers.
 
-For future FoMT integration, keep the compiler sources in `tools/mary/` and
-build them with the ordinary host-tool rules. The authoritative compilation
-tables stay in FoMT: `include/fomt_constants.mary.h` and each language's
-`data/scripts/fomt_callables.mary.h` / `fomt_scripts.mary.h`. Mary reads
-those explicit paths and expands numbered script text headers from
-`text/<region>/script/`. The independent
-`goodies/` adaptation is for opt-in decompilation and testing only.
+Run the bundle command above from the FoMT root.
+The project keeps numbered scripts in `data/scripts/`. The script names its text header with `#include`. Make supplies the regional
+search directory with `-I text/<region>/script` and the matching target define.
+The three headers under `include/` serve different purposes.
+
+- [fomt_constants.mary.h](../../include/fomt_constants.mary.h) includes the
+  [topic headers](../../include/constants/) and describes argument and variable
+  types to Mary. Native C and C++ files include the topic headers directly.
+- [fomt_callables.mary.h](../../include/fomt_callables.mary.h) supplies ordered
+  VM call slots, return types and parameters.
+- [fomt_scripts.mary.h](../../include/fomt_scripts.mary.h) supplies the ordered
+  script slots, including slot zero, and exposes the same IDs to C and C++.
+
+`scripts.d` records the nested headers and selected text files. Building the
+game does not read or install the original-game tables from `goodies/`.
 
 ## Import into a ROM copy
 

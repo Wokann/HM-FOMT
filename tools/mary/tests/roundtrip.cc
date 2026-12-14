@@ -129,6 +129,12 @@ invalid
     require(constants.integer_constant("VALUE") == 7, "macro rescan or conditional evaluation changed");
     rejects([&] { parse_constant_header("typedef enum X { V = 1 << 64, } X;"); }, "overflowing shift accepted");
 
+    auto enums = parse_constant_header(
+        "enum Area { FOREST, FARM = 5, BEACH }; enum { FIRST = FARM + 1, SECOND, };", options);
+    require(enums.typed_constants.at({ "Area", 0 }) == "FOREST" &&
+                enums.typed_constants.at({ "Area", 6 }) == "BEACH" &&
+                enums.integer_constant("SECOND") == 7,
+            "ordinary enum values or semantic names changed");
     auto map = Charmap::parse(preprocess_charmap(
         "# comment\r\n#if defined(REGION_JP)\r\n8140=　\r\n#else\r\n20= \r\n#endif\r\n", options));
     require(map.encode_text("　") == Bytes({0x81, 0x40}), "regional charmap changed");

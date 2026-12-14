@@ -32,7 +32,7 @@ struct CompiledSources
 };
 struct HeaderNames
 {
-    std::string constants, callables, scripts, symbols;
+    std::string constants, callables, scripts;
 };
 
 Options source_options(const std::vector<std::string> &defines, std::string_view source);

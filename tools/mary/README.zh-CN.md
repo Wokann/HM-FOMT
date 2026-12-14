@@ -2,9 +2,8 @@
 
 本目录来自 Wokann/mary 的 `c++` 分支，提交
 `a7fccf142b5c6d02cd83a612a1ceea591168cdfc`。
-FoMT 通过正常 Makefile 从源码构建本工具。编译使用
-`include/fomt_constants.mary.h` 及各区域脚本旁的两个头文件；
-`goodies/` 只用于可选的原版反编译命名适配。
+FoMT 通过 Makefile 从源码构建 Mary。正向编译从工程 [include/](../../include/)
+读取三张表及其子表。`goodies/` 存放可选的原版反编译适配资料。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -82,6 +81,29 @@ void EventScript_0001(void)
 编号形式保留物理 STR 表、标签、跳转、switch 分支及栈指令，不猜测函数参数和用途。
 旧 DSL 用 `ir` 表示同一套无损指令。
 
+### 独立使用时如何选表
+
+各表均由命令行显式指定路径。男孩版和女孩版分别使用 `fomt_*` 和 `mfomt_*`，
+即使函数同名，调用编号也可能不同。
+
+| 反编译选项 | 还原内容 |
+|---|---|
+| 不提供表 | 编号 IR，字符串随指令保存 |
+| `--library` | 函数名和参数形态 |
+| `--library --constants` | 函数调用及有类型依据的常量名 |
+| `--library --symbols` | 函数调用、脚本名和文本名 |
+| `--library --constants --symbols` | 上述全部内容及局部变量类型提示 |
+
+反编译时，常量表和符号表都需要调用表，两者可以分别选用。符号表中的
+`mary_local_type` 依赖常量表提供的类型，两表同时传入时才生效。
+`--text-names` 是 `--symbols` 的别名。若只有普通脚本编号头，可用
+`--script-table` 指定脚本名。它优先于符号表中的脚本名，槽位数和空位需与 ROM 一致。
+
+导出时，Mary 会按相对路径将所用表的嵌套依赖复制到 `include/`，并生成独立的脚本编号表。
+
+导出后将 `include/`、`script/` 和存在时的 `text/` 一起移动即可。
+使用 Mary 和同一码表就可以执行 `compile` 或 `bundle`，无需原工程、原版适配表或 ROM。
+
 ### 导出脚本和头文件
 
 `--all --mary-c` 把常量表、调用表和脚本编号表放在 `include/`，脚本放在
@@ -94,8 +116,8 @@ void EventScript_0001(void)
 ./mary bundle exported/script --charmap charmap.txt -o rebuilt
 ```
 
-默认将文本写在脚本中。`--split-text` 将存在的文本表写入同名的
-`text/*.mary.h`，需要 `-o` 和调用表（`--library` 或 `--vanilla-names`）。
+默认将文本写在脚本中。`--split-text` 将存在的文本表写到 `text/*.mary.h`，
+并在脚本中产生对应的 `#include`。此选项需要 `-o` 和调用表。
 原始 `mary_ir` 中的字符串随指令保存。指定单个输出文件时保留文件名，
 `include/` 和可选的 `text/` 建在该文件旁。标准输出仍用 `mary_script(ID)`
 标明编号。
@@ -106,21 +128,18 @@ void EventScript_0001(void)
 引号中的路径相对于当前引用文件解析，然后按 `-I` 顺序查找。显式指定的元数据
 表也可以满足找不到文件的短名称引用，但不会覆盖显式相对路径。
 
-### 显式启用原版适配
+### 显式传入原版三张表
 
 ```sh
-./mary decompile rom/fomt_us.gba --all --mary-c --vanilla-names \
+./mary decompile rom/fomt_us.gba --all --mary-c --split-text \
+  --library goodies/fomt_callables.mary.h \
+  --constants goodies/fomt_constants.mary.h \
+  --symbols goodies/fomt_scripts_text.mary.sym \
   --charmap charmap.txt -o decompiled_text/fomt_us
 ```
 
-只有确认是原版，或相关定义未被大幅修改的改版，才使用 `--vanilla-names`。
-此时才读取工具 `goodies/` 下的对应适配，包括函数签名、类型化常量、脚本／文本名及
-局部变量类型提示，导出带语义名称的结构化 Mary-C。
-
-可以用 `--library`、`--constants`、`--script-table`、`--symbols` 指定适配文件；
-`--text-names` 是 `--symbols` 的别名。适配不符时报告错误，不会静默套上错误名称。
-独立 RIFF 不带可识别的 ROM 头，导出 Mary-C 或使用原版名称时需指定
-`-D MARY_FOMT_US` 等目标。
+请按实际游戏选择仍然适用的表。女孩版改用三个 `mfomt_*` 文件。
+独立 RIFF 缺少 ROM 头，导出 Mary-C 时需指定 `-D MARY_FOMT_US` 等目标。
 
 `--script-id N` 选择一个 ROM 表项，`--offset 0xADDRESS` 从明确的文件偏移／GBA 地址
 读取 RIFF；它们不能与 `--all` 混用。改版可通过
@@ -130,9 +149,9 @@ void EventScript_0001(void)
 ## 为反编译工程生成链接输入
 
 ```sh
-./mary bundle data/scripts -o build/us/data/scripts --layout packed \
-  --library data/scripts/fomt_callables.mary.h \
-  --script-table data/scripts/fomt_scripts.mary.h \
+tools/mary/mary bundle data/scripts -o build/us/data/scripts --layout packed \
+  --library include/fomt_callables.mary.h \
+  --script-table include/fomt_scripts.mary.h \
   --constants include/fomt_constants.mary.h \
   -I include -I text/us/script \
   --charmap charmap.txt -D MARY_FOMT_US
@@ -143,12 +162,16 @@ packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.
 `--layout split` 则将每个 RIFF 写入 `riff/`。依赖路径按 Make 规则转义。
 空指针槽位、同内容但独立声明的字符串均保留；项目提供修复分支时可传入 `-D BUGFIX`。
 
-后续整合 FoMT 时，工具源码放在 `tools/mary/`，采用普通宿主工具构建规则。
-编译所用的权威表只维护 FoMT 自身的 `include/fomt_constants.mary.h`，以及各语言
-`data/scripts/fomt_callables.mary.h`／`fomt_scripts.mary.h`。
-Mary 从 `text/<region>/script/` 展开编号脚本的同名文本头，并在构建依赖里记录这些头。
-Mary 按显式路径读取，不安装另一份表去覆盖它们。
-工具自身 `goodies/` 的独立适配仅供主动选择的反编译和测试使用。
+上例在 FoMT 根目录执行。主工程维护一套 `data/scripts/` 编号脚本，脚本中的
+`#include` 指定文本头，构建时由 `-I text/<region>/script` 提供区域搜索目录。三张表位于工程 `include/` 下。
+
+- [fomt_constants.mary.h](../../include/fomt_constants.mary.h) 汇总[各主题常量](../../include/constants/)，
+  补充脚本变量、参数和返回值的类型关系。C/C++ 按需直接引用主题头。
+- [fomt_callables.mary.h](../../include/fomt_callables.mary.h) 定义虚拟机调用槽位、参数和返回值。
+- [fomt_scripts.mary.h](../../include/fomt_scripts.mary.h) 定义有序脚本槽位，保留第零项空位，
+  同一份清单也为 C/C++ 提供脚本编号。
+
+`scripts.d` 记录实际引用的子表和区域文本。主工程构建不读取也不安装 `goodies/` 的表。
 
 ## 导入 ROM 副本
 

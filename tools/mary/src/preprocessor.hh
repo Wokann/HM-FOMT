@@ -52,6 +52,7 @@ struct IncludedFile
     SourceLine from;
     std::size_t file;
     std::size_t begin, end;
+    std::filesystem::path spelling;
 };
 
 struct IncludeOptions

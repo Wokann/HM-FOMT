@@ -41,6 +41,7 @@ CallableTable parse_callable_table(std::string_view source,
 ScriptTable parse_script_table(std::string_view source, const Options &options = {});
 CallableTable parse_callable_table(const Preprocessed &source, const ConstScope &scope);
 ScriptTable parse_script_table(const Preprocessed &source);
+ScriptSymbols parse_text_name_table(const Preprocessed &source);
 ScriptSymbols parse_text_name_table(std::string_view source, const Options &options = {});
 
 } // namespace mary

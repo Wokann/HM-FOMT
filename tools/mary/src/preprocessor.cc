@@ -589,7 +589,7 @@ class Preprocessing
             if (!at_line_start)
                 append("\n", target, 0, true);
         }
-        result.includes.push_back({ { file, line }, target, start, result.text.size() });
+        result.includes.push_back({ { file, line }, target, start, result.text.size(), name });
     }
 
     void process(std::string_view source, std::size_t file, std::size_t depth)

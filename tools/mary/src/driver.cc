@@ -79,8 +79,7 @@ HeaderNames header_names(std::string_view target)
     std::string prefix = target.substr(0, 11) == "MARY_MFOMT_" ? "mfomt" : "fomt";
     return { prefix + "_constants.mary.h",
              prefix + "_callables.mary.h",
-             prefix + "_scripts.mary.h",
-             prefix + "_scripts_text.mary.sym" };
+             prefix + "_scripts.mary.h" };
 }
 namespace
 {
@@ -177,9 +176,14 @@ void capture_metadata(const Options &options, Metadata &metadata, Preprocessed &
 {
     const auto names = table_names(options);
     std::vector<std::pair<std::size_t, std::size_t>> removed;
-    for (const auto &include : source.includes)
+    // Includes finish inside out. Claim the enclosing table first so its
+    // nested declarations are parsed once, in the order they were included.
+    for (auto it = source.includes.rbegin(); it != source.includes.rend(); ++it)
     {
-        if (include.begin == include.end)
+        const auto &include = *it;
+        if (include.begin == include.end ||
+            (!removed.empty() && include.begin >= removed.back().first &&
+             include.end <= removed.back().second))
             continue;
         auto header = extract_header(source, include);
         const auto path = source.locations.files[include.file].filename();
@@ -196,7 +200,7 @@ void capture_metadata(const Options &options, Metadata &metadata, Preprocessed &
                 table = Callables;
             else if (word == "mary_script_table")
                 table = Scripts;
-            else if (word == "typedef" || word == "mary_typed_identity" ||
+            else if (word == "typedef" || word == "enum" || word == "mary_typed_identity" ||
                      word == "mary_type_subset" || word == "mary_var_type")
                 table = Constants;
             else

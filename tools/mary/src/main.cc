@@ -9,7 +9,6 @@
 #include "symbols.hh"
 
 #include <algorithm>
-#include <cstdlib>
 #include <iostream>
 #include <iterator>
 #include <set>
@@ -94,7 +93,7 @@ Arguments arguments(const std::vector<std::string> &input)
                                         "relocate-pointer-table",
                                         "layout" };
     const std::set<std::string> flags{ "binary",  "print-ir",      "mary-c", "all",    "force",
-                                       "dry-run", "vanilla-names", "split-text", "help", "version" };
+                                       "dry-run", "split-text", "help", "version" };
     for (std::size_t i = 1; i < input.size(); ++i)
     {
         auto item = input[i];
@@ -183,10 +182,11 @@ void help()
            "Decompile: --mary-c selects .mary.c; --print-ir adds a listing.\n"
            "  --all --mary-c writes script/ and include/ under the output directory.\n"
            "  --library supplies callable names and signatures for structured Mary-C.\n"
+           "  With --library, add --constants for typed values and/or --symbols for names.\n"
+           "  --script-table selects ordered script names without text metadata.\n"
            "  --split-text writes structured Mary-C text tables to text/ (requires -o).\n"
            "  Without callable signatures, export numbered IR with inline strings.\n"
-           "  --vanilla-names opts into the original game's names/constants. Optional\n"
-           "  --symbols path overrides the original adaptation's text/local metadata.\n"
+           "  Local type hints in --symbols require --constants.\n"
            "  --pointer-table N --pointer-count N select a modified ROM's script table.\n"
            "Import: --relocate-pointer-table N, --force, --dry-run. Input ROM is never "
            "overwritten.\n";
@@ -549,43 +549,6 @@ void import_rom(const Arguments &args)
     std::cout << "Wrote ROM copy: " << destination.u8string() << '\n';
 }
 
-fs::path tool_directory(const std::string &executable)
-{
-    auto path = fs::u8path(executable);
-    if (path.has_parent_path())
-        return fs::absolute(path).parent_path();
-    if (auto search = std::getenv("PATH"))
-    {
-        std::string paths(search);
-#ifdef _WIN32
-        char separator = ';';
-#else
-        char separator = ':';
-#endif
-        std::size_t start = 0;
-        do
-        {
-            auto end = paths.find(separator, start);
-            auto candidate =
-                fs::u8path(paths.substr(start, end == std::string::npos ? end : end - start)) /
-                path;
-            if (fs::is_regular_file(candidate))
-                return fs::absolute(candidate).parent_path();
-            if (end == std::string::npos)
-                break;
-            start = end + 1;
-        } while (start <= paths.size());
-    }
-    return fs::current_path();
-}
-fs::path adaptation_file(const fs::path &tool, const std::string &name)
-{
-    for (auto root : { tool / fs::path("goodies"), fs::current_path() / "goodies" })
-        if (fs::is_regular_file(root / fs::u8path(name)))
-            return root / fs::u8path(name);
-    throw std::runtime_error("original adaptation is unavailable: " + name +
-                             "; provide the matching header path explicitly");
-}
 ConstScope generic_scope(const ConstScope &source, bool keep_names)
 {
     ConstScope result;
@@ -634,12 +597,33 @@ std::string callable_header(const ConstScope &scope)
     }
     return out;
 }
+// Package only the headers used by this target. Preserve include spelling
+// even when the original file was located through a command-line search path.
+void collect_headers(std::map<fs::path, fs::path> &files, const HeaderNames &names,
+                     const Preprocessed &source)
+{
+    std::vector<fs::path> paths(source.locations.files.size());
+    // A parent is recorded after all its children by the preprocessor.
+    for (auto it = source.includes.rbegin(); it != source.includes.rend(); ++it)
+    {
+        auto path = (paths[it->from.file].parent_path() / it->spelling).lexically_normal();
+        if (it->spelling.has_root_path() || path.empty() || *path.begin() == ".." ||
+            path == names.constants || path == names.callables || path == names.scripts)
+            throw std::runtime_error("cannot package include: " + it->spelling.generic_u8string());
+        paths[it->file] = path;
+        const auto &input = source.locations.files[it->file];
+        auto existing = files.emplace(path, input);
+        if (!existing.second && !fs::equivalent(existing.first->second, input))
+            throw std::runtime_error("conflicting exported headers: " + path.generic_u8string());
+    }
+}
+
 struct DecompileEntry
 {
     std::size_t id;
     std::optional<Script> script;
 };
-void decompile(const Arguments &args, const fs::path &tool)
+void decompile(const Arguments &args)
 {
     if (args.positional.empty() || args.positional.size() > 2)
         throw std::runtime_error("decompile requires input and optionally a callable library");
@@ -658,70 +642,54 @@ void decompile(const Arguments &args, const fs::path &tool)
             "Mary-C export requires one MARY_* target or a recognized ROM header");
     auto names = header_names(target ? *target : "");
     auto map = charmap(args, opts);
-    bool vanilla = args.flag("vanilla-names");
     auto library = args.path("library"), constants = args.path("constants");
+    auto symbols_path = args.path("symbols");
     if (args.positional.size() == 2)
     {
         if (library)
             throw std::runtime_error("supply the callable library only once");
         library = fs::u8path(args.positional[1]);
     }
-    if (vanilla && !target)
-        throw std::runtime_error(
-            "--vanilla-names requires a recognized ROM or an explicit MARY_* target");
-    if (vanilla && !library)
-        library = adaptation_file(tool, names.callables);
-    if (vanilla && !constants)
-    {
-        auto candidate = library->parent_path() / names.constants;
-        constants =
-            fs::is_regular_file(candidate) ? candidate : adaptation_file(tool, names.constants);
-    }
+    if (!library && (constants || symbols_path))
+        throw std::runtime_error("decompile requires --library when using --constants or --symbols");
     ConstScope scope;
     std::string library_source, constant_source;
-    if (constants && vanilla)
+    std::optional<Preprocessed> constant_headers, callable_headers;
+    if (constants)
     {
         constant_source = read_text(*constants);
-        scope = parse_constant_header(constant_source, opts);
+        constant_headers = preprocess_file(constant_source, *constants, opts, { args.include_dirs, {} });
+        scope = parse_constant_header(*constant_headers);
     }
     if (library)
     {
         library_source = read_text(*library);
-        scope = library_source.find("mary_callable_table") != std::string::npos
-                    ? parse_callable_table(library_source, opts, scope).scope
-                    : parse_legacy(library_source, map ? &*map : nullptr, scope, false).scope;
+        if (library_source.find("mary_callable_table") != std::string::npos ||
+            library_source.find("#include") != std::string::npos)
+        {
+            callable_headers = preprocess_file(library_source, *library, opts, { args.include_dirs, {} });
+            scope = parse_callable_table(*callable_headers, scope).scope;
+        }
+        else
+            scope = parse_legacy(library_source, map ? &*map : nullptr, scope, false).scope;
     }
+    if (!constants)
+        scope = generic_scope(scope, args.flag("mary-c"));
+
     std::optional<ScriptSymbols> symbols;
     std::optional<ScriptTable> named_table;
-    if (vanilla)
+    auto script_table = args.path("script-table");
+    if (symbols_path)
     {
-        auto symbols_path = args.path("symbols");
-        if (!symbols_path)
-        {
-            auto candidate = library->parent_path() / names.symbols;
-            if (fs::is_regular_file(candidate))
-                symbols_path = candidate;
-            else
-                try
-                {
-                    symbols_path = adaptation_file(tool, names.symbols);
-                }
-                catch (const std::exception &)
-                {
-                }
-        }
-        if (symbols_path)
-        {
-            symbols = parse_text_name_table(read_text(*symbols_path), opts);
-            named_table = symbols->script_table();
-        }
-        else if (auto path = args.path("script-table"))
-            named_table = parse_script_table(read_text(*path), opts);
-        if (named_table)
-            named_table->add_constants(scope);
+        symbols = parse_text_name_table(preprocess_file(
+            read_text(*symbols_path), *symbols_path, opts, { args.include_dirs, {} }));
+        named_table = symbols->script_table();
     }
-    else
-        scope = generic_scope(scope, args.flag("mary-c"));
+    if (script_table)
+        named_table = parse_script_table(preprocess_file(
+            read_text(*script_table), *script_table, opts, { args.include_dirs, {} }));
+    if (named_table)
+        named_table->add_constants(scope);
     auto table = args.number("pointer-table"), count = args.number("pointer-count"),
          offset = args.number("offset"), id = args.number("script-id");
     if (table.has_value() != count.has_value())
@@ -816,26 +784,39 @@ void decompile(const Arguments &args, const fs::path &tool)
         {
             auto headers = root / "include";
             fs::create_directories(headers);
+            std::map<fs::path, fs::path> files;
+            if (constant_headers)
+                collect_headers(files, names, *constant_headers);
+            if (constant_headers && callable_headers)
+                collect_headers(files, names, *callable_headers);
+            for (const auto &[name, input] : files)
+            {
+                auto output = headers / name;
+                fs::create_directories(output.parent_path());
+                write_text(output, read_text(input));
+            }
             write_text(headers / names.constants,
-                       vanilla ? constant_source
-                               : "/* Neutral export has no original named constants. */\n");
+                       constants ? constant_source
+                                 : "/* Neutral export has no original named constants. */\n");
             write_text(headers / names.callables,
-                       vanilla ? library_source : callable_header(scope));
+                       constant_headers && callable_headers ? library_source : callable_header(scope));
             write_text(headers / names.scripts, render_script_table(output_table));
             includes += include(headers / names.constants);
             includes += include(headers / names.callables);
             includes += include(headers / names.scripts) + "\n";
         }
-        else if (vanilla)
+        else if (constants || library || script_table)
         {
             if (constants)
                 includes += "#include \"" + assembler_path(*constants) + "\"\n";
             if (library)
                 includes += "#include \"" + assembler_path(*library) + "\"\n";
+            if (script_table)
+                includes += "#include \"" + assembler_path(*script_table) + "\"\n";
             includes += '\n';
         }
     }
-    else if (vanilla && library)
+    else if (constants && library)
         includes = "#include \"" + assembler_path(*library) + "\"\n\n";
     for (auto &entry : entries)
     {
@@ -864,11 +845,15 @@ void decompile(const Arguments &args, const fs::path &tool)
                 auto &symbol = *symbols->slots[entry.id];
                 for (auto &name : symbol.texts)
                     text_names.push_back(name);
-                for (auto &local : symbol.local_types)
+                // Text and script names stand alone. Local type hints use the constant domains.
+                if (constants)
                 {
-                    if (!scope.user_types.count(local.second))
-                        throw std::runtime_error("symbol metadata references unknown local type");
-                    local_types[local.first] = ValueType(local.second);
+                    for (const auto &local : symbol.local_types)
+                    {
+                        if (!scope.user_types.count(local.second))
+                            throw std::runtime_error("symbol metadata references unknown local type");
+                        local_types[local.first] = ValueType(local.second);
+                    }
                 }
             }
             auto body = decompile_script(*entry.script, scope, name, text_names, local_types);
@@ -954,7 +939,7 @@ int run(const std::vector<std::string> &input)
             request(args, fs::u8path(args.positional[0])), *args.path("output"), layout == "split");
     }
     else if (args.command == "decompile")
-        decompile(args, tool_directory(input[0]));
+        decompile(args);
     else
         throw std::runtime_error("unknown command: " + args.command);
     return 0;

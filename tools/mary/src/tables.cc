@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cctype>
+#include <limits>
 #include <stdexcept>
 
 namespace mary
@@ -17,7 +18,7 @@ Integer expression(Tokens &tokens, const ConstScope &scope, std::string_view end
     unsigned nesting = 0;
     while (!tokens.end())
     {
-        if (!nesting && tokens.is(ending))
+        if (!nesting && (tokens.is(ending) || (ending == "," && tokens.is("}"))))
             break;
         if (tokens.is("("))
             ++nesting;
@@ -216,32 +217,48 @@ ConstScope parse_constant_header(const Preprocessed &source)
     std::set<std::pair<std::string, Integer>> values;
     while (!tokens.end())
     {
-        if (!tokens.eat("typedef"))
+        const bool alias = tokens.eat("typedef");
+        if (!alias && !tokens.is("enum"))
         {
             metadata(tokens, scope);
             continue;
         }
-        if (tokens.eat("int"))
+        if (alias && tokens.eat("int"))
         {
             scope.user_types.insert(tokens.identifier());
             tokens.require(";");
             continue;
         }
         tokens.require("enum");
-        auto type = tokens.identifier();
-        scope.user_types.insert(type);
+        std::string type;
+        if (alias || !tokens.is("{"))
+        {
+            type = tokens.identifier();
+            scope.user_types.insert(type);
+        }
         tokens.require("{");
+        Integer value = -1;
         while (!tokens.eat("}"))
         {
             auto name = tokens.identifier();
-            tokens.require("=");
-            auto value = expression(tokens, scope, ",");
-            tokens.require(",");
-            if (!values.emplace(type, value).second)
-                tokens.error("enum assigns the same value twice");
-            scope.add_typed_constant(type, name, value);
+            if (tokens.eat("="))
+                value = expression(tokens, scope, ",");
+            else if (value == std::numeric_limits<Integer>::max())
+                tokens.error("enum value overflow");
+            else
+                ++value;
+            if (type.empty())
+                scope.constants[name] = value;
+            else
+            {
+                if (!values.emplace(type, value).second)
+                    tokens.error("enum assigns the same value twice");
+                scope.add_typed_constant(type, name, value);
+            }
+            if (!tokens.eat(",") && !tokens.is("}"))
+                tokens.error("expected ',' or '}' after enumerator");
         }
-        if (tokens.identifier() != type)
+        if (alias && tokens.identifier() != type)
             tokens.error("enum closing type differs from its opening type");
         tokens.require(";");
     }
@@ -381,7 +398,12 @@ ScriptTable ScriptSymbols::script_table() const
 
 ScriptSymbols parse_text_name_table(std::string_view source, const Options &options)
 {
-    Tokens tokens(lex(preprocess(source, options).text));
+    return parse_text_name_table(preprocess(source, options));
+}
+
+ScriptSymbols parse_text_name_table(const Preprocessed &source)
+{
+    Tokens tokens(lex(source.text, nullptr, false, &source.locations), &source.locations);
     tokens.require("mary_script_symbols");
     tokens.require("{");
     ScriptSymbols result;
