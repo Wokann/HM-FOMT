@@ -540,46 +540,12 @@ enum {
     SOUTH_TOWN_SUMMER_TILE_COPY_COUNT = 4,
 };
 
-extern "C" void * CopyMapGroup(void *, void const *, u32) asm("memcpy");
-
-static inline void AssignMapResource(IndexedResourceGroupResult & group,
-    IndexedResourceGroupResult const & result)
-{
-    // agbcp copies the virtual return slot in place before assigning the group.
-    // Keep its address in a low register through that copy.
-    asm ("" : : "l"(&result));
-    IndexedResourceGroupResult * slot = const_cast<IndexedResourceGroupResult *>(&result);
-    CopyMapGroup(slot, slot, sizeof(result));
-    group = result;
-}
-
 static inline void QueueSavedMapArchiveTiles(HardwareDmaQueue & queue,
-    IndexedResourceProvider const & archive, IndexedResourceGroupResult & group,
-    u32 selection, u32 destination)
+    IndexedResourceGroupResult const & group, u32 destination)
 {
-    AssignMapResource(group, archive.GetGroupData(archive.Resolve(selection)[0].group_index));
     DmaTransferDescriptor transfer;
     transfer.SetCopy(group.tiles.GetData(), BG_VRAM_TILES[destination], group.tiles.GetByteCount());
     queue.PushBack(transfer);
-}
-
-static inline void QueueSavedMapSeasonalTiles(HardwareDmaQueue & queue,
-    IndexedResourceProvider const & archive, Season season, u32 destination)
-{
-    IndexedResourceGroupResult group;
-    switch (season) {
-    case SEASON_SPRING:
-        QueueSavedMapArchiveTiles(queue, archive, group, MAP_TILE_ARCHIVE_SPRING, destination);
-        break;
-    case SEASON_SUMMER:
-        QueueSavedMapArchiveTiles(queue, archive, group, MAP_TILE_ARCHIVE_SUMMER, destination);
-        break;
-    case SEASON_FALL:
-        QueueSavedMapArchiveTiles(queue, archive, group, MAP_TILE_ARCHIVE_FALL, destination);
-        break;
-    default:
-        break;
-    }
 }
 
 static inline void UnpackFestivalBgTiles(FestivalMapVisual const & visual)
@@ -616,30 +582,38 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
     case MAP_DATA_FARMHOUSE_UPGRADE_2: {
         IndexedResourceGroupResult group;
         FarmHouse const & farm_house = save->farm.farm_house;
-        if (farm_house.HasKitchenWhisk())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_WHISK, FARMHOUSE_KITCHEN_WHISK_TILE);
-        if (farm_house.HasKitchenKnife())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_KNIFE, FARMHOUSE_KITCHEN_KNIFE_TILE);
-        if (farm_house.HasKitchenPot())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_POT, FARMHOUSE_KITCHEN_POT_TILE);
-        if (farm_house.HasKitchenFryingPan())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_FRYING_PAN, FARMHOUSE_KITCHEN_FRYING_PAN_TILE);
-        if (farm_house.HasKitchenOven())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_OVEN, FARMHOUSE_KITCHEN_OVEN_TILE);
-        if (farm_house.HasKitchenRollingPin())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_ROLLING_PIN, FARMHOUSE_KITCHEN_ROLLING_PIN_TILE);
-        if (farm_house.HasKitchenMixer())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_MIXER, FARMHOUSE_KITCHEN_MIXER_TILE);
-        if (farm_house.HasKitchenSeasoningSet())
-            QueueSavedMapArchiveTiles(queue, archive, group,
-                MAP_TILE_ARCHIVE_KITCHEN_SEASONING_SET, FARMHOUSE_KITCHEN_SEASONING_SET_TILE);
+        if (farm_house.HasKitchenWhisk()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_WHISK);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_WHISK_TILE);
+        }
+        if (farm_house.HasKitchenKnife()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_KNIFE);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_KNIFE_TILE);
+        }
+        if (farm_house.HasKitchenPot()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_POT);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_POT_TILE);
+        }
+        if (farm_house.HasKitchenFryingPan()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_FRYING_PAN);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_FRYING_PAN_TILE);
+        }
+        if (farm_house.HasKitchenOven()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_OVEN);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_OVEN_TILE);
+        }
+        if (farm_house.HasKitchenRollingPin()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_ROLLING_PIN);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_ROLLING_PIN_TILE);
+        }
+        if (farm_house.HasKitchenMixer()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_MIXER);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_MIXER_TILE);
+        }
+        if (farm_house.HasKitchenSeasoningSet()) {
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_KITCHEN_SEASONING_SET);
+            QueueSavedMapArchiveTiles(queue, group, FARMHOUSE_KITCHEN_SEASONING_SET_TILE);
+        }
         break;
     }
     case MAP_DATA_FARM: {
@@ -732,18 +706,48 @@ void GameSceneSavedMap::LoadTiles(HardwareDmaQueue & queue)
             save->farm.farm_house.GetWindowStyle(), queue);
         break;
     }
-    case MAP_DATA_ELLEN_HOUSE:
-        QueueSavedMapSeasonalTiles(queue, archive, season, ELLEN_HOUSE_SEASONAL_TILE);
+    case MAP_DATA_ELLEN_HOUSE: {
+        IndexedResourceGroupResult group;
+        switch (season) {
+        case SEASON_SPRING:
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING);
+            QueueSavedMapArchiveTiles(queue, group, ELLEN_HOUSE_SEASONAL_TILE);
+            break;
+        case SEASON_SUMMER:
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER);
+            QueueSavedMapArchiveTiles(queue, group, ELLEN_HOUSE_SEASONAL_TILE);
+            break;
+        case SEASON_FALL:
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL);
+            QueueSavedMapArchiveTiles(queue, group, ELLEN_HOUSE_SEASONAL_TILE);
+            break;
+        }
         break;
+    }
     case MAP_DATA_SOUTH_SIDE_TOWN:
         if (season == SEASON_SUMMER)
             QueueHardwareDmaTransfer(&queue, BG_VRAM_TILES[SOUTH_TOWN_SUMMER_TILE_COPY_SOURCE],
                 BG_VRAM_TILES[SOUTH_TOWN_SUMMER_TILE_COPY_DESTINATION],
                 SOUTH_TOWN_SUMMER_TILE_COPY_COUNT * TILE_SIZE_4BPP);
         // North and south use the same seasonal graphics.
-    case MAP_DATA_NORTH_SIDE_TOWN:
-        QueueSavedMapSeasonalTiles(queue, archive, season, TOWN_SEASONAL_TILE);
+    case MAP_DATA_NORTH_SIDE_TOWN: {
+        IndexedResourceGroupResult group;
+        switch (season) {
+        case SEASON_SPRING:
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SPRING);
+            QueueSavedMapArchiveTiles(queue, group, TOWN_SEASONAL_TILE);
+            break;
+        case SEASON_SUMMER:
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_SUMMER);
+            QueueSavedMapArchiveTiles(queue, group, TOWN_SEASONAL_TILE);
+            break;
+        case SEASON_FALL:
+            group = ResolveIndexedResourceGroup(&archive, MAP_TILE_ARCHIVE_FALL);
+            QueueSavedMapArchiveTiles(queue, group, TOWN_SEASONAL_TILE);
+            break;
+        }
         break;
+    }
     case MAP_DATA_CHICKEN_COOP:
     case MAP_DATA_CHICKEN_COOP_UPGRADE_1:
     case MAP_DATA_BARN:
