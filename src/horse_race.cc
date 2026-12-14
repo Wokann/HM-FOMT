@@ -165,8 +165,8 @@ extern "C" void GenerateHorseRaceRoundEntries(HorseRaceSaveData * state, u32 dif
 }
 
 HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
-    : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), unk_00C(0),
-      ui_state(::operator new(sizeof(UiStateOwner)), 0, unk_00C),
+    : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image), talk_window_mode(0),
+      ui_state(::operator new(sizeof(UiStateOwner)), 0, talk_window_mode),
       music_1(1),
       music_0(0),
       music_2(2),

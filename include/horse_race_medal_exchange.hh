@@ -105,7 +105,7 @@ struct HorseRaceMedalExchangeCore : HardwareContext {
     HorseRaceMedalExchangeCore(GameStateSaveImage * image);
     SceneTransitionOwner Run();
     GameStateSaveImage * save;
-    u32 unk_00C;
+    u32 talk_window_mode;
     GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music_1;
     HardwareMusicPlayerSlot music_0;

@@ -15,8 +15,8 @@
 #include <new>
 
 IntroStorySceneCore::IntroStorySceneCore(GameStateSaveImage * saved)
-    : HardwareContext(HardwareInputRepeatParameters(30, 1)), saved(saved), unk_0C(0),
-      ui_state(::operator new(sizeof(UiStateOwner)), 15, unk_0C),
+    : HardwareContext(HardwareInputRepeatParameters(30, 1)), saved(saved), talk_window_mode(0),
+      ui_state(::operator new(sizeof(UiStateOwner)), 15, talk_window_mode),
       music_player_1(1), music_player_0(0), music_player_2(2)
 {
     ClearUiStateLowFlags(*ui_state.Get(), UI_SOUND_OPEN | UI_SOUND_BIT_1 | UI_SOUND_WAIT);

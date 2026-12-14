@@ -45,7 +45,7 @@ struct IntroStorySceneCore : HardwareContext
 {
     explicit IntroStorySceneCore(GameStateSaveImage * saved);
     GameStateSaveImage * saved;
-    u32 unk_0C;
+    u32 talk_window_mode;
     GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music_player_1;
     HardwareMusicPlayerSlot music_player_0;

@@ -19,8 +19,8 @@ enum { HORSE_RACE_PRIZE_ROW_HEIGHT = 16 };
 
 HorseRaceMedalExchangeCore::HorseRaceMedalExchangeCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), save(image),
-      unk_00C(0),
-      ui_state(new UiStateOwner(0, 31, 0, unk_00C,
+      talk_window_mode(0),
+      ui_state(new UiStateOwner(0, 31, 0, talk_window_mode,
           ObjTileCollection(), ObjPaletteCollection())),
       music_1(1), music_0(0), music_2(2), arrow_archive(&gUiNavigationArrowArchive),
       cursor_archive(&gUiHandCursorArchive),

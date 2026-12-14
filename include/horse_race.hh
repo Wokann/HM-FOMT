@@ -218,7 +218,7 @@ struct HorseRaceCore : HardwareContext {
     HorseRaceCore(GameStateSaveImage * image, bool compete);
     SceneTransitionOwner Run();
     GameStateSaveImage * save;
-    u32 unk_00C;
+    u32 talk_window_mode;
     GameSceneTalkWindowOwner ui_state;
     HardwareMusicPlayerSlot music_1;
     HardwareMusicPlayerSlot music_0;

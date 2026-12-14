@@ -2,6 +2,7 @@
 #define UI_STATE_HH
 
 #include "prelude.h"
+#include "new.hh"
 #include "ui_text_commands.hh"
 #include "scene_text_variable_lifetimes.hh"
 #include "gbaio.h"
@@ -69,9 +70,10 @@ struct GameSceneTalkWindowOwner {
 
     GameSceneTalkWindowOwner() : value(nullptr) {}
     GameSceneTalkWindowOwner(UiStateOwner * window) : value(window) {}
-    inline GameSceneTalkWindowOwner(void * storage, u32 palette, u32 const & mode,
+    GameSceneTalkWindowOwner(void * storage, u32 palette, u32 mode,
         ObjTileCollection const & tiles = ObjTileCollection(),
-        ObjPaletteCollection const & palettes = ObjPaletteCollection());
+        ObjPaletteCollection const & palettes = ObjPaletteCollection())
+        : value(new (InPlace, storage) UiStateOwner(0, 31, palette, mode, tiles, palettes)) {}
     ~GameSceneTalkWindowOwner() { delete value; }
     UiStateOwner * Get() const { return value; }
     UiStateOwner * operator->() const { return value; }
@@ -83,20 +85,6 @@ struct GameSceneTalkWindowOwner {
         return *this;
     }
 };
-
-// Keep the constructor return in the talk window initializer. Placement new
-// changes register reuse later in the horse race scene constructor.
-extern "C" UiStateOwner * ConstructUiStateOwner(void * storage,
-    u32 background, u32 screen, u32 palette, u32 mode,
-    ObjTileCollection const & tiles, ObjPaletteCollection const & palettes)
-    asm("__12UiStateOwnerUiUiUiUiRC17ObjTileCollectionRC20ObjPaletteCollection");
-
-inline GameSceneTalkWindowOwner::GameSceneTalkWindowOwner(void * storage,
-    u32 palette, u32 const & mode, ObjTileCollection const & tiles,
-    ObjPaletteCollection const & palettes)
-    : value(ConstructUiStateOwner(storage, 0, 31, palette, mode, tiles, palettes))
-{
-}
 
 EXTERN_C
 
