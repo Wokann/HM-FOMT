@@ -722,14 +722,14 @@ struct TownMapRunState {
     ({ *(register_shadow) = (static_cast<volatile u16 &>(state.first_slot.display_flags) = (value)); })
 
 // Keep the call arguments in the same order as the original register setup.
-static inline void FillTownMapBackground(i32 value, u32 address, u32 length)
+static inline void FillTownMapBackground(i32 value, void * address, u32 length)
 {
-    FillHardwareDma3(value, reinterpret_cast<void *>(address), length);
+    FillHardwareDma3(value, address, length);
 }
 
-static inline void DrawTownMapClockBorder(u32 address)
+static inline void DrawTownMapClockBorder(u16 * screen)
 {
-    DrawUiTextWindowBorder(reinterpret_cast<u16 *>(address), 19, 10, 11, 3, 0, 15);
+    DrawUiTextWindowBorder(screen, 19, 10, 11, 3, 0, 15);
 }
 
 static inline void SetInitialTownMapHotspot(TownMapUiCore * core, i32 x, i32 y)
@@ -777,9 +777,9 @@ SceneTransitionOwner TownMapUiScene::Run()
         u32 tile_bytes = gUiSharedTileByteCount;
         CopyHardwareDma3(tiles, BG_CHAR_BLOCKS[2], tile_bytes);
     }
-    FillTownMapBackground(0, BG_VRAM + BG_VRAM_SIZE - TILE_SIZE_4BPP, TILE_SIZE_4BPP);
-    FillTownMapBackground(-1, BG_SCREEN_ADDR(ClockScreenBlock), BG_SCREEN_SIZE);
-    DrawTownMapClockBorder(BG_SCREEN_ADDR(ClockScreenBlock));
+    FillTownMapBackground(0, BG_VRAM_TILES[ARRAY_COUNT(BG_VRAM_DATA->tiles) - 1], TILE_SIZE_4BPP);
+    FillTownMapBackground(-1, BG_SCREEN_BLOCKS[ClockScreenBlock], BG_SCREEN_SIZE);
+    DrawTownMapClockBorder(BG_SCREEN_BLOCKS[ClockScreenBlock]);
 
     UpdateMapClockStatusHudCalendar(&core->clock, core->save->clock.calendar, 1);
     SetMapClockStatusHudWeather(&core->clock, core->save->clock.weather_today);
