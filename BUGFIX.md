@@ -31,7 +31,7 @@
 | [菜单选项、记录与显示](#category-interface) | 选项对应、图标、计数标签、帮助与操作提示。 | 19 |
 | [道具身份、名称与说明](#category-items) | 道具指针复用、物品名称、用途、配料与说明文字。 | 24 |
 | [剧情对话、人物与称呼](#category-dialogue) | 对话调用、人物身份、时间和剧情含义。 | 51 |
-| [指南结构、正文与玩法说明](#category-guides) | 标题、解锁边界、缺失介绍及指南规则。 | 33 |
+| [指南结构、正文与玩法说明](#category-guides) | 标题、解锁边界、缺失介绍及指南规则。 | 34 |
 | [电视节目内容](#category-television) | 节目错序、成绩、机制提示和故事文字。 | 27 |
 | **合计** | | **173** |
 
@@ -2554,6 +2554,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 | 问题 | 受影响版本 | 开关支持 |
 | --- | --- | --- |
+| [文章中间的空指针截断正文](#guide-early-terminator) | US、EU、DE | 已接入 |
 | [出荷价格指南：按道具名称列出三个品质的鸡蛋并修正海外胡萝卜价格](#audit-b01) | JP、US、EU、DE | 已接入 |
 | [海外三版：图书馆休馆日变更方向写反](#audit-b02) | US、EU、DE | 已接入 |
 | [海外三版：牛羊牧场指南说可以卖鸡](#audit-b03) | US、EU、DE | 已接入 |
@@ -2587,6 +2588,29 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 | [出货价格指南的黄玉与红宝石价格错误](#guide-topaz-ruby-prices) | 四版 | 已接入 |
 | [魔术草指南少写一天成长时间](#guide-magic-grass-growth-days) | 四版 | 已接入 |
 | [秋季作物清单漏列红薯](#guide-fall-sweet-potato) | US、EU、DE | 已接入 |
+
+<a id="guide-early-terminator"></a>
+### 文章中间的空指针截断正文
+
+**受影响版本：** US、EU、DE。
+
+**原版内容与差异：**
+
+| 目录 ID 与文章 | JP | US／EU | DE |
+| --- | --- | --- | --- |
+| `0x08` 道具操作 | 完整 | 读到物品栏内移动或交换物品为止，后面 15 行的 B、L／R、Start 键说明无法显示 | 完整 |
+| `0x0F` 使用工具 | 完整 | 完整 | 剪刀说明在“能剪下多少羊毛”处中断，缺少与好感度有关的后半句及后续条目，共 43 行 |
+| `0x76` 克里夫与琳的新生儿贺信 | 完整 | 完整 | 祝贺孩子出生后即结束，后续祝愿、空行和署名共 4 行无法显示 |
+
+**判断依据：**
+
+四版目录都按同一组 ID 引用 137 篇文章。`InitializeReferenceArticle` 将首行作为标题，遇到空指针就停止计算可滚动行数。空字符串仍占一行。上表四处空指针后的行表没有独立目录入口，内容与前文相连。例如德版剪刀说明的后半句明确写出羊毛量取决于羊对玩家的好感度。
+
+**修复方式：**
+
+`BUGFIX` 仅移除这四处中间的空指针，沿用原有行文、空行和篇末终止符。各版共用目录和文章名，正文按各自语言分行。
+
+**相关文件：** [目录](src/reference_guide.cc) · [阅读逻辑](src/scene_reference_page.cc) · [US 道具操作](text/us/reference_guide/tool_and_item_controls.h) · [EU 道具操作](text/eu/reference_guide/tool_and_item_controls.h) · [DE 使用工具](text/de/reference_guide/using_tools.h) · [DE 新生儿贺信](text/de/reference_guide/newborn_congratulations_cliff_and_ann.h)
 
 <a id="audit-b01"></a>
 ### 出荷价格指南：按道具名称列出三个品质的鸡蛋并修正海外胡萝卜价格

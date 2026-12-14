@@ -4,7 +4,10 @@ ReferenceGuide gReferenceGuide_NewbornCongratulationsCliffAndAnn = {
     "",
     "Glückwunsch zur Geburt ",
     "eures Sohnes!",
+#ifndef BUGFIX
+    // The early terminator hides the rest of this article.
     nullptr,
+#endif
     "Sicher wird er ein",
     "starker, gesunder Junge.",
     "",

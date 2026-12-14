@@ -245,7 +245,10 @@ ReferenceGuide gReferenceGuide_UsingTools = {
     "Nur ausgewachsene, nicht",
     "trächtige Schafe scheren. ",
     "Wie viel Wolle du erhältst,",
+#ifndef BUGFIX
+    // The early terminator hides the rest of this article.
     nullptr,
+#endif
     "hängt von der Zuneigung",
     "deines Schafes zu dir ab.",
     "",
