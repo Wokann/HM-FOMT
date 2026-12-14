@@ -1,4 +1,5 @@
 #include "frisbee_core.hh"
+#include "utility/algorithm.hh"
 #include "new.hh"
 #include "thumb_register_scope.h"
 #include "hardware_blend_owner.hh"
@@ -710,7 +711,7 @@ static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDesc
     u32 count, DmaTransferDescriptor const * transfer)
 {
     u32 old_size = queue->last - queue->first;
-    u32 new_size = old_size + max_ref_inl(old_size, count);
+    u32 new_size = old_size + Max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateDmaDescriptors(new_size);
     DmaTransferDescriptor * replacement_end = replacement;
     replacement_end = CopyDmaDescriptors(queue->first, old_end, replacement_end);

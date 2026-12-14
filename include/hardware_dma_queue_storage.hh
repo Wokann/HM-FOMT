@@ -2,6 +2,7 @@
 #define HARDWARE_DMA_QUEUE_STORAGE_HH
 
 #include "hardware_context.hh"
+#include "utility/algorithm.hh"
 #include "allocation_failure.hh"
 #include "utility/container_algorithms.hh"
 
@@ -50,7 +51,7 @@ inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     DmaTransferDescriptor const & value)
 {
     u32 old_size = old_end - first;
-    u32 new_size = old_size + max_ref_inl(old_size, count);
+    u32 new_size = old_size + Max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateDmaDescriptors(new_size);
     DmaTransferDescriptor * end = replacement;
     // Capture the active range after allocation and keep its base through destruction.

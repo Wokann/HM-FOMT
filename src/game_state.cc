@@ -1,4 +1,5 @@
 #include "prelude.h"
+#include "utility/algorithm.hh"
 #include FOMT_TEXT_INCLUDE(game_state.cc)
 #include "game_state.hh"
 #include "game_scene_state.hh"
@@ -490,7 +491,7 @@ static inline void AppendMemorialAnimalName(FixedStr<899> & output, char const *
     char * destination = &message[used];
     u32 remaining = message.MAX_LENGTH - used;
     if (remaining != 0) {
-        u32 length = min_inl<u32>(strlen(name_for_length), remaining);
+        u32 length = Min<u32>(strlen(name_for_length), remaining);
         memcpy(destination, name, length);
         destination[length] = '\0';
     }

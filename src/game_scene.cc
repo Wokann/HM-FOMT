@@ -1,4 +1,5 @@
 #include "obj_tile_collection.hh"
+#include "utility/algorithm.hh"
 #include "game_scene.hh"
 #include "status_screen_transitions_construction.hh"
 #include FOMT_TEXT_INCLUDE(game_scene.cc)
@@ -1466,7 +1467,7 @@ static inline FixedStr<899> & AppendMemorialFarmName(FixedStr<899> & output, cha
     char * destination = &message[used];
     u32 remaining = message.MAX_LENGTH - used;
     if (remaining != 0) {
-        u32 length = min_inl<u32>(strlen(name_for_length), remaining);
+        u32 length = Min<u32>(strlen(name_for_length), remaining);
         memcpy(destination, name, length);
         destination[length] = '\0';
     }

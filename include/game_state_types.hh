@@ -2,6 +2,7 @@
 #define GAME_STATE_TYPES_HH
 
 #include "prelude.h"
+#include "utility/algorithm.hh"
 #include "world_ambient_sprites.hh"
 #include "farm.hh"
 #include "farmer_types.hh"
@@ -57,8 +58,8 @@ struct TVShoppingOrderState {
 struct GameStateLinkRecord {
     GameStateLinkRecord(u32 id) : local_save_id(id), last_partner_save_id(0)
     {
-        fill_n_inl(received_milestones, 8, 0);
-        fill_n_inl(local_milestones, 4, 0);
+        FillN(received_milestones, 8, 0);
+        FillN(local_milestones, 4, 0);
     }
 
     void SetPartnerSaveId(u32 id) { last_partner_save_id = id; }

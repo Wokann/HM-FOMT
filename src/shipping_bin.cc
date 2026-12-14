@@ -1,6 +1,6 @@
 #include "shipping_bin.hh"
 
-#include "unknown_inlines.hh"
+#include "utility/algorithm.hh"
 
 // clang-format off
 
@@ -156,7 +156,7 @@ void ShippingBin::Ship(Product const & slot)
         product_stats[slot.GetId()].ShipOne();
 
         u32 old_value_shipped = GetValueShippedInl(*this);
-        value_shipped = old_value_shipped + min_inl<u32>(MAX_VALUE_TRACKED - old_value_shipped, price);
+        value_shipped = old_value_shipped + Min<u32>(MAX_VALUE_TRACKED - old_value_shipped, price);
     }
 }
 

@@ -6,7 +6,6 @@
 #include "mine_item_codes.h"
 #include "game_state.hh"
 #include "random.hh"
-#include "unknown_inlines.hh"
 
 enum {
     MINE_DEFAULT_WIDTH = 13,

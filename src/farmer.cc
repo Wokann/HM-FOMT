@@ -1,4 +1,5 @@
 #include "farmer.hh"
+#include "utility/algorithm.hh"
 
 Farmer::Farmer(char const * player_name, GameDate const & birth_date)
     : name(player_name),
@@ -236,7 +237,7 @@ EC void AdjustFarmerStamina(Farmer & self, int increase)
 {
     if ((int)self.stamina + increase > 0)
     {
-        self.stamina = min_inl<u32 const &>(self.stamina + increase, GetFarmerMaxStamina(self));
+        self.stamina = Min<u32 const &>(self.stamina + increase, GetFarmerMaxStamina(self));
     }
     else
     {
@@ -263,7 +264,7 @@ EC void AdjustFarmerFatigue(Farmer & self, int arg_1)
             arg_1 = arg_1 * 2;
         }
 
-        self.unk_44_0F = (fu8)min_inl<u32 const &>(self.unk_44_0F + arg_1, 200);
+        self.unk_44_0F = (fu8)Min<u32 const &>(self.unk_44_0F + arg_1, 200);
     }
     else if (arg_1 < 0)
     {
@@ -530,7 +531,7 @@ EC bool HasPendingToolUpgrade(Farmer::ToolLevel const & self)
 
 EC void AddToolUpgradeExperience(Farmer::ToolLevel & self, int arg_1)
 {
-    self.unk_000 = min_inl<u32 const &>(self.unk_000 + arg_1, 0xFFFF);
+    self.unk_000 = Min<u32 const &>(self.unk_000 + arg_1, 0xFFFF);
 }
 
 EC void SetPendingToolUpgradeLevel(Farmer::ToolLevel & self, unsigned int arg_1)

@@ -1,4 +1,5 @@
 #include "config.h"
+#include "utility/algorithm.hh"
 #include "barn.hh"
 
 #include "utility/popcnt.hh"
@@ -18,7 +19,7 @@ Barn::Barn()
       longest_lived_cow_age(0),
       longest_lived_sheep_age(0)
 {
-    fill_n_inl(pregnancy_stall_ent_idx, static_cast<int>(MAX_PREGNANCY_STALL_CAPACITY), -1);
+    FillN(pregnancy_stall_ent_idx, static_cast<int>(MAX_PREGNANCY_STALL_CAPACITY), -1);
 }
 
 Vec2 Barn::method_0800CE58()

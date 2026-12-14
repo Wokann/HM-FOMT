@@ -2,6 +2,7 @@
 #define GAME_SCENE_STATE_HH
 
 #include "prelude.h"
+#include "utility/algorithm.hh"
 #include "smart_ptr.hh"
 #include <stdlib.h>
 #include "allocation_failure.hh"
@@ -121,7 +122,7 @@ struct GameSceneSongPlayerPool {
         u32 count, HardwareMusicPlayerSlot * const & player)
     {
         u32 size = old_end - begin;
-        u32 capacity = size + max_ref_inl(size, count);
+        u32 capacity = size + Max(size, count);
         HardwareMusicPlayerSlot ** slots = AllocateSlots(capacity);
         HardwareMusicPlayerSlot ** next = CopySlots<SeparateCursor>(begin, old_end, slots);
         // The narrowed shift is zero. It keeps the insertion cursor distinct from the copy result.

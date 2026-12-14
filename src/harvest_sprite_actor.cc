@@ -11,7 +11,7 @@
 #include "random.hh"
 #include "game_object.hh"
 #include "time_of_day_types.hh"
-#include "unknown_inlines.hh"
+#include "utility/algorithm.hh"
 #include "utility/vec2.hh"
 #include "data/scripts/fomt_scripts.mary.h"
 
@@ -937,6 +937,11 @@ static inline u32 SelectHarvestSpriteBehaviorDuration(ActorBehaviorTiming const 
     return timing.base_duration * frames_per_unit + RandomBelow(timing.random_duration * frames_per_unit);
 }
 
+static inline i32 AbsoluteValue(i32 value)
+{
+    return value < 0 ? -value : value;
+}
+
 void HarvestSpriteActor::Update(EntityUpdateContext const & context)
 {
     HarvestSprite * sprite = harvest_sprite;
@@ -1053,8 +1058,8 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
                 break;
             }
         }
-        if (target_map != MAP_NONE && abs_inl(destination.x - x) <= 7
-            && abs_inl(destination.y - y) <= 7) {
+        if (target_map != MAP_NONE && AbsoluteValue(destination.x - x) <= 7
+            && AbsoluteValue(destination.y - y) <= 7) {
             if (TryStartHarvestSpriteReturnHome(this))
                 break;
             if (target_map == map) {
@@ -1105,9 +1110,9 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             i32 speed = GetHarvestSpriteWorkMovementSpeed(sprite->GetTaskExp(sprite->GetCurrentTask()));
             i32 dx = destination.x - x;
             i32 dy = destination.y - y;
-            i32 distance = (abs_inl(dx) + abs_inl(dy)) / 2;
+            i32 distance = (AbsoluteValue(dx) + AbsoluteValue(dy)) / 2;
             u32 frames = (distance << 16) / speed;
-            work.frames_remaining = RandomBelow(min_inl<u32 const &>(180u, frames));
+            work.frames_remaining = RandomBelow(Min<u32 const &>(180u, frames));
             u32 current_facing = facing;
             ActorMovementBounds limits = ActorMovementBounds::Empty();
             i32 next_facing = SelectApproachFacing(x, y, destination.x,
@@ -1188,7 +1193,7 @@ extern "C" void SetHarvestSpriteBehavior(HarvestSpriteActor * state, i32 behavio
         state->y_speed_q16 = 0;
         break;
     case 1:
-        speed = abs_inl(speed);
+        speed = AbsoluteValue(speed);
         switch (facing) {
         case FACING_DOWN:
             state->y_speed_q16 = speed;

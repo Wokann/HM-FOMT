@@ -1,7 +1,7 @@
 #include "hardware_input.hh"
 
 #include "gbaio.h"
-#include "unknown_inlines.hh"
+#include "utility/algorithm.hh"
 
 u32 ReadHardwareKeys(void)
 {
@@ -55,7 +55,7 @@ HardwareInputState::HardwareInputState(u16 delay, u16 interval)
     repeated = pressed;
     repeat_delay = delay;
     repeat_interval = interval;
-    fill_inl(held_frames, held_frames + ARRAY_COUNT(held_frames), 0);
+    FillRange(held_frames, held_frames + ARRAY_COUNT(held_frames), 0);
 }
 
 HardwareInputState::HardwareInputState(u32 held_value)
@@ -64,7 +64,7 @@ HardwareInputState::HardwareInputState(u32 held_value)
     repeated = pressed;
     repeat_delay = 30;
     repeat_interval = 4;
-    fill_inl(held_frames, held_frames + ARRAY_COUNT(held_frames), 0);
+    FillRange(held_frames, held_frames + ARRAY_COUNT(held_frames), 0);
 }
 
 HardwareInputState::HardwareInputState(u16 delay, u16 interval, u32 held_value)
@@ -73,7 +73,7 @@ HardwareInputState::HardwareInputState(u16 delay, u16 interval, u32 held_value)
     repeated = pressed;
     repeat_delay = delay;
     repeat_interval = interval;
-    fill_inl(held_frames, held_frames + ARRAY_COUNT(held_frames), 0);
+    FillRange(held_frames, held_frames + ARRAY_COUNT(held_frames), 0);
 }
 
 u32 UpdateHardwareKeyRepeat(struct HardwareInputState * input)

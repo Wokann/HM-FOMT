@@ -99,12 +99,6 @@ inline void destroy_ptrs(Value * first, Value * last)
     destroy_ptrs_aux(first, last, Trait());
 }
 
-template<class T>
-inline T const & max_ref_inl(T const & a, T const & b)
-{
-    return a < b ? b : a;
-}
-
 // The native pointer-range find entry has no iterator-category argument.
 // Keep the four-element search and remainder order from the bundled STL.
 template<class Iterator, class Value>

@@ -7,7 +7,7 @@
 #include "graphics/others/farm_map_styles.h"
 #include "compression.hh"
 #include "allocation_failure.hh"
-#include "unknown_inlines.hh"
+#include "utility/algorithm.hh"
 #include "utility/container_algorithms.hh"
 #include "hardware_display_state.hh"
 
@@ -93,7 +93,7 @@ private:
 
 inline void FarmMapTilemapBuffer::Initialize(u32 count, u16 const & value)
 {
-    last = fill_n_inl(first, count, value);
+    last = FillN(first, count, value);
 }
 
 inline FarmMapTilemapBuffer::FarmMapTilemapBuffer(u32 count)
@@ -351,7 +351,7 @@ static inline void GrowFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScre
     u32 count, FarmMapScreenMarker const & marker)
 {
     u32 old_size = old_end - markers.first;
-    u32 new_size = old_size + max_ref_inl(old_size, count);
+    u32 new_size = old_size + Max(old_size, count);
     FarmMapScreenMarker * replacement = AllocateFarmMarkers<FarmMapScreenMarker>(new_size);
     FarmMapScreenMarker * end = replacement;
     end = CopyFarmMapMarkers(markers.first, old_end, end);
@@ -418,10 +418,10 @@ static inline void GrowIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 *
     u32 count, u32 const & resource_entry)
 {
     u32 old_size = old_end - row.first;
-    u32 new_size = old_size + max_ref_inl(old_size, count);
+    u32 new_size = old_size + Max(old_size, count);
     u32 * replacement = AllocateFarmMarkers<u32>(new_size);
     u32 * end = static_cast<u32 *>(CopyIndoorMarkers(row.first, old_end, replacement));
-    end = fill_n_inl(end, count, resource_entry);
+    end = FillN(end, count, resource_entry);
     FreeFarmMarkers(row.first, row.allocation.end - row.first);
     SetIndoorMapMarkerStorage(row, replacement, end, replacement + new_size);
 }

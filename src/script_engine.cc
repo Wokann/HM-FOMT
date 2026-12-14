@@ -1,4 +1,5 @@
 #include "script_engine.hh"
+#include "utility/algorithm.hh"
 #include "config.h"
 #include "child.hh"
 #include "game_scene_controller.hh"
@@ -64,13 +65,6 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene *);
 extern "C" void ShowNaturalLivestockDeathSummary(GameScene *);
 extern "C" void GenerateMineFloorLayout(GameScene *, i32, i32);
 extern "C" void DescendMineFloor(GameScene *);
-
-
-template<class T>
-static inline T const & min_ref_inl(T const & first, T const & second)
-{
-    return second < first ? second : first;
-}
 
 static inline char const * ScriptCallText(ScriptEngine const & engine, u32 id)
 {
@@ -1527,7 +1521,7 @@ int ScriptEngine::OnCall(int id)
         i32 entry_mode = engine->stack.Top();
         engine->stack.Pop();
         GameStateSaveImage * const save = engine->save;
-        PrepareHorseRaceEntries(&save->horse_race, entry_mode != 0, min_ref_inl<u32>(200, save->clock.calendar.GetYear()));
+        PrepareHorseRaceEntries(&save->horse_race, entry_mode != 0, Min<u32 const &>(200, save->clock.calendar.GetYear()));
         return 0;
     }
     case 0x0D9: { // OpenHorseRaceMedalExchange
@@ -3232,7 +3226,7 @@ int ScriptEngine::VarGet(u32 variable_id)
     switch (variable_id) {
     case VAR_YEAR: {
         GameCalendar const & calendar = engine->save->clock.calendar;
-        return min_ref_inl<u32>(200, calendar.GetYear());
+        return Min<u32 const &>(200, calendar.GetYear());
     }
     case VAR_SEASON:
         return engine->save->clock.calendar.date.GetSeason();

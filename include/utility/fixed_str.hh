@@ -3,7 +3,7 @@
 
 #include "prelude.h"
 
-#include "unknown_inlines.hh"
+#include "utility/algorithm.hh"
 
 #include <string.h>
 
@@ -36,7 +36,7 @@ struct FixedStr
 
     FixedStr & operator=(char const * cstr)
     {
-        u32 len = min_inl<u32>(strlen(cstr), MaxLen);
+        u32 len = Min<u32>(strlen(cstr), MaxLen);
         memcpy(m_data, cstr, len);
         (*this)[len] = '\0';
         return *this;
@@ -73,7 +73,7 @@ struct FixedStr
         char * destination = m_data + used;
         u32 remaining = MaxLen - used;
         if (remaining != 0) {
-            u32 length = min_inl<u32>(strlen(cstr), remaining);
+            u32 length = Min<u32>(strlen(cstr), remaining);
             memcpy(destination, cstr, length);
             destination[length] = '\0';
         }

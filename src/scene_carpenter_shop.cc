@@ -1,4 +1,5 @@
 #include "decimal_text.hh"
+#include "utility/algorithm.hh"
 #include "font_decimal.hh"
 #include "game_state.hh"
 #include "hardware_blend_owner.hh"
@@ -243,7 +244,7 @@ void CarpenterShopSceneCore::UpdateDescription(u32 selection)
         char * const destination = prefix + used;
         u32 const remaining = FixedStr<127>::MAX_LENGTH - used;
         if (remaining != 0) {
-            u32 const length = min_inl<u32>(strlen(detail_for_length), remaining);
+            u32 const length = Min<u32>(strlen(detail_for_length), remaining);
             memcpy(destination, detail, length);
             destination[length] = '\0';
         }

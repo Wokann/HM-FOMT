@@ -4,7 +4,7 @@
 #include "prelude.h"
 
 #include "popcnt.hh"
-#include "unknown_inlines.hh"
+#include "utility/algorithm.hh"
 
 // I'm surprised we aren't just using std::bitset
 // TODO: decide on method naming case for these STL-like classes
@@ -17,7 +17,7 @@ struct BitArray
         /* FIXME: using std::fill here (or, more specifically, inluding a header that defines it) makes FarmHouse::DayUpdate not match.
          * Which is wild. This should probably be investigated. */
 
-        fill_inl(begin(), end(), 0);
+        FillRange(begin(), end(), 0);
         m_data[((BitCount + 31) / 32) - 1] &= ~((1 << (BitCount % 32)) - 1); // redundant
     }
 
@@ -32,7 +32,7 @@ struct BitArray
 
     void ClearAll()
     {
-        fill_inl(begin(), end(), 0);
+        FillRange(begin(), end(), 0);
     }
 
     bool Test(u32 const & bit) const { return (bit < BitCount) && (m_data[bit / 32] & (1 << (bit % 32))) != 0; }
