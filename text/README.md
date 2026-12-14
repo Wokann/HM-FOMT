@@ -1,5 +1,44 @@
 # Text source layout
 
+## Build a translation
+
+Run `make jp LOCALIZATION=de` to use German text on the Japanese cartridge.
+An explicit localization enables `UNIFY_REGIONS` and `BUGFIX`. The result is
+`fomt_jp_de.gba`. Omit `LOCALIZATION` for the cartridge's own build.
+
+## Edit the translation table
+
+The build reads the files under `text/<language>/` directly. Python 3.10+
+is only needed to exchange text with a spreadsheet. From the repository root run
+
+```sh
+python3 text/localize.py export translations.csv fr
+python3 text/localize.py import translations.csv fr --template eu
+make jp LOCALIZATION=fr
+```
+
+The UTF-8 CSV and XLSX importer uses the source path and symbol as a key.
+Keep the first six columns (path, symbol, jp, us, eu, de) and add one column
+per translation. Use the same headers on every sheet. Enter literal line
+breaks in cells, keep control codes intact and leave intentional blanks empty.
+An empty translation writes an empty string. Rows marked 随基底，不翻译
+follow the cartridge and are ignored during import.
+
+Import writes only the selected translation directory. A new language starts
+from the unified text of the requested template (default `jp`). Its
+`localization.mk` selects the existing display layout with `LANGUAGE_CODE`.
+Set `LOCALIZATION_FLAGS += -DCLOCK_24_HOUR=1` for a 24-hour clock or use
+`0` for a 12-hour clock. The defaults are 24 hours for DE and 12 for JP, US
+and EU. A translation can supply its own `charmap.txt` and font sheets.
+
+Place artwork beside its original with the language tag before the extension,
+for example `calendar_interface_tiles.fr.bmp`. The build uses authored BMP,
+PAL and MAP files to select overrides. Missing graphics follow the cartridge
+except where tile indices, sprite sizes or background layers require the
+selected display layout. Keep replacement assets compatible with that layout.
+
+## Source files
+
 Regional text belongs under this directory by its owning data structure:
 
     text/jp/, text/us/, text/eu/, and text/de/
@@ -10,8 +49,8 @@ Regional text belongs under this directory by its owning data structure:
         fishing_results_data.cc
         scene_watering_minigame_1.cc, scene_watering_minigame_2.cc
         reference_guide/
-            harvest_sprite_minigames.cc
-            festival_hints.cc
+            harvest_sprite_minigames.h
+            festival_hints.h
         script/
             EventScript_1048_TV_MineralTownFriends_CharacterProfiles.h
 
@@ -22,7 +61,7 @@ Group native text by its owning functional module and actual ROM continuity.
 Each native text source corresponds to the C/C++ module that owns its text pointers.
 A source-owned text fragment is included at its exact physical point
 inside the owning `src/<module>.cc`; it remains under `text` and is listed
-in `TEXT_FRAGMENT_SOURCES` so it does not produce a second object.
+in `REGION_TEXT_FRAGMENTS` so it does not produce a second object.
 
 There is no `text/common/` source directory.  Even byte-identical text is
 stored in each of `jp`, `us`, `eu`, and `de`, because each regional source is
@@ -34,25 +73,20 @@ The numbering follows the order of the `#include` directives in the owning
 `src/owner.cc`, never alphabetical order.  A one-fragment owner uses only
 `owner.cc` (not `owner_1.cc`).
 Reference Guide sources are grouped under each region's `reference_guide/`
-directory, with one source per book page. Their pointer
+directory, with one header per book. Their pointer
 tables and declarations are centralized in `src/reference_guide.cc` and
 `include/reference_guide.hh`.
 
-The project-root `charmap.txt` is shared by every regional text category.  Its
-Shift-JIS entries include ASCII, so regional text does not need separate
-character maps. It is intentionally outside `text` so script and
-non-script preprocessing use one explicit project-level encoding contract.
-
-The Makefile defaults `TEXT_CHARMAP` to `charmap.txt`. To select another
-project-level table, pass `TEXT_CHARMAP=path/to/table.txt` to `make`; ordinary
-C/C++, generated guide pages, and the fomtscript bundle all use that same file and
-record it as a dependency. This selects encoding only: it does not select a
-different region, translate sources, or relocate data. Native builds need no
-additional argument.
+The four original languages use the project-root `charmap.txt`. Ordinary
+C/C++ text, guides and the script bundle use the selected language's table
+when present. Override it with `TEXT_CHARMAP=path/to/table.txt`. The original
+keyboard, link character table and save signature stay with the cartridge.
+Their source files are included in custom language directories and retain
+the original encoding.
 
 Each native text source includes its owning declaration header and uses ordinary C++
 `char const` definitions. The host-side text preprocessor converts their UTF-8
-string literals with `charmap.txt` into generated escaped C++ source, which
+string literals with the selected character map into generated escaped C++ source, which
 `agbcp` compiles into stable symbols. C/C++ tables then reference those symbols
 directly. When two table entries intentionally share one ROM string, both
 fields point to the canonical symbol; use a regional preprocessor name mapping
@@ -91,7 +125,7 @@ strings, including `Error` and `N/A `, require their actual callers and source
 definitions to be checked: some are regional game fallback text. Identical
 spelling or physical adjacency alone does not establish a shared origin.
 The non-display fixed SRAM signature is
-kept with its owning `src/sram_proxy_1.c` save-verifier module.
+stored as raw bytes in `sram_image.cc` and checked by `src/sram_image.cc`.
 
 Each script in `data/scripts/` selects its text header with `#include`.
 fomtscript resolves the quoted path relative to the including file, then searches
