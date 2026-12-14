@@ -3,7 +3,6 @@
 #include <functional>
 #include <new>
 #include <stdlib.h>
-#include <string.h>
 
 
 void RotateRedBlackTreeLeft(RedBlackTreeNode * node, RedBlackTreeNode *& root)
@@ -667,13 +666,7 @@ void DrawCachedResourceSprites(ResourceSpriteRendererStorage * storage, Hardware
         sprite.x = screen_x;
         sprite.tile_index = tile_index;
         sprite.palette_bank = palette_bank;
-        u32 index = buffer->sprite_count;
-        if (index < ARRAY_COUNT(buffer->sprites)) {
-            HardwareSpriteOamWords & target = buffer->sprites[index].words;
-            // Attribute writes leave the slot's affine coefficient intact.
-            memcpy(&target, &sprite, offsetof(HardwareSpriteOamWords, affine_coefficient));
-            buffer->sprite_count = index + 1;
-        }
+        buffer->AppendSprite(sprite);
     }
 }
 

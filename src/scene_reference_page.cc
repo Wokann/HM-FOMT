@@ -857,14 +857,7 @@ void RenderReferencePageSprites(ReferencePageSceneCore * core)
         attributes.x = 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8);
         attributes.tile_index = core->title_sprite_tiles.GetTileIndex() +
             index * UiSpriteGlyphBuffer::TileCount;
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites))
-        {
-            HardwareSpriteOamSlot & destination = buffer->sprites[count];
-            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            buffer->sprite_count = count + 1;
-        }
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
     }
     if (core->scroll_y_fixed > 0)
     {

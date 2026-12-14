@@ -174,12 +174,7 @@ static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
     HardwareSpriteHorizontalAttribute & horizontal = attributes.halfwords.horizontal;
     horizontal.x = x;
     attributes.bits.palette_bank = palette;
-    u32 count = buffer->sprite_count;
-    if (count < ARRAY_COUNT(buffer->sprites)) {
-        HardwareSpriteOamSlot & destination = buffer->sprites[count];
-        memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-        buffer->sprite_count = count + 1;
-    }
+    buffer->AppendSprite(attributes.bits);
 }
 
 
@@ -553,14 +548,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             cursor.fields.palette_bank = palette.GetIndex();
             cursor.fields.tile_index = background_state.GetTileIndex();
             cursor.fields.mosaic = 1;
-            {
-                u32 count = sprites->sprite_count;
-                if (count < ARRAY_COUNT(sprites->sprites)) {
-                    HardwareSpriteOamSlot & slot = sprites->sprites[count];
-                    memcpy(&slot, &cursor, offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                    sprites->sprite_count = count + 1;
-                }
-            }
+            sprites->AppendSprite(cursor.fields);
             // Keep the reused row template stack slot allocated in the cursor block.
             asm("" : "=m"(row_template));
         }
@@ -641,12 +629,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                                 // Only the high byte of attribute 2 is updated for the palette.
                                 u8 & palette_byte = reinterpret_cast<u8 *>(current)[5];
                                 palette_byte = (palette_byte & 15) | palette_bits;
-                                u32 count = sprites->sprite_count;
-                                if (count < ARRAY_COUNT(sprites->sprites)) {
-                                    HardwareSpriteOamSlot & slot = sprites->sprites[count];
-                                    memcpy(&slot, &sprite, offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                                    sprites->sprite_count = count + 1;
-                                }
+                                sprites->AppendSprite(sprite.fields);
 
                                 tile_allocation += sizeof(UiTextRowEntry);
                                 ++entry;
@@ -769,13 +752,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     u32 index = 0;
                     HardwareSpriteOamEntry & attributes = sprite.fields;
                     do {
-                        u32 count = sprites->sprite_count;
-                        if (count < ARRAY_COUNT(sprites->sprites)) {
-                            HardwareSpriteOamWords & slot = sprites->sprites[count].words;
-                            slot.position_and_mode = sprite.words.position_and_mode;
-                            slot.tile_palette = sprite.words.tile_palette;
-                            sprites->sprite_count = count + 1;
-                        }
+                        sprites->AppendSprite(sprite.fields);
                         attributes.x += 32;
                         attributes.tile_index += 8;
                     } while (++index < UI_NAMEPLATE_TILE_BUFFER_COUNT);

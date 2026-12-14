@@ -88,17 +88,6 @@ static inline void QueueHudCopy(HardwareDmaCopyLink & link,
     queue->Append(&link);
 }
 
-static inline void SubmitHudSprite(HardwareSpriteBufferState * buffer,
-    HardwareSpriteOamRecord const & sprite)
-{
-    u32 count = buffer->sprite_count;
-    if (count < ARRAY_COUNT(buffer->sprites)) {
-        HardwareSpriteOamSlot & destination = buffer->sprites[count];
-        memcpy(&destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-        buffer->sprite_count = count + 1;
-    }
-}
-
 static inline u32 HudPaletteBank(ObjPaletteCollectionEntry & entry)
 {
     return GetObjPaletteBank(&entry, entry.handle);
@@ -122,7 +111,7 @@ static inline void DrawHudTileBuffer(MapClockStatusHudTileBuffer & tiles,
         sprite.x = x;
         sprite.tile_index = tile;
         sprite.palette_bank = static_cast<u16>(palette);
-        SubmitHudSprite(buffer, sprite);
+        buffer->AppendSprite(sprite);
     }
 }
 
@@ -159,7 +148,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         sprite.x = draw_x + 64;
         sprite.tile_index = tile;
         sprite.palette_bank = static_cast<u16>(palette);
-        SubmitHudSprite(buffer, sprite);
+        buffer->AppendSprite(sprite);
     }
     if (!HudHasHandle(state->tool_icon_tiles) || !HudHasHandle(state->tool_icon_palette)) return;
     HardwareSpriteOamRecord sprite = base;
@@ -182,7 +171,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         }
         sprite.tile_index = tile;
         sprite.palette_bank = static_cast<u16>(tool_palette);
-        SubmitHudSprite(buffer, sprite);
+        buffer->AppendSprite(sprite);
     }
     if (HudHasHandle(state->tool_button_tiles)) {
         u32 tile = state->tool_button_tiles.GetTileIndex();
@@ -197,7 +186,7 @@ void DrawMapClockStatusHud(MapClockStatusHudContent const * hud, i32 x, i32 y,
         HardwareSpriteOamRecord & record = sprite;
         record.tile_index = tile;
         record.palette_bank = palette;
-        SubmitHudSprite(buffer, sprite);
+        buffer->AppendSprite(sprite);
     }
 }
 

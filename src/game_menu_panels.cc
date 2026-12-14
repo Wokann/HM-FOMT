@@ -473,18 +473,6 @@ void GameMenuSpritePanel::DrawFrame()
         0x68, 8, 2, 0, 32);
 }
 
-static inline void AppendMenuIconOam(HardwareSpriteBufferState * buffer, HardwareSpriteOamEntry const * entry)
-{
-    u32 count = buffer->sprite_count;
-    if (count < ARRAY_COUNT(buffer->sprites))
-    {
-        // Copy attributes 0-2 and keep the destination matrix coefficient.
-        HardwareSpriteOamSlot & target = buffer->sprites[count];
-        memcpy(&target, entry, offsetof(HardwareSpriteOamEntry, affine_coefficient));
-        buffer->sprite_count = count + 1;
-    }
-}
-
 void GameMenuSpritePanel::DrawItemIcons(HardwareSpriteBufferState * out)
 {
     // Keep both receivers live across pruning and the two OAM submissions.
@@ -519,7 +507,7 @@ void GameMenuSpritePanel::DrawItemIcons(HardwareSpriteBufferState * out)
 
                 HardwareSpriteOamEntry entry = InitializeMosaicSpriteOam(x, y,
                     tile_index, palette_bank, 1, ST_OAM_SIZE_1, empty);
-                AppendMenuIconOam(buffer, &entry);
+                buffer->AppendSprite(entry);
             }
             ++index;
         } while (index < *count);
@@ -535,7 +523,7 @@ void GameMenuSpritePanel::DrawItemIcons(HardwareSpriteBufferState * out)
 
         HardwareSpriteOamEntry entry = InitializeMosaicSpriteOam(x, y,
             tile_index, palette_bank, 1, ST_OAM_SIZE_1, 0);
-        AppendMenuIconOam(buffer, &entry);
+        buffer->AppendSprite(entry);
     }
 }
 

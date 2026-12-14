@@ -296,13 +296,7 @@ u32 ScrollMenuPage::Draw()
             i32 const y = row.y - scroll_position;
             HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                 row.x, y, tile, palette, 1, ST_OAM_SIZE_1, ST_OAM_SQUARE);
-            u32 position = buffer->sprite_count;
-            if (position < ARRAY_COUNT(buffer->sprites)) {
-                // Copy attributes 0-2 and keep the destination matrix coefficient.
-                HardwareSpriteOamSlot & target = buffer->sprites[position];
-                memcpy(&target, &sprite, offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                buffer->sprite_count = position + 1;
-            }
+            buffer->AppendSprite(sprite);
         }
         visible++;
     }

@@ -1917,16 +1917,6 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     OBJ_PLTT_BANKS[core->label_palette.GetIndex()][2] = RGB(24, 16, 16);
 }
 
-static inline void SubmitCookingLabelSprite(HardwareSpriteBufferState * buffer, HardwareSpriteOamRecord const & sprite)
-{
-    u32 count = buffer->sprite_count;
-    if (count < ARRAY_COUNT(buffer->sprites)) {
-        HardwareSpriteOamSlot * destination = &buffer->sprites[count];
-        memcpy(destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-        buffer->sprite_count = count + 1;
-    }
-}
-
 extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
 {
     IndexedResourceSpriteParameters parameters;
@@ -1963,7 +1953,7 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
         title.x = i * 8 + 8;
         title.tile_index = core->label_tiles.GetTileIndex() + i * 2;
 #endif
-        SubmitCookingLabelSprite(GetHardwareSpriteBuffer(&core->state), title);
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
     }
     page.affine_mode = 0;
     page.object_mode = ST_OAM_OBJ_NORMAL;
@@ -1983,7 +1973,7 @@ extern "C" void RenderCookingRecipeBook(CookingSceneCore * core)
     for (i32 i = 0; i < 5; ++i) {
         page.x = i * 8 + 192;
         page.tile_index = core->page_glyphs[i] + core->page_glyph_tiles.GetTileIndex();
-        SubmitCookingLabelSprite(GetHardwareSpriteBuffer(&core->state), page);
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(page);
     }
 
     core->previous_page.update_result = UpdateIndexedResourceHandle(&core->previous_page.resource);
@@ -2168,15 +2158,7 @@ extern "C" void RenderCookingCursorAndSeasoningNames(CookingSceneCore * core, u8
                 attributes.y = 16 + row * 16;
                 attributes.tile_index = core->label_tiles.GetTileIndex() +
                     (row * SeasoningNameRow::TileCount + column * UiSpriteGlyphBuffer::TileCount);
-                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-                u32 count = buffer->sprite_count;
-                if (count < ARRAY_COUNT(buffer->sprites)) {
-                    // Copy OAM attributes while retaining the shared matrix word.
-                    HardwareSpriteOamSlot * output = &buffer->sprites[count];
-                    memcpy(output, &attributes,
-                        offsetof(HardwareSpriteOamRecord, affine_coefficient));
-                    buffer->sprite_count = count + 1;
-                }
+                GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
             }
         }
     }
@@ -2408,7 +2390,7 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
     for (i32 i = 0; i < 3; ++i) {
         title.x = i * 16 + 184;
         title.tile_index = core->label_tiles.GetTileIndex() + i * 4 + heading_offset;
-        SubmitCookingLabelSprite(GetHardwareSpriteBuffer(&core->state), title);
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
     }
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     if (heading_offset != 0) {
@@ -2419,7 +2401,7 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
 #endif
             title.x = i * 8 + 184;
             title.tile_index = core->label_tiles.GetTileIndex() + i * 2 + heading_offset;
-            SubmitCookingLabelSprite(GetHardwareSpriteBuffer(&core->state), title);
+            GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
         }
     } else {
 #if defined(REGION_US) || defined(REGION_EU)
@@ -2432,7 +2414,7 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
             u32 zero = static_cast<u16>(i) >> 16;
             ObjTileCollectionEntry & tiles = core->label_tiles;
             title.tile_index = GetObjTileIndex(&tiles, tiles.handle + zero) + i * 2 + heading_offset;
-            SubmitCookingLabelSprite(GetHardwareSpriteBuffer(&core->state), title);
+            GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
         }
     }
 #endif
@@ -2448,7 +2430,7 @@ extern "C" void RenderCookingIngredientSelection(CookingSceneCore * core)
             u32 zero = static_cast<u16>(i) >> 16;
             ObjTileCollectionEntry & tiles = core->page_glyph_tiles;
             title.tile_index = core->page_glyphs[i] + GetObjTileIndex(&tiles, tiles.handle + zero);
-            SubmitCookingLabelSprite(GetHardwareSpriteBuffer(&core->state), title);
+            GetHardwareSpriteBuffer(&core->state)->AppendSprite(title);
         }
     }
 

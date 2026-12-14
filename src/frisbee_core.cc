@@ -2157,15 +2157,7 @@ void DrawFrisbeePaletteMappedSprites(FrisbeeCore * core, HardwareSpriteOamRecord
         sprite.affine_mode = parameters->affine_mode;
         sprite.mosaic = parameters->mosaic;
 
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        u32 sprite_index = buffer->sprite_count;
-        if (sprite_index < ARRAY_COUNT(buffer->sprites))
-        {
-            HardwareSpriteOamSlot * destination = &buffer->sprites[sprite_index];
-            // Leave the affine coefficient stored in the hardware slot intact.
-            memcpy(destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            buffer->sprite_count = sprite_index + 1;
-        }
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(sprite);
     }
 }
 

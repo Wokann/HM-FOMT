@@ -233,13 +233,7 @@ extern "C" void DrawIndexedResourceSprites(
         sprite.tile_index += parameters->tile_offset;
         sprite.priority = parameters->priority;
         sprite.palette_bank += parameters->palette_offset;
-        u32 sprite_index = state->sprite_count;
-        if (sprite_index < 128)
-        {
-            HardwareSpriteOamSlot * destination = &state->sprites[sprite_index];
-            memcpy(destination, &sprite, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            state->sprite_count = sprite_index + 1;
-        }
+        state->AppendSprite(sprite);
     }
 }
 

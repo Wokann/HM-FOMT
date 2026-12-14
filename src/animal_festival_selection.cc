@@ -1221,13 +1221,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                                     i32 y = source->y - core->scroll_position;
                                     HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                                         source->x, y, tile, palette, 1, ST_OAM_SIZE_1, ST_OAM_SQUARE);
-                                    u32 index = buffer->sprite_count;
-                                    if (index < 128) {
-                                        HardwareSpriteOamSlot * dest = &buffer->sprites[index];
-                                        memcpy(dest, &sprite,
-                                            offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                                        buffer->sprite_count = index + 1;
-                                    }
+                                    buffer->AppendSprite(sprite);
                                 }
                             }
                             object_index++;

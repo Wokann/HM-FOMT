@@ -16,7 +16,6 @@ extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 #include <stdlib.h>
-#include <string.h>
 #include "obj_palette_collection.hh"
 #include "new_game_name_input.hh"
 
@@ -1160,14 +1159,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
             attributes.size = ST_OAM_SIZE_1;
 #endif
         }
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites))
-        {
-            HardwareSpriteOamSlot & destination = buffer->sprites[count];
-            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            buffer->sprite_count = count + 1;
-        }
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
         --core->glyph_count;
     }
 }
@@ -1650,14 +1642,7 @@ extern "C" void DrawHorseRaceContestantSprites(HorseRaceCore * core,
         attributes.object_mode = parameters->object_mode;
         attributes.affine_mode = parameters->affine_mode;
         attributes.mosaic = parameters->mosaic;
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites))
-        {
-            HardwareSpriteOamSlot & destination = buffer->sprites[count];
-            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            buffer->sprite_count = count + 1;
-        }
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
     }
 }
 

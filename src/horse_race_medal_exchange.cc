@@ -13,7 +13,6 @@
 #include "font_draw.hh"
 #include "gbaio.h"
 #include <new>
-#include <string.h>
 
 enum { HORSE_RACE_PRIZE_ROW_HEIGHT = 16 };
 
@@ -561,14 +560,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
         attributes.y = core->glyphs[core->glyph_count].y;
         attributes.tile_index = core->glyph_tiles.GetTileIndex() +
             core->glyphs[core->glyph_count].glyph_index * UiSpriteGlyphBuffer::TileCount;
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites))
-        {
-            HardwareSpriteOamSlot & destination = buffer->sprites[count];
-            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            buffer->sprite_count = count + 1;
-        }
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
     }
 }
 

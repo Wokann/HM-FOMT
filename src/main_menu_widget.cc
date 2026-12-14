@@ -36,31 +36,13 @@ u32 MainMenuWidget::Update(HardwareInputState const * input,
     return UpdateImpl(input, sprites, display, uploads, commands, music);
 }
 
-// Archive sprites are copied as complete OAM records. Menu coordinates use
-// the wrapped hardware fields, and the buffer publishes only attributes 0–2.
-union MainMenuOam {
-    HardwareSpriteOamEntry attributes;
-    HardwareSpriteOamWords words;
-    u64 packed;
-};
 static inline void SetMainMenuDmaCopy(HardwareDmaCopyLink * copy, void const * source, void * destination, u32 size)
 {
     copy->source = source;
     copy->destination = destination;
     copy->byte_count = size;
 }
-static inline void AppendMainMenuSprite(HardwareSpriteBufferState * buffer, MainMenuOam const & sprite)
-{
-    HardwareSpriteOamWords const & source = sprite.words;
-    u32 index = buffer->sprite_count;
-    if (index < ARRAY_COUNT(buffer->sprites))
-    {
-        HardwareSpriteOamWords & destination = buffer->sprites[index].words;
-        destination.position_and_mode = source.position_and_mode;
-        destination.tile_palette = source.tile_palette;
-        buffer->sprite_count = index + 1;
-    }
-}
+
 static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i32 palette,
                                     HardwareSpriteBufferState * out, HardwareLinkedList * queue)
 {
@@ -77,14 +59,14 @@ static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i3
             queue->Append(upload);
         }
     }
-    MainMenuOam sprite;
-    sprite.packed = *reinterpret_cast<u64 const *>(frame.sprites.data);
-    sprite.attributes.x += x;
-    sprite.attributes.y += 150;
-    sprite.attributes.palette_bank = palette;
-    sprite.attributes.tile_index = resource->tiles.GetTileIndex();
-    sprite.attributes.mosaic = 1;
-    AppendMainMenuSprite(out, sprite);
+    // The archive stores signed offsets. Hardware coordinates wrap at 9 and 8 bits.
+    HardwareSpriteOamEntry sprite = *reinterpret_cast<HardwareSpriteOamEntry const *>(frame.sprites.data);
+    sprite.x += x;
+    sprite.y += 150;
+    sprite.palette_bank = palette;
+    sprite.tile_index = resource->tiles.GetTileIndex();
+    sprite.mosaic = 1;
+    out->AppendSprite(sprite);
 }
 
 u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteBufferState * out,
@@ -184,13 +166,12 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
         MainMenuLabelRenderer * label_renderer = &base->label;
         u32 label_changed = static_cast<u32>(nonzero_bits) >> 31;
 
-        MainMenuOam text;
-        text.packed = 0;
-        text.attributes.size = ST_OAM_SIZE_2;
-        text.attributes.shape = ST_OAM_H_RECTANGLE;
-        text.attributes.palette_bank = palette;
-        text.attributes.y = 142;
-        text.attributes.mosaic = 1;
+        HardwareSpriteOamEntry text = {};
+        text.size = ST_OAM_SIZE_2;
+        text.shape = ST_OAM_H_RECTANGLE;
+        text.palette_bank = palette;
+        text.y = 142;
+        text.mosaic = 1;
         for (label_index = 0; label_index < ARRAY_COUNT(label_renderer->tiles); ++label_index)
         {
             u32 tile = label_renderer->tiles[label_index].GetTileIndex();
@@ -213,9 +194,9 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
                     ++row;
                 }
             }
-            text.attributes.tile_index = tile;
-            text.attributes.x = label_index * 32 + 136;
-            AppendMainMenuSprite(out, text);
+            text.tile_index = tile;
+            text.x = label_index * 32 + 136;
+            out->AppendSprite(text);
         }
         break;
     }

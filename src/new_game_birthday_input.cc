@@ -21,7 +21,6 @@
 #include "hardware_sound.hh"
 #include "sram_image.hh"
 #include "ui_state.hh"
-#include <string.h>
 #include "game_scene.hh"
 
 #include <new>
@@ -607,13 +606,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
         attributes.tile_index = core->glyph_tiles.GetTileIndex()
             + core->glyphs[index].glyph_index * UiSpriteGlyphBuffer::TileCount;
 
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites)) {
-            HardwareSpriteOamSlot & destination = buffer->sprites[count];
-            memcpy(&destination, &attributes, offsetof(HardwareSpriteOamRecord, affine_coefficient));
-            buffer->sprite_count = count + 1;
-        }
+        GetHardwareSpriteBuffer(&core->state)->AppendSprite(attributes);
     }
     // Copy only the six attribute bytes; the buffer owns affine coefficients.
     if (core->cursor_visible) {

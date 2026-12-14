@@ -774,13 +774,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
 
             for (i = 0; i < 6; ++i) {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&state);
-                u32 count = buffer->sprite_count;
-                if (count < ARRAY_COUNT(buffer->sprites)) {
-                    HardwareSpriteOamWords & dest = buffer->sprites[count].words;
-                    dest.position_and_mode = names[i].words.position_and_mode;
-                    dest.tile_palette = names[i].words.tile_palette;
-                    buffer->sprite_count = count + 1;
-                }
+                buffer->AppendSprite(names[i].bits);
             }
             {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&state);

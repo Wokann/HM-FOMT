@@ -196,13 +196,7 @@ struct FarmStatusHarvestSpritesPage : ScrollMenuPage {
                     i32 y = marker->y - position;
                     HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                         marker->x, y, 5, 1, 1, ST_OAM_SIZE_0, ST_OAM_SQUARE);
-                    u32 sprite_index = buffer->sprite_count;
-                    if (sprite_index < 128) {
-                        HardwareSpriteOamSlot & destination = buffer->sprites[sprite_index];
-                        memcpy(&destination, &sprite,
-                            offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                        buffer->sprite_count = sprite_index + 1;
-                    }
+                    buffer->AppendSprite(sprite);
                 }
                 ++marker;
                 ++index;
@@ -251,13 +245,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                         HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                             row->x, y, 16, 2, 1,
                             ST_OAM_SIZE_1, ST_OAM_SQUARE);
-                        u32 sprite_index = buffer->sprite_count;
-                        if (sprite_index < 128) {
-                            HardwareSpriteOamSlot & destination = buffer->sprites[sprite_index];
-                            memcpy(&destination, &sprite,
-                                offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                            buffer->sprite_count = sprite_index + 1;
-                        }
+                        buffer->AppendSprite(sprite);
                     }
                     ++row;
                     ++index;
@@ -287,13 +275,7 @@ struct FarmStatusEarningsPage : ScrollMenuPage {
                         HardwareSpriteOamEntry sprite = InitializeMosaicSpriteOam(
                             row->x, y, 5, 1, 1,
                             ST_OAM_SIZE_0, ST_OAM_SQUARE);
-                        u32 sprite_index = buffer->sprite_count;
-                        if (sprite_index < 128) {
-                            HardwareSpriteOamSlot & destination = buffer->sprites[sprite_index];
-                            memcpy(&destination, &sprite,
-                                offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                            buffer->sprite_count = sprite_index + 1;
-                        }
+                        buffer->AppendSprite(sprite);
                     }
                     ++row;
                     ++index;

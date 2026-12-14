@@ -2,6 +2,7 @@
 #define HARDWARE_SPRITE_BUFFER_HH
 
 #include "prelude.h"
+#include <string.h>
 
 // OAM field values, using the hardware names shared with pokeemerald.
 #define ST_OAM_OBJ_NORMAL 0
@@ -75,6 +76,18 @@ struct HardwareSpriteBufferState {
     union HardwareSpriteOamSlot sprites[128];
 #ifdef __cplusplus
     HardwareSpriteBufferState(u8 byte1, u8 byte3);
+
+    template<class Sprite>
+    void AppendSprite(Sprite const & sprite)
+    {
+        u32 index = sprite_count;
+        if (index < ARRAY_COUNT(sprites)) {
+            // Copy attributes 0-2 without overwriting the shared affine matrix.
+            HardwareSpriteOamSlot & slot = sprites[index];
+            memcpy(&slot, &sprite, offsetof(Sprite, affine_coefficient));
+            sprite_count = index + 1;
+        }
+    }
 #endif
 };
 

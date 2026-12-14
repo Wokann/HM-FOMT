@@ -338,14 +338,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
         HardwareSpriteOamEntry const * sprite = core->result_sprites;
         i = 0;
         do {
-            HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-            u32 count = buffer->sprite_count;
-            if (count < ARRAY_COUNT(buffer->sprites)) {
-                // Copy attributes 0-2 and keep the destination matrix coefficient.
-                HardwareSpriteOamSlot & target = buffer->sprites[count];
-                memcpy(&target, sprite, offsetof(HardwareSpriteOamEntry, affine_coefficient));
-                buffer->sprite_count = count + 1;
-            }
+            GetHardwareSpriteBuffer(&core->state)->AppendSprite(*sprite);
             ++sprite;
             ++i;
         } while (i < 3);
