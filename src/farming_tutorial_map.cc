@@ -1,4 +1,5 @@
 #include "farming_tutorial_map.hh"
+#include "saved_map_graphics.hh"
 #include "map_data.hh"
 #include "map_selection.h"
 #include "compression.hh"
@@ -8,14 +9,9 @@
 #include "gbaio.h"
 #include <string.h>
 
-
-
 FarmingTutorialMap::FarmingTutorialMap()
 {
 }
-
-extern "C" u8 const gFarmDayPalette[];
-extern "C" u8 const gFarmSpringPalette[];
 
 void FarmingTutorialMap::LoadTimeOfDayPalette(i32 period, u32 buffer_index)
 {
@@ -39,20 +35,16 @@ void FarmingTutorialMap::LoadTilemaps()
     }
 }
 
-extern "C" u8 const gFarmNonWinterFieldBaseTiles[];
-extern "C" u8 const gFarmSpringFieldDetailTiles[];
-
 void FarmingTutorialMap::LoadTiles(HardwareDmaQueue & queue)
 {
     GameSceneWorldMap::LoadTiles(queue);
     if (map_data_id == MAP_DATA_TUTORIAL_CROP_FIELD) {
         QueueHardwareDmaTransfer(&queue, gFarmNonWinterFieldBaseTiles,
-            BG_VRAM_TILES[766], 0xE60);
+            BG_VRAM_TILES[FARM_FIELD_BASE_TILE], FARM_FIELD_BASE_TILE_COUNT * TILE_SIZE_4BPP);
         QueueHardwareDmaTransfer(&queue, gFarmSpringFieldDetailTiles,
-            BG_VRAM_TILES[881], 0x11E0);
+            BG_VRAM_TILES[FARM_FIELD_DETAIL_TILE], FARM_FIELD_DETAIL_TILE_COUNT * TILE_SIZE_4BPP);
     }
 }
-
 
 void FarmingTutorialMap::DrawPlot(i32 x, i32 y, FieldPlot const & plot,
     FieldPlotRenderData const * render_data)

@@ -491,15 +491,11 @@ void GameSceneSavedMap::LoadTilemaps()
 }
 
 EC u8 const gCommonIndexedResourceArchive[];
-EC u8 const gFarmNonWinterFieldBaseTiles[];
 EC u8 const gFarmWinterFieldBaseTiles[];
-EC u8 const gFarmSpringFieldDetailTiles[];
 EC u8 const gFarmSummerFieldDetailTiles[];
 EC u8 const gFarmFallFieldDetailTiles[];
 
 enum SavedMapTileDestination {
-    FARM_FIELD_BASE_TILE = 766,
-    FARM_FIELD_DETAIL_TILE = 881,
     FARMHOUSE_KITCHEN_WHISK_TILE = 0x22D,
     FARMHOUSE_KITCHEN_KNIFE_TILE = 0x231,
     FARMHOUSE_KITCHEN_POT_TILE = 0x235,
@@ -529,8 +525,6 @@ enum SavedMapArchiveSelection {
 };
 
 enum {
-    FARM_FIELD_BASE_TILE_COUNT = 115,
-    FARM_FIELD_DETAIL_TILE_COUNT = 143,
     SOUTH_TOWN_SUMMER_TILE_COPY_COUNT = 4,
 };
 
@@ -818,9 +812,7 @@ EC u8 const gSummitBadWeatherNightPaletteLz[];
 EC u8 const gSummitNewYearSunrisePaletteLz[];
 EC u8 const gSummitWinterBadWeatherDayPaletteLz[];
 EC u8 const gSummitWinterBadWeatherNightPaletteLz[];
-EC u16 const gFarmDayPalette[];
 EC u16 const gFarmNightPalette[];
-EC u16 const gFarmSpringPalette[];
 EC u16 const gFarmSummerPalette[];
 EC u16 const gFarmFallPalette[];
 EC u16 const gFarmWinterPalette[];
@@ -962,18 +954,23 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
     switch (map_data_id) {
     case MAP_DATA_FARM:
         if (period != TIME_OF_DAY_PERIOD_NIGHT)
-            CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[index] + 8, 96);
+            CopyHardwareDma3(gFarmDayPalette, time_palette_buffers[index] + 8,
+                3 * sizeof(IndexedResourcePaletteBank));
         else
-            CopyHardwareDma3(gFarmNightPalette, time_palette_buffers[index] + 8, 96);
+            CopyHardwareDma3(gFarmNightPalette, time_palette_buffers[index] + 8,
+                3 * sizeof(IndexedResourcePaletteBank));
         switch (season) {
         case SEASON_SPRING:
-            CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[index] + 11, 128);
+            CopyHardwareDma3(gFarmSpringPalette, time_palette_buffers[index] + 11,
+                4 * sizeof(IndexedResourcePaletteBank));
             break;
         case SEASON_SUMMER:
-            CopyHardwareDma3(gFarmSummerPalette, time_palette_buffers[index] + 11, 128);
+            CopyHardwareDma3(gFarmSummerPalette, time_palette_buffers[index] + 11,
+                4 * sizeof(IndexedResourcePaletteBank));
             break;
         case SEASON_FALL:
-            CopyHardwareDma3(gFarmFallPalette, time_palette_buffers[index] + 11, 128);
+            CopyHardwareDma3(gFarmFallPalette, time_palette_buffers[index] + 11,
+                4 * sizeof(IndexedResourcePaletteBank));
             break;
         }
         if (period == TIME_OF_DAY_PERIOD_NIGHT) {
@@ -991,7 +988,8 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         }
         break;
     case MAP_DATA_FARM_WINTER:
-        CopyHardwareDma3(gFarmWinterPalette, time_palette_buffers[index] + 8, 96);
+        CopyHardwareDma3(gFarmWinterPalette, time_palette_buffers[index] + 8,
+            3 * sizeof(IndexedResourcePaletteBank));
         if (period == TIME_OF_DAY_PERIOD_NIGHT) {
             // Resolve the destination slot before loading the bank and the blend weights.
             IndexedResourcePaletteBank ** buffers = time_palette_buffers;
@@ -1010,19 +1008,23 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         if (period != TIME_OF_DAY_PERIOD_NIGHT) {
             switch (season) {
             case SEASON_SPRING:
-                CopyHardwareDma3(gForestSpringDayPalette, time_palette_buffers[index] + 6, 32);
+                CopyHardwareDma3(gForestSpringDayPalette, time_palette_buffers[index] + 6,
+                    sizeof(IndexedResourcePaletteBank));
                 break;
             case SEASON_FALL:
-                CopyHardwareDma3(gForestFallDayPalette, time_palette_buffers[index] + 6, 32);
+                CopyHardwareDma3(gForestFallDayPalette, time_palette_buffers[index] + 6,
+                    sizeof(IndexedResourcePaletteBank));
                 break;
             }
         } else {
             switch (season) {
             case SEASON_SPRING:
-                CopyHardwareDma3(gForestSpringNightPalette, time_palette_buffers[index] + 6, 32);
+                CopyHardwareDma3(gForestSpringNightPalette, time_palette_buffers[index] + 6,
+                    sizeof(IndexedResourcePaletteBank));
                 break;
             case SEASON_FALL:
-                CopyHardwareDma3(gForestFallNightPalette, time_palette_buffers[index] + 6, 32);
+                CopyHardwareDma3(gForestFallNightPalette, time_palette_buffers[index] + 6,
+                    sizeof(IndexedResourcePaletteBank));
                 break;
             }
         }
