@@ -6,12 +6,14 @@
 // Native display updates retain the real descriptor queue's inline expansion.
 #include "hardware_dma_queue.hh"
 #include "shop_common.hh"
+#include "allocation_failure.hh"
 #include "shop_resource_slots.hh"
 #include "gbaio.h"
 #include "hardware_dma.hh"
 #include "font_decimal.hh"
 #include "interrupt.h"
 #include "game_state_types.hh"
+#include <stdlib.h>
 
 ShopScreenCore::ShopScreenCore(GameStateSaveImage * image)
     : HardwareContext(),
@@ -724,11 +726,10 @@ static inline void InitializeShopSlotMap(ShopResourceSlotMap & map)
     RedBlackTreeNode ** slot = &map.header;
     u32 * extra = &map.unk_0C;
     *slot = nullptr;
-    RedBlackTreeNode * header = static_cast<RedBlackTreeNode *>(malloc(sizeof(ShopResourceSlotNode)));
-    if (!header)
-        header = static_cast<RedBlackTreeNode *>(RetryMemoryAllocation(sizeof(ShopResourceSlotNode)));
+    RedBlackTreeNode * header =
+        static_cast<RedBlackTreeNode *>(AllocateBytesWithRetry(sizeof(ShopResourceSlotNode)));
     map.header = header;
-    map.count = 0;
+    map.node_count = 0;
     *extra = 0;
     header->black = false;
     header->parent = nullptr;
@@ -738,12 +739,12 @@ static inline void InitializeShopSlotMap(ShopResourceSlotMap & map)
 
 static inline void ClearShopSlotMap(ShopResourceSlotMap & map)
 {
-    if (map.count) {
+    if (map.node_count) {
         EraseShopResourceSlotNodes(&map, static_cast<ShopResourceSlotNode *>(map.header->parent));
         map.header->left = map.header;
         map.header->parent = nullptr;
         map.header->right = map.header;
-        map.count = 0;
+        map.node_count = 0;
     }
     if (map.header)
         free(map.header);

@@ -530,14 +530,6 @@ void UpdateReferenceBookListRow(ReferencePageSceneCore * core)
         GetHardwareDmaQueue(&core->state), slot);
 }
 
-inline u32 * ReferencePageStarredLines::Allocator::AllocateBytes(u32 bytes) const
-{
-    u32 * result = static_cast<u32 *>(malloc(bytes));
-    if (!result)
-        result = static_cast<u32 *>(RetryMemoryAllocation(bytes));
-    return result;
-}
-
 static inline u32 * CopyReferenceStarredLines(u32 * destination, u32 const * first, u32 const * last)
 {
     u32 * end;
@@ -568,7 +560,7 @@ static inline void AppendReferenceStarredLine(ReferencePageStarredLines & rows, 
         u32 amount = 1;
         u32 count = old_end - rows.first;
         u32 capacity = count + std::max(count, amount);
-        u32 * const replacement = capacity ? rows.allocation.AllocateBytes(capacity * sizeof(u32)) : nullptr;
+        u32 * const replacement = AllocateArrayStorage<u32>(capacity);
         u32 * end = CopyReferenceStarredLines(replacement, rows.first, old_end);
         for (u32 remaining = amount; remaining; --remaining)
             *end++ = value;

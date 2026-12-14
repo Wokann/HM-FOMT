@@ -92,7 +92,7 @@ static inline void EraseTileEntry(ResourceSpriteTileCache * tree, ResourceSprite
     RedBlackTreeNode * removed = EraseRedBlackTreeNode(entry->node, header->parent, header->left, header->right);
     if (removed)
         free(removed);
-    --tree->count;
+    --tree->node_count;
 }
 
 // The tile and palette passes reuse the lookup and insertion slots.

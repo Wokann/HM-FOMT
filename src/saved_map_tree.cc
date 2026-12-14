@@ -1,22 +1,7 @@
 #pragma implementation "saved_map_tree.hh"
 #include "saved_map_tree.hh"
 #include "world_saved_map.hh"
-#include "allocation_failure.hh"
 #include <stdlib.h>
-
-static inline bool SavedMapTreeKeyLess(i32 const & first, i32 const & second)
-{
-    return first < second;
-}
-
-static inline SavedMapTreeNode * ConstructSavedMapTreeNode(SavedMapTreeStoredEntry const & entry)
-{
-    SavedMapTreeNode * node = static_cast<SavedMapTreeNode *>(malloc(sizeof(SavedMapTreeNode)));
-    if (node == nullptr)
-        node = static_cast<SavedMapTreeNode *>(RetryMemoryAllocation(sizeof(SavedMapTreeNode)));
-    new (&node->entry) SavedMapTreeStoredEntry(entry);
-    return node;
-}
 
 extern "C" SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state,
     RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
@@ -25,8 +10,8 @@ extern "C" SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state
     SavedMapTreeNode * parent = static_cast<SavedMapTreeNode *>(parent_base);
     SavedMapTreeNode * node;
     if (parent == state->header || (right_hint == nullptr
-        && (position != nullptr || SavedMapTreeKeyLess(entry.key, parent->entry.key)))) {
-        node = ConstructSavedMapTreeNode(entry);
+        && (position != nullptr || RedBlackTreeKeyLess(entry.key, parent->entry.key)))) {
+        node = ConstructRedBlackTreeNode<SavedMapTreeNode>(entry);
         parent->left = node;
         if (parent == state->header) {
             parent->parent = node;
@@ -35,7 +20,7 @@ extern "C" SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state
             state->header->left = node;
         }
     } else {
-        node = ConstructSavedMapTreeNode(entry);
+        node = ConstructRedBlackTreeNode<SavedMapTreeNode>(entry);
         parent->right = node;
         if (parent == state->header->right)
             state->header->right = node;
@@ -56,7 +41,7 @@ extern "C" SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * 
     bool less = true;
     while (position != nullptr) {
         parent = position;
-        less = SavedMapTreeKeyLess(entry.key, position->entry.key);
+        less = RedBlackTreeKeyLess(entry.key, position->entry.key);
         position = static_cast<SavedMapTreeNode *>(less ? position->left : position->right);
     }
     SavedMapTreeIterator previous(parent);
@@ -66,7 +51,7 @@ extern "C" SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * 
             return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, entry, nullptr), true);
         previous.node = static_cast<SavedMapTreeNode *>(PreviousRedBlackTreeNode(previous.node));
     }
-    if (SavedMapTreeKeyLess(previous.node->entry.key, entry.key))
+    if (RedBlackTreeKeyLess(previous.node->entry.key, entry.key))
         return SavedMapTreeInsertResult(InsertSavedMapTreeNode(state, position, parent, entry, nullptr), true);
     return SavedMapTreeInsertResult(previous, false);
 }
@@ -93,16 +78,7 @@ extern "C" void DestroySavedWorldMap(GameSceneSavedMap * map, int flags)
 inline SavedMapTreeState::SavedMapTreeState(Allocator const & allocator)
     : SavedMapTreeAllocation(NodeAllocator(allocator))
 {
-    SavedMapTreeNode * node = static_cast<SavedMapTreeNode *>(malloc(sizeof(SavedMapTreeNode)));
-    if (node == nullptr)
-        node = static_cast<SavedMapTreeNode *>(RetryMemoryAllocation(sizeof(SavedMapTreeNode)));
-    header = node;
-    node_count = 0;
-    unk_0C = 0;
-    node->black = false;
-    node->parent = nullptr;
-    header->left = header;
-    header->right = header;
+    InitializeRedBlackTree<SavedMapTreeNode>(*this);
 }
 
 SavedMapTree::SavedMapTree()

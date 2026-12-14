@@ -483,21 +483,9 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         allocation->end = nullptr;
     }
 
-    // Keep the sentinel reloads around member initialization.
     TownMapMarkerCounts * tree = &core->marker_counts;
     tree->header = nullptr;
-    void * node = malloc(sizeof(TownMapMarkerNode));
-    if (node == nullptr)
-        node = RetryMemoryAllocation(sizeof(TownMapMarkerNode));
-    tree->header = static_cast<RedBlackTreeNode *>(node);
-    tree->node_count = 0;
-    tree->unk_0C = 0;
-    static_cast<RedBlackTreeNode *>(node)->black = false;
-    static_cast<RedBlackTreeNode *>(node)->parent = nullptr;
-    node = tree->header;
-    static_cast<RedBlackTreeNode *>(node)->left = static_cast<RedBlackTreeNode *>(node);
-    node = tree->header;
-    static_cast<RedBlackTreeNode *>(node)->right = static_cast<RedBlackTreeNode *>(node);
+    InitializeRedBlackTree<TownMapMarkerNode>(*tree);
 
     u32 cursor = 0;
     u32 cursor_count = cursor_archive->group_descriptor_count;

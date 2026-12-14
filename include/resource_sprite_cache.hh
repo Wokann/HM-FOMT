@@ -37,11 +37,13 @@ struct ResourceSpritePaletteStoredEntry {
 };
 
 struct ResourceSpriteTileNode : RedBlackTreeNode {
-    ResourceSpriteTileStoredEntry entry;
+    typedef ResourceSpriteTileStoredEntry StoredEntry;
+    StoredEntry entry;
 };
 
 struct ResourceSpritePaletteNode : RedBlackTreeNode {
-    ResourceSpritePaletteStoredEntry entry;
+    typedef ResourceSpritePaletteStoredEntry StoredEntry;
+    StoredEntry entry;
 };
 
 template <class T>
@@ -63,7 +65,7 @@ struct ResourceSpriteTileCache {
     inline ~ResourceSpriteTileCache();
     NodeAllocator allocator;
     RedBlackTreeNode * header;
-    u32 count;
+    u32 node_count;
     u32 unk_0C;
     ResourceSpriteCacheIterator InsertWithHint(ResourceSpriteCacheIterator hint,
         ResourceSpriteTileEntry const & entry);
@@ -76,7 +78,7 @@ struct ResourceSpritePaletteCache {
     inline ~ResourceSpritePaletteCache();
     NodeAllocator allocator;
     RedBlackTreeNode * header;
-    u32 count;
+    u32 node_count;
     u32 unk_0C;
     ResourceSpriteCacheIterator InsertWithHint(ResourceSpriteCacheIterator hint,
         ResourceSpritePaletteEntry const & entry);
@@ -154,12 +156,12 @@ EXTERN_C_END
 
 inline ResourceSpriteTileCache::~ResourceSpriteTileCache()
 {
-    if (count != 0) {
+    if (node_count != 0) {
         EraseResourceSpriteTileNodes(this, static_cast<ResourceSpriteTileNode *>(header->parent));
         header->left = header;
         header->parent = nullptr;
         header->right = header;
-        count = 0;
+        node_count = 0;
     }
     if (header != nullptr)
         free(header);
@@ -173,12 +175,12 @@ inline ResourceSpriteCacheIterator & ResourceSpriteCacheIterator::operator++()
 
 inline ResourceSpritePaletteCache::~ResourceSpritePaletteCache()
 {
-    if (count != 0) {
+    if (node_count != 0) {
         EraseResourceSpritePaletteNodes(this, static_cast<ResourceSpritePaletteNode *>(header->parent));
         header->left = header;
         header->parent = nullptr;
         header->right = header;
-        count = 0;
+        node_count = 0;
     }
     if (header != nullptr)
         free(header);

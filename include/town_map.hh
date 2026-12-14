@@ -183,7 +183,8 @@ struct TownMapMarkerStoredEntry {
 };
 
 struct TownMapMarkerNode : RedBlackTreeNode {
-    TownMapMarkerStoredEntry entry;
+    typedef TownMapMarkerStoredEntry StoredEntry;
+    StoredEntry entry;
 };
 
 struct TownMapMarkerIterator;

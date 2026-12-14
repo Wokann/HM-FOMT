@@ -1,9 +1,7 @@
 #include "resource_sprite_cache.hh"
-#include "allocation_failure.hh"
 #include <functional>
 #include <new>
 #include <stdlib.h>
-
 
 void RotateRedBlackTreeLeft(RedBlackTreeNode * node, RedBlackTreeNode *& root)
 {
@@ -80,23 +78,6 @@ void RebalanceRedBlackTreeAfterInsert(RedBlackTreeNode * node, RedBlackTreeNode 
     root->black = true;
 }
 
-
-template <typename Key>
-static inline bool ResourceSpriteCacheKeyLess(Key const & first, Key const & second)
-{
-    return first < second;
-}
-
-template <typename Node, typename StoredEntry, typename Entry>
-static inline Node * ConstructResourceSpriteCacheNode(Entry const & entry)
-{
-    Node * node = static_cast<Node *>(malloc(sizeof(Node)));
-    if (node == nullptr)
-        node = static_cast<Node *>(RetryMemoryAllocation(sizeof(Node)));
-    new (&node->entry) StoredEntry(entry);
-    return node;
-}
-
 extern "C" ResourceSpriteCacheIterator InsertResourceSpriteTileNode(ResourceSpriteTileCache * cache,
     RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
     ResourceSpriteTileEntry const & entry, RedBlackTreeNode * right_hint)
@@ -104,9 +85,9 @@ extern "C" ResourceSpriteCacheIterator InsertResourceSpriteTileNode(ResourceSpri
     RedBlackTreeNode * parent = parent_base;
     ResourceSpriteTileNode * node;
     if (parent == cache->header || (right_hint == nullptr
-        && (position != nullptr || ResourceSpriteCacheKeyLess(entry.source,
+        && (position != nullptr || RedBlackTreeKeyLess(entry.source,
             static_cast<ResourceSpriteTileNode *>(parent)->entry.source)))) {
-        node = ConstructResourceSpriteCacheNode<ResourceSpriteTileNode, ResourceSpriteTileStoredEntry>(entry);
+        node = ConstructRedBlackTreeNode<ResourceSpriteTileNode>(entry);
         parent->left = node;
         if (parent == cache->header) {
             parent->parent = node;
@@ -115,7 +96,7 @@ extern "C" ResourceSpriteCacheIterator InsertResourceSpriteTileNode(ResourceSpri
             cache->header->left = node;
         }
     } else {
-        node = ConstructResourceSpriteCacheNode<ResourceSpriteTileNode, ResourceSpriteTileStoredEntry>(entry);
+        node = ConstructRedBlackTreeNode<ResourceSpriteTileNode>(entry);
         parent->right = node;
         if (parent == cache->header->right)
             cache->header->right = node;
@@ -124,10 +105,9 @@ extern "C" ResourceSpriteCacheIterator InsertResourceSpriteTileNode(ResourceSpri
     node->left = nullptr;
     node->right = nullptr;
     RebalanceRedBlackTreeAfterInsert(node, cache->header->parent);
-    ++cache->count;
+    ++cache->node_count;
     return ResourceSpriteCacheIterator(node);
 }
-
 
 RedBlackTreeNode * PreviousRedBlackTreeNode(RedBlackTreeNode * node)
 {
@@ -155,7 +135,6 @@ RedBlackTreeNode * PreviousRedBlackTreeNode(RedBlackTreeNode * node)
     return node;
 }
 
-
 extern "C" ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSpriteTileCache * cache,
     ResourceSpriteTileEntry const * entry)
 {
@@ -164,7 +143,7 @@ extern "C" ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSprit
     bool less = true;
     while (position != nullptr) {
         parent = position;
-        less = ResourceSpriteCacheKeyLess(entry->source, position->entry.source);
+        less = RedBlackTreeKeyLess(entry->source, position->entry.source);
         position = less ? static_cast<ResourceSpriteTileNode *>(position->left)
             : static_cast<ResourceSpriteTileNode *>(position->right);
     }
@@ -175,7 +154,8 @@ extern "C" ResourceSpriteTileInsertResult InsertResourceSpriteTile(ResourceSprit
             return ResourceSpriteTileInsertResult(InsertResourceSpriteTileNode(cache, position, parent, *entry, nullptr), true);
         previous.node = PreviousRedBlackTreeNode(previous.node);
     }
-    if (ResourceSpriteCacheKeyLess(static_cast<ResourceSpriteTileNode *>(previous.node)->entry.source, entry->source))
+    if (RedBlackTreeKeyLess(
+        static_cast<ResourceSpriteTileNode *>(previous.node)->entry.source, entry->source))
         return ResourceSpriteTileInsertResult(InsertResourceSpriteTileNode(cache, position, parent, *entry, nullptr), true);
     return ResourceSpriteTileInsertResult(previous, false);
 }
@@ -200,19 +180,22 @@ ResourceSpriteCacheIterator ResourceSpriteTileCache::InsertWithHint(
     ResourceSpriteCacheIterator hint, ResourceSpriteTileEntry const & entry)
 {
     if (hint.node == header->left) {
-        if (count == 0)
+        if (node_count == 0)
             return InsertResourceSpriteTile(this, &entry).iterator;
-        if (ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(hint.node))) {
+        if (RedBlackTreeKeyLess(
+            ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(hint.node))) {
             return InsertResourceSpriteTileNode(this, hint.node, hint.node, entry, nullptr);
         } else {
-            bool after_position = ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(hint.node), ResourceSpriteTileKeyOfValue()(entry));
+            bool after_position = RedBlackTreeKeyLess(
+                ResourceSpriteTileKey(hint.node), ResourceSpriteTileKeyOfValue()(entry));
             if (!after_position)
                 return hint;
             ResourceSpriteCacheIterator after(hint);
             after.node = NextRedBlackTreeNode(after.node);
             if (after.node == header)
                 return InsertResourceSpriteTileNode(this, nullptr, hint.node, entry, hint.node);
-            if (ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(after.node))) {
+            if (RedBlackTreeKeyLess(
+                ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(after.node))) {
                 if (hint.node->right == nullptr)
                     return InsertResourceSpriteTileNode(this, nullptr, hint.node, entry, hint.node);
                 else
@@ -222,15 +205,18 @@ ResourceSpriteCacheIterator ResourceSpriteTileCache::InsertWithHint(
             }
         }
     } else if (hint.node == header) {
-        if (ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(header->right), ResourceSpriteTileKeyOfValue()(entry)))
+        if (RedBlackTreeKeyLess(
+            ResourceSpriteTileKey(header->right), ResourceSpriteTileKeyOfValue()(entry)))
             return InsertResourceSpriteTileNode(this, nullptr, header->right, entry, header);
         else
             return InsertResourceSpriteTile(this, &entry).iterator;
     } else {
         ResourceSpriteCacheIterator before(hint);
         before.node = PreviousRedBlackTreeNode(before.node);
-        bool before_position = ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(hint.node));
-        if (before_position && ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(before.node), ResourceSpriteTileKeyOfValue()(entry))) {
+        bool before_position = RedBlackTreeKeyLess(
+            ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(hint.node));
+        if (before_position && RedBlackTreeKeyLess(
+            ResourceSpriteTileKey(before.node), ResourceSpriteTileKeyOfValue()(entry))) {
             if (before.node->right == nullptr)
                 return InsertResourceSpriteTileNode(this, nullptr, before.node, entry, before.node);
             else
@@ -240,9 +226,11 @@ ResourceSpriteCacheIterator ResourceSpriteTileCache::InsertWithHint(
             after.node = NextRedBlackTreeNode(after.node);
             bool after_position = !before_position;
             if (!before_position)
-                after_position = ResourceSpriteCacheKeyLess(ResourceSpriteTileKey(hint.node), ResourceSpriteTileKeyOfValue()(entry));
+                after_position = RedBlackTreeKeyLess(
+                    ResourceSpriteTileKey(hint.node), ResourceSpriteTileKeyOfValue()(entry));
             if (!before_position && after_position && (after.node == header
-                || ResourceSpriteCacheKeyLess(ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(after.node)))) {
+                || RedBlackTreeKeyLess(
+                    ResourceSpriteTileKeyOfValue()(entry), ResourceSpriteTileKey(after.node)))) {
                 if (hint.node->right == nullptr)
                     return InsertResourceSpriteTileNode(this, nullptr, hint.node, entry, hint.node);
                 else
@@ -394,7 +382,6 @@ RedBlackTreeNode * EraseRedBlackTreeNode(RedBlackTreeNode * node, RedBlackTreeNo
     return removed;
 }
 
-
 extern "C" ResourceSpriteCacheIterator InsertResourceSpritePaletteNode(ResourceSpritePaletteCache * cache,
     RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
     ResourceSpritePaletteEntry const & entry, RedBlackTreeNode * right_hint)
@@ -402,9 +389,9 @@ extern "C" ResourceSpriteCacheIterator InsertResourceSpritePaletteNode(ResourceS
     RedBlackTreeNode * parent = parent_base;
     ResourceSpritePaletteNode * node;
     if (parent == cache->header || (right_hint == nullptr
-        && (position != nullptr || ResourceSpriteCacheKeyLess(entry.source,
+        && (position != nullptr || RedBlackTreeKeyLess(entry.source,
             static_cast<ResourceSpritePaletteNode *>(parent)->entry.source)))) {
-        node = ConstructResourceSpriteCacheNode<ResourceSpritePaletteNode, ResourceSpritePaletteStoredEntry>(entry);
+        node = ConstructRedBlackTreeNode<ResourceSpritePaletteNode>(entry);
         parent->left = node;
         if (parent == cache->header) {
             parent->parent = node;
@@ -413,7 +400,7 @@ extern "C" ResourceSpriteCacheIterator InsertResourceSpritePaletteNode(ResourceS
             cache->header->left = node;
         }
     } else {
-        node = ConstructResourceSpriteCacheNode<ResourceSpritePaletteNode, ResourceSpritePaletteStoredEntry>(entry);
+        node = ConstructRedBlackTreeNode<ResourceSpritePaletteNode>(entry);
         parent->right = node;
         if (parent == cache->header->right)
             cache->header->right = node;
@@ -422,10 +409,9 @@ extern "C" ResourceSpriteCacheIterator InsertResourceSpritePaletteNode(ResourceS
     node->left = nullptr;
     node->right = nullptr;
     RebalanceRedBlackTreeAfterInsert(node, cache->header->parent);
-    ++cache->count;
+    ++cache->node_count;
     return ResourceSpriteCacheIterator(node);
 }
-
 
 extern "C" ResourceSpritePaletteInsertResult InsertResourceSpritePalette(ResourceSpritePaletteCache * cache,
     ResourceSpritePaletteEntry const * entry)
@@ -435,7 +421,7 @@ extern "C" ResourceSpritePaletteInsertResult InsertResourceSpritePalette(Resourc
     bool less = true;
     while (position != nullptr) {
         parent = position;
-        less = ResourceSpriteCacheKeyLess(entry->source, position->entry.source);
+        less = RedBlackTreeKeyLess(entry->source, position->entry.source);
         position = less ? static_cast<ResourceSpritePaletteNode *>(position->left)
             : static_cast<ResourceSpritePaletteNode *>(position->right);
     }
@@ -446,7 +432,8 @@ extern "C" ResourceSpritePaletteInsertResult InsertResourceSpritePalette(Resourc
             return ResourceSpritePaletteInsertResult(InsertResourceSpritePaletteNode(cache, position, parent, *entry, nullptr), true);
         previous.node = PreviousRedBlackTreeNode(previous.node);
     }
-    if (ResourceSpriteCacheKeyLess(static_cast<ResourceSpritePaletteNode *>(previous.node)->entry.source, entry->source))
+    if (RedBlackTreeKeyLess(
+        static_cast<ResourceSpritePaletteNode *>(previous.node)->entry.source, entry->source))
         return ResourceSpritePaletteInsertResult(InsertResourceSpritePaletteNode(cache, position, parent, *entry, nullptr), true);
     return ResourceSpritePaletteInsertResult(previous, false);
 }
@@ -471,19 +458,22 @@ ResourceSpriteCacheIterator ResourceSpritePaletteCache::InsertWithHint(
     ResourceSpriteCacheIterator hint, ResourceSpritePaletteEntry const & entry)
 {
     if (hint.node == header->left) {
-        if (count == 0)
+        if (node_count == 0)
             return InsertResourceSpritePalette(this, &entry).iterator;
-        if (ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(hint.node))) {
+        if (RedBlackTreeKeyLess(
+            ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(hint.node))) {
             return InsertResourceSpritePaletteNode(this, hint.node, hint.node, entry, nullptr);
         } else {
-            bool after_position = ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(hint.node), ResourceSpritePaletteKeyOfValue()(entry));
+            bool after_position = RedBlackTreeKeyLess(
+                ResourceSpritePaletteKey(hint.node), ResourceSpritePaletteKeyOfValue()(entry));
             if (!after_position)
                 return hint;
             ResourceSpriteCacheIterator after(hint);
             after.node = NextRedBlackTreeNode(after.node);
             if (after.node == header)
                 return InsertResourceSpritePaletteNode(this, nullptr, hint.node, entry, hint.node);
-            if (ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(after.node))) {
+            if (RedBlackTreeKeyLess(
+                ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(after.node))) {
                 if (hint.node->right == nullptr)
                     return InsertResourceSpritePaletteNode(this, nullptr, hint.node, entry, hint.node);
                 else
@@ -493,15 +483,18 @@ ResourceSpriteCacheIterator ResourceSpritePaletteCache::InsertWithHint(
             }
         }
     } else if (hint.node == header) {
-        if (ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(header->right), ResourceSpritePaletteKeyOfValue()(entry)))
+        if (RedBlackTreeKeyLess(
+            ResourceSpritePaletteKey(header->right), ResourceSpritePaletteKeyOfValue()(entry)))
             return InsertResourceSpritePaletteNode(this, nullptr, header->right, entry, header);
         else
             return InsertResourceSpritePalette(this, &entry).iterator;
     } else {
         ResourceSpriteCacheIterator before(hint);
         before.node = PreviousRedBlackTreeNode(before.node);
-        bool before_position = ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(hint.node));
-        if (before_position && ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(before.node), ResourceSpritePaletteKeyOfValue()(entry))) {
+        bool before_position = RedBlackTreeKeyLess(
+            ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(hint.node));
+        if (before_position && RedBlackTreeKeyLess(
+            ResourceSpritePaletteKey(before.node), ResourceSpritePaletteKeyOfValue()(entry))) {
             if (before.node->right == nullptr)
                 return InsertResourceSpritePaletteNode(this, nullptr, before.node, entry, before.node);
             else
@@ -511,9 +504,11 @@ ResourceSpriteCacheIterator ResourceSpritePaletteCache::InsertWithHint(
             after.node = NextRedBlackTreeNode(after.node);
             bool after_position = !before_position;
             if (!before_position)
-                after_position = ResourceSpriteCacheKeyLess(ResourceSpritePaletteKey(hint.node), ResourceSpritePaletteKeyOfValue()(entry));
+                after_position = RedBlackTreeKeyLess(
+                    ResourceSpritePaletteKey(hint.node), ResourceSpritePaletteKeyOfValue()(entry));
             if (!before_position && after_position && (after.node == header
-                || ResourceSpriteCacheKeyLess(ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(after.node)))) {
+                || RedBlackTreeKeyLess(
+                    ResourceSpritePaletteKeyOfValue()(entry), ResourceSpritePaletteKey(after.node)))) {
                 if (hint.node->right == nullptr)
                     return InsertResourceSpritePaletteNode(this, nullptr, hint.node, entry, hint.node);
                 else
@@ -552,22 +547,22 @@ RedBlackTreeNode * NextRedBlackTreeNode(RedBlackTreeNode * node)
 
 void EraseResourceSpriteTileNodes(ResourceSpriteTileCache * cache, ResourceSpriteTileNode * node)
 {
-    while (node)
-    {
-        EraseResourceSpriteTileNodes(cache, (ResourceSpriteTileNode *)node->right);
-        ResourceSpriteTileNode * left = (ResourceSpriteTileNode *)node->left;
-        if (node) free(node);
+    while (node) {
+        EraseResourceSpriteTileNodes(cache, static_cast<ResourceSpriteTileNode *>(node->right));
+        ResourceSpriteTileNode * left = static_cast<ResourceSpriteTileNode *>(node->left);
+        if (node != nullptr)
+            free(node);
         node = left;
     }
 }
 
 void EraseResourceSpritePaletteNodes(ResourceSpritePaletteCache * cache, ResourceSpritePaletteNode * node)
 {
-    while (node)
-    {
-        EraseResourceSpritePaletteNodes(cache, (ResourceSpritePaletteNode *)node->right);
-        ResourceSpritePaletteNode * left = (ResourceSpritePaletteNode *)node->left;
-        if (node) free(node);
+    while (node) {
+        EraseResourceSpritePaletteNodes(cache, static_cast<ResourceSpritePaletteNode *>(node->right));
+        ResourceSpritePaletteNode * left = static_cast<ResourceSpritePaletteNode *>(node->left);
+        if (node != nullptr)
+            free(node);
         node = left;
     }
 }
@@ -673,31 +668,13 @@ void DrawCachedResourceSprites(ResourceSpriteRendererStorage * storage, Hardware
 inline ResourceSpriteTileCache::ResourceSpriteTileCache(Allocator const & input)
     : allocator(NodeAllocator(input)), header(nullptr)
 {
-    ResourceSpriteTileNode * node = static_cast<ResourceSpriteTileNode *>(malloc(sizeof(ResourceSpriteTileNode)));
-    if (node == nullptr)
-        node = static_cast<ResourceSpriteTileNode *>(RetryMemoryAllocation(sizeof(ResourceSpriteTileNode)));
-    header = node;
-    count = 0;
-    unk_0C = 0;
-    node->black = false;
-    node->parent = nullptr;
-    header->left = header;
-    header->right = header;
+    InitializeRedBlackTree<ResourceSpriteTileNode>(*this);
 }
 
 inline ResourceSpritePaletteCache::ResourceSpritePaletteCache(Allocator const & input)
     : allocator(NodeAllocator(input)), header(nullptr)
 {
-    ResourceSpritePaletteNode * node = static_cast<ResourceSpritePaletteNode *>(malloc(sizeof(ResourceSpritePaletteNode)));
-    if (node == nullptr)
-        node = static_cast<ResourceSpritePaletteNode *>(RetryMemoryAllocation(sizeof(ResourceSpritePaletteNode)));
-    header = node;
-    count = 0;
-    unk_0C = 0;
-    node->black = false;
-    node->parent = nullptr;
-    header->left = header;
-    header->right = header;
+    InitializeRedBlackTree<ResourceSpritePaletteNode>(*this);
 }
 
 ResourceSpriteRendererStorage::ResourceSpriteRendererStorage()

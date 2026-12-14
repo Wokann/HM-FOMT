@@ -40,7 +40,8 @@ struct SavedMapTreeStoredEntry {
 // This is the same 16-byte link prefix used by the shared red-black-tree
 // rotations. The sentinel allocation also reserves space for an entry.
 struct SavedMapTreeNode : RedBlackTreeNode {
-    SavedMapTreeStoredEntry entry;
+    typedef SavedMapTreeStoredEntry StoredEntry;
+    StoredEntry entry;
 };
 
 template <class T>

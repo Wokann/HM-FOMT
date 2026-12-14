@@ -20,7 +20,8 @@ struct ShopResourceSlotStoredEntry {
 };
 
 struct ShopResourceSlotNode : RedBlackTreeNode {
-    ShopResourceSlotStoredEntry entry;
+    typedef ShopResourceSlotStoredEntry StoredEntry;
+    StoredEntry entry;
 };
 
 struct ShopResourceSlotIterator;
@@ -30,7 +31,7 @@ struct ShopResourceSlotIterator;
 struct ShopResourceSlotMap {
     u32 unk_00;
     RedBlackTreeNode * header;
-    u32 count;
+    u32 node_count;
     u32 unk_0C;
     ShopResourceSlotIterator InsertWithHint(ShopResourceSlotIterator hint,
         ShopResourceSlotEntry const & entry);

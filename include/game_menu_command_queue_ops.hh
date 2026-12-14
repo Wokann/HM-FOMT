@@ -9,9 +9,8 @@ inline GameSceneMenuCommandQueue::GameSceneMenuCommandQueue(
     Allocator const & input)
     : allocation(NodeAllocator(input))
 {
-    GameSceneMenuCommandNode * head = static_cast<GameSceneMenuCommandNode *>(malloc(sizeof(GameSceneMenuCommandNode)));
-    if (head == nullptr)
-        head = static_cast<GameSceneMenuCommandNode *>(RetryMemoryAllocation(sizeof(GameSceneMenuCommandNode)));
+    GameSceneMenuCommandNode * head =
+        static_cast<GameSceneMenuCommandNode *>(AllocateBytesWithRetry(sizeof(GameSceneMenuCommandNode)));
     head->next = head;
     head->previous = head;
     allocation.sentinel = head;
@@ -20,9 +19,8 @@ inline GameSceneMenuCommandQueue::GameSceneMenuCommandQueue(
 inline GameSceneMenuCommandIterator GameSceneMenuCommandQueue::Insert(GameSceneMenuCommandIterator position,
     HardwareLinkBase * const & command)
 {
-    GameSceneMenuCommandNode * node = static_cast<GameSceneMenuCommandNode *>(malloc(sizeof(GameSceneMenuCommandNode)));
-    if (node == nullptr)
-        node = static_cast<GameSceneMenuCommandNode *>(RetryMemoryAllocation(sizeof(GameSceneMenuCommandNode)));
+    GameSceneMenuCommandNode * node =
+        static_cast<GameSceneMenuCommandNode *>(AllocateBytesWithRetry(sizeof(GameSceneMenuCommandNode)));
     std::construct(&node->command, command);
     GameSceneMenuCommandNode * next = position.current;
     GameSceneMenuCommandNode * previous = next->previous;

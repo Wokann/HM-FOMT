@@ -37,7 +37,6 @@ struct ReferencePageStarredLines {
     struct Allocator {
         Allocator() {}
         Allocator(Allocator const &) {}
-        u32 * AllocateBytes(u32 bytes) const;
         void Deallocate(u32 * value, u32 count) const { free(value); }
     };
 

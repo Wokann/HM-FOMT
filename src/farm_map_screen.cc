@@ -46,15 +46,6 @@ void FarmMapScreenCore::FadeOut()
 struct FarmMapTilemapAllocator {
     FarmMapTilemapAllocator() {}
     FarmMapTilemapAllocator(FarmMapTilemapAllocator const &) {}
-    u16 * Allocate(u32 count) const
-    {
-        if (count == 0)
-            return nullptr;
-        void * storage = malloc(count * sizeof(u16));
-        if (storage == nullptr)
-            storage = RetryMemoryAllocation(count * sizeof(u16));
-        return static_cast<u16 *>(storage);
-    }
     void Deallocate(u16 * storage) const { free(storage); }
 };
 
@@ -68,7 +59,7 @@ struct FarmMapTilemapStorage {
     FarmMapTilemapStorage(u32 count, FarmMapTilemapAllocator const & allocator)
         : first(nullptr), last(nullptr), allocation(allocator)
     {
-        first = allocation.Allocate(count);
+        first = AllocateArrayStorage<u16>(count);
         last = first;
         allocation.end = count != 0 ? first + count : first;
     }

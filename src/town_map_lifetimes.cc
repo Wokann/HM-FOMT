@@ -1,7 +1,7 @@
 #pragma implementation "town_map.hh"
 #include "town_map.hh"
 #include "utility/container_algorithms.hh"
-
+#include <stdlib.h>
 
 void EraseTownMapMarkerNodes(TownMapMarkerCounts * counts, TownMapMarkerNode * node)
 {
@@ -14,15 +14,6 @@ void EraseTownMapMarkerNodes(TownMapMarkerCounts * counts, TownMapMarkerNode * n
     }
 }
 
-static inline TownMapMarkerNode * ConstructTownMapMarkerNode(TownMapMarkerCountEntry const & entry)
-{
-    TownMapMarkerNode * node = static_cast<TownMapMarkerNode *>(malloc(sizeof(TownMapMarkerNode)));
-    if (node == nullptr)
-        node = static_cast<TownMapMarkerNode *>(RetryMemoryAllocation(sizeof(TownMapMarkerNode)));
-    new (&node->entry) TownMapMarkerStoredEntry(entry);
-    return node;
-}
-
 extern "C" TownMapMarkerIterator InsertTownMapMarkerNode(TownMapMarkerCounts * counts,
     RedBlackTreeNode * position, RedBlackTreeNode * parent_base,
     TownMapMarkerCountEntry const & entry, RedBlackTreeNode * right_hint)
@@ -31,7 +22,7 @@ extern "C" TownMapMarkerIterator InsertTownMapMarkerNode(TownMapMarkerCounts * c
     TownMapMarkerNode * node;
     if (parent == counts->header || (right_hint == nullptr
         && (position != nullptr || entry.position < static_cast<TownMapMarkerNode *>(parent)->entry.position))) {
-        node = ConstructTownMapMarkerNode(entry);
+        node = ConstructRedBlackTreeNode<TownMapMarkerNode>(entry);
         parent->left = node;
         if (parent == counts->header) {
             parent->parent = node;
@@ -40,7 +31,7 @@ extern "C" TownMapMarkerIterator InsertTownMapMarkerNode(TownMapMarkerCounts * c
             counts->header->left = node;
         }
     } else {
-        node = ConstructTownMapMarkerNode(entry);
+        node = ConstructRedBlackTreeNode<TownMapMarkerNode>(entry);
         parent->right = node;
         if (parent == counts->header->right)
             counts->header->right = node;
@@ -77,12 +68,6 @@ extern "C" TownMapMarkerInsertResult InsertTownMapMarkerCount(TownMapMarkerCount
     return TownMapMarkerInsertResult(previous, false);
 }
 
-static inline bool TownMapMarkerKeyLess(TownMapMarkerPosition const & first,
-    TownMapMarkerPosition const & second)
-{
-    return first < second;
-}
-
 struct TownMapMarkerKeyOfValue {
     TownMapMarkerPosition const & operator()(TownMapMarkerCountEntry const & value) const
     {
@@ -101,17 +86,18 @@ TownMapMarkerIterator TownMapMarkerCounts::InsertWithHint(
     if (hint.node == header->left) {
         if (node_count == 0)
             return InsertTownMapMarkerCount(this, &entry).iterator;
-        if (TownMapMarkerKeyLess(TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(hint.node))) {
+        if (RedBlackTreeKeyLess(TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(hint.node))) {
             return InsertTownMapMarkerNode(this, hint.node, hint.node, entry, nullptr);
         } else {
-            bool after_position = TownMapMarkerKeyLess(TownMapMarkerKey(hint.node), TownMapMarkerKeyOfValue()(entry));
+            bool after_position = RedBlackTreeKeyLess(
+                TownMapMarkerKey(hint.node), TownMapMarkerKeyOfValue()(entry));
             if (!after_position)
                 return hint;
             TownMapMarkerIterator after(hint);
             after.node = NextRedBlackTreeNode(after.node);
             if (after.node == header)
                 return InsertTownMapMarkerNode(this, nullptr, hint.node, entry, hint.node);
-            if (TownMapMarkerKeyLess(TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(after.node))) {
+            if (RedBlackTreeKeyLess(TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(after.node))) {
                 if (hint.node->right == nullptr)
                     return InsertTownMapMarkerNode(this, nullptr, hint.node, entry, hint.node);
                 else
@@ -121,15 +107,16 @@ TownMapMarkerIterator TownMapMarkerCounts::InsertWithHint(
             }
         }
     } else if (hint.node == header) {
-        if (TownMapMarkerKeyLess(TownMapMarkerKey(header->right), TownMapMarkerKeyOfValue()(entry)))
+        if (RedBlackTreeKeyLess(TownMapMarkerKey(header->right), TownMapMarkerKeyOfValue()(entry)))
             return InsertTownMapMarkerNode(this, nullptr, header->right, entry, hint.node);
         else
             return InsertTownMapMarkerCount(this, &entry).iterator;
     } else {
         TownMapMarkerIterator before(hint);
         before.node = PreviousRedBlackTreeNode(before.node);
-        bool before_position = TownMapMarkerKeyLess(TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(hint.node));
-        if (before_position && TownMapMarkerKeyLess(TownMapMarkerKey(before.node), TownMapMarkerKeyOfValue()(entry))) {
+        bool before_position = RedBlackTreeKeyLess(
+            TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(hint.node));
+        if (before_position && RedBlackTreeKeyLess(TownMapMarkerKey(before.node), TownMapMarkerKeyOfValue()(entry))) {
             if (before.node->right == nullptr)
                 return InsertTownMapMarkerNode(this, nullptr, before.node, entry, before.node);
             else
@@ -139,9 +126,11 @@ TownMapMarkerIterator TownMapMarkerCounts::InsertWithHint(
             after.node = NextRedBlackTreeNode(after.node);
             bool after_position = !before_position;
             if (!before_position)
-                after_position = TownMapMarkerKeyLess(TownMapMarkerKey(hint.node), TownMapMarkerKeyOfValue()(entry));
+                after_position = RedBlackTreeKeyLess(
+                    TownMapMarkerKey(hint.node), TownMapMarkerKeyOfValue()(entry));
             if (!before_position && after_position && (after.node == header
-                || TownMapMarkerKeyLess(TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(after.node)))) {
+                || RedBlackTreeKeyLess(
+                    TownMapMarkerKeyOfValue()(entry), TownMapMarkerKey(after.node)))) {
                 if (hint.node->right == nullptr)
                     return InsertTownMapMarkerNode(this, nullptr, hint.node, entry, hint.node);
                 else
