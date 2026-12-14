@@ -13,21 +13,20 @@ void srand(unsigned int seed)
 // Keep rand and its PC-relative literal pool in the same executable section.
 SECTION(".text") int rand(void)
 {
-    // The Thumb block load reads the seed address and the two LCG constants.
+    // LDM loads in register order. With r0 as the base, the last output follows r1 and r2.
     register u32 *seed_slot __asm__("r1");
     register u32 multiplier __asm__("r2");
-    register u32 increment __asm__("r3");
-    u32 state;
+    u32 increment;
 
     __asm__("adr r0, sRandomConstants\n\t"
         "ldmia r0!, {%0, %1, %2}"
         : "=l"(seed_slot), "=l"(multiplier), "=l"(increment)
         :
         : "r0");
-    state = *seed_slot * multiplier + increment;
-    *seed_slot = state;
-    // The updated seed retains all 32 bits. rand returns its low 31 bits.
-    return (state << 1) >> 1;
+
+    // Keep the full 32-bit seed and return only the low 31 bits.
+    *seed_slot = *seed_slot * multiplier + increment;
+    return (*seed_slot << 1) >> 1;
 }
 
 static const struct {
