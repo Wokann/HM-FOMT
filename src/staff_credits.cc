@@ -179,20 +179,16 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
         u16 display_value;
         u16 tilemap[32][32] ALIGN(4);
     } work;
-    u16 *destination;
-    u16 *display_value;
     u16 tile;
     u16 black;
 
-#define RESET_CREDITS_SCROLL(layer, axis)                                                  \
-    do                                                                             \
-    {                                                                              \
-        u16 *offset =                                                              \
-            &GetHardwareDisplayState(state_slot)->registers.background_scroll[layer][axis]; \
-        u16 *value = &work.display_value;                                          \
-        *value = 0;                                                                \
-        *offset = *value;                                                          \
-    } while (0)
+#define RESET_CREDITS_SCROLL(layer, axis) \
+    { \
+        u16 & offset = GetHardwareDisplayState(state_slot)->registers.background_scroll[layer][axis]; \
+        u16 & value = work.display_value; \
+        value = 0; \
+        offset = value; \
+    }
 
     RESET_CREDITS_SCROLL(1, 0);
     RESET_CREDITS_SCROLL(1, 1);
@@ -212,30 +208,35 @@ extern "C" void LoadStaffCreditsBackground(StaffCreditsCore * core)
 #endif
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
 
-    destination = &GetHardwareDisplayState(state_slot)->registers.control.dispcnt;
     {
-        u16 *value = &work.display_value;
+        u16 & control = GetHardwareDisplayState(state_slot)->registers.control.dispcnt;
+        u16 & value = work.display_value;
 #if defined(REGION_JP)
-        *value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON;
+        value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON | DISPCNT_BG2_ON;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        *value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON;
+        value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG1_ON;
 #endif
         black = RGB(0, 0, 0);
-        *destination = *value;
+        control = value;
     }
-    destination = &GetHardwareDisplayState(state_slot)->registers.background_control[2];
-    display_value = &work.display_value;
-#if defined(REGION_JP)
-    *display_value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29);
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    *display_value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(25) | BGCNT_SIZE(2);
-#endif
-    *destination = *display_value;
 
-    destination = &GetHardwareDisplayState(state_slot)->registers.background_control[1];
-    display_value = &work.display_value;
-    *display_value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30);
-    *destination = *display_value;
+    {
+        u16 & control = GetHardwareDisplayState(state_slot)->registers.background_control[2];
+        u16 & value = work.display_value;
+#if defined(REGION_JP)
+        value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(29);
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+        value = BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(25) | BGCNT_SIZE(2);
+#endif
+        control = value;
+    }
+
+    {
+        u16 & control = GetHardwareDisplayState(state_slot)->registers.background_control[1];
+        u16 & value = work.display_value;
+        value = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30);
+        control = value;
+    }
 
 #if defined(REGION_JP)
     Unpack(gSharedSceneBackgroundTiles, BG_CHAR_BLOCKS[0]);

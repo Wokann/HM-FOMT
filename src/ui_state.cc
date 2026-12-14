@@ -208,25 +208,14 @@ union UiSpriteAttributes {
     u64 packed;
 };
 
-// The display shadow receives a halfword copy. Byte storage keeps the
-// two-byte temporary and the halfword write when agbcp expands the copy.
-#pragma interface "ui_text_commands.hh"
-struct UiDisplayHalfword {
-    u8 bytes[sizeof(u16)];
-
-    void WriteTo(u16 & destination) const
-    {
-        destination = *reinterpret_cast<u16 const *>(bytes);
+#define WRITE_UI_DISPLAY_HALFWORD(destination, flags) \
+    { \
+        HardwareDisplayRegisterValue temporary; \
+        u16 & staged = temporary.value; \
+        staged = (flags); \
+        u16 & output = (destination); \
+        output = staged; \
     }
-} __attribute__((packed, aligned(2)));
-#pragma interface "ui_state.cc"
-
-#define WRITE_UI_DISPLAY_HALFWORD(destination, value) \
-    ({ \
-        UiDisplayHalfword temporary; \
-        *reinterpret_cast<u16 *>(temporary.bytes) = (value); \
-        temporary.WriteTo(destination); \
-    })
 
 static inline UiDmaTransferQueue * SetUiTransfer(UiDmaTransferQueue * queue,
     DmaTransferDescriptor * transfer, void const * source, void * destination, u32 bytes)

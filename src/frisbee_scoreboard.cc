@@ -123,7 +123,12 @@ inline u32 WriteTileDimensions(UiTextTileDimensions & size, u16 width, u16 heigh
 } // namespace
 
 #define WRITE_SCOREBOARD_REGISTER(member, value) \
-    (*(&GetHardwareDisplayState(&state)->registers.member) = (*(&work.register_value) = (value)))
+    { \
+        u16 & output = GetHardwareDisplayState(&state)->registers.member; \
+        u16 & staged = work.register_value; \
+        staged = (value); \
+        output = staged; \
+    }
 
 void FrisbeeScoreboardCore::InitializeDisplay()
 {
@@ -151,12 +156,12 @@ void FrisbeeScoreboardCore::InitializeDisplay()
         FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
 
         {
-            u16 * control = &GetHardwareDisplayState(&state)->registers.control.dispcnt;
-            u16 * value = &work.register_value;
-            *value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON |
+            u16 & control = GetHardwareDisplayState(&state)->registers.control.dispcnt;
+            u16 & value = work.register_value;
+            value = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON |
                 DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON;
             blank = 0;
-            *control = *value;
+            control = value;
         }
         WRITE_SCOREBOARD_REGISTER(background_control[3],
             BGCNT_PRIORITY(3) | BGCNT_CHARBASE(0) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
