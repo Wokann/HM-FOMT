@@ -339,43 +339,20 @@ union UiSpriteAttributes {
         output = staged; \
     }
 
-// Keep the queue live across descriptor setup for the following slot lookup.
-static inline UiDmaTransferQueue & SetUiTransfer(UiDmaTransferQueue & queue,
-    DmaTransferDescriptor & transfer, void const * source, void * destination, u32 bytes)
+static inline void QueueUiCopy(UiDmaTransferQueue & queue, void const * source,
+    void * destination, u32 bytes)
 {
+    DmaTransferDescriptor transfer;
     transfer.SetCopy(source, destination, bytes);
-    return queue;
+    u32 const count = queue.count;
+    // Bind the descriptor before the capacity check to keep the original stack slot.
+    DmaTransferDescriptor const & copy = transfer;
+    if (count < ARRAY_COUNT(queue.storage)) {
+        DmaTransferDescriptor * const slot = queue.storage + count;
+        new (slot) DmaTransferDescriptor(copy);
+        ++queue.count;
+    }
 }
-
-// Bind the tile copy before checking capacity to keep the original Thumb stack layout.
-#define APPEND_UI_TILE_DMA(source, destination, bytes) \
-    ({ \
-        DmaTransferDescriptor transfer; \
-        UiDmaTransferQueue & queue = SetUiTransfer(records, transfer, source, destination, bytes); \
-        u32 const count = queue.count; \
-        DmaTransferDescriptor const & copy = transfer; \
-        if (count < ARRAY_COUNT(queue.storage)) { \
-            DmaTransferDescriptor * const slot = queue.storage + count; \
-            new (slot) DmaTransferDescriptor(copy); \
-            ++queue.count; \
-        } \
-    })
-
-// The palette slot has its own register scope and updates the count through records.
-#define APPEND_UI_PALETTE_DMA(source, destination, bytes) \
-    ({ \
-        DmaTransferDescriptor transfer; \
-        UiDmaTransferQueue & queue = SetUiTransfer(records, transfer, source, destination, bytes); \
-        u32 const count = queue.count; \
-        if (count < ARRAY_COUNT(queue.storage)) { \
-            DmaTransferDescriptor * slot; \
-            do { \
-                slot = queue.storage + count; \
-            } while (0); \
-            new (slot) DmaTransferDescriptor(transfer); \
-            ++records.count; \
-        } \
-    })
 
 static inline i32 ReadUiPhase(UiTextStream const & text)
 {
@@ -516,7 +493,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             if (update.flags.group_changed) {
                 void const * pixels = frame.tiles.GetData();
                 u32 tile = background_state.GetTileIndex();
-                APPEND_UI_TILE_DMA(pixels, OBJ_VRAM_TILES[tile], frame.tiles.GetByteCount());
+                QueueUiCopy(records, pixels, OBJ_VRAM_TILES[tile], frame.tiles.GetByteCount());
             }
 
             UiSpriteAttributes cursor;
@@ -653,7 +630,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         if (bytes > UI_PANEL_TILE_BYTES)
                             bytes = UI_PANEL_TILE_BYTES;
                         u32 tile = choice_state.GetTileIndex();
-                        APPEND_UI_TILE_DMA(pixels, OBJ_VRAM_TILES[UI_HEART_FIRST_TILE + tile], bytes);
+                        QueueUiCopy(records, pixels, OBJ_VRAM_TILES[UI_HEART_FIRST_TILE + tile], bytes);
 
                         IndexedResourcePaletteRange const * palettes = &frame.palettes;
                         void const * colors = palettes->data;
@@ -661,7 +638,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         if (bytes > PLTT_SIZE_4BPP)
                             bytes = PLTT_SIZE_4BPP;
                         i32 bank = heart_indicator_palette.GetIndex();
-                        APPEND_UI_PALETTE_DMA(colors, OBJ_PLTT_BANKS[bank], bytes);
+                        QueueUiCopy(records, colors, OBJ_PLTT_BANKS[bank], bytes);
                     }
                     IndexedResourceSpriteParameters placement;
                     placement.x = 52;
@@ -680,7 +657,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     if (bytes > UI_PORTRAIT_TILE_BYTES)
                         bytes = UI_PORTRAIT_TILE_BYTES;
                     u32 tile = choice_state.GetTileIndex();
-                    APPEND_UI_TILE_DMA(pixels, OBJ_VRAM_TILES[tile], bytes);
+                    QueueUiCopy(records, pixels, OBJ_VRAM_TILES[tile], bytes);
 
                     IndexedResourcePaletteRange const * palettes = &frame.palettes;
                     void const * colors = palettes->data;
@@ -688,7 +665,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     if (bytes > PLTT_SIZE_4BPP)
                         bytes = PLTT_SIZE_4BPP;
                     i32 bank = portrait_palette.GetIndex();
-                    APPEND_UI_PALETTE_DMA(colors, OBJ_PLTT_BANKS[bank], bytes);
+                    QueueUiCopy(records, colors, OBJ_PLTT_BANKS[bank], bytes);
                     portrait_flags.changed = false;
                 }
                 IndexedResourceSpriteParameters placement;
@@ -708,24 +685,11 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 WRITE_UI_DISPLAY_HALFWORD(display->registers.window_vertical[1], 0x5068);
 
                 if (nameplate_flags.changed) {
-                    u32 tile = choice_state.GetTileIndex();
-                    u32 index = 0;
-                    UiDmaTransferQueue * transfer_queue = &records;
-                    u32 (*destination)[TILE_SIZE_4BPP / sizeof(u32)] =
-                        &OBJ_VRAM_TILES[UI_NAMEPLATE_FIRST_TILE + tile];
-                    do {
-                        DmaTransferDescriptor copy;
-                        SetUiTransfer(records, copy, nameplate_tiles[index].tiles, destination, UI_PANEL_TILE_BYTES);
-                        if (records.count < ARRAY_COUNT(records.storage)) {
-                            DmaTransferDescriptor * slot;
-                            // Keep the nameplate copy slot in the native Thumb register.
-                            THUMB_REGISTER_SCOPE(5, slot = transfer_queue->storage + records.count;);
-                            new (slot) DmaTransferDescriptor(copy);
-                            ++records.count;
-                        }
-                        destination += UI_PANEL_TILE_COUNT;
-                        ++index;
-                    } while (index < UI_NAMEPLATE_TILE_BUFFER_COUNT);
+                    u32 first_tile = UI_NAMEPLATE_FIRST_TILE + choice_state.GetTileIndex();
+                    for (u32 index = 0; index < UI_NAMEPLATE_TILE_BUFFER_COUNT; ++index) {
+                        QueueUiCopy(records, nameplate_tiles[index].tiles,
+                            OBJ_VRAM_TILES[first_tile + index * UI_PANEL_TILE_COUNT], UI_PANEL_TILE_BYTES);
+                    }
                     nameplate_flags.changed = false;
                 }
 
@@ -780,8 +744,6 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
     return state;
 }
 
-#undef APPEND_UI_PALETTE_DMA
-#undef APPEND_UI_TILE_DMA
 #undef WRITE_UI_DISPLAY_HALFWORD
 
 void UiStatePayload::Open()
