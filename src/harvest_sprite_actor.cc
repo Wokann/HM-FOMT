@@ -446,8 +446,10 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
 
 namespace {
 
-// The availability check passes the three Food bytes in one argument register.
-extern "C" void MakePlotFoodProduct(Product *, u32) asm("__7ProductG4Food");
+static inline u32 GetPlotFoodPrice(RucksackItem const & item)
+{
+    return Product(item.GetFood()).GetPrice();
+}
 
 static inline u32 DistanceSquaredToPlot(u32 col, u32 row, i32 x, i32 y)
 {
@@ -471,7 +473,7 @@ static inline bool CanSellPlotContents(FieldPlot const & cell)
     default:
         return false;
     case RucksackItem::KIND_FOOD:
-        return Product(item.GetFood()).GetPrice() != 0;
+        return GetPlotFoodPrice(item) != 0;
     case RucksackItem::KIND_ARTICLE:
         return Product(item.GetArticle()).GetPrice() != 0;
     }
@@ -645,19 +647,7 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
                     return false;
                 case RucksackItem::KIND_FOOD:
                 {
-                    u8 product_storage[sizeof(Product)];
-                    Product * product = reinterpret_cast<Product *>(product_storage);
-                    Food const food = item.GetFood();
-                    // Reload the Food address after the call instead of reusing the frame-relative value.
-                    asm volatile("" : : : "r7");
-
-                    // The packed Food argument occupies the low three bytes of one register.
-                    u32 id = food.id;
-                    i8 const & stamina = food.stamina_bonus;
-                    u32 id_and_stamina = (static_cast<u8>(stamina) << 8) | id;
-                    i8 const & fatigue = food.fatigue_bonus;
-                    MakePlotFoodProduct(product, (static_cast<u8>(fatigue) << 16) | id_and_stamina);
-                    u32 price = product->GetPrice();
+                    u32 price = GetPlotFoodPrice(item);
                     // Keep each arm's nonzero test in r1 so agbcp does not merge the two returns.
                     register u32 const mask asm("r1") = -price | price;
                     return mask >> 31;
