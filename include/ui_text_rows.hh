@@ -205,26 +205,14 @@ struct UiDmaTransferCommand : HardwareLinkBase
     virtual bool Run();
 };
 
-// Upload changed glyph buffers from the three physical rows, then retire
-// this queued command. The output storage and its resource handles are borrowed.
-static inline UiTextRowEntry & GetUiTextEntry(UiTextRowOutput & object,
-    int row, int column)
-{
-    return object.rows[row]->Entry(column);
-}
-
+// Upload changed glyph buffers from the three physical rows and clear the pending flags.
 static inline void UploadUiTextOutput(UiTextRowOutput * object)
 {
-    for (int row = 0; row <= 2; ++row)
-    {
-        int column = 0;
-        for (; column <= 6; ++column)
-        {
-            UiTextRowEntry & entry = GetUiTextEntry(*object, row, column);
-            if (entry.changed)
-            {
-                if (entry.state.HasHandle())
-                {
+    for (int row = 0; row < 3; ++row) {
+        for (int column = 0; column < 7; ++column) {
+            UiTextRowEntry & entry = object->rows[row]->Entry(column);
+            if (entry.changed) {
+                if (entry.state.HasHandle()) {
                     u32 const * pixels = entry.pixels->tiles;
                     u32 const index = entry.state.GetTileIndex();
                     CpuFastSet(pixels, OBJ_VRAM_TILES[index], 64);

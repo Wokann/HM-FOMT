@@ -118,12 +118,9 @@ finished:
 
 int AdvanceUiTextStreamClock(UiTextStream * stream)
 {
-    UiTextStreamClockValue previous(stream->progress);
-    UiTextStreamClockValue next(previous.raw + stream->speed);
-    int fraction = next.raw & 0xFF;
-    int stored = 0;
-    if (fraction != 0)
-        stored = next.raw;
-    stream->progress = stored;
-    return next.Whole() - previous.Whole();
+    // Count whole Q8 ticks before narrowing the saved progress to 16 bits.
+    int const previous = stream->progress;
+    int const next = previous + stream->speed;
+    stream->progress = (next & 0xFF) ? next : 0;
+    return next / 0x100 - previous / 0x100;
 }

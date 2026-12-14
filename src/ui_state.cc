@@ -90,21 +90,18 @@ inline UiTextRowOutput::UiTextRowOutput(ObjPaletteCollectionEntry * palette,
     ObjTileCollection const & state)
     : palette(palette), cursor_column(0), cursor_row(0), top_row(0), pause_for_upload(0), upload_pending(0), page_has_text(0)
 {
-    for (int row = 0; row <= 2; ++row)
-    {
+    for (int row = 0; row < 3; ++row) {
         rows[row] = new UiTextRow;
-        for (int column = 0; column <= 6; ++column)
-        {
-            UiTextRowEntry * entry = &GetUiTextEntry(*this, row, column);
-            entry->state = state.Get(3);
-            bool available = entry->state.HasHandle();
-            if (available)
-            {
-                entry->pixels->Clear();
+        for (int column = 0; column < 7; ++column) {
+            UiTextRowEntry & entry = rows[row]->Entry(column);
+            entry.state = state.Get(3);
+            bool available = entry.state.HasHandle();
+            if (available) {
+                entry.pixels->Clear();
                 // Keep the successful allocation flag live across the buffer clear.
                 available = true;
             }
-            entry->changed = available;
+            entry.changed = available;
         }
     }
     upload_pending = 1;

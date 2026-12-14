@@ -8,15 +8,6 @@ struct UiTextInput;
 struct UiTextOutput;
 struct ScriptTextVariableStore;
 
-// A calculation value is wider than the stored Q8 clock: count a carry
-// before narrowing the saved progress back to sixteen bits.
-struct UiTextStreamClockValue
-{
-    int raw;
-    explicit UiTextStreamClockValue(int input) : raw(input) {}
-    int Whole() const { return raw / 0x100; }
-};
-
 // Native text reader: 0 is idle, 1 reads text and 2 waits for input.
 // The parser temporarily switches from cursor to replacement_cursor while
 // consuming a substituted value stored in the inline 32-byte buffer.
@@ -32,7 +23,6 @@ struct UiTextStream
 
     UiTextStream();
 };
-
 
 EXTERN_C
 void SetUiTextStreamText(UiTextStream *, char const *, ScriptTextVariableStore *);

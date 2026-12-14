@@ -81,10 +81,10 @@ void UiTextRowOutput::LineFeed()
             top_row = 0;
         int row = GetUiTextPhysicalRow(this, 2);
         UiTextRow * row_buffer = rows[row].Get();
-        for (int column = 0; column <= 6; ++column) {
-            UiTextRowEntry * entry = &row_buffer->Entry(column);
-            entry->pixels->Clear();
-            entry->changed = entry->state.HasHandle();
+        for (int column = 0; column < 7; ++column) {
+            UiTextRowEntry & entry = row_buffer->Entry(column);
+            entry.pixels->Clear();
+            entry.changed = entry.state.HasHandle();
         }
         pause_for_upload = 1;
         upload_pending = 1;
@@ -93,11 +93,11 @@ void UiTextRowOutput::LineFeed()
 
 void UiTextRowOutput::NextPage()
 {
-    for (int row = 0; row <= 2; ++row) {
-        for (int column = 0; column <= 6; ++column) {
-            UiTextRowEntry * entry = &GetUiTextEntry(*this, row, column);
-            entry->pixels->Clear();
-            entry->changed = entry->state.HasHandle();
+    for (int row = 0; row < 3; ++row) {
+        for (int column = 0; column < 7; ++column) {
+            UiTextRowEntry & entry = rows[row]->Entry(column);
+            entry.pixels->Clear();
+            entry.changed = entry.state.HasHandle();
         }
     }
     cursor_row = 0;
