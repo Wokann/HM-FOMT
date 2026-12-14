@@ -31,6 +31,10 @@ struct MapData
     u8 const * GetTerrainIndices() const { return static_cast<u8 const *>(terrain_grid); }
 };
 
+// The chicken festival also decompresses these Rose Square layers directly.
+extern u8 const gMapRoseSquareTilesLz[];
+extern u8 const gMapRoseSquareDayPaletteLz[];
+extern u8 const gMapRoseSquareTilemapLayer0Lz[];
 
 extern MapData const gMapData[MAP_DATA_COUNT];
 

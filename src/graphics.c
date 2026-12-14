@@ -2565,15 +2565,9 @@ const struct gSouthTownRiversidePlatformWinterAnimationFramesRecord gSouthTownRi
 
 const u8 gMapRoseSquareTilesLz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_tiles.4bpp.lz");
 
-extern const u8 gFarmOutdoorTilesLz[sizeof(gMapRoseSquareTilesLz)] ALIAS(gMapRoseSquareTilesLz);
-
 const u8 gMapRoseSquareDayPaletteLz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_day_palette.gbapal.lz");
 
-extern const u8 gFarmOutdoorPaletteLz[sizeof(gMapRoseSquareDayPaletteLz)] ALIAS(gMapRoseSquareDayPaletteLz);
-
 const u8 gMapRoseSquareTilemapLayer0Lz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_layer_0.map.lz");
-
-extern const u8 gFarmOutdoorBaseTilemapLz[sizeof(gMapRoseSquareTilemapLayer0Lz)] ALIAS(gMapRoseSquareTilemapLayer0Lz);
 
 const u8 gMapRoseSquareTilemapLayer1Lz[] = INCBIN_U8("graphics/maps/rose_square/rose_square_layer_1.map.lz");
 

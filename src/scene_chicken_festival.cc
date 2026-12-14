@@ -8,6 +8,7 @@
 #include "random.hh"
 #include "thumb_register_scope.h"
 #include "compression.hh"
+#include "map_data.hh"
 #include "hardware_dma.hh"
 #include "hardware_dma_queue.hh"
 #include "gbaio.h"
@@ -31,12 +32,9 @@ ChickenFestivalEntrant::ChickenFestivalEntrant()
 
 extern "C" {
 void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core);
-extern u8 const gFarmOutdoorTilesLz[];
 extern u8 const gUiLayeredSceneAuxMap0[];
 extern u8 const gUiLayeredSceneAuxMap1[];
 extern u8 const gUiLayeredSceneAuxTiles[];
-extern u8 const gFarmOutdoorBaseTilemapLz[];
-extern u8 const gFarmOutdoorPaletteLz[];
 extern u16 const gChickenFestivalArenaPaletteBank7[];
 }
 
@@ -522,7 +520,7 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
 {
     u16 tilemap[4096];
     EnableHardwareForcedBlank(core);
-    Unpack(gFarmOutdoorBaseTilemapLz, tilemap);
+    Unpack(gMapRoseSquareTilemapLayer0Lz, tilemap);
     enum {
         MAP_ROW_TILES = 60,
         CROP_COLUMN = 13,
@@ -535,8 +533,8 @@ void LoadChickenFestivalGraphics(ChickenFestivalMinigameCore * core)
         u16 const * source = tilemap + (CROP_ROW + row) * MAP_ROW_TILES + CROP_COLUMN;
         CopyHardwareDma3(source, screen + row * SCREEN_ROW_TILES, SCREEN_ROW_TILES * sizeof(u16));
     }
-    Unpack(gFarmOutdoorTilesLz, BG_CHAR_BLOCKS[0]);
-    Unpack(gFarmOutdoorPaletteLz, BG_PLTT_BANKS[0]);
+    Unpack(gMapRoseSquareTilesLz, BG_CHAR_BLOCKS[0]);
+    Unpack(gMapRoseSquareDayPaletteLz, BG_PLTT_BANKS[0]);
     Unpack(gUiLayeredSceneAuxMap0, BG_SCREEN_BLOCKS[29]);
     Unpack(gUiLayeredSceneAuxMap1, BG_SCREEN_BLOCKS[31]);
     Unpack(gUiLayeredSceneAuxTiles, BG_CHAR_BLOCKS[1]);
