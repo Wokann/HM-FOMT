@@ -9,6 +9,8 @@
 #include "thumb_register_scope.h"
 #include "prelude.h"
 #include "ui_state.hh"
+#include "ui_portrait.hh"
+#include "ui_text_stream.hh"
 #include "ui_graphics_sizes.hh"
 #include "ui_text_window.hh"
 #include "font.hh"
@@ -20,6 +22,148 @@
 #include <algorithm>
 #include <new>
 
+// Eight returned parameter bytes; their individual roles are still unknown.
+struct UiStateByteParameters {
+    u8 * Begin() { return bytes; }
+    u8 * End() { return bytes + ARRAY_COUNT(bytes); }
+    u8 & operator[](u32 index) { return bytes[index]; }
+    u8 bytes[8];
+};
+
+// One returned byte; its role is still unknown.
+struct UiStateByteValue {
+    explicit UiStateByteValue(u8 input) : value(input) {}
+    u8 value;
+};
+
+enum
+{
+    UI_TEXT_LAYOUT_VARIANT_COUNT = 8,
+    UI_TEXT_LAYOUT_SLOT_COUNT = 6,
+    UI_NAMEPLATE_TILE_BUFFER_COUNT = 3,
+    UI_NAMEPLATE_CHUNK_BYTE_COUNT = 4,
+    UI_NAMEPLATE_TEXT_MAX_BYTES = UI_NAMEPLATE_TILE_BUFFER_COUNT * UI_NAMEPLATE_CHUNK_BYTE_COUNT,
+};
+
+// The layout table stores one packed byte per choice. Coordinates address
+// three text rows and 28 glyph columns; bit seven has no verified meaning.
+struct UiTextLayoutPosition
+{
+    u8 row : 2;
+    u8 column : 5;
+    u8 unknown : 1;
+} PACKED;
+
+// Navigation receives a halfword key mask by value. The native C++ ABI
+// rounds this value object to one word, rather than a scalar u16 argument.
+struct UiChoiceKeyState
+{
+    enum
+    {
+        RIGHT = 0x10,
+        LEFT = 0x20,
+        UP = 0x40,
+        DOWN = 0x80,
+    };
+    u16 value;
+};
+
+// The empty-string fallback precedes the packed choice positions in ROM.
+// The 4-byte type alignment supplies the three trailing ROM padding bytes.
+struct UiTextLayoutPositionTable
+{
+    char empty_string;
+    UiTextLayoutPosition positions[UI_TEXT_LAYOUT_VARIANT_COUNT][UI_TEXT_LAYOUT_SLOT_COUNT];
+} ALIGN(4);
+
+extern UiTextLayoutPositionTable const gUiTextLayoutPositionTable;
+
+struct UiResourceChangeFlags
+{
+    bool active : 1;
+    bool changed : 1;
+    u8 unknown : 6;
+    UiResourceChangeFlags() : active(0), changed(0) {}
+};
+
+struct UiWindowSoundFlags
+{
+    unsigned enabled : 6;
+    unsigned unknown : 2;
+    UiWindowSoundFlags() : enabled(0x3F) {}
+};
+
+struct UiStatePayload
+{
+    UiStatePayload(u32 background, u32 screen, u32 palette_bank, u32 mode,
+        ObjTileCollection const & shared, ObjPaletteCollection const & resources);
+    ~UiStatePayload();
+    void Open();
+    void OpenImmediately();
+    void SetText(char const *, u16 speed, ScriptTextVariableStore *);
+    void SetChoices(char const * first, char const * second, char const * third,
+        char const * fourth, char const * fifth, char const * sixth,
+        ScriptTextVariableStore *);
+    void SetPromptChoices(char const * prompt, char const * first, char const * second,
+        char const * third, char const * fourth,
+        ScriptTextVariableStore *);
+    i32 Update(HardwareInputState *, HardwareSpriteBufferState *, HardwareDisplayState *,
+        HardwareLinkedList *, HardwareInterruptList *, HardwareMusicPlayerSlot *);
+    void ShowPortrait(u32 index);
+    void ShowHeartIndicator(u32 level);
+    void HideHeartIndicator();
+
+    unsigned background : 2;
+    unsigned screen_block : 5;
+    unsigned character_block : 2;
+    unsigned first_tile : 10;
+    unsigned background_palette : 4;
+    unsigned unknown_00_23 : 9;
+    u32 mode;
+    i32 state;
+    u8 window_animation_frame;
+    u8 allow_resume;
+    ObjPaletteCollectionEntry palette;
+    ObjTileCollectionEntry background_state;
+    HardwareLinkedList commands;
+    UiDmaTransferQueue records;
+    UiDmaTransferCommand records_command;
+    UiTextRowOutput output;
+    UiTextStream text;
+    UiTextOutputUploadCommand output_command;
+    UiTextTileCopyCommand tile_copy;
+    UiTextWindowSetupCommand window;
+    u32 choice_index;
+    u32 choice_layout;
+    IndexedResourceArchive hand_cursor;
+    IndexedResourceArchive choice_cursor;
+    IndexedResourceHandle choice_handle;
+    ObjTileCollectionEntry choice_state;
+    UiResourceChangeFlags portrait_flags;
+    u32 portrait_id;
+    UiPortraitGroupOwner portrait;
+    ObjPaletteCollectionEntry portrait_palette;
+    UiResourceChangeFlags nameplate_flags;
+    UiTextTileBuffer<4> nameplate_tiles[UI_NAMEPLATE_TILE_BUFFER_COUNT];
+    u8 heart_indicator_visible;
+    IndexedResourceArchive heart_indicator_archive;
+    IndexedResourceHandle heart_indicator_handle;
+    ObjPaletteCollectionEntry heart_indicator_palette;
+    UiWindowSoundFlags sound_flags;
+};
+
+EXTERN_C
+extern u8 const gUiHeartIndicatorArchive[];
+extern u8 const gDialogueChoiceCursorArchive[];
+EXTERN_C_END
+
+EC UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection);
+EC void RenderUiChoiceLabel(UiStatePayload *, UiTextLayoutPosition const &,
+    char const *, ScriptTextVariableStore *);
+EC i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys);
+EC void HideUiPortrait(UiStatePayload * payload);
+EC void HideUiNameplate(UiStatePayload * payload);
+
 inline UiDmaTransferCommand::UiDmaTransferCommand(UiDmaTransferQueue & value) : queue(&value)
 {
 }
@@ -27,22 +171,6 @@ inline UiDmaTransferCommand::UiDmaTransferCommand(UiDmaTransferQueue & value) : 
 inline UiTextOutputUploadCommand::UiTextOutputUploadCommand(UiTextRowOutput * const & value) : output(value)
 {
 }
-
-
-static inline void SetUiChoiceOutputPosition(UiTextRowOutput * object, u32 column, u32 row)
-{
-    u32 second_index = row;
-    if (second_index > 2)
-        second_index %= 3;
-    object->cursor_row = second_index;
-
-    u32 first_index = column;
-    if (first_index > 27)
-        first_index %= 28;
-    object->cursor_column = first_index;
-    object->pause_for_upload = 0;
-}
-
 
 static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
     HardwareSpriteOamSlot attributes, i32 const & x, u32 const & y, u32 palette)
@@ -112,7 +240,8 @@ EC inline void UploadUiTextRows(UiTextRowOutput * object)
     UploadUiTextOutput(object);
 }
 
-inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState * sprites)
+// Emit the three visible rows, retaining OAM affine coefficients.
+EC inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState * sprites)
 {
     i32 palette = GetObjPaletteBank(object->palette, object->palette->handle);
     if (palette >= 0) {
@@ -136,10 +265,18 @@ inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferState *
     }
 }
 
-EC inline void SetUiTextOutputCursor(UiTextRowOutput * object, u32 const arg_1,
-    u32 const arg_2)
+EC inline void SetUiTextOutputCursor(UiTextRowOutput * object, u32 x, u32 y)
 {
-    SetUiChoiceOutputPosition(object, arg_1, arg_2);
+    u32 row = y;
+    if (row > 2)
+        row %= 3;
+    object->cursor_row = row;
+
+    u32 column = x;
+    if (column > 27)
+        column %= 28;
+    object->cursor_column = column;
+    object->pause_for_upload = 0;
 }
 
 EC inline u8 IsUiTextOutputUploadPending(UiTextRowOutput const * object)
@@ -162,8 +299,6 @@ inline UiTextWindowSetupCommand::UiTextWindowSetupCommand(u32 screen, u32 tile, 
       background_palette(background), cursor_palette(cursor)
 {
 }
-
-
 
 UiStatePayload::UiStatePayload(u32 background, u32 screen, u32 palette_bank,
     u32 mode, ObjTileCollection const & shared, ObjPaletteCollection const & resources)
@@ -878,7 +1013,7 @@ UiTextLayoutPosition GetUiChoiceLayoutPosition(u32 layout, u32 selection)
 void RenderUiChoiceLabel(UiStatePayload * payload, UiTextLayoutPosition const & position,
     char const * text, ScriptTextVariableStore * variables)
 {
-    SetUiChoiceOutputPosition(&payload->output, position.column, position.row);
+    SetUiTextOutputCursor(&payload->output, position.column, position.row);
     SetUiTextStreamText(&payload->text, text, variables);
     u32 phase;
     do {
@@ -1049,7 +1184,10 @@ extern "C" void HideUiPortrait(UiStatePayload * payload)
     payload->portrait_flags.active = 0;
 }
 
-void SetUiNameplateText(UiStatePayload * payload, char const * text)
+// The encoded input must contain 1..12 bytes. Invalid text only disables the
+// nameplate; valid input clears three owned buffers and draws up to four bytes
+// into each. The portrait and the text-window state are independent.
+extern "C" void SetUiNameplateText(UiStatePayload * payload, char const * text)
 {
     u32 remaining = text != nullptr ? strlen(text) : 0;
     if (remaining - 1 > UI_NAMEPLATE_TEXT_MAX_BYTES - 1) {
@@ -1110,11 +1248,10 @@ extern "C" UiStateByteValue func_08050CB0()
     return UiStateByteValue(3);
 }
 
-
-UiStateOwner::UiStateOwner(u32 arg_1, u32 arg_2, u32 arg_3, u32 arg_4,
+UiStateOwner::UiStateOwner(u32 background, u32 screen, u32 palette_bank, u32 mode,
     ObjTileCollection const & shared, ObjPaletteCollection const & resources)
 {
-    value = new UiStatePayload(arg_1, arg_2, arg_3, arg_4, shared, resources);
+    value = new UiStatePayload(background, screen, palette_bank, mode, shared, resources);
 }
 
 UiStateOwner::~UiStateOwner()
