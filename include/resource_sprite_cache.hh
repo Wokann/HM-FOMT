@@ -132,18 +132,6 @@ struct ResourceSpriteRendererStorage {
 };
 
 EXTERN_C
-
-// These shared tree operations are emitted in the cache runtime's continuous
-// native range. Other map containers use the same node prefix and entry points.
-void RotateRedBlackTreeLeft(RedBlackTreeNode * node, RedBlackTreeNode *& root);
-void RotateRedBlackTreeRight(RedBlackTreeNode * node, RedBlackTreeNode *& root);
-void RebalanceRedBlackTreeAfterInsert(RedBlackTreeNode * node, RedBlackTreeNode *& root);
-RedBlackTreeNode * PreviousRedBlackTreeNode(RedBlackTreeNode * node);
-RedBlackTreeNode * NextRedBlackTreeNode(RedBlackTreeNode * node);
-// Returns the detached node; callers release its allocation separately.
-RedBlackTreeNode * EraseRedBlackTreeNode(RedBlackTreeNode * node, RedBlackTreeNode *& root,
-    RedBlackTreeNode *& first, RedBlackTreeNode *& last);
-
 // Iterator copy construction uses the native hidden return storage in r0.
 ResourceSpriteCacheIterator InsertResourceSpriteTileNode(
     ResourceSpriteTileCache * cache,

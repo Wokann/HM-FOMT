@@ -1,7 +1,8 @@
 #pragma implementation "saved_map_tree.hh"
 #include "saved_map_tree.hh"
-#include "world_map.hh"
-#include "resource_sprite_cache.hh"
+#include "world_saved_map.hh"
+#include "allocation_failure.hh"
+#include <stdlib.h>
 
 static inline bool SavedMapTreeKeyLess(i32 const & first, i32 const & second)
 {
@@ -70,8 +71,11 @@ extern "C" SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * 
     return SavedMapTreeInsertResult(previous, false);
 }
 
+// Forward the deletion flags to the base without reinstalling the derived vtable.
+extern "C" void DestroyWorldMapBase(GameSceneWorldMap * map, int flags)
+    asm("_._17GameSceneWorldMap");
 
-void DestroySavedWorldMap(GameSceneSavedMap * map, int flags)
+extern "C" void DestroySavedWorldMap(GameSceneSavedMap * map, int flags)
 {
     SavedMapTreeState * state = &map->saved_tree.state;
     if (state->node_count != 0) {

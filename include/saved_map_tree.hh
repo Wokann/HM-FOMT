@@ -3,8 +3,6 @@
 
 #include "prelude.h"
 #include "red_black_tree.hh"
-#include <stdlib.h>
-#include "allocation_failure.hh"
 
 #define SAVED_MAP_NO_TILE_INDEX    0xFFFF
 #define SAVED_MAP_NO_PALETTE_INDEX 0xFF
@@ -92,15 +90,7 @@ struct SavedMapTreeInsertResult {
     bool inserted;
 };
 
-
-struct GameSceneSavedMap;
-
 EXTERN_C
-// Release the saved-map tree before forwarding the original destructor flags.
-void DestroySavedWorldMap(GameSceneSavedMap * map, int flags);
-SavedMapTreeIterator InsertSavedMapTreeNode(SavedMapTreeState * state,
-    RedBlackTreeNode * position, RedBlackTreeNode * parent,
-    SavedMapTreeStoredEntry const & entry, RedBlackTreeNode * right_hint);
 // Signed keys are unique; an existing key returns its original node.
 SavedMapTreeInsertResult InsertSavedMapTreeEntry(SavedMapTreeState * state,
     SavedMapTreeStoredEntry const & entry);

@@ -3,6 +3,7 @@
 #include "prelude.h"
 #include "thumb_register_scope.h"
 #include "game_world.hh"
+#include "world_saved_map.hh"
 #include "time_of_day.hh"
 #include "calendar.hh"
 #include "new_game_menu.hh"

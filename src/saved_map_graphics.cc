@@ -63,7 +63,6 @@ void CopyFarmMapTileAttributes(GameSceneWorldMap * map, u32 destination)
     CopyHardwareDma3(map->tile_attributes, (void *)destination, 0xB000);
 }
 
-#include "world_map.hh"
 u8 GetWorldMapEnvironment(GameSceneWorldMap * map)
 {
     return GetMapData(map->map_data_id)->environment;

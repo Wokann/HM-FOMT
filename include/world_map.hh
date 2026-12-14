@@ -2,17 +2,12 @@
 #define WORLD_MAP_HH
 
 #include "prelude.h"
-#include "saved_map_tree.hh"
-#include <stdlib.h>
 #include "utility/vec2.hh"
 #include "hardware_linked_list.hh"
 #include "field_render_farm_house_data.hh"
 
-struct GameStateSaveImage;
 union FieldRenderTileAttributes;
 struct FieldRenderRectDescriptor;
-struct FieldPlot;
-struct FieldPlotRenderData;
 struct Location;
 struct HardwareDmaQueue;
 struct HardwareDisplayState;
@@ -109,32 +104,16 @@ struct GameSceneWorldMap {
     virtual void LoadTimeOfDayPalette(i32 period, u32 buffer_index);
 
     void SetLocation(Location const & location, i32 period, u32 first_weight, u32 second_weight);
-    // The RGB5 bank mixer still retains its native assembly body.
     void BlendTimeOfDayPalettes(u32 first_weight, u32 second_weight);
 
     GameSceneWorldMap();
 };
 
-
-struct GameSceneSavedMap;
-#include "world_saved_map.hh"
-
-
-// These are palette buffers, distinct from the three map tile grids.
-
-
-
-
 EXTERN_C
-
-// Direct declaration of the existing C++ base destructor ABI, not a wrapper.
-void DestroyWorldMapBase(GameSceneWorldMap * map, int flags)
-    asm("_._17GameSceneWorldMap");
 void ApplyMapTilePatch(GameSceneWorldMap * map,
     FieldRenderRectDescriptor const & patch, u32 x, u32 y);
 void StartWorldMapShipmentBoxAnimation(GameSceneWorldMap * map);
 void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index);
-// This barn dispatcher retains its native implementation and unchecked index.
 void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 index);
 void PrepareWorldMapClockMenu(GameSceneWorldMap * map);
 void RestoreWorldMapAfterClockMenu(GameSceneWorldMap * map);
@@ -152,7 +131,6 @@ i32 GetWorldMapViewY(GameSceneWorldMap const * map);
 i32 GetWorldMapViewX(GameSceneWorldMap const * map);
 void QueueMapTilePatch(GameSceneWorldMap * map,
     FarmHouseTilePatchDescriptor const & patch, u32 frame, HardwareDmaQueue & queue);
-// Native overrides keep real symbol entries while their bodies remain assembly.
 bool CanLeaveBeachFootprints(GameSceneWorldMap * map, Location const & location);
 void SetWorldMapTimeOfDayPalette(GameSceneWorldMap & map, i32 period);
 void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,

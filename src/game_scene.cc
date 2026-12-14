@@ -9,6 +9,7 @@
 #include "placeholder.hh"
 #include <memory>
 #include <new>
+#include <stdlib.h>
 #include <string.h>
 #include "hardware_blend.hh"
 #include "hardware_manager.hh"

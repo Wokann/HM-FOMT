@@ -17,12 +17,25 @@
 #include "hardware_context.hh"
 #include "hardware_dma_queue.hh"
 #include "resource_archive_lifetimes.hh"
-#include "resource_sprite_cache.hh"
 #include "saved_map_graphics.hh"
 #include "time_of_day_types.hh"
 #include "gbasvc.h"
 #include "gbaio.h"
 #include <string.h>
+
+extern u8 const gFarmMailboxStylePaletteBanks[3];
+extern u8 const gFarmDoghouseStylePaletteBanks[3];
+extern u8 const gFarmWinterMailboxStylePaletteBanks[3];
+
+EXTERN_C
+void ResetSavedMapTree(SavedMapTree * tree, u32 first_tile_index, u32 first_palette_index);
+// The fall apple uses the farm's reserved graphics. Other kinds share
+// one cached slot per kind, allocated on first use.
+SavedMapGraphicsSlot GetOrAllocateSavedMapGraphicsSlot(SavedMapTree * tree, FieldItemKind kind);
+SavedMapTreeNode * GetFirstSavedMapTreeNode(SavedMapTree * tree);
+SavedMapTreeNode * GetSavedMapTreeEnd(SavedMapTree * tree);
+bool ShouldDisplaySupermarketBlueFeather(GameSceneSavedMap const * map);
+EXTERN_C_END
 
 GameSceneSavedMap::GameSceneSavedMap(GameStateSaveImage * image)
     : GameSceneWorldMap(), save(image), stocking_tile_refresh_pending(false), saved_tree(),

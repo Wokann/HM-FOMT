@@ -1,4 +1,5 @@
 #include "saved_map_tree.hh"
+#include <stdlib.h>
 
 void EraseSavedMapTreeNodes(SavedMapTreeState * state, SavedMapTreeNode * node)
 {
