@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesFlak = {
+    "Vorstellung Flak",
+    "Einer der Erntewichtel.",
+    "<351>",
+    "",
+    "Er sendet seinen Freunden ",
+    "in Mineralstadt ",
+    "Informationen über das ",
+    "VergissmeinnichtTal.",
+    "<352>",
+    "",
+    "Er trägt gerne rot.",
+    "Er ist der Anführer ",
+    "der Erntewichtel.",
+    nullptr,
+};

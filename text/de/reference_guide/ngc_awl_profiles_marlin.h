@@ -1,0 +1,18 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesMarlin = {
+    "Vorstellung Marlin",
+    "Vestas Bruder, Marlin, ",
+    "hilft ihr auf der Farm.",
+    "<271>",
+    "",
+    "Er ist nicht sehr gesellig,",
+    "aber kein schlechter Kerl.",
+    "Er ist eigentlich auch ",
+    "keine große Hilfe auf",
+    "der Farm.",
+    "<272>",
+    "",
+    "Der einzige Mensch, an dem",
+    "ihm etwas zu liegen scheint,",
+    "ist Celia.",
+    nullptr,
+};

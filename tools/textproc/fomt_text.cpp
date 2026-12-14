@@ -636,11 +636,8 @@ void EmitCppString(std::ostringstream &output, const std::string &declarator, co
     }
 }
 
-std::string GuideLineLabel(const std::string &page, std::size_t index,
-    const std::string &text, bool has_fixed_title);
-
 void EmitGuideCppString(std::ostringstream &output, const std::string &label,
-    const Bytes &bytes, std::size_t alignment = 0)
+    const Bytes &bytes)
 {
     // agbcp treats a const char array as its initializer literal when that
     // array decays inside a later pointer table.  A first-member wrapper
@@ -648,8 +645,6 @@ void EmitGuideCppString(std::ostringstream &output, const std::string &label,
     // to the named object rather than an anonymous initializer copy.
     output << "extern ReferenceGuideTextStorage<" << (bytes.size() + 1) << "> const "
            << label;
-    if (alignment != 0)
-        output << " ALIGN(" << alignment << ')';
     output << " =\n{\n";
     if (bytes.empty()) {
         output << "    \"\"\n};\n\n";
@@ -665,25 +660,6 @@ void EmitGuideCppString(std::ostringstream &output, const std::string &label,
     }
 }
 
-std::string GuidePaddingLabel(const std::string &page, std::size_t index,
-    const std::string &text, bool has_fixed_title)
-{
-    const std::string line_label = GuideLineLabel(page, index, text, has_fixed_title);
-    constexpr char kTextPrefix[] = "gText_ReferenceGuide_";
-    return "gReferenceGuidePadding_" + line_label.substr(sizeof(kTextPrefix) - 1) + "_Before";
-}
-
-void EmitGuidePadding(std::ostringstream &output, const std::string &label,
-    std::size_t size)
-{
-    // A PAD directive represents verified, unreferenced original ROM fill;
-    // it is deliberately not exposed as semantic game data.
-    output << "// Verified unreferenced raw ROM fill.\n"
-           << "extern u8 const " << label << "[] = {";
-    for (std::size_t index = 0; index < size; ++index)
-        output << (index == 0 ? " " : ", ") << '0';
-    output << " };\n\n";
-}
 
 void EmitStaffCreditsCppString(std::ostringstream &output, const std::string &label,
     std::size_t storage_size, const Bytes &bytes)
@@ -1454,17 +1430,180 @@ bool TryCompileStaffCreditsMarker(const std::string &source, const Charmap &char
     return true;
 }
 
+Bytes PadGuideTextStorage(const Bytes &text)
+{
+    // A source string has one implicit terminator.  Keep its physical object
+    // four-byte aligned without exposing a capacity in the maintained source.
+    constexpr std::size_t kAlignment = 4;
+    Bytes storage = text;
+    const std::size_t size_with_terminator = storage.size() + 1;
+    const std::size_t padding = (kAlignment - (size_with_terminator % kAlignment)) % kAlignment;
+    storage.insert(storage.end(), padding, 0);
+    return storage;
+}
+
+std::string RepeatGuideText(const std::string &unit, std::size_t count)
+{
+    std::string result;
+    result.reserve(unit.size() * count);
+    for (std::size_t index = 0; index < count; ++index)
+        result += unit;
+    return result;
+}
+
+std::string GuideLineLabel(const std::string &page, std::size_t index,
+    const std::string &text)
+{
+    const std::string stem = page.front() == 'g' ? page.substr(1) : page;
+    if (index == 0)
+        return "gText_" + stem + "_Title";
+
+    if (text.empty())
+        return "gText_ReferenceGuide_EmptyLine";
+
+    // These are layout primitives rather than content belonging to a book.
+    // Keep their names global so every page directly points at one semantic
+    // object when the original ROM shares the same address.
+    const std::string ideographic_space = "\xE3\x80\x80";
+    const std::string fullwidth_hyphen = "\xEF\xBC\x8D";
+    if (text == ideographic_space)
+        return "gText_ReferenceGuide_IndentedEmptyLine";
+    if (text == RepeatGuideText(ideographic_space, 14))
+        return "gText_ReferenceGuide_PaddedEmptyLine";
+    if (text == RepeatGuideText(fullwidth_hyphen, 14))
+        return "gText_ReferenceGuide_SectionDivider";
+    if (text == RepeatGuideText(".", 28))
+        return "gText_ReferenceGuide_RecipeSectionDivider";
+
+    std::string number = std::to_string(index);
+    if (index < 10)
+        number.insert(number.begin(), '0');
+    return "gText_" + stem + "_Line" + number;
+}
+
+// CPP has already selected the regional headers and configuration. The
+// directory is ordinary C++ and stays in source order. Defer the article
+// block so its storage follows the directory, in the order of the includes.
+struct GuideStorage {
+    std::map<Bytes, std::string> labels;
+    std::string declarations;
+    std::size_t begin = std::string::npos;
+    std::size_t end = 0;
+
+    bool CompileArticle(const std::string &source, const Charmap &charmap,
+        std::size_t &at, std::ostringstream &output)
+    {
+        constexpr std::string_view type = "ReferenceGuide";
+        if (!StartsCppIdentifier(source, at, type))
+            return false;
+
+        std::size_t pos = SkipCppSourceTrivia(source, at + type.size());
+        if (pos == source.size() || !IsMacroNameStart(source[pos]))
+            return false;
+        const std::size_t start = pos;
+        while (pos < source.size() && IsCppIdentifierCharacter(source[pos]))
+            ++pos;
+        const std::string name = source.substr(start, pos - start);
+        const auto Take = [&](char token) {
+            pos = SkipCppSourceTrivia(source, pos);
+            if (pos == source.size() || source[pos] != token)
+                return false;
+            ++pos;
+            return true;
+        };
+        if (!Take('=') || !Take('{'))
+            return false;
+
+        if (begin == std::string::npos) {
+            begin = output.tellp();
+            declarations = "template <unsigned int Size>\n"
+                           "struct ReferenceGuideTextStorage { char bytes[Size]; };\n";
+        }
+        declarations += "extern ReferenceGuide " + name + ";\n";
+
+        std::vector<std::string> rows;
+        std::size_t index = 0;
+        while (!Take('}')) {
+            if (StartsCppIdentifier(source, pos, "nullptr")) {
+                pos += std::string_view("nullptr").size();
+                rows.emplace_back("0");
+            } else if (Take('0')) {
+                rows.emplace_back("0");
+            } else {
+                std::string text;
+                if (pos == source.size() || source[pos] != '"')
+                    throw std::runtime_error(name + ": expected a string or null pointer at row "
+                        + std::to_string(rows.size()));
+                do {
+                    const std::size_t line = SourceLineNumber(source, pos);
+                    const std::size_t next = FindCppQuotedLiteralEnd(source, pos, line);
+                    text += ParseStringLiteral(source.substr(pos, next - pos), line);
+                    pos = SkipCppSourceTrivia(source, next);
+                } while (pos < source.size() && source[pos] == '"');
+
+                Bytes bytes;
+                try {
+                    bytes = charmap.EncodeText(text);
+                } catch (const std::runtime_error &error) {
+                    throw std::runtime_error(name + ", row " + std::to_string(rows.size())
+                        + ": " + error.what());
+                }
+                const auto entry = labels.emplace(bytes, GuideLineLabel(name, index++, text));
+                const std::string &label = entry.first->second;
+                if (entry.second)
+                    EmitGuideCppString(output, label, PadGuideTextStorage(bytes));
+                rows.push_back(label + ".bytes");
+            }
+            if (!Take(',')) {
+                if (Take('}'))
+                    break;
+                throw std::runtime_error(name + ": expected ',' or '}' after row "
+                    + std::to_string(rows.size() - 1));
+            }
+        }
+        if (!Take(';') || rows.empty() || rows.front() == "0" || rows.back() != "0")
+            throw std::runtime_error(name + ": expected a title and a final null pointer");
+
+        output << "extern ReferenceGuide " << name << " = {\n";
+        for (const auto &row : rows)
+            output << "    " << row << ",\n";
+        output << "};\n";
+        end = output.tellp();
+        at = pos;
+        return true;
+    }
+
+    std::string Finish(std::string source) const
+    {
+        if (begin == std::string::npos)
+            return source;
+
+        // Leave CPP's file entry/exit markers paired in the original stream.
+        // Only the article definitions and intervening ROM data move.
+        std::istringstream block(source.substr(begin, end - begin));
+        std::ostringstream articles;
+        std::ostringstream result;
+        result << source.substr(0, begin) << declarations;
+        std::string line;
+        while (std::getline(block, line)) {
+            if (!line.empty() && line.front() == '#')
+                result << line << '\n';
+            else
+                articles << line << '\n';
+        }
+        result << source.substr(end) << '\n' << articles.str();
+        return result.str();
+    }
+};
+
 std::string CompileCppSourceText(const std::string &source, const Charmap &charmap,
     const StaffCreditsInlineInput *staff_credits = nullptr)
 {
-    // This is deliberately a lexical source pass, not a C++ parser.  It runs
-    // after the ordinary C preprocessor in the ROM build, so included .h/.hh
-    // text is present in the same stream as its owning .c/.cc translation
-    // unit.  Everything other than quoted string tokens is copied verbatim:
-    // section attributes, ALIGN(n), structure initializers, and pointer tables
-    // therefore retain normal C/C++ semantics.
+    // The ordinary preprocessor has already selected the included text.
+    // Only recognized text declarations need special storage or encoding.
     ValidatePageBreakLayout(source);
 
+    GuideStorage guides;
     std::ostringstream output;
     for (std::size_t at = 0; at < source.size();) {
         // Keep CPP line markers and source directives intact. The compiler
@@ -1506,6 +1645,8 @@ std::string CompileCppSourceText(const std::string &source, const Charmap &charm
             at = end;
             continue;
         }
+        if (guides.CompileArticle(source, charmap, at, output))
+            continue;
         if (TryCompileEncodedArrayInitializer(source, charmap, at, output))
             continue;
         if (TryCompileStaffCreditsMarker(source, charmap, staff_credits, at, output))
@@ -1539,7 +1680,7 @@ std::string CompileCppSourceText(const std::string &source, const Charmap &charm
         }
         at = end;
     }
-    return output.str();
+    return guides.Finish(output.str());
 }
 
 bool HasStructuredTextInitializer(const std::string &source)
@@ -1754,115 +1895,6 @@ std::vector<std::string> ExtractIncludeDirectives(const std::string &source)
     return includes;
 }
 
-struct GuidePageSource {
-    std::string page;
-    std::vector<std::string> lines;
-    std::map<std::size_t, std::size_t> line_alignments;
-    std::map<std::size_t, std::size_t> line_paddings;
-    bool has_fixed_title;
-};
-
-// The collection manifest is an ordinary X-macro list.  Its source order is
-// the game-visible book directory; text_id independently preserves the
-// physical data sequence.
-enum class GuidePageType {
-    First,
-    Second,
-};
-
-struct GuideManifestEntry {
-    std::string page;
-    std::size_t text_id;
-    GuidePageType page_type;
-};
-
-struct GuideCollectionPage {
-    GuideManifestEntry manifest;
-    GuidePageSource source;
-};
-
-
-struct GuideCatalogEntry {
-    std::string label;
-    std::string text;
-};
-
-using GuideTextCatalog = std::map<Bytes, std::string>;
-
-Bytes PadGuideTextStorage(const Bytes &text)
-{
-    // A source string has one implicit terminator.  Keep its physical object
-    // four-byte aligned without exposing a capacity in the maintained source.
-    constexpr std::size_t kAlignment = 4;
-    Bytes storage = text;
-    const std::size_t size_with_terminator = storage.size() + 1;
-    const std::size_t padding = (kAlignment - (size_with_terminator % kAlignment)) % kAlignment;
-    storage.insert(storage.end(), padding, 0);
-    return storage;
-}
-
-std::string GuideSectionStem(const std::string &page);
-
-std::string RepeatGuideText(const std::string &unit, std::size_t count)
-{
-    std::string result;
-    result.reserve(unit.size() * count);
-    for (std::size_t index = 0; index < count; ++index)
-        result += unit;
-    return result;
-}
-
-std::string GuideLineLabel(const std::string &page, std::size_t index,
-    const std::string &text, bool has_fixed_title = true)
-{
-    // TITLE reserves slot zero for the fixed header. CONTINUATION instead
-    // keeps that first physical pointer as Line00.
-    if (index == 0 && has_fixed_title)
-        return "gText_ReferenceGuide_" + GuideSectionStem(page) + "_Title";
-
-    if (text.empty())
-        return "gText_ReferenceGuide_EmptyLine";
-
-    // These are layout primitives rather than content belonging to a book.
-    // Keep their names global so every page directly points at one semantic
-    // object when the original ROM shares the same address.
-    const std::string ideographic_space = "\xE3\x80\x80";
-    const std::string fullwidth_hyphen = "\xEF\xBC\x8D";
-    if (text == ideographic_space)
-        return "gText_ReferenceGuide_IndentedEmptyLine";
-    if (text == RepeatGuideText(ideographic_space, 14))
-        return "gText_ReferenceGuide_PaddedEmptyLine";
-    if (text == RepeatGuideText(fullwidth_hyphen, 14))
-        return "gText_ReferenceGuide_SectionDivider";
-    if (text == RepeatGuideText(".", 28))
-        return "gText_ReferenceGuide_RecipeSectionDivider";
-
-    std::string number = std::to_string(index);
-    if (index < 10)
-        number.insert(number.begin(), '0');
-    return "gText_ReferenceGuide_" + GuideSectionStem(page) + "_Line" + number;
-}
-
-std::string GuideSectionStem(const std::string &page)
-{
-    std::string result;
-    for (std::size_t index = 0; index < page.size(); ++index) {
-        const unsigned char value = static_cast<unsigned char>(page[index]);
-        const bool begins_word = index != 0
-            && ((std::isupper(value) != 0
-                    && (std::islower(static_cast<unsigned char>(page[index - 1])) != 0
-                        || (index + 1 < page.size()
-                            && std::islower(static_cast<unsigned char>(page[index + 1])) != 0)))
-                 || (std::isdigit(value) != 0
-                    && std::isdigit(static_cast<unsigned char>(page[index - 1])) == 0
-                    && page[index - 1] != '_'));
-        if (begins_word)
-            result.push_back('_');
-        result.push_back(static_cast<char>(std::tolower(value)));
-    }
-    return result;
-}
-
 std::string StripLineComment(const std::string &source)
 {
     bool in_string = false;
@@ -1886,183 +1918,6 @@ std::string StripLineComment(const std::string &source)
             return source.substr(0, index);
     }
     return source;
-}
-
-std::size_t ParseGuideAlignment(const std::string &source, std::size_t line_number)
-{
-    constexpr char kPrefix[] = "ALIGN(";
-    if (source.rfind(kPrefix, 0) != 0 || source.size() <= sizeof(kPrefix)
-        || source.back() != ')') {
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": expected ALIGN(power_of_two)");
-    }
-    const std::string value = source.substr(sizeof(kPrefix) - 1,
-        source.size() - sizeof(kPrefix));
-    if (value.empty() || !std::all_of(value.begin(), value.end(), [](char character) {
-            return std::isdigit(static_cast<unsigned char>(character)) != 0;
-        })) {
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": guide alignment must be a positive power of two");
-    }
-    const std::size_t alignment = static_cast<std::size_t>(std::stoul(value));
-    // This agbcp version cannot emit an object alignment greater than four.
-    // Larger verified holes must use PAD(n), which preserves bytes without
-    // asking the compiler for an unsupported object alignment.
-    if (alignment == 0 || (alignment & (alignment - 1)) != 0 || alignment > 4) {
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": guide alignment must be ALIGN(1), ALIGN(2), or ALIGN(4)");
-    }
-    return alignment;
-}
-
-std::size_t ParseGuidePadding(const std::string &source, std::size_t line_number)
-{
-    constexpr char kPrefix[] = "PAD(";
-    if (source.rfind(kPrefix, 0) != 0 || source.size() <= sizeof(kPrefix)
-        || source.back() != ')') {
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": expected PAD(byte_count)");
-    }
-    const std::string value = source.substr(sizeof(kPrefix) - 1,
-        source.size() - sizeof(kPrefix));
-    if (value.empty() || !std::all_of(value.begin(), value.end(), [](char character) {
-            return std::isdigit(static_cast<unsigned char>(character)) != 0;
-        })) {
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": guide padding must be a positive decimal byte count");
-    }
-    const std::size_t padding = static_cast<std::size_t>(std::stoul(value));
-    if (padding == 0) {
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": guide padding must be a positive decimal byte count");
-    }
-    return padding;
-}
-
-bool IsGuidePageSource(const std::string &source)
-{
-    return source.find("END_FOMT_REFERENCE_GUIDE_PAGE") != std::string::npos;
-}
-
-GuidePageSource ParseGuidePageSource(const std::string &source, const std::string &page)
-{
-    if (!IsValidLabel(page))
-        throw std::runtime_error("invalid generated guide-page name '" + page + "'");
-
-    GuidePageSource result{page, {}, {}, {}, true};
-    enum class ParseState {
-        TitleKeyword,
-        TitleText,
-        MainKeyword,
-        MainText,
-        Closed,
-    };
-    ParseState state = ParseState::TitleKeyword;
-    std::size_t pending_alignment = 0;
-    std::size_t pending_padding = 0;
-    std::istringstream lines(source);
-    std::string line;
-    std::size_t line_number = 0;
-
-    while (std::getline(lines, line)) {
-        ++line_number;
-        if (!line.empty() && line.back() == '\r')
-            line.pop_back();
-        const std::string trimmed = Trim(StripLineComment(line));
-        if (trimmed.empty())
-            continue;
-
-        if (trimmed.rfind("ALIGN(", 0) == 0) {
-            if (pending_alignment != 0) {
-                throw std::runtime_error("line " + std::to_string(line_number)
-                    + ": consecutive guide alignment directives");
-            }
-            pending_alignment = ParseGuideAlignment(trimmed, line_number);
-            continue;
-        }
-
-        if (trimmed.rfind("PAD(", 0) == 0) {
-            if (pending_padding != 0) {
-                throw std::runtime_error("line " + std::to_string(line_number)
-                    + ": consecutive guide padding directives");
-            }
-            pending_padding = ParseGuidePadding(trimmed, line_number);
-            continue;
-        }
-
-        if (trimmed.rfind("FOMT_REFERENCE_GUIDE_PAGE(", 0) == 0) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": guide-page name is generated from the manifest; remove the manual declaration");
-        }
-
-        if (state == ParseState::TitleKeyword) {
-            if (trimmed == "TITLE")
-                result.has_fixed_title = true;
-            else if (trimmed == "CONTINUATION")
-                result.has_fixed_title = false;
-            else {
-                throw std::runtime_error("line " + std::to_string(line_number)
-                    + ": expected TITLE or CONTINUATION at the start of the guide page");
-            }
-            state = ParseState::TitleText;
-            continue;
-        }
-
-        if (state == ParseState::TitleText) {
-            if (pending_alignment != 0) {
-                result.line_alignments.emplace(result.lines.size(), pending_alignment);
-                pending_alignment = 0;
-            }
-            if (pending_padding != 0) {
-                result.line_paddings.emplace(result.lines.size(), pending_padding);
-                pending_padding = 0;
-            }
-            result.lines.push_back(ParseStringLiteral(trimmed, line_number));
-            state = ParseState::MainKeyword;
-            continue;
-        }
-
-        if (state == ParseState::MainKeyword) {
-            if (trimmed != "MAIN") {
-                throw std::runtime_error("line " + std::to_string(line_number)
-                    + ": expected MAIN after the title text");
-            }
-            state = ParseState::MainText;
-            continue;
-        }
-
-        if (state == ParseState::MainText) {
-            if (trimmed == "END_FOMT_REFERENCE_GUIDE_PAGE") {
-                state = ParseState::Closed;
-                continue;
-            }
-            if (pending_alignment != 0) {
-                result.line_alignments.emplace(result.lines.size(), pending_alignment);
-                pending_alignment = 0;
-            }
-            if (pending_padding != 0) {
-                result.line_paddings.emplace(result.lines.size(), pending_padding);
-                pending_padding = 0;
-            }
-            result.lines.push_back(ParseStringLiteral(trimmed, line_number));
-            continue;
-        }
-
-        throw std::runtime_error("line " + std::to_string(line_number)
-            + ": text after END_FOMT_REFERENCE_GUIDE_PAGE");
-    }
-
-    if (state != ParseState::Closed)
-        throw std::runtime_error("guide page '" + result.page
-            + "' has no END_FOMT_REFERENCE_GUIDE_PAGE");
-    if (pending_alignment != 0 || pending_padding != 0) {
-        throw std::runtime_error("guide page '" + result.page
-            + "' has a layout directive without a following text row");
-    }
-    if (result.lines.size() < 2)
-        throw std::runtime_error("guide page '" + result.page
-            + "' must contain one TITLE text and at least one MAIN text row");
-    return result;
 }
 
 // Staff credits are maintained as one visible scrolling sequence rather than
@@ -2317,669 +2172,8 @@ std::string DecompileStaffCredits(const std::string &region, const Bytes &rom,
     return output.str();
 }
 
-bool TryParseGuideManifestRow(const std::string &source, std::vector<std::string> &arguments,
-    std::size_t line_number)
-{
-    std::string row = source;
-    if (!row.empty() && row.back() == ',')
-        row.pop_back();
-    row = Trim(row);
-    if (row.size() < 2 || row.front() != '{' || row.back() != '}')
-        return false;
-
-    const std::string body = row.substr(1, row.size() - 2);
-    std::size_t start = 0;
-    bool in_string = false;
-    bool escaped = false;
-    while (start <= body.size()) {
-        std::size_t comma = std::string::npos;
-        for (std::size_t index = start; index < body.size(); ++index) {
-            const char value = body[index];
-            if (in_string) {
-                if (escaped)
-                    escaped = false;
-                else if (value == '\\')
-                    escaped = true;
-                else if (value == '"')
-                    in_string = false;
-            } else if (value == '"') {
-                in_string = true;
-            } else if (value == ',') {
-                comma = index;
-                break;
-            }
-        }
-        if (in_string) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": unterminated string in Reference Guide manifest row");
-        }
-        const std::string argument = Trim(body.substr(start,
-            comma == std::string::npos ? std::string::npos : comma - start));
-        if (argument.empty()) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": empty field in Reference Guide manifest row");
-        }
-        arguments.push_back(argument);
-        if (comma == std::string::npos)
-            break;
-        start = comma + 1;
-    }
-    return true;
-}
-
-bool IsGuideManifestStem(const std::string &stem)
-{
-    if (stem.empty() || !(std::islower(static_cast<unsigned char>(stem.front())) != 0))
-        return false;
-    return std::all_of(stem.begin() + 1, stem.end(), [](char value) {
-        const auto character = static_cast<unsigned char>(value);
-        return std::islower(character) != 0 || std::isdigit(character) != 0 || value == '_';
-    });
-}
-
-std::size_t ParseGuideTextId(const std::string &source, std::size_t line_number)
-{
-    if (source.empty() || !std::all_of(source.begin(), source.end(), [](char value) {
-            return std::isdigit(static_cast<unsigned char>(value)) != 0;
-        })) {
-        throw std::runtime_error("line " + std::to_string(line_number)
-        + ": Reference Guide text ID must be a non-negative decimal integer");
-    }
-    return static_cast<std::size_t>(std::stoul(source));
-}
-
-GuidePageType ParseGuidePageType(const std::string &source, std::size_t line_number)
-{
-    if (source == "FOMT_REFERENCE_GUIDE_PAGE_1")
-        return GuidePageType::First;
-    if (source == "FOMT_REFERENCE_GUIDE_PAGE_2")
-        return GuidePageType::Second;
-    throw std::runtime_error("line " + std::to_string(line_number)
-        + ": Reference Guide page type must be FOMT_REFERENCE_GUIDE_PAGE_1 or "
-          "FOMT_REFERENCE_GUIDE_PAGE_2");
-}
-
-std::string SelectGuideSource(const std::string &source, const std::set<std::string> &defines)
-{
-    std::istringstream lines(source);
-    std::ostringstream selected;
-    std::vector<CharmapConditional> conditionals;
-    std::string line;
-    std::size_t line_number = 0;
-    while (std::getline(lines, line)) {
-        ++line_number;
-        if (!line.empty() && line.back() == '\r')
-            line.pop_back();
-        const std::string trimmed = Trim(StripLineComment(line));
-        const bool parent_active = conditionals.empty() || conditionals.back().active;
-        std::string directive_arguments;
-        const CharmapDirective directive = ReadCharmapDirective(trimmed, &directive_arguments);
-        if (directive != CharmapDirective::None) {
-            switch (directive) {
-            case CharmapDirective::If: {
-                const bool condition = CharmapConditionParser(directive_arguments, defines, line_number).Parse();
-                conditionals.push_back({ line_number, parent_active, condition,
-                    parent_active && condition, false });
-                break;
-            }
-            case CharmapDirective::Ifdef:
-            case CharmapDirective::Ifndef: {
-                if (directive_arguments.empty() || !IsMacroNameStart(directive_arguments.front())
-                    || !std::all_of(directive_arguments.begin(), directive_arguments.end(), IsMacroNameContinue)) {
-                    throw std::runtime_error(LineError(line_number, "expected macro name"));
-                }
-                const bool condition = (defines.count(directive_arguments) != 0)
-                    == (directive == CharmapDirective::Ifdef);
-                conditionals.push_back({ line_number, parent_active, condition,
-                    parent_active && condition, false });
-                break;
-            }
-            case CharmapDirective::Elif: {
-                if (conditionals.empty())
-                    throw std::runtime_error(LineError(line_number, "unmatched #elif"));
-                CharmapConditional &conditional = conditionals.back();
-                if (conditional.saw_else)
-                    throw std::runtime_error(LineError(line_number, "#elif after #else"));
-                const bool condition = CharmapConditionParser(directive_arguments, defines, line_number).Parse();
-                conditional.active = conditional.parent_active && !conditional.branch_taken && condition;
-                conditional.branch_taken = conditional.branch_taken || condition;
-                break;
-            }
-            case CharmapDirective::Else: {
-                if (!directive_arguments.empty())
-                    throw std::runtime_error(LineError(line_number, "#else does not take arguments"));
-                if (conditionals.empty())
-                    throw std::runtime_error(LineError(line_number, "unmatched #else"));
-                CharmapConditional &conditional = conditionals.back();
-                if (conditional.saw_else)
-                    throw std::runtime_error(LineError(line_number, "duplicate #else"));
-                conditional.saw_else = true;
-                conditional.active = conditional.parent_active && !conditional.branch_taken;
-                conditional.branch_taken = true;
-                break;
-            }
-            case CharmapDirective::Endif:
-                if (!directive_arguments.empty())
-                    throw std::runtime_error(LineError(line_number, "#endif does not take arguments"));
-                if (conditionals.empty())
-                    throw std::runtime_error(LineError(line_number, "unmatched #endif"));
-                conditionals.pop_back();
-                break;
-            case CharmapDirective::None:
-                break;
-            }
-            continue;
-        }
-        if (!parent_active)
-            continue;
-
-        selected << line << '\n';
-    }
-    if (!conditionals.empty())
-        throw std::runtime_error("guide source has an unterminated conditional");
-    return selected.str();
-}
-
-std::vector<GuideManifestEntry> ParseGuideManifest(const std::filesystem::path &path,
-    const std::set<std::string> &defines)
-{
-    std::vector<GuideManifestEntry> result;
-    std::set<std::string> pages;
-    std::istringstream lines(SelectGuideSource(ReadTextFile(path), defines));
-    std::string line;
-    std::size_t line_number = 0;
-    bool in_manifest = false;
-    bool manifest_closed = false;
-    constexpr char kManifestStart[] = "FomtReferenceGuideBookManifest const gReferenceGuideBooks[] = {";
-    while (std::getline(lines, line)) {
-        ++line_number;
-        if (!line.empty() && line.back() == '\r')
-            line.pop_back();
-        const std::string trimmed = Trim(StripLineComment(line));
-        if (trimmed.empty())
-            continue;
-
-        if (!in_manifest) {
-            if (trimmed == kManifestStart) {
-                if (manifest_closed) {
-                    throw std::runtime_error("line " + std::to_string(line_number)
-                        + ": duplicate Reference Guide manifest array");
-                }
-                in_manifest = true;
-            }
-            continue;
-        }
-
-        if (trimmed == "};") {
-            in_manifest = false;
-            manifest_closed = true;
-            continue;
-        }
-
-        std::vector<std::string> arguments;
-        if (!TryParseGuideManifestRow(trimmed, arguments, line_number)) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": expected a { \"book_name\", text_id, page_type } row");
-        }
-        if (arguments.size() != 3) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": invalid Reference Guide manifest entry");
-        }
-        const std::string page = ParseStringLiteral(arguments[0], line_number);
-        if (!IsGuideManifestStem(page)) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": invalid Reference Guide book name");
-        }
-        const std::size_t text_id = ParseGuideTextId(arguments[1], line_number);
-        const GuidePageType page_type = ParseGuidePageType(arguments[2], line_number);
-        if (!pages.insert(page).second) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": duplicate Reference Guide name");
-        }
-        result.push_back({page, text_id, page_type});
-    }
-
-    if (in_manifest || !manifest_closed)
-        throw std::runtime_error("guide collection manifest has no closed gReferenceGuideBooks array");
-    if (result.empty())
-        throw std::runtime_error("guide collection manifest has no selected entries");
-    return result;
-}
-
-std::filesystem::path GuideArticlePath(const std::filesystem::path &manifest_path,
-    const std::string &region, const std::string &page)
-{
-    const std::filesystem::path root = manifest_path.parent_path().parent_path();
-    std::string lower_region = region;
-    std::transform(lower_region.begin(), lower_region.end(), lower_region.begin(), [](char value) {
-        return static_cast<char>(std::tolower(static_cast<unsigned char>(value)));
-    });
-    return root / "text" / lower_region / "reference_guide"
-        / (GuideSectionStem(page) + ".cc");
-}
-
-std::vector<GuideCollectionPage> ReadGuideCollectionPages(
-    const std::filesystem::path &manifest_path, const std::string &region,
-    const std::set<std::string> &defines)
-{
-    std::vector<GuideCollectionPage> result;
-    for (const GuideManifestEntry &entry : ParseGuideManifest(manifest_path, defines)) {
-        const std::filesystem::path article_path = GuideArticlePath(manifest_path, region, entry.page);
-        const GuidePageSource source = ParseGuidePageSource(SelectGuideSource(ReadTextFile(article_path), defines), entry.page);
-        result.push_back({entry, source});
-    }
-    return result;
-}
-
-std::vector<GuideCatalogEntry> ParseLegacyGuideCatalogEntries(const std::string &source)
-{
-    std::vector<GuideCatalogEntry> entries;
-    std::string current_label;
-    std::string current_text;
-    bool has_current = false;
-    std::istringstream lines(source);
-    std::string line;
-    std::size_t line_number = 0;
-
-    const auto FinishCurrent = [&]() {
-        entries.push_back({current_label, current_text});
-        current_label.clear();
-        current_text.clear();
-        has_current = false;
-    };
-
-    while (std::getline(lines, line)) {
-        ++line_number;
-        if (!line.empty() && line.back() == '\r')
-            line.pop_back();
-        const std::string trimmed = Trim(StripLineComment(line));
-        if (trimmed.empty() || trimmed.rfind("#include", 0) == 0)
-            continue;
-
-        if (has_current) {
-            std::string literal = trimmed;
-            const bool terminated = !literal.empty() && literal.back() == ';';
-            if (terminated)
-                literal = Trim(literal.substr(0, literal.size() - 1));
-            current_text += ParseStringLiteral(literal, line_number);
-            if (terminated)
-                FinishCurrent();
-            continue;
-        }
-
-        constexpr char kPrefix[] = "char const gText_ReferenceGuide_";
-        if (trimmed.rfind(kPrefix, 0) != 0)
-            continue;
-
-        const std::size_t equals = trimmed.find('=');
-        if (equals == std::string::npos) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": guide text definition has no initializer");
-        }
-        const TextDeclarator declarator = ParseTextDeclarator(
-            Trim(trimmed.substr(sizeof("char const ") - 1, equals - (sizeof("char const ") - 1))),
-            line_number);
-        if (declarator.is_fixed_rows) {
-            throw std::runtime_error("line " + std::to_string(line_number)
-                + ": guide text catalog does not support fixed-row text objects");
-        }
-        current_label = declarator.label;
-        current_text.clear();
-        has_current = true;
-
-        std::string literal = Trim(trimmed.substr(equals + 1));
-        if (literal.empty())
-            continue;
-        const bool terminated = literal.back() == ';';
-        if (terminated)
-            literal = Trim(literal.substr(0, literal.size() - 1));
-        current_text = ParseStringLiteral(literal, line_number);
-        if (terminated)
-            FinishCurrent();
-    }
-
-    if (has_current) {
-        throw std::runtime_error("guide text label '" + current_label
-            + "' has no terminating semicolon");
-    }
-    return entries;
-}
-
-void AddGuideCatalogText(GuideTextCatalog &catalog, const Charmap &charmap,
-    const std::string &text, const std::string &label)
-{
-    Bytes bytes;
-    try {
-        bytes = charmap.EncodeText(text);
-    } catch (const std::runtime_error &error) {
-        throw std::runtime_error("guide text label '" + label + "': " + error.what());
-    }
-    if (catalog.count(bytes) == 0)
-        catalog.emplace(std::move(bytes), label);
-}
-
-void AddGuideCatalogSource(GuideTextCatalog &catalog, const std::string &source,
-    const Charmap &charmap, const std::string &page_name = "")
-{
-    if (IsGuidePageSource(source)) {
-        if (page_name.empty()) {
-            throw std::runtime_error("guide page source requires a generated page name");
-        }
-        const GuidePageSource page = ParseGuidePageSource(source, page_name);
-        for (std::size_t index = 0; index < page.lines.size(); ++index) {
-            AddGuideCatalogText(catalog, charmap, page.lines[index],
-                GuideLineLabel(page.page, index, page.lines[index], page.has_fixed_title));
-        }
-        return;
-    }
-
-    for (const GuideCatalogEntry &entry : ParseLegacyGuideCatalogEntries(source))
-        AddGuideCatalogText(catalog, charmap, entry.text, entry.label);
-}
-
-std::vector<std::filesystem::path> ExtractGuideCollectionIncludes(
-    const std::filesystem::path &source_path)
-{
-    std::vector<std::filesystem::path> includes;
-    std::istringstream lines(ReadTextFile(source_path));
-    std::string line;
-    while (std::getline(lines, line)) {
-        if (!line.empty() && line.back() == '\r')
-            line.pop_back();
-        const std::string trimmed = Trim(StripLineComment(line));
-        constexpr char kPrefix[] = "#include \"";
-        if (trimmed.rfind(kPrefix, 0) != 0)
-            continue;
-        const std::size_t close = trimmed.find('"', sizeof(kPrefix) - 1);
-        if (close == std::string::npos || !Trim(trimmed.substr(close + 1)).empty()) {
-            throw std::runtime_error("invalid #include in guide collection '"
-                + source_path.string() + "'");
-        }
-        const std::filesystem::path include = trimmed.substr(sizeof(kPrefix) - 1,
-            close - (sizeof(kPrefix) - 1));
-        if (include.extension() == ".cc")
-            includes.push_back((source_path.parent_path() / include).lexically_normal());
-    }
-    return includes;
-}
-
-void AppendGuideCatalogSources(const std::filesystem::path &source_path,
-    std::vector<std::filesystem::path> &result, std::set<std::filesystem::path> &active,
-    std::set<std::filesystem::path> &leaves)
-{
-    const std::filesystem::path normalized = source_path.lexically_normal();
-    if (!active.insert(normalized).second) {
-        throw std::runtime_error("recursive guide collection include at '"
-            + normalized.string() + "'");
-    }
-    const std::vector<std::filesystem::path> includes = ExtractGuideCollectionIncludes(normalized);
-    if (includes.empty()) {
-        if (!leaves.insert(normalized).second) {
-            throw std::runtime_error("guide article appears more than once in its collection: '"
-                + normalized.string() + "'");
-        }
-        result.push_back(normalized);
-    } else {
-        for (const std::filesystem::path &include : includes)
-            AppendGuideCatalogSources(include, result, active, leaves);
-    }
-    active.erase(normalized);
-}
-
-std::vector<std::filesystem::path> ExpandGuideCatalogSources(
-    const std::vector<std::filesystem::path> &sources)
-{
-    std::vector<std::filesystem::path> result;
-    std::set<std::filesystem::path> active;
-    std::set<std::filesystem::path> leaves;
-    for (const std::filesystem::path &source : sources)
-        AppendGuideCatalogSources(source, result, active, leaves);
-    return result;
-}
-
-GuideTextCatalog BuildGuideTextCatalog(const Charmap &charmap,
-    const std::vector<std::filesystem::path> &sources)
-{
-    if (sources.empty())
-        throw std::runtime_error("guide compilation requires its guide-text catalog sources");
-
-    GuideTextCatalog catalog;
-    for (const std::filesystem::path &path : ExpandGuideCatalogSources(sources))
-        AddGuideCatalogSource(catalog, ReadTextFile(path), charmap, path.stem().string());
-    return catalog;
-}
-
-struct GuidePageOutput {
-    std::string text;
-    std::string table;
-};
-
-GuidePageOutput CompileGuidePage(const std::string &source, const std::string &page_name,
-    const Charmap &charmap, const GuideTextCatalog &catalog)
-{
-    const GuidePageSource page = ParseGuidePageSource(source, page_name);
-    std::ostringstream text_output;
-    std::ostringstream table_output;
-    // Guide article inputs are deliberately not C++ translation units.  The
-    // generated C++ owns its required declaration header instead.
-    text_output << "// Generated by fomt-text.  Do not edit.\n"
-                   "#include \"reference_guide.hh\"\n\n";
-    table_output << "// Generated by fomt-text.  Do not edit.\n"
-                    "#include \"reference_guide.hh\"\n\n";
-
-    std::vector<std::string> pointer_entries;
-    const std::string section_stem = GuideSectionStem(page.page);
-    std::set<std::string> emitted_labels;
-    for (std::size_t index = 0; index < page.lines.size(); ++index) {
-        Bytes bytes;
-        try {
-            bytes = charmap.EncodeText(page.lines[index]);
-        } catch (const std::runtime_error &error) {
-            throw std::runtime_error("guide page '" + page.page + "' line "
-                + std::to_string(index) + ": " + error.what());
-        }
-        const auto canonical = catalog.find(bytes);
-        if (canonical == catalog.end()) {
-            throw std::runtime_error("guide page '" + page.page
-                + "' is absent from the guide-text catalog");
-        }
-        const std::string local_label = GuideLineLabel(page.page, index, page.lines[index],
-            page.has_fixed_title);
-        const auto alignment = page.line_alignments.find(index);
-        const auto padding = page.line_paddings.find(index);
-        const bool force_local = alignment != page.line_alignments.end()
-            || padding != page.line_paddings.end();
-        pointer_entries.push_back(force_local ? local_label : canonical->second);
-        if ((force_local || canonical->second == local_label)
-            && emitted_labels.insert(local_label).second) {
-            if (padding != page.line_paddings.end()) {
-                EmitGuidePadding(text_output, GuidePaddingLabel(page.page, index,
-                    page.lines[index], page.has_fixed_title), padding->second);
-            }
-            std::string declarator = local_label + "[]";
-            if (alignment != page.line_alignments.end())
-                declarator += " ALIGN(" + std::to_string(alignment->second) + ')';
-            EmitCppString(text_output, declarator, PadGuideTextStorage(bytes), "extern ");
-        }
-    }
-
-    std::set<std::string> table_labels(pointer_entries.begin(), pointer_entries.end());
-    for (const std::string &label : table_labels)
-        table_output << "extern char const " << label << "[];\n";
-    if (!table_labels.empty())
-        table_output << '\n';
-    table_output << "extern char const * const gReferenceGuide_" << section_stem
-                 << "[] = {\n";
-    for (const std::string &entry : pointer_entries)
-        table_output << "    " << entry << ",\n";
-    table_output << "    nullptr,\n};\n";
-    return {text_output.str(), table_output.str()};
-}
-
-std::vector<std::string> ResolveGuidePointerEntries(const GuidePageSource &page,
-    const Charmap &charmap, const GuideTextCatalog &catalog)
-{
-    std::vector<std::string> result;
-    for (std::size_t index = 0; index < page.lines.size(); ++index) {
-        Bytes bytes;
-        try {
-            bytes = charmap.EncodeText(page.lines[index]);
-        } catch (const std::runtime_error &error) {
-            throw std::runtime_error("guide page '" + page.page + "' line "
-                + std::to_string(index) + ": " + error.what());
-        }
-        const auto canonical = catalog.find(bytes);
-        if (canonical == catalog.end()) {
-            throw std::runtime_error("guide page '" + page.page
-                + "' is absent from the guide-text catalog");
-        }
-        if (page.line_alignments.count(index) != 0 || page.line_paddings.count(index) != 0) {
-            result.push_back(GuideLineLabel(page.page, index, page.lines[index],
-                page.has_fixed_title));
-        } else {
-            result.push_back(canonical->second);
-        }
-    }
-    return result;
-}
-
-struct GuideCollectionOutput {
-    std::string source;
-};
-
-GuideCollectionOutput CompileGuideCollection(const std::vector<GuideCollectionPage> &pages,
-    const Charmap &charmap)
-{
-    // The manifest source is the runtime-directory order.  Its text ID
-    // determines physical order.  A second-page entry is an auxiliary page:
-    // it joins the immediately preceding ROM group, so all group text is
-    // emitted before that group's line-pointer tables.
-    std::vector<std::size_t> physical_indexes;
-    physical_indexes.reserve(pages.size());
-    for (std::size_t index = 0; index < pages.size(); ++index)
-        physical_indexes.push_back(index);
-    std::sort(physical_indexes.begin(), physical_indexes.end(),
-        [&pages](std::size_t left, std::size_t right) {
-            if (pages[left].manifest.text_id != pages[right].manifest.text_id) {
-                return pages[left].manifest.text_id < pages[right].manifest.text_id;
-            }
-            return left < right;
-        });
-
-    std::vector<std::vector<std::size_t>> physical_groups;
-    std::set<std::size_t> first_page_text_ids;
-    for (const std::size_t page_index : physical_indexes) {
-        if (pages[page_index].manifest.page_type == GuidePageType::First) {
-            if (!first_page_text_ids.insert(pages[page_index].manifest.text_id).second) {
-                throw std::runtime_error("Reference Guide first page '"
-                    + pages[page_index].manifest.page
-                    + "' duplicates an existing text ID");
-            }
-            physical_groups.push_back({page_index});
-            continue;
-        }
-        if (physical_groups.empty()) {
-            throw std::runtime_error("Reference Guide second page '"
-                + pages[page_index].manifest.page
-                + "' has no preceding ROM group");
-        }
-        const std::size_t first_page_index = physical_groups.back().front();
-        if (pages[first_page_index].manifest.text_id != pages[page_index].manifest.text_id) {
-            throw std::runtime_error("Reference Guide second page '"
-                + pages[page_index].manifest.page
-                + "' must share the preceding first page's text ID");
-        }
-        physical_groups.back().push_back(page_index);
-    }
-
-    GuideTextCatalog catalog;
-    for (const std::vector<std::size_t> &group : physical_groups) {
-        for (const std::size_t page_index : group) {
-            const GuideCollectionPage &page = pages[page_index];
-            for (std::size_t index = 0; index < page.source.lines.size(); ++index) {
-                AddGuideCatalogText(catalog, charmap, page.source.lines[index],
-                    GuideLineLabel(page.source.page, index, page.source.lines[index],
-                        page.source.has_fixed_title));
-            }
-        }
-    }
-
-    std::vector<std::vector<std::string>> pointer_entries;
-    pointer_entries.reserve(pages.size());
-    for (const GuideCollectionPage &page : pages)
-        pointer_entries.push_back(ResolveGuidePointerEntries(page.source, charmap, catalog));
-
-    std::ostringstream output;
-    output << "// Generated by fomt-text.  Do not edit.\n"
-              "#include \"reference_guide.hh\"\n\n"
-              "template <unsigned int Size>\n"
-              "struct ReferenceGuideTextStorage\n"
-              "{\n"
-              "    char bytes[Size];\n"
-              "};\n\n";
-    for (const GuideCollectionPage &page : pages) {
-        output << "extern char const * const gReferenceGuide_" << page.manifest.page << "[];\n";
-    }
-    output << '\n';
-
-    output << "extern char const * const * const gReferenceGuideTables[]"
-           << " = {\n";
-    for (const GuideCollectionPage &page : pages) {
-        if (page.manifest.page_type == GuidePageType::First)
-            output << "    gReferenceGuide_" << page.manifest.page << ",\n";
-    }
-    output << "};\n\n";
-
-    std::set<std::string> emitted_labels;
-    for (const std::vector<std::size_t> &group : physical_groups) {
-        for (const std::size_t page_index : group) {
-            const GuideCollectionPage &page = pages[page_index];
-            for (std::size_t line_index = 0; line_index < page.source.lines.size(); ++line_index) {
-                const Bytes bytes = charmap.EncodeText(page.source.lines[line_index]);
-                const std::string local_label = GuideLineLabel(page.source.page, line_index,
-                    page.source.lines[line_index], page.source.has_fixed_title);
-                const std::string &canonical = catalog.at(bytes);
-                const auto alignment = page.source.line_alignments.find(line_index);
-                const auto padding = page.source.line_paddings.find(line_index);
-                const bool force_local = alignment != page.source.line_alignments.end()
-                    || padding != page.source.line_paddings.end();
-                if ((force_local || canonical == local_label)
-                    && emitted_labels.insert(local_label).second) {
-                    if (padding != page.source.line_paddings.end()) {
-                        EmitGuidePadding(output, GuidePaddingLabel(page.source.page, line_index,
-                            page.source.lines[line_index], page.source.has_fixed_title),
-                            padding->second);
-                    }
-                    EmitGuideCppString(output, local_label,
-                        PadGuideTextStorage(bytes),
-                        alignment != page.source.line_alignments.end()
-                            ? alignment->second : 0);
-                }
-            }
-        }
-
-        for (const std::size_t page_index : group) {
-            const GuideCollectionPage &page = pages[page_index];
-            output << "extern char const * const gReferenceGuide_" << page.manifest.page
-                   << "[] = {\n";
-            for (const std::string &entry : pointer_entries[page_index])
-                output << "    " << entry << ".bytes,\n";
-            output << "    nullptr,\n};\n\n";
-        }
-    }
-    for (const auto &entry : catalog) {
-        if (emitted_labels.count(entry.second) == 0) {
-            throw std::runtime_error("guide collection did not emit canonical text object '"
-                + entry.second + "'");
-        }
-    }
-    return {output.str()};
-}
-
 std::string CompileCppTextInclude(const std::string &source, const Charmap &charmap)
 {
-    if (IsGuidePageSource(source))
-        throw std::runtime_error("guide-page source must be processed with the guide command");
     if (IsStaffCreditsSource(source))
         throw std::runtime_error("staff-credit source must be processed with the staff-credits command");
     ValidatePageBreakLayout(source);
@@ -3183,14 +2377,6 @@ void Require(bool condition, const std::string &message)
 
 void SelfTest()
 {
-    const std::string conditional_page =
-        "TITLE\n\"Title\"\nMAIN\n#ifdef OPTION\n\"Selected\"\n"
-        "#elif defined(REGION_JP)\n\"Regional\"\n#else\n\"Default\"\n"
-        "#endif\nEND_FOMT_REFERENCE_GUIDE_PAGE\n";
-    Require(SelectGuideSource(conditional_page, {"OPTION"}).find("\"Selected\"") != std::string::npos
-        && SelectGuideSource(conditional_page, {"REGION_JP"}).find("\"Regional\"") != std::string::npos
-        && SelectGuideSource(conditional_page, {}).find("\"Default\"") != std::string::npos,
-        "guide page conditionals selected the wrong branch");
     const std::string map_source = "05={Press}\n0A=\\n\n0C=\\p\n0D=\\r\n20= \n41=A\n42=B\n43=C\n";
     const Charmap map = Charmap::Parse(map_source);
     Require(map.EncodeText("A\\nB\\xFE") == Bytes{0x41, 0x0A, 0x42, 0xFE},
@@ -3218,40 +2404,11 @@ void SelfTest()
             == "gText_ReferenceGuide_SectionDivider",
         "guide divider did not use the global layout label");
     Require(GuideLineLabel("example", 0, "A")
-            == "gText_ReferenceGuide_example_Title",
+            == "gText_example_Title",
         "guide title did not use the Title label");
-    Require(GuideLineLabel("example", 0, "A", false)
-            == "gText_ReferenceGuide_example_Line00",
-        "guide continuation did not retain the first physical line slot");
     Require(GuideLineLabel("example", 5, "C")
-            == "gText_ReferenceGuide_example_Line05",
+            == "gText_example_Line05",
         "guide line labels did not retain their physical slot number");
-    const GuidePageSource continuation_page = ParseGuidePageSource(
-        "CONTINUATION\n"
-        "\"A\"\n"
-        "MAIN\n"
-        "\"B\"\n"
-        "END_FOMT_REFERENCE_GUIDE_PAGE\n", "continuation_example");
-    Require(!continuation_page.has_fixed_title && continuation_page.lines.size() == 2,
-        "guide continuation source was not parsed");
-    const GuidePageSource aligned_page = ParseGuidePageSource(
-        "ALIGN(4)\n"
-        "TITLE\n"
-        "\"A\"\n"
-        "MAIN\n"
-        "\"B\"\n"
-        "END_FOMT_REFERENCE_GUIDE_PAGE\n", "aligned_example");
-    Require(aligned_page.line_alignments.at(0) == 4,
-        "guide alignment did not attach to the following text row");
-    const GuidePageSource padded_page = ParseGuidePageSource(
-        "PAD(4)\n"
-        "TITLE\n"
-        "\"A\"\n"
-        "MAIN\n"
-        "\"B\"\n"
-        "END_FOMT_REFERENCE_GUIDE_PAGE\n", "padded_example");
-    Require(padded_page.line_paddings.at(0) == 4,
-        "guide padding did not attach to the following text row");
 
     const std::string generated = CompileCppTextInclude(
         "char const gText_Test[] =\n"
@@ -3401,81 +2558,34 @@ void SelfTest()
     Require(generated_literal_backslash.find("\"\\x5C\\x41\"") != std::string::npos,
         "generic source pass treated a literal backslash as a text control prefix");
 
-    const std::string guide_source =
-        "TITLE\n"
-        "\"A\"\n"
-        "MAIN\n"
-        "\"B\"\n"
-        "\"A\"\n"
-        "\"\"\n"
-        "\"\"\n"
-        "\"C\"\n"
-        "END_FOMT_REFERENCE_GUIDE_PAGE\n";
-    GuideTextCatalog guide_catalog;
-    AddGuideCatalogSource(guide_catalog, guide_source, map, "example");
-    const GuidePageOutput generated_guide = CompileGuidePage(guide_source, "example", map,
-        guide_catalog);
-    Require(generated_guide.text.find("gText_ReferenceGuide_example_Title[]") != std::string::npos,
-        "generated guide title is missing");
-    Require(generated_guide.text.find("gText_ReferenceGuide_example_Line01[]") != std::string::npos,
-        "generated guide line is missing");
-    Require(generated_guide.text.find("gText_ReferenceGuide_example_Line02[]") == std::string::npos,
-        "duplicate guide text was not reused");
-    Require(generated_guide.text.find("gText_ReferenceGuide_example_Line05[]") != std::string::npos,
-        "layout primitives did not preserve the following guide line number");
-    Require(generated_guide.text.find("gText_ReferenceGuide_example_Title[4]") == std::string::npos,
-        "generated guide text still contains a source byte capacity");
-    Require(generated_guide.table.find("gReferenceGuide_example[]") != std::string::npos,
-        "generated guide pointer table is missing");
-    const std::size_t first_reference = generated_guide.table.find(
-        "    gText_ReferenceGuide_example_Title,");
-    Require(first_reference != std::string::npos
-            && generated_guide.table.find("    gText_ReferenceGuide_example_Title,",
-                   first_reference + 1) != std::string::npos,
-        "generated guide table did not reuse the first matching text object");
-
-    const std::vector<GuideCollectionPage> grouped_pages = {
-        {{"first", 0, GuidePageType::First}, {"first", {"A", "B"}, {}, {}, true}},
-        {{"second", 0, GuidePageType::Second}, {"second", {"C", "A"}, {}, {}, true}},
-    };
-    const GuideCollectionOutput grouped = CompileGuideCollection(grouped_pages, map);
-    const std::size_t master_table = grouped.source.find("gReferenceGuideTables[]");
-    const std::size_t first_text = grouped.source.find("gText_ReferenceGuide_first_Title =");
-    const std::size_t second_text = grouped.source.find("gText_ReferenceGuide_second_Title =");
-    const std::size_t first_table = grouped.source.find("gReferenceGuide_first[] =");
-    const std::size_t second_table = grouped.source.find("gReferenceGuide_second[] =");
-    Require(master_table != std::string::npos && first_text != std::string::npos
-            && second_text != std::string::npos && first_table != std::string::npos
-            && second_table != std::string::npos
-            && master_table < first_text && first_text < second_text
-            && second_text < first_table && first_table < second_table,
-        "auxiliary Reference Guide page did not emit text before both pointer tables");
-    const std::vector<GuideCollectionPage> padded_pages = {
-        {{"padded", 0, GuidePageType::First}, padded_page},
-    };
-    const GuideCollectionOutput padded = CompileGuideCollection(padded_pages, map);
-    const std::size_t padding_object = padded.source.find("gReferenceGuidePadding_padded_example_Title_Before");
-    const std::size_t padded_text = padded.source.find("gText_ReferenceGuide_padded_example_Title");
-    Require(padding_object != std::string::npos && padded_text != std::string::npos
-            && padding_object < padded_text,
-        "guide padding did not emit before its local text object");
-    const std::string padded_declarator =
-        "gText_ReferenceGuide_padded_example_Title";
-    Require(padded.source.find(padded_declarator + " ALIGN(") == std::string::npos,
-        "guide padding incorrectly produced an alignment attribute for its text object");
-    const std::size_t master_end = grouped.source.find("};", master_table);
-    Require(master_end != std::string::npos
-            && grouped.source.substr(master_table, master_end - master_table)
-                   .find("gReferenceGuide_second,") == std::string::npos,
-        "auxiliary Reference Guide page leaked into the master directory");
-
-    GuideTextCatalog legacy_guide_catalog;
-    AddGuideCatalogSource(legacy_guide_catalog,
-        "char const gText_ReferenceGuide_Existing[4] =\n"
-        "    \"A\";\n", map);
-    Require(legacy_guide_catalog.at(map.EncodeText("A"))
-            == "gText_ReferenceGuide_Existing",
-        "legacy guide text was not included in the guide catalog");
+    const std::string guide = CompileCppSourceText(
+        "typedef char const * const ReferenceGuide[];\n"
+        "ReferenceGuide gFirst = {\"A\", \"B\", 0, \"C\", nullptr, };\n"
+        "extern u32 const gap = 0;\n"
+        "ReferenceGuide gOther = {\"A\", \"B\" \"C\", 0};\n"
+        "char const * const * const directory[] = {gOther, gFirst};\n", map);
+    const auto directory = guide.find("directory[] = {gOther, gFirst}");
+    const auto first = guide.find("gText_First_Title =");
+    const auto table = guide.find("extern ReferenceGuide gFirst =");
+    const auto gap = guide.find("gap = 0;");
+    const auto other = guide.find("extern ReferenceGuide gOther =");
+    Require(directory < first && first < table && table < gap && gap < other
+            && other != std::string::npos, "guide directory or article order changed");
+    Require(guide.find("gText_First_Line01.bytes,\n    0,\n    gText_First_Line02.bytes,")
+            != std::string::npos, "embedded guide terminator was lost");
+    Require(guide.find("gText_First_Title.bytes,", other) != std::string::npos
+            && guide.find("gText_Other_Title") == std::string::npos,
+        "identical guide strings did not share their storage");
+    for (const std::string bad : {"ReferenceGuide book = {\"A\"};",
+             "ReferenceGuide book = {0};", "ReferenceGuide book = {\"A\", bad, 0};"}) {
+        bool rejected = false;
+        try {
+            CompileCppSourceText(bad, map);
+        } catch (const std::runtime_error &) {
+            rejected = true;
+        }
+        Require(rejected, "malformed guide initializer accepted");
+    }
 
     const std::string generated_credits = CompileStaffCredits(
         "FOMT_STAFF_CREDITS\n"
@@ -3563,8 +2673,6 @@ const char *Usage()
            "  fomt-text decode CHARMAP REGION INPUT OUTPUT\n"
            "  fomt-text source CHARMAP REGION INPUT OUTPUT [STAFF_CREDITS_SOURCE]\n"
            "  fomt-text cpp CHARMAP REGION INPUT OUTPUT\n"
-           "  fomt-text guide CHARMAP REGION INPUT TEXT_OUTPUT TABLE_OUTPUT [CATALOG_SOURCE ...]\n"
-           "  fomt-text guide-collection CHARMAP REGION MANIFEST OUTPUT [-D NAME ...]\n"
            "  fomt-text staff-credits CHARMAP REGION INPUT OUTPUT\n"
            "  fomt-text staff-credits-decode CHARMAP REGION BASEROM OUTPUT\n";
 }
@@ -3584,26 +2692,6 @@ int Run(int argc, char **argv)
         std::cout << "fomt-text: " << charmap.EntryCount() << " charmap entries validated\n";
         return 0;
     }
-    if (argc >= 6 && std::string(argv[1]) == "guide-collection") {
-        std::set<std::string> defines = RegionDefines(argv[3]);
-        for (int index = 6; index < argc; index += 2) {
-            if (std::string(argv[index]) != "-D" || index + 1 >= argc)
-                throw std::runtime_error("expected -D NAME for guide collection");
-            const std::string name = argv[index + 1];
-            if (name.empty() || !IsMacroNameStart(name.front())
-                || !std::all_of(name.begin(), name.end(), IsMacroNameContinue))
-                throw std::runtime_error("invalid guide macro name");
-            defines.insert(name);
-        }
-        const std::string region = argv[3];
-        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(region));
-        const std::filesystem::path manifest = argv[4];
-        const std::filesystem::path output = argv[5];
-        const GuideCollectionOutput generated = CompileGuideCollection(
-            ReadGuideCollectionPages(manifest, region, defines), charmap);
-        WriteTextFile(output, generated.source);
-        return 0;
-    }
     if (argc == 6 && std::string(argv[1]) == "staff-credits") {
         const std::string region = argv[3];
         const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(region));
@@ -3614,24 +2702,6 @@ int Run(int argc, char **argv)
         const std::string region = argv[3];
         const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(region));
         WriteTextFile(argv[5], DecompileStaffCredits(region, ReadBinaryFile(argv[4]), charmap));
-        return 0;
-    }
-    if (argc >= 7 && std::string(argv[1]) == "guide") {
-        const Charmap charmap = Charmap::Parse(ReadTextFile(argv[2]), RegionDefines(argv[3]));
-        const std::filesystem::path input = argv[4];
-        const std::filesystem::path text_output = argv[5];
-        const std::filesystem::path table_output = argv[6];
-        std::vector<std::filesystem::path> catalog_sources;
-        for (int index = 7; index < argc; ++index)
-            catalog_sources.emplace_back(argv[index]);
-        if (catalog_sources.empty())
-            catalog_sources.push_back(input);
-
-        const GuideTextCatalog catalog = BuildGuideTextCatalog(charmap, catalog_sources);
-        const GuidePageOutput generated = CompileGuidePage(ReadTextFile(input), input.stem().string(),
-            charmap, catalog);
-        WriteTextFile(text_output, generated.text);
-        WriteTextFile(table_output, generated.table);
         return 0;
     }
     const std::string command = argv[1];

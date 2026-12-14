@@ -1,0 +1,18 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesCelia = {
+    "Vorstellung Celia",
+    "Celia arbeitet auf",
+    "Vestas Farm. ",
+    "<281>",
+    "",
+    "Locker und fröhlich,",
+    "schaut zu Vesta auf,",
+    "wie zu einer Mutter. ",
+    "<282>",
+    "",
+    "Sie mag Farmarbeit so",
+    "gerne, dass sie ihre ",
+    "Familie verlassen hat, um",
+    "zu Vesta ins Vergissmein-",
+    "nicht-Tal zu kommen.",
+    nullptr,
+};

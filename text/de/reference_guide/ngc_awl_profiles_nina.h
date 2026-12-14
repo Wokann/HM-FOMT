@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesNina = {
+    "Vorstellung Nina",
+    "Galens liebende Ehefrau.",
+    "Warme, liebevolle Frau.",
+    "<111>",
+    "",
+    "Sie liebt ihren störrischen,",
+    "alten Mann über alles.",
+    "<112>",
+    "",
+    "Sie wollte immer für ihn",
+    "da sein, aber sie ist vor",
+    "ihrem Mann gestorben.",
+    nullptr,
+};

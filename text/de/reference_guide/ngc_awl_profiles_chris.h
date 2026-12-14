@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesChris = {
+    "Vorstellung Chris",
+    "Vor ihrer Hochzeit mit",
+    "Wally hat sie als ",
+    "Sportreporterin gearbeitet.",
+    "<051>",
+    "",
+    "Sie hat einen Hang zum ",
+    "Tagträumen und liebt ",
+    "Wahrsagen.",
+    "<052>",
+    "",
+    "Es ist ihr Traum, bei einem",
+    "Marathon von Hugh als",
+    "Reporterin zu arbeiten.",
+    nullptr,
+};

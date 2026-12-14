@@ -3,8 +3,7 @@
 这里的宿主端 C++ 工具分为两个职责明确的程序：
 
 1. `fomt-text` 负责文本层。它通过项目内的 FOMT charmap 把 UTF-8 游戏文本
-   转为 ROM 字节；它还会把 Reference Guide 等专用文本格式生成标准 C/C++ 的
-   文本对象、行指针表和目录表。
+   转为 ROM 字节，并为指南的具名数组生成共享文本和行指针。
 2. `fomt-preproc` 负责通用布局层。它接收已转换的标准 C/C++ 源和 `agbcc`/
    `agbcp` 输出的汇编，处理通用段格式，并完成原先由 `align_sections.sh`
    做的可执行段收尾对齐。显式 `ALIGN(n)` 的识别及数据/函数段切换时的对齐
@@ -61,14 +60,24 @@ their existing behavior without a reservation pass.
     tools/textproc/fomt-text source CHARMAP REGION INPUT OUTPUT
     tools/textproc/fomt-text cpp CHARMAP REGION INPUT OUTPUT
 
-指南汇总与页面可使用条件指令选择源码：
+指南与普通 C++ 文件共用 `source` 流程。`src/reference_guide.cc` 按存储顺序
+包含地区头文件，再按游戏 ID 将具名数组写入 `gReferenceGuideTables`。
+文件名只用于 `#include`，不参与符号命名。改名时只需更新包含路径。
 
-    tools/textproc/fomt-text guide-collection CHARMAP REGION MANIFEST OUTPUT [-D NAME ...]
+    #include FOMT_TEXT_INCLUDE(reference_guide/controls.h)
 
-区域宏由 REGION 提供，其他无值开关通过重复的 `-D NAME` 传入。
-汇总和页面使用同一套 `#if`、`#ifdef`、`#ifndef`、`#elif`、
-`#else`、`#endif` 选择规则，然后生成常规 C++。这不是完整的 C 宏展开器。
-Makefile 将配置中的 BUGFIX 同时传给指南生成器和 Mary，关闭时保留原版页面。
+地区头文件中的 `ReferenceGuide` 数组以标题开头，以 `nullptr` 结束。
+`""` 显示空行。配置和地区条件由常规预处理器展开。
+
+    ReferenceGuide gReferenceGuide_Controls = {
+        "Controls",
+        "",
+        "Move cursor.",
+        nullptr,
+    };
+
+`fomt-text` 按编码结果共享相同文本，并将每条字符串连同终止字节补齐到
+四字节。目录在前，各篇的文本和行表按包含顺序紧随其后，均使用普通 `.rodata`。
 
 To recover the editable, visible row source for a regional staff-credit table:
 
@@ -83,8 +92,8 @@ rule; no baseline ROM is read during compilation.
 
 `source` 是普通 C/C++ 词法转换：它可处理 `.c`、`.cc`、`.h`、`.hh` 中的
 字符串。正常构建会先运行常规 C 预处理器，因此被包含的头文件内容会与其所属
-翻译单元一同经过转换。除了游戏字符串外，源代码会原样保留；尤其是 `ALIGN(n)`、
-`SECTION(...)`、结构体初始化、指针表和内联 `asm(...)` 均不由文本工具改写。
+翻译单元一同经过转换。除指南、职员表等专用文本布局外，普通声明会原样保留；尤其是 `ALIGN(n)`、
+`SECTION(...)`、普通结构体初始化、普通指针表和内联 `asm(...)` 均不由文本工具改写。
 
 `cpp` 用于受约束的普通 C++ 文本定义模块：
 

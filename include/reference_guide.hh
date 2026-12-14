@@ -3,8 +3,9 @@
 
 #include "prelude.h"
 
-// Generated from the Reference Guide manifest.  Each entry points at a
-// null-terminated per-book line-pointer table.
+// The first row is the fixed title. The remaining rows scroll up to the null pointer.
+typedef char const * const ReferenceGuide[];
+
 extern char const * const * const gReferenceGuideTables[];
 
 #endif

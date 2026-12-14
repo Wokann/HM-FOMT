@@ -75,7 +75,7 @@
 | 普通鱼竿说明 | US／EU 缺首行分隔，读取器越过终止零拼入下一个对象；JP／DE 有分隔。 | 补齐说明两行，保持原菜单逻辑。[说明读取](src/game_menu.cc) · [文本修复](BUGFIX.md#fishing-rod-lines)。 |
 | 钓获消息行宽 | US／EU 的漂流瓶、海贼宝藏展开后超过 28 格；DE 四种长鱼名的模板多一尾空格。 | 回绕同一行覆盖开头；仅修这些模板，不添加自动换页。[消息与修复](BUGFIX.md#fishing-message-width)。 |
 | 换行残留与满行空格 | US／EU／DE 的部分脚本含字面量 `ret>` 或 `<RET>`，四版均发现正文满行后还有空格的情况。 | 记号会按普通字符显示，多余空格会覆盖行首；仅修已核实的对应原文，不给引擎增加新控制符。[残留控制记号](BUGFIX.md#text-control-literals) · [满行尾空格](BUGFIX.md#text-trailing-space)。 |
-| 凯贺卡签名 | US／EU／DE 的原 ROM 均含制表字节 `09`；JP 直接用空格排签名。 | 源码转义写法虽不同，实际前三版字节相同。指南不解释制表控制，保留真实缩进并去除该前缀。[页面](text/us/reference_guide/birthday_card_kai.cc) · [修复](BUGFIX.md#kai-card-tab)。 |
+| 凯贺卡签名 | US／EU／DE 的原 ROM 均含制表字节 `09`；JP 直接用空格排签名。 | 源码转义写法虽不同，实际前三版字节相同。指南不解释制表控制，保留真实缩进并去除该前缀。[页面](text/us/reference_guide/birthday_card_kai.h) · [修复](BUGFIX.md#kai-card-tab)。 |
 | 联机商人英文名 | GBA 海外姓名栏为 Lou／Lu，英语自我介绍为 Van；JP 为バァン。 | 属于本作姓名错译，BUGFIX 修为 Van；与另一位料理角色的 Ruby／Lou 改名无关。[错误与依据](BUGFIX.md#van-name-history)。 |
 | 料理来访者英文名 | GBA 海外姓名栏为 Lu、自介 Lou；同期 NGC／NDS 英文版为 Ruby，重制版为 Lou。 | BUGFIX 按旧时代联动名称统一为 Ruby，保留 LouOrRuby 标识符及角色 ID。[原文与命名沿革](BUGFIX.md#ruby-name)。 |
 
@@ -100,9 +100,9 @@
 | EU | 同上 | 7 | `0x081171F0` |
 | DE | 高仓介绍：`Arbeitet mit <cp> auf der`（与联机玩家在……工作） | 13 | `0x0810FB3C` |
 
-实际影响是名称没有展开，原标记字节进入绘制器。四版单字节字模表中的 `<`、`>`、`p`、`f` 都是有效字模，普通绘制器也不再展开指南变量，因此不能把社区的“漏字”描述直接写成这里必然隐藏整段文字。JP 现有名称标记没有命中该步长问题；DE 托马斯贺信的 `<f>` 在偏移 4，能正常展开。`<f>` 的实际来源是**牧场名**，不是社区猜测的配偶名。[展开与显示](src/scene_reference_page.cc) · [字模索引](graphics/others/font/font_data.c) · [绘制器](src/font_draw.cc) · [US 养鸡场贺卡](text/us/reference_guide/new_year_card_poultry_farm_player_and_popuri.cc) · [US 托马斯贺信](text/us/reference_guide/newborn_congratulations_thomas_and_harris.cc) · [DE 高仓介绍](text/de/reference_guide/ngc_awl_profiles_takakura.cc)
+实际影响是名称没有展开，原标记字节进入绘制器。四版单字节字模表中的 `<`、`>`、`p`、`f` 都是有效字模，普通绘制器也不再展开指南变量，因此不能把社区的“漏字”描述直接写成这里必然隐藏整段文字。JP 现有名称标记没有命中该步长问题；DE 托马斯贺信的 `<f>` 在偏移 4，能正常展开。`<f>` 的实际来源是**牧场名**，不是社区猜测的配偶名。[展开与显示](src/scene_reference_page.cc) · [字模索引](graphics/others/font/font_data.c) · [绘制器](src/font_draw.cc) · [US 养鸡场贺卡](text/us/reference_guide/new_year_card_poultry_farm_player_and_popuri.h) · [US 托马斯贺信](text/us/reference_guide/newborn_congratulations_thomas_and_harris.h) · [DE 高仓介绍](text/de/reference_guide/ngc_awl_profiles_takakura.h)
 
-另有独立的边界风险：该函数限制的是最多 14 轮，而不是写入字节数；名称一次可以写入多个字节。标题和正文调用者均使用 `char text[32]`。JP 的联机玩家介绍标题在名称后还有 24 字节文字／全角空格，名称达到 8 字节时，加终止零就要 33 字节，超过局部数组。DE 高仓介绍另一行 `er ein Freund von <cp>s`（他是联机玩家父亲的朋友）也可超过此数组；普通路径还会复制落在一对字节中第二位的终止零后继续读下一对，不能只按可见字符串长度计算写入上界。按接收端允许的最长名称和原 ROM 后继字节静态推演，这两处分别写入 39 字节和 39 字节（含最终终止零）。这是缓冲区越界证据，**尚未运行确认具体破坏或崩溃症状**；GC 对端实际可输入长度仍须与具体 AWL 版本另核，不把接收协议上限当作对端界面上限。[JP 标题](text/jp/reference_guide/ngc_awl_profiles_player.cc) · [DE 正文](text/de/reference_guide/ngc_awl_profiles_takakura.cc) · [接收端解码](src/gamecube_link_save.cc) · [名称字段](include/game_state_types.hh)
+另有独立的边界风险：该函数限制的是最多 14 轮，而不是写入字节数；名称一次可以写入多个字节。标题和正文调用者均使用 `char text[32]`。JP 的联机玩家介绍标题在名称后还有 24 字节文字／全角空格，名称达到 8 字节时，加终止零就要 33 字节，超过局部数组。DE 高仓介绍另一行 `er ein Freund von <cp>s`（他是联机玩家父亲的朋友）也可超过此数组；普通路径还会复制落在一对字节中第二位的终止零后继续读下一对，不能只按可见字符串长度计算写入上界。按接收端允许的最长名称和原 ROM 后继字节静态推演，这两处分别写入 39 字节和 39 字节（含最终终止零）。这是缓冲区越界证据，**尚未运行确认具体破坏或崩溃症状**；GC 对端实际可输入长度仍须与具体 AWL 版本另核，不把接收协议上限当作对端界面上限。[JP 标题](text/jp/reference_guide/ngc_awl_profiles_player.h) · [DE 正文](text/de/reference_guide/ngc_awl_profiles_takakura.h) · [接收端解码](src/gamecube_link_save.cc) · [名称字段](include/game_state_types.hh)
 
 展开函数入口为 JP `0x0807A2B0`、US `0x0807A708`、EU `0x0807A71C`、DE `0x0807A600`；既有原版取证中，四版各 368 字节与对应 baserom 一致；这不是本轮修复后的验收记录。以上是原版代码与文本组合问题。[最小修复](BUGFIX.md#guide-name-expansion)保留原有 14 次循环与名称复制规则：JP 删除上述标题尾空格，海外只补普通内容第二字节的结束符／标记起点判断，不引入通用截断。
 
@@ -146,7 +146,7 @@
 | 命名键盘 | 每页 6 行 | 6 行 | 6 行 | 7 行 | 每版都存 3 页，每行 15 个双字节槽与结束符。德版额外一行，按钮在画面上也下移一格。[数据布局](include/new_game_data.hh) · [键盘绘制](src/new_game_name_input.cc) |
 | 命名输入容量与快捷键 | 6 个双字节字符；Select 可循环切换键盘页 | 12 个单字节字符；无 Select 切页分支 | 同 US | 同 US | 四版仍可使用画面上的前后翻页选项；仅快捷键与字符处理单位不同。删除按各自字符宽度移位，全为空格／占位符时不能确认。[输入、删除和规范化](src/new_game_name_input.cc) |
 | 新游戏控制选项 | 复用 Data1、Data2 两个标签 | 独立标签 | 独立标签 | 独立标签 | 行表中的两条指针随地区选择，表结构一致。[菜单行表](src/new_game_menu.cc) |
-| 指南续页 | 无独立续页表 | 道具操作 | 道具操作 | 使用工具、克里夫与琳的新生儿贺信 | 137 项主目录分别对应 137、138、138、139 张物理页面行表。续页与首页共用图书 ID，仅首页进入目录。[指南清单](src/reference_guide.cc) |
+| 指南正文提前结束 | 无 | 道具操作 | 道具操作 | 使用工具、克里夫与琳的新生儿贺信 | 四版各有 137 个目录项。上述正文中间有空指针，读取到此停止，后续行没有独立目录入口。[文章目录](src/reference_guide.cc) · [阅读逻辑](src/scene_reference_page.cc) |
 | 特殊字模 | 0x81CD 的 24 字节字模 | 14 组 12 字节字模与 0xC3 字模 | 同 US | 同 US | 这些是渲染资源的地区分支；单双字节通用字库也各自有独立索引。[字模声明](include/font.hh) |
 
 | 范围 | 地区差异 | 调用上的含义与依据 |

@@ -1,0 +1,18 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesRuby = {
+    "Vorstellung Ruby",
+    "Tims Frau Ruby ist bekannt",
+    "als fabelhafte Köchin.",
+    "<191>",
+    "",
+    "Sie unternimmt Reisen,",
+    "um neue Rezepte zu lernen.",
+    "Manchmal kommt sie",
+    "sogar nach Mineralstadt.",
+    "<192>",
+    "",
+    "Auf ihren Reisen hat sie",
+    "sich in Tim verliebt und",
+    "gemerkt, dass sie ihn ",
+    "nicht mehr verlassen wollte.",
+    nullptr,
+};

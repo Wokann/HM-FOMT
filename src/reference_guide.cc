@@ -1,214 +1,281 @@
-// Reference Guide manifest consumed by fomt-text, not compiled directly.
-//
-// Adding a one-page book:
-//   { "new_book", 137, FOMT_REFERENCE_GUIDE_PAGE_1 },
-// creates one directory entry and requires one article source per region:
-//   text/jp/reference_guide/new_book.cc
-//   text/us/reference_guide/new_book.cc
-// fomt-text derives gReferenceGuide_new_book from this row and the file paths;
-// do not add a manual FOMT_REFERENCE_GUIDE_PAGE(...) declaration to an article.
-// The row name and article file name are one shared identifier and must match.
-//
-// A two-page book uses the same text ID for both pages:
-//   { "new_book_1", 137, FOMT_REFERENCE_GUIDE_PAGE_1 },
-//   { "new_book_2", 137, FOMT_REFERENCE_GUIDE_PAGE_2 },
-// The first page enters gReferenceGuideTables[]; the second page is excluded
-// from that directory.  PAGE_2 records a physically adjacent, null-terminated
-// line-pointer table; it does not by itself add runtime page-turning behavior.
-// The generator emits text(new_book_1), text(new_book_2), then
-// table(new_book_1), table(new_book_2), preserving the original physical group.
-//
-// Text ID: this is the selected region's physical article-group sort key, not
-// a per-page ID.  It need not be consecutive: a region may omit a localized
-// article group, leaving a harmless gap for a group present in another region.
-//
-// For an exact baseline build, do not omit original rows merely to hide data:
-// later bytes would move.  Keep an unsemanticized original page represented
-// here until its source is available.
-//
-// 以下为中文说明：本参考指南清单由 fomt-text 读取，不直接参与 C++ 编译。
-//
-// 新增单页图书示例：
-//   { "new_book", 137, FOMT_REFERENCE_GUIDE_PAGE_1 },
-// 会生成一个目录项，并要求每个区域各有一个文章源：
-//   text/jp/reference_guide/new_book.cc
-//   text/us/reference_guide/new_book.cc
-// fomt-text 会由该行与文件路径自动推导 gReferenceGuide_new_book；文章文件中不应
-// 手写 FOMT_REFERENCE_GUIDE_PAGE(...) 声明。该行名称与文章文件名是同一个共享
-// 标识，必须完全一致。
-//
-// 双页图书共用同一个文本 ID：
-//   { "new_book_1", 137, FOMT_REFERENCE_GUIDE_PAGE_1 },
-//   { "new_book_2", 137, FOMT_REFERENCE_GUIDE_PAGE_2 },
-// 第一页会加入 gReferenceGuideTables[]；第二页不进入总目录。PAGE_2 仅表示一个
-// 紧接在前页空指针后的独立物理行指针表，本身不会自动添加游戏内翻页行为。生成器会依次输出
-// text(new_book_1)、text(new_book_2)、
-// table(new_book_1)、table(new_book_2)，保持原始物理组。
-//
-// 文本 ID：它是所选区域的物理文章组排序键，不是每一页的 ID；无需连续。某区域
-// 缺少本地化文章组时留下空号没有影响，可用于其他区域存在的文章组。
-//
-// 精确基线构建时不可仅为隐藏数据而删除原行，否则后续字节会移动；在拥有源文本前
-// 应保留该原始页面记录。
+#include "config.h"
+#include "reference_guide.hh"
 
-enum FomtReferenceGuidePageType
-{
-    FOMT_REFERENCE_GUIDE_PAGE_1,
-    FOMT_REFERENCE_GUIDE_PAGE_2,
-};
+// Articles are stored in include order. The directory below uses the in-game IDs.
+#include FOMT_TEXT_INCLUDE(reference_guide/harvest_sprite_minigames.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/festival_hints.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/television_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/message_window_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/diary_window_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/town_map_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/farm_map_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/tool_and_item_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/raising_crops.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/seasonal_crops.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/mines.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/how_to_cook.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/stamina_and_fatigue.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/sell_price.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/using_tools.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/fishing.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/animal_care.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_takakura.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_romana.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_lumina.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_sebastian.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_wally.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_chris.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_hugh.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_grant.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_samantha.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_kate.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_galen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_nina.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_daryl.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_gustafa.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_cody.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_kassey.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_patrick.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_murray.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_tim.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_ruby.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_nami.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_rock.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_griffin.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_muffy.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_carter.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_flora.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_vesta.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_marlin.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_celia.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_hardy.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_van.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_mooky.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_child.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_nak.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_nic.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_flak.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/ngc_awl_profiles_player.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/cookbook_1.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/cookbook_2.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/cookbook_3.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/cookbook_4.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/acquiring_kitchen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/harvest_sprite_help.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/saibara_blacksmith.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/supermarket.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/woodcutters_house.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/clinic.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/aja_winery.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/dougs_inn.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/kai_seaside_lodge.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/poultry_farm.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/yodel_farm.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/wons_shop.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/vans_shop.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/record_player_instructions.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/bath_instructions.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/vase_instructions.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/refrigerator.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/shelf.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/staff_credits.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/useful_controls.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_cliff_first.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_cliff_second.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_cliff_and_ann.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_doctor.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_doctor_and_elli.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_mineral_clinic.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_poultry_farm.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_poultry_farm_lillia_and_rick.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_poultry_farm_player_and_popuri.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_poultry_farm_lillia_rick_and_karen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_gray.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_gray_well_wishes.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_kai.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_kai_and_popuri.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_jeff.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_saibara.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_doug.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_doug_to_player_and_ann.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_carter.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_basil_and_anna.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_cards_may_and_barley.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_thomas_and_harris.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_thomas_and_harris_town_safety.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_cards_manna_and_duke.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_ellen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_harvest_sprites.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_popuri.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_ann.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_karen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_elli.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_year_card_mary.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/notice_dougs_inn_store_hours_change.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_popuri.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_ann.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_karen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_elli.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_mary.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_kai.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_cliff.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/birthday_card_doctor.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/newborn_congratulations_kai_and_popuri.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/newborn_congratulations_cliff_and_ann.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/newborn_congratulations_rick_and_karen.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/newborn_congratulations_doctor_and_elli.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/newborn_congratulations_mary_and_gray.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/newborn_congratulations_thomas_and_harris.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_supermarket_strawberry_seeds.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_supermarket_pumpkin_seeds.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_supermarket_spinach_seeds.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_supermarket_blue_feather.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_supermarket_large_rucksack.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_mineral_clinic_bodigizer_xl.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_mineral_clinic_turbojolt_xl.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_saibara_blacksmith_brush.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_saibara_blacksmith_milker.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/new_stock_saibara_blacksmith_clippers.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/notice_marys_library_day_off_change.h)
+#include FOMT_TEXT_INCLUDE(reference_guide/invitation_harvest_sprites_tea_party.h)
 
-struct FomtReferenceGuideBookManifest
-{
-    char const *name;
-    unsigned short text_id;
-    FomtReferenceGuidePageType page_type;
-};
-
-FomtReferenceGuideBookManifest const gReferenceGuideBooks[] = {
-    { "harvest_sprite_minigames"                        , 0  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "festival_hints"                                  , 1  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "controls"                                        , 2  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "television_controls"                             , 3  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "message_window_controls"                         , 4  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "diary_window_controls"                           , 5  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "town_map_controls"                               , 6  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "farm_map_controls"                               , 7  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "tool_and_item_controls_1"                        , 8  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-#if defined(REGION_US) || defined(REGION_EU)
-    { "tool_and_item_controls_2"                        , 8  , FOMT_REFERENCE_GUIDE_PAGE_2 },
-#endif
-    { "raising_crops"                                   , 9  , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "seasonal_crops"                                  , 10 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "mines"                                           , 11 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "how_to_cook"                                     , 12 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "stamina_and_fatigue"                             , 13 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "sell_price"                                      , 14 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "using_tools_1"                                   , 15 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-#if defined(REGION_DE)
-    { "using_tools_2"                                   , 15 , FOMT_REFERENCE_GUIDE_PAGE_2 },
-#endif
-    { "fishing"                                         , 16 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "animal_care"                                     , 17 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_takakura"                       , 18 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_romana"                         , 19 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_lumina"                         , 20 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_sebastian"                      , 21 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_wally"                          , 22 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_chris"                          , 23 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_hugh"                           , 24 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_grant"                          , 25 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_samantha"                       , 26 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_kate"                           , 27 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_galen"                          , 28 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_nina"                           , 29 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_daryl"                          , 30 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_gustafa"                        , 31 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_cody"                           , 32 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_kassey"                         , 33 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_patrick"                        , 34 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_murray"                         , 35 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_tim"                            , 36 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_ruby"                           , 37 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_nami"                           , 38 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_rock"                           , 39 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_griffin"                        , 40 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_muffy"                          , 41 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_carter"                         , 42 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_flora"                          , 43 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_vesta"                          , 44 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_marlin"                         , 45 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_celia"                          , 46 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_hardy"                          , 47 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_van"                            , 48 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_mooky"                          , 49 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_child"                          , 50 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_nak"                            , 51 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_nic"                            , 52 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_flak"                           , 53 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "ngc_awl_profiles_player"                         , 54 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "cookbook_1"                                      , 55 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "cookbook_2"                                      , 56 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "cookbook_3"                                      , 57 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "cookbook_4"                                      , 58 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "acquiring_kitchen"                               , 59 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "harvest_sprite_help"                             , 60 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "saibara_blacksmith"                              , 61 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "supermarket"                                     , 62 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "woodcutters_house"                               , 63 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "clinic"                                          , 64 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "aja_winery"                                      , 65 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "dougs_inn"                                       , 66 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "kai_seaside_lodge"                               , 67 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "poultry_farm"                                    , 68 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "yodel_farm"                                      , 69 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "wons_shop"                                       , 70 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "vans_shop"                                       , 71 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "record_player_instructions"                      , 72 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "bath_instructions"                               , 73 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "vase_instructions"                               , 74 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "refrigerator"                                    , 75 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "shelf"                                           , 76 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_cliff_first"                       , 79 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_cliff_second"                      , 80 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_cliff_and_ann"                     , 81 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_doctor"                            , 82 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_doctor_and_elli"                   , 83 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_mineral_clinic"                    , 84 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_poultry_farm"                      , 85 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_poultry_farm_lillia_and_rick"      , 86 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_poultry_farm_player_and_popuri"    , 87 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_poultry_farm_lillia_rick_and_karen", 88 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_gray"                              , 89 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_gray_well_wishes"                  , 90 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_kai"                               , 91 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_kai_and_popuri"                    , 92 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_jeff"                              , 93 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_saibara"                           , 94 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_doug"                              , 95 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_doug_to_player_and_ann"            , 96 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_carter"                            , 97 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_basil_and_anna"                    , 98 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_cards_may_and_barley"                   , 99 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_thomas_and_harris"                 , 100, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_thomas_and_harris_town_safety"     , 101, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_cards_manna_and_duke"                   , 102, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_ellen"                             , 103, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_harvest_sprites"                   , 104, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_popuri"                            , 105, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_ann"                               , 106, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_karen"                             , 107, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_elli"                              , 108, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_year_card_mary"                              , 109, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "notice_dougs_inn_store_hours_change"             , 110, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_popuri"                            , 111, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_ann"                               , 112, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_karen"                             , 113, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_elli"                              , 114, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_mary"                              , 115, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_kai"                               , 116, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_cliff"                             , 117, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "birthday_card_doctor"                            , 118, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "newborn_congratulations_kai_and_popuri"          , 119, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "newborn_congratulations_cliff_and_ann_1"         , 120, FOMT_REFERENCE_GUIDE_PAGE_1 },
-#if defined(REGION_DE)
-    { "newborn_congratulations_cliff_and_ann_2"         , 120, FOMT_REFERENCE_GUIDE_PAGE_2 },
-#endif
-    { "newborn_congratulations_rick_and_karen"          , 121, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "newborn_congratulations_doctor_and_elli"         , 122, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "newborn_congratulations_mary_and_gray"           , 123, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "newborn_congratulations_thomas_and_harris"       , 124, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_supermarket_strawberry_seeds"          , 125, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_supermarket_pumpkin_seeds"             , 126, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_supermarket_spinach_seeds"             , 127, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_supermarket_blue_feather"              , 128, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_supermarket_large_rucksack"            , 129, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_mineral_clinic_bodigizer_xl"           , 130, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_mineral_clinic_turbojolt_xl"           , 131, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_saibara_blacksmith_brush"              , 132, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_saibara_blacksmith_milker"             , 133, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "new_stock_saibara_blacksmith_clippers"           , 134, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "notice_marys_library_day_off_change"             , 135, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "invitation_harvest_sprites_tea_party"            , 136, FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "staff_credits"                                   , 77 , FOMT_REFERENCE_GUIDE_PAGE_1 },
-    { "useful_controls"                                 , 78 , FOMT_REFERENCE_GUIDE_PAGE_1 },
+char const * const * const gReferenceGuideTables[] = {
+    /* 0x00 */ gReferenceGuide_HarvestSpriteMinigames,
+    /* 0x01 */ gReferenceGuide_FestivalHints,
+    /* 0x02 */ gReferenceGuide_Controls,
+    /* 0x03 */ gReferenceGuide_TelevisionControls,
+    /* 0x04 */ gReferenceGuide_MessageWindowControls,
+    /* 0x05 */ gReferenceGuide_DiaryWindowControls,
+    /* 0x06 */ gReferenceGuide_TownMapControls,
+    /* 0x07 */ gReferenceGuide_FarmMapControls,
+    /* 0x08 */ gReferenceGuide_ToolAndItemControls,
+    /* 0x09 */ gReferenceGuide_RaisingCrops,
+    /* 0x0A */ gReferenceGuide_SeasonalCrops,
+    /* 0x0B */ gReferenceGuide_Mines,
+    /* 0x0C */ gReferenceGuide_HowToCook,
+    /* 0x0D */ gReferenceGuide_StaminaAndFatigue,
+    /* 0x0E */ gReferenceGuide_SellPrice,
+    /* 0x0F */ gReferenceGuide_UsingTools,
+    /* 0x10 */ gReferenceGuide_Fishing,
+    /* 0x11 */ gReferenceGuide_AnimalCare,
+    /* 0x12 */ gReferenceGuide_NGCAWLProfilesTakakura,
+    /* 0x13 */ gReferenceGuide_NGCAWLProfilesRomana,
+    /* 0x14 */ gReferenceGuide_NGCAWLProfilesLumina,
+    /* 0x15 */ gReferenceGuide_NGCAWLProfilesSebastian,
+    /* 0x16 */ gReferenceGuide_NGCAWLProfilesWally,
+    /* 0x17 */ gReferenceGuide_NGCAWLProfilesChris,
+    /* 0x18 */ gReferenceGuide_NGCAWLProfilesHugh,
+    /* 0x19 */ gReferenceGuide_NGCAWLProfilesGrant,
+    /* 0x1A */ gReferenceGuide_NGCAWLProfilesSamantha,
+    /* 0x1B */ gReferenceGuide_NGCAWLProfilesKate,
+    /* 0x1C */ gReferenceGuide_NGCAWLProfilesGalen,
+    /* 0x1D */ gReferenceGuide_NGCAWLProfilesNina,
+    /* 0x1E */ gReferenceGuide_NGCAWLProfilesDaryl,
+    /* 0x1F */ gReferenceGuide_NGCAWLProfilesGustafa,
+    /* 0x20 */ gReferenceGuide_NGCAWLProfilesCody,
+    /* 0x21 */ gReferenceGuide_NGCAWLProfilesKassey,
+    /* 0x22 */ gReferenceGuide_NGCAWLProfilesPatrick,
+    /* 0x23 */ gReferenceGuide_NGCAWLProfilesMurray,
+    /* 0x24 */ gReferenceGuide_NGCAWLProfilesTim,
+    /* 0x25 */ gReferenceGuide_NGCAWLProfilesRuby,
+    /* 0x26 */ gReferenceGuide_NGCAWLProfilesNami,
+    /* 0x27 */ gReferenceGuide_NGCAWLProfilesRock,
+    /* 0x28 */ gReferenceGuide_NGCAWLProfilesGriffin,
+    /* 0x29 */ gReferenceGuide_NGCAWLProfilesMuffy,
+    /* 0x2A */ gReferenceGuide_NGCAWLProfilesCarter,
+    /* 0x2B */ gReferenceGuide_NGCAWLProfilesFlora,
+    /* 0x2C */ gReferenceGuide_NGCAWLProfilesVesta,
+    /* 0x2D */ gReferenceGuide_NGCAWLProfilesMarlin,
+    /* 0x2E */ gReferenceGuide_NGCAWLProfilesCelia,
+    /* 0x2F */ gReferenceGuide_NGCAWLProfilesHardy,
+    /* 0x30 */ gReferenceGuide_NGCAWLProfilesVan,
+    /* 0x31 */ gReferenceGuide_NGCAWLProfilesMooky,
+    /* 0x32 */ gReferenceGuide_NGCAWLProfilesChild,
+    /* 0x33 */ gReferenceGuide_NGCAWLProfilesNak,
+    /* 0x34 */ gReferenceGuide_NGCAWLProfilesNic,
+    /* 0x35 */ gReferenceGuide_NGCAWLProfilesFlak,
+    /* 0x36 */ gReferenceGuide_NGCAWLProfilesPlayer,
+    /* 0x37 */ gReferenceGuide_Cookbook1,
+    /* 0x38 */ gReferenceGuide_Cookbook2,
+    /* 0x39 */ gReferenceGuide_Cookbook3,
+    /* 0x3A */ gReferenceGuide_Cookbook4,
+    /* 0x3B */ gReferenceGuide_AcquiringKitchen,
+    /* 0x3C */ gReferenceGuide_HarvestSpriteHelp,
+    /* 0x3D */ gReferenceGuide_SaibaraBlacksmith,
+    /* 0x3E */ gReferenceGuide_Supermarket,
+    /* 0x3F */ gReferenceGuide_WoodcuttersHouse,
+    /* 0x40 */ gReferenceGuide_Clinic,
+    /* 0x41 */ gReferenceGuide_AjaWinery,
+    /* 0x42 */ gReferenceGuide_DougsInn,
+    /* 0x43 */ gReferenceGuide_KaiSeasideLodge,
+    /* 0x44 */ gReferenceGuide_PoultryFarm,
+    /* 0x45 */ gReferenceGuide_YodelFarm,
+    /* 0x46 */ gReferenceGuide_WonsShop,
+    /* 0x47 */ gReferenceGuide_VansShop,
+    /* 0x48 */ gReferenceGuide_RecordPlayerInstructions,
+    /* 0x49 */ gReferenceGuide_BathInstructions,
+    /* 0x4A */ gReferenceGuide_VaseInstructions,
+    /* 0x4B */ gReferenceGuide_Refrigerator,
+    /* 0x4C */ gReferenceGuide_Shelf,
+    /* 0x4D */ gReferenceGuide_NewYearCardCliffFirst,
+    /* 0x4E */ gReferenceGuide_NewYearCardCliffSecond,
+    /* 0x4F */ gReferenceGuide_NewYearCardCliffAndAnn,
+    /* 0x50 */ gReferenceGuide_NewYearCardDoctor,
+    /* 0x51 */ gReferenceGuide_NewYearCardDoctorAndElli,
+    /* 0x52 */ gReferenceGuide_NewYearCardMineralClinic,
+    /* 0x53 */ gReferenceGuide_NewYearCardPoultryFarm,
+    /* 0x54 */ gReferenceGuide_NewYearCardPoultryFarmLilliaAndRick,
+    /* 0x55 */ gReferenceGuide_NewYearCardPoultryFarmPlayerAndPopuri,
+    /* 0x56 */ gReferenceGuide_NewYearCardPoultryFarmLilliaRickAndKaren,
+    /* 0x57 */ gReferenceGuide_NewYearCardGray,
+    /* 0x58 */ gReferenceGuide_NewYearCardGrayWellWishes,
+    /* 0x59 */ gReferenceGuide_NewYearCardKai,
+    /* 0x5A */ gReferenceGuide_NewYearCardKaiAndPopuri,
+    /* 0x5B */ gReferenceGuide_NewYearCardJeff,
+    /* 0x5C */ gReferenceGuide_NewYearCardSaibara,
+    /* 0x5D */ gReferenceGuide_NewYearCardDoug,
+    /* 0x5E */ gReferenceGuide_NewYearCardDougToPlayerAndAnn,
+    /* 0x5F */ gReferenceGuide_NewYearCardCarter,
+    /* 0x60 */ gReferenceGuide_NewYearCardBasilAndAnna,
+    /* 0x61 */ gReferenceGuide_NewYearCardsMayAndBarley,
+    /* 0x62 */ gReferenceGuide_NewYearCardThomasAndHarris,
+    /* 0x63 */ gReferenceGuide_NewYearCardThomasAndHarrisTownSafety,
+    /* 0x64 */ gReferenceGuide_NewYearCardsMannaAndDuke,
+    /* 0x65 */ gReferenceGuide_NewYearCardEllen,
+    /* 0x66 */ gReferenceGuide_NewYearCardHarvestSprites,
+    /* 0x67 */ gReferenceGuide_NewYearCardPopuri,
+    /* 0x68 */ gReferenceGuide_NewYearCardAnn,
+    /* 0x69 */ gReferenceGuide_NewYearCardKaren,
+    /* 0x6A */ gReferenceGuide_NewYearCardElli,
+    /* 0x6B */ gReferenceGuide_NewYearCardMary,
+    /* 0x6C */ gReferenceGuide_NoticeDougsInnStoreHoursChange,
+    /* 0x6D */ gReferenceGuide_BirthdayCardPopuri,
+    /* 0x6E */ gReferenceGuide_BirthdayCardAnn,
+    /* 0x6F */ gReferenceGuide_BirthdayCardKaren,
+    /* 0x70 */ gReferenceGuide_BirthdayCardElli,
+    /* 0x71 */ gReferenceGuide_BirthdayCardMary,
+    /* 0x72 */ gReferenceGuide_BirthdayCardKai,
+    /* 0x73 */ gReferenceGuide_BirthdayCardCliff,
+    /* 0x74 */ gReferenceGuide_BirthdayCardDoctor,
+    /* 0x75 */ gReferenceGuide_NewbornCongratulationsKaiAndPopuri,
+    /* 0x76 */ gReferenceGuide_NewbornCongratulationsCliffAndAnn,
+    /* 0x77 */ gReferenceGuide_NewbornCongratulationsRickAndKaren,
+    /* 0x78 */ gReferenceGuide_NewbornCongratulationsDoctorAndElli,
+    /* 0x79 */ gReferenceGuide_NewbornCongratulationsMaryAndGray,
+    /* 0x7A */ gReferenceGuide_NewbornCongratulationsThomasAndHarris,
+    /* 0x7B */ gReferenceGuide_NewStockSupermarketStrawberrySeeds,
+    /* 0x7C */ gReferenceGuide_NewStockSupermarketPumpkinSeeds,
+    /* 0x7D */ gReferenceGuide_NewStockSupermarketSpinachSeeds,
+    /* 0x7E */ gReferenceGuide_NewStockSupermarketBlueFeather,
+    /* 0x7F */ gReferenceGuide_NewStockSupermarketLargeRucksack,
+    /* 0x80 */ gReferenceGuide_NewStockMineralClinicBodigizerXL,
+    /* 0x81 */ gReferenceGuide_NewStockMineralClinicTurbojoltXL,
+    /* 0x82 */ gReferenceGuide_NewStockSaibaraBlacksmithBrush,
+    /* 0x83 */ gReferenceGuide_NewStockSaibaraBlacksmithMilker,
+    /* 0x84 */ gReferenceGuide_NewStockSaibaraBlacksmithClippers,
+    /* 0x85 */ gReferenceGuide_NoticeMarysLibraryDayOffChange,
+    /* 0x86 */ gReferenceGuide_InvitationHarvestSpritesTeaParty,
+    /* 0x87 */ gReferenceGuide_StaffCredits,
+    /* 0x88 */ gReferenceGuide_UsefulControls,
 };

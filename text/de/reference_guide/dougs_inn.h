@@ -1,0 +1,17 @@
+ReferenceGuide gReferenceGuide_DougsInn = {
+    "Dougs Gasthof",
+    "·Dieses Restaurant hat ",
+    " sehr gutes Essen. ",
+    "Man kann aber kein ",
+    " Essen mitnehmen.",
+    "",
+    "·Tages- und Abendspeise-",
+    "karten sind unterschiedlich.",
+    "",
+    "·Geschäftszeiten:",
+    " 8-21 Uhr",
+    "",
+    "·Geschlossen:",
+    " Immer geöffnet",
+    nullptr,
+};

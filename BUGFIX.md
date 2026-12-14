@@ -14,7 +14,7 @@
 
 只启用修复时取消 `//#define BUGFIX` 的注释。启用地区统一时只取消 `//#define UNIFY_REGIONS` 的注释，`BUGFIX` 行可以继续注释；配置中的嵌套定义会自动启用它。恢复原版时把两个用户开关都重新注释。
 
-使用原有命令，例如 `make jp`；其他地区使用 `make us`、`make eu`、`make de`。[Makefile](Makefile) 会把实际生效的两个宏传给 Mary 和指南生成，并与原生源码使用同一配置，无需另行设置脚本宏。
+使用原有命令，例如 `make jp`；其他地区使用 `make us`、`make eu`、`make de`。指南随原生代码一起包含配置头，[Makefile](Makefile) 将相同的开关传给 Mary。
 
 全部1328个事件脚本的地区统一，以JP默认两个开关都关闭时的真实文本角色、主名和调用为对照；JP本身已确认的错误仍由 `BUGFIX` 修正。`UNIFY_REGIONS` 采用共同的文本名、声明顺序、条数及对应调用，各语言在这些角色下保留所选完整正文，不以海外变体的槽位并集扩充JP。真实译文、漏文、控制和数值修复继续由 `BUGFIX` 启用；正常措辞、复用及呈现取舍另由 `UNIFY_REGIONS` 启用。四时钟文本统一为JP已有八种时间角色，保留各版小时算术与格式；五处消息入口只在统一模式沿JP速率。其他原生代码、数据和资源仍按各条现有开关实现。采用内容及边界见[地区差异](REGIONAL_DIFFERENCES.md#unify-regions-scripts)。
 
@@ -244,7 +244,7 @@ JP 指南及三个海外版数据均为 50、120、200 G。
 
 仅交换 JP 小鱼和大鱼的出货价格，中鱼与其他物品不变。
 
-**相关文件：** [商品表](src/item.cc) · [JP 指南](text/jp/reference_guide/sell_price.cc) · [US 指南](text/us/reference_guide/sell_price.cc)
+**相关文件：** [商品表](src/item.cc) · [JP 指南](text/jp/reference_guide/sell_price.h) · [US 指南](text/us/reference_guide/sell_price.h)
 
 <a id="jp-livestock-sale-prices"></a>
 ### 获奖牛羊的高等级售价倒置
@@ -783,7 +783,7 @@ JP／US／EU是收获与失败；本栏实际读取收获数和失败数。
 
 移除制表前缀，保留原签名缩进。
 
-**相关文件：** [JP](text/jp/reference_guide/birthday_card_kai.cc) · [US](text/us/reference_guide/birthday_card_kai.cc) · [EU](text/eu/reference_guide/birthday_card_kai.cc) · [DE](text/de/reference_guide/birthday_card_kai.cc)
+**相关文件：** [JP](text/jp/reference_guide/birthday_card_kai.h) · [US](text/us/reference_guide/birthday_card_kai.h) · [EU](text/eu/reference_guide/birthday_card_kai.h) · [DE](text/de/reference_guide/birthday_card_kai.h)
 
 <a id="horse-race-prize-exit-prompt"></a>
 ### 赛马兑奖退出问句的肯否含义反向
@@ -1010,7 +1010,7 @@ JP及US／EU的茶叶原料与成品茶名称不同，DE两者原道具名和说
 
 原版茶叶与成品茶均称Entspannungstee。统一将茶叶道具名、说明首行和指南原料写为 `Entspann.-Teeblätter`（20字符）；这是为适配GBA料理列表20格宽度采用的界面缩写，非官方简称。完整名称 `Entspannungsteeblätter`（22字符）来自重制版德文道具文本。成品茶名称保持原样。
 
-**相关文件：** [配方](text/de/reference_guide/cookbook_4.cc) · [JP对应文件](text/jp/reference_guide/cookbook_4.cc) · [US对应文件](text/us/reference_guide/cookbook_4.cc) · [EU对应文件](text/eu/reference_guide/cookbook_4.cc) · [德文茶与茶叶](text/de/item_2.cc) · [JP对应文件](text/jp/item_2.cc) · [US对应文件](text/us/item_2.cc) · [EU对应文件](text/eu/item_2.cc) · [料理列表20格区域](src/scene_cooking.cc:11698) · [绘制边界](src/font_draw.cc:240) · [重制版德文道具名](../SoSFoMTTextDump/SoSFoMTTextDump/DE/msg_Item.txt:915)
+**相关文件：** [配方](text/de/reference_guide/cookbook_4.h) · [JP对应文件](text/jp/reference_guide/cookbook_4.h) · [US对应文件](text/us/reference_guide/cookbook_4.h) · [EU对应文件](text/eu/reference_guide/cookbook_4.h) · [德文茶与茶叶](text/de/item_2.cc) · [JP对应文件](text/jp/item_2.cc) · [US对应文件](text/us/item_2.cc) · [EU对应文件](text/eu/item_2.cc) · [料理列表20格区域](src/scene_cooking.cc:11698) · [绘制边界](src/font_draw.cc:240) · [重制版德文道具名](../SoSFoMTTextDump/SoSFoMTTextDump/DE/msg_Item.txt:915)
 
 <a id="barn-fodder-text"></a>
 ### 畜棚及牛羊商店把牧草称作鸡饲料
@@ -1836,7 +1836,7 @@ JP 晴天讲“不晒太阳会萎蔫”，雨天讲“只晒太阳也不行”�
 
 贺卡标题Ann改为本作已有的Anna；不改人物身份或收信条件。
 
-**相关文件：** [贺卡标题与署名](text/us/reference_guide/new_year_card_basil_and_anna.cc) · [JP对应文件](text/jp/reference_guide/new_year_card_basil_and_anna.cc) · [EU对应文件](text/eu/reference_guide/new_year_card_basil_and_anna.cc) · [DE对应文件](text/de/reference_guide/new_year_card_basil_and_anna.cc)
+**相关文件：** [贺卡标题与署名](text/us/reference_guide/new_year_card_basil_and_anna.h) · [JP对应文件](text/jp/reference_guide/new_year_card_basil_and_anna.h) · [EU对应文件](text/eu/reference_guide/new_year_card_basil_and_anna.h) · [DE对应文件](text/de/reference_guide/new_year_card_basil_and_anna.h)
 
 <a id="audit-c05"></a>
 ### DE：Lumina 的祖母误写成 Manna
@@ -1857,7 +1857,7 @@ JP 晴天讲“不晒太阳会萎蔫”，雨天讲“只晒太阳也不行”�
 
 Lumina祖母改为本作已有的Romana，不再指向Manna。
 
-**相关文件：** [Lumina 介绍](text/de/reference_guide/ngc_awl_profiles_lumina.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_lumina.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_lumina.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_lumina.cc)
+**相关文件：** [Lumina 介绍](text/de/reference_guide/ngc_awl_profiles_lumina.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_lumina.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_lumina.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_lumina.h)
 
 <a id="audit-c06"></a>
 ### US／EU：Sebastian 介绍中的 Romana 误写成 Manna
@@ -1878,7 +1878,7 @@ JP／DE 及本段前后的人物关系一致，英文中途换成了另一人。
 
 Sebastian服务对象改为本作已有的Romana。
 
-**相关文件：** [Sebastian 介绍](text/us/reference_guide/ngc_awl_profiles_sebastian.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_sebastian.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_sebastian.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_sebastian.cc)
+**相关文件：** [Sebastian 介绍](text/us/reference_guide/ngc_awl_profiles_sebastian.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_sebastian.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_sebastian.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_sebastian.h)
 
 <a id="audit-c07"></a>
 ### 海外三版：Gustafa 的祖先经历写成本人经历
@@ -1899,7 +1899,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 按JP保留家族世代服务宫廷的身世，将主语从本人改为祖先。
 
-**相关文件：** [Gustafa 介绍](text/jp/reference_guide/ngc_awl_profiles_gustafa.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_gustafa.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_gustafa.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_gustafa.cc)
+**相关文件：** [Gustafa 介绍](text/jp/reference_guide/ngc_awl_profiles_gustafa.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_gustafa.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_gustafa.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_gustafa.h)
 
 <a id="audit-c08"></a>
 ### 海外三版：Griffin 被家人厌弃，翻成因爱家而定居
@@ -1920,7 +1920,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 按JP恢复四处流浪、被家人厌弃及独自来到谷地的先后关系，不增添定居动机。
 
-**相关文件：** [Griffin 介绍](text/jp/reference_guide/ngc_awl_profiles_griffin.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_griffin.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_griffin.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_griffin.cc)
+**相关文件：** [Griffin 介绍](text/jp/reference_guide/ngc_awl_profiles_griffin.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_griffin.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_griffin.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_griffin.h)
 
 <a id="audit-c09"></a>
 ### 海外三版：Hardy 入住腾出的房屋，写成跟随 Galen 来村
@@ -1941,7 +1941,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 明确Nina去世、Galen搬出之后，Hardy才入住旧居；不再说两人结伴来到村子。
 
-**相关文件：** [Hardy 介绍](text/jp/reference_guide/ngc_awl_profiles_hardy.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_hardy.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_hardy.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_hardy.cc)
+**相关文件：** [Hardy 介绍](text/jp/reference_guide/ngc_awl_profiles_hardy.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_hardy.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_hardy.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_hardy.h)
 
 <a id="audit-c10"></a>
 ### DE：儿子介绍使用了错误的姓名标记
@@ -1962,7 +1962,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 仅正文的父亲姓名标记改为<cp>，标题的孩子姓名<cs>保持。
 
-**相关文件：** [儿子介绍](text/de/reference_guide/ngc_awl_profiles_child.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_child.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_child.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_child.cc)
+**相关文件：** [儿子介绍](text/de/reference_guide/ngc_awl_profiles_child.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_child.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_child.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_child.h)
 
 <a id="audit-c11"></a>
 ### 海外三版：一家三口写成三个儿子
@@ -1983,7 +1983,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 按JP一家三口恢复为夫妻及一个儿子，不再写成三个儿子。
 
-**相关文件：** [联机主角介绍](text/us/reference_guide/ngc_awl_profiles_player.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_player.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_player.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_player.cc)
+**相关文件：** [联机主角介绍](text/us/reference_guide/ngc_awl_profiles_player.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_player.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_player.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_player.h)
 
 <a id="audit-c12"></a>
 ### Wally：马拉松教练变成赛事组织者
@@ -2006,7 +2006,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 恢复在城里公司任马拉松教练的职业，以及与妻子和儿子住在谷地；不误写本人居住在城里。
 
-**相关文件：** [日文介绍](text/jp/reference_guide/ngc_awl_profiles_wally.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_wally.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_wally.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_wally.cc)
+**相关文件：** [日文介绍](text/jp/reference_guide/ngc_awl_profiles_wally.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_wally.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_wally.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_wally.h)
 
 <a id="audit-c13"></a>
 ### Galen：“平时安静”变成“通常很快乐”
@@ -2031,7 +2031,7 @@ Sebastian服务对象改为本作已有的Romana。
 
 将通常很快乐改为通常很安静，保留失去妻子的上下文。
 
-**相关文件：** [日文介绍](text/jp/reference_guide/ngc_awl_profiles_galen.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_galen.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_galen.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_galen.cc)
+**相关文件：** [日文介绍](text/jp/reference_guide/ngc_awl_profiles_galen.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_galen.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_galen.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_galen.h)
 
 <a id="audit-f01"></a>
 ### US：卡莲初次见面的 `You name`
@@ -2142,7 +2142,7 @@ GBA 姓名栏和自我介绍直接冲突；JP 的バァン及同期联动商人�
 
 **判断依据：**
 
-本作 [Ruby 的 NGC 人物介绍](text/us/reference_guide/ngc_awl_profiles_ruby.cc)、[Rock 简介中的父母称呼](text/us/reference_guide/ngc_awl_profiles_rock.cc)和 [NGC 人物选择菜单](data/scripts/EventScript_0316_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser.mary.c)均直接写 Ruby；EU、DE 对应内容也一致。因此这次修复不是单纯借用其他作品的名字，而是与本作已存在的同一角色介绍统一。
+本作 [Ruby 的 NGC 人物介绍](text/us/reference_guide/ngc_awl_profiles_ruby.h)、[Rock 简介中的父母称呼](text/us/reference_guide/ngc_awl_profiles_rock.h)和 [NGC 人物选择菜单](data/scripts/EventScript_0316_SystemMenu_GameCubeLinkAWLCharacterProfileBrowser.mary.c)均直接写 Ruby；EU、DE 对应内容也一致。因此这次修复不是单纯借用其他作品的名字，而是与本作已存在的同一角色介绍统一。
 
 | 作品时期 | 料理旅馆经营者 | 旅行商人 |
 | --- | --- | --- |
@@ -2612,7 +2612,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 四版均列出普通、好、高品质三种鸡蛋，使用各版本道具名称，价格分别为50／60／80G；海外指南以这三行替换原普通蛋、温泉蛋和金蛋三行。S／M／L仅用于说明等级对应，不写入名称。海外胡萝卜改为120G，未改实际商品价格。
 
-**相关文件：** [JP 指南](text/jp/reference_guide/sell_price.cc) · [US对应文件](text/us/reference_guide/sell_price.cc) · [EU对应文件](text/eu/reference_guide/sell_price.cc) · [DE对应文件](text/de/reference_guide/sell_price.cc) · [实际数据](src/item.cc)
+**相关文件：** [JP 指南](text/jp/reference_guide/sell_price.h) · [US对应文件](text/us/reference_guide/sell_price.h) · [EU对应文件](text/eu/reference_guide/sell_price.h) · [DE对应文件](text/de/reference_guide/sell_price.h) · [实际数据](src/item.cc)
 
 <a id="audit-b02"></a>
 ### 海外三版：图书馆休馆日变更方向写反
@@ -2633,7 +2633,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 将休馆日变更改为星期一改星期四，沿用本版既有星期名称。
 
-**相关文件：** [通知原文](text/us/reference_guide/notice_marys_library_day_off_change.cc) · [JP对应文件](text/jp/reference_guide/notice_marys_library_day_off_change.cc) · [EU对应文件](text/eu/reference_guide/notice_marys_library_day_off_change.cc) · [DE对应文件](text/de/reference_guide/notice_marys_library_day_off_change.cc) · [婚前后告示](data/scripts/EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign.mary.c)
+**相关文件：** [通知原文](text/us/reference_guide/notice_marys_library_day_off_change.h) · [JP对应文件](text/jp/reference_guide/notice_marys_library_day_off_change.h) · [EU对应文件](text/eu/reference_guide/notice_marys_library_day_off_change.h) · [DE对应文件](text/de/reference_guide/notice_marys_library_day_off_change.h) · [婚前后告示](data/scripts/EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign.mary.c)
 
 <a id="audit-b03"></a>
 ### 海外三版：牛羊牧场指南说可以卖鸡
@@ -2654,7 +2654,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 只将可出售动物改为牛与羊，保持牛羊牧场的其他说明。
 
-**相关文件：** [指南](text/us/reference_guide/yodel_farm.cc) · [JP对应文件](text/jp/reference_guide/yodel_farm.cc) · [EU对应文件](text/eu/reference_guide/yodel_farm.cc) · [DE对应文件](text/de/reference_guide/yodel_farm.cc) · [商店处理](src/scene_yodel_ranch_shop.cc)
+**相关文件：** [指南](text/us/reference_guide/yodel_farm.h) · [JP对应文件](text/jp/reference_guide/yodel_farm.h) · [EU对应文件](text/eu/reference_guide/yodel_farm.h) · [DE对应文件](text/de/reference_guide/yodel_farm.h) · [商店处理](src/scene_yodel_ranch_shop.cc)
 
 <a id="audit-b04"></a>
 ### 海外三版：诊所营业时间表述错误，德版采用24小时制
@@ -2675,7 +2675,7 @@ DE其它配偶的同类生日事件已有完整的本地化收尾。直接采用
 
 US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
-**相关文件：** [指南](text/us/reference_guide/clinic.cc) · [JP对应文件](text/jp/reference_guide/clinic.cc) · [EU对应文件](text/eu/reference_guide/clinic.cc) · [DE对应文件](text/de/reference_guide/clinic.cc) · [营业告示](data/scripts/EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign.mary.c)
+**相关文件：** [指南](text/us/reference_guide/clinic.h) · [JP对应文件](text/jp/reference_guide/clinic.h) · [EU对应文件](text/eu/reference_guide/clinic.h) · [DE对应文件](text/de/reference_guide/clinic.h) · [营业告示](data/scripts/EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign.mary.c)
 
 <a id="audit-b05"></a>
 ### 海外三版：料理指南多写一个重复选项
@@ -2696,7 +2696,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 移除重复的“重新开始”解释，恢复现有料理菜单中的“另选食谱”及返回食谱选择说明。
 
-**相关文件：** [指南](text/us/reference_guide/how_to_cook.cc) · [JP对应文件](text/jp/reference_guide/how_to_cook.cc) · [EU对应文件](text/eu/reference_guide/how_to_cook.cc) · [DE对应文件](text/de/reference_guide/how_to_cook.cc) · [实际菜单调用](src/scene_cooking.cc)
+**相关文件：** [指南](text/us/reference_guide/how_to_cook.h) · [JP对应文件](text/jp/reference_guide/how_to_cook.h) · [EU对应文件](text/eu/reference_guide/how_to_cook.h) · [DE对应文件](text/de/reference_guide/how_to_cook.h) · [实际菜单调用](src/scene_cooking.cc)
 
 <a id="audit-b06"></a>
 ### DE：秘银锄头误写成秘银镰刀
@@ -2717,7 +2717,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 仅锄头段的Mythrilsichel（秘银镰刀）改为同版Mythrilhacke（秘银锄头）；真正的镰刀段不变。
 
-**相关文件：** [工具指南](text/de/reference_guide/using_tools_1.cc) · [JP对应文件](text/jp/reference_guide/using_tools_1.cc) · [US对应文件](text/us/reference_guide/using_tools_1.cc) · [EU对应文件](text/eu/reference_guide/using_tools_1.cc)
+**相关文件：** [工具指南](text/de/reference_guide/using_tools.h) · [JP对应文件](text/jp/reference_guide/using_tools.h) · [US对应文件](text/us/reference_guide/using_tools.h) · [EU对应文件](text/eu/reference_guide/using_tools.h)
 
 <a id="audit-b07"></a>
 ### DE：计步器“装备”误译成“升级”
@@ -2738,7 +2738,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 将计步器的升级动词改为装备动词，不新增计步器升级功能。
 
-**相关文件：** [计步器段落](text/de/reference_guide/using_tools_1.cc) · [JP对应文件](text/jp/reference_guide/using_tools_1.cc) · [US对应文件](text/us/reference_guide/using_tools_1.cc) · [EU对应文件](text/eu/reference_guide/using_tools_1.cc)
+**相关文件：** [计步器段落](text/de/reference_guide/using_tools.h) · [JP对应文件](text/jp/reference_guide/using_tools.h) · [US对应文件](text/us/reference_guide/using_tools.h) · [EU对应文件](text/eu/reference_guide/using_tools.h)
 
 <a id="audit-b08"></a>
 ### 海外三版：四种作物最终收获阶段写成开花
@@ -2759,7 +2759,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 将四种可重复收获作物的成熟阶段改为Ripe／Reife，保留实际花卉的开花说明。
 
-**相关文件：** [四版对应的作物指南](text/us/reference_guide/seasonal_crops.cc) · [JP对应文件](text/jp/reference_guide/seasonal_crops.cc) · [EU对应文件](text/eu/reference_guide/seasonal_crops.cc) · [DE对应文件](text/de/reference_guide/seasonal_crops.cc)
+**相关文件：** [四版对应的作物指南](text/us/reference_guide/seasonal_crops.h) · [JP对应文件](text/jp/reference_guide/seasonal_crops.h) · [EU对应文件](text/eu/reference_guide/seasonal_crops.h) · [DE对应文件](text/de/reference_guide/seasonal_crops.h)
 
 <a id="audit-b09"></a>
 ### 海外三版：疲劳段落错写成体力效果
@@ -2780,7 +2780,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 仅疲劳段改为增加疲劳；不修改前面的体力说明或食物数值。
 
-**相关文件：** [体力／疲劳指南](text/us/reference_guide/stamina_and_fatigue.cc) · [JP对应文件](text/jp/reference_guide/stamina_and_fatigue.cc) · [EU对应文件](text/eu/reference_guide/stamina_and_fatigue.cc) · [DE对应文件](text/de/reference_guide/stamina_and_fatigue.cc)
+**相关文件：** [体力／疲劳指南](text/us/reference_guide/stamina_and_fatigue.h) · [JP对应文件](text/jp/reference_guide/stamina_and_fatigue.h) · [EU对应文件](text/eu/reference_guide/stamina_and_fatigue.h) · [DE对应文件](text/de/reference_guide/stamina_and_fatigue.h)
 
 <a id="audit-b10"></a>
 ### DE：冰箱让一次“购买更多”写成“烹饪更多”
@@ -2801,7 +2801,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 将冰箱扩容的结果改为一次购买更多，保留既有厨房及储物机制。
 
-**相关文件：** [杂货店指南](text/de/reference_guide/supermarket.cc) · [JP对应文件](text/jp/reference_guide/supermarket.cc) · [US对应文件](text/us/reference_guide/supermarket.cc) · [EU对应文件](text/eu/reference_guide/supermarket.cc)
+**相关文件：** [杂货店指南](text/de/reference_guide/supermarket.h) · [JP对应文件](text/jp/reference_guide/supermarket.h) · [US对应文件](text/us/reference_guide/supermarket.h) · [EU对应文件](text/eu/reference_guide/supermarket.h)
 
 <a id="audit-b11"></a>
 ### 海外三版：霍安出售的种子是否随季节变化，含义写反
@@ -2822,7 +2822,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 明确霍安全年出售相同种子；保留种植仍受季节限制的说明。
 
-**相关文件：** [指南](text/us/reference_guide/wons_shop.cc) · [JP对应文件](text/jp/reference_guide/wons_shop.cc) · [EU对应文件](text/eu/reference_guide/wons_shop.cc) · [DE对应文件](text/de/reference_guide/wons_shop.cc) · [商品加入逻辑](src/scene_won_shop.cc)
+**相关文件：** [指南](text/us/reference_guide/wons_shop.h) · [JP对应文件](text/jp/reference_guide/wons_shop.h) · [EU对应文件](text/eu/reference_guide/wons_shop.h) · [DE对应文件](text/de/reference_guide/wons_shop.h) · [商品加入逻辑](src/scene_won_shop.cc)
 
 <a id="audit-b13"></a>
 ### 锤子指南：海外漏掉银锤说明，日版次数也存在问题
@@ -2853,7 +2853,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 按已核实的充分蓄力条件改为铜锤大石3次、银锤大石2次／岩石6次、秘银1／2次。海外补银阶；不修改此前否决的银锤物品描述。
 
-**相关文件：** [蓄力等级](src/player_actor.cc#L12232) · [效果表](src/animal_data.cc#L95) · [石块耐久处理](src/field.cc#L209) · [日文指南](text/jp/reference_guide/using_tools_1.cc) · [US对应文件](text/us/reference_guide/using_tools_1.cc) · [EU对应文件](text/eu/reference_guide/using_tools_1.cc) · [DE对应文件](text/de/reference_guide/using_tools_1.cc)
+**相关文件：** [蓄力等级](src/player_actor.cc#L12232) · [效果表](src/animal_data.cc#L95) · [石块耐久处理](src/field.cc#L209) · [日文指南](text/jp/reference_guide/using_tools.h) · [US对应文件](text/us/reference_guide/using_tools.h) · [EU对应文件](text/eu/reference_guide/using_tools.h) · [DE对应文件](text/de/reference_guide/using_tools.h)
 
 <a id="audit-b14"></a>
 ### 房屋“两阶段扩建”误译成“建造二楼”
@@ -2876,7 +2876,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 海外改为房屋可扩建两次，不再把第二阶段写成建造二楼。
 
-**相关文件：** [木工指南](text/us/reference_guide/woodcutters_house.cc) · [JP对应文件](text/jp/reference_guide/woodcutters_house.cc) · [EU对应文件](text/eu/reference_guide/woodcutters_house.cc) · [DE对应文件](text/de/reference_guide/woodcutters_house.cc) · [房屋扩建等级](src/farm_house.cc:171)
+**相关文件：** [木工指南](text/us/reference_guide/woodcutters_house.h) · [JP对应文件](text/jp/reference_guide/woodcutters_house.h) · [EU对应文件](text/eu/reference_guide/woodcutters_house.h) · [DE对应文件](text/de/reference_guide/woodcutters_house.h) · [房屋扩建等级](src/farm_house.cc:171)
 
 <a id="audit-b15"></a>
 ### 孵化箱随鸡舍扩建增加，误译成可以购买
@@ -2901,7 +2901,7 @@ US／EU改为9AM—4PM；DE改为9—16 Uhr，按本版24小时制。
 
 US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutkästen wird sich auf 2 erhöhen.`。按指南宽度分行，不另加“instead of 1／statt einem”，不改扩建机制。
 
-**相关文件：** [指南原文](text/de/reference_guide/woodcutters_house.cc) · [JP对应文件](text/jp/reference_guide/woodcutters_house.cc) · [US对应文件](text/us/reference_guide/woodcutters_house.cc) · [EU对应文件](text/eu/reference_guide/woodcutters_house.cc) · [孵化箱数量](src/coop.cc:83) · [重制版英文](../SoSFoMTTextDump/SoSFoMTTextDump/US/msg_Book.txt:1575) · [重制版德文](../SoSFoMTTextDump/SoSFoMTTextDump/DE/msg_Book.txt:1618)
+**相关文件：** [指南原文](text/de/reference_guide/woodcutters_house.h) · [JP对应文件](text/jp/reference_guide/woodcutters_house.h) · [US对应文件](text/us/reference_guide/woodcutters_house.h) · [EU对应文件](text/eu/reference_guide/woodcutters_house.h) · [孵化箱数量](src/coop.cc:83) · [重制版英文](../SoSFoMTTextDump/SoSFoMTTextDump/US/msg_Book.txt:1575) · [重制版德文](../SoSFoMTTextDump/SoSFoMTTextDump/DE/msg_Book.txt:1618)
 
 <a id="audit-b16"></a>
 ### 德文鸡饲料制作提示把“玉米”泛化成“谷物”
@@ -2924,7 +2924,7 @@ US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutk�
 
 按既有饲料制作原料将Getreide（谷物）限定为Mais（玉米）。
 
-**相关文件：** [德文指南](text/de/reference_guide/poultry_farm.cc) · [JP对应文件](text/jp/reference_guide/poultry_farm.cc) · [US对应文件](text/us/reference_guide/poultry_farm.cc) · [EU对应文件](text/eu/reference_guide/poultry_farm.cc) · [水车材料判断](data/scripts/EventScript_0173_LocationInteraction_Farm_UseWaterMill.mary.c:27)
+**相关文件：** [德文指南](text/de/reference_guide/poultry_farm.h) · [JP对应文件](text/jp/reference_guide/poultry_farm.h) · [US对应文件](text/us/reference_guide/poultry_farm.h) · [EU对应文件](text/eu/reference_guide/poultry_farm.h) · [水车材料判断](data/scripts/EventScript_0173_LocationInteraction_Farm_UseWaterMill.mary.c:27)
 
 <a id="audit-d01"></a>
 ### US／EU：Nina 缺少第一段解锁边界
@@ -2945,7 +2945,7 @@ US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutk�
 
 在现有第一段后恢复<111>，正文不重写。
 
-**相关文件：** [Nina 原文](text/us/reference_guide/ngc_awl_profiles_nina.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_nina.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_nina.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_nina.cc)
+**相关文件：** [Nina 原文](text/us/reference_guide/ngc_awl_profiles_nina.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_nina.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_nina.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_nina.h)
 
 <a id="audit-d02"></a>
 ### 海外三版：Griffin 缺少第二段解锁边界
@@ -2966,7 +2966,7 @@ US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutk�
 
 在既有第二段之后恢复<222>，与Griffin其他段落修复一起保留完整正文。
 
-**相关文件：** [Griffin 原文](text/us/reference_guide/ngc_awl_profiles_griffin.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_griffin.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_griffin.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_griffin.cc)
+**相关文件：** [Griffin 原文](text/us/reference_guide/ngc_awl_profiles_griffin.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_griffin.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_griffin.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_griffin.h)
 
 <a id="audit-d03"></a>
 ### 海外三版：Nak 缺少第二段解锁边界
@@ -2987,7 +2987,7 @@ US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutk�
 
 在现有第二段后恢复<332>，不调整解锁函数。
 
-**相关文件：** [Nak 原文](text/us/reference_guide/ngc_awl_profiles_nak.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_nak.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_nak.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_nak.cc) · [边界读取逻辑](src/scene_reference_page.cc)
+**相关文件：** [Nak 原文](text/us/reference_guide/ngc_awl_profiles_nak.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_nak.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_nak.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_nak.h) · [边界读取逻辑](src/scene_reference_page.cc)
 
 <a id="audit-d04"></a>
 ### DE：四本指南／贺卡的标题缺失，正文第一句占据固定标题位置
@@ -3011,7 +3011,7 @@ US／EU采用 `You will have 2 Incubators.`；DE采用 `Die Anzahl deiner Brutk�
 
 DE四页补回固定标题，同时把原本占据标题的有效第一句保留到正文开头；不删除原内容。
 
-**相关文件：** [例：Samantha](text/de/reference_guide/ngc_awl_profiles_samantha.cc) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_samantha.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_samantha.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_samantha.cc) · [例：Gray 贺卡](text/de/reference_guide/new_year_card_gray.cc) · [JP对应文件](text/jp/reference_guide/new_year_card_gray.cc) · [US对应文件](text/us/reference_guide/new_year_card_gray.cc) · [EU对应文件](text/eu/reference_guide/new_year_card_gray.cc)
+**相关文件：** [例：Samantha](text/de/reference_guide/ngc_awl_profiles_samantha.h) · [JP对应文件](text/jp/reference_guide/ngc_awl_profiles_samantha.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_samantha.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_samantha.h) · [例：Gray 贺卡](text/de/reference_guide/new_year_card_gray.h) · [JP对应文件](text/jp/reference_guide/new_year_card_gray.h) · [US对应文件](text/us/reference_guide/new_year_card_gray.h) · [EU对应文件](text/eu/reference_guide/new_year_card_gray.h)
 
 <a id="audit-d05"></a>
 ### DE：食谱中的黄油小标题缺失
@@ -3032,7 +3032,7 @@ DE四页补回固定标题，同时把原本占据标题的有效第一句保留
 
 在原黄油材料列表前恢复☆Butter（黄油）小标题，保留后续黄油面包标题。
 
-**相关文件：** [食谱对应段落](text/de/reference_guide/cookbook_2.cc) · [JP对应文件](text/jp/reference_guide/cookbook_2.cc) · [US对应文件](text/us/reference_guide/cookbook_2.cc) · [EU对应文件](text/eu/reference_guide/cookbook_2.cc)
+**相关文件：** [食谱对应段落](text/de/reference_guide/cookbook_2.h) · [JP对应文件](text/jp/reference_guide/cookbook_2.h) · [US对应文件](text/us/reference_guide/cookbook_2.h) · [EU对应文件](text/eu/reference_guide/cookbook_2.h)
 
 <a id="audit-d06"></a>
 ### Wally：海外缺两段
@@ -3065,7 +3065,7 @@ DE 在对应句之后结束：
 
 Wally补回因腿病退役后当教练，以及希望儿子成为一流运动员、每天陪他慢跑两段；恢复<041>／<042>分界，已有标记不重复插入。
 
-**相关文件：** [JP人物介绍](text/jp/reference_guide/ngc_awl_profiles_wally.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_wally.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_wally.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_wally.cc)
+**相关文件：** [JP人物介绍](text/jp/reference_guide/ngc_awl_profiles_wally.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_wally.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_wally.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_wally.h)
 
 <a id="audit-d07"></a>
 ### Hugh：海外缺两段
@@ -3098,7 +3098,7 @@ DE 仅有：
 
 Hugh补回害怕童年欺负他的Kate，以及从学步前接受父亲训练、将来可能超越父亲两段；保留<061>并恢复<062>。
 
-**相关文件：** [JP](text/jp/reference_guide/ngc_awl_profiles_hugh.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_hugh.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_hugh.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_hugh.cc)
+**相关文件：** [JP](text/jp/reference_guide/ngc_awl_profiles_hugh.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_hugh.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_hugh.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_hugh.h)
 
 <a id="audit-d08"></a>
 ### Samantha：海外缺两段
@@ -3131,7 +3131,7 @@ DE 对应内容：
 
 Samantha补回严格保守、认为普通最好，以及经常待在家中两段；恢复<081>／<082>。
 
-**相关文件：** [JP](text/jp/reference_guide/ngc_awl_profiles_samantha.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_samantha.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_samantha.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_samantha.cc)
+**相关文件：** [JP](text/jp/reference_guide/ngc_awl_profiles_samantha.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_samantha.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_samantha.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_samantha.h)
 
 <a id="audit-d09"></a>
 ### Galen：海外缺最后一段
@@ -3162,7 +3162,7 @@ DE 在对应句结束：
 
 Galen补回妻子去世后一直悲伤、生活寂寞的末段，并恢复<102>；保留已有迁居正文。
 
-**相关文件：** [JP人物介绍](text/jp/reference_guide/ngc_awl_profiles_galen.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_galen.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_galen.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_galen.cc)
+**相关文件：** [JP人物介绍](text/jp/reference_guide/ngc_awl_profiles_galen.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_galen.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_galen.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_galen.h)
 
 <a id="audit-d10"></a>
 ### Daryl：海外缺两段
@@ -3195,7 +3195,7 @@ DE 仅有：
 
 Daryl补回童年被牛重伤后怕牛、研究克隆优良牛发财两段；恢复<121>／<122>。
 
-**相关文件：** [JP](text/jp/reference_guide/ngc_awl_profiles_daryl.cc) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_daryl.cc) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_daryl.cc) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_daryl.cc) · [人物介绍显示条件](src/scene_reference_page.cc:678)
+**相关文件：** [JP](text/jp/reference_guide/ngc_awl_profiles_daryl.h) · [US对应文件](text/us/reference_guide/ngc_awl_profiles_daryl.h) · [EU对应文件](text/eu/reference_guide/ngc_awl_profiles_daryl.h) · [DE对应文件](text/de/reference_guide/ngc_awl_profiles_daryl.h) · [人物介绍显示条件](src/scene_reference_page.cc:678)
 
 <a id="audit-f02"></a>
 ### JP：味噌汤食谱的锅写成 `なぺ`
@@ -3216,7 +3216,7 @@ Daryl补回童年被牛重伤后怕牛、研究克隆优良牛发财两段；恢
 
 JP食谱なぺ改为已有正确锅名なべ。
 
-**相关文件：** [味噌汤食谱](text/jp/reference_guide/cookbook_1.cc) · [US对应文件](text/us/reference_guide/cookbook_1.cc) · [EU对应文件](text/eu/reference_guide/cookbook_1.cc) · [DE对应文件](text/de/reference_guide/cookbook_1.cc)
+**相关文件：** [味噌汤食谱](text/jp/reference_guide/cookbook_1.h) · [US对应文件](text/us/reference_guide/cookbook_1.h) · [EU对应文件](text/eu/reference_guide/cookbook_1.h) · [DE对应文件](text/de/reference_guide/cookbook_1.h)
 
 <a id="audit-f03"></a>
 ### 海外三版：食谱牛奶单词残缺
@@ -3237,7 +3237,7 @@ JP食谱なぺ改为已有正确锅名なべ。
 
 海外食谱Mil补全为Milk／Milch，使用本版既有牛奶名称。
 
-**相关文件：** [食谱原文](text/de/reference_guide/cookbook_4.cc) · [JP对应文件](text/jp/reference_guide/cookbook_4.cc) · [US对应文件](text/us/reference_guide/cookbook_4.cc) · [EU对应文件](text/eu/reference_guide/cookbook_4.cc)
+**相关文件：** [食谱原文](text/de/reference_guide/cookbook_4.h) · [JP对应文件](text/jp/reference_guide/cookbook_4.h) · [US对应文件](text/us/reference_guide/cookbook_4.h) · [EU对应文件](text/eu/reference_guide/cookbook_4.h)
 
 <a id="audit-f04"></a>
 ### DE：酱油名称出现错误字符
@@ -3258,7 +3258,7 @@ JP食谱なぺ改为已有正确锅名なべ。
 
 DE食谱Soyasoﾟe改为另一本食谱已有的Soyasoße（酱油）。
 
-**相关文件：** [错误文本](text/de/reference_guide/cookbook_4.cc) · [JP对应文件](text/jp/reference_guide/cookbook_4.cc) · [US对应文件](text/us/reference_guide/cookbook_4.cc) · [EU对应文件](text/eu/reference_guide/cookbook_4.cc) · [已有正确拼写](text/de/reference_guide/cookbook_2.cc) · [JP对应文件](text/jp/reference_guide/cookbook_2.cc) · [US对应文件](text/us/reference_guide/cookbook_2.cc) · [EU对应文件](text/eu/reference_guide/cookbook_2.cc)
+**相关文件：** [错误文本](text/de/reference_guide/cookbook_4.h) · [JP对应文件](text/jp/reference_guide/cookbook_4.h) · [US对应文件](text/us/reference_guide/cookbook_4.h) · [EU对应文件](text/eu/reference_guide/cookbook_4.h) · [已有正确拼写](text/de/reference_guide/cookbook_2.h) · [JP对应文件](text/jp/reference_guide/cookbook_2.h) · [US对应文件](text/us/reference_guide/cookbook_2.h) · [EU对应文件](text/eu/reference_guide/cookbook_2.h)
 
 <a id="winery-day-off"></a>
 ### 酒庄告示休息日错误
@@ -3315,7 +3315,7 @@ JP是“即使LV5也无法击碎”；这个调查说明不等于已检查玩家
 
 把指南中的两个数字改为实际出货价，沿用各版排版。
 
-**相关文件：** [物品价格](src/item.cc) · [出货结算](src/shipping_bin.cc) · [JP](text/jp/reference_guide/sell_price.cc) · [US](text/us/reference_guide/sell_price.cc) · [EU](text/eu/reference_guide/sell_price.cc) · [DE](text/de/reference_guide/sell_price.cc)
+**相关文件：** [物品价格](src/item.cc) · [出货结算](src/shipping_bin.cc) · [JP](text/jp/reference_guide/sell_price.h) · [US](text/us/reference_guide/sell_price.h) · [EU](text/eu/reference_guide/sell_price.h) · [DE](text/de/reference_guide/sell_price.h)
 
 <a id="guide-magic-grass-growth-days"></a>
 ### 魔术草指南少写一天成长时间
@@ -3334,7 +3334,7 @@ JP是“即使LV5也无法击碎”；这个调查说明不等于已检查玩家
 
 把四版指南中的成长阶段改为 3、3、2、2 天。
 
-**相关文件：** [成长表](src/field_data.cc) · [每日更新](src/field.cc) · [JP](text/jp/reference_guide/seasonal_crops.cc) · [US](text/us/reference_guide/seasonal_crops.cc) · [EU](text/eu/reference_guide/seasonal_crops.cc) · [DE](text/de/reference_guide/seasonal_crops.cc)
+**相关文件：** [成长表](src/field_data.cc) · [每日更新](src/field.cc) · [JP](text/jp/reference_guide/seasonal_crops.h) · [US](text/us/reference_guide/seasonal_crops.h) · [EU](text/eu/reference_guide/seasonal_crops.h) · [DE](text/de/reference_guide/seasonal_crops.h)
 
 <a id="guide-fall-sweet-potato"></a>
 ### 秋季作物清单漏列红薯
@@ -3353,7 +3353,7 @@ JP 种植指南的秋季作物清单列有红薯，海外三版漏列。
 
 照 JP 顺序在茄子后补入红薯，英语用 `Sweet Potato`，德语用 `Süßkartoffeln`。
 
-**相关文件：** [JP](text/jp/reference_guide/raising_crops.cc) · [US](text/us/reference_guide/raising_crops.cc) · [EU](text/eu/reference_guide/raising_crops.cc) · [DE](text/de/reference_guide/raising_crops.cc) · [田地季节判断](src/field.cc)
+**相关文件：** [JP](text/jp/reference_guide/raising_crops.h) · [US](text/us/reference_guide/raising_crops.h) · [EU](text/eu/reference_guide/raising_crops.h) · [DE](text/de/reference_guide/raising_crops.h) · [田地季节判断](src/field.cc)
 
 <a id="category-television"></a>
 ## 电视节目内容

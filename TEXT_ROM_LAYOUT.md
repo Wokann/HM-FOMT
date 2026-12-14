@@ -1356,7 +1356,7 @@ JP WSL `make -j4`、完整原版字节／SHA-1、243 个链接输入对象、
 
 “维护源”表示当前应编辑的文件；“文本符号”是链接映射中的 `gText_*` 标签。普通非文本行不猜测 C 类型，只报告已知输入对象、节名和符号，避免把未分析数据误称为数组或结构体。
 
-指南页由 `fomt-text guide-collection` 生成到 `src/reference_guide.o(.rodata.reference_guide)`；按维护规则，指南仅作为一个连续 ROM 块记录起点和终点，不逐页展开。
+指南目录和各地区的具名文章数组随 `src/reference_guide.cc` 编译到 `src/reference_guide.o(.rodata)`；按维护规则，指南仅作为一个连续 ROM 块记录起点和终点，不逐页展开。
 
 已整理的本地化岛（包括嵌入宿主对象的文本/数据，以及与已解析数据相邻的独立文本对象）只在整片岛的起点设置地址；岛内已经证明可重定位的相邻对象按源码顺序自然连续排列，不再逐主题固定地址。下一个尚不能随地址变化的物理块起点构成当前可用范围的上界。若岛内总大小越过该上界，链接会因与后续物理块冲突而失败，不会静默挤压尚未反编译的 ROM 数据。
 
@@ -3641,7 +3641,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | EU | `0x081073A8`–`0x0810748E` | `src/field_render_resource_data.o(.rodata)` | `src/field_render_resource_data.cc`、`include/field_render_resource_data.hh`、`data/text/eu/field_render_resource_data_1.cc`、`data/text/eu/field_render_resource_data_2.cc` | 原始资源标签、3 条运行时文本、并行表、参数表和三组三字节样式表均按源码物理顺序自然排列；未标号零字节归入相邻原始对象，不导出伪填充数组，也不使用专用布局宏 |
 | EU | `0x08107490`–`0x081074A7` | `src/bachelorette_marriage_candidate_data.o(.rodata)` | `src/bachelorette_marriage_candidate_data.cc`、`include/bachelorette_marriage_candidate_data.hh` | `gMarriageCandidateCharacterIds` |
 | EU | `0x081074A8`–`0x08107607` | `src/field_render_runtime_data.o(.rodata)` | `src/field_render_runtime_data.cc`、`include/field_render_runtime_data.hh`、`data/text/eu/field_render_runtime_data_1.cc`、`data/text/eu/field_render_runtime_data_2.cc`、`data/text/eu/field_render_runtime_data_3.cc` | 季节记录范围、查找/排序/布局表与三段按物理断点嵌入的文本均按源码顺序排列；所有外部访问均为符号重定位，季节范围仅以直写 packed 属性维持 ROM 的每项 2 字节布局 |
-| EU | `0x081082E4`–`0x08117843` | `src/reference_guide.o(.rodata.reference_guide)` | `src/reference_guide.cc` 与全部 EU 指南源文件；主目录只收录 `PAGE_1`，`tool_and_item_controls_2` 仅复现原 ROM 紧邻前表的物理续表，不自行添加运行时翻页行为 | 精确 |
+| EU | `0x081082E4`–`0x08117843` | `src/reference_guide.o(.rodata)` | `src/reference_guide.cc` 与全部 EU 指南源文件；137 个目录项，保留原版正文中间的空指针 | 精确 |
 | EU | `0x08117844`–`0x08117B6B` | `src/shop_common.o(.rodata)` | `src/shop_common.cc`、`include/shop_common.hh`、`data/text/eu/shop_common_1.cc`–`shop_common_9.cc`；运行时字符串、数字字形、商店通用文本、状态文本、指针与数值表按 ROM 顺序同属该对象 | 精确 |
 | EU | `0x08117B6C`–`0x08117C2B` | `src/font.o(.rodata)` | `src/font.cc`、`include/font.hh`、`data/text/eu/font.cc`；运行时字符串与区域字形表按 ROM 顺序同属该对象；文本为普通 C 字符串，后续字形以直写 4 字节对齐属性定位 | 精确 |
 | EU | `0x08117C2C`–`0x08139ADF` | `asm/data/static_resources.o(.rodata)` | `asm/data/static_resources.s`、`include/static_resources.hh`；220 个地图、场景渲染和农舍原始资源以直接标签按物理顺序发射 | 精确 |
@@ -3737,7 +3737,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | DE | `0x08107E5C`–`0x08107E73` | `src/bachelorette_marriage_candidate_data.o(.rodata)` | `src/bachelorette_marriage_candidate_data.cc`、`include/bachelorette_marriage_candidate_data.hh` | `gMarriageCandidateCharacterIds` |
 | DE | `0x08107E74`–`0x08107FD3` | `src/field_render_runtime_data.o(.rodata)` | `src/field_render_runtime_data.cc`、`include/field_render_runtime_data.hh`、`data/text/de/field_render_runtime_data_1.cc`、`data/text/de/field_render_runtime_data_2.cc`、`data/text/de/field_render_runtime_data_3.cc` | 季节记录范围、查找/排序/布局表与三段按物理断点嵌入的文本均按源码顺序排列；所有外部访问均为符号重定位，季节范围仅以直写 packed 属性维持 ROM 的每项 2 字节布局 |
 | DE | `0x08107FD4`–`0x08108DB3` | `src/harvest_sprite.o(.rodata)` | `src/harvest_sprite.cc` 与 `data/text/de/harvest_sprite_*.cc` | 精确 |
-| DE | `0x08108DB4`–`0x081197FF` | `src/reference_guide.o(.rodata.reference_guide)` | `src/reference_guide.cc` 与全部 DE 指南源文件；主目录只收录 `PAGE_1`，`using_tools_2` 与 `newborn_congratulations_cliff_and_ann_2` 仅复现原 ROM 紧邻前表的物理续表，不自行添加运行时翻页行为 | 精确 |
+| DE | `0x08108DB4`–`0x081197FF` | `src/reference_guide.o(.rodata)` | `src/reference_guide.cc` 与全部 DE 指南源文件；137 个目录项，保留原版正文中间的空指针 | 精确 |
 | DE | `0x0811984C`–`0x08119B93` | `src/shop_common.o(.rodata)` | `src/shop_common.cc`、`include/shop_common.hh`、`data/text/de/shop_common_1.cc`–`shop_common_9.cc`；运行时字符串、数字字形、商店通用文本、状态文本、指针与数值表按 ROM 顺序同属该对象 | 精确 |
 | DE | `0x08119B94`–`0x08119C53` | `src/font.o(.rodata)` | `src/font.cc`、`include/font.hh`、`data/text/de/font.cc`；运行时字符串与区域字形表按 ROM 顺序同属该对象；文本为普通 C 字符串，后续字形以直写 4 字节对齐属性定位 | 精确 |
 | DE | `0x08119C54`–`0x0813BB07` | `asm/data/static_resources.o(.rodata)` | `asm/data/static_resources.s`、`include/static_resources.hh`；220 个地图、场景渲染和农舍原始资源以直接标签按物理顺序发射 | 精确 |
@@ -3978,7 +3978,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x08107B1C`–`0x08107D88` | `src/harvest_sprite.o(.rodata)` | [嵌入文本] | `src/harvest_sprite.cc`<br>`data/text/jp/harvest_sprite_8.cc` | 连续文本 `14` 项；`0x08107D37` 是对象内对齐填充 `00` |
 | `0x08107D89`–`0x08107D89` | `src/harvest_sprite.o(.rodata)` | [对象内填充] | `src/harvest_sprite.cc` | 对象内对齐填充字节 `00`，1 字节 |
 | `0x08107D8A`–`0x08107DAB` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gUnk_080C7B38Values`, `gUnk_080C7B64Values` |
-| `0x08107DAC`–`0x081189D3` | `src/reference_guide.o(.rodata.reference_guide)` | [指南连续块] | `src/reference_guide.cc`<br>`data/text/jp/reference_guide/*.cc (137 页)`<br>连续生成块；按维护规则不展开页内文本或页指针表 | 连续生成区域；按维护规则仅记录起止 |
+| `0x08107DAC`–`0x081189D3` | `src/reference_guide.o(.rodata)` | [指南连续块] | `src/reference_guide.cc`<br>`text/jp/reference_guide/*.h (137 篇)`<br>连续生成块；按维护规则不展开页内文本或页指针表 | 连续生成区域；按维护规则仅记录起止 |
 | `0x081189D4`–`0x081189F1` | `src/shop_common.o(.rodata)` | [编译器附带文本与字形码] | `src/shop_common.cc`<br>`include/shop_common.hh` | 真实DMA操作API依赖的正常库输出，随后为gShopDigitGlyphs十个u16字形码。 |
 | `0x081189F2`–`0x081189F3` | 对象内对齐 | [填充] | 编译器普通文本对象对齐 | 2字节00，不是LDS逐条填充。 |
 | `0x081189F4`–`0x08118A13` | `src/game_menu.o(.rodata)` | [嵌入文本与指针] | `src/shop_common.cc`<br>`data/text/jp/shop_common_1.cc`<br>`data/text/jp/shop_common_2.cc` | 三项文本及两个真实文本指针；整个商店64字节载荷、符号重定位和下一模块边界均与baserom匹配。 |
@@ -5809,7 +5809,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x08108267`–`0x08108267` | `src/harvest_sprite.o(.rodata)` | [对象内填充] | `src/harvest_sprite.cc` | 对象内对齐填充字节 `00`，1 字节 |
 | `0x08108268`–`0x08108289` | `src/harvest_sprite.o(.rodata)` | [数据] | `src/harvest_sprite.cc` | `gUnk_080C7B38Values`, `gUnk_080C7B64Values` |
 | `0x0810828A`–`0x0810828B` | `src/harvest_sprite.o(.rodata)` | [对象内填充] | `src/harvest_sprite.cc` | 对象内对齐填充字节 `00`，2 字节 |
-| `0x0810828C`–`0x081177EB` | `src/reference_guide.o(.rodata.reference_guide)` | [指南连续块] | `src/reference_guide.cc`<br>`data/text/us/reference_guide/*.cc (138 页)`<br>连续生成块；按维护规则不展开页内文本或页指针表 | 连续生成区域；按维护规则仅记录起止 |
+| `0x0810828C`–`0x081177EB` | `src/reference_guide.o(.rodata)` | [指南连续块] | `src/reference_guide.cc`<br>`text/us/reference_guide/*.h (137 篇)`<br>连续生成块；按维护规则不展开页内文本或页指针表 | 连续生成区域；按维护规则仅记录起止 |
 | `0x081177EC`–`0x08117809` | `src/shop_common.o(.rodata)` | [嵌入文本与数据] | `src/shop_common.cc`<br>`data/text/us/shop_common_1.cc` | 运行时字符串 `1` 项<br>`gUnk_080C85A0DigitGlyphs` |
 | `0x0811780A`–`0x0811780B` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x0811780C`–`0x0811782B` | `src/shop_common.o(.rodata)` | [嵌入文本与指针] | `src/shop_common.cc`<br>`data/text/us/shop_common_2.cc`<br>`data/text/us/shop_common_3.cc` | 文本 `3` 项（详见下方索引）<br>`gShopCommonQuantitySuffixTextRef`, `gShopCommonOwnedQuantityLabelTextRef` |

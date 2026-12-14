@@ -1,0 +1,15 @@
+ReferenceGuide gReferenceGuide_KaiSeasideLodge = {
+    "Kais Strandhäuschen",
+    "Kai macht tolles Essen,",
+    "aber nicht zum Mitnehmen.",
+    "",
+    "·Nur im Sommer geöffnet.",
+    "",
+    "·Geschäftszeiten:",
+    " Morgens: 11-13 Uhr",
+    " Abends: 17-19 Uhr",
+    "",
+    "·Geschlossen:",
+    " Sonntags",
+    nullptr,
+};

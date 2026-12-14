@@ -1,0 +1,18 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesVan = {
+    "Vorstellung Van",
+    "Van ist ein Händler, der",
+    "regelmäßig ins Vergiss-",
+    "meinnicht-Tal kommt. ",
+    "<301>",
+    "",
+    "Er hat stets viele seltene",
+    "Dinge, und ist gewillt, ",
+    "einen guten Preis zu geben.",
+    "<302>",
+    "",
+    "Er kommt ab und zu nach",
+    "Mineralstadt. Es ist nicht",
+    "klar, ob er Wons Freund",
+    "oder Konkurrent ist. ",
+    nullptr,
+};

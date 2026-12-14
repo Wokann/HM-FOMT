@@ -87,7 +87,7 @@ SYM := $(ROM:.gba=.sym)
 C_SRCS := $(wildcard $(SRC_DIR)/*.c $(SRC_DIR)/rt/*.c graphics/others/font/*.c)
 C_OBJS := $(C_SRCS:%.c=$(BUILD_DIR)/%.o)
 
-CXX_SRCS := $(filter-out $(SRC_DIR)/reference_guide.cc,$(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc))
+CXX_SRCS := $(wildcard $(SRC_DIR)/*.cc $(SRC_DIR)/rt/*.cc)
 CXX_OBJS := $(CXX_SRCS:%.cc=$(BUILD_DIR)/%.o)
 
 C_ASM_SRCS := $(wildcard $(SRC_DIR)/*.s)
@@ -167,14 +167,6 @@ REGION_TEXT_OBJS := $(patsubst $(REGION_TEXT_DIR)/%.cc,$(BUILD_DIR)/$(TEXT_DIR)/
     $(filter-out $(REGION_TEXT_FRAGMENTS) $(STAFF_CREDITS_SOURCE),$(REGION_TEXT_SOURCES)))
 REGION_TEXT_DEPS := $(REGION_TEXT_OBJS:.o=.d)
 
-# The manifest records directory order, physical ROM-group order, and whether
-# an auxiliary page participates in the master directory.
-GUIDE_COLLECTION_MANIFEST := src/reference_guide.cc
-GUIDE_PAGE_SOURCES := $(wildcard $(REGION_TEXT_DIR)/reference_guide/*.cc)
-GUIDE_GENERATED_SOURCE := $(BUILD_DIR)/src/reference_guide.cc
-GUIDE_GENERATED_OBJ := $(BUILD_DIR)/src/reference_guide.o
-GUIDE_GENERATED_DEP := $(BUILD_DIR)/src/reference_guide.d
-
 MARY_SOURCE_DIR := data/scripts
 MARY_SCRIPT_TEXT_DIR := text/$(REGION_DIR)/script
 MARY_OUTPUT_DIR := $(BUILD_DIR)/data/scripts
@@ -191,10 +183,10 @@ MARY_BUNDLE_OUTPUTS := $(MARY_SCRIPTS_ASM) $(MARY_SCRIPT_TABLE_ASM) $(MARY_SCRIP
 MARY_SCRIPTS_OBJ := $(MARY_OUTPUT_DIR)/scripts.o
 MARY_SCRIPT_TABLE_OBJ := $(MARY_OUTPUT_DIR)/script_table.o
 
-ALL_OBJS += $(REGION_TEXT_OBJS) $(GUIDE_GENERATED_OBJ) $(MARY_SCRIPTS_OBJ) $(MARY_SCRIPT_TABLE_OBJ)
-ALL_DEPS += $(REGION_TEXT_DEPS) $(GUIDE_GENERATED_DEP) $(MARY_BUNDLE_DEP)
+ALL_OBJS += $(REGION_TEXT_OBJS) $(MARY_SCRIPTS_OBJ) $(MARY_SCRIPT_TABLE_OBJ)
+ALL_DEPS += $(REGION_TEXT_DEPS) $(MARY_BUNDLE_DEP)
 
-.SECONDARY: $(GUIDE_GENERATED_SOURCE) $(MARY_BUNDLE_OUTPUTS)
+.SECONDARY: $(MARY_BUNDLE_OUTPUTS)
 
 # Bootstrap generated type metadata before scanning headers. Only actual
 # include users acquire a normal dependency on it in their compiler .d file.
@@ -203,7 +195,7 @@ $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 # Mary owns the complete packed RIFF script stream.  Its three headers remain
 # explicit inputs: callables and slot names live with the selected scripts,
 # while the C/C++-shared constant table lives in include/.
-# Use the same optional configuration for native code, Mary, and guides.
+# Use the same optional configuration for native code and Mary.
 CONFIG_DEFINES = $(shell $(CPP) -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" { print "-D " $$2 }')
 $(MARY_BUNDLE_STAMP): Makefile include/config.h $(MARY_TOOL) $(MARY_SOURCES) $(MARY_LIBRARY) $(MARY_SCRIPT_TABLE) $(MARY_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(MARY_OUTPUT_DIR)
@@ -239,19 +231,6 @@ define FOMT_SCAN_C
 @mkdir -p $(dir $@)
 @$(CPP) $(CPPFLAGS) $< -o $@ -MM -MG -MP -MT $@ -MT $(@:.d=.o)
 endef
-
-# Every article remains a deliberately non-C++ text source.  One collection
-# invocation emits one physical C++ object: master directory, group text, and
-# the matching line-pointer tables in exact ROM order.
-$(GUIDE_GENERATED_SOURCE): $(GUIDE_COLLECTION_MANIFEST) $(GUIDE_PAGE_SOURCES) $(TEXT_TOOL) $(TEXT_CHARMAP) include/config.h $(BUILD_RULES)
-	@mkdir -p $(dir $@)
-	$(TEXT_TOOL) guide-collection $(TEXT_CHARMAP) $(GAME_REGION) $(GUIDE_COLLECTION_MANIFEST) $@ $(CONFIG_DEFINES)
-
-$(GUIDE_GENERATED_DEP): $(GUIDE_GENERATED_SOURCE) $(BUILD_RULES)
-	$(FOMT_SCAN_C)
-
-$(GUIDE_GENERATED_OBJ): $(GUIDE_GENERATED_SOURCE) $(GUIDE_GENERATED_DEP) $(TEXT_TOOLS) $(TEXT_CHARMAP) $(CC1PLUS)
-	$(call FOMT_COMPILE,cc,$(CC1PLUS),$(CXXFLAGS))
 
 # Regional sources link at region-neutral paths.
 $(REGION_TEXT_DEPS): $(BUILD_DIR)/$(TEXT_DIR)/%.d: $(REGION_TEXT_DIR)/%.cc $(BUILD_RULES)

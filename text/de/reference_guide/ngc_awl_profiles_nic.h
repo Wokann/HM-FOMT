@@ -1,0 +1,16 @@
+ReferenceGuide gReferenceGuide_NGCAWLProfilesNic = {
+    "Vorstellung Ebony",
+    "Einer der Erntewichtel.",
+    "<341>",
+    "",
+    "Er sendet seinen Freunden",
+    "in Mineralstadt ",
+    "Informationen über das",
+    "VergissmeinnichtTal.",
+    "<342>",
+    "",
+    "Er trägt gerne blau.",
+    "Er ist der Jüngste,",
+    "deshalb sehr verwöhnt.",
+    nullptr,
+};
