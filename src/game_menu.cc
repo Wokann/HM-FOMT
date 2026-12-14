@@ -810,127 +810,82 @@ char const * FormatMenuToolDescription(GameSceneMenuCorePrefix * core,
     return result;
 }
 
-static inline u32 BoundedHeldItemTextLength(char const * text, u32 capacity)
-{
-    u32 length = strlen(text);
-    if (length > capacity)
-        length = capacity;
-    return length;
-}
-
-static inline void CopyHeldItemText(char * buffer, char const * text)
-{
-    u32 length = BoundedHeldItemTextLength(text, FixedStr<99>::MAX_LENGTH);
-    memcpy(buffer, text, length);
-    buffer[length] = '\0';
-}
-
-// Retain the animal name while measuring its bounded copy.
-static inline void AppendHeldItemText(char * buffer, char const * measured_name,
-    char const * name)
-{
-    u32 used = strlen(buffer);
-    char * destination = buffer + used;
-    u32 remaining = FixedStr<99>::MAX_LENGTH - used;
-    if (remaining != 0) {
-        u32 length = BoundedHeldItemTextLength(measured_name, remaining);
-        memcpy(destination, name, length);
-        destination[length] = '\0';
-    }
-}
-
-static inline void AppendHeldItemText(char * buffer, char const * text)
-{
-    AppendHeldItemText(buffer, text, text);
-}
-
-static inline char * FormatWrappedHeldItemName(char * buffer, char const * name)
-{
-    CopyHeldItemText(buffer, name);
-    AppendHeldItemText(buffer, gItemStatusWrappedAsPresentTextRef);
-    return buffer;
-}
-
-static inline char const * FormatHeldItemDescriptionBuffer(GameSceneMenuCorePrefix * core,
-    char * buffer, HeldItem const * item)
+extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * core,
+    FixedStr<99> & output, HeldItem const * item)
 {
     char const * result = nullptr;
-    buffer[0] = '\0';
+    output.Clear();
+
     switch (item->GetKind()) {
     case HeldItem::KIND_FOOD:
-        if (IsHeldItemWrapped(item))
-            result = FormatWrappedHeldItemName(buffer, GetHeldFood(item).GetName());
-        else
+        if (IsHeldItemWrapped(item)) {
+            output = GetHeldFood(item).GetName();
+            output += gItemStatusWrappedAsPresentTextRef;
+            result = output;
+        } else {
             result = GetHeldFood(item).GetDesc();
+        }
         break;
 
     case HeldItem::KIND_ARTICLE:
-        if (IsHeldItemWrapped(item))
-            result = FormatWrappedHeldItemName(buffer, item->GetArticle().GetName());
-        else
+        if (IsHeldItemWrapped(item)) {
+            output = item->GetArticle().GetName();
+            output += gItemStatusWrappedAsPresentTextRef;
+            result = output;
+        } else {
             result = item->GetArticle().GetDesc();
+        }
         break;
 
-    case HeldItem::KIND_DOG:
+    case HeldItem::KIND_DOG: {
         if (core->save->dog.GetGrowthStage() == Dog::STAGE_1)
-            CopyHeldItemText(buffer, gText_AnimalStatus_Dog);
+            output = gText_AnimalStatus_Dog;
         else
-            CopyHeldItemText(buffer, gText_AnimalStatus_Puppy);
-        {
-            char const * name = core->save->dog.GetName();
-            char const * const & measured_name = name;
-            AppendHeldItemText(buffer, measured_name, name);
-        }
-        result = buffer;
+            output = gText_AnimalStatus_Puppy;
+
+        char const * const & name = core->save->dog.GetName();
+        output += name;
+        result = output;
         break;
+    }
 
     case HeldItem::KIND_CHICKEN: {
         Chicken * chicken = core->save->farm.coop.GetChicken(GetHeldChickenSlot(item));
         if (chicken->GetGrowthStage() == Chicken::STAGE_1)
-            CopyHeldItemText(buffer, gText_AnimalStatus_Chicken);
+            output = gText_AnimalStatus_Chicken;
         else
-            CopyHeldItemText(buffer, gText_AnimalStatus_Chick);
+            output = gText_AnimalStatus_Chick;
 
-        char const * name = chicken->GetName();
-        char const * const & measured_name = name;
-        AppendHeldItemText(buffer, measured_name, name);
+        char const * const & name = chicken->GetName();
+        output += name;
+
         if (chicken->IsSick())
-            AppendHeldItemText(buffer, gText_AnimalStatus_Sick);
+            output += gText_AnimalStatus_Sick;
         else if (chicken->IsUnhappy())
-            AppendHeldItemText(buffer, gText_AnimalStatus_Unhappy);
+            output += gText_AnimalStatus_Unhappy;
         else
-            AppendHeldItemText(buffer, gText_AnimalStatus_Healthy);
-        result = buffer;
+            output += gText_AnimalStatus_Healthy;
+        result = output;
         break;
     }
 
     case HeldItem::KIND_BASKET: {
         char count[12];
-        CopyHeldItemText(buffer, gText_ItemStatus_BasketName);
+        output = gText_ItemStatus_BasketName;
 #if defined(REGION_JP)
         FormatFullWidthDecimal(core->save->shipping_basket.GetSize(), count, 0);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         FormatSignedDecimal(core->save->shipping_basket.GetSize(), count, 0);
 #endif
-        AppendHeldItemText(buffer, gText_ItemStatus_BasketDescription);
-        // Keep the destination live through the count and suffix.
-        char * basket_text = buffer;
+        FixedStr<99> & basket_text = (output += gText_ItemStatus_BasketDescription);
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        AppendHeldItemText(buffer, gText_ItemStatus_BasketHoldingPrefix);
+        basket_text += gText_ItemStatus_BasketHoldingPrefix;
 #endif
-        {
-            char * text = basket_text;
-            u32 used = strlen(text);
-            char * destination = text + used;
-            u32 remaining = FixedStr<99>::MAX_LENGTH - used;
-            if (remaining != 0) {
-                u32 length = BoundedHeldItemTextLength(count, remaining);
-                memcpy(destination, count, length);
-                destination[length] = '\0';
-            }
-            AppendHeldItemText(text, gText_ItemStatus_BasketHoldingSuffix);
-        }
-        result = buffer;
+        // Keep the count destination separate from the optional prefix.
+        FixedStr<99> & quantity = basket_text;
+        quantity += count;
+        quantity += gText_ItemStatus_BasketHoldingSuffix;
+        result = output;
         break;
     }
 
@@ -938,15 +893,6 @@ static inline char const * FormatHeldItemDescriptionBuffer(GameSceneMenuCorePref
         break;
     }
     return result;
-}
-
-extern "C" char const * FormatMenuHeldItemDescription(GameSceneMenuCorePrefix * core,
-    FixedStr<99> & output, HeldItem const * item)
-{
-    // Stage the output address before the item pointer to preserve the Thumb argument order.
-    char * buffer = &output[0];
-    HeldItem const * held = item;
-    return FormatHeldItemDescriptionBuffer(core, buffer, held);
 }
 
 char const * FormatMenuRucksackItemDescription(GameSceneMenuCorePrefix *, FixedStr<99> & output, RucksackItem item)
