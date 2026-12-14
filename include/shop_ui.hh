@@ -15,14 +15,6 @@ u8 IsShopConfirmReady(ShopScreenCore const * core);
 void SetVCountCompareRegister(void * receiver, u16 line);
 EXTERN_C_END
 
-static inline void AppendShopItemName(FixedStr<99> & text, char const * name)
-{
-    // Keep the length operand separate from the name used for copying.
-    char const * length_source = name;
-    asm ("" : "+r"(length_source));
-    text.AppendClipped(name, length_source);
-}
-
 static inline void AppendShopOwnedQuantity(FixedStr<99> & text, char const * quantity)
 {
     text += gShopCommonOwnedQuantityLabelTextRef;

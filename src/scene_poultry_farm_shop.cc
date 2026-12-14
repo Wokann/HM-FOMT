@@ -307,9 +307,10 @@ static inline bool CannotAffordPoultryItem(u32 money, PoultryShopCatalogEntry co
     return money < item->price;
 }
 
-static inline void AppendPoultryStock(FixedStr<99> & buffer, char const * name, char const * number)
+static inline void AppendPoultryStock(FixedStr<99> & buffer, char const * const & name,
+    char const * number)
 {
-    AppendShopItemName(buffer, name);
+    buffer += name;
     buffer += gText_PoultryShop_BlankLinePair;
     AppendShopOwnedQuantity(buffer, number);
 }
@@ -397,8 +398,7 @@ i32 PoultryFarmShopSceneCore::Run()
 #endif
                         Article article(order.entry.code);
                         purchase_description.Clear();
-                        char const * name = article.GetName();
-                        AppendPoultryStock(purchase_description, name, number);
+                        AppendPoultryStock(purchase_description, article.GetName(), number);
                         SetShopDescriptionText(this, purchase_description);
                         phase = POULTRY_QUANTITY;
                         break;
@@ -448,8 +448,7 @@ i32 PoultryFarmShopSceneCore::Run()
 #endif
                         Tool tool(order.entry.code);
                         purchase_description.Clear();
-                        char const * name = tool.GetName();
-                        AppendPoultryStock(purchase_description, name, number);
+                        AppendPoultryStock(purchase_description, tool.GetName(), number);
                         SetShopDescriptionText(this, purchase_description);
                         quantity_selector.Configure(order.entry.price, available, 5);
                         phase = POULTRY_QUANTITY;

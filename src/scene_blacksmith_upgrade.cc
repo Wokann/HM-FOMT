@@ -570,11 +570,8 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
             if (insufficient) {
                 FixedStr<159> & warning =
                     (work_order_description += gText_BlacksmithUpgrade_InsufficientGoldPageBreak);
-                char const * text = gText_BlacksmithUpgrade_InsufficientGold;
-                char const * length_source = text;
-                // Keep the strlen argument in a low register and preserve the source for memcpy.
-                asm("" : "+l"(length_source));
-                warning.AppendClipped(text, length_source);
+                char const * const & text = gText_BlacksmithUpgrade_InsufficientGold;
+                warning += text;
                 ore_sprite->Hide();
                 phase = CLOSE_MESSAGE;
             } else {

@@ -276,9 +276,8 @@ void WonShopSceneCore::Run()
                                 phase = WON_SHOP_PHASE_CHOOSE_QUANTITY;
                                 Tool tool(entry.item_id);
                                 description.Clear();
-                                char const * name = tool.GetName();
-                                FixedStr<99> & text = description;
-                                AppendShopItemName(text, name);
+                                char const * const & name = tool.GetName();
+                                FixedStr<99> & text = (description += name);
                                 text += gText_WonShop_BlankLinePair;
                                 AppendShopOwnedQuantity(text, owned);
                                 SetShopDescriptionText(this, description);

@@ -216,9 +216,8 @@ void SpecialMerchantShopSceneCore::Run()
 #endif
                                 Article article(entry.item_id);
                                 description.Clear();
-                                char const * name = article.GetName();
-                                FixedStr<99> & text = description;
-                                AppendShopItemName(text, name);
+                                char const * const & name = article.GetName();
+                                FixedStr<99> & text = (description += name);
                                 text += gText_SpecialMerchantShop_BlankLinePair;
                                 AppendShopOwnedQuantity(text, amount);
                                 SetShopDescriptionText(this, description);

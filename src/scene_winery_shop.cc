@@ -178,9 +178,8 @@ void WineryShopSceneCore::Run()
 
                             Food selected(offer->food_id);
                             description.Clear();
-                            char const * name = selected.GetName();
-                            FixedStr<99> & text = description;
-                            AppendShopItemName(text, name);
+                            char const * const & name = selected.GetName();
+                            FixedStr<99> & text = (description += name);
                             text += gText_WineryShop_BlankLinePair;
                             AppendShopOwnedQuantity(text, amount);
                             SetShopDescriptionText(this, description);

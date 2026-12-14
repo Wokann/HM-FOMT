@@ -389,21 +389,18 @@ static inline void AppendLivestockStock(FixedStr<99> & buffer, char const * text
     char const * number)
 {
     char * destination = &buffer[0];
-    char const * source = text;
-    // Keep the length operand separate from the name copied by memcpy.
-    asm("" : "+l"(source));
     u32 used = strlen(destination);
     char * end = destination + used;
     u32 remaining = FixedStr<99>::MAX_LENGTH - used;
     if (remaining) {
-        u32 length = strlen(source);
+        u32 length = strlen(text);
         if (length > remaining)
             length = remaining;
         memcpy(end, text, length);
         end[length] = terminator;
     }
 
-    buffer.AppendClipped(gText_LivestockShop_BlankLinePair);
+    buffer += gText_LivestockShop_BlankLinePair;
     AppendShopOwnedQuantity(buffer, number);
 }
 
@@ -532,12 +529,9 @@ i32 YodelRanchShopSceneCore::Run()
                             FormatSignedDecimal(save->farm.barn.GetStoredBushelCount(), number, 7);
 #endif
                             Article fodder(selection.entry.code);
-                            // Hold the buffer in r4 across the name lookup.
-                            register FixedStr<99> * target asm("r4") = &purchase_description;
-                            asm("" : "+l"(target));
-                            FixedStr<99> & buffer = *target;
-                            buffer[0] = terminator;
-                            AppendLivestockStock(buffer, fodder.GetName(), terminator, number);
+                            purchase_description[0] = terminator;
+                            char const * const & name = fodder.GetName();
+                            AppendLivestockStock(purchase_description, name, terminator, number);
                             SetShopDescriptionText(this, purchase_description);
                             quantity_selector.Configure(selection.entry.price, available, 5);
                             phase = LIVESTOCK_QUANTITY;
@@ -590,12 +584,9 @@ i32 YodelRanchShopSceneCore::Run()
                                     FormatSignedDecimal(packed + in_hand + stored, number, 7);
 #endif
                                     Tool tool(selection.entry.code);
-                                    // Hold the buffer in r4 across the name lookup.
-                                    register FixedStr<99> * target asm("r4") = &purchase_description;
-                                    asm("" : "+l"(target));
-                                    FixedStr<99> & buffer = *target;
-                                    buffer.Clear();
-                                    AppendLivestockStock(buffer, tool.GetName(), 0, number);
+                                    purchase_description.Clear();
+                                    char const * const & name = tool.GetName();
+                                    AppendLivestockStock(purchase_description, name, 0, number);
                                     SetShopDescriptionText(this, purchase_description);
                                     quantity_selector.Configure(selection.entry.price, available, 5);
                                     phase = LIVESTOCK_QUANTITY;

@@ -209,9 +209,8 @@ void ClinicShopSceneCore::Run()
                             phase = ChooseMedicineQuantity;
                             Food medicine(offer.food_id);
                             description.Clear();
-                            char const * name = medicine.GetName();
-                            FixedStr<99> & text = description;
-                            AppendShopItemName(text, name);
+                            char const * const & name = medicine.GetName();
+                            FixedStr<99> & text = (description += name);
                             text += gText_Clinic_BlankLinePair;
                             AppendShopOwnedQuantity(text, owned_quantity);
                             SetShopDescriptionText(this, description);

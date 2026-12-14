@@ -269,9 +269,8 @@ void SupermarketSceneCore::Run()
                             phase = ChooseSeedQuantity;
                             Tool seed(offer.item_id);
                             description.Clear();
-                            char const * name = seed.GetName();
-                            FixedStr<99> & text = description;
-                            AppendShopItemName(text, name);
+                            char const * const & name = seed.GetName();
+                            FixedStr<99> & text = (description += name);
                             text += gText_Supermarket_BlankLinePair;
                             AppendShopOwnedQuantity(text, number);
                             SetShopDescriptionText(this, description);
@@ -534,11 +533,8 @@ void SupermarketPurchaseSceneCore::Run()
 
     Food described_food(selected->item_id);
     description.Clear();
-    char const * name = described_food.GetName();
-    FixedStr<99> & text = description;
-    // Keep the food name in r5 for strlen so the literal pool stays after the final copy.
-    register char const * length_source asm("r5") = name;
-    text.AppendClipped(name, length_source);
+    char const * const & name = described_food.GetName();
+    FixedStr<99> & text = (description += name);
     text += gText_Supermarket_BlankLinePair;
     AppendShopOwnedQuantity(text, owned_quantity);
     SetShopDescriptionText(this, description);
