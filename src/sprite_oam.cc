@@ -8,9 +8,9 @@ struct HardwareSpriteOamEntry InitializeMosaicSpriteOam(
     value.mosaic = 1;
     value.y += y;
     value.x += x;
-    value.tile_index += tile;
-    value.palette_bank += palette;
-    value.priority += priority;
+    value.tile.index += tile;
+    value.tile.palette_bank += palette;
+    value.tile.priority += priority;
     value.shape += shape;
     value.size += size;
     return value;

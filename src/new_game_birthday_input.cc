@@ -466,9 +466,9 @@ void InitializeBirthdayInputCursor(NewGameBirthdayInputCore * core)
     core->cursor_attributes.bits.shape = 0;
 #endif
     core->cursor_attributes.bits.object_mode = 1;
-    core->cursor_attributes.bits.tile_index = core->cursor_tiles.GetTileIndex();
-    core->cursor_attributes.bits.palette_bank = core->cursor_palette.GetIndex();
-    core->cursor_attributes.bits.priority = 3;
+    core->cursor_attributes.bits.tile.index = core->cursor_tiles.GetTileIndex();
+    core->cursor_attributes.bits.tile.palette_bank = core->cursor_palette.GetIndex();
+    core->cursor_attributes.bits.tile.priority = 3;
     for (int tile = 0; tile < 8; ++tile) {
         for (int row = 0; row < 8; ++row) {
             OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex() + tile][row] = 0x77777777;

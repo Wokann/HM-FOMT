@@ -270,20 +270,7 @@ extern "C" void DrawHarvestingMinigameFrame(HarvestSpriteHarvestingCore * core)
         } while (remaining >= 0);
     }
 
-    {
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamEntry const & timer = core->timer_sprite;
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites)) {
-            HardwareSpriteOamWords & target = buffer->sprites[count].words;
-            // Preserve the affine coefficient when appending the timer.
-            memcpy(&target.position_and_mode, &timer, sizeof(target.position_and_mode));
-            memcpy(&target.tile_palette,
-                   reinterpret_cast<u8 const *>(&core->timer_sprite) + offsetof(HardwareSpriteOamWords, tile_palette),
-                   sizeof(target.tile_palette));
-            buffer->sprite_count = count + 1;
-        }
-    }
+    DrawMinigameTimer(core);
 
     if (static_cast<u32>(core->activity_state) - 2 <= 1 || core->phase == 2) {
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),

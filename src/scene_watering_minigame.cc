@@ -407,20 +407,7 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
         } while (remaining >= 0);
     }
 
-    {
-        HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
-        HardwareSpriteOamEntry const & timer = core->timer_sprite;
-        u32 count = buffer->sprite_count;
-        if (count < ARRAY_COUNT(buffer->sprites)) {
-            HardwareSpriteOamWords & destination = buffer->sprites[count].words;
-            // Preserve the affine coefficient when appending the timer.
-            memcpy(&destination.position_and_mode, &timer, sizeof(destination.position_and_mode));
-            memcpy(&destination.tile_palette,
-                   reinterpret_cast<u8 const *>(&core->timer_sprite) + offsetof(HardwareSpriteOamWords, tile_palette),
-                   sizeof(destination.tile_palette));
-            buffer->sprite_count = count + 1;
-        }
-    }
+    DrawMinigameTimer(core);
 
     u32 phase = core->phase;
     if ((phase == WATERING_PLAYING && core->animations_paused == 1)

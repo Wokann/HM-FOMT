@@ -3,6 +3,13 @@
 
 #include "hardware_sprite_buffer.hh"
 
+// OBJ attribute 2 is transferred as one halfword, independently of the affine coefficient.
+struct HardwareSpriteTileAttribute {
+    u16 index : 10;
+    u16 priority : 2;
+    u16 palette_bank : 4;
+} __attribute__((packed, aligned(2)));
+
 // Hardware coordinates are wrapped unsigned values; archive OAM records
 // use the separate signed-offset view in hardware_sprite_buffer.hh.
 struct HardwareSpriteOamEntry {
@@ -17,9 +24,7 @@ struct HardwareSpriteOamEntry {
     u32 horizontal_flip : 1;
     u32 vertical_flip : 1;
     u32 size : 2;
-    u16 tile_index : 10;
-    u16 priority : 2;
-    u16 palette_bank : 4;
+    struct HardwareSpriteTileAttribute tile;
     u16 affine_coefficient;
 };
 

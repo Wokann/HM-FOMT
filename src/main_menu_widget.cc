@@ -63,8 +63,8 @@ static inline void DrawMainMenuIcon(MainMenuSpriteResource * resource, u32 x, i3
     HardwareSpriteOamEntry sprite = *reinterpret_cast<HardwareSpriteOamEntry const *>(frame.sprites.data);
     sprite.x += x;
     sprite.y += 150;
-    sprite.palette_bank = palette;
-    sprite.tile_index = resource->tiles.GetTileIndex();
+    sprite.tile.palette_bank = palette;
+    sprite.tile.index = resource->tiles.GetTileIndex();
     sprite.mosaic = 1;
     out->AppendSprite(sprite);
 }
@@ -169,7 +169,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
         HardwareSpriteOamEntry text = {};
         text.size = ST_OAM_SIZE_2;
         text.shape = ST_OAM_H_RECTANGLE;
-        text.palette_bank = palette;
+        text.tile.palette_bank = palette;
         text.y = 142;
         text.mosaic = 1;
         for (label_index = 0; label_index < ARRAY_COUNT(label_renderer->tiles); ++label_index)
@@ -194,7 +194,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
                     ++row;
                 }
             }
-            text.tile_index = tile;
+            text.tile.index = tile;
             text.x = label_index * 32 + 136;
             out->AppendSprite(text);
         }

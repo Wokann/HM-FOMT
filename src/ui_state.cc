@@ -545,8 +545,8 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     && (sound_flags.enabled & UI_SOUND_WAIT) && sound)
                     sound->Start(AUDIO_SEQUENCE_202);
             }
-            cursor.fields.palette_bank = palette.GetIndex();
-            cursor.fields.tile_index = background_state.GetTileIndex();
+            cursor.fields.tile.palette_bank = palette.GetIndex();
+            cursor.fields.tile.index = background_state.GetTileIndex();
             cursor.fields.mosaic = 1;
             sprites->AppendSprite(cursor.fields);
             // Keep the reused row template stack slot allocated in the cursor block.
@@ -627,7 +627,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                                 }
                                 current->x = x;
                                 // Only the high byte of attribute 2 is updated for the palette.
-                                u8 & palette_byte = reinterpret_cast<u8 *>(current)[5];
+                                u8 & palette_byte = reinterpret_cast<u8 *>(&current->tile)[1];
                                 palette_byte = (palette_byte & 15) | palette_bits;
                                 sprites->AppendSprite(sprite.fields);
 
@@ -746,15 +746,15 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                     sprite.fields.x = 136;
                     sprite.fields.shape = ST_OAM_H_RECTANGLE;
                     sprite.fields.size = ST_OAM_SIZE_2;
-                    sprite.fields.tile_index = choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE;
-                    sprite.fields.palette_bank = palette.GetIndex();
+                    sprite.fields.tile.index = choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE;
+                    sprite.fields.tile.palette_bank = palette.GetIndex();
                     sprite.fields.mosaic = 1;
                     u32 index = 0;
                     HardwareSpriteOamEntry & attributes = sprite.fields;
                     do {
                         sprites->AppendSprite(sprite.fields);
                         attributes.x += 32;
-                        attributes.tile_index += 8;
+                        attributes.tile.index += 8;
                     } while (++index < UI_NAMEPLATE_TILE_BUFFER_COUNT);
                 }
             } else {

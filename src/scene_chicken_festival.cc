@@ -587,7 +587,8 @@ extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * c
 
 void ChickenFestivalMinigameCore::UpdateRoundPreview()
 {
-    HardwareSpriteOamSlot names[6];
+    HardwareSpriteOamRecord names[6];
+    i32 const name_sprite_count = ARRAY_COUNT(names);
     i32 i;
     IndexedResourceHandle * icon;
     IndexedResourceHandle * backdrop;
@@ -598,7 +599,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     ObjTileCollectionEntry backdrop_tiles;
     ObjTileCollectionEntry versus_tiles;
 
-    name_tiles.Reset(6);
+    name_tiles.Reset(name_sprite_count);
     i32 name_tile = name_tiles.GetTileIndex();
     label_tiles.Reset(5);
     i32 label_tile = label_tiles.GetTileIndex();
@@ -614,10 +615,10 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     SelectRoundOpponent();
     PrepareChickenFestivalNameDisplay(this, name_tile);
 
-    for (i = 0; i < 6; ++i)
+    for (i = 0; i < name_sprite_count; ++i)
         FillHardwareDma3(0, &names[i], sizeof(names[i]));
-    for (i = 0; i < 6; ++i) {
-        HardwareSpriteOamRecord & part = names[i].bits;
+    for (i = 0; i < name_sprite_count; ++i) {
+        HardwareSpriteOamRecord & part = names[i];
         part.size = 2;
         part.shape = 1;
         part.palette_bank = 0;
@@ -772,10 +773,8 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
             // Keep the fade owner live through the input branch.
             asm("" : : "g"(fade));
 
-            for (i = 0; i < 6; ++i) {
-                HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&state);
-                buffer->AppendSprite(names[i].bits);
-            }
+            for (i = 0; i < name_sprite_count; ++i)
+                GetHardwareSpriteBuffer(&state)->AppendSprite(names[i]);
             {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&state);
                 DrawIndexedResourceSprites(buffer, sprite_96C_group.sprites.Data(),

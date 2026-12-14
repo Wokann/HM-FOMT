@@ -336,8 +336,8 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
 {
     IndexedResourceGroupResult group = resources.IndexedResourceArchive::GetGroupData(0);
     option_attributes.archive_record = group.sprites.Data()[0];
-    option_attributes.bits.tile_index = state_entry.GetTileIndex();
-    option_attributes.bits.palette_bank = resource_entry.GetIndex();
+    option_attributes.bits.tile.index = state_entry.GetTileIndex();
+    option_attributes.bits.tile.palette_bank = resource_entry.GetIndex();
     option_attributes.bits.mosaic = 1;
     selector_attributes = option_attributes;
 
