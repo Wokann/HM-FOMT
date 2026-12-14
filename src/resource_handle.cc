@@ -68,12 +68,6 @@ extern "C" bool WouldIndexedResourceHandleWrap(IndexedResourceHandle const * han
     return false;
 }
 
-static inline IndexedResourceEntry const & GetIndexedResourceEntry(
-    IndexedResourceEntry const * data, u32 index)
-{
-    return data[index];
-}
-
 extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResourceHandle * handle)
 {
     IndexedResourceUpdateFlag result = static_cast<IndexedResourceUpdateFlag>(0);
@@ -127,7 +121,8 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
                     }
                     --index;
                 }
-                u16 metric = GetIndexedResourceEntry(data, index).metric;
+                IndexedResourceEntry const & entry = data[index];
+                u16 metric = entry.metric;
                 if (metric != 0)
                 {
                     remaining += metric << 8;
@@ -138,7 +133,8 @@ extern "C" IndexedResourceUpdateResult UpdateIndexedResourceHandle(IndexedResour
                     break;
                 }
             } while (remaining <= 0);
-            if (GetIndexedResourceEntry(data, index).group_index != previous_group)
+            IndexedResourceEntry const & current = data[index];
+            if (current.group_index != previous_group)
                 result = static_cast<IndexedResourceUpdateFlag>(
                     result | INDEXED_RESOURCE_GROUP_CHANGED);
             handle->current_entry_index = index;

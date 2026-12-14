@@ -91,11 +91,6 @@ inline void AppendSupermarketEntry(ShopScreenList<T, Capacity> & list, T const &
     }
 }
 
-inline SupermarketCatalogEntry ReadSelectedSeedOffer(ShopScreenCore & shop)
-{
-    return gSupermarketCropSeedCatalog[shop.catalog[shop.selected_row]];
-}
-
 inline void ShowSeedShopMessage(ShopScreenCore * shop, char const * text, u32 portrait)
 {
     SetShopMessageText(shop, text);
@@ -237,7 +232,7 @@ void SupermarketSceneCore::Run()
                     UpdateDescription(selected_row);
 
                 if (confirm_ready) {
-                    offer = ReadSelectedSeedOffer(*this);
+                    offer = gSupermarketCropSeedCatalog[catalog[selected_row]];
                     u32 price = offer.price;
                     u32 capacity = save->farmer.rucksack.GetAvailableSpaceForTool(offer.item_id);
                     capacity += save->farm.farm_house.tool_chest.GetAvailableSpaceFor(offer.item_id);
@@ -321,7 +316,7 @@ void SupermarketSceneCore::Run()
                     bool all_in_chest = true;
                     quantity_selector.Hide();
                     UpdateDescription(selected_row);
-                    offer = ReadSelectedSeedOffer(*this);
+                    offer = gSupermarketCropSeedCatalog[catalog[selected_row]];
                     SubtractMoneyFromAccount(&save->money_account, offer.price * amount);
                     DrawShopMoney(this);
 

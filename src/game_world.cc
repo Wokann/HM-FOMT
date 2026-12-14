@@ -2286,20 +2286,11 @@ bool GameSceneWorld::DigMineSoil(Location const & location, u32 & item_code)
     return false;
 }
 
-static inline GameSceneEventIconRecord * GetWorldEventIconRecordData()
-{
-    return gCurrentGameSceneScriptController->event_icon_records;
-}
-
-static inline GameSceneEventIconRecord & GetWorldEventIconRecord(MaryEventIconSlot slot)
-{
-    return GetWorldEventIconRecordData()[slot];
-}
-
 void GameSceneWorld::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
     MaryMapSpaceY y, MaryEventIconLayer layer, u16 icon_id)
 {
-    GameSceneEventIconRecord & record = GetWorldEventIconRecord(slot);
+    GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
+    GameSceneEventIconRecord & record = records[slot];
     record.state = 1;
     record.location.map = static_cast<MaryMapId>(vfunc_14());
     record.location.x = x;
@@ -2311,7 +2302,9 @@ void GameSceneWorld::CreateEventIcon(MaryEventIconSlot slot, MaryMapSpaceX x,
 
 void GameSceneWorld::RemoveEventIcon(MaryEventIconSlot slot)
 {
-    GetWorldEventIconRecord(slot).state = 0;
+    GameSceneEventIconRecord * records = gCurrentGameSceneScriptController->event_icon_records;
+    GameSceneEventIconRecord & record = records[slot];
+    record.state = 0;
     event_icon_sprites[slot] = nullptr;
 }
 

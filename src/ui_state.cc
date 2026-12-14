@@ -276,13 +276,11 @@ static inline bool HasUiHandle(u32 handle)
 {
     return handle != 0;
 }
-static inline bool HasUiTileAllocation(ObjTileCollectionEntry const * entry)
+
+template <class Entry>
+static inline bool HasUiHandle(Entry const & entry)
 {
-    return HasUiHandle(entry->handle);
-}
-static inline bool HasUiPaletteAllocation(ObjPaletteCollectionEntry const * entry)
-{
-    return HasUiHandle(entry->handle);
+    return HasUiHandle(entry.handle);
 }
 
 enum UiWindowPhase
@@ -556,8 +554,8 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             WRITE_UI_DISPLAY_HALFWORD(display->registers.window_vertical[0], 0x68A0);
 
             if (portrait_flags.active
-                && HasUiTileAllocation(&choice_state) && HasUiPaletteAllocation(&portrait_palette)) {
-                if (heart_indicator_visible && HasUiPaletteAllocation(&heart_indicator_palette)) {
+                && HasUiHandle(choice_state) && HasUiHandle(portrait_palette)) {
+                if (heart_indicator_visible && HasUiHandle(heart_indicator_palette)) {
                     IndexedResourceUpdateResult update = ::UpdateIndexedResourceHandle(&heart_indicator_handle);
                     IndexedResourceGroupResult frame = heart_indicator_handle.GetGroupData();
                     if (update.flags.group_changed) {
@@ -614,7 +612,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 ::DrawIndexedResourceSprites(sprites, frame.sprites.Data(), frame.sprites.Count(), &placement);
             }
 
-            if (nameplate_flags.active && HasUiTileAllocation(&choice_state)) {
+            if (nameplate_flags.active && HasUiHandle(choice_state)) {
                 u16 & window_inside = display->registers.window_inside;
                 window_inside |= UI_WINDOW_ALL_LAYERS << 8;
                 display->registers.window_outside |= (UI_WINDOW_ALL_LAYERS & ~(1 << background)) << 8;

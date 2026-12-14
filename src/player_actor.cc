@@ -4693,11 +4693,6 @@ static inline void PlayPlayerActionSound(PlayerActor const & player, u16 sequenc
     FindActorSoundPlayer(GetGameWorld(player)->GetSongPlayerPool())->Start(sequence);
 }
 
-static inline void ResetHeldGraphicHeight(PlayerActor * self)
-{
-    self->held_graphic.SetPosition(0, 0, 0x150000);
-}
-
 static inline void FinishPlayerJumpMotion(PlayerActor * self)
 {
     switch (self->facing) {
@@ -5714,7 +5709,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 request.Assign(EventScript_0976_AchievementEvent_Fishing_MilestoneReward, 0), 0);
         }
         this->action_state = 0;
-        ResetHeldGraphicHeight(this);
+        held_graphic.SetPosition(0, 0, 21 << 16);
         break;
     }
     case 25: {
@@ -6037,7 +6032,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (--this->action_timer == 0) {
             this->action_state = 48;
             this->action_timer = 30;
-            ResetHeldGraphicHeight(this);
+            held_graphic.SetPosition(0, 0, 21 << 16);
         }
         break;
     case 48:
