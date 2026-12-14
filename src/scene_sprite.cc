@@ -33,21 +33,16 @@ GameSceneSpriteBase::~GameSceneSpriteBase()
 void GameSceneSpriteBase::QueueTileUpload(HardwareDmaQueue & queue,
     IndexedResourceTileRange const & range)
 {
-    IndexedResourceTileUnit const * source = range.data;
-    u32 byte_count = 0;
-    if (source != nullptr)
-        byte_count = range.byte_count;
+    u32 byte_count = range.GetByteCount();
     if (byte_count != 0) {
-        DmaTransferDescriptor transfer;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tiles.GetTileIndex()], byte_count);
-        queue.PushBack(transfer);
+        QueueHardwareDmaTransfer(&queue, range.GetData(), OBJ_VRAM_TILES[tiles.GetTileIndex()], byte_count);
     }
 }
 
 void GameSceneSpriteBase::UploadPalettes(IndexedResourcePaletteRange const & range,
     u8 apply_environment_tint)
 {
-    u32 byte_count = range.data ? range.byte_count : 0;
+    u32 byte_count = range.GetByteCount();
     if (byte_count != 0) {
         GameObjectBase * object = world;
         u32 count = byte_count / PLTT_SIZE_4BPP;

@@ -502,9 +502,8 @@ enum {
 static inline void QueueSavedMapArchiveTiles(HardwareDmaQueue & queue,
     IndexedResourceGroupResult const & group, u32 destination)
 {
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(group.tiles.GetData(), BG_VRAM_TILES[destination], group.tiles.GetByteCount());
-    queue.PushBack(transfer);
+    QueueHardwareDmaTransfer(&queue, group.tiles.GetData(), BG_VRAM_TILES[destination],
+        group.tiles.GetByteCount());
 }
 
 static inline void UnpackFestivalBgTiles(FestivalMapVisual const & visual)

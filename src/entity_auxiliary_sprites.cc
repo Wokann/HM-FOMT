@@ -54,12 +54,10 @@ void EntityAuxiliarySprites::PrepareResources(HardwareDmaQueue & queue)
     // Each retained group gets a queued OBJ tile copy, including an empty range.
     for (u32 index = 0; index < ARRAY_COUNT(entries); ++index) {
         IndexedResourceTileRange & range = entries[index].group.tiles;
-        IndexedResourceTileUnit const * source = range.data;
+        IndexedResourceTileUnit const * source = range.GetData();
         u32 tile_index = entries[index].tiles.GetTileIndex();
-        u32 byte_count = range.data ? range.byte_count : 0;
-        DmaTransferDescriptor transfer;
-        transfer.SetCopy(source, OBJ_VRAM_TILES[tile_index], byte_count);
-        queue.PushBack(transfer);
+        u32 byte_count = range.GetByteCount();
+        QueueHardwareDmaTransfer(&queue, source, OBJ_VRAM_TILES[tile_index], byte_count);
     }
     // All three groups use the first group's palette and retained index.
     world->SetSpritePaletteColors(entries[0].group.palettes.data->colors, indices[0], 1);

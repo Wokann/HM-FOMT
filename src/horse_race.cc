@@ -1212,13 +1212,6 @@ extern "C" void InitializeHorseRaceBackground(HorseRaceCore * core)
     GetHardwareDisplayState(&core->state)->SetVerticalOffset(3, 0);
 }
 
-static inline void QueueHorseRaceTilePair(HardwareDmaQueue * queue, u16 const * source, void * destination)
-{
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(source, destination, 2 * sizeof(u16));
-    queue->PushBack(transfer);
-}
-
 extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
 {
     i32 row;
@@ -1235,9 +1228,9 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         tile_x = ((core->previous_background_x[2] - 16) & 0x1F0) >> 3;
         for (row = 0; row < 20; ++row)
         {
-            QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
+            QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
                 core->background_tilemap.race + (row * 3 + core->background_column[2]) * 2,
-                BG_SCREEN_BLOCKS[25 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
+                BG_SCREEN_BLOCKS[25 + (tile_x >> 5)] + row * 32 + (tile_x & 31), 2 * sizeof(u16));
         }
     }
     if (core->previous_background_x[1] != (core->background_x[1] & 0xFFF0))
@@ -1250,18 +1243,18 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         {
             for (row = 3; row < 18; ++row)
             {
-                QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
+                QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
                     core->background_tilemap.race + 0x180 + (row * 3 + core->background_column[1]) * 2,
-                    BG_SCREEN_BLOCKS[27 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
+                    BG_SCREEN_BLOCKS[27 + (tile_x >> 5)] + row * 32 + (tile_x & 31), 2 * sizeof(u16));
             }
         }
         else
         {
             for (row = 3; row < 18; ++row)
             {
-                QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
+                QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
                     core->background_tilemap.race + 0x80 + (row * 3 + core->background_column[1]) * 2,
-                    BG_SCREEN_BLOCKS[27 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
+                    BG_SCREEN_BLOCKS[27 + (tile_x >> 5)] + row * 32 + (tile_x & 31), 2 * sizeof(u16));
             }
         }
     }
@@ -1273,9 +1266,9 @@ extern "C" void UpdateHorseRaceBackground(HorseRaceCore * core)
         tile_x = ((core->previous_background_x[0] - 16) & 0x1F0) >> 3;
         for (row = 17; row < 20; ++row)
         {
-            QueueHorseRaceTilePair(GetHardwareDmaQueue(&core->state),
+            QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
                 core->background_tilemap.race + 0x100 + (row * 3 + core->background_column[0]) * 2,
-                BG_SCREEN_BLOCKS[29 + (tile_x >> 5)] + row * 32 + (tile_x & 31));
+                BG_SCREEN_BLOCKS[29 + (tile_x >> 5)] + row * 32 + (tile_x & 31), 2 * sizeof(u16));
         }
     }
 }

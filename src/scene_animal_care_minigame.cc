@@ -416,10 +416,9 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                         IndexedResourcePaletteRange const * range =
                             FRAME_GROUP_RANGE(emotion_bubble_groups, i, palettes);
                         u32 size = range->GetByteCount();
+                        // Keep the queue live through palette descriptor construction.
                         HardwareDmaQueue * target = queue;
-                        DmaTransferDescriptor transfer;
-                        transfer.SetCopy(source, OBJ_PLTT_BANKS[11], size);
-                        target->PushBack(transfer);
+                        QueueHardwareDmaTransfer(target, source, OBJ_PLTT_BANKS[11], size);
                     }
                 }
                 {
@@ -469,9 +468,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                             FRAME_GROUP_RANGE(chicken_groups, i, palettes);
                         u32 size = range->GetByteCount();
                         HardwareDmaQueue * target = queue;
-                        DmaTransferDescriptor transfer;
-                        transfer.SetCopy(source, OBJ_PLTT_BANKS[10], size);
-                        target->PushBack(transfer);
+                        QueueHardwareDmaTransfer(target, source, OBJ_PLTT_BANKS[10], size);
                     }
                 }
                 {
@@ -522,9 +519,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                 IndexedResourcePaletteRange const * range = FRAME_GROUP_RANGE(feed_groups, i, palettes);
                 u32 size = range->GetByteCount();
                 HardwareDmaQueue * target = queue;
-                DmaTransferDescriptor transfer;
-                transfer.SetCopy(source, OBJ_PLTT_BANKS[9], size);
-                target->PushBack(transfer);
+                QueueHardwareDmaTransfer(target, source, OBJ_PLTT_BANKS[9], size);
             }
         }
         {

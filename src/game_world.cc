@@ -541,9 +541,7 @@ static inline void UploadWorldPalettes(GameScenePaletteCache & cache, HardwareDm
         IndexedResourcePaletteBank * source = &palette.blended_palette;
         if (!tinted)
             source = &palette.base_palette;
-        DmaTransferDescriptor transfer;
-        transfer.SetCopy(source, OBJ_PLTT_BANKS[entry.palette_bank], PLTT_SIZE_4BPP);
-        queue->PushBack(transfer);
+        QueueHardwareDmaTransfer(queue, source, OBJ_PLTT_BANKS[entry.palette_bank], PLTT_SIZE_4BPP);
         palette.palette_dirty = false;
         if (!entry.uploaded && !(static_cast<u8>(entry.resource_index) >> 7))
             entry.uploaded = true;

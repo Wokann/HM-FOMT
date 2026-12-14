@@ -495,10 +495,8 @@ void InitializeReferenceBookList(ReferencePageSceneCore * core)
 static inline void QueueReferencePageRow(ReferencePageTitleBuffer const & buffer,
     HardwareDmaQueue * queue, u32 slot)
 {
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(buffer.tiles,
+    QueueHardwareDmaTransfer(queue, buffer.tiles,
         BG_VRAM_TILES[0xC00 / TILE_SIZE_4BPP + slot * (sizeof(buffer.tiles) / TILE_SIZE_4BPP)], sizeof(buffer.tiles));
-    queue->PushBack(transfer);
 }
 
 void UpdateReferenceBookListRow(ReferencePageSceneCore * core)

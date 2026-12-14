@@ -353,9 +353,7 @@ EC void QueueMapTilePatch(GameSceneWorldMap *,
     data += tile_count * frame * TILE_SIZE_4BPP;
     u32 destination_tile = patch.destination_tile;
     u32 byte_count = tile_count * TILE_SIZE_4BPP;
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(data, BG_VRAM_TILES[destination_tile], byte_count);
-    queue.PushBack(transfer);
+    QueueHardwareDmaTransfer(&queue, data, BG_VRAM_TILES[destination_tile], byte_count);
 }
 
 EC void ApplyMapTilePatch(GameSceneWorldMap * map,

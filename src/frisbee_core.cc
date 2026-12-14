@@ -1775,9 +1775,8 @@ static inline void QueueFrisbeeDrawTransfer(HardwareDmaQueue * pending_queue,
 {
     // Keep the queue live across descriptor initialization.
     HardwareDmaQueue * queue = pending_queue;
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(static_cast<u8 const *>(source) + source_offset, base[slot_index], byte_count);
-    queue->PushBack(transfer);
+    QueueHardwareDmaTransfer(queue, static_cast<u8 const *>(source) + source_offset,
+        base[slot_index], byte_count);
 }
 
 static inline void DrawFrisbeeSpriteGroup(FrisbeeCore * core, IndexedResourceGroupResult const & group,

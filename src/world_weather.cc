@@ -77,9 +77,7 @@ void GameSceneWeatherEffect::PrepareResources(HardwareDmaQueue & queue)
         u32 byte_count = source ? range.byte_count : 0;
         if (byte_count != 0) {
             u32 tile_index = entry->tiles.GetTileIndex();
-            DmaTransferDescriptor transfer;
-            transfer.SetCopy(source, OBJ_VRAM_TILES[tile_index], byte_count);
-            queue.PushBack(transfer);
+            QueueHardwareDmaTransfer(&queue, source, OBJ_VRAM_TILES[tile_index], byte_count);
         }
     }
     world->SetSpritePaletteColors(resources[0].group.palettes.data->colors, palette_indices[0], 1);
