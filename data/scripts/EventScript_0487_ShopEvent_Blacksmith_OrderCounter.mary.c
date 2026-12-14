@@ -16,7 +16,7 @@ void EventScript_0487_ShopEvent_Blacksmith_OrderCounter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (GetEntityLocation(ENTITY_SAIBARA) == MAP_BLACKSMITH && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_THURSDAY && (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 16))
+        if (GetEntityMap(ENTITY_SAIBARA) == MAP_BLACKSMITH && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_THURSDAY && (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 16))
         {
             MarkNpcSpokenTo(ENTITY_SAIBARA);
             TalkOpen();

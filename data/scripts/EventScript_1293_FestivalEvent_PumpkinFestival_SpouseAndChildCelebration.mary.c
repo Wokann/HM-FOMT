@@ -183,7 +183,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenInvitesFamilyToEatSweets);
                 TalkClose();
                 MarkNpcSpokenTo(ENTITY_KAREN);
-                AddCharacterLove(ENTITY_KAREN, 1000);
+                AddMarriageCandidateLove(ENTITY_KAREN, 1000);
             }
             else
             {
@@ -201,7 +201,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
 #endif
                     TalkClose();
                     MarkNpcSpokenTo(ENTITY_POPURI);
-                    AddCharacterLove(ENTITY_POPURI, 1000);
+                    AddMarriageCandidateLove(ENTITY_POPURI, 1000);
                 }
                 else
                 {
@@ -219,7 +219,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
 #endif
                         TalkClose();
                         MarkNpcSpokenTo(ENTITY_ANN);
-                        AddCharacterLove(ENTITY_ANN, 1000);
+                        AddMarriageCandidateLove(ENTITY_ANN, 1000);
                     }
                     else
                     {
@@ -235,7 +235,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
 #endif
                             TalkClose();
                             MarkNpcSpokenTo(ENTITY_MARY);
-                            AddCharacterLove(ENTITY_MARY, 1000);
+                            AddMarriageCandidateLove(ENTITY_MARY, 1000);
                         }
                         else
                         {
@@ -247,7 +247,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInvitesFamilyToEatSweets);
                                 TalkClose();
                                 MarkNpcSpokenTo(ENTITY_ELLI);
-                                AddCharacterLove(ENTITY_ELLI, 1000);
+                                AddMarriageCandidateLove(ENTITY_ELLI, 1000);
                             }
                         }
                     }
@@ -287,7 +287,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithoutWalkingChild);
                 TalkClose();
                 MarkNpcSpokenTo(ENTITY_KAREN);
-                AddCharacterLove(ENTITY_KAREN, 1000);
+                AddMarriageCandidateLove(ENTITY_KAREN, 1000);
             }
             else
             {
@@ -299,7 +299,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithoutWalkingChild);
                     TalkClose();
                     MarkNpcSpokenTo(ENTITY_POPURI);
-                    AddCharacterLove(ENTITY_POPURI, 1000);
+                    AddMarriageCandidateLove(ENTITY_POPURI, 1000);
                 }
                 else
                 {
@@ -311,7 +311,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithoutWalkingChild);
                         TalkClose();
                         MarkNpcSpokenTo(ENTITY_ANN);
-                        AddCharacterLove(ENTITY_ANN, 1000);
+                        AddMarriageCandidateLove(ENTITY_ANN, 1000);
                     }
                     else
                     {
@@ -323,7 +323,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction);
                             TalkClose();
                             MarkNpcSpokenTo(ENTITY_MARY);
-                            AddCharacterLove(ENTITY_MARY, 1000);
+                            AddMarriageCandidateLove(ENTITY_MARY, 1000);
                         }
                         else
                         {
@@ -335,7 +335,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliIntroductionWithoutWalkingChild);
                                 TalkClose();
                                 MarkNpcSpokenTo(ENTITY_ELLI);
-                                AddCharacterLove(ENTITY_ELLI, 1000);
+                                AddMarriageCandidateLove(ENTITY_ELLI, 1000);
                             }
                         }
                     }
@@ -376,7 +376,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithoutWalkingChild);
             TalkClose();
             MarkNpcSpokenTo(ENTITY_KAREN);
-            AddCharacterLove(ENTITY_KAREN, 1000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 1000);
         }
         else
         {
@@ -388,7 +388,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithoutWalkingChild);
                 TalkClose();
                 MarkNpcSpokenTo(ENTITY_POPURI);
-                AddCharacterLove(ENTITY_POPURI, 1000);
+                AddMarriageCandidateLove(ENTITY_POPURI, 1000);
             }
             else
             {
@@ -400,7 +400,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithoutWalkingChild);
                     TalkClose();
                     MarkNpcSpokenTo(ENTITY_ANN);
-                    AddCharacterLove(ENTITY_ANN, 1000);
+                    AddMarriageCandidateLove(ENTITY_ANN, 1000);
                 }
                 else
                 {
@@ -416,7 +416,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
 #endif
                         TalkClose();
                         MarkNpcSpokenTo(ENTITY_MARY);
-                        AddCharacterLove(ENTITY_MARY, 1000);
+                        AddMarriageCandidateLove(ENTITY_MARY, 1000);
                     }
                     else
                     {
@@ -428,7 +428,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliIntroductionWithoutWalkingChild);
                             TalkClose();
                             MarkNpcSpokenTo(ENTITY_ELLI);
-                            AddCharacterLove(ENTITY_ELLI, 1000);
+                            AddMarriageCandidateLove(ENTITY_ELLI, 1000);
                         }
                     }
                 }

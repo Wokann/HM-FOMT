@@ -12,7 +12,7 @@ void EventScript_0013_FarmEvent_Sheep_InteractionStatus(void)
     var_2 = 21;
     var_3 = var_2 - var_1;
     var_4 = HasAnimalBeenTalkedTo(ANIMAL_KIND_SHEEP, var_0);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_SHEEP, var_0);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_SHEEP, var_0);
     if (IsAnimalSick(ANIMAL_KIND_SHEEP, var_0))
     {
         TalkOpen();

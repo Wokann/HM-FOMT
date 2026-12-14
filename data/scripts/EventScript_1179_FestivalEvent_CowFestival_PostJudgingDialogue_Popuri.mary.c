@@ -8,7 +8,7 @@ void EventScript_1179_FestivalEvent_CowFestival_PostJudgingDialogue_Popuri(void)
 {
     int var_0;
     var_0 = GetContestAnimalIndex(ANIMAL_KIND_COW);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
     if (HasMetNpc(ENTITY_POPURI) == FALSE)
     {
         MarkNpcSpokenTo(ENTITY_POPURI);

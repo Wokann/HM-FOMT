@@ -49,7 +49,7 @@ void EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+    AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
     VarSet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

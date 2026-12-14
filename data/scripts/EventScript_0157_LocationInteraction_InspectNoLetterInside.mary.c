@@ -14,7 +14,7 @@ void EventScript_0157_LocationInteraction_InspectNoLetterInside(void)
     if (GetWaitingLetterCount() == 0)
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectNoLetterInside);
+        TalkMessageInstant(gText_LocationInteraction_InspectNoLetterInside);
         TalkClose();
     }
     else

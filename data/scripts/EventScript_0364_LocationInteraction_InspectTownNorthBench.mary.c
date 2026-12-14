@@ -7,6 +7,6 @@
 void EventScript_0364_LocationInteraction_InspectTownNorthBench(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectTownNorthBench);
+    TalkMessageInstant(gText_LocationInteraction_InspectTownNorthBench);
     TalkClose();
 }

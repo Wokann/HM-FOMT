@@ -501,7 +501,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_RICK))
+                    switch (GetEntityMap(ENTITY_RICK))
                     {
                         case MAP_SOUTH_SIDE_TOWN:
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)

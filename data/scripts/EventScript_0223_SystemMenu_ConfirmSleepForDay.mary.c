@@ -34,7 +34,7 @@ void EventScript_0223_SystemMenu_ConfirmSleepForDay(void)
                 }
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_HIGH_JUMP);
                 WaitFrames(12);
-                MoveEntityXToRaw(ENTITY_PLAYER, X(GetEntityX(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME);
+                MoveEntityXToQ16(ENTITY_PLAYER, X(GetEntityX(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME);
                 WaitFrames(32);
                 SetEntityPosition(ENTITY_PLAYER, X(200), Y(mary_negated_int(-46)), FACING_DOWN);
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);

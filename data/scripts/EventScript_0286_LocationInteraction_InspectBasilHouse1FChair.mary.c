@@ -8,7 +8,7 @@ void EventScript_0286_LocationInteraction_InspectBasilHouse1FChair(void)
 {
     TalkOpen();
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-    TalkAppendMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectBasilHouse1FChair);
 #elif defined(REGION_DE)
     TalkMessage(gText_LocationInteraction_InspectBasilHouse1FChair);
 #endif

@@ -134,7 +134,7 @@ void EventScript_0763_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             TalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDukeAcceptsContestAfterEitherChoice);
 #endif
             TalkClose();
-            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
             break;
         case CHOICE_OPTION_2:
             TalkClose();
@@ -179,7 +179,7 @@ void EventScript_0763_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             TalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDukeAcceptsContestAfterEitherChoice);
 #endif
             TalkClose();
-            AddCharacterLove(ENTITY_KAREN, 3000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 3000);
             break;
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

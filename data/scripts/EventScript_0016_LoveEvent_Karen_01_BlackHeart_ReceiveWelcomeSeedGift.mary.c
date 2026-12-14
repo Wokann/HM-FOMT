@@ -79,7 +79,7 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_KAREN, 3000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 3000);
             AddNpcFriendship(ENTITY_JEFF, 20);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);

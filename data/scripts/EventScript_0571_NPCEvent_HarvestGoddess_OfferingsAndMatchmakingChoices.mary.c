@@ -7,7 +7,7 @@
 void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7;
-    if (GetEntityLocation(ENTITY_PLAYER) == MAP_MOTHERS_HILL_MIDDLE)
+    if (GetEntityMap(ENTITY_PLAYER) == MAP_MOTHERS_HILL_MIDDLE)
     {
         var_7 = VarGet(VAR_GAMECUBE_LINK_LEVEL);
         var_4 = GetPresentedItemKind();
@@ -74,25 +74,25 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
             case CHOICE_OPTION_1:
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                if (IsVacationVillaBuilt() == TRUE && VarGet(VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED) == FALSE)
+                if (HasReachedHundredMillionG() == TRUE && VarGet(VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED) == FALSE)
                 {
-                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_VACATION_VILLA_BUILT);
-                    VarSet(VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED, TRUE);
+                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_HUNDRED_MILLION_G);
+                    VarSet(VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED, TRUE);
                 }
-                if (AreAllRequiredVillagersAtMaxFriendship() == TRUE && VarGet(VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED) == FALSE)
+                if (HasRequiredVillagerFriendship() == TRUE && VarGet(VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED) == FALSE)
                 {
-                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_ALL_VILLAGERS_MAX_FRIENDSHIP);
-                    VarSet(VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED, TRUE);
+                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_VILLAGER_FRIENDSHIP);
+                    VarSet(VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED, TRUE);
                 }
                 if (HasShippedOneOfEachCrop() == TRUE && VarGet(VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED) == FALSE)
                 {
                     SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_ALL_CROPS_SHIPPED);
                     VarSet(VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED, TRUE);
                 }
-                if (AreAllFarmAnimalsAtMaxAffection() == TRUE && VarGet(VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED) == FALSE)
+                if (AllAnimalsHaveHighAffection() == TRUE && VarGet(VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED) == FALSE)
                 {
-                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_ALL_FARM_ANIMALS_MAX_AFFECTION);
-                    VarSet(VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED, TRUE);
+                    SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_FARM_ANIMAL_AFFECTION);
+                    VarSet(VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED, TRUE);
                 }
                 if (HasShippedOneOfEachMineral() == TRUE && VarGet(VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED) == FALSE)
                 {
@@ -701,229 +701,229 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 switch (VarGet(VAR_GAMECUBE_LINK_LEVEL))
                 {
                     case 0:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_00FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_00FilledStars);
                         break;
                     case 1:
                     case 2:
                     case 3:
                     case 4:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_01FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_01FilledStars);
                         break;
                     case 5:
                     case 6:
                     case 7:
                     case 8:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_02FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_02FilledStars);
                         break;
                     case 9:
                     case 10:
                     case 11:
                     case 12:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_03FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_03FilledStars);
                         break;
                     case 13:
                     case 14:
                     case 15:
                     case 16:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_04FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_04FilledStars);
                         break;
                     case 17:
                     case 18:
                     case 19:
                     case 20:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_05FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_05FilledStars);
                         break;
                     case 21:
                     case 22:
                     case 23:
                     case 24:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_06FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_06FilledStars);
                         break;
                     case 25:
                     case 26:
                     case 27:
                     case 28:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_07FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_07FilledStars);
                         break;
                     case 29:
                     case 30:
                     case 31:
                     case 32:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_08FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_08FilledStars);
                         break;
                     case 33:
                     case 34:
                     case 35:
                     case 36:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_09FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_09FilledStars);
                         break;
                     case 37:
                     case 38:
                     case 39:
                     case 40:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_10FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_10FilledStars);
                         break;
                     case 41:
                     case 42:
                     case 43:
                     case 44:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_11FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_11FilledStars);
                         break;
                     case 45:
                     case 46:
                     case 47:
                     case 48:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_12FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_12FilledStars);
                         break;
                     case 49:
                     case 50:
                     case 51:
                     case 52:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_13FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_13FilledStars);
                         break;
                     case 53:
                     case 54:
                     case 55:
                     case 56:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_14FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_14FilledStars);
                         break;
                     case 57:
                     case 58:
                     case 59:
                     case 60:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_15FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_15FilledStars);
                         break;
                     case 61:
                     case 62:
                     case 63:
                     case 64:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_16FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_16FilledStars);
                         break;
                     case 65:
                     case 66:
                     case 67:
                     case 68:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_17FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_17FilledStars);
                         break;
                     case 69:
                     case 70:
                     case 71:
                     case 72:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_18FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_18FilledStars);
                         break;
                     case 73:
                     case 74:
                     case 75:
                     case 76:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_19FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_19FilledStars);
                         break;
                     case 77:
                     case 78:
                     case 79:
                     case 80:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_20FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_20FilledStars);
                         break;
                     case 81:
                     case 82:
                     case 83:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_21FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_21FilledStars);
                         break;
                     case 84:
                     case 85:
                     case 86:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_22FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_22FilledStars);
                         break;
                     case 87:
                     case 88:
                     case 89:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_23FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_23FilledStars);
                         break;
                     case 90:
                     case 91:
                     case 92:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_24FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_24FilledStars);
                         break;
                     case 93:
                     case 94:
                     case 95:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_25FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_25FilledStars);
                         break;
                     case 96:
                     case 97:
                     case 98:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_26FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_26FilledStars);
                         break;
                     case 99:
                     case 100:
                     case 101:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_27FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_27FilledStars);
                         break;
                     case 102:
                     case 103:
                     case 104:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_28FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_28FilledStars);
                         break;
                     case 105:
                     case 106:
                     case 107:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_29FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_29FilledStars);
                         break;
                     case 108:
                     case 109:
                     case 110:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_30FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_30FilledStars);
                         break;
                     case 111:
                     case 112:
                     case 113:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_31FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_31FilledStars);
                         break;
                     case 114:
                     case 115:
                     case 116:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_32FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_32FilledStars);
                         break;
                     case 117:
                     case 118:
                     case 119:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_33FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_33FilledStars);
                         break;
                     case 120:
                     case 121:
                     case 122:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_34FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_34FilledStars);
                         break;
                     case 123:
                     case 124:
                     case 125:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_35FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_35FilledStars);
                         break;
                     case 126:
                     case 127:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_36FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_36FilledStars);
                         break;
                     case 128:
                     case 129:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_37FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_37FilledStars);
                         break;
                     case 130:
                     case 131:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_38FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_38FilledStars);
                         break;
                     case 132:
                     case 133:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_39FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_39FilledStars);
                         break;
                     case 134:
                     case 135:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_40FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_40FilledStars);
                         break;
                     case 136:
                     case 137:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_41FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_41FilledStars);
                         break;
                     case 138:
-                        TalkAppendMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_42FilledStars);
+                        TalkMessageInstant(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkStrengthMeter_42FilledStars);
                         break;
                 }
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
@@ -1046,7 +1046,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                                             SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
-                                            AddCharacterLove(ENTITY_ELLI, 3000);
+                                            AddMarriageCandidateLove(ENTITY_ELLI, 3000);
                                             TalkOpen();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -1081,7 +1081,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                                             SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
-                                            AddCharacterLove(ENTITY_MARY, 3000);
+                                            AddMarriageCandidateLove(ENTITY_MARY, 3000);
                                             TalkOpen();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -1116,7 +1116,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                                             SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
-                                            AddCharacterLove(ENTITY_POPURI, 3000);
+                                            AddMarriageCandidateLove(ENTITY_POPURI, 3000);
                                             TalkOpen();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -1147,7 +1147,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                                             SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
-                                            AddCharacterLove(ENTITY_ANN, 3000);
+                                            AddMarriageCandidateLove(ENTITY_ANN, 3000);
                                             TalkOpen();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -1182,7 +1182,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                                             SetEntityAnim(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_IDLE);
-                                            AddCharacterLove(ENTITY_KAREN, 3000);
+                                            AddMarriageCandidateLove(ENTITY_KAREN, 3000);
                                             TalkOpen();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -1195,7 +1195,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                         TalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThisIsSoGreatThanksA);
                                         PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
                                         SetPlayerHeldFood(ITEM_FOOD_RELAX_TEA_LEAVES);
-                                        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+                                        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
                                         SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                                         TalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);
@@ -1707,7 +1707,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
             var_2 = var_2 + var_2 / 4;
         }
         AddNpcFriendship(ENTITY_HARVEST_GODDESS, var_2);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, var_3);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, var_3);
         MarkNpcGifted(ENTITY_HARVEST_GODDESS);
         if (VarGet(VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY) != TRUE)
         {

@@ -22,7 +22,7 @@ void EventScript_1264_FestivalEvent_FallHorseRace_PlayerVictory(void)
     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(200), Y(98), FACING_UP);
     SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_LIVESTOCK);
     SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_FARM_HORSE_IDLE);
-    if (GetEntityLocation(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }

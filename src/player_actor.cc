@@ -3613,8 +3613,8 @@ void PlayerActor::UpdateEmoteInput(HardwareInputState * input)
 
 void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
 {
-    GameSceneScriptRequest keyboard_request;
-    GameSceneScriptRequest & request = keyboard_request;
+    GameSceneScriptRequest rucksack_request;
+    GameSceneScriptRequest & request = rucksack_request;
     HardwareKeySnapshot held = { 0 };
     HardwareKeySnapshot pressed;
     pressed.value = 0;
@@ -3640,7 +3640,7 @@ void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
             u8 const * const pressed_bytes = pressed.bytes;
             if (pressed_bytes[0] & A_BUTTON) {
                 GetGameWorld(*this)->QueueScript(
-                    request.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, 0), 0);
+                    request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, 0), 0);
                 action_state = 0;
             } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
                 action_state = 0;
@@ -3654,12 +3654,12 @@ void PlayerActor::UpdateToolSelectionInput(HardwareInputState * input)
 extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputState * input)
 {
     GameSceneScriptRequest chord_request;
-    GameSceneScriptRequest keyboard_request;
+    GameSceneScriptRequest rucksack_request;
     HardwareKeySnapshot held;
     HardwareKeySnapshot pressed;
     HardwareKeySnapshot repeated;
     // Allocate the two request slots before the captured key words.
-    asm ("" : "=m"(chord_request), "=m"(keyboard_request), "=m"(held), "=m"(pressed));
+    asm ("" : "=m"(chord_request), "=m"(rucksack_request), "=m"(held), "=m"(pressed));
 
     held.value = 0;
     pressed.value = 0;
@@ -3690,11 +3690,11 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
             if (pressed.buttons.b) {
                 if (held.buttons.a && held.buttons.l) {
                     GetGameWorld(*player)->QueueScript(
-                        chord_request.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, 0), 0);
+                        chord_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, 0), 0);
                     player->action_state = 0;
                 } else if (held.buttons.a) {
                     GetGameWorld(*player)->QueueScript(
-                        keyboard_request.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, 0), 0);
+                        rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, 0), 0);
                     player->action_state = 0;
                 } else if (held.buttons.l) {
                     if (!IsHeldItemEmpty(&player->farmer->held_item)) {
@@ -3859,9 +3859,9 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
             primary_bit & key;
         })) {
             // This branch follows the R-key check; cancel_pressed is zero.
-            GameSceneScriptRequest keyboard;
+            GameSceneScriptRequest rucksack_request;
             GetGameWorld(*player)->QueueScript(
-                keyboard.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, cancel_pressed), 0);
+                rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, cancel_pressed), 0);
             player->action_state = cancel_pressed;
         } else {
             register u32 switch_selected asm("r0") = tool_key_bit & shoulder_keys;
@@ -3911,7 +3911,7 @@ typedef Location PrimaryActionLocation ALIGN(4);
 
 struct PrimaryActionInputFrame {
     MapTerrainView terrain;
-    GameSceneScriptRequest keyboard;
+    GameSceneScriptRequest rucksack_request;
     HardwareKeySnapshot pressed;
     Box front;
     Box front_query;
@@ -3965,7 +3965,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         u8 const * pressed = frame.pressed.bytes;
         if (pressed[0] & B_BUTTON) {
             GetGameWorld(*player)->QueueScript(
-                frame.keyboard.Assign(EventScript_0974_SystemMenu_OpenNameEntryKeyboard, 0), 0);
+                frame.rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, 0), 0);
             player->action_state = 0;
             return;
         }
@@ -5063,20 +5063,20 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         Farmer * owner = this->farmer;
         Tool tool = owner->GetUpgradedTool(owner->held_tool.GetTool());
         switch (tool.GetId()) {
-        case 0x4c:
+        case ITEM_TOOL_PEDOMETER:
             ::UpdatePlayerPedometer(*this);
             return;
-        case 0x4d: {
+        case ITEM_TOOL_TELEPORT_STONE: {
             if (::GetFarmerFatigue(*this->farmer) == 100)
                 return;
             {
                 GameSceneScriptRequest request;
                 GetGameWorld(*this)->QueueScript(
-                    request.Assign(EventScript_0991_SystemEvent_ToolUseUnavailableMessage, 0), 0);
+                    request.Assign(EventScript_0991_SystemEvent_UseTeleportStone, 0), 0);
             }
             return;
         }
-        case 0x4b: {
+        case ITEM_TOOL_BLUE_FEATHER: {
             Location target = this->AEntity::GetLocation();
             const Box & bounds = ::GetActorInteractionBounds(*this, this->facing);
             i32 target_index

@@ -7,6 +7,6 @@
 void EventScript_0504_LocationInteraction_InspectPoultryFarmBusinessHoursSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectPoultryFarmBusinessHoursSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectPoultryFarmBusinessHoursSign);
     TalkClose();
 }

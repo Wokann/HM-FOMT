@@ -510,7 +510,7 @@ void EventScript_0997_NPCEvent_Zack_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_ZACK))
+                    switch (GetEntityMap(ENTITY_ZACK))
                     {
                         case MAP_ZACK_HOUSE:
                             if (GetNpcFriendship(ENTITY_ZACK) <= 100)

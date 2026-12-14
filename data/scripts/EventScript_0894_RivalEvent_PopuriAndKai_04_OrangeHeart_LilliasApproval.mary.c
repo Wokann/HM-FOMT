@@ -25,7 +25,7 @@ void EventScript_0894_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval(voi
     SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
     SetEntityPosition(ENTITY_LILLIA, X(176), Y(96), FACING_DOWN);
     SetEntityAnim(ENTITY_LILLIA, ANIMATION_LILLIA_IDLE);
-    if (GetEntityLocation(ENTITY_SASHA) == MAP_POULTRY_FARM_HOUSE_1F)
+    if (GetEntityMap(ENTITY_SASHA) == MAP_POULTRY_FARM_HOUSE_1F)
     {
         SetEntityPosition(ENTITY_SASHA, X(64), Y(84), FACING_UP);
         SetEntityAnim(ENTITY_SASHA, ANIMATION_SASHA_IDLE);

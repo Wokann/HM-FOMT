@@ -34,13 +34,13 @@ void EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery(vo
         if (VarGet(VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffIsSleepingWell);
+            TalkMessageInstant(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffIsSleepingWell);
             TalkClose();
         }
         else
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_Bed);
+            TalkMessageInstant(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_Bed);
             TalkClose();
         }
     }

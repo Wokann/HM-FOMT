@@ -523,7 +523,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_ELLEN))
+                    switch (GetEntityMap(ENTITY_ELLEN))
                     {
                         case MAP_ELLEN_HOUSE:
                             if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)

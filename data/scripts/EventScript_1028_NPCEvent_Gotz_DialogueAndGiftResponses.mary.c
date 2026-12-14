@@ -522,7 +522,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                     }
                     else
                     {
-                        switch (GetEntityLocation(ENTITY_GOTZ))
+                        switch (GetEntityMap(ENTITY_GOTZ))
                         {
                             case MAP_GOTZ_HOUSE:
                                 if ((VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 11 || VarGet(VAR_HOUR) >= 16) && !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SUNDAY))

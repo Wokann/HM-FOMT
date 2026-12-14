@@ -161,7 +161,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
             WaitFrames(15);
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_KAREN);
-            if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_GREEN_MIN)
+            if (GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_GREEN_MIN)
             {
                 if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                 {
@@ -178,7 +178,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
             }
             else
             {
-                if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
                     if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                     {
@@ -199,7 +199,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_ORANGE_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_ORANGE_MIN)
                     {
                         if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                         {
@@ -220,7 +220,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     }
                     else
                     {
-                        if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_RED_MIN)
+                        if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_RED_MIN)
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                             {
@@ -237,7 +237,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         }
                         else
                         {
-                            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                 {
@@ -269,7 +269,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                 WaitFrames(15);
                 TalkOpen();
                 SetTalkNameplateCharacter(ENTITY_POPURI);
-                if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN)
+                if (GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN)
                 {
                     if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                     {
@@ -286,7 +286,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                     {
                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                         {
@@ -303,7 +303,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     }
                     else
                     {
-                        if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_ORANGE_MIN)
+                        if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_ORANGE_MIN)
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                             {
@@ -320,7 +320,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         }
                         else
                         {
-                            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                 {
@@ -337,7 +337,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             }
                             else
                             {
-                                if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
+                                if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
                                 {
                                     if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                     {
@@ -373,7 +373,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     WaitFrames(15);
                     TalkOpen();
                     SetTalkNameplateCharacter(ENTITY_ANN);
-                    if (GetCharacterLove(ENTITY_ANN) < LOVE_HEART_GREEN_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_GREEN_MIN)
                     {
                         if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                         {
@@ -390,7 +390,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     }
                     else
                     {
-                        if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
+                        if (GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                             {
@@ -407,7 +407,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         }
                         else
                         {
-                            if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ANN) < LOVE_HEART_ORANGE_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_ORANGE_MIN)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                 {
@@ -428,7 +428,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             }
                             else
                             {
-                                if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ANN) < LOVE_HEART_RED_MIN)
+                                if (GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_RED_MIN)
                                 {
                                     if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
@@ -445,7 +445,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_RED_MIN)
+                                    if (GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_RED_MIN)
                                     {
                                         if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                         {
@@ -477,7 +477,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         WaitFrames(15);
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_MARY);
-                        if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN)
+                        if (GetMarriageCandidateLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN)
                         {
                             if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
@@ -494,7 +494,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         }
                         else
                         {
-                            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                 {
@@ -515,7 +515,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             }
                             else
                             {
-                                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_ORANGE_MIN)
+                                if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_MARY) < LOVE_HEART_ORANGE_MIN)
                                 {
                                     if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                     {
@@ -536,7 +536,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_RED_MIN)
+                                    if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_MARY) < LOVE_HEART_RED_MIN)
                                     {
                                         if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
@@ -553,7 +553,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
+                                        if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
@@ -585,7 +585,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             WaitFrames(15);
                             TalkOpen();
                             SetTalkNameplateCharacter(ENTITY_ELLI);
-                            if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
                             {
                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                 {
@@ -602,7 +602,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             }
                             else
                             {
-                                if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                                if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                                 {
                                     if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                     {
@@ -619,7 +619,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
+                                    if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
                                     {
                                         if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                         {
@@ -640,7 +640,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
+                                        if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                             {
@@ -657,7 +657,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
+                                            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
                                             {
                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                 {

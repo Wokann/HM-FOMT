@@ -9,7 +9,7 @@ void EventScript_0464_LocationInteraction_InspectShipmentBoxInstructions(void)
     if (IsPlayerHoldingNothing())
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectShipmentBoxInstructions);
+        TalkMessageInstant(gText_LocationInteraction_InspectShipmentBoxInstructions);
         TalkClose();
     }
     else

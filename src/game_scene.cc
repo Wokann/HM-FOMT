@@ -261,7 +261,7 @@ void GameScene::SetEntityAnim(u32 id, u32 animation)
         entity->SetAnim(animation);
 }
 
-void GameScene::NoOp014(i32)
+void GameScene::IgnoreScriptArgument(i32)
 {
 }
 

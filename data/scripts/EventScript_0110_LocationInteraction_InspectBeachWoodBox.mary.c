@@ -7,6 +7,6 @@
 void EventScript_0110_LocationInteraction_InspectBeachWoodBox(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectBeachWoodBox);
+    TalkMessageInstant(gText_LocationInteraction_InspectBeachWoodBox);
     TalkClose();
 }

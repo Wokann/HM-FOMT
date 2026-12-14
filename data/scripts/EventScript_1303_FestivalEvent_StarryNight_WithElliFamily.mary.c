@@ -61,7 +61,7 @@ void EventScript_1303_FestivalEvent_StarryNight_WithElliFamily(void)
     ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FestivalEvent_StarryNight_WithElliFamily_StuWillYouShutYourBig);
     TalkClose();
-    AddCharacterLove(ENTITY_ELLI, 2000);
+    AddMarriageCandidateLove(ENTITY_ELLI, 2000);
     AddNpcFriendship(ENTITY_ELLI, 30);
     AddNpcFriendship(ENTITY_STU, 30);
     AddNpcFriendship(ENTITY_ELLEN, 30);

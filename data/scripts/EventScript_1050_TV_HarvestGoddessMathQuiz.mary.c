@@ -26,40 +26,40 @@ void EventScript_1050_TV_HarvestGoddessMathQuiz(void)
         mary_dead_jump:
     }
     TalkOpen();
-    TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_InputWarning);
+    TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_InputWarning);
     do
     {
         switch (var_3)
         {
             case 0:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question01);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question01);
                 break;
             case 1:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question02);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question02);
                 break;
             case 2:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question03);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question03);
                 break;
             case 3:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question04);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question04);
                 break;
             case 4:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question05);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question05);
                 break;
             case 5:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question06);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question06);
                 break;
             case 6:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question07);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question07);
                 break;
             case 7:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question08);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question08);
                 break;
             case 8:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question09);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question09);
                 break;
             case 9:
-                TalkAppendMessage(gText_TV_HarvestGoddessMathQuiz_Question10);
+                TalkMessageInstant(gText_TV_HarvestGoddessMathQuiz_Question10);
                 break;
         }
         var_1 = RandomIntInclusive(0, 5);

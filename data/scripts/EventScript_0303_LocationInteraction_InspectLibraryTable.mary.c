@@ -7,6 +7,6 @@
 void EventScript_0303_LocationInteraction_InspectLibraryTable(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectLibraryTable);
+    TalkMessageInstant(gText_LocationInteraction_InspectLibraryTable);
     TalkClose();
 }

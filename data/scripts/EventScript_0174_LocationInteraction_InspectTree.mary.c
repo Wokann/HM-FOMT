@@ -7,6 +7,6 @@
 void EventScript_0174_LocationInteraction_InspectTree(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectTree);
+    TalkMessageInstant(gText_LocationInteraction_InspectTree);
     TalkClose();
 }

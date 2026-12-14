@@ -135,7 +135,7 @@ void EventScript_0781_NPCEvent_Cliff_CollapsesInSnow(void)
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     AddNpcFriendship(ENTITY_DOUG, 20);
     AddNpcFriendship(ENTITY_CARTER, 20);
-    AddCharacterLove(ENTITY_ANN, 3000);
+    AddMarriageCandidateLove(ENTITY_ANN, 3000);
     HideEntity(ENTITY_DOCTOR);
     HideEntity(ENTITY_DOUG);
     HideEntity(ENTITY_CARTER);

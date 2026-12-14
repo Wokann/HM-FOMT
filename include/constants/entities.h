@@ -122,6 +122,20 @@ enum EntityAuxRenderProfile
     ENTITY_AUX_RENDER_DISABLED = 3,
 };
 
+enum EntityEffectOffsetKind
+{
+    ENTITY_EFFECT_OFFSET_SMALL_ANIMAL = 6,
+    ENTITY_EFFECT_OFFSET_CHICKEN = 7,
+    ENTITY_EFFECT_OFFSET_DOG = 8,
+    ENTITY_EFFECT_OFFSET_CALF = 9,
+    ENTITY_EFFECT_OFFSET_LAMB = 10,
+    ENTITY_EFFECT_OFFSET_YOUNG_COW = 11,
+    ENTITY_EFFECT_OFFSET_COW = 12,
+    ENTITY_EFFECT_OFFSET_SHEEP = 13,
+    ENTITY_EFFECT_OFFSET_FOAL = 14,
+    ENTITY_EFFECT_OFFSET_HORSE = 15,
+};
+
 /* Entity emote-bubble animation IDs shared by all four targets. Callable
  * 0x011 forwards this value unchanged to the entity's emote DefinedSprite;
  * FOMT-DOC identifies that resource, and equivalent US/JP scripts in both game
@@ -272,6 +286,8 @@ enum EntityId
     ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_1 = 95,
     ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_2 = 96,
     ENTITY_TUTORIAL_YOUNG_ANIMAL = 97,
+    ENTITY_TUTORIAL_EGG_SLOT_1 = 98,
+    ENTITY_TUTORIAL_EGG_SLOT_2 = 99,
 };
 
 #endif // GUARD_CONSTANTS_ENTITIES_H

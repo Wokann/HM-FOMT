@@ -30,27 +30,27 @@ void EventScript_0937_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceChoice
     SetEntityAnim(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
     SetEntityPosition(ENTITY_BASIL, X(296), Y(195), FACING_LEFT);
     SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CLIFF);
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }
-    if (GetEntityLocation(ENTITY_POPURI) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_POPURI) == MAP_CHURCH)
     {
         HideEntity(ENTITY_POPURI);
     }

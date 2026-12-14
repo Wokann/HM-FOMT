@@ -11,7 +11,7 @@ void EventScript_0335_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth(void)
         if (VarGet(VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED) == TRUE)
         {
             TalkOpen();
-            TalkAppendMessage(gText_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth_AfterCollection);
+            TalkMessageInstant(gText_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth_AfterCollection);
         }
         else
         {
@@ -35,7 +35,7 @@ void EventScript_0335_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth(void)
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth_AfterCollection);
+        TalkMessageInstant(gText_CollectibleEvent_MayorHouseRefrigeratorJewelOfTruth_AfterCollection);
     }
     TalkClose();
 }

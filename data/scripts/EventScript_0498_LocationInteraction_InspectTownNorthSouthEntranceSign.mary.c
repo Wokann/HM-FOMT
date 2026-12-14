@@ -7,6 +7,6 @@
 void EventScript_0498_LocationInteraction_InspectTownNorthSouthEntranceSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectTownNorthSouthEntranceSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectTownNorthSouthEntranceSign);
     TalkClose();
 }

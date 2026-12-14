@@ -7,6 +7,6 @@
 void EventScript_0203_LocationInteraction_InspectSupermarketWestShelf(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectSupermarketWestShelf);
+    TalkMessageInstant(gText_LocationInteraction_InspectSupermarketWestShelf);
     TalkClose();
 }

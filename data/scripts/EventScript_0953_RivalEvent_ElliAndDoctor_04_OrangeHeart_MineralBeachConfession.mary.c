@@ -21,11 +21,11 @@ void EventScript_0953_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfes
     SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     SetEntityPosition(ENTITY_DOCTOR, X(240), Y(312), FACING_RIGHT);
     SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
-    if (GetEntityLocation(ENTITY_KAREN) == MAP_MINERAL_BEACH)
+    if (GetEntityMap(ENTITY_KAREN) == MAP_MINERAL_BEACH)
     {
         HideEntity(ENTITY_KAREN);
     }
-    if (GetEntityLocation(ENTITY_KAI) == MAP_MINERAL_BEACH)
+    if (GetEntityMap(ENTITY_KAI) == MAP_MINERAL_BEACH)
     {
         HideEntity(ENTITY_KAI);
     }

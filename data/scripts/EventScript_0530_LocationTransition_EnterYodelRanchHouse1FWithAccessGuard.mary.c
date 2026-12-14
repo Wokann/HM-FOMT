@@ -19,7 +19,7 @@ void EventScript_0530_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard(v
         }
         else
         {
-            if (GetEntityLocation(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F)
+            if (GetEntityMap(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F)
             {
                 if (GetNpcFriendship(ENTITY_BARLEY) <= 100)
                 {

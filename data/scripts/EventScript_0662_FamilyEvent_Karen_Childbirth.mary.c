@@ -274,7 +274,7 @@ void EventScript_0662_FamilyEvent_Karen_Childbirth(void)
     MarkNpcSpokenTo(ENTITY_SASHA);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddCharacterLove(ENTITY_KAREN, 3000);
+    AddMarriageCandidateLove(ENTITY_KAREN, 3000);
     AddNpcFriendship(ENTITY_SASHA, 20);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     AddNpcFriendship(ENTITY_ELLI, 20);

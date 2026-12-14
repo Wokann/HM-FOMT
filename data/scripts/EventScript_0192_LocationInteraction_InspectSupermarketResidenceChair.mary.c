@@ -7,6 +7,6 @@
 void EventScript_0192_LocationInteraction_InspectSupermarketResidenceChair(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectSupermarketResidenceChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectSupermarketResidenceChair);
     TalkClose();
 }

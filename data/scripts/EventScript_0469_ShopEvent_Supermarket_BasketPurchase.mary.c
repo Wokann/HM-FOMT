@@ -11,7 +11,7 @@ void EventScript_0469_ShopEvent_Supermarket_BasketPurchase(void)
     {
         return;
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();

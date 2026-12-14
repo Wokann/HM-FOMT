@@ -79,7 +79,7 @@ void EventScript_0667_FamilyEvent_Ann_ChildFirstSteps(void)
     TalkClose();
     MarkNpcSpokenTo(ENTITY_ANN);
     MarkNpcSpokenTo(ENTITY_CHILD);
-    AddCharacterLove(ENTITY_ANN, 3000);
+    AddMarriageCandidateLove(ENTITY_ANN, 3000);
     AddNpcFriendship(ENTITY_CHILD, 20);
     VarSet(VAR_CHILD_CAN_WALK, CHILD_WALKING_CAN_WALK);
     EnableScriptedNpcControl();

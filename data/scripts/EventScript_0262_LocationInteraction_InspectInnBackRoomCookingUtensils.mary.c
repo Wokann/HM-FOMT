@@ -7,6 +7,6 @@
 void EventScript_0262_LocationInteraction_InspectInnBackRoomCookingUtensils(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInnBackRoomCookingUtensils);
+    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomCookingUtensils);
     TalkClose();
 }

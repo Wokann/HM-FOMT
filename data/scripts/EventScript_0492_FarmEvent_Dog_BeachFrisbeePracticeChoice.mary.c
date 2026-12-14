@@ -15,13 +15,13 @@ void EventScript_0492_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
     if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
     {
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-        RunFrisbeeTournamentRound();
+        ShowFrisbeeScoreboard();
         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     }
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Instructions);
+        TalkMessageInstant(gText_FarmEvent_Dog_BeachFrisbeePracticeChoice_Instructions);
         TalkClose();
         if (var_1 != SEASON_WINTER && var_3 >= 6 && var_3 < 17 && var_4 == WEATHER_SUNNY && VarGet(VAR_DOG_GROWTH_STAGE) == ANIMAL_PET_GROWTH_STAGE_ADULT && VarGet(VAR_FIREWORKS_FESTIVAL_ACTIVE) != FESTIVAL_PHASE_INITIAL && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) != EVENT_LIFECYCLE_IN_PROGRESS && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) != EVENT_LIFECYCLE_IN_PROGRESS)
         {
@@ -38,7 +38,7 @@ void EventScript_0492_FarmEvent_Dog_BeachFrisbeePracticeChoice(void)
                 }
             }
             var_7 = FALSE;
-            if (GetEntityLocation(ENTITY_FARM_DOG) == MAP_MINERAL_BEACH || !IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
+            if (GetEntityMap(ENTITY_FARM_DOG) == MAP_MINERAL_BEACH || !IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
             {
                 var_7 = TRUE;
             }

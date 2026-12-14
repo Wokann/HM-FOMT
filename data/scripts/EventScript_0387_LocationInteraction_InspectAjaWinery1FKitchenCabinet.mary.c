@@ -7,6 +7,6 @@
 void EventScript_0387_LocationInteraction_InspectAjaWinery1FKitchenCabinet(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWinery1FKitchenCabinet);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery1FKitchenCabinet);
     TalkClose();
 }

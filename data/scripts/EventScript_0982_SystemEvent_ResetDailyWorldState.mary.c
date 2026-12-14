@@ -413,7 +413,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_POPURI);
                     }
@@ -433,7 +433,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_ANN);
                     }
@@ -453,7 +453,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_KAREN);
                     }
@@ -473,7 +473,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_ELLI);
                     }
@@ -493,7 +493,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_MARY);
                     }
@@ -621,7 +621,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             DeliverLetter(LETTER_SHOP_NEWS_SPINACH_SEEDS);
         }
     }
-    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_HARVEST_GODDESS) >= LOVE_HEART_ORANGE_MIN)
+    if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN || GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS) >= LOVE_HEART_ORANGE_MIN)
     {
         if (HasReceivedLetter(LETTER_SHOP_NEWS_BLUE_FEATHER) == FALSE)
         {

@@ -7,6 +7,6 @@
 void EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectClinicBusinessHoursSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectClinicBusinessHoursSign);
     TalkClose();
 }

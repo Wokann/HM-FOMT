@@ -10,24 +10,24 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     ChangeMap(MAP_TUTORIAL_CROP_FIELD, X(0), Y(0));
     SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(104), Y(32), FACING_DOWN);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(7, 0, 0, 21, 8);
-    NoOpTutorialFieldTile(7, 1, 0, 21, 8);
-    NoOpTutorialFieldTile(8, 0, 0, 23, 8);
-    NoOpTutorialFieldTile(8, 1, 0, 23, 8);
-    NoOpTutorialFieldTile(7, 2, 0, 22, 8);
-    NoOpTutorialFieldTile(8, 2, 0, 22, 8);
-    NoOpTutorialFieldTile(5, 3, 0, 31, 8);
-    NoOpTutorialFieldTile(6, 3, 0, 32, 8);
-    NoOpTutorialFieldTile(5, 4, 0, 33, 8);
-    NoOpTutorialFieldTile(6, 4, 0, 34, 8);
-    NoOpTutorialFieldTile(7, 3, 0, 35, 8);
-    NoOpTutorialFieldTile(8, 3, 0, 36, 8);
-    NoOpTutorialFieldTile(7, 4, 0, 37, 8);
-    NoOpTutorialFieldTile(8, 4, 0, 38, 8);
-    NoOpTutorialFieldTile(9, 3, 0, 27, 8);
-    NoOpTutorialFieldTile(10, 3, 0, 28, 8);
-    NoOpTutorialFieldTile(9, 4, 0, 29, 8);
-    NoOpTutorialFieldTile(10, 4, 0, 30, 8);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_WEED, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(5, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_TOP_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(6, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_TOP_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(5, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(6, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_TOP_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_TOP_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(7, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(8, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(9, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_TOP_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(10, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_TOP_RIGHT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(9, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_BOTTOM_LEFT, FIELD_STAGE_OBJECT);
+    SetTutorialFieldPlot(10, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_STUMP_BOTTOM_RIGHT, FIELD_STAGE_OBJECT);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PlayBGM(AUDIO_START_WEAK, AUDIO_RECORD_GRIFFIN_BLUE);
     TalkOpen();
@@ -44,7 +44,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
     PlaySong(AUDIO_START, AUDIO_SFX_HOE_TILL);
     WaitFrames(24 - 1);
-    NoOpTutorialFieldTile(6, 0, 1, 0, 0);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -54,7 +54,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
     PlaySong(AUDIO_START, AUDIO_SFX_HOE_TILL);
     WaitFrames(24);
-    NoOpTutorialFieldTile(6, 1, 1, 0, 0);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -64,7 +64,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
     PlaySong(AUDIO_START, AUDIO_SFX_HOE_TILL);
     WaitFrames(24);
-    NoOpTutorialFieldTile(6, 2, 1, 0, 0);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -91,8 +91,8 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     PlaySong(AUDIO_START, AUDIO_SFX_SICKLE_CUT);
     WaitFrames(28);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(7, 0, 0, 0, 0);
-    NoOpTutorialFieldObject(7, 0, 0);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(7, 0, WORLD_SPRITE_EFFECT_CUT_VEGETATION);
     WaitFrames(20);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -100,7 +100,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
-    NoOpTutorialFieldTile(7, 1, 0, 0, 0);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldArticle(ITEM_ARTICLE_WEEDS);
     TalkOpen();
@@ -132,25 +132,25 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     PlaySong(AUDIO_START, AUDIO_SFX_HAMMER_SMALL_STONE);
     WaitFrames(24);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(7, 2, 0, 0, 0);
-    NoOpTutorialFieldObject(7, 2, 3);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(7, 2, WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE);
     WaitFrames(20);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
-    NoOpTutorialFieldTile(8, 2, 0, 0, 0);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldArticle(ITEM_ARTICLE_STONES);
     WaitFrames(40);
     PlaySong(AUDIO_START, AUDIO_SFX_THROW_ITEM);
     UsePlayerHeldItem();
-    NoOpTutorialFieldTile(8, 2, 0, 22, 8);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_STONE, FIELD_STAGE_OBJECT);
     TalkOpen();
     TalkMessage(gText_TutorialEvent_CropFarmingInstructions_StonesCannotBeDiscarded);
     TalkClose();
-    NoOpTutorialFieldTile(8, 2, 0, 0, 0);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldArticle(ITEM_ARTICLE_STONES);
     WaitFrames(20);
@@ -211,11 +211,11 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     while (var_0 < 3);
     WaitFrames(24);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(5, 3, 0, 0, 0);
-    NoOpTutorialFieldTile(6, 3, 0, 0, 0);
-    NoOpTutorialFieldTile(5, 4, 0, 0, 0);
-    NoOpTutorialFieldTile(6, 4, 0, 0, 0);
-    NoOpTutorialFieldObject(5, 3, 8);
+    SetTutorialFieldPlot(5, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(6, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(5, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(6, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(5, 3, WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE);
     WaitFrames(20);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -242,11 +242,11 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     while (var_0 < 6);
     WaitFrames(24);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(7, 3, 0, 0, 0);
-    NoOpTutorialFieldTile(8, 3, 0, 0, 0);
-    NoOpTutorialFieldTile(7, 4, 0, 0, 0);
-    NoOpTutorialFieldTile(8, 4, 0, 0, 0);
-    NoOpTutorialFieldObject(7, 3, 6);
+    SetTutorialFieldPlot(7, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(8, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(7, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(8, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(7, 3, WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE);
     WaitFrames(20);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_UP);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -267,25 +267,25 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     PlaySong(AUDIO_START, AUDIO_SFX_AXE_BRANCH_CHOP);
     WaitFrames(24);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(8, 0, 0, 0, 0);
-    NoOpTutorialFieldObject(8, 0, 4);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(8, 0, WORLD_SPRITE_EFFECT_BREAK_BRANCH);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_DOWN);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
-    NoOpTutorialFieldTile(8, 1, 0, 0, 0);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldArticle(ITEM_ARTICLE_BRANCHES);
     WaitFrames(20);
     PlaySong(AUDIO_START, AUDIO_SFX_THROW_ITEM);
     UsePlayerHeldItem();
-    NoOpTutorialFieldTile(8, 1, 0, 23, 8);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_BRANCH, FIELD_STAGE_OBJECT);
     TalkOpen();
     TalkMessage(gText_TutorialEvent_CropFarmingInstructions_YouCannotThrowAwayBranchesOn);
     TalkClose();
-    NoOpTutorialFieldTile(8, 1, 0, 0, 0);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldArticle(ITEM_ARTICLE_BRANCHES);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_HOLDING_ITEM);
@@ -335,11 +335,11 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     while (var_0 < 6);
     WaitFrames(24);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    NoOpTutorialFieldTile(9, 3, 0, 0, 0);
-    NoOpTutorialFieldTile(10, 3, 0, 0, 0);
-    NoOpTutorialFieldTile(9, 4, 0, 0, 0);
-    NoOpTutorialFieldTile(10, 4, 0, 0, 0);
-    NoOpTutorialFieldObject(9, 3, 7);
+    SetTutorialFieldPlot(9, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(10, 3, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(9, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SetTutorialFieldPlot(10, 4, FIELD_SOIL_UNTILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
+    SpawnTutorialFieldEffect(9, 3, WORLD_SPRITE_EFFECT_BREAK_STUMP);
     WaitFrames(20);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_RUN_EMPTY_HANDED);
     MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME);
@@ -365,13 +365,13 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
         switch (var_0)
         {
             case 0:
-                NoOpTutorialFieldTile(7, 2, 1, 0, 0);
+                SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
                 break;
             case 1:
-                NoOpTutorialFieldTile(7, 1, 1, 0, 0);
+                SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
                 break;
             case 2:
-                NoOpTutorialFieldTile(7, 0, 1, 0, 0);
+                SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
                 break;
         }
         SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
@@ -387,7 +387,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
     PlaySong(AUDIO_START, AUDIO_SFX_HOE_TILL);
     WaitFrames(24);
-    NoOpTutorialFieldTile(8, 0, 1, 0, 0);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
@@ -397,7 +397,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
     PlaySong(AUDIO_START, AUDIO_SFX_HOE_TILL);
     WaitFrames(24);
-    NoOpTutorialFieldTile(8, 1, 1, 0, 0);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityYTo(ENTITY_TUTORIAL_PLAYER, Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_TUTORIAL_PLAYER);
@@ -406,7 +406,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_HOE_SWING);
     PlaySong(AUDIO_START, AUDIO_SFX_HOE_TILL);
     WaitFrames(24);
-    NoOpTutorialFieldTile(8, 2, 1, 0, 0);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -420,15 +420,15 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_SOW_SEEDS);
     PlaySong(AUDIO_START, AUDIO_SFX_SOW_SEEDS);
     WaitFrames(36);
-    NoOpTutorialFieldTile(6, 0, 1, 0, 1);
-    NoOpTutorialFieldTile(6, 1, 1, 0, 1);
-    NoOpTutorialFieldTile(6, 2, 1, 0, 1);
-    NoOpTutorialFieldTile(7, 0, 1, 0, 1);
-    NoOpTutorialFieldTile(7, 1, 1, 0, 1);
-    NoOpTutorialFieldTile(7, 2, 1, 0, 1);
-    NoOpTutorialFieldTile(8, 0, 1, 0, 1);
-    NoOpTutorialFieldTile(8, 1, 1, 0, 1);
-    NoOpTutorialFieldTile(8, 2, 1, 0, 1);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     TalkMessage(gText_TutorialEvent_CropFarmingInstructions_UseSeedsOnTilledSoilTo);
@@ -474,10 +474,10 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
         switch (var_0)
         {
             case 0:
-                NoOpTutorialFieldTile(8, 0, 2, 0, 1);
+                SetTutorialFieldPlot(8, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
                 break;
             case 1:
-                NoOpTutorialFieldTile(7, 0, 2, 0, 1);
+                SetTutorialFieldPlot(7, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
                 break;
         }
         SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
@@ -492,7 +492,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
     PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(48);
-    NoOpTutorialFieldTile(6, 0, 2, 0, 1);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -512,10 +512,10 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
         switch (var_0)
         {
             case 0:
-                NoOpTutorialFieldTile(8, 1, 2, 0, 1);
+                SetTutorialFieldPlot(8, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
                 break;
             case 1:
-                NoOpTutorialFieldTile(7, 1, 2, 0, 1);
+                SetTutorialFieldPlot(7, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
                 break;
         }
         SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
@@ -530,7 +530,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
     PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(48);
-    NoOpTutorialFieldTile(6, 1, 2, 0, 1);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_RIGHT);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
     MoveEntityXTo(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -550,10 +550,10 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
         switch (var_0)
         {
             case 0:
-                NoOpTutorialFieldTile(8, 2, 2, 0, 1);
+                SetTutorialFieldPlot(8, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
                 break;
             case 1:
-                NoOpTutorialFieldTile(7, 2, 2, 0, 1);
+                SetTutorialFieldPlot(7, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
                 break;
         }
         SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
@@ -568,22 +568,22 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
     PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(48);
-    NoOpTutorialFieldTile(6, 2, 2, 0, 1);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, FIELD_STAGE_SEEDED);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     WaitFrames(60);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     StopBGM();
     WaitFrames(30);
     SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) - 32), FACING_LEFT);
-    NoOpTutorialFieldTile(6, 0, 1, 0, 2);
-    NoOpTutorialFieldTile(6, 1, 1, 0, 2);
-    NoOpTutorialFieldTile(6, 2, 1, 0, 2);
-    NoOpTutorialFieldTile(7, 0, 1, 0, 2);
-    NoOpTutorialFieldTile(7, 1, 1, 0, 2);
-    NoOpTutorialFieldTile(7, 2, 1, 0, 2);
-    NoOpTutorialFieldTile(8, 0, 1, 0, 2);
-    NoOpTutorialFieldTile(8, 1, 1, 0, 2);
-    NoOpTutorialFieldTile(8, 2, 1, 0, 2);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
     PlaySong(AUDIO_START, AUDIO_SFX_TIME_PASSES);
     TalkOpen();
     TalkMessage(gText_TutorialEvent_CropFarmingInstructions_YourCropsWillGrowOnlyIf);
@@ -601,13 +601,13 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
         switch (var_0)
         {
             case 0:
-                NoOpTutorialFieldTile(8, 0, 2, 0, 2);
+                SetTutorialFieldPlot(8, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
                 break;
             case 1:
-                NoOpTutorialFieldTile(8, 1, 2, 0, 2);
+                SetTutorialFieldPlot(8, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
                 break;
             case 2:
-                NoOpTutorialFieldTile(8, 2, 2, 0, 2);
+                SetTutorialFieldPlot(8, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
                 break;
         }
         SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
@@ -627,7 +627,7 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
     PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(48);
-    NoOpTutorialFieldTile(7, 2, 2, 0, 2);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityFacing(ENTITY_TUTORIAL_PLAYER, FACING_LEFT);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -648,13 +648,13 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
         switch (var_0)
         {
             case 0:
-                NoOpTutorialFieldTile(6, 2, 2, 0, 2);
+                SetTutorialFieldPlot(6, 2, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
                 break;
             case 1:
-                NoOpTutorialFieldTile(6, 1, 2, 0, 2);
+                SetTutorialFieldPlot(6, 1, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
                 break;
             case 2:
-                NoOpTutorialFieldTile(6, 0, 2, 0, 2);
+                SetTutorialFieldPlot(6, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
                 break;
         }
         SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
@@ -674,29 +674,29 @@ void EventScript_1063_TutorialEvent_CropFarmingInstructions(void)
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_WATERING_CAN_POUR);
     PlaySong(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(48);
-    NoOpTutorialFieldTile(7, 0, 2, 0, 2);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_WATERED, FIELD_PLOT_TURNIP, 2);
     SetEntityAnim(ENTITY_TUTORIAL_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     WaitFrames(60);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     StopBGM();
     WaitFrames(30);
     SetEntityPosition(ENTITY_TUTORIAL_PLAYER, X(GetEntityX(ENTITY_TUTORIAL_PLAYER) + 32), Y(GetEntityY(ENTITY_TUTORIAL_PLAYER) + 16), FACING_LEFT);
-    NoOpTutorialFieldTile(6, 0, 1, 0, 5);
-    NoOpTutorialFieldTile(6, 1, 1, 0, 5);
-    NoOpTutorialFieldTile(6, 2, 1, 0, 5);
-    NoOpTutorialFieldTile(7, 0, 1, 0, 5);
-    NoOpTutorialFieldTile(7, 1, 1, 0, 2);
-    NoOpTutorialFieldTile(7, 2, 1, 0, 5);
-    NoOpTutorialFieldTile(8, 0, 1, 0, 5);
-    NoOpTutorialFieldTile(8, 1, 1, 0, 5);
-    NoOpTutorialFieldTile(8, 2, 1, 0, 5);
+    SetTutorialFieldPlot(6, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(6, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(6, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(7, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(7, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 2);
+    SetTutorialFieldPlot(7, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(8, 1, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
+    SetTutorialFieldPlot(8, 2, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, 5);
     PlaySong(AUDIO_START, AUDIO_SFX_TIME_PASSES);
     TalkOpen();
     TalkMessage(gText_TutorialEvent_CropFarmingInstructions_ContinueWateringAndYourCropsWill);
     TalkClose();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PlayBGM(AUDIO_START_WEAK, AUDIO_RECORD_GRIFFIN_BLUE);
-    NoOpTutorialFieldTile(8, 0, 1, 0, 0);
+    SetTutorialFieldPlot(8, 0, FIELD_SOIL_TILLED, FIELD_PLOT_TURNIP, FIELD_STAGE_EMPTY);
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
     SetPlayerHeldFood(ITEM_FOOD_TURNIP);
     TalkOpen();

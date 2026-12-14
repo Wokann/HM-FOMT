@@ -30,23 +30,23 @@ void EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoi
     SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
     SetEntityPosition(ENTITY_HARRIS, X(104), Y(155), FACING_RIGHT);
     SetEntityAnim(ENTITY_HARRIS, ANIMATION_HARRIS_IDLE);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CLIFF);
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }
-    if (GetEntityLocation(ENTITY_POPURI) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_POPURI) == MAP_CHURCH)
     {
         HideEntity(ENTITY_POPURI);
     }

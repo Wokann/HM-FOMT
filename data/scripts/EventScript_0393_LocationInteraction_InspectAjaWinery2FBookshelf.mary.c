@@ -7,6 +7,6 @@
 void EventScript_0393_LocationInteraction_InspectAjaWinery2FBookshelf(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWinery2FBookshelf);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery2FBookshelf);
     TalkClose();
 }

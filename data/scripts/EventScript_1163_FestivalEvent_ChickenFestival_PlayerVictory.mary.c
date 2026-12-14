@@ -22,7 +22,7 @@ void EventScript_1163_FestivalEvent_ChickenFestival_PlayerVictory(void)
     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(200), Y(98), FACING_UP);
     SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_SMALL_ANIMAL);
     SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_CHICKEN_IDLE);
-    if (GetEntityLocation(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }

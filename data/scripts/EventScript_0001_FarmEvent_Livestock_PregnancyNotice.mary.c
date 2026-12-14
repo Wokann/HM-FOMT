@@ -11,11 +11,11 @@ void EventScript_0001_FarmEvent_Livestock_PregnancyNotice(void)
     var_1 = 54 + var_0;
     if (IsCowAtBarnSlot(var_0))
     {
-        GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
+        SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
     }
     else
     {
-        GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_SHEEP, var_0);
+        SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_SHEEP, var_0);
     }
     TalkOpen();
     TalkMessage(gText_FarmEvent_Livestock_PregnancyNotice);

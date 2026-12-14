@@ -5,11 +5,11 @@
 void EventScript_1065_FestivalEvent_NewYearsDayRiceCakeFestival_Opening(void)
 {
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
-    if (GetEntityLocation(ENTITY_BASKET) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BASKET) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BASKET, X(416 + 16), Y(133), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_BALL) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BALL) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BALL, X(416 + 32), Y(133), FACING_DOWN);
     }

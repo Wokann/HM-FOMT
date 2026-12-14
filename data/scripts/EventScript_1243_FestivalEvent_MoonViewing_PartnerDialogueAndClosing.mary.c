@@ -229,7 +229,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
         }
         else
         {
-            AddCharacterLove(var_1, 1000);
+            AddMarriageCandidateLove(var_1, 1000);
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
             SetEntityFacing(var_1, FACING_LEFT);
             WaitFrames(30);
@@ -337,7 +337,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
         {
             if (GetPlayerHeldFoodId() == ITEM_FOOD_MOON_DUMPLINGS)
             {
-                AddCharacterLove(var_1, 1000);
+                AddMarriageCandidateLove(var_1, 1000);
                 SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
                 SetEntityFacing(var_1, FACING_LEFT);
                 WaitFrames(60);

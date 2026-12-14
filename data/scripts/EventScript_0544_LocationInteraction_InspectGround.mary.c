@@ -7,6 +7,6 @@
 void EventScript_0544_LocationInteraction_InspectGround(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectGround);
+    TalkMessageInstant(gText_LocationInteraction_InspectGround);
     TalkClose();
 }

@@ -49,7 +49,7 @@ void EventScript_0680_FamilyEvent_Ann_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_ANN);
-    AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+    AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
     VarSet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

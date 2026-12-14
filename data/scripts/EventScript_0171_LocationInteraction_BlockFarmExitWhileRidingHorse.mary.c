@@ -11,7 +11,7 @@ void EventScript_0171_LocationInteraction_BlockFarmExitWhileRidingHorse(void)
         if (IsPlayerRidingHorse() == TRUE)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_BlockFarmExitWhileRidingHorse);
+            TalkMessageInstant(gText_LocationInteraction_BlockFarmExitWhileRidingHorse);
             TalkClose();
             return;
         }

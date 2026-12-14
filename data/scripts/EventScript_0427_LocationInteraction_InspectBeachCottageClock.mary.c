@@ -48,7 +48,7 @@ void EventScript_0427_LocationInteraction_InspectBeachCottageClock(void)
             SetTextVariableString(TEXT_VARIABLE_4, gText_LocationInteraction_InspectBeachCottageClock_Saturday);
             break;
     }
-    TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_DateFormat);
+    TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_DateFormat);
     if (VarGet(VAR_HOUR) < 12)
     {
         SetTextVariableNumber(TEXT_VARIABLE_1, VarGet(VAR_HOUR));
@@ -58,17 +58,17 @@ void EventScript_0427_LocationInteraction_InspectBeachCottageClock(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
 #endif
             }
         }
@@ -77,21 +77,21 @@ void EventScript_0427_LocationInteraction_InspectBeachCottageClock(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeZeroPaddedMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_MorningTimeSpacedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
 #endif
             }
         }
@@ -109,21 +109,21 @@ void EventScript_0427_LocationInteraction_InspectBeachCottageClock(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeSpacedZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeSpacedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeSpacedMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
 #endif
             }
         }
@@ -132,17 +132,17 @@ void EventScript_0427_LocationInteraction_InspectBeachCottageClock(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_AfternoonTimeMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
+                TalkMessageInstant(gText_LocationInteraction_InspectBeachCottageClock_TimeWithMinutes);
 #endif
             }
         }

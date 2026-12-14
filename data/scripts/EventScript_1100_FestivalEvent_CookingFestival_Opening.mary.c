@@ -31,15 +31,15 @@ void EventScript_1100_FestivalEvent_CookingFestival_Opening(void)
     SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
     SetEntityPosition(ENTITY_DOCTOR, X(148), Y(350), FACING_UP);
     SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
-    if (GetEntityLocation(ENTITY_BASKET) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BASKET) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BASKET, X(416 + 16), Y(133), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_BALL) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BALL) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BALL, X(416 + 32), Y(133), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }

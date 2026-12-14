@@ -9,11 +9,11 @@ void EventScript_0509_LocationInteraction_InspectPlayerCottageSign(void)
     TalkOpen();
     if (VarGet(VAR_HAS_TOWN_COTTAGE) == TRUE)
     {
-        TalkAppendMessage(gText_LocationInteraction_InspectPlayerCottageSign_CottageSign);
+        TalkMessageInstant(gText_LocationInteraction_InspectPlayerCottageSign_CottageSign);
     }
     else
     {
-        TalkAppendMessage(gText_LocationInteraction_InspectPlayerCottageSign_EmptyLotSign);
+        TalkMessageInstant(gText_LocationInteraction_InspectPlayerCottageSign_EmptyLotSign);
     }
     TalkClose();
 }

@@ -512,7 +512,7 @@ void EventScript_0994_NPCEvent_Lillia_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_LILLIA))
+                    switch (GetEntityMap(ENTITY_LILLIA))
                     {
                         case MAP_POULTRY_FARM_HOUSE_2F:
                             if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)

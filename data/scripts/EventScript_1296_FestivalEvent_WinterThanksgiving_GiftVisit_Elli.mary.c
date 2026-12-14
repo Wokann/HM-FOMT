@@ -25,19 +25,19 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
             SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, TRUE);
-            AddCharacterLove(ENTITY_ELLI, 1000);
+            AddMarriageCandidateLove(ENTITY_ELLI, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ELLI)) != X(340))
             {
@@ -67,20 +67,20 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
             SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, FALSE);
-            AddCharacterLove(ENTITY_ELLI, 1000);
+            AddMarriageCandidateLove(ENTITY_ELLI, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ELLI)) != X(340))
             {

@@ -83,7 +83,7 @@ void EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps(void)
     TalkClose();
     MarkNpcSpokenTo(ENTITY_POPURI);
     MarkNpcSpokenTo(ENTITY_CHILD);
-    AddCharacterLove(ENTITY_POPURI, 3000);
+    AddMarriageCandidateLove(ENTITY_POPURI, 3000);
     AddNpcFriendship(ENTITY_CHILD, 20);
     VarSet(VAR_CHILD_CAN_WALK, CHILD_WALKING_CAN_WALK);
     EnableScriptedNpcControl();

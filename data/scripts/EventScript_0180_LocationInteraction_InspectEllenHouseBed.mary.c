@@ -7,6 +7,6 @@
 void EventScript_0180_LocationInteraction_InspectEllenHouseBed(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectEllenHouseBed);
+    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseBed);
     TalkClose();
 }

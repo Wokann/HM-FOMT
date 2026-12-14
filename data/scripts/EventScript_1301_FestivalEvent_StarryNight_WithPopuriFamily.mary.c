@@ -60,7 +60,7 @@ void EventScript_1301_FestivalEvent_StarryNight_WithPopuriFamily(void)
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
     TalkMessage(gText_FestivalEvent_StarryNight_WithPopuriFamily_WellThenLetsStartTheParty);
     TalkClose();
-    AddCharacterLove(ENTITY_POPURI, 2000);
+    AddMarriageCandidateLove(ENTITY_POPURI, 2000);
     AddNpcFriendship(ENTITY_POPURI, 30);
     AddNpcFriendship(ENTITY_RICK, 30);
     AddNpcFriendship(ENTITY_LILLIA, 30);

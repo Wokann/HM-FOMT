@@ -51,7 +51,7 @@ void EventScript_0220_LocationInteraction_InspectMayonnaiseMaker(void)
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectMayonnaiseMaker);
+        TalkMessageInstant(gText_LocationInteraction_InspectMayonnaiseMaker);
         TalkClose();
     }
 }

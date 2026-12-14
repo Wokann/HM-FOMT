@@ -12,7 +12,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_02)
     {
-        switch (GetEntityLocation(ENTITY_THOMAS))
+        switch (GetEntityMap(ENTITY_THOMAS))
         {
             case MAP_FARM:
                 CallScript(EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery);
@@ -514,7 +514,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_THOMAS))
+                    switch (GetEntityMap(ENTITY_THOMAS))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                             if (VarGet(VAR_HOUR) >= 16)

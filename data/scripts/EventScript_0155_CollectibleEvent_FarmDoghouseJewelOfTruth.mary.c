@@ -13,7 +13,7 @@ void EventScript_0155_CollectibleEvent_FarmDoghouseJewelOfTruth(void)
     if (VarGet(VAR_JEWEL_OF_TRUTH_FROM_DOG_HOUSE_COLLECTED) == TRUE)
     {
         TalkOpen();
-        TalkAppendMessage(gText_CollectibleEvent_FarmDoghouseJewelOfTruth_Description);
+        TalkMessageInstant(gText_CollectibleEvent_FarmDoghouseJewelOfTruth_Description);
     }
     else
     {
@@ -36,7 +36,7 @@ void EventScript_0155_CollectibleEvent_FarmDoghouseJewelOfTruth(void)
         else
         {
             TalkOpen();
-            TalkAppendMessage(gText_CollectibleEvent_FarmDoghouseJewelOfTruth_Description);
+            TalkMessageInstant(gText_CollectibleEvent_FarmDoghouseJewelOfTruth_Description);
         }
     }
     TalkClose();

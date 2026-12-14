@@ -66,7 +66,7 @@ void EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing(voi
     }
     if (IsToolCursed(ITEM_TOOL_HAMMER_CURSED) && GetPlayerHeldToolId() == ITEM_TOOL_HAMMER_CURSED)
     {
-        if (TRUE == AdvanceCursedToolLiftProgress(ITEM_TOOL_HAMMER_CURSED))
+        if (TRUE == AdvanceCursedToolEquippedDays(ITEM_TOOL_HAMMER_CURSED))
         {
             ClearPlayerHeldTool();
             SetPlayerHeldTool(ITEM_TOOL_HAMMER_BLESSED, 1);
@@ -80,7 +80,7 @@ void EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing(voi
     }
     if (IsToolCursed(ITEM_TOOL_SICKLE_CURSED) && GetPlayerHeldToolId() == ITEM_TOOL_SICKLE_CURSED)
     {
-        if (TRUE == AdvanceCursedToolLiftProgress(ITEM_TOOL_SICKLE_CURSED))
+        if (TRUE == AdvanceCursedToolEquippedDays(ITEM_TOOL_SICKLE_CURSED))
         {
             ClearPlayerHeldTool();
             SetPlayerHeldTool(ITEM_TOOL_SICKLE_BLESSED, 1);

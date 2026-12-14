@@ -15,7 +15,7 @@ void EventScript_0467_NPCEvent_Won_ShopCounter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_RIGHT)
     {
-        if (GetEntityLocation(ENTITY_WON) == MAP_ZACK_HOUSE)
+        if (GetEntityMap(ENTITY_WON) == MAP_ZACK_HOUSE)
         {
             MarkNpcSpokenTo(ENTITY_WON);
             TalkOpen();

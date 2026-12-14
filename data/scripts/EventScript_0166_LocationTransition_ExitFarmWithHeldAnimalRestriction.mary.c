@@ -11,7 +11,7 @@ void EventScript_0166_LocationTransition_ExitFarmWithHeldAnimalRestriction(void)
         if (IsPlayerRidingHorse() == TRUE)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOutsideWhileRiding);
+            TalkMessageInstant(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOutsideWhileRiding);
             TalkClose();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             SetEntityFacing(ENTITY_FARM_HORSE, FACING_UP);
@@ -27,7 +27,7 @@ void EventScript_0166_LocationTransition_ExitFarmWithHeldAnimalRestriction(void)
             if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_CHICKEN)
             {
                 TalkOpen();
-                TalkAppendMessage(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOusideWhileHolding);
+                TalkMessageInstant(gText_LocationTransition_ExitFarmWithHeldAnimalRestriction_YouCantGoOusideWhileHolding);
                 TalkClose();
                 SetEntityFacing(ENTITY_PLAYER, FACING_UP);
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_HOLDING_ITEM);

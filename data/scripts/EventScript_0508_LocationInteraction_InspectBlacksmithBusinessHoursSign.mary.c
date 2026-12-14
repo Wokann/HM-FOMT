@@ -7,6 +7,6 @@
 void EventScript_0508_LocationInteraction_InspectBlacksmithBusinessHoursSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectBlacksmithBusinessHoursSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectBlacksmithBusinessHoursSign);
     TalkClose();
 }

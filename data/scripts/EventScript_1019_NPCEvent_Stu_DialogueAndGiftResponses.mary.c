@@ -12,7 +12,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_30)
     {
-        switch (GetEntityLocation(ENTITY_STU))
+        switch (GetEntityMap(ENTITY_STU))
         {
             case MAP_FARM:
                 CallScript(EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu);
@@ -514,7 +514,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_STU))
+                switch (GetEntityMap(ENTITY_STU))
                 {
                     case MAP_ELLEN_HOUSE:
                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)

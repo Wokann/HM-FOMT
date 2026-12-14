@@ -221,7 +221,7 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             {
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            AddCharacterLove(ENTITY_ANN, 3000);
+            AddMarriageCandidateLove(ENTITY_ANN, 3000);
             AddNpcFriendship(ENTITY_THOMAS, 20);
             AddNpcFriendship(ENTITY_HARRIS, 20);
             AddNpcFriendship(ENTITY_DOUG, 20);
@@ -241,7 +241,7 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             SetEntityFacing(ENTITY_ANN, FACING_DOWN);
             StopEntityEffect(ENTITY_DOUG);
             StopEntityEffect(ENTITY_DUKE);
-            AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));

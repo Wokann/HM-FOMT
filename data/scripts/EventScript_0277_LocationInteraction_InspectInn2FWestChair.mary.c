@@ -7,6 +7,6 @@
 void EventScript_0277_LocationInteraction_InspectInn2FWestChair(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInn2FWestChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectInn2FWestChair);
     TalkClose();
 }

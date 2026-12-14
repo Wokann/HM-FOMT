@@ -16,6 +16,7 @@
 #include "constants/events.h"
 #include "constants/family.h"
 #include "constants/festivals.h"
+#include "constants/field.h"
 #include "constants/fishing.h"
 #include "constants/food.h"
 #include "constants/global.h"
@@ -116,10 +117,10 @@ mary_var_type(VAR_CHURCH_CONFESSION_USED_TODAY, Bool);
 mary_var_type(VAR_ENTERED_FARMHOUSE_TODAY, Bool);
 mary_var_type(VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED, Bool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED, Bool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_FIFTY_YEARS_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED, Bool);
@@ -127,7 +128,7 @@ mary_var_type(VAR_GAMECUBE_LINK_MYTHIC_TOOL_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ONE_MILLION_STEPS_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_TEN_THOUSAND_FISH_CAUGHT_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS, Bool);
-mary_var_type(VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_AWL_PLAYER_PROFILE_LEVEL, AwlProfileLevel);
 mary_var_type(VAR_GAMECUBE_LINK_AWL_CHILD_PROFILE_LEVEL, AwlProfileLevel);
 mary_var_type(VAR_GAMECUBE_LINK_AWL_TAKAKURA_PROFILE_LEVEL, AwlProfileLevel);
@@ -725,7 +726,7 @@ mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 
  * 鸡时，以下元数据恢复鸡槽位符号。祭典参赛选择器使用另一套
  * FESTIVAL_ANIMAL_* 判别顺序。 */
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
@@ -743,8 +744,8 @@ mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_HORSE, 1
 mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);

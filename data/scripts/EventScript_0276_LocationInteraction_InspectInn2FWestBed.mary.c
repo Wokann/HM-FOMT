@@ -7,6 +7,6 @@
 void EventScript_0276_LocationInteraction_InspectInn2FWestBed(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInn2FWestBed);
+    TalkMessageInstant(gText_LocationInteraction_InspectInn2FWestBed);
     TalkClose();
 }

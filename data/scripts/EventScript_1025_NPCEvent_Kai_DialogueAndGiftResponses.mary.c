@@ -512,7 +512,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_KAI))
+                switch (GetEntityMap(ENTITY_KAI))
                 {
                     case MAP_INN_2F:
                         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)

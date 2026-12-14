@@ -30,15 +30,15 @@ void EventScript_0919_RivalMarriageEvent_AnnAndCliff_05_Wedding_AttendanceChoice
     SetEntityAnim(ENTITY_DUKE, ANIMATION_DUKE_IDLE);
     SetEntityPosition(ENTITY_DOUG, X(264), Y(155), FACING_LEFT);
     SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_POPURI) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_POPURI) == MAP_CHURCH)
     {
         HideEntity(ENTITY_POPURI);
     }

@@ -52,7 +52,7 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_KAREN);
@@ -67,7 +67,7 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_KAREN, 3000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 3000);
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_KAREN);
@@ -112,7 +112,7 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_KAREN);

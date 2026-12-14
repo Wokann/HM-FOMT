@@ -72,7 +72,7 @@ void EventScript_0978_MineEvent_DescendFloorAndReportDepth(void)
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 CallScript(EventScript_0980_SystemEvent_AdvanceToNextDay);
             }
-            var_1 = GetEntityLocation(ENTITY_PLAYER);
+            var_1 = GetEntityMap(ENTITY_PLAYER);
             if (MAP_SPRING_MINE_FLOOR_0 <= var_1 && var_1 < MAP_SPRING_MINE_FLOOR_0 + 256)
             {
                 var_2 = var_1 - 52;
@@ -96,7 +96,7 @@ void EventScript_0978_MineEvent_DescendFloorAndReportDepth(void)
                         {
                             SetTextVariableNumber(TEXT_VARIABLE_1, var_2);
                             TalkOpen();
-                            TalkAppendMessage(gText_MineEvent_DescendFloorAndReportDepth_SpringMineFloorLabel);
+                            TalkMessageInstant(gText_MineEvent_DescendFloorAndReportDepth_SpringMineFloorLabel);
                             TalkClose();
                         }
                     }
@@ -109,7 +109,7 @@ void EventScript_0978_MineEvent_DescendFloorAndReportDepth(void)
                     var_2 = var_1 - 308;
                     SetTextVariableNumber(TEXT_VARIABLE_1, var_2);
                     TalkOpen();
-                    TalkAppendMessage(gText_MineEvent_DescendFloorAndReportDepth_LakeMineFloorLabel);
+                    TalkMessageInstant(gText_MineEvent_DescendFloorAndReportDepth_LakeMineFloorLabel);
                     TalkClose();
                 }
             }

@@ -7,6 +7,6 @@
 void EventScript_0494_LocationInteraction_InspectGotzHouseBusinessHoursSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectGotzHouseBusinessHoursSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectGotzHouseBusinessHoursSign);
     TalkClose();
 }

@@ -17,7 +17,7 @@ void EventScript_0843_AchievementEvent_SpringMine_ReachedB200(void)
     TalkMessage(gText_AchievementEvent_SpringMine_ReachedB200);
     TalkClose();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B200_STATE, ACHIEVEMENT_EVENT_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
 }

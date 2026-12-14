@@ -81,7 +81,7 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_MARY, 3000);
+            AddMarriageCandidateLove(ENTITY_MARY, 3000);
             TalkClose();
             StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
@@ -149,7 +149,7 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             VarSet(VAR_MARY_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);

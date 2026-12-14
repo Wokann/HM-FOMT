@@ -7,6 +7,6 @@
 void EventScript_0270_LocationInteraction_InspectInn1FTable(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInn1FTable);
+    TalkMessageInstant(gText_LocationInteraction_InspectInn1FTable);
     TalkClose();
 }

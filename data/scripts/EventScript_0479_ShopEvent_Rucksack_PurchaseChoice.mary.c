@@ -11,7 +11,7 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
     {
         return;
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();

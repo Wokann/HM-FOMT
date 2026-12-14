@@ -11,7 +11,7 @@ void EventScript_0167_LocationTransition_EnterChickenCoopWithHorseRestriction(vo
         if (IsPlayerRidingHorse() == TRUE)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationTransition_EnterChickenCoopWithHorseRestriction);
+            TalkMessageInstant(gText_LocationTransition_EnterChickenCoopWithHorseRestriction);
             TalkClose();
             return;
         }

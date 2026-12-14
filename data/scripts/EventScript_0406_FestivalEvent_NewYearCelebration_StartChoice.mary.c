@@ -102,7 +102,7 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_LongTableDescription);
+        TalkMessageInstant(gText_FestivalEvent_NewYearCelebration_StartChoice_LongTableDescription);
         TalkClose();
     }
 }

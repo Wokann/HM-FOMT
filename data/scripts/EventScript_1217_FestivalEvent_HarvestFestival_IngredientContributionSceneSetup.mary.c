@@ -27,15 +27,15 @@ void EventScript_1217_FestivalEvent_HarvestFestival_IngredientContributionSceneS
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityPosition(ENTITY_GOTZ, X(354), Y(160), FACING_LEFT);
     SetEntityAnim(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
-    if (GetEntityLocation(ENTITY_BASKET) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BASKET) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BASKET, X(416 + 16), Y(133), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_BALL) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BALL) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BALL, X(416 + 32), Y(133), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }

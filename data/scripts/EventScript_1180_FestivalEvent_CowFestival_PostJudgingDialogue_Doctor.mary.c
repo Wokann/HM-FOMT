@@ -8,7 +8,7 @@ void EventScript_1180_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor(void)
 {
     int var_0;
     var_0 = GetContestAnimalIndex(ANIMAL_KIND_COW);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
     if (HasMetNpc(ENTITY_DOCTOR) == FALSE)
     {
         MarkNpcSpokenTo(ENTITY_DOCTOR);

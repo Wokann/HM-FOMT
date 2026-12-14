@@ -7,6 +7,6 @@
 void EventScript_0971_LocationInteraction_InspectUnbreakableStone(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectUnbreakableStone);
+    TalkMessageInstant(gText_LocationInteraction_InspectUnbreakableStone);
     TalkClose();
 }

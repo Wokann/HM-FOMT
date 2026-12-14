@@ -7,6 +7,6 @@
 void EventScript_0263_LocationInteraction_InspectInnBackRoomRefrigerator(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInnBackRoomRefrigerator);
+    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomRefrigerator);
     TalkClose();
 }

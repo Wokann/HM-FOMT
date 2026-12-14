@@ -10,7 +10,7 @@ void EventScript_0476_ShopEvent_Supermarket_OilPurchase(void)
     {
         return;
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
@@ -23,7 +23,7 @@ void EventScript_0476_ShopEvent_Supermarket_OilPurchase(void)
             {
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                PurchaseSupermarketItem(SUPERMARKET_ITEM_OIL);
+                OpenSupermarketPurchase(SUPERMARKET_ITEM_OIL);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             }
             else

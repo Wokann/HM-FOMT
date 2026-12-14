@@ -7,6 +7,6 @@
 void EventScript_0506_LocationInteraction_InspectPoultryFarmYodelFarmForest(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectPoultryFarmYodelFarmForest);
+    TalkMessageInstant(gText_LocationInteraction_InspectPoultryFarmYodelFarmForest);
     TalkClose();
 }

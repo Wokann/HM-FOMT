@@ -7,6 +7,6 @@
 void EventScript_0367_LocationInteraction_InspectStreetLamp(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectStreetLamp);
+    TalkMessageInstant(gText_LocationInteraction_InspectStreetLamp);
     TalkClose();
 }

@@ -502,7 +502,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_HARRIS))
+                switch (GetEntityMap(ENTITY_HARRIS))
                 {
                     case MAP_FOREST:
                     case MAP_NORTH_SIDE_TOWN:

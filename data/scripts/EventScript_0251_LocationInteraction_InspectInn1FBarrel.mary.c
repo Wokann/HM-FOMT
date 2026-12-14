@@ -7,6 +7,6 @@
 void EventScript_0251_LocationInteraction_InspectInn1FBarrel(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInn1FBarrel);
+    TalkMessageInstant(gText_LocationInteraction_InspectInn1FBarrel);
     TalkClose();
 }

@@ -12266,8 +12266,8 @@
 具名文本对象	gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_HammerCurseLifted	JP / US=EU / DE	804	826	826	838
 具名文本对象	gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_Overslept	JP / US=EU / DE	804	826	826	838
 具名文本对象	gText_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing_SickleCurseLifted	JP / US=EU / DE	804	826	826	838
-具名文本对象	gText_SystemEvent_ToolUseUnavailableMessage_YouCantGoOutsideToday	JP / US=EU / DE	12130	12146	12146	12167
-具名文本对象	gText_SystemEvent_ToolUseUnavailableMessage_YouCantUseThatNow	JP / US=EU / DE	12130	12146	12146	12167
+具名文本对象	gText_SystemEvent_UseTeleportStone_YouCantGoOutsideToday	JP / US=EU / DE	12130	12146	12146	12167
+具名文本对象	gText_SystemEvent_UseTeleportStone_YouCantUseThatNow	JP / US=EU / DE	12130	12146	12146	12167
 具名文本对象	gText_SystemMenu_Bookshelf_Exit	JP / US=EU / DE	311	310	310	310
 具名文本对象	gText_SystemMenu_Bookshelf_MenuBooks	JP / US=EU / DE	311	310	310	310
 具名文本对象	gText_SystemMenu_Bookshelf_MenuLetters	JP / US=EU / DE	311	310	310	310
@@ -15345,7 +15345,7 @@
 脚本字符串块	03DA EventScript_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing	JP / US=EU / DE	—	—	—	—
 脚本字符串块	03DB EventScript_FarmEvent_Zack_DailyShippingPickup	JP / US=EU / DE	—	—	—	—
 脚本字符串块	03DE EventScript_SystemEvent_CursedToolPurificationMessage	JP / US=EU / DE	—	—	—	—
-脚本字符串块	03DF EventScript_SystemEvent_ToolUseUnavailableMessage	JP / US=EU / DE	—	—	—	—
+脚本字符串块	03DF EventScript_SystemEvent_UseTeleportStone	JP / US=EU / DE	—	—	—	—
 脚本字符串块	03E0 EventScript_NPCEvent_Rick_DialogueAndGiftResponses	JP / US=EU / DE	—	—	—	—
 脚本字符串块	03E1 EventScript_NPCEvent_Popuri_DialogueAndGiftResponses	JP / US=EU / DE	—	—	—	—
 脚本字符串块	03E2 EventScript_NPCEvent_Lillia_DialogueAndGiftResponses	JP / US=EU / DE	—	—	—	—

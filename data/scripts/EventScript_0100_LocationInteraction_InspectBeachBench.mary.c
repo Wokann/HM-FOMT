@@ -7,6 +7,6 @@
 void EventScript_0100_LocationInteraction_InspectBeachBench(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectBeachBench);
+    TalkMessageInstant(gText_LocationInteraction_InspectBeachBench);
     TalkClose();
 }

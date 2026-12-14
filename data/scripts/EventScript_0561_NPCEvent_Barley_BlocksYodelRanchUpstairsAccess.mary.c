@@ -42,7 +42,7 @@ void EventScript_0561_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess(void)
             }
             else
             {
-                if (GetEntityLocation(ENTITY_BARLEY) != MAP_YODEL_RANCH_HOUSE_1F && GetNpcFriendship(ENTITY_BARLEY) <= 100)
+                if (GetEntityMap(ENTITY_BARLEY) != MAP_YODEL_RANCH_HOUSE_1F && GetNpcFriendship(ENTITY_BARLEY) <= 100)
                 {
                     TalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_HannahBlocksTheStairs);
                 }

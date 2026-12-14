@@ -17,7 +17,7 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     {
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    if (GetEntityLocation(ENTITY_CARTER) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CARTER) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CARTER);
     }

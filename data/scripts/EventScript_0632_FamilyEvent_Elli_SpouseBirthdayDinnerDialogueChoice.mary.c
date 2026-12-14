@@ -34,7 +34,7 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_ELLI);
@@ -54,7 +54,7 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_ELLI);
@@ -74,7 +74,7 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(ENTITY_ELLI, 3000);
+                        AddMarriageCandidateLove(ENTITY_ELLI, 3000);
                         TalkClose();
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_ELLI);
@@ -122,7 +122,7 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
                         AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
@@ -148,7 +148,7 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(ENTITY_ELLI, 3000);
+                        AddMarriageCandidateLove(ENTITY_ELLI, 3000);
                         AddNpcFriendship(ENTITY_CHILD, 20);
                         TalkClose();
                         TalkOpen();
@@ -191,7 +191,7 @@ void EventScript_0632_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
                         AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();

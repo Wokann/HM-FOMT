@@ -80,7 +80,7 @@ void EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument(void
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_POPURI, 3000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 3000);
             AddNpcFriendship(ENTITY_RICK, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_LILLIA, 20);
             TalkClose();
@@ -143,7 +143,7 @@ void EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument(void
             VarSet(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_RICK, 20);
             AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-10));
             TalkClose();
@@ -199,7 +199,7 @@ void EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument(void
             VarSet(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(ENTITY_POPURI, 3000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 3000);
             AddNpcFriendship(ENTITY_RICK, 20);
             AddNpcFriendship(ENTITY_LILLIA, 20);
             TalkClose();

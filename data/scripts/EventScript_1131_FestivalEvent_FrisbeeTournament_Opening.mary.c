@@ -25,11 +25,11 @@ void EventScript_1131_FestivalEvent_FrisbeeTournament_Opening(void)
     SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
     SetEntityPosition(ENTITY_ZACK, X(205), Y(131), FACING_DOWN);
     SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
-    if (GetEntityLocation(ENTITY_BASKET) == MAP_MINERAL_BEACH)
+    if (GetEntityMap(ENTITY_BASKET) == MAP_MINERAL_BEACH)
     {
         SetEntityPosition(ENTITY_BASKET, X(119), Y(405), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_BALL) == MAP_MINERAL_BEACH)
+    if (GetEntityMap(ENTITY_BALL) == MAP_MINERAL_BEACH)
     {
         SetEntityPosition(ENTITY_BALL, X(119 + 16), Y(405), FACING_DOWN);
     }

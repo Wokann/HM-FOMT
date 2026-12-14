@@ -10,7 +10,7 @@ void EventScript_0008_FarmEvent_Cow_InteractionStatus(void)
     var_0 = GetInteractingAnimalIndex();
     var_1 = 21 - GetAnimalHealthyPregnancyDays(ANIMAL_KIND_COW, var_0);
     var_2 = HasAnimalBeenTalkedTo(ANIMAL_KIND_COW, var_0);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
     if (IsAnimalSick(ANIMAL_KIND_COW, var_0))
     {
         TalkOpen();

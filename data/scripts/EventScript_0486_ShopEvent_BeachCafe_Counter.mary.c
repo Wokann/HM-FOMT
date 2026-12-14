@@ -15,7 +15,7 @@ void EventScript_0486_ShopEvent_BeachCafe_Counter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (GetEntityLocation(ENTITY_KAI) == MAP_KAI_RESTAURANT)
+        if (GetEntityMap(ENTITY_KAI) == MAP_KAI_RESTAURANT)
         {
             if (VarGet(VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
             {

@@ -504,7 +504,7 @@ void EventScript_1009_NPCEvent_Sasha_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_SASHA))
+                switch (GetEntityMap(ENTITY_SASHA))
                 {
                     case MAP_SUPERMARKET_BACK_ROOM:
                         if (VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)

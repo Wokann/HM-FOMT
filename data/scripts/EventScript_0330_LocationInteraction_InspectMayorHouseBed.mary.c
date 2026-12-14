@@ -7,6 +7,6 @@
 void EventScript_0330_LocationInteraction_InspectMayorHouseBed(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectMayorHouseBed);
+    TalkMessageInstant(gText_LocationInteraction_InspectMayorHouseBed);
     TalkClose();
 }

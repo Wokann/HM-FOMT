@@ -19,7 +19,7 @@ void EventScript_0831_AchievementEvent_Shipping_10000000Items(void)
     TalkMessage(gText_AchievementEvent_Shipping_10000000Items);
     TalkClose();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_SHIPPED_10000000_ITEMS_STATE, ACHIEVEMENT_EVENT_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     SetPlayerActorUpdateSuspended(FALSE);

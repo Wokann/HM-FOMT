@@ -266,7 +266,7 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
     MarkNpcSpokenTo(ENTITY_ELLI);
     MarkNpcSpokenTo(ENTITY_ELLEN);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
-    AddCharacterLove(ENTITY_ELLI, 3000);
+    AddMarriageCandidateLove(ENTITY_ELLI, 3000);
     AddNpcFriendship(ENTITY_ELLEN, 20);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     VarSet(VAR_ELLI_CHILDBIRTH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

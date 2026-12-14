@@ -7,6 +7,6 @@
 void EventScript_0162_LocationInteraction_InspectShipmentBox(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectShipmentBox);
+    TalkMessageInstant(gText_LocationInteraction_InspectShipmentBox);
     TalkClose();
 }

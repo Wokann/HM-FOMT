@@ -7,6 +7,6 @@
 void EventScript_0137_LocationInteraction_InspectCandlesticks(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectCandlesticks);
+    TalkMessageInstant(gText_LocationInteraction_InspectCandlesticks);
     TalkClose();
 }

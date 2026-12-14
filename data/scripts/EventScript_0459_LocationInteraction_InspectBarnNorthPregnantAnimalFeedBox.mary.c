@@ -20,7 +20,7 @@ void EventScript_0459_LocationInteraction_InspectBarnNorthPregnantAnimalFeedBox(
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectBarnNorthPregnantAnimalFeedBox);
+        TalkMessageInstant(gText_LocationInteraction_InspectBarnNorthPregnantAnimalFeedBox);
         TalkClose();
     }
 }

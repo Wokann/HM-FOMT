@@ -26,7 +26,7 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
@@ -51,7 +51,7 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             VarSet(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_POPURI, 3000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 3000);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);

@@ -94,7 +94,7 @@ void EventScript_0046_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_ANN, 3000);
+            AddMarriageCandidateLove(ENTITY_ANN, 3000);
             AddNpcFriendship(ENTITY_DOUG, 20);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -240,7 +240,7 @@ void EventScript_0046_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal(void)
             SetEntityEventScript(ENTITY_DOUG, EventScript_0047_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal_FollowupDougDialogue);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);

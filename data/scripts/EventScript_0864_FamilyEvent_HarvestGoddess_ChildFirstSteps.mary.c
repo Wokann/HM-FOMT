@@ -91,7 +91,7 @@ void EventScript_0864_FamilyEvent_HarvestGoddess_ChildFirstSteps(void)
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     MarkNpcSpokenTo(ENTITY_CHILD);
-    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     AddNpcFriendship(ENTITY_CHILD, 20);
     VarSet(VAR_CHILD_CAN_WALK, CHILD_WALKING_CAN_WALK);
     WaitFrames(60);

@@ -11,11 +11,11 @@ void EventScript_1308_FestivalEvent_NewYearsEve_NoodleFestivalOpening(void)
     CreateEventIcon(EVENT_ICON_SLOT_3, X(29 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_BUCKWHEAT_NOODLES));
     CreateEventIcon(EVENT_ICON_SLOT_4, X(32 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_BUCKWHEAT_NOODLES));
     CreateEventIcon(EVENT_ICON_SLOT_5, X(35 * 8 + 8), Y(18 * 8 + 8), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_BUCKWHEAT_NOODLES));
-    if (GetEntityLocation(ENTITY_BASKET) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BASKET) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BASKET, X(416 + 16), Y(133), FACING_DOWN);
     }
-    if (GetEntityLocation(ENTITY_BALL) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_BALL) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_BALL, X(416 + 32), Y(133), FACING_DOWN);
     }

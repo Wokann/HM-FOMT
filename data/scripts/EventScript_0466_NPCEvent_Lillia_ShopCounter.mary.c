@@ -22,7 +22,7 @@ void EventScript_0466_NPCEvent_Lillia_ShopCounter(void)
             TalkClose();
             return;
         }
-        if (GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SUNDAY && (VarGet(VAR_HOUR) >= 11 && VarGet(VAR_HOUR) < 16))
+        if (GetEntityMap(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SUNDAY && (VarGet(VAR_HOUR) >= 11 && VarGet(VAR_HOUR) < 16))
         {
             MarkNpcSpokenTo(ENTITY_LILLIA);
             TalkOpen();

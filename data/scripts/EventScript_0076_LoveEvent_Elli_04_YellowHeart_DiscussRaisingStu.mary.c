@@ -69,7 +69,7 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
@@ -88,7 +88,7 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
             VarSet(VAR_ELLI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_ELLI, 3000);
+            AddMarriageCandidateLove(ENTITY_ELLI, 3000);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);

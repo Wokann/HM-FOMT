@@ -7,6 +7,6 @@
 void EventScript_0510_LocationInteraction_InspectYodelRanchBusinessHoursSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectYodelRanchBusinessHoursSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectYodelRanchBusinessHoursSign);
     TalkClose();
 }

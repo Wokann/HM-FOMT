@@ -17,7 +17,7 @@ void EventScript_0845_AchievementEvent_SpringMine_CollectedEveryItem(void)
     TalkMessage(gText_AchievementEvent_SpringMine_CollectedEveryItem);
     TalkClose();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_COLLECTED_EVERY_SPRING_MINE_ITEM_STATE, ACHIEVEMENT_EVENT_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
 }

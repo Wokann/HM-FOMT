@@ -117,7 +117,7 @@ void EventScript_0654_FamilyEvent_Popuri_PregnancyDiscovery(void)
     MarkNpcSpokenTo(ENTITY_POPURI);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddCharacterLove(ENTITY_POPURI, 3000);
+    AddMarriageCandidateLove(ENTITY_POPURI, 3000);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     AddNpcFriendship(ENTITY_ELLI, 20);
     VarSet(VAR_POPURI_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

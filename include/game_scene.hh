@@ -160,7 +160,7 @@ struct GameScene : AScene {
     void MoveEntityYTo(u32 id, u32 target, i32 speed_q16);
     void WaitForEntityMovement(u32 id);
     void SetEntityAnim(u32 id, u32 animation);
-    void NoOp014(i32 unused_value);
+    void IgnoreScriptArgument(i32 unused_value);
     void HideEntity(u32 id);
     void OffsetEntityPosition(u32 id, i32 delta_x, i32 delta_y);
     void StartEntityEffect(u32 id, u32 effect, u32 persistent);

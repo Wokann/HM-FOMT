@@ -26,7 +26,7 @@ void EventScript_0219_LocationInteraction_InspectChickenCoopNorthIncubator(void)
     if (IsIncubatorOccupied(CHICKEN_COOP_INCUBATOR_NORTH))
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorEggAlreadyPresent);
+        TalkMessageInstant(gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorEggAlreadyPresent);
         TalkClose();
     }
     else
@@ -34,7 +34,7 @@ void EventScript_0219_LocationInteraction_InspectChickenCoopNorthIncubator(void)
         if (!var_0)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorInstructions);
+            TalkMessageInstant(gText_LocationInteraction_InspectChickenCoopNorthIncubator_InspectChickenCoopNorthIncubatorInstructions);
             TalkClose();
         }
         else

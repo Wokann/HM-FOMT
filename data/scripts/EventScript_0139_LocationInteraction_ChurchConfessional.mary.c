@@ -17,7 +17,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
     }
     else
     {
-        if (GetEntityLocation(ENTITY_CARTER) != MAP_NORTH_SIDE_TOWN && GetEntityLocation(ENTITY_CARTER) != MAP_CHURCH)
+        if (GetEntityMap(ENTITY_CARTER) != MAP_NORTH_SIDE_TOWN && GetEntityMap(ENTITY_CARTER) != MAP_CHURCH)
         {
             var_3 = TRUE;
         }

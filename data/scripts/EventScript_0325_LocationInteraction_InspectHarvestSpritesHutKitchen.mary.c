@@ -7,6 +7,6 @@
 void EventScript_0325_LocationInteraction_InspectHarvestSpritesHutKitchen(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectHarvestSpritesHutKitchen);
+    TalkMessageInstant(gText_LocationInteraction_InspectHarvestSpritesHutKitchen);
     TalkClose();
 }

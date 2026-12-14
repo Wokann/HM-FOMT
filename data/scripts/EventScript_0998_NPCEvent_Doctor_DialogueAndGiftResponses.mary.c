@@ -510,7 +510,7 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_DOCTOR))
+                    switch (GetEntityMap(ENTITY_DOCTOR))
                     {
                         case MAP_MINERAL_CLINIC_1F:
                             if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)

@@ -521,7 +521,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                     }
                     else
                     {
-                        switch (GetEntityLocation(ENTITY_JEFF))
+                        switch (GetEntityMap(ENTITY_JEFF))
                         {
                             case MAP_SUPERMARKET_BACK_ROOM:
                                 if (VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)

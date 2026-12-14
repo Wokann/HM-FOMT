@@ -7,6 +7,6 @@
 void EventScript_0280_LocationInteraction_InspectInn2FEastBed(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInn2FEastBed);
+    TalkMessageInstant(gText_LocationInteraction_InspectInn2FEastBed);
     TalkClose();
 }

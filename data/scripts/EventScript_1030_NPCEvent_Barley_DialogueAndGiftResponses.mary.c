@@ -510,7 +510,7 @@ void EventScript_1030_NPCEvent_Barley_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_BARLEY))
+                    switch (GetEntityMap(ENTITY_BARLEY))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                         case MAP_SOUTH_SIDE_TOWN:

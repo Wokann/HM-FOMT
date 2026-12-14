@@ -7,6 +7,6 @@
 void EventScript_0493_LocationInteraction_InspectKaiRestaurantBusinessHoursSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectKaiRestaurantBusinessHoursSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectKaiRestaurantBusinessHoursSign);
     TalkClose();
 }

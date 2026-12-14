@@ -18,7 +18,7 @@ void EventScript_0822_AchievementEvent_Pedometer_10000Steps(void)
     TalkMessage(gText_AchievementEvent_Pedometer_10000Steps);
     TalkClose();
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE, ACHIEVEMENT_EVENT_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     SetPlayerActorUpdateSuspended(FALSE);

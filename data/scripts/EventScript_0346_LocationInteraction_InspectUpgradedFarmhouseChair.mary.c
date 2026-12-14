@@ -10,7 +10,7 @@ void EventScript_0346_LocationInteraction_InspectUpgradedFarmhouseChair(void)
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
     TalkMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    TalkAppendMessage(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectUpgradedFarmhouseChair);
 #endif
     TalkClose();
 }

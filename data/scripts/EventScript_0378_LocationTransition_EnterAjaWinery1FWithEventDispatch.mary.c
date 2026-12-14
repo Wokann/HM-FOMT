@@ -28,7 +28,7 @@ void EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
             }
             else
             {
-                if (GetEntityLocation(ENTITY_MANNA) == MAP_AJA_WINERY_1F)
+                if (GetEntityMap(ENTITY_MANNA) == MAP_AJA_WINERY_1F)
                 {
                     if (GetNpcFriendship(ENTITY_MANNA) <= 100)
                     {

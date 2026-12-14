@@ -15,7 +15,7 @@ void EventScript_0062_LoveEvent_Mary_04_YellowHeart_SuggestNovelSubject(void)
     SetEntityAnim(ENTITY_ANNA, ANIMATION_ANNA_IDLE);
     SetEntityPosition(ENTITY_BASIL, X(128), Y(68), FACING_RIGHT);
     SetEntityAnim(ENTITY_BASIL, ANIMATION_BASIL_IDLE);
-    if (GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_1F)
+    if (GetEntityMap(ENTITY_MARY) == MAP_BASIL_HOUSE_1F)
     {
         HideEntity(ENTITY_MARY);
     }
@@ -129,11 +129,11 @@ void EventScript_0062_LoveEvent_Mary_04_YellowHeart_SuggestNovelSubject(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     SetEntityPosition(ENTITY_MARY, X(96), Y(104), FACING_RIGHT);
     SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
-    if (GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_2F)
+    if (GetEntityMap(ENTITY_BASIL) == MAP_BASIL_HOUSE_2F)
     {
         HideEntity(ENTITY_BASIL);
     }
-    if (GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_2F)
+    if (GetEntityMap(ENTITY_ANNA) == MAP_BASIL_HOUSE_2F)
     {
         HideEntity(ENTITY_ANNA);
     }
@@ -213,7 +213,7 @@ void EventScript_0062_LoveEvent_Mary_04_YellowHeart_SuggestNovelSubject(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-10));
             TalkClose();
@@ -238,7 +238,7 @@ void EventScript_0062_LoveEvent_Mary_04_YellowHeart_SuggestNovelSubject(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_MARY, 3000);
+            AddMarriageCandidateLove(ENTITY_MARY, 3000);
             AddNpcFriendship(ENTITY_BASIL, 20);
             AddNpcFriendship(ENTITY_ANNA, 20);
             TalkClose();

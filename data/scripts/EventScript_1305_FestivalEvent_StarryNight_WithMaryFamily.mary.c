@@ -63,7 +63,7 @@ void EventScript_1305_FestivalEvent_StarryNight_WithMaryFamily(void)
     SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
     TalkMessage(gText_FestivalEvent_StarryNight_WithMaryFamily_InThatCaseIWantTo);
     TalkClose();
-    AddCharacterLove(ENTITY_MARY, 2000);
+    AddMarriageCandidateLove(ENTITY_MARY, 2000);
     AddNpcFriendship(ENTITY_MARY, 30);
     AddNpcFriendship(ENTITY_BASIL, 30);
     AddNpcFriendship(ENTITY_ANNA, 30);

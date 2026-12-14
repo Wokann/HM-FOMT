@@ -10,7 +10,7 @@ void EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase(void)
     {
         return;
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
@@ -23,7 +23,7 @@ void EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase(void)
             {
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                PurchaseSupermarketItem(SUPERMARKET_ITEM_CURRY_POWDER);
+                OpenSupermarketPurchase(SUPERMARKET_ITEM_CURRY_POWDER);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             }
             else

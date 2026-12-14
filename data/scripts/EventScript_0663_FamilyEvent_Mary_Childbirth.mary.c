@@ -274,7 +274,7 @@ void EventScript_0663_FamilyEvent_Mary_Childbirth(void)
     MarkNpcSpokenTo(ENTITY_ANNA);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddCharacterLove(ENTITY_MARY, 3000);
+    AddMarriageCandidateLove(ENTITY_MARY, 3000);
     AddNpcFriendship(ENTITY_ANNA, 20);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     AddNpcFriendship(ENTITY_ELLI, 20);

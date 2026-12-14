@@ -87,8 +87,8 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
                     }
                     if (var_1 != mary_negated_int(ANIMAL_CHICKEN_SLOT_NONE))
                     {
-                        GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_1);
-                        if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_CHICKEN && GetPlayerHeldChickenId() == var_1)
+                        SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_1);
+                        if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_CHICKEN && GetHeldChickenSlot() == var_1)
                         {
                             UsePlayerHeldItem();
                         }

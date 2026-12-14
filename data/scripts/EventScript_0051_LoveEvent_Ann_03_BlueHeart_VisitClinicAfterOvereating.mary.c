@@ -15,7 +15,7 @@ void EventScript_0051_LoveEvent_Ann_03_BlueHeart_VisitClinicAfterOvereating(void
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
     SetEntityPosition(ENTITY_DOUG, X(136), Y(104), FACING_LEFT);
     SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_IDLE);
-    if (GetEntityLocation(ENTITY_HARRIS) == MAP_INN_1F)
+    if (GetEntityMap(ENTITY_HARRIS) == MAP_INN_1F)
     {
         HideEntity(ENTITY_HARRIS);
     }
@@ -86,7 +86,7 @@ void EventScript_0051_LoveEvent_Ann_03_BlueHeart_VisitClinicAfterOvereating(void
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_ANN, 3000);
+            AddMarriageCandidateLove(ENTITY_ANN, 3000);
             AddNpcFriendship(ENTITY_DOUG, 20);
             AddNpcFriendship(ENTITY_DOCTOR, 20);
             AddNpcFriendship(ENTITY_ELLI, 20);

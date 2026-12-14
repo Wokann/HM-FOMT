@@ -94,7 +94,7 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_MARY, 3000);
+            AddMarriageCandidateLove(ENTITY_MARY, 3000);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);

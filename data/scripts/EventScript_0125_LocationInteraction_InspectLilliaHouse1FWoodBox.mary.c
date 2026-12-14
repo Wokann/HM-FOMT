@@ -7,6 +7,6 @@
 void EventScript_0125_LocationInteraction_InspectLilliaHouse1FWoodBox(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectLilliaHouse1FWoodBox);
+    TalkMessageInstant(gText_LocationInteraction_InspectLilliaHouse1FWoodBox);
     TalkClose();
 }

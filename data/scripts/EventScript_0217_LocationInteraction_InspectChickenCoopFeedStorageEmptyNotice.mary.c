@@ -16,7 +16,7 @@ void EventScript_0217_LocationInteraction_InspectChickenCoopFeedStorageEmptyNoti
         if (VarGet(VAR_COOP_STORED_CHICKEN_FEED) == 0)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_InspectChickenCoopFeedStorageEmptyNotice);
+            TalkMessageInstant(gText_LocationInteraction_InspectChickenCoopFeedStorageEmptyNotice);
             TalkClose();
         }
         else

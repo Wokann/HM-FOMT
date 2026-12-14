@@ -10,7 +10,7 @@ void EventScript_0539_LocationInteraction_InspectTownCottageDesk(void)
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
     TalkMessage(gText_LocationInteraction_InspectTownCottageDesk);
 #elif defined(REGION_US) || defined(REGION_EU)
-    TalkAppendMessage(gText_LocationInteraction_InspectTownCottageDesk);
+    TalkMessageInstant(gText_LocationInteraction_InspectTownCottageDesk);
 #endif
     TalkClose();
 }

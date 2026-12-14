@@ -73,7 +73,7 @@ void EventScript_1304_FestivalEvent_StarryNight_WithKarenFamily(void)
     ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_FestivalEvent_StarryNight_WithKarenFamily_AllISaidWasThatMaybe);
     TalkClose();
-    AddCharacterLove(ENTITY_KAREN, 2000);
+    AddMarriageCandidateLove(ENTITY_KAREN, 2000);
     AddNpcFriendship(ENTITY_KAREN, 30);
     AddNpcFriendship(ENTITY_JEFF, 30);
     AddNpcFriendship(ENTITY_SASHA, 30);

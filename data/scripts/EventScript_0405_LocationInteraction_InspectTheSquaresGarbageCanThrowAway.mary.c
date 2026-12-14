@@ -9,7 +9,7 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
     if (IsPlayerHoldingNothing() == TRUE)
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+        TalkMessageInstant(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
         TalkClose();
     }
     else
@@ -17,7 +17,7 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
         if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_BASKET || GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+            TalkMessageInstant(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
             TalkClose();
         }
         else
@@ -27,7 +27,7 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
                 if (!CanDiscardPlayerHeldArticle())
                 {
                     TalkOpen();
-                    TalkAppendMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+                    TalkMessageInstant(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
                     TalkClose();
                 }
                 else

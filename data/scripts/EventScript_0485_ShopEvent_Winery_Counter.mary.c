@@ -15,7 +15,7 @@ void EventScript_0485_ShopEvent_Winery_Counter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (GetEntityLocation(ENTITY_MANNA) == MAP_AJA_WINERY_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SATURDAY && (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 12))
+        if (GetEntityMap(ENTITY_MANNA) == MAP_AJA_WINERY_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SATURDAY && (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 12))
         {
             MarkNpcSpokenTo(ENTITY_MANNA);
             TalkOpen();

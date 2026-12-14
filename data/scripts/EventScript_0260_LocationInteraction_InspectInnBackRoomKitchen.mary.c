@@ -7,6 +7,6 @@
 void EventScript_0260_LocationInteraction_InspectInnBackRoomKitchen(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInnBackRoomKitchen);
+    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomKitchen);
     TalkClose();
 }

@@ -7,6 +7,6 @@
 void EventScript_0336_LocationInteraction_InspectMayorHouseKitchenCabinet(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectMayorHouseKitchenCabinet);
+    TalkMessageInstant(gText_LocationInteraction_InspectMayorHouseKitchenCabinet);
     TalkClose();
 }

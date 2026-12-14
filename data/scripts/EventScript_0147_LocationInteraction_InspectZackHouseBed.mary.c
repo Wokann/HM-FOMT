@@ -7,6 +7,6 @@
 void EventScript_0147_LocationInteraction_InspectZackHouseBed(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectZackHouseBed);
+    TalkMessageInstant(gText_LocationInteraction_InspectZackHouseBed);
     TalkClose();
 }

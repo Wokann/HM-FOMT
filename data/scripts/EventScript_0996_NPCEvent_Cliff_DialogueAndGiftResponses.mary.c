@@ -527,11 +527,11 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_CLIFF))
+                    switch (GetEntityMap(ENTITY_CLIFF))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                         case MAP_INN_2F:
-                            if (GetEntityLocation(ENTITY_CLIFF) == MAP_NORTH_SIDE_TOWN && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16)
+                            if (GetEntityMap(ENTITY_CLIFF) == MAP_NORTH_SIDE_TOWN && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16)
                             {
                                 if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {

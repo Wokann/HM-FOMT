@@ -7,6 +7,6 @@
 void EventScript_0144_LocationInteraction_InspectChurchWindow(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectChurchWindow);
+    TalkMessageInstant(gText_LocationInteraction_InspectChurchWindow);
     TalkClose();
 }

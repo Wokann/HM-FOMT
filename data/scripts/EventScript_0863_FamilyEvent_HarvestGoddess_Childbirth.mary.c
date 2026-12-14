@@ -119,7 +119,7 @@ void EventScript_0863_FamilyEvent_HarvestGoddess_Childbirth(void)
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     WaitFrames(60);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

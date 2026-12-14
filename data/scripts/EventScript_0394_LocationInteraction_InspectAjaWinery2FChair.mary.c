@@ -7,6 +7,6 @@
 void EventScript_0394_LocationInteraction_InspectAjaWinery2FChair(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWinery2FChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery2FChair);
     TalkClose();
 }

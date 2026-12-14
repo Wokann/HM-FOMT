@@ -2,6 +2,7 @@
 #define WORLD_SPRITE_EFFECTS_HH
 
 // World construction owns this transient sprite pool of frame records and live instances.
+#include "constants/field.h"
 #include "unknown_types.hh"
 #include "resource_archive.hh"
 #include "obj_tile_collection.hh"
@@ -11,22 +12,6 @@
 
 struct WorldSpriteDrawBuffer;
 struct HardwareDmaQueue;
-
-enum WorldSpriteEffectKind
-{
-    WORLD_SPRITE_EFFECT_CUT_VEGETATION = 0,
-    WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER = 1,
-    WORLD_SPRITE_EFFECT_BREAK_LUMBER = 2,
-    WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE = 3,
-    WORLD_SPRITE_EFFECT_BREAK_BRANCH = 4,
-    WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK = 5,
-    WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE = 6,
-    WORLD_SPRITE_EFFECT_BREAK_STUMP = 7,
-    WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE = 8,
-    WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE = 9,
-    WORLD_SPRITE_EFFECT_COUNT,
-};
-
 
 struct WorldSpriteEffectFrames {
     WorldSpriteEffectFrames() : tiles_allocated(false), tiles_upload_pending(false) {}

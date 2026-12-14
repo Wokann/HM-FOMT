@@ -7,6 +7,6 @@
 void EventScript_0331_LocationInteraction_InspectMayorHouseBookshelf(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectMayorHouseBookshelf);
+    TalkMessageInstant(gText_LocationInteraction_InspectMayorHouseBookshelf);
     TalkClose();
 }

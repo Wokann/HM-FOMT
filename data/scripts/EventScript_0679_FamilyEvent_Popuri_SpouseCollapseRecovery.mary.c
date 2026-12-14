@@ -49,7 +49,7 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_POPURI);
-    AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+    AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
     VarSet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

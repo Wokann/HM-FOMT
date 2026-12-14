@@ -7,6 +7,6 @@
 void EventScript_0234_LocationInteraction_InspectClinic1FPlant(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectClinic1FPlant);
+    TalkMessageInstant(gText_LocationInteraction_InspectClinic1FPlant);
     TalkClose();
 }

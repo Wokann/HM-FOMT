@@ -56,7 +56,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                             {
                                 if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_KAREN_FINAL_RIVAL_EVENT) >= 7)
                                 {
-                                    if (GetNpcFriendship(ENTITY_RICK) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                    if (GetNpcFriendship(ENTITY_RICK) < 200 || (GetEntityMap(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMap(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMap(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                     {
                                         VarSet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                     }
@@ -81,7 +81,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                 {
                                     if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_POPURI_FINAL_RIVAL_EVENT) >= 7)
                                     {
-                                        if (GetNpcFriendship(ENTITY_KAI) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                        if (GetNpcFriendship(ENTITY_KAI) < 200 || (GetEntityMap(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMap(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMap(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                         {
                                             VarSet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                         }
@@ -98,7 +98,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                     {
                                         if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_ANN_FINAL_RIVAL_EVENT) >= 7)
                                         {
-                                            if (GetNpcFriendship(ENTITY_CLIFF) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                            if (GetNpcFriendship(ENTITY_CLIFF) < 200 || (GetEntityMap(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMap(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMap(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                             {
                                                 VarSet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                             }
@@ -115,7 +115,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                         {
                                             if (VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_MARY_FINAL_RIVAL_EVENT) >= 7)
                                             {
-                                                if (GetNpcFriendship(ENTITY_GRAY) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                                if (GetNpcFriendship(ENTITY_GRAY) < 200 || (GetEntityMap(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMap(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMap(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                 {
                                                     VarSet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                                 }
@@ -132,7 +132,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                             {
                                                 if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_ELLI_FINAL_RIVAL_EVENT) >= 7)
                                                 {
-                                                    if (GetNpcFriendship(ENTITY_DOCTOR) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                                    if (GetNpcFriendship(ENTITY_DOCTOR) < 200 || (GetEntityMap(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMap(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMap(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                     {
                                                         VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                                     }
@@ -147,7 +147,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityLocation(ENTITY_PLAYER) == MAP_FARMHOUSE)
+                                                    if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityMap(ENTITY_PLAYER) == MAP_FARMHOUSE)
                                                     {
                                                         var_5 = VarGet(VAR_SEASON) * 30 + VarGet(VAR_DAY);
                                                         var_6 = VarGet(VAR_WEDDING_SEASON) * 30 + VarGet(VAR_WEDDING_DAY);
@@ -169,7 +169,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                             }
                                                             else
                                                             {
-                                                                if (VarGet(VAR_KAREN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_KAREN) >= 65000 && var_5 >= var_6 + 30)
+                                                                if (VarGet(VAR_KAREN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_KAREN) >= 65000 && var_5 >= var_6 + 30)
                                                                 {
                                                                     VarSet(VAR_KAREN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                     CallScript(EventScript_0657_FamilyEvent_Karen_PregnancyDiscovery);
@@ -211,7 +211,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                     }
                                                     else
                                                     {
-                                                        if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityLocation(ENTITY_PLAYER) == MAP_FARMHOUSE)
+                                                        if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityMap(ENTITY_PLAYER) == MAP_FARMHOUSE)
                                                         {
                                                             var_5 = VarGet(VAR_SEASON) * 30 + VarGet(VAR_DAY);
                                                             var_6 = VarGet(VAR_WEDDING_SEASON) * 30 + VarGet(VAR_WEDDING_DAY);
@@ -233,7 +233,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (VarGet(VAR_POPURI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) >= 65000 && var_5 >= var_6 + 30)
+                                                                    if (VarGet(VAR_POPURI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_POPURI) >= 65000 && var_5 >= var_6 + 30)
                                                                     {
                                                                         VarSet(VAR_POPURI_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                         CallScript(EventScript_0654_FamilyEvent_Popuri_PregnancyDiscovery);
@@ -275,7 +275,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                         }
                                                         else
                                                         {
-                                                            if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityLocation(ENTITY_PLAYER) == MAP_FARMHOUSE)
+                                                            if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityMap(ENTITY_PLAYER) == MAP_FARMHOUSE)
                                                             {
                                                                 var_5 = VarGet(VAR_SEASON) * 30 + VarGet(VAR_DAY);
                                                                 var_6 = VarGet(VAR_WEDDING_SEASON) * 30 + VarGet(VAR_WEDDING_DAY);
@@ -297,7 +297,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                     }
                                                                     else
                                                                     {
-                                                                        if (VarGet(VAR_ANN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ANN) >= 65000 && var_5 >= var_6 + 30)
+                                                                        if (VarGet(VAR_ANN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_ANN) >= 65000 && var_5 >= var_6 + 30)
                                                                         {
                                                                             VarSet(VAR_ANN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                             CallScript(EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery);
@@ -339,7 +339,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                             }
                                                             else
                                                             {
-                                                                if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityLocation(ENTITY_PLAYER) == MAP_FARMHOUSE)
+                                                                if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityMap(ENTITY_PLAYER) == MAP_FARMHOUSE)
                                                                 {
                                                                     var_5 = VarGet(VAR_SEASON) * 30 + VarGet(VAR_DAY);
                                                                     var_6 = VarGet(VAR_WEDDING_SEASON) * 30 + VarGet(VAR_WEDDING_DAY);
@@ -361,7 +361,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                         }
                                                                         else
                                                                         {
-                                                                            if (VarGet(VAR_MARY_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_MARY) >= 65000 && var_5 >= var_6 + 30)
+                                                                            if (VarGet(VAR_MARY_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_MARY) >= 65000 && var_5 >= var_6 + 30)
                                                                             {
                                                                                 VarSet(VAR_MARY_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                 CallScript(EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery);
@@ -403,7 +403,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityLocation(ENTITY_PLAYER) == MAP_FARMHOUSE)
+                                                                    if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED && GetEntityMap(ENTITY_PLAYER) == MAP_FARMHOUSE)
                                                                     {
                                                                         var_5 = VarGet(VAR_SEASON) * 30 + VarGet(VAR_DAY);
                                                                         var_6 = VarGet(VAR_WEDDING_SEASON) * 30 + VarGet(VAR_WEDDING_DAY);
@@ -425,7 +425,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                             }
                                                                             else
                                                                             {
-                                                                                if (VarGet(VAR_ELLI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ELLI) >= 65000 && var_5 >= var_6 + 30)
+                                                                                if (VarGet(VAR_ELLI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_ELLI) >= 65000 && var_5 >= var_6 + 30)
                                                                                 {
                                                                                     VarSet(VAR_ELLI_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                     CallScript(EventScript_0656_FamilyEvent_Elli_PregnancyDiscovery);
@@ -467,7 +467,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                     }
                                                                     else
                                                                     {
-                                                                        if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && GetEntityLocation(ENTITY_PLAYER) == MAP_FARMHOUSE)
+                                                                        if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && GetEntityMap(ENTITY_PLAYER) == MAP_FARMHOUSE)
                                                                         {
                                                                             var_5 = VarGet(VAR_SEASON) * 30 + VarGet(VAR_DAY);
                                                                             var_6 = VarGet(VAR_WEDDING_SEASON) * 30 + VarGet(VAR_WEDDING_DAY);
@@ -489,7 +489,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                 }
                                                                                 else
                                                                                 {
-                                                                                    if (VarGet(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_HARVEST_GODDESS) >= 65000 && var_5 >= var_6 + 30)
+                                                                                    if (VarGet(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS) >= 65000 && var_5 >= var_6 + 30)
                                                                                     {
                                                                                         VarSet(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                         CallScript(EventScript_0862_FamilyEvent_HarvestGoddess_PregnancyAnnouncement);

@@ -508,7 +508,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_DOUG))
+                    switch (GetEntityMap(ENTITY_DOUG))
                     {
                         case MAP_INN_1F:
                             if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)

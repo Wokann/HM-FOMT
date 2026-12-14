@@ -12,7 +12,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_30)
     {
-        switch (GetEntityLocation(ENTITY_MAY))
+        switch (GetEntityMap(ENTITY_MAY))
         {
             case MAP_FARM:
                 CallScript(EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May);
@@ -512,7 +512,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_MAY))
+                    switch (GetEntityMap(ENTITY_MAY))
                     {
                         case MAP_SOUTH_SIDE_TOWN:
                         case MAP_YODEL_RANCH_HOUSE_1F:

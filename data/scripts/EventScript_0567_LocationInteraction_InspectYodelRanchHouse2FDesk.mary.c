@@ -7,6 +7,6 @@
 void EventScript_0567_LocationInteraction_InspectYodelRanchHouse2FDesk(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectYodelRanchHouse2FDesk);
+    TalkMessageInstant(gText_LocationInteraction_InspectYodelRanchHouse2FDesk);
     TalkClose();
 }

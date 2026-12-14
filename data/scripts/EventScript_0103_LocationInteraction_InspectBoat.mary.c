@@ -7,6 +7,6 @@
 void EventScript_0103_LocationInteraction_InspectBoat(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectBoat);
+    TalkMessageInstant(gText_LocationInteraction_InspectBoat);
     TalkClose();
 }

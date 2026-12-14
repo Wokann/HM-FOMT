@@ -7,6 +7,6 @@
 void EventScript_0287_LocationInteraction_InspectBasilHouse1FKitchen(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectBasilHouse1FKitchen);
+    TalkMessageInstant(gText_LocationInteraction_InspectBasilHouse1FKitchen);
     TalkClose();
 }

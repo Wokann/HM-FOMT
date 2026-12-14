@@ -7,6 +7,6 @@
 void EventScript_0414_LocationInteraction_InspectAjaWineryStorageShelf(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWineryStorageShelf);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWineryStorageShelf);
     TalkClose();
 }

@@ -533,7 +533,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                     }
                     else
                     {
-                        switch (GetEntityLocation(ENTITY_CARTER))
+                        switch (GetEntityMap(ENTITY_CARTER))
                         {
                             case MAP_NORTH_SIDE_TOWN:
                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 10)

@@ -7,6 +7,6 @@
 void EventScript_0304_LocationInteraction_InspectLibrary1FLadder(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectLibrary1FLadder);
+    TalkMessageInstant(gText_LocationInteraction_InspectLibrary1FLadder);
     TalkClose();
 }

@@ -19,7 +19,7 @@ void EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard(void)
         }
         else
         {
-            if (GetEntityLocation(ENTITY_THOMAS) == MAP_MAYOR_HOUSE)
+            if (GetEntityMap(ENTITY_THOMAS) == MAP_MAYOR_HOUSE)
             {
                 if (GetNpcFriendship(ENTITY_THOMAS) <= 100)
                 {

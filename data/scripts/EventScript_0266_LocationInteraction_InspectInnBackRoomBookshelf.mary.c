@@ -7,6 +7,6 @@
 void EventScript_0266_LocationInteraction_InspectInnBackRoomBookshelf(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInnBackRoomBookshelf);
+    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomBookshelf);
     TalkClose();
 }

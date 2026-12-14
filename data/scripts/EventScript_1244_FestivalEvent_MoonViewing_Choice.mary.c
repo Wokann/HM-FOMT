@@ -143,7 +143,7 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(var_1, 1000);
+            AddMarriageCandidateLove(var_1, 1000);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(var_3);

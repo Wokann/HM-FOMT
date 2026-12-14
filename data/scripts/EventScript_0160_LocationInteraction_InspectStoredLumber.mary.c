@@ -8,6 +8,6 @@ void EventScript_0160_LocationInteraction_InspectStoredLumber(void)
 {
     TalkOpen();
     SetTextVariableNumberFieldWidth(TEXT_VARIABLE_1, VarGet(VAR_STORED_LUMBER), 3);
-    TalkAppendMessage(gText_LocationInteraction_InspectStoredLumber_StockAmount);
+    TalkMessageInstant(gText_LocationInteraction_InspectStoredLumber_StockAmount);
     TalkClose();
 }

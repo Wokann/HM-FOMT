@@ -3055,12 +3055,12 @@ mary_script_symbols
     },
 
     // Script ID: 0352
-    EventScript_0352_SystemMenu_OpenToolChest
+    EventScript_0352_SystemMenu_OpenRefrigerator
     {
     },
 
     // Script ID: 0353
-    EventScript_0353_SystemMenu_OpenRefrigerator
+    EventScript_0353_SystemMenu_OpenShelf
     {
     },
 
@@ -3102,9 +3102,9 @@ mary_script_symbols
     },
 
     // Script ID: 0357
-    EventScript_0357_SystemMenu_OpenShelfWithRareOuchMessage
+    EventScript_0357_SystemMenu_OpenToolChestWithRareOuchMessage
     {
-        gText_SystemMenu_OpenShelfWithRareOuchMessage,
+        gText_SystemMenu_OpenToolChestWithRareOuchMessage,
     },
 
     // Script ID: 0358
@@ -9162,7 +9162,7 @@ mary_script_symbols
     },
 
     // Script ID: 0974
-    EventScript_0974_SystemMenu_OpenNameEntryKeyboard
+    EventScript_0974_SystemMenu_OpenRucksackMenu
     {
     },
 
@@ -9300,10 +9300,10 @@ mary_script_symbols
     },
 
     // Script ID: 0991
-    EventScript_0991_SystemEvent_ToolUseUnavailableMessage
+    EventScript_0991_SystemEvent_UseTeleportStone
     {
-        gText_SystemEvent_ToolUseUnavailableMessage_YouCantUseThatNow,
-        gText_SystemEvent_ToolUseUnavailableMessage_YouCantGoOutsideToday,
+        gText_SystemEvent_UseTeleportStone_YouCantUseThatNow,
+        gText_SystemEvent_UseTeleportStone_YouCantGoOutsideToday,
     },
 
     // Script ID: 0992

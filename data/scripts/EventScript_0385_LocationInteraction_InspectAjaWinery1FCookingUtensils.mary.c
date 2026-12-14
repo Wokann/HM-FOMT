@@ -7,6 +7,6 @@
 void EventScript_0385_LocationInteraction_InspectAjaWinery1FCookingUtensils(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWinery1FCookingUtensils);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery1FCookingUtensils);
     TalkClose();
 }

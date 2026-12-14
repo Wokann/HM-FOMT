@@ -11,16 +11,16 @@ void EventScript_0102_LocationInteraction_InspectSnowman(void)
     {
         if (VarGet(VAR_DAY) == DAY_01 && VarGet(VAR_HOUR) < 6)
         {
-            TalkAppendMessage(gText_LocationInteraction_InspectSnowman_Plants);
+            TalkMessageInstant(gText_LocationInteraction_InspectSnowman_Plants);
         }
         else
         {
-            TalkAppendMessage(gText_LocationInteraction_InspectSnowman_Snowman);
+            TalkMessageInstant(gText_LocationInteraction_InspectSnowman_Snowman);
         }
     }
     else
     {
-        TalkAppendMessage(gText_LocationInteraction_InspectSnowman_Plants);
+        TalkMessageInstant(gText_LocationInteraction_InspectSnowman_Plants);
     }
     TalkClose();
 }

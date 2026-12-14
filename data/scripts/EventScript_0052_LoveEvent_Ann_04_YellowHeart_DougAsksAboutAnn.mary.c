@@ -55,7 +55,7 @@ void EventScript_0052_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_ANN, 3000);
+            AddMarriageCandidateLove(ENTITY_ANN, 3000);
             AddNpcFriendship(ENTITY_DOUG, 20);
             TalkClose();
             StartEntityEffect(ENTITY_DOUG, ENTITY_EMOTE_HAPPY, FALSE);

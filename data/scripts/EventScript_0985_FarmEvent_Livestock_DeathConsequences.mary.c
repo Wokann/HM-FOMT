@@ -117,12 +117,12 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
             AddNpcFriendship(ENTITY_AQUA, mary_negated_int(-3) * var_7);
             AddNpcFriendship(ENTITY_HOGGY, mary_negated_int(-3) * var_7);
             AddNpcFriendship(ENTITY_TIMID, mary_negated_int(-3) * var_7);
-            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-300) * var_7);
-            AddCharacterLove(ENTITY_MARY, mary_negated_int(-300) * var_7);
-            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-300) * var_7);
-            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-300) * var_7);
-            AddCharacterLove(ENTITY_ANN, mary_negated_int(-300) * var_7);
-            AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-300) * var_7);
+            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-300) * var_7);
+            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-300) * var_7);
+            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-300) * var_7);
+            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-300) * var_7);
+            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-300) * var_7);
+            AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-300) * var_7);
         }
         if (var_3)
         {

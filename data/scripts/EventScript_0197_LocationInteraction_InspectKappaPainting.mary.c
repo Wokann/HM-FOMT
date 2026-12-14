@@ -7,6 +7,6 @@
 void EventScript_0197_LocationInteraction_InspectKappaPainting(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectKappaPainting);
+    TalkMessageInstant(gText_LocationInteraction_InspectKappaPainting);
     TalkClose();
 }

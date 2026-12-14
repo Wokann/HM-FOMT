@@ -7,6 +7,6 @@
 void EventScript_0183_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen);
+    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseAndSupermarketResidenceKitchen);
     TalkClose();
 }

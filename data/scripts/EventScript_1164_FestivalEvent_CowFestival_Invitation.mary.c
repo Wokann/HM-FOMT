@@ -81,7 +81,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
                     var_1 = SelectFestivalAnimal(FESTIVAL_ANIMAL_COW);
                     if (var_1 != mary_negated_int(ANIMAL_SLOT_NOT_SELECTED))
                     {
-                        GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_1);
+                        SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_1);
                         SetEntityPosition(ENTITY_BARLEY, X(242), Y(145), FACING_UP);
                         SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
                         SetEntityPosition(ENTITY_BARN_ANIMAL_SLOT_1 + var_1, X(212), Y(145), FACING_UP);

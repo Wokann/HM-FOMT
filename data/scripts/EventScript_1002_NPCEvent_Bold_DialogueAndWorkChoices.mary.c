@@ -344,7 +344,7 @@ void EventScript_1002_NPCEvent_Bold_DialogueAndWorkChoices(void)
                     }
                     break;
                 case HELD_ITEM_KIND_CHICKEN:
-                    var_6 = GetPlayerHeldChickenId();
+                    var_6 = GetHeldChickenSlot();
                     if (GetAnimalGrowthStage(ANIMAL_KIND_CHICKEN, var_6) == ANIMAL_CHICKEN_GROWTH_STAGE_CHICK)
                     {
                         var_0 = HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL;
@@ -367,11 +367,11 @@ void EventScript_1002_NPCEvent_Bold_DialogueAndWorkChoices(void)
                 }
                 else
                 {
-                    if (GetEntityLocation(ENTITY_BOLD) == MAP_HARVEST_SPRITES_HUT)
+                    if (GetEntityMap(ENTITY_BOLD) == MAP_HARVEST_SPRITES_HUT)
                     {
                         if (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 17)
                         {
-                            if (GetEntityLocation(ENTITY_NAPPY) == MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_STAID) == MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_CHEF) == MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_AQUA) == MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_HOGGY) == MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_TIMID) == MAP_HARVEST_SPRITES_HUT)
+                            if (GetEntityMap(ENTITY_NAPPY) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_STAID) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_CHEF) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_AQUA) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_HOGGY) == MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_TIMID) == MAP_HARVEST_SPRITES_HUT)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BOLD_NORMAL);
                                 TalkMessage(gText_NPCEvent_Bold_DialogueAndWorkChoices_TeaPartyStartsWithInvitation);
@@ -561,7 +561,7 @@ void EventScript_1002_NPCEvent_Bold_DialogueAndWorkChoices(void)
             }
             else
             {
-                if (GetEntityLocation(ENTITY_BOLD) == MAP_HARVEST_SPRITES_HUT)
+                if (GetEntityMap(ENTITY_BOLD) == MAP_HARVEST_SPRITES_HUT)
                 {
                     if (VarGet(VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING) == TRUE)
                     {

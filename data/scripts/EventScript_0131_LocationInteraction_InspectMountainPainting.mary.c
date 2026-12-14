@@ -7,6 +7,6 @@
 void EventScript_0131_LocationInteraction_InspectMountainPainting(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectMountainPainting);
+    TalkMessageInstant(gText_LocationInteraction_InspectMountainPainting);
     TalkClose();
 }

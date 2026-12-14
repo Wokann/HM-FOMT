@@ -70,19 +70,19 @@ void EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPop
     SetEntityAnim(ENTITY_JEFF, ANIMATION_JEFF_IDLE);
     SetEntityPosition(ENTITY_SASHA, X(264), Y(155), FACING_LEFT);
     SetEntityAnim(ENTITY_SASHA, ANIMATION_SASHA_IDLE);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CLIFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }

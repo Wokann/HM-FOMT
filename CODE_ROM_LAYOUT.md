@@ -10039,7 +10039,7 @@ BL 跳入内部。
 旧 Mary 将 FoMT callable 0x0A6 命名为 `OpenRucksackMenu`，并把参数写成
 未使用的栈值。四版原生入口、地图资源消费者、选址结果以及脚本调用后的
 玩家地点检查证明：此处是城镇地图，并实际读取、布尔化参数以控制传送选择。
-本批只订正原生符号和审计说明，Mary 声明、剧情脚本及其字节码未迁移。
+调用表与脚本现使用 `OpenTownMap(allow_teleport)`，原始字节码不变。
 
 四张真实类表保留在原连续类表目录，并直接引用成员符号；JP 与海外 UI
 表的物理槽不同，邻接的其他核心表保持原样。JP VM 的一处裸 BL，以及
@@ -10082,8 +10082,8 @@ JP 请求种类为 0x2A，其他三版为 0x2B；未知请求载荷仍保持原�
 
 原 Mary 资料把 FoMT callable 0x0A5 沿用为 `OpenNameEntryKeyboard`。
 本次四版原生调用链、上述存档字段绑定以及 `GetToolAt`／`GetItemAt`
-消费者共同证明这是玩家背包场景。仅订正本仓库的原生代码及审计说明；
-现有 Mary 声明、剧情脚本和字节码保持不变，避免把这项订正混同为脚本迁移。
+消费者共同证明这是玩家背包场景。调用表和脚本 0974 现统一使用
+`OpenRucksackMenu`，原始字节码不变。
 
 核心与场景的真实类表由 C++ 生成，分别以独立的链接选择项保持原先顺序；
 不能把两个模式合写为一个选择项，因为链接器会采用对象内的节顺序。
@@ -10348,7 +10348,7 @@ JP 仅新增上述两处真实重定位。时钟文本、图形和资源链均�
 
 `func_08013700` 恢复为 `GameScene::OpenShelf()`，与场景构造、析构、既有
 Run 和转场工厂统一归入 `src/scene_shelf.cc`，同名 `.hh` 声明并检查布局。
-实际核心调用 GetShelf，操作 ArticleStack；0x09E 的 Mary 旧名仍为 OpenRefrigerator。
+实际核心调用 GetShelf，操作 ArticleStack；0x09E 对应 `OpenShelf`。
 当前归属更正为整理棚。四版共用普通 C++，新恢复 **260 字节／版**：
 入口 148、构造 48、析构 64。场景与转场各 12 字节，核心分配 0x10C 字节。
 返回请求种类 JP 为 0x1B、海外三版为 0x1C，另八字节仍按原版不初始化。
@@ -10389,7 +10389,7 @@ JP 原先位于前一节末尾的首个空槽与后续三个表项，是同一�
 
 `func_0801366C` 恢复为 `GameScene::OpenRefrigerator()`，与场景构造、析构、既有
 Run 和转场工厂统一归入 `src/scene_refrigerator.cc`，同名 `.hh` 声明并检查布局。
-实际核心调用 GetFridge，操作 FoodStack；0x09D 的 Mary 旧名仍为 OpenToolChest。
+实际核心调用 GetFridge，操作 FoodStack；0x09D 对应 `OpenRefrigerator`。
 当前归属更正为冰箱。四版共用普通 C++，新恢复 **260 字节／版**：
 入口 148、构造 48、析构 64。场景与转场各 12 字节，核心分配 0x10C 字节。
 返回请求种类 JP 为 0x1A、海外三版为 0x1B，另八字节仍按原版不初始化。
@@ -10430,7 +10430,7 @@ JP 原先位于前一节末尾的首个空槽与后续三个表项，是同一�
 
 `func_080135D8` 恢复为 `GameScene::OpenToolChest()`，与场景构造、析构、既有
 Run 和转场工厂统一归入 `src/scene_tool_chest.cc`，同名 `.hh` 声明并检查布局。
-实际核心读取 ToolChestUi；0x09C 的 Mary 旧名仍为 OpenShelf。
+实际核心读取 ToolChestUi；0x09C 对应 `OpenToolChest`。
 当前归属更正为道具箱，不能从该旧接口名称推断它属于书架。四版共用普通 C++，新恢复 **260 字节／版**：
 入口 148、构造 48、析构 64。场景与转场各 12 字节，核心分配 0x10C 字节。
 返回请求种类 JP 为 0x19、海外三版为 0x1A，另八字节仍按原版不初始化。
@@ -10958,9 +10958,7 @@ JP 的 `OpenYodelRanchShop` callable 业务 BL 与构造器类表字已从原始
 及箭头更新入口改用真正的 `FrisbeeScoreboardCore::InitializeDisplay/UpdateArrows`
 成员符号，其正文和 492 字节 Run 仍为汇编；未知 RAM 不增加语义覆盖率。
 
-Mary 的旧 callable `RunFrisbeeTournamentRound`、编号及脚本调用保留，原生
-分派改为调用正确命名的 C++ 入口。此处只更正 FoMT JP／US／EU／DE 的行为说明，
-不根据 FoMT 推断 MFoMT。复制来的 Mary 审计说明同步补充此区别。
+Mary 的 `ShowFrisbeeScoreboard` 与场景调用同名。此操作显示成绩，并不开始新一轮比赛。
 
 现存转场类表仍位于 `vtables.cc` 的连续旧目录中；该默认只读目录含 47 个
 输入、共 1,596 字节，尚有未恢复项目，本批保留其物理边界。目录补充正确的
@@ -25839,7 +25837,7 @@ JP 其余 209 个对象、海外每区其余 210 个对象在预期符号更名�
 坐标和朝向交给放置回调；不绕开该回调中针对玩家的地图相关
 副作用。此后端现已在 `entity_location.cc` 恢复为 C++，见本文开头；
 本节原来的包装器覆盖统计不因此重复增加。
-`NoOp014` 保留 Mary
+`IgnoreScriptArgument` 保留 Mary
 槽 `0x00E` 的空操作；`HideEntity` 只调用既有 `PutOutOfTown`，
 不误写为析构。效果启动把完整 VM 整数按非零归一化为布尔持久标志，
 停止及辅助绘制配置直接调用已有角色 C++ 实现，不添加参数域检查。

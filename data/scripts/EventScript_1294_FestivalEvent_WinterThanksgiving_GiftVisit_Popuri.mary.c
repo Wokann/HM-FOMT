@@ -25,19 +25,19 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
             SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, TRUE);
-            AddCharacterLove(ENTITY_POPURI, 1000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_POPURI)) != X(340))
             {
@@ -67,20 +67,20 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
             SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, FALSE);
-            AddCharacterLove(ENTITY_POPURI, 1000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_POPURI)) != X(340))
             {

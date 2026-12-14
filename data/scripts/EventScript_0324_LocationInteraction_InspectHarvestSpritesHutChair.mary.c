@@ -7,6 +7,6 @@
 void EventScript_0324_LocationInteraction_InspectHarvestSpritesHutChair(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectHarvestSpritesHutChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectHarvestSpritesHutChair);
     TalkClose();
 }

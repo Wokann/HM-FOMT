@@ -7,6 +7,6 @@
 void EventScript_0499_LocationInteraction_InspectTownNorthCentralDistrictSign(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectTownNorthCentralDistrictSign);
+    TalkMessageInstant(gText_LocationInteraction_InspectTownNorthCentralDistrictSign);
     TalkClose();
 }

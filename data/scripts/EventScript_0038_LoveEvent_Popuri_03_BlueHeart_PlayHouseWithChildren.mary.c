@@ -19,23 +19,23 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
     SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
     SetEntityPosition(ENTITY_MAY, X(191), Y(184), FACING_LEFT);
     SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CLIFF);
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }
@@ -140,7 +140,7 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_POPURI, 3000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 3000);
             AddNpcFriendship(ENTITY_MAY, 20);
             AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_CARTER, 20);
@@ -179,7 +179,7 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
             SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
             SetEntityPosition(ENTITY_MAY, X(984), Y(464), FACING_UP);
             SetEntityAnim(ENTITY_MAY, ANIMATION_MAY_IDLE);
-            if (GetEntityLocation(ENTITY_ANN) == MAP_MOTHERS_HILL_MIDDLE)
+            if (GetEntityMap(ENTITY_ANN) == MAP_MOTHERS_HILL_MIDDLE)
             {
                 HideEntity(ENTITY_ANN);
             }

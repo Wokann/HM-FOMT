@@ -15,7 +15,7 @@ void EventScript_0488_ShopEvent_Carpenter_Counter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SATURDAY && VarGet(VAR_HOUR) >= 11 && VarGet(VAR_HOUR) < 16)
+        if (GetEntityMap(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SATURDAY && VarGet(VAR_HOUR) >= 11 && VarGet(VAR_HOUR) < 16)
         {
             MarkNpcSpokenTo(ENTITY_GOTZ);
             TalkOpen();

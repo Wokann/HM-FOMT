@@ -10,7 +10,7 @@ void EventScript_0478_ShopEvent_Supermarket_RiceBallPurchase(void)
     {
         return;
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
@@ -23,7 +23,7 @@ void EventScript_0478_ShopEvent_Supermarket_RiceBallPurchase(void)
             {
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                PurchaseSupermarketItem(SUPERMARKET_ITEM_RICE_BALL);
+                OpenSupermarketPurchase(SUPERMARKET_ITEM_RICE_BALL);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             }
             else

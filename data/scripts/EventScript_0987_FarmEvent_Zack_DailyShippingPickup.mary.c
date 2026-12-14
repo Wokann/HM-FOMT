@@ -7,7 +7,7 @@
 void EventScript_0987_FarmEvent_Zack_DailyShippingPickup(void)
 {
     int var_0;
-    if (GetEntityLocation(ENTITY_PLAYER) == MAP_FARM && GetEntityLocation(ENTITY_ZACK) == MAP_FARM)
+    if (GetEntityMap(ENTITY_PLAYER) == MAP_FARM && GetEntityMap(ENTITY_ZACK) == MAP_FARM)
     {
         SetPlayerActorUpdateSuspended(TRUE);
         TalkOpen();

@@ -55,7 +55,7 @@ void EventScript_1302_FestivalEvent_StarryNight_WithAnnFamily(void)
     ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FestivalEvent_StarryNight_WithAnnFamily_DadIfYouKeepTalkingLike);
     TalkClose();
-    AddCharacterLove(ENTITY_ANN, 2000);
+    AddMarriageCandidateLove(ENTITY_ANN, 2000);
     AddNpcFriendship(ENTITY_ANN, 30);
     AddNpcFriendship(ENTITY_DOUG, 30);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

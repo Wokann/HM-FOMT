@@ -1,49 +1,284 @@
-/* Fixed numeric ID domains used by Mary-C callable prototypes.
- *
- * Select exactly one of MARY_FOMT_JP, MARY_FOMT_US, MARY_FOMT_EU, or
- * MARY_FOMT_DE before including this header.
- * This table contains FoMT constants only; its internal conditions describe
- * verified localization differences among the JP, US, EU, and DE releases.
- *
- * Symbolic and numeric forms are byte-identical; these definitions improve
- * readability and never introduce hidden conversion semantics.
- * Every Mary*Id/Mary*Kind typedef is a compile-time semantic domain only. It
- * is erased to the same integer consumed by the virtual stack and does not
- * change the width, layout, or bytes stored in RIFF/ROM data.
- *
- * Symbol names use the official English terminology of the GBA releases for
- * characters, locations, items, tools, animals, festivals, and other game
- * concepts. Japanese romanization is only a documented fallback for a
- * JP-exclusive proper noun that has no official English counterpart; names
- * introduced by later remakes do not replace the terminology of these ROMs.
- *
- * Mary-C callable 原型使用的固定数字 ID 域。
- *
- * 引用本文件前必须且只能选择 MARY_FOMT_JP、MARY_FOMT_US、MARY_FOMT_EU
- * 或 MARY_FOMT_DE 之一。本表只维护 FoMT 常量；内部条件仅表达日、美、欧、
- * 德版本之间经过验证的本地化差异。
- *
- * 符号形式与数字形式编译出的字节完全一致；这些定义只提高可读性，不引入
- * 隐藏转换语义。
- * 所有 Mary*Id/Mary*Kind typedef 都只是编译期语义域；进入虚拟栈时仍会消除为
- * 同一个整数，不会改变 RIFF/ROM 数据中的宽度、布局或任何字节。
- *
- * 人物、地点、物品、农具、动物、节日及其他游戏概念的符号名，以 GBA 英文版
- * 官方术语为准。日文罗马音只作为“JP 独有且没有官方英文对应名”的明确后备，
- * 后续复刻版采用的新名称不会覆盖本项目所支持 GBA ROM 的术语。
- */
+#ifndef GUARD_FOMT_CONSTANTS_MARY_H
+#define GUARD_FOMT_CONSTANTS_MARY_H
 
-/* Mary-C consumes these declarations as compile-time type metadata. Native C
- * compilers erase them while retaining every standard typedef, enum, and
- * numeric constant in this header. */
-#if !defined(MARY_C)
-#define mary_typed_identity(value_type, wrapper_name)
-#define mary_type_subset(subset_type, superset_type)
-#define mary_var_type(variable_id, value_type)
-#define mary_callable_return_type_when(callable, parameter_index, parameter_value, value_type)
-#define mary_callable_return_type_when_callable(value_callable, discriminator_callable, discriminator_value, value_type)
-#define mary_callable_parameter_type_when(callable, discriminator_parameter_index, discriminator_value, target_parameter_index, value_type)
-#endif
+// Shared game constants. Mary uses the enum names to resolve numeric arguments.
+/* Complete usable chicken-incubator capacity domain, derived solely from the
+ * coop's upgrade bit: one before expansion and two after expansion. This is a
+ * capacity, not an occupied-incubator count.
+ *
+ * 仅由鸡舍扩建位决定的可用孵化箱数量：扩建前为 1，扩建后为 2。它表示容量，
+ * 不是已占用孵化箱数量。下列两项是完整的原生返回域。
+ */
+enum ChickenCoopIncubatorCapacity
+{
+    CHICKEN_COOP_INCUBATOR_CAPACITY_BASIC_COOP = 1,
+    CHICKEN_COOP_INCUBATOR_CAPACITY_EXPANDED_COOP = 2,
+};
+
+/* Complete usable barn pregnancy-stall capacity domain, derived solely from
+ * the barn's upgrade bit: one before expansion and two after expansion. This
+ * is a capacity, not an occupied-stall count.
+ *
+ * 仅由畜棚扩建位决定的可用怀孕栏数量：扩建前为 1，扩建后为 2。它表示容量，
+ * 不是已占用怀孕栏数量。下列两项是完整的原生返回域。
+ */
+enum BarnPregnancyStallCapacity
+{
+    BARN_PREGNANCY_STALL_CAPACITY_BASIC_BARN = 1,
+    BARN_PREGNANCY_STALL_CAPACITY_EXPANDED_BARN = 2,
+};
+
+/* Complete physical chicken-coop feed-trough index domain. All four vanilla
+ * script sets independently map the eight coop feed-box interactions to slots
+ * 01-08 in this order. The native capacity accessor exposes slots 01-04 before
+ * the coop upgrade and 01-08 afterwards; the callable validates an index
+ * against that current capacity. Values remain the engine's zero-based indices.
+ *
+ * 完整的鸡舍饲料槽物理索引域。四套原版脚本均独立证明，八个鸡舍饲料箱
+ * 交互依次对应槽位 01-08。原生容量读取在扩建前开放槽位 01-04，扩建后开放
+ * 槽位 01-08；callable 会按当前容量校验索引。数值仍是引擎的从 0 开始索引。 */
+enum ChickenCoopFeedTroughIndex
+{
+    CHICKEN_COOP_FEED_TROUGH_SLOT_01 = 0,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_02 = 1,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_03 = 2,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_04 = 3,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_05 = 4,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_06 = 5,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_07 = 6,
+    CHICKEN_COOP_FEED_TROUGH_SLOT_08 = 7,
+};
+
+/* Complete physical chicken-incubator index domain. All four vanilla script
+ * sets map value 0 to the south incubator and value 1 to the north incubator.
+ * The native capacity is one incubator before the coop upgrade and two after.
+ *
+ * 完整的鸡舍孵化箱物理索引域。四套原版脚本均把数值 0 映射到南侧孵化箱，
+ * 把数值 1 映射到北侧孵化箱。原生容量在扩建前为一个，扩建后为两个。 */
+enum ChickenCoopIncubatorIndex
+{
+    CHICKEN_COOP_INCUBATOR_SOUTH = 0,
+    CHICKEN_COOP_INCUBATOR_NORTH = 1,
+};
+
+/* Complete chicken-record slot domain shared by GetPlayerHeldChickenId and
+ * chicken-selection interfaces. The native held-item getter accepts only kind
+ * 3 and IDs 0-7; every other held-object state returns -1. Selection interfaces
+ * use the same -1 value for no selection or cancellation, so the sentinel is
+ * deliberately named ANIMAL_CHICKEN_SLOT_NONE rather than describing only one caller.
+ * The numbered symbols are one-based for human readability, while their values
+ * remain the engine's zero-based indices.
+ *
+ * GetPlayerHeldChickenId 与选鸡界面共用的完整鸡记录槽位域。原生手持物读取
+ * 函数仅接受类别 3 及 ID 0-7；其他所有手持物状态均返回 -1。选择界面也以同一
+ * -1 表示未选择或取消，因此哨兵有意命名为 ANIMAL_CHICKEN_SLOT_NONE，而不只描述某个
+ * 调用者。符号为便于阅读采用从 1 开始的编号，实际值仍保持引擎使用的从 0
+ * 开始索引。 */
+enum AnimalChickenSlotIndex
+{
+    ANIMAL_CHICKEN_SLOT_NONE = -1,
+    ANIMAL_CHICKEN_SLOT_1 = 0,
+    ANIMAL_CHICKEN_SLOT_2 = 1,
+    ANIMAL_CHICKEN_SLOT_3 = 2,
+    ANIMAL_CHICKEN_SLOT_4 = 3,
+    ANIMAL_CHICKEN_SLOT_5 = 4,
+    ANIMAL_CHICKEN_SLOT_6 = 5,
+    ANIMAL_CHICKEN_SLOT_7 = 6,
+    ANIMAL_CHICKEN_SLOT_8 = 7,
+};
+
+/* Complete physical barn feed-trough selector domain. All four script sets
+ * independently establish the physical layout: 0-3 are north-row slots 1-4,
+ * 4-7 are south-row slots 1-4, 8-11 are north-row slots 5-8, and 12-15 are
+ * south-row slots 5-8. Values 16-17 select the north and south pregnancy-stall
+ * troughs through the handler's separate capacity-checked path.
+ * The four ROMs also agree on their tile-patch origins: index 16 is (3, 8)
+ * and index 17 is (3, 20), confirming north/south rather than east/west.
+ * These are map-tile coordinates, not entity pixel coordinates.
+ *
+ * 完整的牛羊舍饲料槽选择域。四套脚本分别确认了物理布局：0-3 是北排 1-4，
+ * 4-7 是南排 1-4，8-11 是北排 5-8，12-15 是南排 5-8。16-17 经处理函数中
+ * 另一条容量检查路径分别选择北侧与南侧怀孕栏饲料槽。
+ * 四个 ROM 的图块补丁起点也一致：16 为 (3, 8)，17 为 (3, 20)，确认是
+ * 南北排列而非东西排列。这些是地图图块坐标，不是实体像素坐标。 */
+enum BarnFeedTroughIndex
+{
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_01 = 0,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_02 = 1,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_03 = 2,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_04 = 3,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_01 = 4,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_02 = 5,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_03 = 6,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_04 = 7,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_05 = 8,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_06 = 9,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_07 = 10,
+    BARN_FEED_TROUGH_NORTH_ROW_SLOT_08 = 11,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_05 = 12,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_06 = 13,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_07 = 14,
+    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_08 = 15,
+    BARN_PREGNANCY_FEED_TROUGH_NORTH = 16,
+    BARN_PREGNANCY_FEED_TROUGH_SOUTH = 17,
+};
+
+/* Complete physical barn pregnancy-stall index domain. FoMT-US Barn's
+ * method_0800D0C0 returns (32, 112 + 96 * index), and DayUpdate uses that
+ * position for the animal linked to the selected pregnancy stall. Thus
+ * value 0 is north and value 1 is south, consistent with the paired feed-box
+ * interactions and the confirmed in-game layout. The native barn layout
+ * exposes only the north stall before the upgrade and both afterwards.
+ *
+ * 完整的牛羊舍妊娠栏物理索引域。FoMT-US Barn 的 method_0800D0C0 返回
+ * (32, 112 + 96 * 索引)，DayUpdate 将关联动物放到对应坐标。因此数值 0 为
+ * 北侧，数值 1 为南侧，与配套饲料箱交互及已确认的游戏布局一致。扩建前只开放
+ * 北侧栏，扩建后两栏均开放。 */
+enum BarnPregnancyStallIndex
+{
+    BARN_PREGNANCY_STALL_NORTH = 0,
+    BARN_PREGNANCY_STALL_SOUTH = 1,
+};
+
+/* Stable animal-family selectors confirmed by all four ROM script sets and
+ * the corresponding livestock source structures.
+ *
+ * 四套 ROM 脚本及相应畜牧源码结构共同确认的稳定动物类别选择器。 */
+enum AnimalKind
+{
+    ANIMAL_KIND_HORSE = 0,
+    ANIMAL_KIND_COW = 1,
+    ANIMAL_KIND_SHEEP = 2,
+    ANIMAL_KIND_CHICKEN = 3,
+    ANIMAL_KIND_DOG = 4,
+};
+
+/* Complete family-local animal-record slot domain. The shared barn has a
+ * physical maximum of sixteen cow/sheep records and the coop uses the first
+ * eight values for chickens. Horse and dog do not use this roster domain:
+ * their native resolvers ignore the index argument. -1 is the native
+ * no-selection/no-registered-animal sentinel returned by selector interfaces.
+ * The animal family remains a separate AnimalKind argument.
+ *
+ * 完整的动物类别内记录槽位域。共享牛羊舍最多有十六个牛／羊记录，鸡舍使用
+ * 前八个值。马与狗不使用此名册域，其原生解析器会忽略索引参数。-1 是选择界面
+ * 及参赛登记读取函数返回的原生“未选择／未登记”哨兵；动物类别仍由独立的
+ * AnimalKind 参数指定。 */
+enum AnimalSlotIndex
+{
+    ANIMAL_SLOT_NOT_SELECTED = -1,
+    ANIMAL_SLOT_1 = 0,
+    ANIMAL_SLOT_2 = 1,
+    ANIMAL_SLOT_3 = 2,
+    ANIMAL_SLOT_4 = 3,
+    ANIMAL_SLOT_5 = 4,
+    ANIMAL_SLOT_6 = 5,
+    ANIMAL_SLOT_7 = 6,
+    ANIMAL_SLOT_8 = 7,
+    ANIMAL_SLOT_9 = 8,
+    ANIMAL_SLOT_10 = 9,
+    ANIMAL_SLOT_11 = 10,
+    ANIMAL_SLOT_12 = 11,
+    ANIMAL_SLOT_13 = 12,
+    ANIMAL_SLOT_14 = 13,
+    ANIMAL_SLOT_15 = 14,
+    ANIMAL_SLOT_16 = 15,
+};
+
+/* Canonical spellings for the otherwise ignored index argument of horse and
+ * dog handlers. The native resolver does not inspect this value; zero and one
+ * are both retained because vanilla scripts physically use both encodings.
+ * Other authored integers remain legal and are deliberately printed as raw
+ * numbers rather than being mistaken for livestock roster slots.
+ *
+ * 马与狗 handler 中实际会被忽略的索引参数之规范写法。原生解析器不读取该值；
+ * 原版脚本实际同时使用 0 和 1，因此保留两种物理编码。其他手写整数仍然合法，
+ * 但会故意保持为裸数字，避免被误解成家畜名册槽位。 */
+enum AnimalIgnoredPetIndexArgument
+{
+    ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO = 0,
+    ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ONE = 1,
+};
+
+/* Livestock life-state values stored by the engine for cows, sheep, and
+ * chickens. The daily-update code and the animal-death event independently
+ * confirm 0 as alive, 1 as natural death, and 2 as death from neglect.
+ *
+ * 引擎为牛、羊、鸡保存的家畜生命状态。每日更新代码与动物死亡事件分别确认：
+ * 0 为存活，1 为自然死亡，2 为照料不当导致的死亡。 */
+enum LivestockLifeState
+{
+    LIVESTOCK_LIFE_STATE_ALIVE = 0,
+    LIVESTOCK_LIFE_STATE_DIED_NATURALLY = 1,
+    LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT = 2,
+};
+
+/* Growth-stage values returned by the dog and horse growth variables and by
+ * GetAnimalGrowthStage for those two pet kinds. FoMT source changes the dog
+ * at age 60 days and the horse at age 120 days. MFoMT-US and MFoMT-JP native
+ * accessors independently compare the stored age against 59 and 119 and
+ * return the same 0/1 stages.
+ *
+ * 狗、马成长变量以及 GetAnimalGrowthStage 对这两类宠物返回的阶段值。FoMT
+ * 源码分别在狗满 60 天、马满 120 天时切换阶段；MFoMT-US/JP 的原生 accessor
+ * 又分别以 59、119 为比较上限，并返回相同的 0/1 阶段。
+ */
+enum AnimalPetGrowthStage
+{
+    ANIMAL_PET_GROWTH_STAGE_YOUNG = 0,
+    ANIMAL_PET_GROWTH_STAGE_ADULT = 1,
+};
+
+/* Chicken growth stages. FoMT changes from chick to adult at age seven days;
+ * the four script sets use stage 0 when handling a chick and stage 1 when
+ * requiring an adult Chicken Festival entrant.
+ *
+ * 鸡的成长阶段。FoMT 在鸡龄达到七天时由小鸡切换为成年鸡；四套脚本在处理
+ * 小鸡时使用阶段 0，在要求斗鸡节成年参赛鸡时使用阶段 1。 */
+enum AnimalChickenGrowthStage
+{
+    ANIMAL_CHICKEN_GROWTH_STAGE_CHICK = 0,
+    ANIMAL_CHICKEN_GROWTH_STAGE_ADULT = 1,
+};
+
+/* Cow growth stages. The native FoMT thresholds produce calf, young-cow,
+ * and adult stages 0-2; only stage 2 can be milked, made pregnant, or entered
+ * in the Cow Festival. The corresponding MFoMT and regional handlers preserve
+ * the same three values.
+ *
+ * 牛的成长阶段。FoMT 原生门槛依次产生 0-2 的小牛、幼年牛与成年牛阶段；只有
+ * 阶段 2 可以挤奶、怀孕或参加评牛节。MFoMT 及不同地区版的对应处理函数保持
+ * 相同的三个值。 */
+enum AnimalCowGrowthStage
+{
+    ANIMAL_COW_GROWTH_STAGE_CALF = 0,
+    ANIMAL_COW_GROWTH_STAGE_YOUNG = 1,
+    ANIMAL_COW_GROWTH_STAGE_ADULT = 2,
+};
+
+/* Sheep growth stages. FoMT changes from lamb to adult after the native
+ * age/fed-day threshold; only stage 1 can be sheared, made pregnant, or enter
+ * the Sheep Festival. All four targets use the same two values.
+ *
+ * 羊的成长阶段。FoMT 在原生年龄／喂养天数门槛后由羔羊切换为成年羊；只有
+ * 阶段 1 可以剪毛、怀孕或参加评羊节。四个目标版本使用相同的两个值。 */
+enum AnimalSheepGrowthStage
+{
+    ANIMAL_SHEEP_GROWTH_STAGE_LAMB = 0,
+    ANIMAL_SHEEP_GROWTH_STAGE_ADULT = 1,
+};
+
+/* Horse creation presets are shared by all four targets. The native callable
+ * converts these stage values to age in days by multiplying by 120.
+ *
+ * 四个目标版本共用的建马年龄预设。原生 callable 会把阶段值乘以 120，换算
+ * 为年龄天数。
+ */
+enum AnimalHorseAgeStage
+{
+    ANIMAL_HORSE_AGE_STAGE_FOAL = 0,
+    ANIMAL_HORSE_AGE_STAGE_ADULT = 1,
+};
 
 /* Complete physical actor-animation ID domain. The contiguous animation
  * record tables end exactly where each ROM's frame-structure array begins:
@@ -69,7 +304,7 @@
  * 当前朝向（下 0、上 1、左 2、右 3），再查询物理表。因此，起点后的
  * base+1 至 base+3 继续使用物理编号名称；若把它们作为普通 SetEntityAnim
  * 输入，运行时会再次叠加朝向。 */
-typedef enum AnimationId
+enum AnimationId
 {
     ANIMATION_ID_0000 = 0,
     ANIMATION_ID_0001 = 1,
@@ -2623,1743 +2858,138 @@ typedef enum AnimationId
     ANIMATION_ID_2549 = 2549,
     ANIMATION_ID_2550 = 2550,
     ANIMATION_ID_2551 = 2551,
-} AnimationId;
+};
 
-/* Runtime entity facing values are shared by all four targets. The mapping is
- * confirmed by entrance, bed, and scripted-movement call sites: 0 faces down,
- * 1 up, 2 left, and 3 right.
+/* Article IDs 0x00-0x32 are shared by both game families. FoMT continues with
+ * its romance keepsakes and fifteen albums through 0x5F. MFoMT instead uses
+ * 0x33-0x69 for recipe sheets, GameCube-link collectibles, ten albums, beauty
+ * items, farm supplies, the five bachelor keepsakes, and Won's Mystery Ticket;
+ * 0x6A is the physical empty sentinel. ITEM_ARTICLE_NOT_PRESENT is the separate
+ * script-facing -1 result produced by wrappers such as GetVaseArticleId when
+ * that physical empty value is observed. The family-specific
+ * tail is confirmed by the official US item text selected by Won's complete
+ * held-article switch; the JP script has the identical case layout.
  *
- * 四个目标版本共用运行时实体朝向值。入口、床铺及脚本移动调用点共同确认：
- * 0 向下、1 向上、2 向左、3 向右。 */
-typedef enum FacingDirection
+ * 两个游戏族共用 0x00-0x32 的物品 ID。FoMT 随后排列恋爱纪念品和十五张唱片，
+ * 直到 0x5F；MFoMT 的 0x33-0x69 则改为菜谱纸、GameCube 联动物品、十张唱片、
+ * 美容用品、农场物资、五位男性候选人的纪念品及 Won 的 Mystery Ticket；
+ * 0x6A 是物理空值哨兵；ITEM_ARTICLE_NOT_PRESENT 是 GetVaseArticleId 等包装器
+ * 发现该物理空值后向脚本返回的另一种 -1 结果。女孩版的专属尾表已经由 Won
+ * 完整手持物品分支所选择的官方 US 物品文本确认，JP 脚本也使用完全相同的 case
+ * 布局。 */
+enum ItemArticleId
 {
-    FACING_DOWN = 0,
-    FACING_UP = 1,
-    FACING_LEFT = 2,
-    FACING_RIGHT = 3,
-} FacingDirection;
-
-/* Open signed map-space X coordinate shared by entity placement, map loading,
- * event-camera movement, relative entity offsets, and temporary event icons. X(value) is a typed
- * identity wrapper: it preserves the exact integer and emits no callable or runtime
- * operation. Negative coordinates therefore use ordinary C spelling such as
- * X(-122). The wrappers distinguish coordinate axes without pretending that
- * the open coordinate domain is a finite enum. The callable determines whether
- * the value is an absolute position or a displacement; X/Y only identify axes.
- *
- * 实体定位、地图加载、事件镜头移动、相对实体位移及临时事件图标共用的开放有符号地图空间 X 坐标。
- * X(value) 是带类型的恒等包装：它保留精确整数，不产生 callable
- * 或运行时操作。因此负坐标使用普通 C 写法，例如 X(-122)。该包装可以区分坐标
- * 轴，同时不会把开放坐标域伪装成有限枚举。值是绝对位置还是位移由 callable
- * 决定，X/Y 只标明坐标轴。 */
-typedef int MaryMapSpaceX;
-
-/* Open signed map-space Y coordinate paired with MaryMapSpaceX. Y(value) is
- * the corresponding typed identity wrapper and uses the same local-map pixel
- * space without implying a world-map coordinate.
- *
- * 与 MaryMapSpaceX 配套的开放有符号地图空间 Y 坐标。Y(value) 是相应的带类型
- * 恒等包装，使用同一张局部地图的像素空间，不表示世界大地图坐标。 */
-typedef int MaryMapSpaceY;
-mary_typed_identity(MaryMapSpaceX, X);
-mary_typed_identity(MaryMapSpaceY, Y);
-
-/* Frame duration passed to script timing operations; emitted as a plain integer.
- *
- * 传给脚本计时操作的帧数；输出时保持普通整数。
- */
-typedef int MaryFrameCount;
-
-/* Signed player-stamina adjustment; emitted as a plain integer.
- *
- * 玩家体力的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryStaminaDelta;
-
-/* Signed player-fatigue adjustment; emitted as a plain integer.
- *
- * 玩家疲劳的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryFatigueDelta;
-
-/* Signed NPC-friendship adjustment; emitted as a plain integer.
- *
- * NPC 友好度的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryNpcFriendshipDelta;
-
-/* Absolute NPC-friendship value; emitted as a plain integer.
- *
- * NPC 友好度的绝对值；输出时保持普通整数。
- */
-typedef int MaryNpcFriendshipValue;
-
-/* Signed romantic-love adjustment; emitted as a plain integer.
- *
- * 爱情度的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryCharacterLoveDelta;
-
-/* Absolute romantic-love value and the seven visible heart-colour lower
- * bounds. The game stores a continuous 0-65535 value, so arbitrary numeric
- * values remain valid; these named members are the exact boundaries used by
- * romance and rival-event dispatchers. A comparison against the next colour's
- * lower bound expresses the upper edge of the current colour, for example
- * `love < LOVE_HEART_PURPLE_MIN` means a black heart.
- *
- * 爱情度的绝对值，以及七种可见心色的下界。游戏实际保存的是
- * 0--65535 连续数值，因此仍允许任意数字；下列名称是恋爱与情敌事件
- * 分派器实际使用的精确边界。与下一心色下界比较即表示当前心色的
- * 上界，例如 `love < LOVE_HEART_PURPLE_MIN` 表示黑心。
- */
-typedef enum CharacterLoveValue
-{
-    LOVE_HEART_BLACK_MIN = 0,
-    LOVE_HEART_PURPLE_MIN = 10000,
-    LOVE_HEART_BLUE_MIN = 20000,
-    LOVE_HEART_GREEN_MIN = 30000,
-    LOVE_HEART_YELLOW_MIN = 40000,
-    LOVE_HEART_ORANGE_MIN = 50000,
-    LOVE_HEART_RED_MIN = 60000,
-} CharacterLoveValue;
-
-/* Harvest Sprite work-contract duration in days. Vanilla hiring dialogue offers
- * one day, three days, or one week. The engine stores a numeric day count, so
- * other integer durations remain valid and are emitted numerically.
- *
- * 小矮人工作委托的天数。原版雇佣对话提供一天、三天或一周；引擎实际保存数字
- * 天数，因此其他整数时长仍然有效，并保持数字形式输出。
- */
-typedef enum HarvestSpriteWorkDays
-{
-    HARVEST_SPRITE_WORK_DAYS_ONE_DAY = 1,
-    HARVEST_SPRITE_WORK_DAYS_THREE_DAYS = 3,
-    HARVEST_SPRITE_WORK_DAYS_ONE_WEEK = 7,
-} HarvestSpriteWorkDays;
-
-/* Currency amount added or subtracted by a callable; emitted as a plain integer.
- *
- * callable 增加或扣除的金钱数量；输出时保持普通整数。
- */
-typedef int MaryMoneyAmount;
-
-/* Target in-game clock hour; emitted as a plain integer.
- *
- * 游戏内目标时刻的小时；输出时保持普通整数。
- */
-typedef int MaryClockHour;
-
-/* Target in-game clock minute; emitted as a plain integer.
- *
- * 游戏内目标时刻的分钟；输出时保持普通整数。
- */
-typedef int MaryClockMinute;
-
-/* Signed farm-animal affection adjustment; emitted as a plain integer.
- *
- * 农场动物好感度的有符号变化量；输出时保持普通整数。
- */
-typedef int MaryAnimalAffectionDelta;
-
-/* Zero-based floor index inside the selected mine; emitted as a plain integer.
- *
- * 所选矿场中从零开始的楼层索引；输出时保持普通整数。
- */
-typedef int MaryMineFloorIndex;
-
-/* Requested inventory quantity before capacity handling; emitted as a plain integer.
- * The native routines consume this value as an unsigned 32-bit quantity. Use
- * nonnegative values only: a negative Mary-C integer is not rejected and is
- * instead reinterpreted as a very large request. Food and articles consume one
- * free item slot per copy; tools first extend matching stacks up to 99 and then
- * consume free tool slots.
- *
- * 容量处理前请求加入背包的数量；输出时保持普通整数。原生例程把该值作为
- * 32 位无符号数量使用，因此只应传入非负值：Mary-C 负整数不会被拒绝，而会
- * 被重新解释为极大的请求数量。食品与物品每份占一个空物品槽；工具会先把
- * 相同工具堆补到 99，再占用空工具槽。
- */
-typedef int MaryRequestedInventoryCount;
-
-/* Requested tool-stack quantity before the native ToolStack constructor
- * normalizes it. Zero is accepted and becomes one; values above 99 are
- * clamped to 99. This input domain is intentionally distinct from
- * ItemToolStackCount, whose -1 member is a getter-only "not present"
- * result.
- *
- * 原生 ToolStack 构造函数归一化之前请求设置的工具堆数量。输入 0 会变成 1，
- * 大于 99 的值会限制为 99。该输入域有意区别于 ItemToolStackCount；后者
- * 的 -1 成员只表示 getter 返回的“不存在”，并不是合法的请求数量语义。 */
-typedef int MaryItemToolRequestedStackCount;
-
-/* Target byte used by the name-entry workflow. Native construction preserves
- * its low eight bits for every naming kind and the completed input task carries
- * the same target back to the script workflow. The selected naming kind gives
- * this byte its actual slot domain through the dependent declarations below.
- *
- * 命名流程使用的目标字节。原生构造过程会为每一种命名类型保留其低八位，完成
- * 输入后的任务也会把同一目标值带回脚本流程。所选命名类型通过下方依赖声明赋予
- * 该字节实际的槽位域。
- */
-typedef int MaryNameEntryTargetIndex;
-
-/* Decimal substitution-field width in the safe native 0-10 caller domain.
- * Native code does not clamp arbitrary values before indexing its local work
- * buffer, so this remains a plain integer rather than pretending that the
- * engine validates a closed enum.
- *
- * 原生安全调用域 0-10 内的十进制替换字段宽度。原生代码不会在索引局部工作
- * 缓冲区前限制任意输入，因此这里仍保留普通整数，不能伪装成引擎会验证的封闭枚举。
- */
-typedef int MaryTextNumberFieldWidth;
-
-/* One GBA five-bit RGB channel intensity; emitted as a plain integer.
- *
- * GBA 五位 RGB 单通道强度；输出时保持普通整数。
- */
-typedef int MaryRgb5Channel;
-
-/* Days since the selected NPC was last spoken to; emitted as a plain integer.
- *
- * 距上次与指定 NPC 交谈经过的天数；输出时保持普通整数。
- */
-typedef int MaryDaysSinceNpcConversation;
-
-/* Complete usable chicken-incubator capacity domain, derived solely from the
- * coop's upgrade bit: one before expansion and two after expansion. This is a
- * capacity, not an occupied-incubator count.
- *
- * 仅由鸡舍扩建位决定的可用孵化箱数量：扩建前为 1，扩建后为 2。它表示容量，
- * 不是已占用孵化箱数量。下列两项是完整的原生返回域。
- */
-typedef enum ChickenCoopIncubatorCapacity
-{
-    CHICKEN_COOP_INCUBATOR_CAPACITY_BASIC_COOP = 1,
-    CHICKEN_COOP_INCUBATOR_CAPACITY_EXPANDED_COOP = 2,
-} ChickenCoopIncubatorCapacity;
-
-/* Complete usable barn pregnancy-stall capacity domain, derived solely from
- * the barn's upgrade bit: one before expansion and two after expansion. This
- * is a capacity, not an occupied-stall count.
- *
- * 仅由畜棚扩建位决定的可用怀孕栏数量：扩建前为 1，扩建后为 2。它表示容量，
- * 不是已占用怀孕栏数量。下列两项是完整的原生返回域。
- */
-typedef enum BarnPregnancyStallCapacity
-{
-    BARN_PREGNANCY_STALL_CAPACITY_BASIC_BARN = 1,
-    BARN_PREGNANCY_STALL_CAPACITY_EXPANDED_BARN = 2,
-} BarnPregnancyStallCapacity;
-
-/* Harvest Sprite experience in one work category. Vanilla dialogue divides the
- * continuous value into four bands at 50, 100, and 150; values other than the
- * three proven boundaries remain numeric.
- *
- * 小矮人在一种工作类别中的经验值。原版对话以 50、100、150 为边界，将连续数值
- * 分成四档；除这三个已确认边界外，其他数值仍保持数字形式。
- */
-typedef enum HarvestSpriteTaskExperience
-{
-    HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX = 50,
-    HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX = 100,
-    HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX = 150,
-} HarvestSpriteTaskExperience;
-
-/* Fish quantity accumulated by a record or globally; emitted as a plain integer.
- *
- * 单项记录或全局累计的鱼获数量；输出时保持普通整数。
- */
-typedef int MaryFishCount;
-
-/* Player's current money balance; emitted as a plain integer.
- *
- * 玩家当前持有金钱余额；输出时保持普通整数。
- */
-typedef int MaryMoneyBalance;
-
-/* Number of letters in a mailbox or saved collection; emitted as a plain integer.
- *
- * 邮箱或保存集合中的信件数量；输出时保持普通整数。
- */
-typedef int MaryLetterCount;
-
-/* Healthy-pregnancy duration for a farm animal; emitted as a plain integer.
- *
- * 农场动物健康怀孕经过的天数；输出时保持普通整数。
- */
-typedef int MaryAnimalHealthyPregnancyDays;
-
-/* Farm-animal age in days; emitted as a plain integer.
- *
- * 农场动物按天计算的年龄；输出时保持普通整数。
- */
-typedef int MaryAnimalAgeDays;
-
-/* Absolute farm-animal affection value; emitted as a plain integer.
- *
- * 农场动物好感度绝对值；输出时保持普通整数。
- */
-typedef int MaryAnimalAffectionValue;
-
-/* Number of farm animals matching a query; emitted as a plain integer.
- *
- * 符合查询条件的农场动物数量；输出时保持普通整数。
- */
-typedef int MaryAnimalCount;
-
-/* Caught-fish size in whole centimeters; emitted as a plain integer. Vanilla
- * scripts split it into meters and centimeters with division/modulo by 100.
- *
- * 以整厘米表示的捕获鱼尺寸；输出时保持普通整数。原版脚本以除以 100 和对 100
- * 取模的方式拆分为米与厘米。
- */
-typedef int MaryFishSize;
-
-/* Cumulative shipped quantity for one product; emitted as a plain integer.
- *
- * 一种产品的累计出货数量；输出时保持普通整数。
- */
-typedef int MaryProductShippedCount;
-
-/* Number of learned recipes; emitted as a plain integer.
- *
- * 已学会的菜谱数量；输出时保持普通整数。
- */
-typedef int MaryKnownRecipeCount;
-
-/* Tool experience value for one tool family; emitted as a plain integer.
- *
- * 一类农具的经验值；输出时保持普通整数。
- */
-typedef int MaryItemToolExperienceValue;
-
-/* Number of animals with festival-win records; emitted as a plain integer.
- *
- * 拥有祭典优胜记录的动物数量；输出时保持普通整数。
- */
-typedef int MaryFestivalWinningAnimalCount;
-
-/* Open integer movement-speed domain used by MoveEntityXTo and MoveEntityYTo.
- * The native wrappers convert the argument to signed Q16.16, so these names
- * express exact pixels per frame rather than invented slow/normal/fast modes.
- * Vanilla scripts use 1, 2, 3, and 5; 4 is included because the physical
- * domain is continuous. Other integer speeds remain valid as original values.
- *
- * MoveEntityXTo 与 MoveEntityYTo 使用的开放整数移动速度域。原生包装函数会把
- * 参数转换成有符号 Q16.16，因此这些名称表达精确的每帧像素数，而不是虚构的
- * 慢／普通／快三档。原版脚本使用 1、2、3、5；由于物理域连续，这里也列出 4。
- * 其他整数速度仍可直接使用原始数值。 */
-typedef enum EntityMoveSpeed
-{
-    ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME = 1,
-    ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME = 2,
-    ENTITY_MOVE_SPEED_3_PIXELS_PER_FRAME = 3,
-    ENTITY_MOVE_SPEED_4_PIXELS_PER_FRAME = 4,
-    ENTITY_MOVE_SPEED_5_PIXELS_PER_FRAME = 5,
-} EntityMoveSpeed;
-
-/* Open signed Q16.16 movement-speed domain used by the Raw movement
- * callables. The half-pixel value is used by all four vanilla script sets;
- * the whole-pixel values document the exact fixed-point equivalents and may
- * be used without changing emitted bytes. Other Q16.16 values remain valid.
- *
- * Raw 移动 callable 使用的开放有符号 Q16.16 速度域。四套原版脚本均使用每帧
- * 半像素；整像素常量记录其精确的定点等价值，使用后不会改变编译字节。其他
- * Q16.16 数值仍然有效。 */
-typedef enum EntityMoveSpeedQ16
-{
-    ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME = 0x00008000,
-    ENTITY_MOVE_SPEED_Q16_1_PIXEL_PER_FRAME = 0x00010000,
-    ENTITY_MOVE_SPEED_Q16_2_PIXELS_PER_FRAME = 0x00020000,
-    ENTITY_MOVE_SPEED_Q16_3_PIXELS_PER_FRAME = 0x00030000,
-    ENTITY_MOVE_SPEED_Q16_4_PIXELS_PER_FRAME = 0x00040000,
-    ENTITY_MOVE_SPEED_Q16_5_PIXELS_PER_FRAME = 0x00050000,
-} EntityMoveSpeedQ16;
-
-/* Camera-pan speed values observed across all four retail script sets. The
- * native field controller consumes this as an integer movement quantity, not
- * as an ordinal slow/normal/fast selector. Values 1, 2, and 5 are named here
- * because they are physically present; the compiler preserves unlisted
- * integers, but this does not establish safe native behavior for every value.
- * The controller divides integer distance by speed to obtain an update count,
- * then derives Q16.16 axis increments; rounding prevents an exact constant
- * pixels-per-update guarantee. Zero uses one. Names retain numeric magnitude
- * rather than implying visual speed presets or an exact displacement.
- *
- * 四套原版脚本中实际出现的镜头平移速度值。原生场景控制器把它作为整数移动量
- * 使用，而不是慢／普通／快三档的序号选择器。这里为物理出现的 1、2、5 建立
- * 名称；编译器保留未列出的整数，但这不代表所有值的原生行为均已确认安全。
- * 控制器以整数距离除以速度求出更新次数，再计算 Q16.16 轴向增量；取整使其
- * 无法保证每次更新精确移动固定像素数。0 按 1 处理。名称保留数值大小，不将其
- * 描述为视觉速度档位，也不承诺精确位移。 */
-typedef enum CameraMoveSpeed
-{
-    CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE = 1,
-    CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE = 2,
-    CAMERA_MOVE_SPEED_NOMINAL_5_PIXELS_PER_UPDATE = 5,
-} CameraMoveSpeed;
-
-/* Default entity OBJ priorities, not seating-state values. The actor renderer
- * reads byte +0x21, masks it with 3 and repeats the pair four times before
- * passing it to the shared OBJ renderer. Verified read paths: FoMT-US
- * 0x080327D4, FoMT-JP 0x08032568, MFoMT-US 0x08032B90, MFoMT-JP 0x08032A04.
- * Lower values have higher priority relative to backgrounds. The semantic
- * HIGHEST/HIGH/LOW/LOWEST names describe this four-value hardware ordering;
- * replaced numbered semantic spellings are not accepted.
- * Visual-controller modes 1/2 can replace this with mappings 0x19/0x1A. Tea-party use of 1/2 is
- * occlusion control, not evidence of a general seated/released state machine.
- *
- * 实体默认 OBJ 显示优先级，不是就座状态。绘制端读取角色 +0x21 字节，与 3
- * 相与后将该两位值重复四次，交给共享 OBJ 绘制函数。四版读取入口分别为
- * FoMT-US 0x080327D4、FoMT-JP 0x08032568、MFoMT-US 0x08032B90、
- * MFoMT-JP 0x08032A04。数值越小，相对背景的优先级越高；
- * HIGHEST/HIGH/LOW/LOWEST 表示这四级硬件顺序；已替换的编号语义名不再接受。
- * 视觉控制器模式 1/2 可以用 0x19/0x1A 映射覆盖此值。茶会使用 1/2 是遮挡控制，
- * 并非通用就座状态机。 */
-typedef enum EntitySpritePriority
-{
-    ENTITY_SPRITE_PRIORITY_HIGHEST = 0,
-    ENTITY_SPRITE_PRIORITY_HIGH = 1,
-    ENTITY_SPRITE_PRIORITY_LOW = 2,
-    ENTITY_SPRITE_PRIORITY_LOWEST = 3,
-} EntitySpritePriority;
-
-/* Auxiliary render-component profiles assigned to temporary event entities.
- * The native renderer maps values 0, 1, and 2 to visual-controller components
- * 0, 1, and 2; value 3 skips the auxiliary render call. Native constructors
- * establish profile 1 as the default. Across all four retail script sets,
- * profile 0 is used only for chickens and dogs, profile 2 only for cows,
- * sheep, and horses, and profile 3 only for human or Harvest Goddess actors.
- * These animal labels describe proven script usage, while the enum name keeps
- * the underlying rendering effect explicit.
- *
- * 临时事件实体使用的辅助渲染组件配置。原生渲染器把值 0、1、2 分别映射到
- * 视觉控制器组件 0、1、2，值 3 则跳过辅助渲染调用；原生构造器证明配置 1 是
- * 默认配置。四套原版脚本中，配置 0 只用于鸡和狗，配置 2 只用于牛、羊和马，
- * 配置 3 只用于人物或女神角色。这些动物名称描述的是已经证实的脚本用途，
- * 枚举类型名则明确保留该字段真实的渲染作用。 */
-typedef enum EntityAuxRenderProfile
-{
-    ENTITY_AUX_RENDER_SMALL_ANIMAL = 0,
-    ENTITY_AUX_RENDER_DEFAULT = 1,
-    ENTITY_AUX_RENDER_LIVESTOCK = 2,
-    ENTITY_AUX_RENDER_DISABLED = 3,
-} EntityAuxRenderProfile;
-
-/* Canonical boolean values used by predicate callables and two-state game
- * variables. They remain ordinary VM integers and therefore preserve the
- * original bytes exactly.
- *
- * 谓词 callable 与二态游戏变量使用的统一布尔值。它们仍是普通 VM 整数，
- * 因而会精确保留原始字节。 */
-typedef enum Bool
-{
-    FALSE = 0,
-    TRUE = 1,
-} Bool;
-
-/* Complete screen-transition selector domains shared by all four targets.
- * The native dispatcher maps styles 0-4 to GBA BLDCNT brightness decrease
- * (black), brightness increase (white), either brightness mode combined with
- * all four MOSAIC size fields, or mosaic alone. Speed selectors 0-2 use
- * 16-bit progress steps 0x1112, 0x0889, and 0x0444, completing in about 15,
- * 30, and 60 frames respectively. All four vanilla script sets collectively
- * use every style and speed.
- *
- * 四个目标版本共用的完整屏幕过渡选择域。原生分派器把样式 0-4 分别映射到
- * GBA BLDCNT 的亮度降低（黑场）、亮度提高（白场）、两种亮度模式与四项
- * MOSAIC 尺寸的组合，以及纯马赛克。速度 0-2 使用 16 位进度步长 0x1112、
- * 0x0889、0x0444，约在 15、30、60 帧完成。四套原版脚本合计使用了全部样式
- * 与速度。 */
-typedef enum ScreenFadeStyle
-{
-    SCREEN_FADE_STYLE_BLACK = 0,
-    SCREEN_FADE_STYLE_WHITE = 1,
-    SCREEN_FADE_STYLE_BLACK_MOSAIC = 2,
-    SCREEN_FADE_STYLE_WHITE_MOSAIC = 3,
-    SCREEN_FADE_STYLE_MOSAIC = 4,
-} ScreenFadeStyle;
-
-/* Screen-fade timing presets shared by all four targets. Native progress steps
- * 0x1112, 0x0889, and 0x0444 complete in approximately 15, 30, and 60 frames.
- *
- * 四个目标共用的屏幕渐变速度预设。原生进度步长 0x1112、0x0889、0x0444
- * 分别约在 15、30、60 帧完成。 */
-typedef enum ScreenFadeSpeed
-{
-    SCREEN_FADE_SPEED_FAST = 0,
-    SCREEN_FADE_SPEED_NORMAL = 1,
-    SCREEN_FADE_SPEED_SLOW = 2,
-} ScreenFadeSpeed;
-
-/* Complete zero-based text-substitution slot domain shared by all targets.
- * The character maps expose exactly four physical control codes, {Var1}
- * through {Var4}; callable indices 0 through 3 address those slots directly.
- *
- * 四个目标共用的完整文本替换槽域，从 0 开始编号。码表恰好提供四个物理控制码
- * {Var1} 至 {Var4}；callable 参数 0 至 3 会直接访问这些槽。 */
-typedef enum TextVariableSlot
-{
-    TEXT_VARIABLE_1 = 0,
-    TEXT_VARIABLE_2 = 1,
-    TEXT_VARIABLE_3 = 2,
-    TEXT_VARIABLE_4 = 3,
-} TextVariableSlot;
-
-/* Entity emote-bubble animation IDs shared by all four targets. Callable
- * 0x011 forwards this value unchanged to the entity's emote DefinedSprite;
- * FOMT-DOC identifies that resource, and equivalent US/JP scripts in both game
- * families establish the meanings used below. Although ID 8 is unused by all
- * four vanilla script sets, its physical animation is now independently bound
- * and decoded in every ROM: animation 8 uses frames 23, 20, 21, 22, 21, 20,
- * whose identical graphics show a blank lead-in followed by one, two and three
- * `Z` sleep marks. This confirms SLEEP without relying on the community label.
- * HEART corrects the source
- * catalog's `Hearth` typo, with the heart-event call sites as the primary
- * evidence for the corrected meaning.
- *
- * 四个目标版本共用的实体表情气泡动画 ID。callable 0x011 会把该值原样交给
- * 实体的 emote DefinedSprite；FOMT-DOC 确认资源身份，男女版 US/JP 的对应脚本
- * 则证实下列已命名成员的含义。ID 8 虽未被四套原版脚本使用，但现已在每套 ROM
- * 中独立绑定并解码其物理动画：动画 8 依次使用帧 23、20、21、22、21、20，
- * 四版一致的图形从空白引入帧逐步显示一、二、三个 `Z` 睡眠符号。因此 SLEEP
- * 不再依赖社区标签。HEART 修正来源目录中的 `Hearth` 拼写错误，
- * 其主要依据是实际爱心事件调用点。 */
-typedef enum EntityEmoteId
-{
-    ENTITY_EMOTE_ANGRY = 0,
-    ENTITY_EMOTE_HEART = 1,
-    ENTITY_EMOTE_EXCLAMATION = 2,
-    ENTITY_EMOTE_QUESTION = 3,
-    ENTITY_EMOTE_AFRAID = 4,
-    ENTITY_EMOTE_HAPPY = 5,
-    ENTITY_EMOTE_THINKING = 6,
-    ENTITY_EMOTE_SKULL = 7,
-    ENTITY_EMOTE_SLEEP = 8,
-    ENTITY_EMOTE_GOOD = 9,
-    ENTITY_EMOTE_BAD = 10,
-} EntityEmoteId;
-
-/* MusicPlayer start operations are shared by all four targets. Native
- * handlers in each ROM dispatch 0 to startSong, 1 to startSongWeak, and 2 to
- * startOrContinueSong before passing the sequence ID to the m4a player.
- * WEAK is not a volume setting: for the same sequence pointer it leaves an
- * active player unchanged, but starts it again when the stop bit is set.
- * OR_CONTINUE instead resumes the stopped same sequence. Both request a new
- * start when the sequence pointer differs; START always requests a start.
- * A start request still passes through m4a's player-ident and conditional
- * priority checks. START does not mean an unconditional priority override.
- * However, all five player-table entries in each vanilla ROM initialize the
- * priority-check enable field to zero, bypassing that priority restriction
- * by default. The conditional mechanism matters if runtime code enables it.
- *
- * 四个目标版本共用 MusicPlayer 启动操作。各 ROM 的原生处理函数均将 0 分派到
- * startSong、1 分派到 startSongWeak、2 分派到 startOrContinueSong，随后把
- * 序列 ID 交给 m4a 播放器。
- * WEAK 不是音量设置：序列指针相同且播放器未停止时保持现状，停止位已置位时
- * 则重新启动。OR_CONTINUE 对相同且已停止的序列执行继续播放。两者在序列指针
- * 不同时均请求启动新序列；START 则总是请求启动。
- * 启动请求仍需通过 m4a 的播放器标识检查和有条件的优先级检查。START 并不
- * 表示无条件覆盖优先级。不过四个原版 ROM 的五个播放器表项均将优先级检查
- * 开关初始化为零，默认绕过该优先级限制；运行时代码启用开关时才需考虑它。 */
-typedef enum AudioStartMode
-{
-    AUDIO_START = 0,
-    AUDIO_START_WEAK = 1,
-    AUDIO_START_OR_CONTINUE = 2,
-} AudioStartMode;
-
-/* Complete physical m4a sequence-ID domain. Each target independently has 211
- * consecutive SongEnt records: FoMT-US 0x0813ABF0-0x0813B288, FoMT-JP
- * 0x0813BD34-0x0813C3CC, MFoMT-US 0x08144FF4-0x0814568C, and MFoMT-JP
- * 0x08146A64-0x081470FC. Every table is followed by a null word, and every
- * entry's sequence pointer resolves inside its own ROM. Every slot is retained
- * even when no vanilla event script references it. Proven early BGM, ambience,
- * record, and minigame sequences use semantic names; all remaining numbered
- * names are deliberate evidence-neutral placeholders until a sequence's
- * official English identity is established. A numbered placeholder is not a
- * claim about whether that slot is music, ambience, or an effect.
- * RecordPlayer's native 15-entry table maps Album 1 through Album 15 directly
- * to sequence IDs 18 through 32. The official US item text calls the final
- * five only Album 11 through Album 15 and marks them unused; it provides no
- * song titles, so those five constants deliberately retain the album numbers.
- *
- * 完整的 m4a 物理序列 ID 域。四个目标各自独立具有 211 条连续 SongEnt：
- * FoMT-US 为 0x0813ABF0-0x0813B288，FoMT-JP 为
- * 0x0813BD34-0x0813C3CC，MFoMT-US 为 0x08144FF4-0x0814568C，
- * MFoMT-JP 为 0x08146A64-0x081470FC。每张表之后都是空字，且每条记录的
- * 序列指针都落在各自 ROM 内。即使四套原版事件脚本
- * 从未引用某个槽，也必须保留。已经证实的前段背景音乐、环境声、唱片和小游戏
- * 序列使用语义名称；其余编号名称是在序列的官方英文身份得到确认前采用的中性
- * 占位，不表示该槽究竟属于音乐、环境音还是音效。
- * RecordPlayer 的原生 15 项表将唱片 1 至 15 直接映射到序列 18 至 32。US 官方
- * 物品文本只把最后五项称为 Album 11 至 Album 15，并标明它们未使用，没有提供
- * 曲名，因此这五项常量有意保留唱片编号。
- */
-typedef enum AudioSequenceId
-{
-    AUDIO_UNUSED_SLOT_000 = 0,
-    AUDIO_BGM_SPRING = 1,
-    AUDIO_BGM_SUMMER = 2,
-    AUDIO_BGM_AUTUMN = 3,
-    AUDIO_BGM_WINTER = 4,
-    AUDIO_BGM_SADNESS = 5,
-    AUDIO_BGM_WEDDING = 6,
-    AUDIO_BGM_FESTIVAL = 7,
-    AUDIO_BGM_MUSIC_FESTIVAL = 8,
-    AUDIO_BGM_ANIMAL_FESTIVAL = 9,
-    AUDIO_AMBIENCE_RAIN = 10,
-    AUDIO_AMBIENCE_STORM = 11,
-    AUDIO_AMBIENCE_BEACH = 12,
-    AUDIO_BGM_MINERAL_TOWN = 13,
-    AUDIO_AMBIENCE_NIGHT = 14,
-    AUDIO_BGM_MUSIC_FESTIVAL_PERFORMANCE = 15,
-    AUDIO_BGM_RIVAL_EVENT = 16,
-    AUDIO_BGM_LOVE_EVENT = 17,
-    AUDIO_RECORD_SPRING_SONG = 18,
-    AUDIO_RECORD_TOWN_SPIRIT = 19,
-    AUDIO_RECORD_FLOWER_BUD_FALL = 20,
-    AUDIO_RECORD_64_MEMORIES = 21,
-    AUDIO_RECORD_MARINE_JAZZ = 22,
-    AUDIO_RECORD_BUTTERFLY = 23,
-    AUDIO_RECORD_SUMMER_MEMORIES = 24,
-    AUDIO_RECORD_AUTUMN_JOY = 25,
-    AUDIO_RECORD_QUIET_WINTER = 26,
-    AUDIO_RECORD_GRIFFIN_BLUE = 27,
-    AUDIO_RECORD_ALBUM_11 = 28,
-    AUDIO_RECORD_ALBUM_12 = 29,
-    AUDIO_RECORD_ALBUM_13 = 30,
-    AUDIO_RECORD_ALBUM_14 = 31,
-    AUDIO_RECORD_ALBUM_15 = 32,
-    AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME = 33,
-    AUDIO_BGM_HARVEST_SPRITE_MINIGAME = 34,
-    AUDIO_BGM_TITLE_SCREEN = 35,
-    AUDIO_BGM_CREDITS = 36,
-    AUDIO_BGM_CHILDHOOD = 37,
-    AUDIO_UNUSED_SLOT_038 = 38,
-    AUDIO_UNUSED_SLOT_039 = 39,
-    AUDIO_UNUSED_SLOT_040 = 40,
-    AUDIO_UNUSED_SLOT_041 = 41,
-    AUDIO_UNUSED_SLOT_042 = 42,
-    AUDIO_UNUSED_SLOT_043 = 43,
-    AUDIO_UNUSED_SLOT_044 = 44,
-    AUDIO_UNUSED_SLOT_045 = 45,
-    AUDIO_UNUSED_SLOT_046 = 46,
-    AUDIO_UNUSED_SLOT_047 = 47,
-    AUDIO_UNUSED_SLOT_048 = 48,
-    AUDIO_UNUSED_SLOT_049 = 49,
-    AUDIO_UNUSED_SLOT_050 = 50,
-    AUDIO_UNUSED_SLOT_051 = 51,
-    AUDIO_UNUSED_SLOT_052 = 52,
-    AUDIO_UNUSED_SLOT_053 = 53,
-    AUDIO_UNUSED_SLOT_054 = 54,
-    AUDIO_UNUSED_SLOT_055 = 55,
-    AUDIO_UNUSED_SLOT_056 = 56,
-    AUDIO_UNUSED_SLOT_057 = 57,
-    AUDIO_UNUSED_SLOT_058 = 58,
-    AUDIO_UNUSED_SLOT_059 = 59,
-    AUDIO_UNUSED_SLOT_060 = 60,
-    AUDIO_UNUSED_SLOT_061 = 61,
-    AUDIO_UNUSED_SLOT_062 = 62,
-    AUDIO_UNUSED_SLOT_063 = 63,
-    AUDIO_UNUSED_SLOT_064 = 64,
-    AUDIO_UNUSED_SLOT_065 = 65,
-    AUDIO_UNUSED_SLOT_066 = 66,
-    AUDIO_UNUSED_SLOT_067 = 67,
-    AUDIO_UNUSED_SLOT_068 = 68,
-    AUDIO_UNUSED_SLOT_069 = 69,
-    AUDIO_UNUSED_SLOT_070 = 70,
-    AUDIO_UNUSED_SLOT_071 = 71,
-    AUDIO_UNUSED_SLOT_072 = 72,
-    AUDIO_UNUSED_SLOT_073 = 73,
-    AUDIO_UNUSED_SLOT_074 = 74,
-    AUDIO_UNUSED_SLOT_075 = 75,
-    AUDIO_UNUSED_SLOT_076 = 76,
-    AUDIO_UNUSED_SLOT_077 = 77,
-    AUDIO_UNUSED_SLOT_078 = 78,
-    AUDIO_UNUSED_SLOT_079 = 79,
-    AUDIO_UNUSED_SLOT_080 = 80,
-    AUDIO_UNUSED_SLOT_081 = 81,
-    AUDIO_UNUSED_SLOT_082 = 82,
-    AUDIO_UNUSED_SLOT_083 = 83,
-    AUDIO_UNUSED_SLOT_084 = 84,
-    AUDIO_UNUSED_SLOT_085 = 85,
-    AUDIO_UNUSED_SLOT_086 = 86,
-    AUDIO_UNUSED_SLOT_087 = 87,
-    AUDIO_UNUSED_SLOT_088 = 88,
-    AUDIO_UNUSED_SLOT_089 = 89,
-    AUDIO_UNUSED_SLOT_090 = 90,
-    AUDIO_UNUSED_SLOT_091 = 91,
-    AUDIO_UNUSED_SLOT_092 = 92,
-    AUDIO_UNUSED_SLOT_093 = 93,
-    AUDIO_UNUSED_SLOT_094 = 94,
-    AUDIO_UNUSED_SLOT_095 = 95,
-    AUDIO_UNUSED_SLOT_096 = 96,
-    AUDIO_UNUSED_SLOT_097 = 97,
-    AUDIO_UNUSED_SLOT_098 = 98,
-    AUDIO_UNUSED_SLOT_099 = 99,
-    AUDIO_UNUSED_SLOT_100 = 100,
-    AUDIO_SFX_EAT = 101,
-    AUDIO_SFX_DRINK = 102,
-    AUDIO_SEQUENCE_103 = 103,
-    AUDIO_SEQUENCE_104 = 104,
-    AUDIO_SFX_ENTER_HOT_SPRING = 105,
-    AUDIO_SFX_PICK_UP_ITEM = 106,
-    AUDIO_SFX_RUCKSACK_ITEM_TRANSFER = 107,
-    AUDIO_SFX_THROW_ITEM = 108,
-    AUDIO_SFX_THROWN_ITEM_LANDS = 109,
-    AUDIO_SFX_SHIPMENT_DEPOSIT = 110,
-    AUDIO_SFX_SICKLE_CUT = 111,
-    AUDIO_SFX_SICKLE_VARIANT_1 = 112,
-    AUDIO_SFX_SICKLE_VARIANT_2 = 113,
-    AUDIO_SFX_SICKLE_VARIANT_3 = 114,
-    AUDIO_SFX_SICKLE_VARIANT_4 = 115,
-    AUDIO_SFX_SICKLE_VARIANT_5 = 116,
-    AUDIO_SFX_SICKLE_VARIANT_6 = 117,
-    AUDIO_SFX_HOE_TILL = 118,
-    AUDIO_SEQUENCE_119 = 119,
-    AUDIO_SEQUENCE_120 = 120,
-    AUDIO_SFX_LIGHT_FIREPLACE = 121,
-    AUDIO_SEQUENCE_122 = 122,
-    AUDIO_SEQUENCE_123 = 123,
-    AUDIO_SFX_ADD_ITEM_TO_FIRE = 124,
-    AUDIO_SFX_HAMMER_SMALL_STONE = 125,
-    AUDIO_SFX_HAMMER_LARGE_STONE = 126,
-    AUDIO_SFX_HAMMER_HUGE_STONE = 127,
-    AUDIO_SFX_HAMMER_VARIANT_1 = 128,
-    AUDIO_SFX_HAMMER_VARIANT_2 = 129,
-    AUDIO_SFX_HAMMER_VARIANT_3 = 130,
-    AUDIO_SFX_HAMMER_MAX_CHARGED_SWING = 131,
-    AUDIO_SFX_AXE_BRANCH_CHOP = 132,
-    AUDIO_SFX_AXE_STUMP_CHOP = 133,
-    AUDIO_SFX_AXE_VARIANT_1 = 134,
-    AUDIO_SFX_AXE_VARIANT_2 = 135,
-    AUDIO_SFX_AXE_VARIANT_3 = 136,
-    AUDIO_SFX_AXE_VARIANT_4 = 137,
-    AUDIO_SFX_AXE_MAX_CHARGED_SWING = 138,
-    AUDIO_SFX_WATERING_CAN_POUR = 139,
-    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_1 = 140,
-    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_2 = 141,
-    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_3 = 142,
-    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_4 = 143,
-    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_5 = 144,
-    AUDIO_SFX_WATERING_CAN_MAX_CHARGED_POUR = 145,
-    AUDIO_SFX_WATER_SPLASH = 146,
-    AUDIO_SFX_BRUSH_LIVESTOCK = 147,
-    AUDIO_SFX_SOW_SEEDS = 148,
-    AUDIO_SFX_DOCTOR_EXAMINATION = 149,
-    AUDIO_SEQUENCE_150 = 150,
-    AUDIO_SEQUENCE_151 = 151,
-    AUDIO_SEQUENCE_152 = 152,
-    AUDIO_SEQUENCE_153 = 153,
-    AUDIO_SEQUENCE_154 = 154,
-    AUDIO_SEQUENCE_155 = 155,
-    AUDIO_SFX_OPEN_DOOR = 156,
-    AUDIO_SFX_HEAL_OR_PURIFY = 157,
-    AUDIO_SEQUENCE_158 = 158,
-    AUDIO_SFX_MILK_COW = 159,
-    AUDIO_SFX_SHEAR_SHEEP = 160,
-    AUDIO_SFX_COW_MOO = 161,
-    AUDIO_SEQUENCE_162 = 162,
-    AUDIO_SFX_SHEEP_BLEAT = 163,
-    AUDIO_SEQUENCE_164 = 164,
-    AUDIO_SEQUENCE_165 = 165,
-    AUDIO_SEQUENCE_166 = 166,
-    AUDIO_SFX_FOAL_NEIGH = 167,
-    AUDIO_SFX_HORSE_NEIGH = 168,
-    AUDIO_SFX_DOG_BARK = 169,
-    AUDIO_SFX_MENU_CANCEL_DUPLICATE = 170,
-    AUDIO_SEQUENCE_171 = 171,
-    AUDIO_SFX_BABY_CRY = 172,
-    AUDIO_SFX_HARVEST_SPRITE_FUSION_FINISH = 173,
-    AUDIO_SFX_HARVEST_SPRITE_FUSION_PULSE = 174,
-    AUDIO_SFX_TIME_PASSES = 175,
-    AUDIO_SFX_SUCCESS = 176,
-    AUDIO_SFX_FIREWORK_LAUNCH = 177,
-    AUDIO_SFX_FIREWORK_EXPLOSION = 178,
-    AUDIO_SFX_CEREMONIAL_CHIME = 179,
-    AUDIO_SEQUENCE_180 = 180,
-    AUDIO_SFX_VICTORY = 181,
-    AUDIO_SFX_ITEM_OBTAINED = 182,
-    AUDIO_SEQUENCE_183 = 183,
-    AUDIO_SFX_ATTENTION_CHIME = 184,
-    AUDIO_SEQUENCE_185 = 185,
-    AUDIO_SEQUENCE_186 = 186,
-    AUDIO_SFX_MINIGAME_TIME_UP = 187,
-    AUDIO_SFX_STAR_SPARKLE = 188,
-    AUDIO_SEQUENCE_189 = 189,
-    AUDIO_SFX_HARVEST_GODDESS_APPEARS = 190,
-    AUDIO_SEQUENCE_191 = 191,
-    AUDIO_SFX_QUESTION_EMOTE = 192,
-    AUDIO_SFX_APPLAUSE = 193,
-    AUDIO_UNUSED_SLOT_194 = 194,
-    AUDIO_UNUSED_SLOT_195 = 195,
-    AUDIO_UNUSED_SLOT_196 = 196,
-    AUDIO_SFX_MENU_CONFIRM = 197,
-    AUDIO_SFX_MENU_CANCEL = 198,
-    AUDIO_SFX_INCORRECT_ANSWER = 199,
-    AUDIO_SFX_KAPPA_SURPRISE = 200,
-    AUDIO_SEQUENCE_201 = 201,
-    AUDIO_SEQUENCE_202 = 202,
-    AUDIO_SFX_MENU_CURSOR = 203,
-    AUDIO_SFX_CHICKEN_CLUCK = 204,
-    AUDIO_SFX_CLOSE_DOOR = 205,
-    AUDIO_SEQUENCE_206 = 206,
-    AUDIO_SEQUENCE_207 = 207,
-    AUDIO_SEQUENCE_208 = 208,
-    AUDIO_SEQUENCE_209 = 209,
-    AUDIO_SEQUENCE_210 = 210,
-} AudioSequenceId;
-
-/* Dialogue portrait IDs are ordered identically by physical portrait slot in
- * all four targets. Each ROM's portrait table independently declares 0xB8
- * entries; its program references resolve to A4NJ:0x2B3AE0,
- * A4NE:0x52D984, BFGE:0x4C4A44, and BFGJ:0x4C64B4. Character ownership is
- * confirmed primarily from SetTalkNameplateCharacter / SetTalkPortrait call-site
- * pairs and the corresponding family source tables. Decoded portrait images are
- * only supporting clues because the current extraction path is known to produce
- * incorrect output for some entries; they are never accepted as independent
- * proof. Expression and costume suffixes are retained only where script context
- * or another independent mapping supports the visual interpretation. The
- * Lou/Ruby character occupies slots
- * 94-97 and Van occupies
- * 141-144 in all four targets. The four GBA ROMs spell this same character's
- * name differently by language/release. Both Japanese GBA ROMs use the actual
- * Japanese spelling `ルウ`. FoMT-US uses `Lou` consistently in its character
- * name table and dialogue (including "My name's Lou."), while MFoMT-US uses
- * `Ruby` consistently (including "The name's Ruby."). The numeric character ID
- * remains 34 and the portrait range remains 94-97 in both games, so these are
- * two English localizations of one character, not two indexed characters.
- *
- * In North American release order, FoMT-US was the character's first English
- * localization and used `Lou`. AWL-US subsequently changed the English name to
- * `Ruby`; MFoMT-US, Another Wonderful Life, A Wonderful Life Special Edition,
- * Harvest Moon DS, and Harvest Moon DS Cute then followed that `Ruby` naming.
- * The DS games apply it to their later-era counterpart/descendant. Thus the old
- * English localization sequence is: first `Lou` in FoMT-US, then `Ruby` from
- * AWL-US onward through MFoMT and the DS-era works.
- *
- * The official English Story of Seasons remakes of Friends of Mineral Town
- * (2020) and A Wonderful Life (2023) both return to and standardize `Lou`.
- * XSEED's localization blog
- * documents that the remake staff deliberately reconsidered legacy character
- * names; the modern choice must therefore not be described as simply forgetting
- * `Ruby`. `Lou` is an attested English localization name, not a spelling inferred
- * here from `ルウ`. Mary-C deliberately uses the neutral combined symbol
- * `LOU_OR_RUBY` so generated source preserves both attested English names without
- * declaring either localization universally canonical.
- * Sources checked 2026-09-02:
- * https://www.gamingalexandria.com/gc/Harvest%20Moon%20A%20Wonderful%20Life/Harvest%20Moon%20A%20Wonderful%20Life%20-%20Clearscan.pdf
- * https://www.storyofseasons.com/fomt/welcometotown/Lou.php
- * https://www.storyofseasons.com/awl/townsfolk/
- * https://www.xseedgames.com/2023/05/04/story-of-seasons-a-wonderful-life-localization-blog-1/
- * https://fogu.com/hm6/chan7/vanabuse.php
- *
- * 四个目标版本的对话头像 ID 均按相同的物理头像槽顺序排列，各 ROM 的立绘表
- * 均独立声明 0xB8 项；程序引用解析到 A4NJ:0x2B3AE0、A4NE:0x52D984、
- * BFGE:0x4C4A44、BFGJ:0x4C64B4。人物归属由 SetTalkNameplateCharacter/SetTalkPortrait
- * 调用配对及相应版本族源码表作为主要依据。当前图片提取流程已知会对部分项目
- * 产生错误输出，因此解包立绘只能作为辅助线索，绝不能独立证明编号语义。表情
- * 与服装后缀仅在脚本上下文或另一份独立映射能够支持视觉解释时保留。四版本的
- * 94-97 槽均属于 Lou／Ruby，
- * 141-144 槽均属于 Van。两个日版 GBA ROM 的实际日文名均为 `ルウ`。FoMT-US 的
- * 人物姓名表和对话始终使用 `Lou`（包括 “My name's Lou.”），MFoMT-US 的姓名表
- * 和对话则始终使用 `Ruby`（包括 “The name's Ruby.”）。两版人物数字 ID 都是 34，
- * 头像范围也都是 94-97，因此这是同一人物的两套英文本地化，不是两个索引人物。
- *
- * 按北美发售顺序，FoMT-US 是该人物第一次进入英文本地化，最初采用 `Lou`。
- * 随后的 AWL-US 将英文名改为 `Ruby`；MFoMT-US、《Another Wonderful Life》、
- * 《A Wonderful Life Special Edition》《Harvest Moon DS》和《Harvest Moon
- * DS Cute》又继续沿用 `Ruby`。DS 两作是在其后世对应人物／后代上使用该名。
- * 因此旧英文版的沿革是：FoMT-US 首次采用 `Lou`，从 AWL-US 开始改用 `Ruby`，
- * 女孩版及 DS 时代作品继续沿用 `Ruby`。
- *
- * 官方英文《Story of Seasons: Friends of Mineral Town》（2020）与《Story of
- * Seasons: A Wonderful Life》（2023）两部重制版均重新采用并统一为 `Lou`。
- * XSEED 的本地化
- * 文章说明团队会有意识地重新讨论旧人物名，故不能把现代选择简单描述成“忘记了
- * Ruby”。`Lou` 是游戏实际采用过的英文名，并非本项目从 `ルウ` 自行音译。Mary-C
- * 特意采用中立组合符号 `LOU_OR_RUBY`，同时保留两套已有英文名，不宣布其中任一套
- * 在所有历史版本中绝对规范。来源链接见上。 */
-typedef enum TalkPortraitId
-{
-    TALK_PORTRAIT_RICK_NORMAL = 0,
-    TALK_PORTRAIT_RICK_HAPPY = 1,
-    TALK_PORTRAIT_RICK_ANGRY = 2,
-    TALK_PORTRAIT_RICK_AFRAID = 3,
-    TALK_PORTRAIT_RICK_SURPRISED = 4,
-    TALK_PORTRAIT_RICK_BLUSHING = 5,
-    TALK_PORTRAIT_RICK_WEDDING = 6,
-
-    TALK_PORTRAIT_POPURI_NORMAL = 7,
-    TALK_PORTRAIT_POPURI_HAPPY = 8,
-    TALK_PORTRAIT_POPURI_ANGRY = 9,
-    TALK_PORTRAIT_POPURI_AFRAID = 10,
-    TALK_PORTRAIT_POPURI_SURPRISED = 11,
-    TALK_PORTRAIT_POPURI_BLUSHING = 12,
-    TALK_PORTRAIT_POPURI_WEDDING = 13,
-
-    TALK_PORTRAIT_LILLIA_NORMAL = 14,
-    TALK_PORTRAIT_LILLIA_HAPPY = 15,
-    TALK_PORTRAIT_LILLIA_ANGRY = 16,
-    TALK_PORTRAIT_LILLIA_AFRAID = 17,
-
-    TALK_PORTRAIT_BABY_NORMAL = 18,
-    TALK_PORTRAIT_BABY_HAPPY = 19,
-    TALK_PORTRAIT_BABY_ANGRY = 20,
-    TALK_PORTRAIT_BABY_CRYING = 21,
-    TALK_PORTRAIT_BABY_INDIGNATED = 22,
-
-    TALK_PORTRAIT_CLIFF_NORMAL = 23,
-    TALK_PORTRAIT_CLIFF_HAPPY = 24,
-    TALK_PORTRAIT_CLIFF_ANGRY = 25,
-    TALK_PORTRAIT_CLIFF_AFRAID = 26,
-    TALK_PORTRAIT_CLIFF_SURPRISED = 27,
-    TALK_PORTRAIT_CLIFF_BLUSHING = 28,
-    TALK_PORTRAIT_CLIFF_WEDDING = 29,
-    TALK_PORTRAIT_CLIFF_COLLAPSED = 30,
-
-    TALK_PORTRAIT_ZACK_NORMAL = 31,
-    TALK_PORTRAIT_ZACK_HAPPY = 32,
-    TALK_PORTRAIT_ZACK_ANGRY = 33,
-    TALK_PORTRAIT_ZACK_AFRAID = 34,
-
-    TALK_PORTRAIT_DOCTOR_NORMAL = 35,
-    TALK_PORTRAIT_DOCTOR_HAPPY = 36,
-    TALK_PORTRAIT_DOCTOR_ANGRY = 37,
-    TALK_PORTRAIT_DOCTOR_AFRAID = 38,
-    TALK_PORTRAIT_DOCTOR_SURPRISED = 39,
-    TALK_PORTRAIT_DOCTOR_BLUSHING = 40,
-    TALK_PORTRAIT_DOCTOR_WEDDING = 41,
-
-    TALK_PORTRAIT_STAID_NORMAL = 42,
-    TALK_PORTRAIT_STAID_SCARED = 43,
-
-    TALK_PORTRAIT_NAPPY_NORMAL = 44,
-    TALK_PORTRAIT_NAPPY_SCARED = 45,
-
-    TALK_PORTRAIT_BOLD_NORMAL = 46,
-    TALK_PORTRAIT_BOLD_SCARED = 47,
-
-    TALK_PORTRAIT_CHEF_NORMAL = 48,
-    TALK_PORTRAIT_CHEF_SCARED = 49,
-
-    TALK_PORTRAIT_AQUA_NORMAL = 50,
-    TALK_PORTRAIT_AQUA_SCARED = 51,
-
-    TALK_PORTRAIT_HOGGY_NORMAL = 52,
-    TALK_PORTRAIT_HOGGY_SCARED = 53,
-
-    TALK_PORTRAIT_TIMID_NORMAL = 54,
-    TALK_PORTRAIT_TIMID_SCARED = 55,
-
-    TALK_PORTRAIT_HARVEST_GODDESS_NORMAL = 56,
-    TALK_PORTRAIT_HARVEST_GODDESS_HAPPY = 57,
-    TALK_PORTRAIT_HARVEST_GODDESS_ANGRY = 58,
-
-    TALK_PORTRAIT_GOURMET_NORMAL = 59,
-    TALK_PORTRAIT_GOURMET_HAPPY = 60,
-    TALK_PORTRAIT_GOURMET_ANGRY = 61,
-    TALK_PORTRAIT_GOURMET_AFRAID = 62,
-
-    TALK_PORTRAIT_ELLEN_NORMAL = 63,
-    TALK_PORTRAIT_ELLEN_HAPPY = 64,
-    TALK_PORTRAIT_ELLEN_ANGRY = 65,
-    TALK_PORTRAIT_ELLEN_AFRAID = 66,
-
-    TALK_PORTRAIT_JEFF_NORMAL = 67,
-    TALK_PORTRAIT_JEFF_HAPPY = 68,
-    TALK_PORTRAIT_JEFF_ANGRY = 69,
-    TALK_PORTRAIT_JEFF_AFRAID = 70,
-    TALK_PORTRAIT_JEFF_HURT = 71,
-
-    TALK_PORTRAIT_KAREN_NORMAL = 72,
-    TALK_PORTRAIT_KAREN_HAPPY = 73,
-    TALK_PORTRAIT_KAREN_ANGRY = 74,
-    TALK_PORTRAIT_KAREN_AFRAID = 75,
-    TALK_PORTRAIT_KAREN_SURPRISED = 76,
-    TALK_PORTRAIT_KAREN_BLUSHING = 77,
-    TALK_PORTRAIT_KAREN_WEDDING = 78,
-
-    TALK_PORTRAIT_SASHA_NORMAL = 79,
-    TALK_PORTRAIT_SASHA_HAPPY = 80,
-    TALK_PORTRAIT_SASHA_ANGRY = 81,
-    TALK_PORTRAIT_SASHA_AFRAID = 82,
-
-    TALK_PORTRAIT_DOUG_NORMAL = 83,
-    TALK_PORTRAIT_DOUG_HAPPY = 84,
-    TALK_PORTRAIT_DOUG_ANGRY = 85,
-    TALK_PORTRAIT_DOUG_AFRAID = 86,
-
-    TALK_PORTRAIT_ANN_NORMAL = 87,
-    TALK_PORTRAIT_ANN_HAPPY = 88,
-    TALK_PORTRAIT_ANN_ANGRY = 89,
-    TALK_PORTRAIT_ANN_AFRAID = 90,
-    TALK_PORTRAIT_ANN_SURPRISED = 91,
-    TALK_PORTRAIT_ANN_BLUSHING = 92,
-    TALK_PORTRAIT_ANN_WEDDING = 93,
-
-    TALK_PORTRAIT_LOU_OR_RUBY_NORMAL = 94,
-    TALK_PORTRAIT_LOU_OR_RUBY_HAPPY = 95,
-    TALK_PORTRAIT_LOU_OR_RUBY_ANGRY = 96,
-    TALK_PORTRAIT_LOU_OR_RUBY_AFRAID = 97,
-
-    TALK_PORTRAIT_KAPPA_NORMAL = 98,
-
-    TALK_PORTRAIT_BASIL_NORMAL = 99,
-    TALK_PORTRAIT_BASIL_HAPPY = 100,
-    TALK_PORTRAIT_BASIL_ANGRY = 101,
-    TALK_PORTRAIT_BASIL_AFRAID = 102,
-
-    TALK_PORTRAIT_MARY_NORMAL = 103,
-    TALK_PORTRAIT_MARY_HAPPY = 104,
-    TALK_PORTRAIT_MARY_ANGRY = 105,
-    TALK_PORTRAIT_MARY_AFRAID = 106,
-    TALK_PORTRAIT_MARY_SURPRISED = 107,
-    TALK_PORTRAIT_MARY_BLUSHING = 108,
-    TALK_PORTRAIT_MARY_WEDDING = 109,
-
-    TALK_PORTRAIT_ANNA_NORMAL = 110,
-    TALK_PORTRAIT_ANNA_HAPPY = 111,
-    TALK_PORTRAIT_ANNA_ANGRY = 112,
-    TALK_PORTRAIT_ANNA_AFRAID = 113,
-
-    TALK_PORTRAIT_WON_NORMAL = 114,
-    TALK_PORTRAIT_WON_HAPPY = 115,
-    TALK_PORTRAIT_WON_ANGRY = 116,
-
-    TALK_PORTRAIT_THOMAS_NORMAL = 117,
-    TALK_PORTRAIT_THOMAS_HAPPY = 118,
-    TALK_PORTRAIT_THOMAS_ANGRY = 119,
-    TALK_PORTRAIT_THOMAS_AFRAID = 120,
-
-    TALK_PORTRAIT_ELLI_NORMAL = 121,
-    TALK_PORTRAIT_ELLI_HAPPY = 122,
-    TALK_PORTRAIT_ELLI_ANGRY = 123,
-    TALK_PORTRAIT_ELLI_AFRAID = 124,
-    TALK_PORTRAIT_ELLI_SURPRISED = 125,
-    TALK_PORTRAIT_ELLI_BLUSHING = 126,
-    TALK_PORTRAIT_ELLI_WEDDING = 127,
-
-    TALK_PORTRAIT_STU_NORMAL = 128,
-    TALK_PORTRAIT_STU_HAPPY = 129,
-    TALK_PORTRAIT_STU_ANGRY = 130,
-    TALK_PORTRAIT_STU_AFRAID = 131,
-    TALK_PORTRAIT_STU_CRYING = 132,
-
-    TALK_PORTRAIT_DUKE_NORMAL = 133,
-    TALK_PORTRAIT_DUKE_HAPPY = 134,
-    TALK_PORTRAIT_DUKE_ANGRY = 135,
-    TALK_PORTRAIT_DUKE_AFRAID = 136,
-
-    TALK_PORTRAIT_MANNA_NORMAL = 137,
-    TALK_PORTRAIT_MANNA_HAPPY = 138,
-    TALK_PORTRAIT_MANNA_ANGRY = 139,
-    TALK_PORTRAIT_MANNA_AFRAID = 140,
-
-    TALK_PORTRAIT_VAN_NORMAL = 141,
-    TALK_PORTRAIT_VAN_HAPPY = 142,
-    TALK_PORTRAIT_VAN_ANGRY = 143,
-    TALK_PORTRAIT_VAN_AFRAID = 144,
-
-    TALK_PORTRAIT_HARRIS_NORMAL = 145,
-    TALK_PORTRAIT_HARRIS_HAPPY = 146,
-    TALK_PORTRAIT_HARRIS_ANGRY = 147,
-    TALK_PORTRAIT_HARRIS_AFRAID = 148,
-
-    TALK_PORTRAIT_CARTER_NORMAL = 149,
-    TALK_PORTRAIT_CARTER_HAPPY = 150,
-    TALK_PORTRAIT_CARTER_ANGRY = 151,
-    TALK_PORTRAIT_CARTER_AFRAID = 152,
-
-    TALK_PORTRAIT_KAI_NORMAL = 153,
-    TALK_PORTRAIT_KAI_HAPPY = 154,
-    TALK_PORTRAIT_KAI_ANGRY = 155,
-    TALK_PORTRAIT_KAI_AFRAID = 156,
-    TALK_PORTRAIT_KAI_SURPRISED = 157,
-    TALK_PORTRAIT_KAI_BLUSHING = 158,
-    TALK_PORTRAIT_KAI_WEDDING = 159,
-
-    TALK_PORTRAIT_GRAY_NORMAL = 160,
-    TALK_PORTRAIT_GRAY_HAPPY = 161,
-    TALK_PORTRAIT_GRAY_ANGRY = 162,
-    TALK_PORTRAIT_GRAY_AFRAID = 163,
-    TALK_PORTRAIT_GRAY_SURPRISED = 164,
-    TALK_PORTRAIT_GRAY_SHY = 165,
-    TALK_PORTRAIT_GRAY_BLUSHING = 166,
-    TALK_PORTRAIT_GRAY_WEDDING = 167,
-
-    TALK_PORTRAIT_SAIBARA_NORMAL = 168,
-    TALK_PORTRAIT_SAIBARA_HAPPY = 169,
-    TALK_PORTRAIT_SAIBARA_ANGRY = 170,
-    TALK_PORTRAIT_SAIBARA_AFRAID = 171,
-
-    TALK_PORTRAIT_GOTZ_NORMAL = 172,
-    TALK_PORTRAIT_GOTZ_HAPPY = 173,
-    TALK_PORTRAIT_GOTZ_ANGRY = 174,
-    TALK_PORTRAIT_GOTZ_AFRAID = 175,
-
-    TALK_PORTRAIT_MAY_NORMAL = 176,
-    TALK_PORTRAIT_MAY_HAPPY = 177,
-    TALK_PORTRAIT_MAY_ANGRY = 178,
-    TALK_PORTRAIT_MAY_AFRAID = 179,
-
-    TALK_PORTRAIT_BARLEY_NORMAL = 180,
-    TALK_PORTRAIT_BARLEY_HAPPY = 181,
-    TALK_PORTRAIT_BARLEY_ANGRY = 182,
-    TALK_PORTRAIT_BARLEY_AFRAID = 183,
-} TalkPortraitId;
-
-typedef enum EntityId
-{
-    ENTITY_PLAYER = 0,
-    ENTITY_LILLIA = 1,
-    ENTITY_RICK = 2,
-    ENTITY_POPURI = 3,
-    ENTITY_BARLEY = 4,
-    ENTITY_MAY = 5,
-    ENTITY_SAIBARA = 6,
-    ENTITY_GRAY = 7,
-    ENTITY_DUKE = 8,
-    ENTITY_MANNA = 9,
-    ENTITY_BASIL = 10,
-    ENTITY_ANNA = 11,
-    ENTITY_MARY = 12,
-    ENTITY_THOMAS = 13,
-    ENTITY_HARRIS = 14,
-    ENTITY_ELLEN = 15,
-    ENTITY_STU = 16,
-    ENTITY_JEFF = 17,
-    ENTITY_SASHA = 18,
-    ENTITY_KAREN = 19,
-    ENTITY_DOCTOR = 20,
-    ENTITY_ELLI = 21,
-    ENTITY_CARTER = 22,
-    ENTITY_CLIFF = 23,
-    ENTITY_DOUG = 24,
-    ENTITY_ANN = 25,
-    ENTITY_KAI = 26,
-    ENTITY_GOTZ = 27,
-    ENTITY_ZACK = 28,
-    ENTITY_WON = 29,
-    ENTITY_GOURMET = 30,
-    ENTITY_HARVEST_GODDESS = 31,
-    ENTITY_KAPPA = 32,
-    ENTITY_VAN = 33,
-    ENTITY_LOU_OR_RUBY = 34,
-    ENTITY_CHILD = 35,
-    ENTITY_STAID = 36,
-    ENTITY_NAPPY = 37,
-    ENTITY_BOLD = 38,
-    ENTITY_CHEF = 39,
-    ENTITY_AQUA = 40,
-    ENTITY_HOGGY = 41,
-    ENTITY_TIMID = 42,
-    ENTITY_FARM_DOG = 43,
-    ENTITY_FARM_HORSE = 44,
-    ENTITY_WILD_DOG = 45,
-    ENTITY_ANIMAL_CHICKEN_SLOT_1 = 46,
-    ENTITY_ANIMAL_CHICKEN_SLOT_2 = 47,
-    ENTITY_ANIMAL_CHICKEN_SLOT_3 = 48,
-    ENTITY_ANIMAL_CHICKEN_SLOT_4 = 49,
-    ENTITY_ANIMAL_CHICKEN_SLOT_5 = 50,
-    ENTITY_ANIMAL_CHICKEN_SLOT_6 = 51,
-    ENTITY_ANIMAL_CHICKEN_SLOT_7 = 52,
-    ENTITY_ANIMAL_CHICKEN_SLOT_8 = 53,
-    ENTITY_BARN_ANIMAL_SLOT_1 = 54,
-    ENTITY_BARN_ANIMAL_SLOT_2 = 55,
-    ENTITY_BARN_ANIMAL_SLOT_3 = 56,
-    ENTITY_BARN_ANIMAL_SLOT_4 = 57,
-    ENTITY_BARN_ANIMAL_SLOT_5 = 58,
-    ENTITY_BARN_ANIMAL_SLOT_6 = 59,
-    ENTITY_BARN_ANIMAL_SLOT_7 = 60,
-    ENTITY_BARN_ANIMAL_SLOT_8 = 61,
-    ENTITY_BARN_ANIMAL_SLOT_9 = 62,
-    ENTITY_BARN_ANIMAL_SLOT_10 = 63,
-    ENTITY_BARN_ANIMAL_SLOT_11 = 64,
-    ENTITY_BARN_ANIMAL_SLOT_12 = 65,
-    ENTITY_BARN_ANIMAL_SLOT_13 = 66,
-    ENTITY_BARN_ANIMAL_SLOT_14 = 67,
-    ENTITY_BARN_ANIMAL_SLOT_15 = 68,
-    ENTITY_BARN_ANIMAL_SLOT_16 = 69,
-    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0 = 70,
-    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1 = 71,
-    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2 = 72,
-    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3 = 73,
-    ENTITY_BASKET = 74,
-    ENTITY_BALL = 75,
-    ENTITY_TUTORIAL_PLAYER = 94,
-    ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_1 = 95,
-    ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_2 = 96,
-    ENTITY_TUTORIAL_YOUNG_ANIMAL = 97,
-} EntityId;
-
- /* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
- * uses all four for the farmhouse mirror transformation, the opening-event
- * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
- * Harvest Goddess appearance effects. Their stable meaning is therefore the
- * script-local effect slot, not any one event or character.
- *
- * 实体槽 70-73 构成可复用的四槽视觉特效组。MFoMT 在农舍镜子换装、开场事件
- * 变身以及新年噩梦中都会使用全部四槽；FoMT 还会把槽 70 用于女神出现特效。
- * 因而其稳定语义是“脚本局部特效槽”，不能绑定到某个单独事件或人物。 */
-
-/* Slots 94-97 are private actors of the crop and animal-care tutorials in all
- * four ROMs. Slot 94 consistently uses player animations; slots 95 and 96 are
- * the two adult chicken/cow/sheep demonstrations, and slot 97 is the
- * chick/calf/lamb demonstration. The animal names therefore describe the
- * slots' roles rather than one species.
- *
- * 四套 ROM 的种植及动物照料教程均把 94-97 用作教程私有演员。槽 94 始终使用
- * 主角动画；槽 95、96 分别演示两只成年鸡／牛／羊，槽 97 演示雏鸡／牛犊／
- * 羔羊。因此动物槽名称表示其教程角色，而不是绑定某一种动物。 */
-
-/* Runtime entity 75 is the persistent ball actor. Across all four targets it
- * can occupy arbitrary maps, contributes an occupied rectangle when carried
- * into a generated mine floor, and is moved beside the basket and farm dog
- * when a festival reuses the current map. This behavior uniquely matches the
- * movable ITEM_ARTICLE_BALL in the complete article domain.
- *
- * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
- * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
- * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
-
-/* Harvest Sprite task values are shared by all four targets. The order is
- * confirmed by the engine Task enum and by each ROM's hiring dialogue.
- *
- * 四个目标版本共用的小矮人工作类型。其顺序已经由引擎 Task 枚举和各 ROM 的
- * 雇佣对话共同确认。 */
-typedef enum HarvestSpriteTask
-{
-    HARVEST_SPRITE_TASK_HARVEST = 0,
-    HARVEST_SPRITE_TASK_WATER = 1,
-    HARVEST_SPRITE_TASK_ANIMALS = 2,
-    HARVEST_SPRITE_TASK_NONE = 3,
-} HarvestSpriteTask;
-
-/* Ordered TV Shopping item IDs shared by all four targets. Delivery dispatch
- * in the engine maps 0-14 to farmhouse upgrades and 15 to the Power Berry;
- * the shopping state uses 16 as its no-selection/no-order sentinel.
- *
- * 四个目标版本共用的电视购物商品顺序 ID。引擎的送货分派将 0-14 映射到
- * 农舍设施与厨具，将 15 映射到力量果实；购物状态以 16 明确表示当前没有
- * 选择商品或等待送货的订单。 */
-typedef enum TVShoppingItemId
-{
-    TV_SHOPPING_ITEM_CLOCK = 0,
-    TV_SHOPPING_ITEM_MIRROR = 1,
-    TV_SHOPPING_ITEM_REFRIGERATOR = 2,
-    TV_SHOPPING_ITEM_SHELF = 3,
-    TV_SHOPPING_ITEM_KITCHEN = 4,
-    TV_SHOPPING_ITEM_CARPET = 5,
-    TV_SHOPPING_ITEM_LARGE_BED = 6,
-    TV_SHOPPING_ITEM_KNIFE = 7,
-    TV_SHOPPING_ITEM_FRYING_PAN = 8,
-    TV_SHOPPING_ITEM_POT = 9,
-    TV_SHOPPING_ITEM_MIXER = 10,
-    TV_SHOPPING_ITEM_WHISK = 11,
-    TV_SHOPPING_ITEM_ROLLING_PIN = 12,
-    TV_SHOPPING_ITEM_OVEN = 13,
-    TV_SHOPPING_ITEM_SEASONING_SET = 14,
-    TV_SHOPPING_ITEM_POWER_BERRY = 15,
-    TV_SHOPPING_ITEM_NONE = 16,
-} TVShoppingItemId;
-
-/* Final result of a TV Shopping phone purchase attempt. Every merchandise
- * branch in all four vanilla script sets assigns exactly these values, and
- * the common closing switch maps them to order confirmation, insufficient
- * funds, or the player's explicit refusal.
- *
- * 电视购物电话订单的最终结果。四套原版脚本中的每个商品分支都只赋予这三个
- * 值，公共结尾 switch 分别将其映射到确认订单、余额不足以及玩家主动放弃。 */
-typedef enum TVShoppingPhoneOrderOutcome
-{
-    TV_SHOPPING_PHONE_ORDER_PURCHASED = 0,
-    TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS = 1,
-    TV_SHOPPING_PHONE_ORDER_DECLINED = 2,
-} TVShoppingPhoneOrderOutcome;
-
-/* Television presentation slots shared by all four targets. These IDs select
- * the television frame, presenter, or weather image used by subsequent text;
- * they are not script IDs. The mapping is established by the complete channel
- * dispatchers, the program-transition test script, and matching US/JP calls in
- * both protagonist versions. HARVEST_THEATER is intentionally a presentation
- * family used by several drama programs. LATE_NIGHT and NO_SIGNAL describe
- * their proven scheduling roles without guessing the exact artwork.
- *
- * 四个目标版本共用的电视显示槽。这些 ID 选择后续文本使用的电视边框、主持人或
- * 天气画面，并不是脚本 ID。映射由完整频道分派脚本、节目切换测试脚本，以及
- * 男女版 US/JP 的一致调用共同确认。HARVEST_THEATER 刻意表示多个电视剧共用的
- * 显示族；LATE_NIGHT 与 NO_SIGNAL 只描述已证实的播放时段作用，不猜测具体图像。 */
-typedef enum TelevisionProgramId
-{
-    TELEVISION_PROGRAM_CARD_COLLECTOR_CHISATO = 0,
-    TELEVISION_PROGRAM_LATE_NIGHT = 1,
-    TELEVISION_PROGRAM_MY_DEAR_PRINCESS = 2,
-    TELEVISION_PROGRAM_DUELING_CHEFS = 3,
-    TELEVISION_PROGRAM_HARVEST_THEATER = 4,
-    TELEVISION_PROGRAM_FISHING_HOUR = 5,
-    TELEVISION_PROGRAM_F314M_GRAND_PRIX = 6,
-    TELEVISION_PROGRAM_HARVEST_GODDESS_GAME = 7,
-    TELEVISION_PROGRAM_LIFE_ON_THE_FARM_ADVANCED = 8,
-    TELEVISION_PROGRAM_LIFE_ON_THE_FARM_BEGINNER = 9,
-    TELEVISION_PROGRAM_AARON_CHANGES = 10,
-    TELEVISION_PROGRAM_MECHABOT_ULTROR = 11,
-    TELEVISION_PROGRAM_MECHABOT_ZERO = 12,
-    TELEVISION_PROGRAM_MINERAL_TOWN_FRIENDS = 13,
-    TELEVISION_PROGRAM_CALENDAR = 14,
-    TELEVISION_PROGRAM_NEW_YEAR_SPRING_SPECIAL = 15,
-    TELEVISION_PROGRAM_NO_SIGNAL = 16,
-    TELEVISION_PROGRAM_STAR_LILY_BANDIT_GIRL = 17,
-    TELEVISION_PROGRAM_ST_EMERALD_ACADEMY = 18,
-    TELEVISION_PROGRAM_MINE_RESEARCH_GROUP = 19,
-    TELEVISION_PROGRAM_TV_SHOPPING = 20,
-    TELEVISION_PROGRAM_WEATHER_CLEAR = 21,
-    TELEVISION_PROGRAM_WEATHER_RAIN = 22,
-    TELEVISION_PROGRAM_WEATHER_SNOW = 23,
-    TELEVISION_PROGRAM_WEATHER_TYPHOON = 24,
-    TELEVISION_PROGRAM_WEATHER_SNOWSTORM = 25,
-    TELEVISION_PROGRAM_NEW_YEAR_WINTER_SPECIAL = 26,
-} TelevisionProgramId;
-
-/* Input results returned by ShowTelevisionMessage. The four directional
- * values are confirmed by both the native television dispatcher and the
- * official English "Life on the Farm" tutorial: Up selects weather, Down
- * keeps the farming program, Right selects news, and Left selects variety.
- * A non-directional advance result continues/fast-forwards the text, while B
- * turns the television off.
- *
- * ShowTelevisionMessage 返回的输入结果。四个方向值已由原生电视分派脚本和
- * 官方英文版 "Life on the Farm" 教学共同确认：上键选择天气，下键保留农业
- * 教学节目，右键选择新闻，左键选择综艺。非方向键的继续结果用于继续／快进
- * 文本，B 键结果用于关闭电视。 */
-typedef enum TelevisionInput
-{
-    TELEVISION_INPUT_UP_WEATHER = 0,
-    TELEVISION_INPUT_DOWN_FARM_PROGRAM = 1,
-    TELEVISION_INPUT_RIGHT_NEWS = 2,
-    TELEVISION_INPUT_LEFT_VARIETY = 3,
-    TELEVISION_INPUT_ADVANCE_TEXT = 4,
-    TELEVISION_INPUT_TURN_OFF = 5,
-} TelevisionInput;
-
-/* One-based result domain returned by TalkPromptChoice2 through
- * TalkPromptChoice4. The native menu builder stores ordinal values 1 through
- * N in the visible menu entries; selecting an entry returns that stored value,
- * rather than exposing the cursor's zero-based array index. These handlers
- * combine a prompt with the choices and return 1 for the first visible option,
- * up to 4 for the fourth. Forced UI teardown is not a visible menu choice and
- * is outside this successful-selection domain.
- *
- * TalkPromptChoice2 至 TalkPromptChoice4 返回的从 1 开始结果域。这组处理
- * 函数会把提示与选项组合显示；原生菜单构造器把 1 至 N 的序号值存入各可见
- * 菜单项，选择时返回该项携带的值，而不是暴露光标的从 0 开始数组下标。因此
- * 1 表示第一项，依次到 4 表示第四项。强制销毁 UI 不属于可见菜单选项，也不在
- * 此成功选择结果域内。 */
-typedef enum PromptChoiceResult
-{
-    PROMPT_CHOICE_OPTION_1 = 1,
-    PROMPT_CHOICE_OPTION_2 = 2,
-    PROMPT_CHOICE_OPTION_3 = 3,
-    PROMPT_CHOICE_OPTION_4 = 4,
-} PromptChoiceResult;
-
-/* One-based result domain returned by TalkChoice2 through TalkChoice6.
- * The native menu builder stores ordinals 1 through N in its visible entries,
- * and the four vanilla script sets consistently branch on 1 for the first
- * visible option, up to 6 for the sixth. No direct choice dispatch treats
- * zero as the first option. Forced UI teardown is outside this successful
- * selection domain.
- *
- * TalkChoice2 至 TalkChoice6 返回的从 1 开始结果域。原生菜单构造器把 1 至 N
- * 的序号存入可见菜单项，四套原版脚本也稳定以 1 表示第一项、依次到 6 表示
- * 第六项；没有直接选项分派把 0 作为第一项。强制销毁 UI 不属于此成功选择
- * 结果域。 */
-typedef enum ChoiceResult
-{
-    CHOICE_OPTION_1 = 1,
-    CHOICE_OPTION_2 = 2,
-    CHOICE_OPTION_3 = 3,
-    CHOICE_OPTION_4 = 4,
-    CHOICE_OPTION_5 = 5,
-    CHOICE_OPTION_6 = 6,
-} ChoiceResult;
-
-/* Terminal results returned by the Game Boy Advance/GameCube communication
- * task. The FoMT-US native state machine establishes these values directly:
- * 0 follows the "Communication complete" path; 1 is the shared unsuccessful
- * or canceled path; 2 is emitted for the incompatible-save-data path whose
- * message says the two games' data do not work together; 3 is the VM wrapper's
- * fallback when no completed communication task is available. FoMT-JP and
- * both MFoMT ROMs use structurally equivalent wrappers and state machines.
- *
- * GBA/GameCube 通信任务返回的终态结果。FoMT-US 原生状态机可直接确认：
- * 0 走“通信完成”路径；1 是共用的未成功或取消路径；2 用于存档数据
- * 不兼容路径，对应“两个游戏的数据无法配合”的提示；3 是没有可用的
- * 已结束通信任务时，VM 包装层使用的后备值。FoMT-JP 及 MFoMT 两版的
- * 包装层与状态机结构等价。 */
-typedef enum GameCubeLinkResult
-{
-    GAMECUBE_LINK_RESULT_SUCCESS = 0,
-    GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED = 1,
-    GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA = 2,
-    GAMECUBE_LINK_RESULT_UNAVAILABLE = 3,
-} GameCubeLinkResult;
-
-/* Complete A Wonderful Life character-profile progress domain shared by all
- * four targets. Each received profile-progress milestone increments the
- * corresponding field while its value is at most LEVEL_2, so the persistent
- * range is 0-3. The bookshelf menu treats only zero as unavailable and opens
- * the character's reference page for levels 1-3. The numbered unlocked tiers
- * are intentional: scripts prove their order and bounds, but do not expose
- * distinct official English labels for the three page-content levels.
- *
- * 四个目标版本共用的《A Wonderful Life》人物资料进度完整取值域。收到对应的
- * 资料进度里程碑时，只要当前值不高于 LEVEL_2，脚本就会将字段加一，因此持久
- * 范围为 0-3。书架菜单只把 0 视为不可用，等级 1-3 均会打开对应人物资料页。
- * 三个已解锁等级有意保留编号：脚本能够证明其顺序和边界，但没有提供三档页面
- * 内容各自的官方英文名称。 */
-typedef enum AwlProfileLevel
-{
-    AWL_PROFILE_LOCKED = 0,
-    AWL_PROFILE_LEVEL_1 = 1,
-    AWL_PROFILE_LEVEL_2 = 2,
-    AWL_PROFILE_LEVEL_3 = 3,
-} AwlProfileLevel;
-
-/* Complete local GBA-to-GameCube milestone bit domain. The shipped FoMT
- * dispatcher enumerates slots 0-21; MFoMT extends the same physical domain
- * through slot 27. Slots 0-9 are proven by their sole dialogue writers and
- * consumers. Slots 10-26 are paired directly with named completion predicates
- * and persistent "milestone recorded" variables in both regions; slot 27 is
- * the MFoMT-only ten-cooking-festival-wins record handled by Thomas.
- *
- * 完整的 GBA→GameCube 本地里程碑位域。FoMT 原版派发脚本枚举 0-21；
- * MFoMT 把相同物理域扩展到 27。槽 0-9 由其唯一的对话写入者和消费者确认；
- * 10-26 在两个地区版本中都直接与具名完成条件及持久化“已记录里程碑”变量配对；
- * 27 是 MFoMT 独有、由 Thomas 处理的料理节十胜记录。
- */
-typedef enum LocalLinkMilestoneId
-{
-    LOCAL_LINK_MILESTONE_VAN_ALBUM_PROGRESS = 0,
-    LOCAL_LINK_MILESTONE_LOU_OR_RUBY_RECIPE_PROGRESS = 1,
-    LOCAL_LINK_MILESTONE_DOCTOR_FORGET_ME_NOT_VALLEY_DIALOGUE = 2,
-    LOCAL_LINK_MILESTONE_MANNA_AJA_UPDATE_DIALOGUE = 3,
-    LOCAL_LINK_MILESTONE_LILLIA_ROD_LETTER_DIALOGUE = 4,
-    LOCAL_LINK_MILESTONE_ZACK_FISHING_ROD_DIALOGUE = 5,
-    LOCAL_LINK_MILESTONE_THOMAS_KANO_DIALOGUE = 6,
-    LOCAL_LINK_MILESTONE_GOTZ_LOUIS_DIALOGUE = 7,
-    LOCAL_LINK_MILESTONE_MAY_JOANNA_PHONE_UPDATE_DIALOGUE = 8,
-    LOCAL_LINK_MILESTONE_DOUG_GOURMET_DIALOGUE = 9,
-    LOCAL_LINK_MILESTONE_VACATION_VILLA_BUILT = 10,
-    LOCAL_LINK_MILESTONE_ALL_VILLAGERS_MAX_FRIENDSHIP = 11,
-    LOCAL_LINK_MILESTONE_ALL_CROPS_SHIPPED = 12,
-    LOCAL_LINK_MILESTONE_ALL_FARM_ANIMALS_MAX_AFFECTION = 13,
-    LOCAL_LINK_MILESTONE_ALL_MINERALS_SHIPPED = 14,
-    LOCAL_LINK_MILESTONE_ALL_FISH_SPECIES_CAUGHT = 15,
-    LOCAL_LINK_MILESTONE_ONE_MILLION_STEPS = 16,
-    LOCAL_LINK_MILESTONE_FIFTY_YEARS_PLAYED = 17,
-    LOCAL_LINK_MILESTONE_TEN_THOUSAND_FISH_CAUGHT = 18,
-    LOCAL_LINK_MILESTONE_GOLDEN_LUMBER_ON_FARM = 19,
-    LOCAL_LINK_MILESTONE_MOUNTAIN_AND_SEASIDE_COTTAGES_BUILT = 20,
-    LOCAL_LINK_MILESTONE_MYTHIC_TOOL_OBTAINED = 21,
-} LocalLinkMilestoneId;
-
-/* Complete GameCube-to-GBA received-milestone bit domain. The four shipped
- * dispatchers prove slots 0-2 and 4-38 from the exact profile or unlock state
- * each bit advances, and slots 39 onward from the exact one-shot dialogue flag
- * each bit sets. Slot 3 is present in the transferred bit layout but none of
- * the four GBA dispatchers consumes it, so it remains explicitly reserved.
- * FoMT handles slots 0-48; MFoMT extends the same ordered domain through 60.
- * This is intentionally a different type from local milestones because equal
- * numeric IDs in the two directions do not imply equal meaning.
- *
- * 完整的 GameCube→GBA 接收里程碑位域。四套原版派发脚本通过每一位推进的
- * 具体人物资料或解锁状态，直接确认了槽 0-2 与 4-38；槽 39 以后则由每一位
- * 设置的具体一次性对话标志确认。槽 3 存在于传输位布局中，但四套 GBA 派发
- * 脚本均不消费它，因此明确保留为保留槽。FoMT 处理 0-48，MFoMT 将相同有序
- * 域扩展到 60。它有意与本地里程碑使用不同类型，因为两个方向中相同的数字
- * ID 并不表示相同语义。
- */
-typedef enum ReceivedLinkMilestoneId
-{
-    RECEIVED_LINK_MILESTONE_VAN_INTRODUCTION_AND_ALBUM_PROGRESS = 0,
-    RECEIVED_LINK_MILESTONE_LOU_OR_RUBY_INTRODUCTION_AND_RECIPE_PROGRESS = 1,
-    RECEIVED_LINK_MILESTONE_AWL_PLAYER_PROFILE_PROGRESS = 2,
-    RECEIVED_LINK_MILESTONE_RESERVED_03 = 3,
-    RECEIVED_LINK_MILESTONE_AWL_TAKAKURA_PROFILE_PROGRESS = 4,
-    RECEIVED_LINK_MILESTONE_AWL_ROMANA_PROFILE_PROGRESS = 5,
-    RECEIVED_LINK_MILESTONE_AWL_LUMINA_PROFILE_PROGRESS = 6,
-    RECEIVED_LINK_MILESTONE_AWL_SEBASTIAN_PROFILE_PROGRESS = 7,
-    RECEIVED_LINK_MILESTONE_AWL_WALLY_PROFILE_PROGRESS = 8,
-    RECEIVED_LINK_MILESTONE_AWL_CHRIS_PROFILE_PROGRESS = 9,
-    RECEIVED_LINK_MILESTONE_AWL_HUGH_PROFILE_PROGRESS = 10,
-    RECEIVED_LINK_MILESTONE_AWL_GRANT_PROFILE_PROGRESS = 11,
-    RECEIVED_LINK_MILESTONE_AWL_SAMANTHA_PROFILE_PROGRESS = 12,
-    RECEIVED_LINK_MILESTONE_AWL_KATE_PROFILE_PROGRESS = 13,
-    RECEIVED_LINK_MILESTONE_AWL_GALEN_PROFILE_PROGRESS = 14,
-    RECEIVED_LINK_MILESTONE_AWL_NINA_PROFILE_PROGRESS = 15,
-    RECEIVED_LINK_MILESTONE_AWL_DARYL_PROFILE_PROGRESS = 16,
-    RECEIVED_LINK_MILESTONE_AWL_GUSTAFA_PROFILE_PROGRESS = 17,
-    RECEIVED_LINK_MILESTONE_AWL_CODY_PROFILE_PROGRESS = 18,
-    RECEIVED_LINK_MILESTONE_AWL_KASSEY_PROFILE_PROGRESS = 19,
-    RECEIVED_LINK_MILESTONE_AWL_PATRICK_PROFILE_PROGRESS = 20,
-    RECEIVED_LINK_MILESTONE_AWL_MURREY_PROFILE_PROGRESS = 21,
-    RECEIVED_LINK_MILESTONE_AWL_TIM_PROFILE_PROGRESS = 22,
-    RECEIVED_LINK_MILESTONE_AWL_LOU_OR_RUBY_PROFILE_PROGRESS = 23,
-    RECEIVED_LINK_MILESTONE_AWL_NAMI_PROFILE_PROGRESS = 24,
-    RECEIVED_LINK_MILESTONE_AWL_ROCK_PROFILE_PROGRESS = 25,
-    RECEIVED_LINK_MILESTONE_AWL_GRIFFIN_PROFILE_PROGRESS = 26,
-    RECEIVED_LINK_MILESTONE_AWL_MUFFY_PROFILE_PROGRESS = 27,
-    RECEIVED_LINK_MILESTONE_AWL_CARTER_PROFILE_PROGRESS = 28,
-    RECEIVED_LINK_MILESTONE_AWL_FLORA_PROFILE_PROGRESS = 29,
-    RECEIVED_LINK_MILESTONE_AWL_VESTA_PROFILE_PROGRESS = 30,
-    RECEIVED_LINK_MILESTONE_AWL_MARLIN_PROFILE_PROGRESS = 31,
-    RECEIVED_LINK_MILESTONE_AWL_CELIA_PROFILE_PROGRESS = 32,
-    RECEIVED_LINK_MILESTONE_AWL_HARDY_PROFILE_PROGRESS = 33,
-    RECEIVED_LINK_MILESTONE_AWL_VAN_PROFILE_PROGRESS = 34,
-    RECEIVED_LINK_MILESTONE_AWL_MOOKY_PROFILE_PROGRESS = 35,
-    RECEIVED_LINK_MILESTONE_AWL_NAK_PROFILE_PROGRESS = 36,
-    RECEIVED_LINK_MILESTONE_AWL_NIC_PROFILE_PROGRESS = 37,
-    RECEIVED_LINK_MILESTONE_AWL_FLAK_PROFILE_PROGRESS = 38,
-    RECEIVED_LINK_MILESTONE_VAN_DIALOGUE_UPDATE = 39,
-    RECEIVED_LINK_MILESTONE_LOU_OR_RUBY_DIALOGUE_UPDATE = 40,
-    RECEIVED_LINK_MILESTONE_ELLEN_DIALOGUE_UPDATE = 41,
-    RECEIVED_LINK_MILESTONE_BARLEY_DIALOGUE_UPDATE = 42,
-    RECEIVED_LINK_MILESTONE_RICK_DIALOGUE_UPDATE = 43,
-    RECEIVED_LINK_MILESTONE_THOMAS_DIALOGUE_UPDATE = 44,
-    RECEIVED_LINK_MILESTONE_JEFF_DIALOGUE_UPDATE = 45,
-    RECEIVED_LINK_MILESTONE_CARTER_DIALOGUE_UPDATE = 46,
-    RECEIVED_LINK_MILESTONE_GOTZ_DIALOGUE_UPDATE = 47,
-    RECEIVED_LINK_MILESTONE_HARVEST_SPRITES_DIALOGUE_UPDATE = 48,
-} ReceivedLinkMilestoneId;
-
-/* Reference-page IDs from all four physical page tables. Ghidra confirms that
- * ShowReferencePage indexes the top-level pointer table directly. Entries
- * 0-76 have the same order in every target. The later mail/notice region is
- * selected by protagonist version: FoMT has 137 total entries, MFoMT has 190,
- * and each family's US/JP tables preserve the same semantic order. The
- * character profiles at 18-54 describe the linked Forget-Me-Not Valley cast,
- * not Mineral Town's ordinary talk-character ID table.
- *
- * 四张物理页面表的资料页 ID。Ghidra 已确认 ShowReferencePage 直接索引顶层
- * 指针表；0-76 在所有目标中同序。后续邮件／通知区按男女版选择：FoMT 共 137
- * 项，MFoMT 共 190 项；同一游戏族的 US/JP 保持相同语义顺序。18-54 是联动用
- * 遗忘谷人物资料，并非矿石镇普通对话人物 ID 表。 */
-typedef enum ReferencePageId
-{
-    REFERENCE_PAGE_HARVEST_SPRITE_MINIGAMES = 0,
-    REFERENCE_PAGE_FESTIVAL_MINIGAMES = 1,
-    REFERENCE_PAGE_CONTROLS = 2,
-    REFERENCE_PAGE_TELEVISION_CONTROLS = 3,
-    REFERENCE_PAGE_MESSAGE_WINDOW_CONTROLS = 4,
-    REFERENCE_PAGE_DIARY_CONTROLS = 5,
-    REFERENCE_PAGE_TOWN_MAP_CONTROLS = 6,
-    REFERENCE_PAGE_FARM_MAP_CONTROLS = 7,
-    REFERENCE_PAGE_TOOL_AND_ITEM_CONTROLS = 8,
-    REFERENCE_PAGE_RAISING_CROPS = 9,
-    REFERENCE_PAGE_SEASONAL_CROPS = 10,
-    REFERENCE_PAGE_MINES = 11,
-    REFERENCE_PAGE_COOKING = 12,
-    REFERENCE_PAGE_STAMINA_AND_FATIGUE = 13,
-    REFERENCE_PAGE_SHIPPING_PRICES = 14,
-    REFERENCE_PAGE_USING_TOOLS = 15,
-    REFERENCE_PAGE_FISHING = 16,
-    REFERENCE_PAGE_CARING_FOR_ANIMALS = 17,
-    REFERENCE_PAGE_AWL_TAKAKURA = 18,
-    REFERENCE_PAGE_AWL_ROMANA = 19,
-    REFERENCE_PAGE_AWL_LUMINA = 20,
-    REFERENCE_PAGE_AWL_SEBASTIAN = 21,
-    REFERENCE_PAGE_AWL_WALLY = 22,
-    REFERENCE_PAGE_AWL_CHRIS = 23,
-    REFERENCE_PAGE_AWL_HUGH = 24,
-    REFERENCE_PAGE_AWL_GRANT = 25,
-    REFERENCE_PAGE_AWL_SAMANTHA = 26,
-    REFERENCE_PAGE_AWL_KATE = 27,
-    REFERENCE_PAGE_AWL_GALEN = 28,
-    REFERENCE_PAGE_AWL_NINA = 29,
-    REFERENCE_PAGE_AWL_DARYL = 30,
-    REFERENCE_PAGE_AWL_GUSTAFA = 31,
-    REFERENCE_PAGE_AWL_CODY = 32,
-    REFERENCE_PAGE_AWL_KASSEY = 33,
-    REFERENCE_PAGE_AWL_PATRICK = 34,
-    REFERENCE_PAGE_AWL_MURREY = 35,
-    REFERENCE_PAGE_AWL_TIM = 36,
-    REFERENCE_PAGE_AWL_LOU_OR_RUBY = 37,
-    REFERENCE_PAGE_AWL_NAMI = 38,
-    REFERENCE_PAGE_AWL_ROCK = 39,
-    REFERENCE_PAGE_AWL_GRIFFIN = 40,
-    REFERENCE_PAGE_AWL_MUFFY = 41,
-    REFERENCE_PAGE_AWL_CARTER = 42,
-    REFERENCE_PAGE_AWL_FLORA = 43,
-    REFERENCE_PAGE_AWL_VESTA = 44,
-    REFERENCE_PAGE_AWL_MARLIN = 45,
-    REFERENCE_PAGE_AWL_CELIA = 46,
-    REFERENCE_PAGE_AWL_HARDY = 47,
-    REFERENCE_PAGE_AWL_VAN = 48,
-    REFERENCE_PAGE_AWL_MOOKY = 49,
-    REFERENCE_PAGE_AWL_CHILD = 50,
-    REFERENCE_PAGE_AWL_NAK = 51,
-    REFERENCE_PAGE_AWL_NIC = 52,
-    REFERENCE_PAGE_AWL_FLAK = 53,
-    REFERENCE_PAGE_AWL_PLAYER = 54,
-    REFERENCE_PAGE_COOKBOOK_1 = 55,
-    REFERENCE_PAGE_COOKBOOK_2 = 56,
-    REFERENCE_PAGE_COOKBOOK_3 = 57,
-    REFERENCE_PAGE_COOKBOOK_4 = 58,
-    REFERENCE_PAGE_ACQUIRING_A_KITCHEN = 59,
-    REFERENCE_PAGE_HARVEST_SPRITE_HELP = 60,
-    REFERENCE_PAGE_PHONE_SAIBARA_BLACKSMITH = 61,
-    REFERENCE_PAGE_PHONE_SUPERMARKET = 62,
-    REFERENCE_PAGE_PHONE_WOODCUTTER_HOUSE = 63,
-    REFERENCE_PAGE_PHONE_MINERAL_TOWN_CLINIC = 64,
-    REFERENCE_PAGE_PHONE_AJA_WINERY = 65,
-    REFERENCE_PAGE_PHONE_DOUGS_INN = 66,
-    REFERENCE_PAGE_PHONE_KAIS_SEASIDE_LODGE = 67,
-    REFERENCE_PAGE_PHONE_POULTRY_FARM = 68,
-    REFERENCE_PAGE_PHONE_YODEL_FARM = 69,
-    REFERENCE_PAGE_PHONE_WONS_SHOP = 70,
-    REFERENCE_PAGE_PHONE_VANS_SHOP = 71,
-    REFERENCE_PAGE_RECORD_PLAYER = 72,
-    REFERENCE_PAGE_BATH = 73,
-    REFERENCE_PAGE_VASE = 74,
-    REFERENCE_PAGE_REFRIGERATOR = 75,
-    REFERENCE_PAGE_SHELF = 76,
-    REFERENCE_PAGE_NEW_YEAR_CLIFF_AT_WINERY = 77,
-    REFERENCE_PAGE_NEW_YEAR_CLIFF_AT_INN = 78,
-    REFERENCE_PAGE_NEW_YEAR_CLIFF_AND_ANN = 79,
-    REFERENCE_PAGE_NEW_YEAR_DOCTOR_WITH_ELLI = 80,
-    REFERENCE_PAGE_NEW_YEAR_DOCTOR_AND_ELLI = 81,
-    REFERENCE_PAGE_NEW_YEAR_MINERAL_CLINIC = 82,
-    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_FAMILY = 83,
-    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI = 84,
-    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_TO_POPURI = 85,
-    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN = 86,
-    REFERENCE_PAGE_NEW_YEAR_GRAY_FORMAL = 87,
-    REFERENCE_PAGE_NEW_YEAR_GRAY_FRIENDLY = 88,
-    REFERENCE_PAGE_NEW_YEAR_KAI = 89,
-    REFERENCE_PAGE_NEW_YEAR_KAI_AND_POPURI = 90,
-    REFERENCE_PAGE_NEW_YEAR_JEFF = 91,
-    REFERENCE_PAGE_NEW_YEAR_SAIBARA = 92,
-    REFERENCE_PAGE_NEW_YEAR_DOUG_INN = 93,
-    REFERENCE_PAGE_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER = 94,
-    REFERENCE_PAGE_NEW_YEAR_CARTER = 95,
-    REFERENCE_PAGE_NEW_YEAR_BASIL_AND_ANNA = 96,
-    REFERENCE_PAGE_NEW_YEAR_MAY_AND_BARLEY = 97,
-    REFERENCE_PAGE_NEW_YEAR_THOMAS_AND_HARRIS_FARM = 98,
-    REFERENCE_PAGE_NEW_YEAR_THOMAS_AND_HARRIS_TOWN = 99,
-    REFERENCE_PAGE_NEW_YEAR_MANNA_AND_DUKE = 100,
-    REFERENCE_PAGE_NEW_YEAR_ELLEN = 101,
-    REFERENCE_PAGE_NEW_YEAR_HARVEST_SPRITES = 102,
-    REFERENCE_PAGE_NEW_YEAR_POPURI = 103,
-    REFERENCE_PAGE_NEW_YEAR_ANN = 104,
-    REFERENCE_PAGE_NEW_YEAR_KAREN = 105,
-    REFERENCE_PAGE_NEW_YEAR_ELLI = 106,
-    REFERENCE_PAGE_NEW_YEAR_MARY = 107,
-    REFERENCE_PAGE_DOUGS_INN_EARLY_CLOSING_NOTICE = 108,
-    REFERENCE_PAGE_BIRTHDAY_POPURI = 109,
-    REFERENCE_PAGE_BIRTHDAY_ANN = 110,
-    REFERENCE_PAGE_BIRTHDAY_KAREN = 111,
-    REFERENCE_PAGE_BIRTHDAY_ELLI = 112,
-    REFERENCE_PAGE_BIRTHDAY_MARY = 113,
-    REFERENCE_PAGE_BIRTHDAY_KAI = 114,
-    REFERENCE_PAGE_BIRTHDAY_CLIFF = 115,
-    REFERENCE_PAGE_BIRTHDAY_DOCTOR = 116,
-    REFERENCE_PAGE_CHILD_BIRTH_KAI_AND_POPURI = 117,
-    REFERENCE_PAGE_CHILD_BIRTH_CLIFF_AND_ANN = 118,
-    REFERENCE_PAGE_CHILD_BIRTH_RICK_AND_KAREN = 119,
-    REFERENCE_PAGE_CHILD_BIRTH_DOCTOR_AND_ELLI = 120,
-    REFERENCE_PAGE_CHILD_BIRTH_MARY_AND_GRAY = 121,
-    REFERENCE_PAGE_CHILD_BIRTH_THOMAS_AND_HARRIS = 122,
-    REFERENCE_PAGE_SHOP_NEWS_STRAWBERRY_SEEDS = 123,
-    REFERENCE_PAGE_SHOP_NEWS_PUMPKIN_SEEDS = 124,
-    REFERENCE_PAGE_SHOP_NEWS_SPINACH_SEEDS = 125,
-    REFERENCE_PAGE_SHOP_NEWS_BLUE_FEATHER = 126,
-    REFERENCE_PAGE_SHOP_NEWS_LARGE_RUCKSACK = 127,
-    REFERENCE_PAGE_SHOP_NEWS_BODIGIZER_XL = 128,
-    REFERENCE_PAGE_SHOP_NEWS_TURBOJOLT_XL = 129,
-    REFERENCE_PAGE_SHOP_NEWS_BRUSH = 130,
-    REFERENCE_PAGE_SHOP_NEWS_MILKER = 131,
-    REFERENCE_PAGE_SHOP_NEWS_CLIPPERS = 132,
-    REFERENCE_PAGE_LIBRARY_DAY_OFF_CHANGE = 133,
-    REFERENCE_PAGE_HARVEST_SPRITE_TEA_PARTY_INVITATION = 134,
-    REFERENCE_PAGE_STAFF_CREDITS = 135,
-    REFERENCE_PAGE_USEFUL_CONTROLS = 136,
-} ReferencePageId;
-
-/* Physical mailbox-letter IDs. The native mailbox state stores independent
- * pending/unread and read/archive bitmaps indexed by letter_id - 77. FoMT
- * bounds the index to 0-59 (IDs 77-136; two 8-byte maps), whereas MFoMT bounds
- * it to 0-112 (IDs 77-189; two 16-byte maps). The semantic ordering also
- * differs after ID 86.
- *
- * 邮箱信件的物理 ID。原生邮箱状态保存相互独立的待阅读与已读／归档位图，
- * 均以 letter_id - 77 为索引。FoMT 将索引限制为 0-59（ID 77-136，两张
- * 8 字节位图）；MFoMT 将其限制为 0-112（ID 77-189，两张 16 字节位图）。
- * 两个游戏族在 ID 86 之后的语义顺序也不同。 */
-typedef enum LetterId
-{
-    LETTER_NEW_YEAR_CLIFF_AT_WINERY = 77,
-    LETTER_NEW_YEAR_CLIFF_AT_INN = 78,
-    LETTER_NEW_YEAR_CLIFF_AND_ANN = 79,
-    LETTER_NEW_YEAR_DOCTOR_WITH_ELLI = 80,
-    LETTER_NEW_YEAR_DOCTOR_AND_ELLI = 81,
-    LETTER_NEW_YEAR_MINERAL_CLINIC = 82,
-    LETTER_NEW_YEAR_POULTRY_FARM_FAMILY = 83,
-    LETTER_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI = 84,
-    LETTER_NEW_YEAR_POULTRY_FARM_TO_POPURI = 85,
-    LETTER_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN = 86,
-    LETTER_NEW_YEAR_GRAY_FORMAL = 87,
-    LETTER_NEW_YEAR_GRAY_FRIENDLY = 88,
-    LETTER_NEW_YEAR_KAI = 89,
-    LETTER_NEW_YEAR_KAI_AND_POPURI = 90,
-    LETTER_NEW_YEAR_JEFF = 91,
-    LETTER_NEW_YEAR_SAIBARA = 92,
-    LETTER_NEW_YEAR_DOUG_INN = 93,
-    LETTER_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER = 94,
-    LETTER_NEW_YEAR_CARTER = 95,
-    LETTER_NEW_YEAR_BASIL_AND_ANNA = 96,
-    LETTER_NEW_YEAR_MAY_AND_BARLEY = 97,
-    LETTER_NEW_YEAR_THOMAS_AND_HARRIS_FARM = 98,
-    LETTER_NEW_YEAR_THOMAS_AND_HARRIS_TOWN = 99,
-    LETTER_NEW_YEAR_MANNA_AND_DUKE = 100,
-    LETTER_NEW_YEAR_ELLEN = 101,
-    LETTER_NEW_YEAR_HARVEST_SPRITES = 102,
-    LETTER_NEW_YEAR_POPURI = 103,
-    LETTER_NEW_YEAR_ANN = 104,
-    LETTER_NEW_YEAR_KAREN = 105,
-    LETTER_NEW_YEAR_ELLI = 106,
-    LETTER_NEW_YEAR_MARY = 107,
-    LETTER_DOUGS_INN_EARLY_CLOSING_NOTICE = 108,
-    LETTER_BIRTHDAY_POPURI = 109,
-    LETTER_BIRTHDAY_ANN = 110,
-    LETTER_BIRTHDAY_KAREN = 111,
-    LETTER_BIRTHDAY_ELLI = 112,
-    LETTER_BIRTHDAY_MARY = 113,
-    LETTER_BIRTHDAY_KAI = 114,
-    LETTER_BIRTHDAY_CLIFF = 115,
-    LETTER_BIRTHDAY_DOCTOR = 116,
-    LETTER_CHILD_BIRTH_KAI_AND_POPURI = 117,
-    LETTER_CHILD_BIRTH_CLIFF_AND_ANN = 118,
-    LETTER_CHILD_BIRTH_RICK_AND_KAREN = 119,
-    LETTER_CHILD_BIRTH_DOCTOR_AND_ELLI = 120,
-    LETTER_CHILD_BIRTH_MARY_AND_GRAY = 121,
-    LETTER_CHILD_BIRTH_THOMAS_AND_HARRIS = 122,
-    LETTER_SHOP_NEWS_STRAWBERRY_SEEDS = 123,
-    LETTER_SHOP_NEWS_PUMPKIN_SEEDS = 124,
-    LETTER_SHOP_NEWS_SPINACH_SEEDS = 125,
-    LETTER_SHOP_NEWS_BLUE_FEATHER = 126,
-    LETTER_SHOP_NEWS_LARGE_RUCKSACK = 127,
-    LETTER_SHOP_NEWS_BODIGIZER_XL = 128,
-    LETTER_SHOP_NEWS_TURBOJOLT_XL = 129,
-    LETTER_SHOP_NEWS_BRUSH = 130,
-    LETTER_SHOP_NEWS_MILKER = 131,
-    LETTER_SHOP_NEWS_CLIPPERS = 132,
-    LETTER_LIBRARY_DAY_OFF_CHANGE = 133,
-    LETTER_HARVEST_SPRITE_TEA_PARTY_INVITATION = 134,
-    LETTER_STAFF_CREDITS = 135,
-    LETTER_USEFUL_CONTROLS = 136,
-} LetterId;
+    ITEM_ARTICLE_NOT_PRESENT = -1,
+    ITEM_ARTICLE_FLOWER_MOON_DROP = 0x00,
+    ITEM_ARTICLE_FLOWER_PINK_CAT = 0x01,
+    ITEM_ARTICLE_FLOWER_MAGIC_BLUE = 0x02,
+    ITEM_ARTICLE_FLOWER_MAGIC_RED = 0x03,
+    ITEM_ARTICLE_FLOWER_TOY = 0x04,
+    ITEM_ARTICLE_WOOL_S = 0x05,
+    ITEM_ARTICLE_WOOL_M = 0x06,
+    ITEM_ARTICLE_WOOL_L = 0x07,
+    ITEM_ARTICLE_WOOL_G = 0x08,
+    /*
+     * Wool P and Wool X are distinct physical article IDs in all four targets.
+     * FoMT-US alone reuses Wool P's display-name and description pointers for
+     * Wool X, even though its icon and shipping value remain those of Wool X.
+     * MFoMT-US and both JP targets keep independent Wool X text. The symbolic
+     * ID therefore follows the article identity rather than that FoMT-US data
+     * error.
+     *
+     * 羊毛 P 与羊毛 X 在四个目标中都是不同的物理物品 ID。只有 FoMT-US
+     * 为羊毛 X 错误复用了羊毛 P 的显示名与说明指针，但其图标和出货价格仍然
+     * 属于羊毛 X；MFoMT-US 与两个日版均保留独立的羊毛 X 文本。因此符号 ID
+     * 按物品的真实身份命名，而不沿用 FoMT-US 的数据错误。
+     */
+    ITEM_ARTICLE_WOOL_P = 0x09,
+    ITEM_ARTICLE_WOOL_X = 0x0A,
+    ITEM_ARTICLE_YARN_S = 0x0B,
+    ITEM_ARTICLE_YARN_M = 0x0C,
+    ITEM_ARTICLE_YARN_L = 0x0D,
+    ITEM_ARTICLE_YARN_G = 0x0E,
+    ITEM_ARTICLE_YARN_P = 0x0F,
+    ITEM_ARTICLE_YARN_X = 0x10,
+    ITEM_ARTICLE_JUNK_ORE = 0x11,
+    ITEM_ARTICLE_COPPER = 0x12,
+    ITEM_ARTICLE_SILVER = 0x13,
+    ITEM_ARTICLE_GOLD = 0x14,
+    ITEM_ARTICLE_MYSTRILE = 0x15,
+    ITEM_ARTICLE_ORICHALC = 0x16,
+    ITEM_ARTICLE_ADAMANTITE = 0x17,
+    ITEM_ARTICLE_MOON_STONE = 0x18,
+    ITEM_ARTICLE_SAND_ROSE = 0x19,
+    ITEM_ARTICLE_PINK_DIAMOND = 0x1A,
+    ITEM_ARTICLE_ALEXANDRITE = 0x1B,
+    ITEM_ARTICLE_MYTHIC_STONE = 0x1C,
+    ITEM_ARTICLE_DIAMOND = 0x1D,
+    ITEM_ARTICLE_EMERALD = 0x1E,
+    ITEM_ARTICLE_RUBY = 0x1F,
+    ITEM_ARTICLE_TOPAZ = 0x20,
+    ITEM_ARTICLE_PERIDOT = 0x21,
+    ITEM_ARTICLE_FLUORITE = 0x22,
+    ITEM_ARTICLE_AGATE = 0x23,
+    ITEM_ARTICLE_AMETHYST = 0x24,
+    ITEM_ARTICLE_HARVEST_GODDESS_JEWEL = 0x25,
+    ITEM_ARTICLE_KAPPA_JEWEL = 0x26,
+    ITEM_ARTICLE_JEWEL_OF_TRUTH = 0x27,
+    ITEM_ARTICLE_SPRING_SUN = 0x28,
+    ITEM_ARTICLE_SUMMER_SUN = 0x29,
+    ITEM_ARTICLE_AUTUMN_SUN = 0x2A,
+    ITEM_ARTICLE_WINTER_SUN = 0x2B,
+    ITEM_ARTICLE_BRACELET = 0x2C,
+    ITEM_ARTICLE_NECKLACE = 0x2D,
+    ITEM_ARTICLE_EARRINGS = 0x2E,
+    ITEM_ARTICLE_BROOCH = 0x2F,
+    ITEM_ARTICLE_WEEDS = 0x30,
+    ITEM_ARTICLE_STONES = 0x31,
+    ITEM_ARTICLE_BRANCHES = 0x32,
+    ITEM_ARTICLE_LITHOGRAPH = 0x33,
+    ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE = 0x34,
+    ITEM_ARTICLE_BALL = 0x35,
+    ITEM_ARTICLE_PIRATE_TREASURE = 0x36,
+    ITEM_ARTICLE_FOSSIL_OF_FISH = 0x37,
+    ITEM_ARTICLE_EMPTY_CAN = 0x38,
+    ITEM_ARTICLE_BOOTS = 0x39,
+    ITEM_ARTICLE_FISH_BONES = 0x3A,
+    ITEM_ARTICLE_KARENS_WINE = 0x3B,
+    ITEM_ARTICLE_POPURIS_MUD_BALL = 0x3C,
+    ITEM_ARTICLE_ANNS_MUSIC_BOX = 0x3D,
+    ITEM_ARTICLE_MARYS_GREAT_BOOK = 0x3E,
+    ITEM_ARTICLE_ELLIS_PRESSED_FLOWER = 0x3F,
+    ITEM_ARTICLE_ALBUM_1 = 0x40,
+    ITEM_ARTICLE_ALBUM_2 = 0x41,
+    ITEM_ARTICLE_ALBUM_3 = 0x42,
+    ITEM_ARTICLE_ALBUM_4 = 0x43,
+    ITEM_ARTICLE_ALBUM_5 = 0x44,
+    ITEM_ARTICLE_ALBUM_6 = 0x45,
+    ITEM_ARTICLE_ALBUM_7 = 0x46,
+    ITEM_ARTICLE_ALBUM_8 = 0x47,
+    ITEM_ARTICLE_ALBUM_9 = 0x48,
+    ITEM_ARTICLE_ALBUM_10 = 0x49,
+    ITEM_ARTICLE_ALBUM_11 = 0x4A,
+    ITEM_ARTICLE_ALBUM_12 = 0x4B,
+    ITEM_ARTICLE_ALBUM_13 = 0x4C,
+    ITEM_ARTICLE_ALBUM_14 = 0x4D,
+    ITEM_ARTICLE_ALBUM_15 = 0x4E,
+    ITEM_ARTICLE_BAND_AID = 0x4F,
+    ITEM_ARTICLE_BOOK = 0x50,
+    ITEM_ARTICLE_PERFUME = 0x51,
+    ITEM_ARTICLE_PHOTO = 0x52,
+    ITEM_ARTICLE_PLANT_ENCYCLOPEDIA = 0x53,
+    ITEM_ARTICLE_INVITATION = 0x54,
+    ITEM_ARTICLE_DRESS = 0x55,
+    ITEM_ARTICLE_FACIAL_PACK = 0x56,
+    ITEM_ARTICLE_SKIN_LOTION = 0x57,
+    ITEM_ARTICLE_SUNBLOCK = 0x58,
+    ITEM_ARTICLE_LUMBER = 0x59,
+    ITEM_ARTICLE_GOLDEN_LUMBER = 0x5A,
+    ITEM_ARTICLE_ANIMAL_FODDER = 0x5B,
+    ITEM_ARTICLE_CHICKEN_FEED = 0x5C,
+    ITEM_ARTICLE_LOTTERY = 0x5D,
+    ITEM_ARTICLE_FRISBEE = 0x5E,
+    ITEM_ARTICLE_NONE = 0x5F,
+};
 
 /* Blacksmith order IDs shared by all four targets. The complete 1-37 order
  * sequence is confirmed independently by each target's order-collection
@@ -4367,7 +2997,7 @@ typedef enum LetterId
  *
  * 四个目标版本共用的锻冶屋订单 ID。完整的 1-37 顺序已由每个目标版本的
  * 订单领取脚本及引擎分派逻辑分别确认；0 表示当前没有订单。 */
-typedef enum BlacksmithOrderId
+enum BlacksmithOrderId
 {
     BLACKSMITH_ORDER_NONE = 0,
     BLACKSMITH_ORDER_SICKLE_COPPER = 1,
@@ -4407,7 +3037,7 @@ typedef enum BlacksmithOrderId
     BLACKSMITH_ORDER_MAYONNAISE_MAKER = 35,
     BLACKSMITH_ORDER_CHEESE_MAKER = 36,
     BLACKSMITH_ORDER_YARN_MAKER = 37,
-} BlacksmithOrderId;
+};
 
 /* Product family selected from a completed blacksmith order. All four
  * targets classify orders 1-30 as tools, 31-34 as accessories, and 35-37 as
@@ -4415,2501 +3045,25 @@ typedef enum BlacksmithOrderId
  *
  * 已完成锻冶屋订单的成品类别。四个目标版本都会先将订单 1-30 归为农具、
  * 31-34 归为饰品、35-37 归为加工机，再据此分派对应的领取对话与动作。 */
-typedef enum BlacksmithProductCategory
+enum BlacksmithProductCategory
 {
     BLACKSMITH_PRODUCT_CATEGORY_TOOL = 0,
     BLACKSMITH_PRODUCT_CATEGORY_ACCESSORY = 1,
     BLACKSMITH_PRODUCT_CATEGORY_MAKER = 2,
-} BlacksmithProductCategory;
+};
 
 /* Results returned while placing a completed blacksmith order. The same
  * values cover tools, accessories, and makers in all four targets.
  *
  * 领取锻冶屋成品时返回的放置结果。四个目标版本的农具、饰品和加工机均使用
  * 同一组值。 */
-typedef enum BlacksmithCollectionResult
+enum BlacksmithCollectionResult
 {
     BLACKSMITH_COLLECTION_HELD = 0,
     BLACKSMITH_COLLECTION_RUCKSACK = 1,
     BLACKSMITH_COLLECTION_STORAGE = 2,
     BLACKSMITH_COLLECTION_NO_SPACE = 3,
-} BlacksmithCollectionResult;
-
-/* Complete rucksack slot/result domain shared by all four targets. Successful
- * results are zero-based indices in the currently unlocked range; the native
- * upgrade routine proves an eight-slot physical maximum. -1 means that no
- * matching item or free slot exists. FoMT source returns unsigned -1 from all
- * four lookup helpers, and the MFoMT-US/JP native loops independently use the
- * same sentinel. Mary-C emits a named negative constant using the same
- * push-positive followed by integer-negation shape as a source-level `-1`, so
- * decompilation can expose this symbol without changing the original bytes.
- *
- * 四个目标版本共用的完整背包槽／查找结果域。成功时返回当前已解锁背包范围内
- * 从零开始的槽位编号；原生升级函数确认物理上限为八槽。-1 表示没有匹配物品
- * 或空闲槽。FoMT 源码的四个查找函数均返回无符号 -1，MFoMT-US/JP 的原生循环
- * 也分别确认使用相同哨兵值。Mary-C 会把具名负常量编译成与源码字面量 `-1`
- * 相同的“压入正数后取负”结构，因此反编译可以显示该符号而不改变原始字节。 */
-typedef enum RucksackSlotIndex
-{
-    RUCKSACK_SLOT_NOT_FOUND = -1,
-    RUCKSACK_SLOT_1 = 0,
-    RUCKSACK_SLOT_2 = 1,
-    RUCKSACK_SLOT_3 = 2,
-    RUCKSACK_SLOT_4 = 3,
-    RUCKSACK_SLOT_5 = 4,
-    RUCKSACK_SLOT_6 = 5,
-    RUCKSACK_SLOT_7 = 6,
-    RUCKSACK_SLOT_8 = 7,
-} RucksackSlotIndex;
-
-/* Result domain for the held tool-stack count. Positive values are ordinary
- * quantities (1-99) and intentionally remain numeric; -1 is the distinct
- * state in which no valid held tool stack exists. Named negative constants
- * preserve the VM's push-one followed by negation instruction shape, allowing
- * this state to be printed symbolically without weakening byte-exact rebuilds.
- *
- * 手持农具堆数量的返回域。正数 1-99 是普通数量，故意保留数字形式；-1 是
- * 当前不存在有效手持农具堆的独立状态。具名负常量会保留虚拟机“压入 1 后
- * 取负”的指令结构，因此可以在不削弱逐字节重建的前提下输出该状态符号。 */
-typedef enum ItemToolStackCount
-{
-    ITEM_TOOL_STACK_NOT_PRESENT = -1,
-} ItemToolStackCount;
-
-/* Result domain for AddArticleToRucksack, AddFoodToRucksack, and
- * AddToolToRucksack. The native result is the unsigned remainder of the
- * original request. Positive values are the ordinary number of copies that did
- * not fit; zero is the semantic state in which the complete request was added.
- * Invalid item IDs return the request unchanged. A negative requested_count is
- * reinterpreted as unsigned, so its returned remainder must not be treated as
- * an ordinary small positive count.
- *
- * AddArticleToRucksack、AddFoodToRucksack 与 AddToolToRucksack 的返回域。
- * 原生返回值是原请求的无符号余量。正数是未能装入的普通剩余数量；0 表示
- * 请求数量已全部加入。无效物品 ID 会原样返回请求数量；负的 requested_count
- * 会被重新解释为无符号数，其返回余量不能当作普通的小正数。 */
-typedef enum ItemUnaddedCount
-{
-    ITEM_UNADDED_COUNT_NONE = 0,
-} ItemUnaddedCount;
-
-/* Complete physical chicken-coop feed-trough index domain. All four vanilla
- * script sets independently map the eight coop feed-box interactions to slots
- * 01-08 in this order. The native capacity accessor exposes slots 01-04 before
- * the coop upgrade and 01-08 afterwards; the callable validates an index
- * against that current capacity. Values remain the engine's zero-based indices.
- *
- * 完整的鸡舍饲料槽物理索引域。四套原版脚本均独立证明，八个鸡舍饲料箱
- * 交互依次对应槽位 01-08。原生容量读取在扩建前开放槽位 01-04，扩建后开放
- * 槽位 01-08；callable 会按当前容量校验索引。数值仍是引擎的从 0 开始索引。 */
-typedef enum ChickenCoopFeedTroughIndex
-{
-    CHICKEN_COOP_FEED_TROUGH_SLOT_01 = 0,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_02 = 1,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_03 = 2,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_04 = 3,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_05 = 4,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_06 = 5,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_07 = 6,
-    CHICKEN_COOP_FEED_TROUGH_SLOT_08 = 7,
-} ChickenCoopFeedTroughIndex;
-
-/* Complete physical chicken-incubator index domain. All four vanilla script
- * sets map value 0 to the south incubator and value 1 to the north incubator.
- * The native capacity is one incubator before the coop upgrade and two after.
- *
- * 完整的鸡舍孵化箱物理索引域。四套原版脚本均把数值 0 映射到南侧孵化箱，
- * 把数值 1 映射到北侧孵化箱。原生容量在扩建前为一个，扩建后为两个。 */
-typedef enum ChickenCoopIncubatorIndex
-{
-    CHICKEN_COOP_INCUBATOR_SOUTH = 0,
-    CHICKEN_COOP_INCUBATOR_NORTH = 1,
-} ChickenCoopIncubatorIndex;
-
-/* Complete chicken-record slot domain shared by GetPlayerHeldChickenId and
- * chicken-selection interfaces. The native held-item getter accepts only kind
- * 3 and IDs 0-7; every other held-object state returns -1. Selection interfaces
- * use the same -1 value for no selection or cancellation, so the sentinel is
- * deliberately named ANIMAL_CHICKEN_SLOT_NONE rather than describing only one caller.
- * The numbered symbols are one-based for human readability, while their values
- * remain the engine's zero-based indices.
- *
- * GetPlayerHeldChickenId 与选鸡界面共用的完整鸡记录槽位域。原生手持物读取
- * 函数仅接受类别 3 及 ID 0-7；其他所有手持物状态均返回 -1。选择界面也以同一
- * -1 表示未选择或取消，因此哨兵有意命名为 ANIMAL_CHICKEN_SLOT_NONE，而不只描述某个
- * 调用者。符号为便于阅读采用从 1 开始的编号，实际值仍保持引擎使用的从 0
- * 开始索引。 */
-typedef enum AnimalChickenSlotIndex
-{
-    ANIMAL_CHICKEN_SLOT_NONE = -1,
-    ANIMAL_CHICKEN_SLOT_1 = 0,
-    ANIMAL_CHICKEN_SLOT_2 = 1,
-    ANIMAL_CHICKEN_SLOT_3 = 2,
-    ANIMAL_CHICKEN_SLOT_4 = 3,
-    ANIMAL_CHICKEN_SLOT_5 = 4,
-    ANIMAL_CHICKEN_SLOT_6 = 5,
-    ANIMAL_CHICKEN_SLOT_7 = 6,
-    ANIMAL_CHICKEN_SLOT_8 = 7,
-} AnimalChickenSlotIndex;
-
-/* Complete physical barn feed-trough selector domain. All four script sets
- * independently establish the physical layout: 0-3 are north-row slots 1-4,
- * 4-7 are south-row slots 1-4, 8-11 are north-row slots 5-8, and 12-15 are
- * south-row slots 5-8. Values 16-17 select the north and south pregnancy-stall
- * troughs through the handler's separate capacity-checked path.
- * The four ROMs also agree on their tile-patch origins: index 16 is (3, 8)
- * and index 17 is (3, 20), confirming north/south rather than east/west.
- * These are map-tile coordinates, not entity pixel coordinates.
- *
- * 完整的牛羊舍饲料槽选择域。四套脚本分别确认了物理布局：0-3 是北排 1-4，
- * 4-7 是南排 1-4，8-11 是北排 5-8，12-15 是南排 5-8。16-17 经处理函数中
- * 另一条容量检查路径分别选择北侧与南侧怀孕栏饲料槽。
- * 四个 ROM 的图块补丁起点也一致：16 为 (3, 8)，17 为 (3, 20)，确认是
- * 南北排列而非东西排列。这些是地图图块坐标，不是实体像素坐标。 */
-typedef enum BarnFeedTroughIndex
-{
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_01 = 0,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_02 = 1,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_03 = 2,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_04 = 3,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_01 = 4,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_02 = 5,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_03 = 6,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_04 = 7,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_05 = 8,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_06 = 9,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_07 = 10,
-    BARN_FEED_TROUGH_NORTH_ROW_SLOT_08 = 11,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_05 = 12,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_06 = 13,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_07 = 14,
-    BARN_FEED_TROUGH_SOUTH_ROW_SLOT_08 = 15,
-    BARN_PREGNANCY_FEED_TROUGH_NORTH = 16,
-    BARN_PREGNANCY_FEED_TROUGH_SOUTH = 17,
-} BarnFeedTroughIndex;
-
-/* Complete physical barn pregnancy-stall index domain. FoMT-US Barn's
- * method_0800D0C0 returns (32, 112 + 96 * index), and DayUpdate uses that
- * position for the animal linked to the selected pregnancy stall. Thus
- * value 0 is north and value 1 is south, consistent with the paired feed-box
- * interactions and the confirmed in-game layout. The native barn layout
- * exposes only the north stall before the upgrade and both afterwards.
- *
- * 完整的牛羊舍妊娠栏物理索引域。FoMT-US Barn 的 method_0800D0C0 返回
- * (32, 112 + 96 * 索引)，DayUpdate 将关联动物放到对应坐标。因此数值 0 为
- * 北侧，数值 1 为南侧，与配套饲料箱交互及已确认的游戏布局一致。扩建前只开放
- * 北侧栏，扩建后两栏均开放。 */
-typedef enum BarnPregnancyStallIndex
-{
-    BARN_PREGNANCY_STALL_NORTH = 0,
-    BARN_PREGNANCY_STALL_SOUTH = 1,
-} BarnPregnancyStallIndex;
-
-/* Stable animal-family selectors confirmed by all four ROM script sets and
- * the corresponding livestock source structures.
- *
- * 四套 ROM 脚本及相应畜牧源码结构共同确认的稳定动物类别选择器。 */
-typedef enum AnimalKind
-{
-    ANIMAL_KIND_HORSE = 0,
-    ANIMAL_KIND_COW = 1,
-    ANIMAL_KIND_SHEEP = 2,
-    ANIMAL_KIND_CHICKEN = 3,
-    ANIMAL_KIND_DOG = 4,
-} AnimalKind;
-
-/* Complete family-local animal-record slot domain. The shared barn has a
- * physical maximum of sixteen cow/sheep records and the coop uses the first
- * eight values for chickens. Horse and dog do not use this roster domain:
- * their native resolvers ignore the index argument. -1 is the native
- * no-selection/no-registered-animal sentinel returned by selector interfaces.
- * The animal family remains a separate AnimalKind argument.
- *
- * 完整的动物类别内记录槽位域。共享牛羊舍最多有十六个牛／羊记录，鸡舍使用
- * 前八个值。马与狗不使用此名册域，其原生解析器会忽略索引参数。-1 是选择界面
- * 及参赛登记读取函数返回的原生“未选择／未登记”哨兵；动物类别仍由独立的
- * AnimalKind 参数指定。 */
-typedef enum AnimalSlotIndex
-{
-    ANIMAL_SLOT_NOT_SELECTED = -1,
-    ANIMAL_SLOT_1 = 0,
-    ANIMAL_SLOT_2 = 1,
-    ANIMAL_SLOT_3 = 2,
-    ANIMAL_SLOT_4 = 3,
-    ANIMAL_SLOT_5 = 4,
-    ANIMAL_SLOT_6 = 5,
-    ANIMAL_SLOT_7 = 6,
-    ANIMAL_SLOT_8 = 7,
-    ANIMAL_SLOT_9 = 8,
-    ANIMAL_SLOT_10 = 9,
-    ANIMAL_SLOT_11 = 10,
-    ANIMAL_SLOT_12 = 11,
-    ANIMAL_SLOT_13 = 12,
-    ANIMAL_SLOT_14 = 13,
-    ANIMAL_SLOT_15 = 14,
-    ANIMAL_SLOT_16 = 15,
-} AnimalSlotIndex;
-
-/* Canonical spellings for the otherwise ignored index argument of horse and
- * dog handlers. The native resolver does not inspect this value; zero and one
- * are both retained because vanilla scripts physically use both encodings.
- * Other authored integers remain legal and are deliberately printed as raw
- * numbers rather than being mistaken for livestock roster slots.
- *
- * 马与狗 handler 中实际会被忽略的索引参数之规范写法。原生解析器不读取该值；
- * 原版脚本实际同时使用 0 和 1，因此保留两种物理编码。其他手写整数仍然合法，
- * 但会故意保持为裸数字，避免被误解成家畜名册槽位。 */
-typedef enum AnimalIgnoredPetIndexArgument
-{
-    ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO = 0,
-    ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ONE = 1,
-} AnimalIgnoredPetIndexArgument;
-
-/* Tool categories used by MFoMT's tool-experience query. The public order is
- * sickle, hoe, axe, hammer, watering can, and fishing rod; the engine maps the
- * first two to its older internal hoe/sickle storage order.
- *
- * MFoMT 农具经验查询使用的农具类别。对外顺序依次为镰刀、锄头、斧头、
- * 锤子、洒水壶和钓竿；引擎会把前两项映射到较早的“锄头/镰刀”内部存储顺序。 */
-typedef enum ItemToolKind
-{
-    ITEM_TOOL_KIND_SICKLE = 0,
-    ITEM_TOOL_KIND_HOE = 1,
-    ITEM_TOOL_KIND_AXE = 2,
-    ITEM_TOOL_KIND_HAMMER = 3,
-    ITEM_TOOL_KIND_WATERING_CAN = 4,
-    ITEM_TOOL_KIND_FISHING_ROD = 5,
-} ItemToolKind;
-
-/* Raw tool-experience requirements used by the blacksmith upgrade check in all
- * four targets. The selected upgrade material is an Article ID, while these
- * values are thresholds compared against the selected tool's unsigned 16-bit
- * experience. Mystrile and Mythic Stone both require the storage maximum.
- *
- * 四个版本铁匠升级判断使用的原始农具经验要求。升级材料使用 Article ID，
- * 下列数值则与所选农具的无符号16位经验比较。秘银与贤者之石均要求达到
- * 该字段的存储上限。 */
-typedef enum ItemToolExperienceRequirement
-{
-    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER = 6000,
-    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER = 18000,
-    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD = 36000,
-    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC = 65535,
-} ItemToolExperienceRequirement;
-
-/* Livestock-family selectors used specifically by the festival-entry screen.
- * This domain differs from AnimalKind: chicken is zero here, followed by
- * cow and sheep. All four ROM script sets use the same order.
- *
- * 祭典参赛选择界面专用的家畜类别。该编号域不同于 AnimalKind：鸡为 0，
- * 随后是牛和羊；四套 ROM 脚本使用相同顺序。 */
-typedef enum FestivalAnimalKind
-{
-    FESTIVAL_ANIMAL_CHICKEN = 0,
-    FESTIVAL_ANIMAL_COW = 1,
-    FESTIVAL_ANIMAL_SHEEP = 2,
-} FestivalAnimalKind;
-
-/* Interactive tutorial categories offered by Thomas during the opening farm
- * guidance. All four targets use the same two-value order.
- *
- * Thomas 在开场农场说明中提供的交互式教程类别。四个目标共用相同的两项顺序。 */
-typedef enum FarmingTutorialKind
-{
-    FARMING_TUTORIAL_CROPS = 0,
-    FARMING_TUTORIAL_ANIMALS = 1,
-} FarmingTutorialKind;
-
-/* Horse-race interface modes confirmed by the race-start and betting branches
- * in all four ROM script sets.
- *
- * 四套 ROM 的正式开赛与下注分支共同确认的赛马界面模式。 */
-typedef enum FestivalHorseRaceMode
-{
-    FESTIVAL_HORSE_RACE_MODE_BETTING = 0,
-    FESTIVAL_HORSE_RACE_MODE_COMPETE = 1,
-} FestivalHorseRaceMode;
-
-/* Results returned by the horse-race interface in both betting and player-
- * competition modes. All four event scripts dispatch the same four values:
- * -1 cancels the interface, 0 closes without a race result, 1 reports a player
- * victory, and 2 reports a player loss.
- *
- * 赛马界面在投注及玩家参赛模式下返回的结果。四个版本的事件脚本都分派相同的
- * 四个值：-1 表示取消界面，0 表示未产生比赛结果便关闭，1 表示玩家获胜，2 表示
- * 玩家落败。 */
-typedef enum FestivalHorseRaceInterfaceResult
-{
-    FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED = -1,
-    FESTIVAL_HORSE_RACE_INTERFACE_CLOSED_WITHOUT_RESULT = 0,
-    FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_WON = 1,
-    FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST = 2,
-} FestivalHorseRaceInterfaceResult;
-
-/* Horse-race entry generation modes confirmed by the invitation choice and
- * daily race-state reset scripts in all four targets.
- *
- * 四个目标的参赛邀请选项及每日赛马状态重置脚本共同确认的参赛阵容生成模式。 */
-typedef enum FestivalHorseRaceEntryMode
-{
-    FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY = 0,
-    FESTIVAL_HORSE_RACE_ENTRIES_INCLUDE_PLAYER_HORSE = 1,
-} FestivalHorseRaceEntryMode;
-
-/* Dog-frisbee interface modes confirmed by the beach practice and festival
- * contest scripts in all four targets.
- *
- * 四个目标的海滩自由练习与祭典比赛脚本共同确认的爱犬飞盘界面模式。 */
-typedef enum FestivalFrisbeeMode
-{
-    FESTIVAL_FRISBEE_MODE_PRACTICE = 0,
-    FESTIVAL_FRISBEE_MODE_CONTEST = 1,
-} FestivalFrisbeeMode;
-
-/* Livestock life-state values stored by the engine for cows, sheep, and
- * chickens. The daily-update code and the animal-death event independently
- * confirm 0 as alive, 1 as natural death, and 2 as death from neglect.
- *
- * 引擎为牛、羊、鸡保存的家畜生命状态。每日更新代码与动物死亡事件分别确认：
- * 0 为存活，1 为自然死亡，2 为照料不当导致的死亡。 */
-typedef enum LivestockLifeState
-{
-    LIVESTOCK_LIFE_STATE_ALIVE = 0,
-    LIVESTOCK_LIFE_STATE_DIED_NATURALLY = 1,
-    LIVESTOCK_LIFE_STATE_DIED_FROM_NEGLECT = 2,
-} LivestockLifeState;
-
-/* Cooking Festival dish-rating results. The native evaluator first checks the
- * current year's dish category, then grades stamina gain minus fatigue gain
- * against that category's thresholds. Event dialogue confirms the five graded
- * tiers; 5 is returned for an invalid or off-theme dish.
- *
- * 料理祭菜品评价结果。原生评价器先检查当年料理类别，再以“体力恢复减疲劳变化”
- * 对照该类别阈值评分。事件对话确认五个评价等级；无效或不合主题的料理返回 5。 */
-typedef enum FestivalCookingDishRating
-{
-    FESTIVAL_COOKING_DISH_RATING_EXCELLENT = 0,
-    FESTIVAL_COOKING_DISH_RATING_GREAT = 1,
-    FESTIVAL_COOKING_DISH_RATING_GOOD = 2,
-    FESTIVAL_COOKING_DISH_RATING_FAIR = 3,
-    FESTIVAL_COOKING_DISH_RATING_POOR = 4,
-    FESTIVAL_COOKING_DISH_RATING_INELIGIBLE = 5,
-} FestivalCookingDishRating;
-
-/* Candidate indices selected for the Moon-Viewing Festival. The engine uses
- * the same numeric range in both games, but each index names a bachelorette
- * in FoMT and a bachelor in MFoMT. These are returned indices, not the native
- * character IDs or the selector's internal scan order. See
- * SelectMoonViewingPartner for its marriage, eligibility, threshold, tie and
- * fallback rules.
- *
- * 赏月节同行候选人的索引。两款游戏使用相同的数字范围，但 FoMT 的每个索引
- * 对应女性候选人，MFoMT 则对应男性候选人。这些值是函数返回索引，不是原生
- * 人物 ID，也不是选择器内部扫描顺序。结婚、资格、门槛、同分及回退规则参见
- * SelectMoonViewingPartner。 */
-typedef enum FestivalMoonViewingPartner
-{
-    FESTIVAL_MOON_VIEWING_PARTNER_KAREN = 0,
-    FESTIVAL_MOON_VIEWING_PARTNER_ANN = 1,
-    FESTIVAL_MOON_VIEWING_PARTNER_POPURI = 2,
-    FESTIVAL_MOON_VIEWING_PARTNER_MARY = 3,
-    FESTIVAL_MOON_VIEWING_PARTNER_ELLI = 4,
-} FestivalMoonViewingPartner;
-
-/* Fireworks Festival partner-selection values. Zero means no invitation was
- * accepted; values 1-5 identify the accepted standard spouse candidate. The
- * numeric order differs from FestivalMoonViewingPartner and is gender-specific.
- *
- * 烟火大会同行对象选择值。0 表示尚未接受任何邀请，1-5 表示已接受邀请的常规
- * 结婚候选人。其编号顺序不同于 FestivalMoonViewingPartner，并且男女版分别定义。 */
-typedef enum FestivalFireworksPartner
-{
-    FESTIVAL_FIREWORKS_PARTNER_NONE = 0,
-    FESTIVAL_FIREWORKS_PARTNER_KAREN = 1,
-    FESTIVAL_FIREWORKS_PARTNER_POPURI = 2,
-    FESTIVAL_FIREWORKS_PARTNER_MARY = 3,
-    FESTIVAL_FIREWORKS_PARTNER_ELLI = 4,
-    FESTIVAL_FIREWORKS_PARTNER_ANN = 5,
-} FestivalFireworksPartner;
-
-/* Core calendar/time, player-condition, farm-facility, storage, and inventory
- * variables. FoMT's VarGet dispatch reads the player's stored birthday and
- * calls the Farmer stamina/fatigue, FarmHouse, Coop, Barn, and Rucksack
- * getters for the IDs below. MFoMT-US and MFoMT-JP retain equivalent dispatch
- * cases for the proven core fields in this range; ID 53 is deliberately
- * excluded because its two native access paths differ and no vanilla script
- * identifies the field. Vanilla scripts use
- * 8/9 to exclude the player's birthday from other calendar events and use
- * 10-12 for stamina-percentage and fatigue dialogue. The field handlers add
- * one or six units to ID 40 for branches or stumps, while the beehive script
- * reads ID 43 before harvesting and the daily farm update restores it. ID 13
- * is the Mystic Berry state set by ObtainMysticBerry; its Farmer fatigue path
- * halves positive fatigue gain after acquisition. IDs 17-19 are the Mountain,
- * Town, and Seaside Cottage ownership bits. The two event callables set bits 0
- * and 2 respectively, while the Town Cottage inspection/purchase path reads
- * bit 1. FoMT source and both MFoMT ROM regions preserve this ordering.
- * IDs 45-52 expose the step counter, child age/walking state and birthday,
- * elapsed married days, and the stored wedding date. From ID 54 onward the
- * two game families diverge: FoMT enumerates six final player-event timer
- * accessors and five final rival-event timers, whereas MFoMT enumerates eight
- * bachelor player-event accessors and five rival timers. The player-event
- * accessor first requires the final player-event count (5), but then calls a
- * bugged native getter that reads the rival-event timer; the rival accessor
- * requires count 4 and reads that same timer normally. The duplicate eight-
- * byte getter bodies are independently present in all four ROMs. The public
- * names therefore expose the bug instead of pretending that the inaccessible
- * player-event timer was returned. The following dog and horse accessors are
- * shifted by two slots in MFoMT. FoMT source establishes the field contract;
- * MFoMT-US and MFoMT-JP native dispatches independently confirm the character
- * order, duplicate getter behavior, and shifted animal fields. FoMT ID 53
- * records whether Ann, Karen, or Popuri
- * continues helping her family business after marriage; MFoMT retains a
- * native field at the corresponding slot but lacks equivalent script evidence
- * and therefore keeps that ID as an explicit UNKNOWN_SLOT placeholder.
- * The named heart-event fields below come from the actual event writers rather
- * than an assumed contiguous layout: every symbol is written by the matching
- * black/purple/blue/yellow-heart, proposal, wedding, or nickname script in
- * both regions. Separate `*_CHOICE` fields are named only where that script
- * demonstrably stores the player's branch result. Unproven gaps deliberately
- * remain explicit UNKNOWN_SLOT placeholders. In particular, MFoMT 86, 94,
- * 96, and 115 have no access in either regional script set; the adjacent Kai,
- * Cliff, and Doctor events do not persist choices there. MFoMT-US/JP Ghidra
- * VarGet tables independently confirm every physical slot from 72 through 120.
- * The five rival-couple groups are likewise named from their four concrete
- * event writers followed by the wedding writer. MFoMT shifts the whole family
- * by eight slots. Rick and Karen alone have a second wedding entry in which
- * Popuri introduces the ceremony; it remains a distinct state field in both
- * games. Neutral event numbers are retained because the local source and ROM
- * evidence proves order and participants, but not an official heart-color
- * label for every rival stage.
- * Each rival wedding then has two boolean control fields. `*_DEFERRED` is set
- * when the player answers “not now”, suppresses the first invitation, and
- * installs the after-work attendance choice. `*_MISSED` is set only when the
- * active wedding reaches the overnight “cannot go outside” cleanup; the next
- * daily update clears it, applies the missed-wedding friendship penalty, and
- * finalizes the couple as married. All four script sets use the same behavior.
- * The first shared town-event block starts at 226 in FoMT and 234 in MFoMT.
- * Matching US/JP dispatchers and event writers prove the same eight-slot
- * gender shift for the festival announcement, collapse recovery, Lillia/Rick/
- * Popuri/Kai family events, Joanna's phone calls, Saibara's visits to Ellen,
- * and Gray's friendship event with Kai. Unused holes remain deliberately
- * unnamed instead of being inferred from adjacency.
- * FoMT 293 and MFoMT 301 are Cliff's collapse-followup delay counters. Their
- * respective daily scripts increment the counter while the adjacent followup
- * state is 1 and complete that state after the counter has passed 2.
- * FoMT 275 and MFoMT 283 are the same extra read-only eligibility gate in
- * Ellen's yarn-gift path: both regions require the slot to equal zero before
- * calling the stocking-knitting event. No vanilla script writes either slot,
- * and the event separately writes VAR_HAS_STOCKING and
- * VAR_ELLEN_KNITS_STOCKING_EVENT_STATE. Its production cause remains unknown,
- * but its sole proven consumer supports the narrower behavioral name
- * VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED: when set, yarn falls back
- * to the ordinary favorite-gift response. It must not be named as either of
- * those neighboring storage concepts. FOMT
- * Studio's FoMT flag database also leaves physical slot 275 (`0x113`) as the
- * generic `Flag_0x113`; its similarly numbered animation and script tables are
- * different ID domains and provide no variable semantics. The native
- * VarGet dispatchers store an indirect pointer to the first table entry; using
- * that real base and following the shared accessors proves a one-bit field
- * in all four targets: FoMT save byte 0x217C bit 7, MFoMT byte 0x2195 bit 5.
- * The Mary-C boolean binding and behavioral name do not imply a producer or
- * broader event identity.
- * A complete scan of all four vanilla script sets finds no other semantic
- * event producer for a still-unknown event-range slot. Their apparent repeated
- * reads come only from the shared shop-counter guard, which ORs every candidate
- * event field against value 1 to block shopping while any event is active.
- * FoMT slot 449 has one additional write in both regions: the daily world-state
- * reset clears it to zero together with the surrounding seasonal-event fields.
- * That reset establishes daily event-state storage, but neither it nor the
- * generic guard identifies the owning event, so the slot must remain unknown
- * rather than being named from its neighbors.
- * FoMT 420 and MFoMT 464 are the Harvest Festival active lifecycle fields.
- * Festival setup writes 1, normal completion or the following daily rollover
- * writes 2, and an aborted pre-judging exit can restore 0.
- * FoMT 423 and MFoMT 467 are boolean slots immediately after their respective
- * Harvest Festival blocks. Both daily-reset scripts clear them, but no retail
- * script reads either slot or writes a nonzero value. A FoMT native aligned-
- * literal/reference scan likewise finds no direct bit-4 consumer or producer
- * outside the generic accessors. The native VarGet/VarSet tables independently
- * prove that FoMT-US slot 423 is save offset 0x21A0 bit 4 and MFoMT-US slot
- * 467 is save offset 0x21C1 bit 4. Their JP counterparts independently mask
- * the same slots to one bit and store them at bit 4 of offsets 0xA0 and 0xC1
- * respectively in the region-specific save substructure. Physical position
- * and reset grouping still do not prove that either stores a festival result.
- * Both targets therefore retain explicit UNKNOWN_SLOT names with a boolean
- * domain.
- * The four gaps immediately after the special-spouse family blocks are not
- * omitted table entries. FoMT 381-383/385 and MFoMT 411-413/415 each have
- * real two-bit VarGet/VarSet storage handlers. The complete vanilla script
- * corpora only read them through the generic "any event active" guard and
- * contain no individual writer that establishes their meaning. MFoMT-US
- * Ghidra additionally confirms the packed save fields at 0x21B6-0x21B7,
- * while MFoMT-JP independently retains valid handlers despite its regional
- * save-layout packing difference. They therefore remain explicit unknown
- * slots instead of being mislabeled from the neighboring spouse or festival
- * fields.
- * Thanksgiving uses different physical layouts in the two games. In FoMT,
- * 386-390 record the five spring gift exchanges, while 438-447 alternate a
- * candidate's winter visit lifecycle with the pending received-gift marker.
- * In MFoMT, 421-425 record exchange completion for the five standard
- * bachelors, while 428-433 are per-character interaction states reused by
- * winter visits and reciprocal-gift dialogue; the latter group therefore is
- * intentionally not described as a simple boolean visit flag.
- * Two later runtime fields retain the same meaning at gender-specific IDs.
- * GAMECUBE_LINK_LEVEL is the Harvest Goddess mediated GBA/GameCube link
- * progress accumulator (capped at 138 in FoMT and 158 in MFoMT).
- * SHARED_CALLED_SCRIPT_ARGUMENT is the explicit integer channel used to pass
- * context through argument-free CallScript calls; it is transient plumbing,
- * not a persistent story flag.
- * Starry Night is modeled separately. FoMT has five invitation and five
- * candidate-household event fields plus the married farmhouse event. Its next
- * fields are Thomas's winter-25 stocking visit state and route token, followed
- * by the New Year's Eve noodle and New Year sunrise event states. MFoMT has ten
- * invitation fields, five female-friend household
- * events, a shared married-spouse farmhouse event, and five ordered bachelor
- * event slots. Slot 518 is Kai's position immediately before the independently
- * written Cliff, Doctor, Rick, and Gray fields. The daily reset and global
- * event-active guard preserve it even though vanilla winter scheduling leaves
- * no script writer for Kai's reserved event state.
- * FoMT fields 467-481 are one-time recipe-teaching states. Each corresponding
- * character dialogue checks the field, friendship threshold, gift category,
- * and first-gift status before teaching a recipe and setting the field.
- * FoMT fields 482-495 are the television series/program cursors advanced by
- * the Friday daily update. The Harvest Goddess number game also advances its
- * own cursor while a session is being played; Fishing Hour combines its
- * four-entry cursor with the current season.
- * FoMT fields 513-524 guard one-time local GameCube-link milestones. Each is
- * set alongside SetLocalLinkMilestone after its concrete completion predicate
- * succeeds. Slot 523 intentionally describes the shipped predicate literally:
- * it checks mountain cottage twice and seaside cottage once, not town cottage.
- * Received link milestones 39-48 set FoMT fields 496-505 as pending one-shot
- * dialogue notifications for Van, Lou/Ruby, seven named villagers, or the Harvest
- * Sprites. Field 506 separately queues Van's next album-unlock dialogue.
- * Fields 508 and 510 track Lou/Ruby recipes learned and pending respectively.
- * Field 507 brackets a single link-level/recipe update and is independently
- * identified as the GameCube sync-active field. Field 509 is the pending
- * Lou/Ruby reward-dialogue counter: the dialogue checks its quantity and
- * decrements it after handling a pending reward, as MFoMT does with 595.
- * This consumer-side name does not imply that the external link writer's
- * complete update contract has been established. Fields 511-512 enable the Van
- * and Lou/Ruby introduction events after the corresponding received milestones.
- * The script-visible Jewel of Truth acquisition guards are named by their
- * exact source: refrigerator, calendar, bookshelf, Harvest Goddess math quiz,
- * dog house, street lamp, and water tank. Native merchandise handlers further
- * identify 527 as the 1,000-medal horse-race prize and 528 as Won's item-ID
- * 0x27 offer costing 50,000G.
- * FoMT fields 535-571 and MFoMT fields 627-663 are the unlock levels for the
- * 37 A Wonderful Life profiles shown by farmhouse bookshelf
- * reference pages 18-54. Their names follow the explicit ShowReferencePage
- * argument and the ReferencePageId table, not a positional character guess.
- * The profile-text filter independently maps page marker 32 (Child) to FoMT
- * field 536 and MFoMT field 628 in both regions; the catalogue menu does not
- * expose a separate selectable Child row, but the stored unlock field is real.
- * FoMT daily interaction fields 572-579 cover the day-start golden-lumber
- * snapshot, once-per-day Harvest Goddess/Kappa offerings, their cyclic reward
- * counters, daily confession use, farmhouse entry, and the confessional
- * blessing required by the Harvest Goddess proposal. The offering counters
- * are cyclic cumulative counters, not uninterrupted-day streaks.
- * FoMT fields 581-585 are transient rival-wedding routing states, one for
- * each couple. The event dispatcher sets one when the final rival wedding is
- * due but cannot enter its normal branch immediately; church/entrance routing
- * consumes it, and the daily rollover either clears it after attendance or
- * finalizes the marriage. Field 586 counts elapsed wedding anniversaries and
- * gates the fiftieth-anniversary event. Fields 587-588 guard the one-time
- * Power Berries awarded for winning the horse race and Frisbee tournament.
- * Field 589 is Zack's eight-entry cyclic advice cursor when the shipping bin
- * is empty.
- * FoMT 466 and MFoMT 527 are write-only New Year sunrise scene markers. The
- * byte-identical event position writes 1 after the player reaches the viewing
- * point and immediately before the sunrise-effect callables. Complete vanilla
- * script access and MFoMT native storage-reference analysis find no reader, so
- * the name deliberately describes the observed write rather than claiming the
- * field enables or controls the effect.
- * MFoMT fields 523-526 mirror the verified Thomas stocking visit, route token,
- * New Year's Eve noodle festival, and New Year sunrise lifecycles. Fields
- * 528-532 are the three-state introduction-event lifecycles for Karen, Popuri,
- * Ann, Mary, and Elli.
- * MFoMT fields 533-547 are the same fifteen one-time character recipe lessons
- * as FoMT at their girl-version positions. Fields 548-561 are the corresponding
- * television series/program cursors; both MFoMT regions use the same order.
- * Received MFoMT link milestones 39-48 queue the same ten one-shot dialogue
- * notifications as FoMT in fields 562-571. Later milestones 49-60 use a second
- * topic-specific dialogue family in fields 572-583: Thomas/cooking records,
- * Murrey, the strange forest creature, the valley lizard, Tartan, Hugh's track
- * record, Takakura, Cody, the land turtle, the Chihuahua, Griffin, and the
- * moving teddy bear. The names describe the actual English dialogue topics.
- * MFoMT field 593 is the same GameCube-link update critical-section marker as
- * FoMT 507: both scripts write 1 immediately before updating Lou/Ruby's pending
- * recipe count and restore 0 immediately afterward. Fields 592, 594-596, and
- * 597-598 hold Van's album notification, Lou/Ruby's learned/reward/pending recipe
- * counts, and the Van/Lou-or-Ruby introduction gates. Field 595 is externally
- * read as Lou/Ruby's pending reward-dialogue count. Fields 599-610 are the common local-link milestone guards; 611-615
- * add MFoMT's ten-win guards for Frisbee, horse, chicken, cow, and sheep
- * contests. Field 616 advances Thomas's cooking-record response sequence.
- * The underlying capped win counters are 682-687 in Frisbee, horse, chicken,
- * cow, sheep, and cooking-festival order.
- * MFoMT fields 416-420 are the Spring Thanksgiving cookie exchanges with
- * Karen, Popuri, Mary, Elli, and Ann. Field 434 is Gourmet's corresponding
- * interaction state. Fields 437, 448-449, and 466 are the horse-race session,
- * Frisbee-tournament session/result, and Harvest Festival session phase.
- * Cooking Festival fields 443-445 record whether the player entered, the
- * native six-level dish rating returned by GetCookingFestivalDishRating, and
- * the entered dish's ItemFoodId used to draw its judging-table icon.
- * Fields 689-696 cover the Queen of the Night offering counter, four proven
- * achievement guards, Gourmet's monthly lunch/dinner visits, and the girls'
- * sleepover. Fields 698-702 are the five girls' cooking-request states;
- * 703-704 and 706-707 are Won-event and hundred-question-quiz completion
- * guards. Fields 709-717 record completion of the nine MFoMT television
- * dramas, and 718-720 count large, medium, and small fish in the pond.
- * Slots 697 and 705 have no vanilla script access and retain UNKNOWN_SLOT placeholders.
- * MFoMT 690 is also independently linked to the native recipe writer in both
- * regions: after recording a successful recipe, it compares the number of
- * marked records with the stored recipe-list count and sets the completion
- * byte when equal. VarGet(690) reads that same byte. This is a recorded
- * completion latch, not a fresh count comparison on every VarGet, and the
- * FoMT recipe writer does not have this additional completion update.
- * MFoMT fields 478-480 are the three Pumpkin Festival child-visitor
- * lifecycles for May, Stu, and Popuri. Field 481 is the married farmhouse
- * Pumpkin Festival event, and 492 is the married farmhouse Winter
- * Thanksgiving gift event. Field 500 gates Thomas's Winter 23 delivery of
- * Starry Night invitation letters and is completed before he presents the
- * eligible letters. US and JP use the same slots and the same 0=inactive,
- * 1=running, 2=completed lifecycle.
- * Fields 483, 485, 487, 489, 491, and 493-499 record the player's Winter
- * Thanksgiving gift interaction with Popuri, Ann, Elli, Karen, Mary, Kai,
- * Cliff, Doctor, Rick, Gray, Won, and Gourmet in that physical order; the
- * unused gaps remain explicit UNKNOWN_SLOT entries. The shipped Kai dialogue
- * checks Karen's 489 field while selecting its special chocolate response but correctly writes
- * Kai's 493 field afterward. This cross-read is preserved as an original game
- * behavior and is not used to merge the two symbols.
- * FoMT field 250 and MFoMT field 258 record Cliff's permanent winery
- * employment after the corresponding event. Their writers and the surrounding
- * eight-slot event-family shift independently establish the shared meaning.
- * FoMT 412-413 are the cow-festival session and the player's contest result.
- * MFoMT's script-visible Jewel of Truth guards are 618 and 621-626, matching
- * the same seven physical sources as FoMT; native-only 619-620 identify the
- * horse-race prize exchange and Won purchase respectively.
- * Fields 664-670 are the girl-version positions of the day-start golden-lumber
- * snapshot, Goddess/Kappa offering flags and cycles, confession use, and
- * farmhouse entry. Field 671 is specifically the church blessing required for
- * proposing to Kappa. Fields 673-677 are the five rival-wedding routing states,
- * followed by the anniversary count, horse/Frisbee Power Berry guards, and
- * Zack's empty-bin advice cursor in 678-681.
- *
- * 核心日期/时间、玩家状态、农场设施、库存和背包变量。FoMT 的 VarGet
- * 分发表会读取玩家生日，并调用 Farmer 体力/疲劳、FarmHouse、Coop、Barn
- * 和 Rucksack getter；MFoMT-US 与 MFoMT-JP 在此范围保留逐条指令完全相同的
- * 分支。原版脚本用 8/9 在其他日历事件中排除玩家生日，用 10-12 选择体力百分比
- * 与疲劳对话。编号 13 是 ObtainMysticBerry 设置的神秘果实状态；获得后，Farmer
- * 疲劳路径会把正疲劳增量减半。编号 17-19 依次是山中、镇上和海边别墅的所有权
- * 位：两个事件 callable 分别设置第 0、2 位，镇上别墅的查看/购买路径读取第 1 位；
- * FoMT 源码与 MFoMT 两个地区 ROM 都保持这一顺序。田地处理器会在处理树枝/树桩
- * 时分别向编号 40 增加 1/6 份木材；蜂巢脚本会在采蜜前读取编号 43，农场每日
- * 更新会重置它。
- * 编号 45-52 依次公开步数、孩子年龄/学步状态与生日、结婚经过天数及保存的
- * 婚礼日期。从编号 54 起男女版发生分歧：FoMT 依次提供六位结婚候选人的最终
- * 玩家事件计时访问器和五组最终情敌事件计时；MFoMT 则提供八位男性候选人的
- * 玩家事件访问器及五组情敌事件计时。玩家事件访问器会先要求玩家事件计数达到
- * 最终状态 5，却随后调用一个错误的原生 getter，实际读取情敌事件计时；情敌事件
- * 访问器要求计数达到 4，并正常读取同一个计时字段。四个 ROM 中都独立存在两份
- * 完全相同的八字节 getter 函数体。因此公开名称明确暴露该 bug，不再伪装成能够
- * 读取实际上没有返回的玩家事件计时。其后的狗与马字段在 MFoMT 中整体后移两个
- * 槽。FoMT 源码确认字段契约，MFoMT-US/JP 原生分发表又分别确认人物顺序、重复
- * getter 行为和动物字段偏移。FoMT 的编号 53 记录 Ann、Karen 或 Popuri
- * 婚后是否继续帮助各自的家庭生意；MFoMT 对应位置虽有原生字段，却没有等价的
- * 脚本证据，因此女孩版仍故意保留明确的 UNKNOWN_SLOT 占位。下方爱情事件字段来自实际写入脚本，
- * 而不是假定连续布局：每个符号都能在两个地区版本对应的黑心、紫心、蓝心、黄心、
- * 求婚、婚礼或昵称脚本中找到写入点。只有脚本明确另存玩家分支结果时才命名
- * `*_CHOICE` 字段，未证实的间隙继续保留 UNKNOWN_SLOT 占位。具体而言，MFoMT
- * 的 86、94、96、115 在 US/JP 两套脚本中均无访问；相邻的 Kai、Cliff、Doctor
- * 事件也没有在这些位置保存选择。MFoMT-US/JP 的 Ghidra VarGet 表又分别确认了
- * 72 到 120 的全部物理槽位。五组竞争情侣也由四个实际事件写入点
- * 加随后的婚礼写入点逐组命名；MFoMT 将整组编号后移八个槽。只有 Rick/Karen
- * 另有一个由 Popuri 引出婚礼的入口，因此两个游戏都保留独立字段。本地源码和
- * ROM 能确认事件顺序及参与人物，但不足以证明每一阶段的官方心色称呼，所以这里
- * 有意使用中性的事件序号。每组竞争情侣婚礼随后还有两个布尔控制字段：玩家回答
- * “现在不参加”时设置 `*_DEFERRED`，它会跳过首次邀请并安装下班后的再次询问；
- * 只有进行中的婚礼拖到过夜、进入“现在不能外出”的清理路径时才设置 `*_MISSED`。
- * 次日更新会清除此值、扣除缺席婚礼的友好度并把情侣婚姻状态最终写成已婚；四套
- * 脚本的行为一致。第一组共通城镇事件变量在 FoMT 从 226 开始，在 MFoMT 从 234
- * 开始。US/JP 对应的派发脚本和事件写入脚本共同确认：节日当日通知、昏倒恢复、
- * Lillia/Rick/Popuri/Kai 家庭事件、Joanna 电话、Saibara 探望 Ellen，以及 Gray
- * 与 Kai 的友情事件都遵循相同的男女版八槽偏移。未使用的间隙有意不命名，不凭
- * 相邻编号推测语义。FoMT 293 与 MFoMT 301 是 Cliff 昏倒后续事件的等待日计数；
- * 各自的每日脚本会在相邻后续状态为 1 时递增计数，并在计数超过 2 后完成该状态。
- * FoMT 275 与 MFoMT 283 是 Ellen 收到毛线时使用的同一项额外只读资格门控：
- * 两个地区版本都要求该槽为 0，才会调用编织袜子事件。四套原版脚本均不写入
- * 该槽，而事件本身另行写入 VAR_HAS_STOCKING 与
- * VAR_ELLEN_KNITS_STOCKING_EVENT_STATE。因此，在原生生产者和值域契约得到证实
- * 之前，仍不能推断它由哪个流程设置；但唯一已证实的消费者足以采用更窄的行为名
- * VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED：该位为真时，毛线会退回普通
- * “最喜欢礼物”响应。该名称不能被解释为上述任一相邻存储概念。FOMT
- * Studio 的 FoMT 标记数据库同样只把物理槽 275（`0x113`）记为通用
- * `Flag_0x113`；其中同编号的动画表和脚本表属于不同 ID 域，不能提供变量语义。
- * 原生 VarGet 分派器保存的是指向首个表项的间接指针；按该真实表首对齐后可证明：
- * 跟踪共享读写辅助函数后，四版均为一位字段：FoMT 为存档字节 0x217C 的位 7，
- * MFoMT 为字节 0x2195 的位 5。Mary-C 的布尔绑定不代表已证实具体事件归属。
- * 对四套原版脚本的完整扫描没有发现其他尚未命名事件区间槽的明确事件生产者。
- * 它们看似大量出现的读取全部来自各商店柜台共用的保护条件：该条件把所有候选
- * 事件字段与数值 1 逐项 OR，用来在任一事件活动时禁止购物。FoMT 的 449 在两个
- * 地区版本中另有一处写入：每日世界状态重置会把它与附近的季节事件字段一起清零。
- * 该写入能证明它是每日事件状态存储，却仍不能确定具体归属哪个事件；因此它与
- * 通用保护条件都不足以支持按相邻编号命名，该槽仍必须保留未知。
- * FoMT 420 与 MFoMT 464 是收获祭事件生命周期字段：节日场景初始化时写入 1，
- * 正常结束或随后每日更新时写入 2，评审前中止离场时可以恢复为 0。
- * FoMT 423 与 MFoMT 467 是紧随各自收获祭字段块之后的布尔槽。每日重置脚本会
- * 清零两者，但四套零售脚本都不读取它们，也不写入非零值；对 FoMT 原生对齐
- * 字面量与引用的扫描同样没有在通用访问器之外找到 bit 4 的直接消费者或生产者。
- * 原生 VarGet/VarSet 表分别证明 FoMT-US 槽 423 位于存档偏移 0x21A0 的 bit 4，
- * MFoMT-US 槽 467 位于存档偏移 0x21C1 的 bit 4；对应 JP 版本也各自独立将同一槽
- * 限制为一位，并分别写入地区版存档子结构偏移 0xA0、0xC1 的 bit 4。物理位置和
- * 重置分组仍不足以证明其中任一个保存“收获祭结果”。因此两个目标都保留明确的
- * UNKNOWN_SLOT 名称，同时记录其布尔取值域。
- * 特殊配偶家庭事件块后紧接的四个空缺并不是变量表漏项。FoMT 的 381-383、385
- * 与 MFoMT 的 411-413、415 都有真实的二位宽 VarGet/VarSet 存储处理器；四套
- * 原版脚本只在“任意事件正在进行”的总保护条件中读取这些槽，没有能够证明具体
- * 语义的独立写入点。Ghidra 进一步确认 MFoMT-US 将其打包在存档偏移
- * 0x21B6-0x21B7，而 MFoMT-JP 虽有地区版存档打包差异，也独立保留有效处理器。
- * 因此这些编号继续显式标为未知槽，不能按相邻的配偶或节日字段猜测命名。
- * 感恩祭在两个游戏中采用不同的物理布局：FoMT 的 386-390
- * 记录五位候选人的春季送礼，438-447 则按人物交替存放冬季登门事件生命周期与
- * “已经收到礼物、等待回礼”标记；MFoMT 的 421-425 记录五位常规男候选人的
- * 互赠完成状态，428-433 是按人物保存的交互状态，同时被冬季登门及回礼对话
- * 复用，因此后者不能错误描述成单纯的布尔登门标记。
- * 两个更靠后的运行时字段在男女版使用不同编号但保持相同语义：
- * GAMECUBE_LINK_LEVEL 是由女神界面维护的 GBA/GameCube 联动进度累计值（FoMT
- * 上限 138，MFoMT 上限 158）；SHARED_CALLED_SCRIPT_ARGUMENT 是无参数
- * CallScript 调用之间显式传递整数上下文的临时通道，不是持久剧情 Flag。
- * 星夜祭也按男女版分别建模：FoMT 有五个邀请状态、五个候选人家庭事件状态，
- * 以及一个婚后自宅事件；随后依次是 Thomas 冬 25 日袜子送礼事件及其离场路线
- * 标记、除夕荞麦面祭事件和元旦日出事件。MFoMT 有十个邀请状态、五个女性朋友
- * 家庭聚餐事件、一个婚后自宅配偶事件，以及五个按顺序排列的男候选人事件槽。
- * 518 是 Kai 的位置，紧接其后的是已有独立写入脚本的 Cliff、Doctor、Rick 与
- * Gray。虽然原版冬季日程没有为 Kai 留下脚本写入点，每日重置与全局“事件进行
- * 中”互斥检查仍保留这个预留事件状态槽。
- * FoMT 的 467-481 是一次性料理教学状态：对应人物的对话会先检查该字段、友好度
- * 门槛、礼物类别及当日首次送礼状态，讲授料理后再设置相应字段。
- * FoMT 的 482-495 是由周五每日更新推进的电视连续剧／节目游标。女神猜数字节目
- * 在单次游玩期间还会推进自己的游标；Fishing Hour 则把四项游标与当前季节组合。
- * FoMT 的 513-524 用于防止本地 GameCube 联动里程碑重复登记；每个字段都在相应
- * 完成条件成立并调用 SetLocalLinkMilestone 时写入。523 严格按原版实际条件命名：
- * 脚本检查山中别墅两次和海边别墅一次，并未检查镇上别墅。
- * 收到联动里程碑 39-48 后，FoMT 的 496-505 会分别排队 Van、Lou／Ruby、七位村民或
- * 小矮人的一次性联动对话；506 单独排队 Van 的下一张唱片解锁对话。508 与 510
- * 分别记录已学会及待领取的 Lou／Ruby 料理；507 会包围一次联动等级／料理更新，且
- * 外部状态表独立确认其为 GameCube 同步活动字段。509 是 Lou／Ruby 待处理奖励对话
- * 计数：对话判断数量并在处理待领取奖励后减一，MFoMT 的 595 也有相同的消费方式。
- * 这一基于读取／消费行为的命名不表示外部联动写入方的完整更新契约已经确认。
- * 511-512 在收到对应里程碑后开放 Van 与 Lou／Ruby 的
- * 初次登场事件。
- * 脚本可见的真实之玉取得状态按确切来源命名：冰箱、日历、书架、女神算术问答、
- * 狗屋、路灯和水槽。原生商品处理路径进一步确认 527 是赛马奖品兑换表中价值
- * 1000 枚奖牌的真实之玉，528 是 Won 商品表中 ID 0x27、价格 50000G 的真实之玉。
- * FoMT 的 535-571 与 MFoMT 的 627-663 是农舍书架资料页 18-54 所显示
- * 的 37 个《A Wonderful Life》人物档案解锁等级。名称依据脚本明确传入的
- * ShowReferencePage 参数及 ReferencePageId 表，而不是按人物位置猜测。资料
- * 文本过滤器又在两个游戏、两个地区中分别把页面标记 32（Child）映射到 FoMT
- * 槽 536 与 MFoMT 槽 628；目录菜单虽没有独立可选的 Child 行，存储字段真实存在。
- * FoMT 的每日交互字段 572-579 依次涵盖当日开始时的黄金资材快照、女神／河童
- * 每日一次献礼、两者的循环奖励计数、当日忏悔使用、自宅进入状态，以及向女神
- * 求婚所需的教堂祝福。献礼计数是循环累计值，并不要求连续每天献礼。
- * FoMT 的 581-585 是五组情敌婚礼各自的临时路由状态：最终婚礼到期但无法立即
- * 进入常规分支时由事件派发器写入，教堂／入口路由会读取它，日更则在出席后清除，
- * 或在未处理时完成结婚状态。586 累计已经度过的结婚纪念日，并用于触发第 50 次
- * 结婚纪念事件。587-588 分别防止赛马和飞盘大会冠军力量果实被重复领取；589 是
- * 出货箱为空时 Zack 给出的八条经营建议的循环游标。
- * FoMT 466 与 MFoMT 527 是只写的元旦日出场景标记。两版完全对应的事件都在玩家
- * 到达观景位置后、调用日出特效函数前立即写入 1；完整原版脚本访问记录与 MFoMT
- * 原生存储偏移引用分析均未发现读取者。因此名称只描述已观察到的场景写入，不把
- * 它猜成负责启用或控制特效的开关。
- * MFoMT 的 523-526 依次对应已经确认的 Thomas 袜子送礼事件、离场路线标记、
- * 除夕荞麦面祭事件和元旦日出事件。528-532 是 Karen、Popuri、Ann、Mary、Elli
- * 五个初次见面事件的三阶段生命周期状态。MFoMT 的 533-547 是与男孩版相同的
- * 15 个人物一次性料理教学状态；548-561 是相应的电视连续剧／节目游标，女孩版
- * US/JP 使用相同顺序。
- * MFoMT 收到联动里程碑 39-48 后，会在 562-571 排队与男孩版相同的十组一次性
- * 人物／小矮人对话。里程碑 49-60 在 572-583 使用另一组按主题区分的传闻对话：
- * Thomas／料理大会成绩、Murrey、森林怪物、山谷蜥蜴、Tartan、Hugh 的田径成绩、
- * Takakura、Cody、陆龟、吉娃娃、Griffin 和会动的泰迪熊。名称严格描述英文原版
- * 对话所说的主题。
- * MFoMT 593 与 FoMT 507 是同一个 GameCube 联动更新临界区标记：两版脚本都在
- * 更新 Lou／Ruby 待解锁料理计数前写入 1，完成后立即恢复为 0。592、594-596 与
- * 597-598 分别保存 Van 唱片通知、Lou／Ruby 已学／待播放奖励／待解锁料理数，
- * 以及 Van／Lou-or-Ruby 初次登场开放状态；595 会被该人物对话作为待播放奖励
- * 对话计数读取。
- * 599-610 是男女版共通的本地联动里程碑防重复字段；611-615 额外记录
- * 女孩版飞盘、赛马、鸡、牛、羊大会十胜里程碑。616 推进 Thomas 对料理大会成绩
- * 的分阶段回应。其底层累计胜场位于 682-687，依次为飞盘、赛马、鸡、牛、羊和
- * 料理大会，原版均封顶 100。
- * MFoMT 的 416-420 依次记录与 Karen、Popuri、Mary、Elli、Ann 的春季感恩节
- * 曲奇交换；434 是 Gourmet 的对应互动状态。437、448-449、466 分别是赛马大会
- * 会话状态、飞盘大会会话／结果以及收获祭阶段。料理祭的 443-445 依次记录玩家
- * 是否参赛、GetCookingFestivalDishRating 返回的六级料理评价，以及用于绘制
- * 评审桌图标的参赛料理 ItemFoodId。689-696 包含月下美人献花累计、
- * 四项已证实成就、Gourmet 每月午餐／晚餐来访及女孩留宿事件；698-702 是五位
- * 女孩的料理请求状态，703-704、706-707 是 Won 事件及百问测验完成状态。
- * 709-717 记录女孩版九套电视连续剧完结，718-720 保存鱼塘的大、中、小鱼数量。
- * 697、705 没有原版脚本访问，继续保留 UNKNOWN_SLOT 占位而不猜。
- * MFoMT 的 690 还已在 US／JP 分别追溯到原生料理记录写入方：成功记录料理后，
- * 比较已标记记录数与保存的料理列表总数，相等时设置完成字节；VarGet(690)
- * 读取的就是同一字节。这是保存下来的完成标记，不是每次 VarGet 时重新统计。
- * FoMT 的料理记录写入函数没有这一额外完成状态更新。
- * MFoMT 的 478-480 分别是 May、Stu、Popuri 三个南瓜祭上门索要点心事件的
- * 生命周期；481 是婚后自宅南瓜祭事件，492 是婚后自宅冬季感恩节送礼事件。
- * 500 控制 Thomas 在冬 23 日送达星夜祭邀请信的事件，并在展示符合条件的邀请信
- * 前写成完成。US 与 JP 使用相同槽位，并采用相同的 0=未激活、1=进行中、
- * 2=完成状态。
- * 483、485、487、489、491 及 493-499 按物理顺序记录玩家在冬季感恩节与
- * Popuri、Ann、Elli、Karen、Mary、Kai、Cliff、Doctor、Rick、Gray、Won、
- * Gourmet 的送礼互动；未使用间隙继续保留显式 UNKNOWN_SLOT。原版 Kai 对话在
- * 选择巧克力专用回应时读取了 Karen 的 489，但随后会正确写入 Kai 的 493。
- * 这是保留的原版交叉读取行为，
- * 不能据此把两个符号合并。
- * FoMT 的 250 与 MFoMT 的 258 都在对应事件后记录 Cliff 已获得酒庄长期工作；
- * 两边的实际写入点以及周围事件族整体后移八槽共同确认了这一共享语义。
- * FoMT 的 412-413 分别是牛祭会话状态和玩家参赛结果。
- * MFoMT 脚本可见的真实之玉取得状态位于 618、621-626，对应与男孩版相同的七个
- * 实体来源；原生路径可见的 619-620 分别对应赛马奖品兑换与 Won 商店购买。664-670 是女孩版的每日开始
- * 黄金资材快照、女神／河童献礼状态与循环计数、忏悔使用和自宅进入字段。671 明确
- * 是向河童求婚所需的教堂祝福。673-677 是五组情敌婚礼路由状态，随后 678-681
- * 依次为结婚纪念日累计、赛马／飞盘力量果实领取状态和 Zack 空出货箱建议游标。
- */
-typedef enum VarId
-{
-    VAR_YEAR = 0,
-    VAR_SEASON = 1,
-    VAR_DAY = 2,
-    VAR_HOUR = 3,
-    VAR_MINUTE = 4,
-    VAR_DAY_OF_WEEK = 5,
-    VAR_WEATHER_TODAY = 6,
-    VAR_WEATHER_TOMORROW = 7,
-    VAR_PLAYER_BIRTHDAY_SEASON = 8,
-    VAR_PLAYER_BIRTHDAY_DAY = 9,
-    VAR_PLAYER_STAMINA = 10,
-    VAR_PLAYER_MAX_STAMINA = 11,
-    VAR_PLAYER_FATIGUE = 12,
-    VAR_HAS_MYSTIC_BERRY = 13,
-    VAR_FARMHOUSE_UPGRADE_LEVEL = 14,
-    VAR_COOP_UPGRADE_LEVEL = 15,
-    VAR_BARN_UPGRADE_LEVEL = 16,
-    VAR_HAS_MOUNTAIN_COTTAGE = 17,
-    VAR_HAS_TOWN_COTTAGE = 18,
-    VAR_HAS_SEASIDE_COTTAGE = 19,
-    VAR_HAS_BATHROOM = 20,
-    VAR_HAS_REFRIGERATOR = 21,
-    VAR_HAS_SHELF = 22,
-    VAR_HAS_KITCHEN = 23,
-    VAR_HAS_CARPET = 24,
-    VAR_HAS_LARGE_BED = 25,
-    VAR_HAS_MIRROR = 26,
-    VAR_HAS_CLOCK = 27,
-    VAR_HAS_VASE = 28,
-    VAR_HAS_RECORD_PLAYER = 29,
-    VAR_HAS_STOCKING = 30,
-    VAR_STOCKING_ARTICLE_ID = 31,
-    VAR_HAS_KITCHEN_KNIFE = 32,
-    VAR_HAS_KITCHEN_FRYING_PAN = 33,
-    VAR_HAS_KITCHEN_POT = 34,
-    VAR_HAS_KITCHEN_MIXER = 35,
-    VAR_HAS_KITCHEN_WHISK = 36,
-    VAR_HAS_KITCHEN_ROLLING_PIN = 37,
-    VAR_HAS_KITCHEN_OVEN = 38,
-    VAR_HAS_KITCHEN_SEASONING_SET = 39,
-    VAR_STORED_LUMBER = 40,
-    VAR_BARN_STORED_FODDER = 41,
-    VAR_COOP_STORED_CHICKEN_FEED = 42,
-    VAR_BEEHIVE_HONEY_AVAILABLE = 43,
-    VAR_RUCKSACK_UPGRADE_LEVEL = 44,
-    VAR_PLAYER_STEP_COUNT = 45,
-    /* Native child age and birthday fields (46, 48, 49) are read-only through
-     * VarSet; attempted writes leave them unchanged. Use VarGet to read them.
-     * The walking state (47) has a separate set-only operation.
-     *
-     * 孩子年龄及生日字段（46、48、49）通过 VarSet 不可写；尝试写入不会
-     * 修改字段，应通过 VarGet 读取。学步状态（47）则有单独的只置位操作。 */
-    VAR_CHILD_AGE_DAYS = 46,
-    VAR_CHILD_CAN_WALK = 47,
-    VAR_CHILD_BIRTHDAY_SEASON = 48,
-    VAR_CHILD_BIRTHDAY_DAY = 49,
-    /* Days advanced after a pregnancy event completes, not days since marriage.
-     * Native daily updates stop at exactly 60; reads do not clamp edited data.
-     *
-     * 怀孕事件完成后推进的天数，不是结婚天数。
-     * 原生日更新在恰好60时停止；读取不会钳位修改过的数据。 */
-    VAR_DAYS_SINCE_PREGNANCY_EVENT = 50,
-    VAR_WEDDING_SEASON = 51,
-    VAR_WEDDING_DAY = 52,
-    VAR_SPOUSE_CONTINUES_FAMILY_WORK = 53,
-    VAR_BUGGED_KAREN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 54,
-    VAR_BUGGED_POPURI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 55,
-    VAR_BUGGED_MARY_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 56,
-    VAR_BUGGED_ELLI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 57,
-    VAR_BUGGED_ANN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 58,
-    VAR_BUGGED_HARVEST_GODDESS_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 59,
-    VAR_DAYS_SINCE_KAREN_FINAL_RIVAL_EVENT = 60,
-    VAR_DAYS_SINCE_POPURI_FINAL_RIVAL_EVENT = 61,
-    VAR_DAYS_SINCE_MARY_FINAL_RIVAL_EVENT = 62,
-    VAR_DAYS_SINCE_ELLI_FINAL_RIVAL_EVENT = 63,
-    VAR_DAYS_SINCE_ANN_FINAL_RIVAL_EVENT = 64,
-    VAR_DOG_GROWTH_STAGE = 65,
-    VAR_DOG_AFFECTION = 66,
-    VAR_HAS_HORSE = 67,
-    VAR_HORSE_GROWTH_STAGE = 68,
-    VAR_HORSE_AFFECTION = 69,
-    VAR_KAREN_BLACK_HEART_EVENT_STATE = 70,
-    VAR_KAREN_PURPLE_HEART_EVENT_STATE = 71,
-    VAR_KAREN_PURPLE_HEART_EVENT_CHOICE = 72,
-    VAR_KAREN_BLUE_HEART_EVENT_STATE = 73,
-    VAR_KAREN_YELLOW_HEART_EVENT_STATE = 74,
-    VAR_KAREN_PROPOSAL_EVENT_STATE = 75,
-    VAR_KAREN_MARRIAGE_STATE = 76,
-    VAR_KAREN_NICKNAME_EVENT_STATE = 77,
-    VAR_POPURI_BLACK_HEART_EVENT_STATE = 78,
-    VAR_POPURI_PURPLE_HEART_EVENT_STATE = 79,
-    VAR_POPURI_BLUE_HEART_EVENT_STATE = 80,
-    VAR_POPURI_BLUE_HEART_EVENT_CHOICE = 81,
-    VAR_POPURI_YELLOW_HEART_EVENT_STATE = 82,
-    VAR_POPURI_YELLOW_HEART_EVENT_CHOICE = 83,
-    VAR_POPURI_PROPOSAL_EVENT_STATE = 84,
-    VAR_POPURI_MARRIAGE_STATE = 85,
-    VAR_POPURI_NICKNAME_EVENT_STATE = 86,
-    VAR_ANN_BLACK_HEART_EVENT_STATE = 87,
-    VAR_ANN_PURPLE_HEART_EVENT_STATE = 88,
-    VAR_ANN_PURPLE_HEART_EVENT_CHOICE = 89,
-    VAR_ANN_BLUE_HEART_EVENT_STATE = 90,
-    VAR_ANN_BLUE_HEART_EVENT_CHOICE = 91,
-    VAR_ANN_YELLOW_HEART_EVENT_STATE = 92,
-    VAR_ANN_YELLOW_HEART_EVENT_CHOICE = 93,
-    VAR_ANN_PROPOSAL_EVENT_STATE = 94,
-    VAR_ANN_MARRIAGE_STATE = 95,
-    VAR_ANN_NICKNAME_EVENT_STATE = 96,
-    VAR_MARY_BLACK_HEART_EVENT_STATE = 97,
-    VAR_MARY_PURPLE_HEART_EVENT_STATE = 98,
-    VAR_MARY_PURPLE_HEART_EVENT_CHOICE = 99,
-    VAR_MARY_BLUE_HEART_EVENT_STATE = 100,
-    VAR_MARY_YELLOW_HEART_EVENT_STATE = 101,
-    VAR_MARY_PROPOSAL_EVENT_STATE = 102,
-    VAR_MARY_MARRIAGE_STATE = 103,
-    VAR_MARY_NICKNAME_EVENT_STATE = 104,
-    VAR_ELLI_BLACK_HEART_EVENT_STATE = 105,
-    VAR_ELLI_PURPLE_HEART_EVENT_STATE = 106,
-    VAR_ELLI_BLUE_HEART_EVENT_STATE = 107,
-    VAR_ELLI_BLUE_HEART_EVENT_CHOICE = 108,
-    VAR_ELLI_YELLOW_HEART_EVENT_STATE = 109,
-    VAR_ELLI_PROPOSAL_EVENT_STATE = 110,
-    VAR_ELLI_MARRIAGE_STATE = 111,
-    VAR_ELLI_NICKNAME_EVENT_STATE = 112,
-    VAR_RICK_KAREN_RIVAL_EVENT_1_STATE = 113,
-    VAR_RICK_KAREN_RIVAL_EVENT_2_STATE = 114,
-    VAR_RICK_KAREN_RIVAL_EVENT_3_STATE = 115,
-    VAR_RICK_KAREN_RIVAL_EVENT_4_STATE = 116,
-    VAR_RICK_KAREN_WEDDING_EVENT_STATE = 117,
-    VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE = 118,
-    VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE = 119,
-    VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED = 120,
-    VAR_RICK_KAREN_WEDDING_MISSED = 121,
-    VAR_POPURI_KAI_RIVAL_EVENT_1_STATE = 122,
-    VAR_POPURI_KAI_RIVAL_EVENT_2_STATE = 123,
-    VAR_POPURI_KAI_RIVAL_EVENT_3_STATE = 124,
-    VAR_POPURI_KAI_RIVAL_EVENT_4_STATE = 125,
-    VAR_POPURI_KAI_WEDDING_EVENT_STATE = 126,
-    VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE = 127,
-    VAR_POPURI_KAI_WEDDING_ATTENDANCE_DEFERRED = 128,
-    VAR_POPURI_KAI_WEDDING_MISSED = 129,
-    VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE = 130,
-    VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE = 131,
-    VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE = 132,
-    VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE = 133,
-    VAR_ANN_CLIFF_WEDDING_EVENT_STATE = 134,
-    VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE = 135,
-    VAR_ANN_CLIFF_WEDDING_ATTENDANCE_DEFERRED = 136,
-    VAR_ANN_CLIFF_WEDDING_MISSED = 137,
-    VAR_MARY_GRAY_RIVAL_EVENT_1_STATE = 138,
-    VAR_MARY_GRAY_RIVAL_EVENT_2_STATE = 139,
-    VAR_MARY_GRAY_RIVAL_EVENT_3_STATE = 140,
-    VAR_MARY_GRAY_RIVAL_EVENT_4_STATE = 141,
-    VAR_MARY_GRAY_WEDDING_EVENT_STATE = 142,
-    VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE = 143,
-    VAR_MARY_GRAY_WEDDING_ATTENDANCE_DEFERRED = 144,
-    VAR_MARY_GRAY_WEDDING_MISSED = 145,
-    VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE = 146,
-    VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE = 147,
-    VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE = 148,
-    VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE = 149,
-    VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE = 150,
-    VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE = 151,
-    VAR_ELLI_DOCTOR_WEDDING_ATTENDANCE_DEFERRED = 152,
-    VAR_ELLI_DOCTOR_WEDDING_MISSED = 153,
-    VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE = 154,
-    VAR_TV_SHOPPING_SHELF_DELIVERY_STATE = 155,
-    VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE = 156,
-    VAR_TV_SHOPPING_CARPET_DELIVERY_STATE = 157,
-    VAR_TV_SHOPPING_LARGE_BED_DELIVERY_STATE = 158,
-    VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE = 159,
-    VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE = 160,
-    VAR_TV_SHOPPING_POT_DELIVERY_STATE = 161,
-    VAR_TV_SHOPPING_MIXER_DELIVERY_STATE = 162,
-    VAR_TV_SHOPPING_WHISK_DELIVERY_STATE = 163,
-    VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE = 164,
-    VAR_TV_SHOPPING_OVEN_DELIVERY_STATE = 165,
-    VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE = 166,
-    VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE = 167,
-    VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE = 168,
-    VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE = 169,
-    VAR_POPURI_ANNIVERSARY_EVENT_STATE = 170,
-    VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE = 171,
-    VAR_ANN_ANNIVERSARY_EVENT_STATE = 172,
-    VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE = 173,
-    VAR_ELLI_ANNIVERSARY_EVENT_STATE = 174,
-    VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE = 175,
-    VAR_KAREN_ANNIVERSARY_EVENT_STATE = 176,
-    VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE = 177,
-    VAR_MARY_ANNIVERSARY_EVENT_STATE = 178,
-    VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE = 179,
-    VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE = 180,
-    VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE = 181,
-    VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE = 182,
-    VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE = 183,
-    VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE = 184,
-    VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE = 185,
-    VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE = 186,
-    VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE = 187,
-    VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE = 188,
-    VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE = 189,
-    VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE = 190,
-    VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE = 191,
-    VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE = 192,
-    VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE = 193,
-    VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE = 194,
-    VAR_POPURI_PREGNANCY_EVENT_STATE = 195,
-    VAR_ANN_PREGNANCY_EVENT_STATE = 196,
-    VAR_ELLI_PREGNANCY_EVENT_STATE = 197,
-    VAR_KAREN_PREGNANCY_EVENT_STATE = 198,
-    VAR_MARY_PREGNANCY_EVENT_STATE = 199,
-    VAR_POPURI_CHILDBIRTH_EVENT_STATE = 200,
-    VAR_ANN_CHILDBIRTH_EVENT_STATE = 201,
-    VAR_ELLI_CHILDBIRTH_EVENT_STATE = 202,
-    VAR_KAREN_CHILDBIRTH_EVENT_STATE = 203,
-    VAR_MARY_CHILDBIRTH_EVENT_STATE = 204,
-    VAR_POPURI_CHILD_FIRST_STEPS_EVENT_STATE = 205,
-    VAR_ANN_CHILD_FIRST_STEPS_EVENT_STATE = 206,
-    VAR_ELLI_CHILD_FIRST_STEPS_EVENT_STATE = 207,
-    VAR_KAREN_CHILD_FIRST_STEPS_EVENT_STATE = 208,
-    VAR_MARY_CHILD_FIRST_STEPS_EVENT_STATE = 209,
-    VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE = 210,
-    VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE = 211,
-    VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE = 212,
-    VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE = 213,
-    VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE = 214,
-    VAR_POPURI_CHILD_INJURY_EVENT_STATE = 215,
-    VAR_ANN_CHILD_INJURY_EVENT_STATE = 216,
-    VAR_ELLI_CHILD_INJURY_EVENT_STATE = 217,
-    VAR_KAREN_CHILD_INJURY_EVENT_STATE = 218,
-    VAR_MARY_CHILD_INJURY_EVENT_STATE = 219,
-    VAR_BARLEY_FOAL_OFFER_EVENT_STATE = 220,
-    VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE = 221,
-    VAR_DAYS_SINCE_FAILED_HORSE_YEAR_EVALUATION = 222,
-    VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE = 223,
-    VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE = 226,
-    VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE = 227,
-    VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE = 228,
-    VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE = 229,
-    VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE = 230,
-    VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE = 231,
-    VAR_KAREN_COMFORTS_LONELY_RICK_EVENT_STATE = 232,
-    VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE = 233,
-    VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE = 234,
-    VAR_BARLEY_AND_DOUG_DISCUSS_JOANNAS_PHONE_CALL_EVENT_STATE = 235,
-    VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE = 238,
-    VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE = 239,
-    VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE = 240,
-    VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE = 241,
-    VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE = 243,
-    VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB = 244,
-    VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB = 245,
-    VAR_TOLD_BASIL_ABOUT_GRAPE_HARVEST_JOB = 246,
-    VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB = 247,
-    VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB = 248,
-    VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE = 249,
-    VAR_CLIFF_WINERY_EMPLOYMENT_STATUS = 250,
-    VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE = 251,
-    VAR_MANNA_FLATTERS_JEFF_EVENT_STATE = 252,
-    VAR_BASIL_LETTER_ADVICE_EVENT_STATE = 253,
-    VAR_BASIL_LETTER_ADVICE_CHOICE = 254,
-    VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE = 255,
-    VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE = 256,
-    VAR_ANNA_COOKING_LESSONS_ACCEPTED = 257,
-    VAR_ANNA_COOKING_LESSON_EVENT_STATE = 258,
-    VAR_ANNA_COOKING_LESSONS_COMPLETED_COUNT = 259,
-    VAR_MARY_AND_GRAY_BOOK_AND_HEALTH_EVENT_STATE = 260,
-    VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE = 261,
-    VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE = 262,
-    VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE = 263,
-    VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX = 264,
-    VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE = 265,
-    VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE = 266,
-    VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE = 267,
-    VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE = 268,
-    VAR_DAYS_SINCE_HARRIS_AJA_LETTER_ADVICE = 269,
-    VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE = 270,
-    VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE = 271,
-    VAR_ELLEN_WHITE_FLOWER_DISCOVERY_EVENT_STATE = 272,
-    VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE = 273,
-    VAR_ELLEN_KNITS_STOCKING_EVENT_STATE = 274,
-    VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE = 277,
-    VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE = 278,
-    VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE = 279,
-    VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE = 280,
-    VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE = 281,
-    VAR_KAREN_AND_DUKE_DRINKING_CONTEST_EVENT_STATE = 282,
-    VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE = 283,
-    VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE = 284,
-    VAR_JEFF_BLOOD_TYPE_CORRECTION_EVENT_STATE = 285,
-    VAR_ELLI_STUDIES_MEDICINE_FOR_ELLENS_LEGS_EVENT_STATE = 286,
-    VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE = 287,
-    VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE = 288,
-    VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE = 289,
-    VAR_PLAYER_SNEAKS_PAST_SLEEPING_CARTER_EVENT_STATE = 290,
-    VAR_CLIFF_COLLAPSES_IN_SNOW_EVENT_STATE = 291,
-    VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE = 292,
-    VAR_CLIFF_COLLAPSE_FOLLOWUP_DELAY_DAY_COUNTER = 293,
-    VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE = 294,
-    VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE = 295,
-    VAR_DOUG_AND_DUKE_ARGUMENT_EVENT_STATE = 296,
-    VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE = 297,
-    VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE = 298,
-    VAR_ANN_AND_CLIFF_SIBLING_COMPARISON_ARGUMENT_EVENT_STATE = 299,
-    VAR_POPURI_BRINGS_CUSTOMERS_TO_KAIS_BEACH_CAFE_EVENT_STATE = 300,
-    VAR_KAI_RETURNS_FOR_SUMMER_EVENT_STATE = 301,
-    VAR_KAI_RETURN_GREETING_EVENT_STATE = 302,
-    VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE = 303,
-    VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE = 304,
-    VAR_GOTZ_WORK_SUSPENDED = 305,
-    VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE = 306,
-    VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE = 307,
-    VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE = 308,
-    VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE = 309,
-    VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE = 310,
-    VAR_WON_INTRODUCTION_EVENT_STATE = 311,
-    VAR_WON_APPLE_CHALLENGE_EVENT_STATE = 312,
-    VAR_WON_VASE_PURCHASE_EVENT_STATE = 313,
-    VAR_VAN_INTRODUCTION_EVENT_STATE = 315,
-    VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE = 318,
-    VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE = 321,
-    VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE = 322,
-    VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE = 323,
-    VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE = 324,
-    VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE = 325,
-    VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE = 326,
-    VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE = 328,
-    VAR_COLLECT_POWER_BERRY_EVENT_STATE = 329,
-    VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE = 330,
-    VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE = 331,
-    VAR_KAPPA_JEWEL_EXCHANGE_STATE = 332,
-    VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE = 337,
-    VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE = 338,
-    VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE = 339,
-    VAR_JEWELS_OF_TRUTH_FOUND_COUNT = 340,
-    VAR_JEWELS_OF_TRUTH_REWARD_STATE = 341,
-    VAR_SHOOTING_STAR_WISH_EVENT_STATE = 342,
-    VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE = 345,
-    VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE = 346,
-    VAR_ACHIEVEMENT_WALKED_1000000_STEPS_STATE = 347,
-    VAR_ACHIEVEMENT_WALKED_10000000_STEPS_STATE = 348,
-    VAR_ACHIEVEMENT_WALKED_100000000_STEPS_STATE = 349,
-    VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE = 350,
-    VAR_ACHIEVEMENT_SHIPPED_10000_ITEMS_STATE = 351,
-    VAR_ACHIEVEMENT_SHIPPED_100000_ITEMS_STATE = 352,
-    VAR_ACHIEVEMENT_SHIPPED_1000000_ITEMS_STATE = 353,
-    VAR_ACHIEVEMENT_SHIPPED_10000000_ITEMS_STATE = 354,
-    VAR_ACHIEVEMENT_SHIPPED_100000000_ITEMS_STATE = 355,
-    VAR_ACHIEVEMENT_SHIPPED_1000000000_ITEMS_STATE = 356,
-    VAR_ACHIEVEMENT_SHIPPED_EVERY_ITEM_KIND_STATE = 357,
-    VAR_ACHIEVEMENT_CAUGHT_10000_FISH_STATE = 358,
-    VAR_ACHIEVEMENT_CAUGHT_100000_FISH_STATE = 359,
-    VAR_ACHIEVEMENT_CAUGHT_1000000_FISH_STATE = 360,
-    VAR_ACHIEVEMENT_CAUGHT_10000000_FISH_STATE = 361,
-    VAR_ACHIEVEMENT_CAUGHT_100000000_FISH_STATE = 362,
-    VAR_ACHIEVEMENT_CAUGHT_1000000000_FISH_STATE = 363,
-    VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE = 364,
-    VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B100_STATE = 365,
-    VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B200_STATE = 366,
-    VAR_ACHIEVEMENT_REACHED_SPRING_MINE_BOTTOM_STATE = 367,
-    VAR_ACHIEVEMENT_COLLECTED_EVERY_SPRING_MINE_ITEM_STATE = 368,
-    VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE = 369,
-    VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE = 370,
-    VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE = 371,
-    VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE = 372,
-    VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE = 373,
-    VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE = 374,
-    VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE = 375,
-    VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE = 376,
-    VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE = 377,
-    VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE = 378,
-    VAR_HARVEST_GODDESS_CHILD_FIRST_STEPS_EVENT_STATE = 379,
-    VAR_HARVEST_GODDESS_CHILD_INJURY_EVENT_STATE = 380,
-    VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE = 384,
-    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN = 386,
-    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI = 387,
-    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY = 388,
-    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI = 389,
-    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN = 390,
-    VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE = 391,
-    VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED = 392,
-    VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT = 394,
-    VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE = 395,
-    VAR_COOKING_FESTIVAL_PLAYER_ENTERED = 399,
-    VAR_COOKING_FESTIVAL_PLAYER_DISH_RATING = 400,
-    VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID = 401,
-    VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE = 402,
-    VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED = 403,
-    VAR_FRISBEE_TOURNAMENT_RESULT = 405,
-    VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE = 406,
-    VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED = 407,
-    VAR_CHICKEN_FESTIVAL_RESULT = 409,
-    VAR_COW_FESTIVAL_INVITATION_EVENT_STATE = 410,
-    VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED = 411,
-    VAR_COW_FESTIVAL_SESSION_STATE = 412,
-    VAR_COW_FESTIVAL_PLAYER_RESULT = 413,
-    VAR_FIREWORKS_FESTIVAL_PARTNER = 415,
-    VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE = 416,
-    VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED = 417,
-    VAR_MUSIC_FESTIVAL_ACTIVE = 418,
-    VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE = 419,
-    VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED = 421,
-    VAR_HARVEST_FESTIVAL_SESSION_PHASE = 422,
-    VAR_UNKNOWN_022 = 423,
-    VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE = 424,
-    VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX = 425,
-    VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE = 426,
-    VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED = 427,
-    VAR_FALL_FESTIVAL_HORSE_RACE_RESULT = 429,
-    VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE = 430,
-    VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED = 431,
-    VAR_SHEEP_FESTIVAL_RESULT = 433,
-    VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE = 434,
-    VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE = 435,
-    VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE = 436,
-    VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE = 437,
-    VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE = 438,
-    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI = 439,
-    VAR_WINTER_THANKSGIVING_ANN_VISIT_EVENT_STATE = 440,
-    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ANN = 441,
-    VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE = 442,
-    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI = 443,
-    VAR_WINTER_THANKSGIVING_KAREN_VISIT_EVENT_STATE = 444,
-    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN = 445,
-    VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE = 446,
-    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY = 447,
-    VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE = 448,
-    VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX = 450,
-    VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED = 451,
-    VAR_STARRY_NIGHT_ANN_INVITATION_HANDLED = 452,
-    VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED = 453,
-    VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED = 454,
-    VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED = 455,
-    VAR_STARRY_NIGHT_POPURI_EVENT_STATE = 456,
-    VAR_STARRY_NIGHT_ANN_EVENT_STATE = 457,
-    VAR_STARRY_NIGHT_ELLI_EVENT_STATE = 458,
-    VAR_STARRY_NIGHT_KAREN_EVENT_STATE = 459,
-    VAR_STARRY_NIGHT_MARY_EVENT_STATE = 460,
-    VAR_STARRY_NIGHT_FARMHOUSE_SPOUSE_EVENT_STATE = 461,
-    VAR_THOMAS_STOCKING_DELIVERY_EVENT_STATE = 462,
-    VAR_THOMAS_STOCKING_GIFT_SELECTION = 463,
-    VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE = 464,
-    VAR_NEW_YEAR_SUNRISE_EVENT_STATE = 465,
-    VAR_RECIPE_LEARNED_FROM_LILLIA = 467,
-    VAR_RECIPE_LEARNED_FROM_BARLEY = 468,
-    VAR_RECIPE_LEARNED_FROM_SAIBARA = 469,
-    VAR_RECIPE_LEARNED_FROM_MANNA = 470,
-    VAR_RECIPE_LEARNED_FROM_BASIL = 471,
-    VAR_RECIPE_LEARNED_FROM_HARRIS = 472,
-    VAR_RECIPE_LEARNED_FROM_ELLEN = 473,
-    VAR_RECIPE_LEARNED_FROM_SASHA = 474,
-    VAR_RECIPE_LEARNED_FROM_DOCTOR = 475,
-    VAR_RECIPE_LEARNED_FROM_CARTER = 476,
-    VAR_RECIPE_LEARNED_FROM_DOUG = 477,
-    VAR_RECIPE_LEARNED_FROM_KAI = 478,
-    VAR_RECIPE_LEARNED_FROM_GOTZ = 479,
-    VAR_RECIPE_LEARNED_FROM_ZACK = 480,
-    VAR_RECIPE_LEARNED_FROM_CHEF = 481,
-    VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX = 482,
-    VAR_TV_MY_DEAR_PRINCESS_EPISODE_INDEX = 483,
-    VAR_TV_DUELING_CHEFS_EPISODE_INDEX = 484,
-    VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX = 485,
-    VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX = 486,
-    VAR_TV_AARON_CHANGES_EPISODE_INDEX = 487,
-    VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX = 488,
-    VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX = 489,
-    VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX = 490,
-    VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX = 491,
-    VAR_TV_MINE_RESEARCH_GROUP_EPISODE_INDEX = 492,
-    VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX = 493,
-    VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS = 494,
-    VAR_TV_FISHING_HOUR_SEGMENT_INDEX = 495,
-    VAR_GAMECUBE_LINK_VAN_DIALOGUE_PENDING = 496,
-    /* These fields are consumed by the same linked Inner Inn cook represented
-     * as Lou-or-Ruby above. FoMT-US `Lou`, MFoMT-US `Ruby`, and Japanese `ルウ` do not
-     * create separate characters or target-specific variable domains.
-     *
-     * 这些字段由上方以 Lou-or-Ruby 表示的同一位联动旅馆厨师使用。FoMT-US 的
-     * `Lou`、MFoMT-US 的 `Ruby` 与日版的 `ルウ`，并不代表不同人物或目标版本
-     * 专属变量域。 */
-    VAR_GAMECUBE_LINK_LOU_OR_RUBY_DIALOGUE_PENDING = 497,
-    VAR_GAMECUBE_LINK_ELLEN_DIALOGUE_PENDING = 498,
-    VAR_GAMECUBE_LINK_BARLEY_DIALOGUE_PENDING = 499,
-    VAR_GAMECUBE_LINK_RICK_DIALOGUE_PENDING = 500,
-    VAR_GAMECUBE_LINK_THOMAS_DIALOGUE_PENDING = 501,
-    VAR_GAMECUBE_LINK_JEFF_DIALOGUE_PENDING = 502,
-    VAR_GAMECUBE_LINK_CARTER_DIALOGUE_PENDING = 503,
-    VAR_GAMECUBE_LINK_GOTZ_DIALOGUE_PENDING = 504,
-    VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING = 505,
-    VAR_GAMECUBE_LINK_VAN_ALBUM_UNLOCK_DIALOGUE_PENDING = 506,
-    VAR_GAMECUBE_LINK_LOU_OR_RUBY_RECIPES_LEARNED = 508,
-    VAR_GAMECUBE_LINK_LOU_OR_RUBY_REWARD_DIALOGUES_PENDING = 509,
-    VAR_GAMECUBE_LINK_LOU_OR_RUBY_RECIPE_UNLOCKS_PENDING = 510,
-    VAR_GAMECUBE_LINK_VAN_INTRODUCTION_AVAILABLE = 511,
-    VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE = 512,
-    VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED = 513,
-    VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED = 514,
-    VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED = 515,
-    VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED = 516,
-    VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED = 517,
-    VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED = 518,
-    VAR_GAMECUBE_LINK_ONE_MILLION_STEPS_MILESTONE_RECORDED = 519,
-    VAR_GAMECUBE_LINK_FIFTY_YEARS_MILESTONE_RECORDED = 520,
-    VAR_GAMECUBE_LINK_TEN_THOUSAND_FISH_CAUGHT_MILESTONE_RECORDED = 521,
-    VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED = 522,
-    VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED = 523,
-    VAR_GAMECUBE_LINK_MYTHIC_TOOL_MILESTONE_RECORDED = 524,
-    VAR_GAMECUBE_LINK_LEVEL = 525,
-    VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED = 526,
-    VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED = 527,
-    VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON = 528,
-    VAR_JEWEL_OF_TRUTH_FROM_CALENDAR_COLLECTED = 529,
-    VAR_JEWEL_OF_TRUTH_FROM_BOOKSHELF_COLLECTED = 530,
-    VAR_JEWEL_OF_TRUTH_FROM_HARVEST_GODDESS_MATH_QUIZ_COLLECTED = 531,
-    VAR_JEWEL_OF_TRUTH_FROM_DOG_HOUSE_COLLECTED = 532,
-    VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED = 533,
-    VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED = 534,
-    VAR_GAMECUBE_LINK_AWL_PLAYER_PROFILE_LEVEL = 535,
-    VAR_GAMECUBE_LINK_AWL_CHILD_PROFILE_LEVEL = 536,
-    VAR_GAMECUBE_LINK_AWL_TAKAKURA_PROFILE_LEVEL = 537,
-    VAR_GAMECUBE_LINK_AWL_ROMANA_PROFILE_LEVEL = 538,
-    VAR_GAMECUBE_LINK_AWL_LUMINA_PROFILE_LEVEL = 539,
-    VAR_GAMECUBE_LINK_AWL_SEBASTIAN_PROFILE_LEVEL = 540,
-    VAR_GAMECUBE_LINK_AWL_WALLY_PROFILE_LEVEL = 541,
-    VAR_GAMECUBE_LINK_AWL_CHRIS_PROFILE_LEVEL = 542,
-    VAR_GAMECUBE_LINK_AWL_HUGH_PROFILE_LEVEL = 543,
-    VAR_GAMECUBE_LINK_AWL_GRANT_PROFILE_LEVEL = 544,
-    VAR_GAMECUBE_LINK_AWL_SAMANTHA_PROFILE_LEVEL = 545,
-    VAR_GAMECUBE_LINK_AWL_KATE_PROFILE_LEVEL = 546,
-    VAR_GAMECUBE_LINK_AWL_GALEN_PROFILE_LEVEL = 547,
-    VAR_GAMECUBE_LINK_AWL_NINA_PROFILE_LEVEL = 548,
-    VAR_GAMECUBE_LINK_AWL_DARYL_PROFILE_LEVEL = 549,
-    VAR_GAMECUBE_LINK_AWL_GUSTAFA_PROFILE_LEVEL = 550,
-    VAR_GAMECUBE_LINK_AWL_CODY_PROFILE_LEVEL = 551,
-    VAR_GAMECUBE_LINK_AWL_KASSEY_PROFILE_LEVEL = 552,
-    VAR_GAMECUBE_LINK_AWL_PATRICK_PROFILE_LEVEL = 553,
-    VAR_GAMECUBE_LINK_AWL_MURREY_PROFILE_LEVEL = 554,
-    VAR_GAMECUBE_LINK_AWL_TIM_PROFILE_LEVEL = 555,
-    VAR_GAMECUBE_LINK_AWL_LOU_OR_RUBY_PROFILE_LEVEL = 556,
-    VAR_GAMECUBE_LINK_AWL_NAMI_PROFILE_LEVEL = 557,
-    VAR_GAMECUBE_LINK_AWL_ROCK_PROFILE_LEVEL = 558,
-    VAR_GAMECUBE_LINK_AWL_GRIFFIN_PROFILE_LEVEL = 559,
-    VAR_GAMECUBE_LINK_AWL_MUFFY_PROFILE_LEVEL = 560,
-    VAR_GAMECUBE_LINK_AWL_CARTER_PROFILE_LEVEL = 561,
-    VAR_GAMECUBE_LINK_AWL_FLORA_PROFILE_LEVEL = 562,
-    VAR_GAMECUBE_LINK_AWL_VESTA_PROFILE_LEVEL = 563,
-    VAR_GAMECUBE_LINK_AWL_MARLIN_PROFILE_LEVEL = 564,
-    VAR_GAMECUBE_LINK_AWL_CELIA_PROFILE_LEVEL = 565,
-    VAR_GAMECUBE_LINK_AWL_HARDY_PROFILE_LEVEL = 566,
-    VAR_GAMECUBE_LINK_AWL_VAN_PROFILE_LEVEL = 567,
-    VAR_GAMECUBE_LINK_AWL_MOOKY_PROFILE_LEVEL = 568,
-    VAR_GAMECUBE_LINK_AWL_NAK_PROFILE_LEVEL = 569,
-    VAR_GAMECUBE_LINK_AWL_NIC_PROFILE_LEVEL = 570,
-    VAR_GAMECUBE_LINK_AWL_FLAK_PROFILE_LEVEL = 571,
-    VAR_GOLDEN_LUMBER_WAS_ON_FARM_AT_DAY_START = 572,
-    VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY = 573,
-    VAR_HARVEST_GODDESS_OFFERING_REWARD_CYCLE = 574,
-    VAR_KAPPA_CUCUMBER_OFFERING_MADE_TODAY = 575,
-    VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE = 576,
-    VAR_CHURCH_CONFESSION_USED_TODAY = 577,
-    VAR_ENTERED_FARMHOUSE_TODAY = 578,
-    VAR_HARVEST_GODDESS_MARRIAGE_BLESSING_RECEIVED = 579,
-    VAR_SHARED_CALLED_SCRIPT_ARGUMENT = 580,
-    VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE = 581,
-    VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE = 582,
-    VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE = 583,
-    VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE = 584,
-    VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE = 585,
-    VAR_WEDDING_ANNIVERSARIES_ELAPSED = 586,
-    VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED = 587,
-    VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED = 588,
-    VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE = 589,
-    /* Unknown variables whose matching FoMT/MFoMT fields are proven by native
-     * table layout and surrounding event anchors use one stable VAR_UNKNOWN_NNN
-     * identity. The number is a logical audit identity, not a physical slot;
-     * each target branch binds it to that ROM's actual slot. Unrelated or
-     * unreferenced fields without a proven match retain VAR_UNKNOWN_SLOT_NNN.
-     *
-     * 已由原生变量表布局和相邻事件锚点证明男女版对应关系、但尚未确认具体用途的
-     * 变量，共用稳定的 VAR_UNKNOWN_NNN 逻辑身份。该编号是审计编号，不是物理槽；
-     * 各目标分支仍绑定到对应 ROM 的实际槽。没有可靠对应关系或完全未引用的字段
-     * 继续保留 VAR_UNKNOWN_SLOT_NNN。 */
-    VAR_UNKNOWN_001 = 224,
-    VAR_UNKNOWN_002 = 225,
-    VAR_UNKNOWN_003 = 236,
-    VAR_UNKNOWN_004 = 237,
-    VAR_UNKNOWN_005 = 242,
-    VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED = 275,
-    VAR_UNKNOWN_006 = 276,
-    VAR_UNKNOWN_007 = 314,
-    VAR_UNKNOWN_008 = 316,
-    VAR_UNKNOWN_009 = 317,
-    VAR_UNKNOWN_010 = 319,
-    VAR_UNKNOWN_011 = 320,
-    VAR_UNKNOWN_012 = 327,
-    VAR_UNKNOWN_013 = 333,
-    VAR_UNKNOWN_SLOT_334 = 334,
-    VAR_UNKNOWN_014 = 335,
-    VAR_UNKNOWN_015 = 336,
-    VAR_UNKNOWN_016 = 343,
-    VAR_UNKNOWN_017 = 344,
-    VAR_UNKNOWN_018 = 381,
-    VAR_UNKNOWN_019 = 382,
-    VAR_UNKNOWN_020 = 383,
-    VAR_UNKNOWN_021 = 385,
-    VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE = 393,
-    VAR_COOKING_FESTIVAL_ACTIVE = 396,
-    VAR_COOKING_FESTIVAL_DISH_CATEGORY = 397,
-    VAR_COOKING_FESTIVAL_COMPLETED = 398,
-    VAR_BEACH_DAY_FESTIVAL_ACTIVE = 404,
-    VAR_CHICKEN_FESTIVAL_ACTIVE = 408,
-    VAR_FIREWORKS_FESTIVAL_ACTIVE = 414,
-    VAR_HARVEST_FESTIVAL_ACTIVE = 420,
-    VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE = 428,
-    VAR_SHEEP_FESTIVAL_ACTIVE = 432,
-    VAR_UNKNOWN_SLOT_449 = 449,
-    VAR_NEW_YEAR_SUNRISE_SCENE_WRITE_MARKER = 466,
-    VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS = 507,
-} VarId;
-
-/* Tool selected while the MFoMT protagonist repeatedly attacks Thomas during
- * the opening farm-offer scene. This is not ItemToolKind: its one-based values
- * are a private dialogue-state domain used to select Thomas's matching reply,
- * and the menu order places the hoe before the sickle.
- *
- * MFoMT 开场农场转让事件中，主角反复攻击 Thomas 时所选的工具。它不是
- * ItemToolKind：这里从 1 开始的数值是脚本私有的对话状态域，用于选择 Thomas
- * 对应的制止台词，而且菜单顺序是锄头先于镰刀。 */
-typedef enum MFoMTOpeningAttackTool
-{
-    MFOMT_OPENING_ATTACK_TOOL_HOE = 1,
-    MFOMT_OPENING_ATTACK_TOOL_SICKLE = 2,
-    MFOMT_OPENING_ATTACK_TOOL_AXE = 3,
-    MFOMT_OPENING_ATTACK_TOOL_HAMMER = 4,
-    MFOMT_OPENING_ATTACK_TOOL_WATERING_CAN = 5,
-} MFoMTOpeningAttackTool;
-
-/* MFoMT's five girls' cooking requests share one state encoding. Zero means
- * that no dish has been selected. Values 1 and 2 are deliberately named as
- * recipe-selection seeds rather than dishes: each script combines the seed
- * with the current minute modulo five to select its requested recipe. Value 3
- * means that the requested dish was delivered; once all five fields reach 3,
- * the event clears all five back to zero.
- *
- * MFoMT 五位女孩的料理请求共用同一套状态编码。0 表示尚未选择菜品；1、2
- * 有意命名为配方选择种子，而不是某道固定料理，因为各脚本会把该值与当前分钟
- * 对 5 取模后共同决定请求内容。3 表示已经交付请求的料理；五个字段全部达到 3
- * 后，事件会把它们一起清零。 */
-typedef enum GirlsCookingRequestState
-{
-    GIRLS_COOKING_REQUEST_STATE_INACTIVE = 0,
-    GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_1 = 1,
-    GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_2 = 2,
-    GIRLS_COOKING_REQUEST_STATE_COMPLETED = 3,
-} GirlsCookingRequestState;
-
-/* Temporary response state used by each of MFoMT's five individual cooking-
- * request scripts. Zero is the initialization state before the player answers;
- * one follows choice option 1 and keeps the request active, while two follows
- * choice option 2 and immediately runs the shared cancellation cleanup.
- *
- * MFoMT 五个独立料理请求脚本共用的临时回答状态。0 是玩家回答前的初始化
- * 状态；1 对应选项一并保留请求，2 对应选项二并立即执行整组请求的取消清理。 */
-typedef enum GirlsCookingRequestResponse
-{
-    GIRLS_COOKING_REQUEST_RESPONSE_PENDING = 0,
-    GIRLS_COOKING_REQUEST_RESPONSE_ACCEPTED = 1,
-    GIRLS_COOKING_REQUEST_RESPONSE_DECLINED = 2,
-} GirlsCookingRequestResponse;
-
-/* Popuri's recipe indices in MFoMT's five-girl cooking request. Her order
- * script derives one index from its saved recipe seed and the current minute.
- *
- * MFoMT 五位女孩料理委托中 Popuri 的配方索引。她的点餐脚本根据已保存的
- * 配方种子与当前分钟计算出其中一个索引。 */
-typedef enum PopuriCookingRequestDish
-{
-    POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET = 0,
-    POPURI_COOKING_REQUEST_DISH_OMELET = 1,
-    POPURI_COOKING_REQUEST_DISH_OMELET_RICE = 2,
-    POPURI_COOKING_REQUEST_DISH_BOILED_EGG = 3,
-    POPURI_COOKING_REQUEST_DISH_EGG_BOWL = 4,
-} PopuriCookingRequestDish;
-
-/* Karen's separate recipe-index domain. Its numeric values must not be
- * interpreted through another girl's dish list.
- *
- * Karen 的独立配方索引域；其中的数字不能按照其他女孩的料理列表解释。 */
-typedef enum KarenCookingRequestDish
-{
-    KAREN_COOKING_REQUEST_DISH_FRENCH_FRIES = 0,
-    KAREN_COOKING_REQUEST_DISH_POPCORN = 1,
-    KAREN_COOKING_REQUEST_DISH_PIZZA = 2,
-    KAREN_COOKING_REQUEST_DISH_SASHIMI = 3,
-    KAREN_COOKING_REQUEST_DISH_TEMPURA = 4,
-} KarenCookingRequestDish;
-
-/* Ann's separate recipe-index domain. The selected index is compared with the
- * food held by the player before her request is accepted.
- *
- * Ann 的独立配方索引域；接受她的委托前，所选索引会与玩家手持料理核对。 */
-typedef enum AnnCookingRequestDish
-{
-    ANN_COOKING_REQUEST_DISH_CHEESE_FONDUE = 0,
-    ANN_COOKING_REQUEST_DISH_TRUFFLE_RICE = 1,
-    ANN_COOKING_REQUEST_DISH_CAKE = 2,
-    ANN_COOKING_REQUEST_DISH_PANCAKES = 3,
-    ANN_COOKING_REQUEST_DISH_STEW = 4,
-} AnnCookingRequestDish;
-
-/* Mary's separate recipe-index domain. These five values describe only Mary's
- * requested dishes in this event.
- *
- * Mary 的独立配方索引域；这五个值只描述本事件中 Mary 请求的料理。 */
-typedef enum MaryCookingRequestDish
-{
-    MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE = 0,
-    MARY_COOKING_REQUEST_DISH_RELAX_TEA = 1,
-    MARY_COOKING_REQUEST_DISH_RAISIN_BREAD = 2,
-    MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE = 3,
-    MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE = 4,
-} MaryCookingRequestDish;
-
-/* Elli's separate recipe-index domain. Sharing the numeric range zero through
- * four with the other girls does not make their dish meanings interchangeable.
- *
- * Elli 的独立配方索引域。虽然同样使用 0 至 4，但不能与其他女孩的料理含义互换。 */
-typedef enum ElliCookingRequestDish
-{
-    ELLI_COOKING_REQUEST_DISH_HOT_MILK = 0,
-    ELLI_COOKING_REQUEST_DISH_MOON_DUMPLINGS = 1,
-    ELLI_COOKING_REQUEST_DISH_STRAWBERRY_MILK = 2,
-    ELLI_COOKING_REQUEST_DISH_SALAD = 3,
-    ELLI_COOKING_REQUEST_DISH_SANDWICH = 4,
-} ElliCookingRequestDish;
-
-/* Source of the Moon Dumplings given to the selected partner in MFoMT's Moon
- * Viewing event. Zero means that no gift can be made; one makes the script lift
- * and consume a matching rucksack entry, while two consumes the matching food
- * that the player was already holding. Both nonzero paths grant the same love
- * increase and partner response.
- *
- * MFoMT 月见节向所选伴侣赠送赏月丸子时使用的来源状态。0 表示无法赠送；1 会
- * 从背包找到对应食物、举起后消耗该格；2 则直接消耗玩家已经手持的对应食物。
- * 两个非零分支都会增加相同爱情度并进入伴侣回应。 */
-typedef enum MoonDumplingGiftSource
-{
-    MOON_DUMPLING_GIFT_UNAVAILABLE = 0,
-    MOON_DUMPLING_GIFT_FROM_RUCKSACK = 1,
-    MOON_DUMPLING_GIFT_FROM_HELD_ITEM = 2,
-} MoonDumplingGiftSource;
-
-/* Complete six-way result domain computed by MFoMT's Won lottery. Values 1-3
- * distinguish which pair of digits matches because each branch draws prizes
- * from a different seed pool; four is a three-digit ascending or descending
- * sequence, and five is three identical digits. Only zero grants no prize.
- *
- * MFoMT Won 抽奖计算出的完整六态结果。1-3 必须区分具体哪一对数字相同，因为
- * 三个分支从不同种子奖池抽奖；4 表示三个数字按升序或降序连续，5 表示三位数字
- * 完全相同。只有 0 不发放奖品。 */
-typedef enum WonLotteryResult
-{
-    WON_LOTTERY_RESULT_NO_MATCH = 0,
-    WON_LOTTERY_RESULT_SECOND_AND_THIRD_MATCH = 1,
-    WON_LOTTERY_RESULT_FIRST_AND_THIRD_MATCH = 2,
-    WON_LOTTERY_RESULT_FIRST_AND_SECOND_MATCH = 3,
-    WON_LOTTERY_RESULT_SEQUENTIAL_DIGITS = 4,
-    WON_LOTTERY_RESULT_THREE_MATCHING_DIGITS = 5,
-} WonLotteryResult;
-
-/* Three drawing stages used by MFoMT's Won lottery animation. Each pass locks
- * one more digit: all digits spin first, then only the last two, and finally
- * only the third digit before the prize result is evaluated.
- *
- * MFoMT Won 抽奖动画使用的三个抽取阶段。每轮会多锁定一位数字：先三位全部
- * 滚动，随后只滚动后两位，最后只滚动第三位，然后计算奖项。 */
-typedef enum WonLotteryDrawStage
-{
-    WON_LOTTERY_DRAW_STAGE_ALL_DIGITS_SPINNING = 0,
-    WON_LOTTERY_DRAW_STAGE_FIRST_DIGIT_LOCKED = 1,
-    WON_LOTTERY_DRAW_STAGE_FIRST_TWO_DIGITS_LOCKED = 2,
-} WonLotteryDrawStage;
-
-/* Seasonal and weekday bonus schedules applied by MFoMT's Won item-selling
- * service. Values 1-4 identify the item's native season and increase its offer
- * outside that season. Values 10-16 identify one weekday that receives a five
- * percent bonus. Zero means that neither schedule applies and is intentionally
- * left as the local variable's default rather than a switch branch.
- *
- * MFoMT Won 物品出售服务采用的季节及星期加价计划。1-4 表示商品所属季节，并在
- * 非该季节出售时提高报价；10-16 表示获得 5% 加价的星期。0 表示不采用任何计划，
- * 有意作为局部变量默认值存在，而不是显式 switch 分支。 */
-typedef enum WonSellingPriceSchedule
-{
-    WON_SELLING_PRICE_SCHEDULE_NONE = 0,
-    WON_SELLING_PRICE_SCHEDULE_SPRING_PRODUCT = 1,
-    WON_SELLING_PRICE_SCHEDULE_SUMMER_PRODUCT = 2,
-    WON_SELLING_PRICE_SCHEDULE_FALL_PRODUCT = 3,
-    WON_SELLING_PRICE_SCHEDULE_WINTER_PRODUCT = 4,
-    WON_SELLING_PRICE_SCHEDULE_SUNDAY_PRODUCT = 10,
-    WON_SELLING_PRICE_SCHEDULE_MONDAY_PRODUCT = 11,
-    WON_SELLING_PRICE_SCHEDULE_TUESDAY_PRODUCT = 12,
-    WON_SELLING_PRICE_SCHEDULE_WEDNESDAY_PRODUCT = 13,
-    WON_SELLING_PRICE_SCHEDULE_THURSDAY_PRODUCT = 14,
-    WON_SELLING_PRICE_SCHEDULE_FRIDAY_PRODUCT = 15,
-    WON_SELLING_PRICE_SCHEDULE_SATURDAY_PRODUCT = 16,
-} WonSellingPriceSchedule;
-
-/* Shared round-result encoding used by both Harvest Goddess television games.
- * In Rock-Paper-Scissors, zero is a player win, one a draw, and two a loss. In
- * Number Guessing, the same values mean a correct directional guess, an equal
- * number (replay), and an incorrect guess. Both scripts continue on zero or
- * one and terminate the round on two.
- *
- * 两个女神电视小游戏共用的回合结果编码。猜拳中 0/1/2 分别表示玩家胜／平／负；
- * 猜数字中相同数值分别表示方向猜对、数字相等而重来、方向猜错。两个脚本都会在
- * 0 或 1 时继续，并在 2 时结束该轮。 */
-typedef enum HarvestGoddessGameRoundResult
-{
-    HARVEST_GODDESS_GAME_ROUND_WIN = 0,
-    HARVEST_GODDESS_GAME_ROUND_DRAW = 1,
-    HARVEST_GODDESS_GAME_ROUND_LOSS = 2,
-} HarvestGoddessGameRoundResult;
-
-/* Apple identity selected by Won after shuffling. These values identify the
- * Super, Hyper, and Angel apples and are deliberately separate from the
- * numerically identical screen-position domain below.
- *
- * Won 洗牌后要求玩家寻找的苹果身份。三个数值分别标识 Super、Hyper、Angel
- * Apple；它们与下方数值相同的画面位置域含义不同，故意使用独立类型。 */
-typedef enum AppleShuffleApple
-{
-    APPLE_SHUFFLE_APPLE_SUPER = 1,
-    APPLE_SHUFFLE_APPLE_HYPER = 2,
-    APPLE_SHUFFLE_APPLE_ANGEL = 3,
-} AppleShuffleApple;
-
-/* Current screen position of each named apple during Won's shuffle game.
- * The shuffle permutations update three independent locals with this domain;
- * the player's three-choice answer is then compared with the selected apple's
- * position.
- *
- * Won 洗苹果游戏中每个命名苹果当前所在的画面位置。洗牌排列会用此类型更新三个
- * 独立局部变量，随后把玩家的三选一回答与目标苹果的位置进行比较。 */
-typedef enum AppleShufflePosition
-{
-    APPLE_SHUFFLE_POSITION_LEFT = 1,
-    APPLE_SHUFFLE_POSITION_CENTER = 2,
-    APPLE_SHUFFLE_POSITION_RIGHT = 3,
-} AppleShufflePosition;
-
-/* One of the six position transformations randomly applied during each round
- * of Won's apple shuffle. The values cover the identity, all three pairwise
- * swaps, and both three-position rotations.
- *
- * Won 苹果洗牌每回合随机采用的六种位置变换。取值完整覆盖保持原位、三种两两
- * 交换以及两个方向的三位置轮转。 */
-typedef enum AppleShuffleTransformation
-{
-    APPLE_SHUFFLE_TRANSFORMATION_KEEP_POSITIONS = 0,
-    APPLE_SHUFFLE_TRANSFORMATION_SWAP_CENTER_RIGHT = 1,
-    APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_CENTER = 2,
-    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT = 3,
-    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT = 4,
-    APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_RIGHT = 5,
-} AppleShuffleTransformation;
-
-/* Six examination results computed by the clinic script from the player's
- * stamina percentage and fatigue. Results 0-2 cover stamina at or above 50
- * percent; results 3-5 cover stamina below 50 percent. Result 1 combines two
- * paths: stamina at 50-69 percent with fatigue below 70, or stamina at least
- * 70 percent with fatigue from 50 through 69. It is therefore a health-state
- * classification rather than a fatigue-only grade or a disease diagnosis.
- * Results 4 and 5 currently display the same final recommendation, but remain
- * distinct because they represent moderate and high fatigue respectively.
- *
- * 诊所脚本根据玩家体力百分比与疲劳值计算六种检查结果。0-2 对应
- * 不低于 50% 的体力，3-5 对应低于 50% 的体力。结果 1 合并了两条
- * 路径：体力 50%-69% 且疲劳低于 70，或体力不低于 70% 且疲劳为
- * 50-69。因此它是综合健康状态分类，不是纯疲劳等级或疾病诊断。结果 4
- * 与 5 目前显示相同的最终建议，但分别代表中等疲劳与高疲劳，必须保持为两个物理值。 */
-typedef enum ClinicExaminationResult
-{
-    CLINIC_EXAM_RESULT_HEALTHY = 0,
-    CLINIC_EXAM_RESULT_MODERATE_STAMINA_OR_FATIGUE = 1,
-    CLINIC_EXAM_RESULT_HIGH_FATIGUE = 2,
-    CLINIC_EXAM_RESULT_LOW_STAMINA = 3,
-    CLINIC_EXAM_RESULT_LOW_STAMINA_AND_MODERATE_FATIGUE = 4,
-    CLINIC_EXAM_RESULT_LOW_STAMINA_AND_HIGH_FATIGUE = 5,
-} ClinicExaminationResult;
-
-/* Control result of the GameCube-link AWL character-profile menu. Page changes
- * leave the menu in browsing state; successfully displaying a profile exits
- * the loop, while selecting a locked profile shows the unavailable message and
- * is then reset to browsing.
- *
- * GameCube 联动 AWL 人物资料菜单的控制结果。翻页会保持浏览状态；成功显示资料
- * 后退出循环；选择尚未解锁的资料时先显示不可用提示，再重置为浏览状态。 */
-typedef enum AwlProfileMenuResult
-{
-    AWL_PROFILE_MENU_CONTINUE_BROWSING = 0,
-    AWL_PROFILE_MENU_PROFILE_DISPLAYED = 1,
-    AWL_PROFILE_MENU_PROFILE_LOCKED = 2,
-} AwlProfileMenuResult;
-
-/* Marriage-state values are shared by the ten standard spouse candidates and
- * the five rival couples. Each target's wedding dispatcher changes 0 to 1
- * immediately before entering or deferring the wedding script; that script
- * writes 2 after the ceremony completes. FoMT and MFoMT assign different IDs
- * to the rival couples, but US/JP preserve each game's order. MFoMT-US/JP
- * Ghidra VarGet tables independently confirm the five physical slots.
- *
- * 十位常规结婚候选人与五组竞争情侣共用的婚姻状态值。各目标版本的婚礼调度
- * 脚本会在进入或暂缓婚礼脚本前把 0 改为 1，婚礼完成后再写入 2。FoMT 与
- * MFoMT 为竞争情侣分配了不同编号，但各自 US/JP 的顺序一致；MFoMT-US/JP 的
- * Ghidra VarGet 表又分别确认了五个物理槽位。 */
-typedef enum MarriageState
-{
-    MARRIAGE_STATE_SINGLE = 0,
-    MARRIAGE_STATE_WEDDING_IN_PROGRESS = 1,
-    MARRIAGE_STATE_MARRIED = 2,
-} MarriageState;
-
-/* TV Shopping delivery-state values are shared by all sixteen products. The
- * FoMT and MFoMT tables are eight slots apart, while US and JP preserve the
- * same order within each game. All four sets of delivery scripts write 1 on
- * entering Thomas's delivery scene and 2 only after granting the corresponding
- * furnishing, utensil, or Power Berry.
- *
- * 电视购物十六种商品共用的配送状态。FoMT 与 MFoMT 的整张表相差八个槽位，
- * 同一游戏的 US/JP 顺序一致。四套配送脚本都在进入托马斯送货场景时写入 1，
- * 并且只在实际授予对应家具、厨具或力量果实后写入 2。 */
-typedef enum TVShoppingDeliveryState
-{
-    TV_SHOPPING_DELIVERY_NOT_STARTED = 0,
-    TV_SHOPPING_DELIVERY_IN_PROGRESS = 1,
-    TV_SHOPPING_DELIVERY_COMPLETED = 2,
-} TVShoppingDeliveryState;
-
-/* Thomas's winter request interaction uses the same three transient values in
- * all four targets. The script sets 1 while examining the held item, returns
- * to 0 after every rejected item, and writes 2 only after accepting the exact
- * requested item. FoMT stores it at 266 and MFoMT at 274. MFoMT-US/JP Ghidra
- * VarGet dispatch independently resolves slot 274 to the same physical field.
- *
- * 托马斯冬季委托交付在四个目标版本中使用相同的三种临时状态。脚本检查手持
- * 物品时写入 1；任何错误物品都会恢复为 0；只有接受正确委托物品后才写入 2。
- * FoMT 使用槽 266，MFoMT 使用槽 274；MFoMT-US/JP 的 Ghidra VarGet 分发表
- * 又分别确认槽 274 指向相同的物理字段。 */
-typedef enum ThomasRandomItemRequestDeliveryState
-{
-    THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE = 0,
-    THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_CHECKING_ITEM = 1,
-    THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_COMPLETED = 2,
-} ThomasRandomItemRequestDeliveryState;
-
-/* Thomas chooses one of five mineral gifts for the Winter 25 stocking event.
- * Zero is the cleared/inactive value; the native selector returns 1-5 and the
- * event script maps each value directly to the corresponding article. The
- * exact native outcome counts out of 256 are 126, 43, 43, 43 and 1 in the
- * declaration order below.
- *
- * Thomas 会为冬 25 日袜子事件选择五种矿石礼物之一。零表示已清除／未激活；
- * 原生选择函数返回 1-5，事件脚本会把每个值直接映射到对应物品。按照下列声明
- * 顺序，五种结果在 256 种原生随机输入中精确占 126、43、43、43、1 种。 */
-typedef enum ThomasStockingGift
-{
-    THOMAS_STOCKING_GIFT_NONE = 0,
-    THOMAS_STOCKING_GIFT_MYSTRILE = 1,
-    THOMAS_STOCKING_GIFT_ORICHALC = 2,
-    THOMAS_STOCKING_GIFT_MOON_STONE = 3,
-    THOMAS_STOCKING_GIFT_SAND_ROSE = 4,
-    THOMAS_STOCKING_GIFT_ALEXANDRITE = 5,
-} ThomasStockingGift;
-
-/* Festival invitation variables use the same 0/1/2 lifecycle in all four
- * targets: the dispatcher writes 1 before calling the home invitation scene,
- * and that scene writes 2 after the visitor leaves regardless of whether the
- * player enters an animal. Animal-entry variables are separate booleans; 1
- * means the player's selected animal was registered for that contest.
- *
- * 四个目标版本的节日邀请变量都使用同一套 0/1/2 生命周期：派发器在调用上门
- * 邀请场景前写入 1，来访者离开后场景写入 2，与玩家是否报名动物无关。动物报名
- * 变量是独立布尔值；1 表示玩家选定的动物已经登记参加该项比赛。 */
-typedef enum FestivalInvitationState
-{
-    FESTIVAL_INVITATION_NOT_TRIGGERED = 0,
-    FESTIVAL_INVITATION_IN_PROGRESS = 1,
-    FESTIVAL_INVITATION_COMPLETED = 2,
-} FestivalInvitationState;
-
-/* Binary festival-entry selection state shared by all four targets. Festival
- * registration scripts clear it before selection and set it only after the
- * chosen animal has been registered successfully.
- *
- * 四个目标共用的二态节日报名选择状态。节日报名脚本会在选择前清零，并且只在
- * 所选动物成功登记后将其设为已选择。 */
-typedef enum FestivalEntrySelection
-{
-    FESTIVAL_PLAYER_ENTRY_NOT_SELECTED = 0,
-    FESTIVAL_PLAYER_ENTRY_SELECTED = 1,
-} FestivalEntrySelection;
-
-/* Horse-race result state shared by the spring and fall race fields. The
- * festival host writes 1 only for the winning result branch and clears the
- * field to 0 for every non-winning/reset branch in all four script sets.
- *
- * 春、秋赛马结果字段共用的状态。四套脚本中，节日主持人仅在获胜分支写入 1，
- * 所有未获胜及重置分支均写入 0。 */
-typedef enum FestivalHorseRaceResult
-{
-    FESTIVAL_HORSE_RACE_RESULT_NOT_WON = 0,
-    FESTIVAL_HORSE_RACE_RESULT_WON = 1,
-} FestivalHorseRaceResult;
-
-/* Achievement event variables use a common three-state lifecycle in all four
- * targets. The threshold check starts only from 0, writes 1 before the Harvest
- * Goddess presentation begins, and writes 2 after the dialogue and reward-side
- * effects finish. This applies to the pedometer, shipping, fishing, and mine
- * achievement variables named above.
- *
- * 四个目标版本的成就事件变量共用三阶段生命周期。阈值检查只从 0 状态触发，
- * 女神演出开始前写入 1，对话及奖励副作用结束后写入 2。该状态适用于上方已
- * 命名的计步、出货、钓鱼与矿场成就变量。 */
-typedef enum AchievementEventState
-{
-    ACHIEVEMENT_EVENT_NOT_REACHED = 0,
-    ACHIEVEMENT_EVENT_PRESENTING = 1,
-    ACHIEVEMENT_EVENT_COMPLETED = 2,
-} AchievementEventState;
-
-/* Proven pregnancy-counter thresholds shared by the applicable original
- * scripts. The counter begins after the pregnancy-discovery event and its
- * native daily update stops only when the stored value is exactly 60. Day 60
- * is the engine-level childbirth scheduling threshold. Day 59 is used both by
- * spouse dialogue and the MFoMT clinic for an imminent birth; day 40 begins
- * their common late-pregnancy dialogue range. Days 1 and 20 are MFoMT clinic
- * examination cutoffs, while day 9 only starts the second spouse-dialogue
- * range. Their names deliberately preserve those narrower uses.
- *
- * 已证实的孕期计数门槛。计数在怀孕发现事件后开始推进，原生每日更新仅在存储值
- * 恰好等于 60 时停止。第 60 天是引擎层面的分娩事件调度门槛；第 59 天同时用于
- * 配偶对白和 MFoMT 诊所的“即将出生”提示；第 40 天开始两者共用的孕晚期对白
- * 范围。第 1、20 天只用于 MFoMT 诊所检查分段，第 9 天只开始第二段配偶对白，
- * 因此名称有意保留这些较窄的用途，不把它们包装成通用生命周期状态。
- */
-typedef enum PregnancyDays
-{
-    PREGNANCY_DAYS_CLINIC_CONFIRMED_START = 1,
-    PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START = 9,
-    PREGNANCY_DAYS_CLINIC_VISIBLE_CHANGE_START = 20,
-    PREGNANCY_DAYS_LATE_STAGE_START = 40,
-    PREGNANCY_DAYS_BIRTH_IMMINENT_START = 59,
-    PREGNANCY_DAYS_CHILDBIRTH_EVENT_START = 60,
-} PregnancyDays;
-
-/* Proven child-age day thresholds shared by all four targets. The child age is
- * initialized to zero at construction, incremented once by the native daily
- * update, and saturates at 255. At day 60 family/festival scenes begin placing
- * the child outside the infant-only presentation and the child-injury event
- * becomes eligible. At day 120 the daily event scheduler may start the
- * first-steps event. Intermediate dialogue-only cutoffs are intentionally not
- * listed here because they do not define a shared engine milestone.
- *
- * 四个目标版本共用且已经证实的孩子年龄天数门槛。孩子年龄在构造时初始化为
- * 零，由原生每日更新递增一次，并在 255 饱和。达到第 60 天后，家庭／节日场景
- * 开始把孩子放入非襁褓演出，孩子受伤事件也获得触发资格；达到第 120 天后，
- * 每日事件调度器可以启动学步事件。这里只收录共享的引擎里程碑，不把仅用于
- * 切换对白的中间数值包装成通用成长阶段。
- */
-typedef enum ChildAgeDays
-{
-    CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START = 60,
-    CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START = 120,
-    CHILD_AGE_DAYS_SATURATED_MAXIMUM = 255,
-} ChildAgeDays;
-
-/* Child walking-state values returned by VAR_CHILD_CAN_WALK. The child object
- * stores this as bit 0 of its milestone byte; all four ROMs use 0 before the
- * first-steps event and set it to 1 when that event completes.
- * VarSet is set-only here: zero does not clear the bit. A nonzero write sets
- * it only when a child exists and the bit is not already set.
- *
- * VAR_CHILD_CAN_WALK 返回的孩子学步状态。孩子对象把它保存在里程碑字节的
- * 第 0 位；四个 ROM 均在学步事件前使用 0，并在事件完成时写入 1。
- * 此变量的 VarSet 只能置位：写入 0 不会清除。非零写入仅在孩子存在且
- * 尚未置位时设置该位。
- */
-typedef enum ChildWalkingState
-{
-    CHILD_WALKING_NOT_YET = 0,
-    CHILD_WALKING_CAN_WALK = 1,
-} ChildWalkingState;
-
-/* Rick's blue-heart event stores the literal answer to whether his story was
- * boring. Value 0 is
- * the hurtful answer (-2000 love) and value 1 is the supportive answer
- * (+3000 love), so the values are named after the answers themselves.
- *
- * Rick 蓝心事件保存玩家对“故事是否无聊”的实际回答。它与通用二选一爱情
- * 事件变量不同：值 0 是伤人的回答（爱情度 -2000），值 1 是支持性的回答
- *（爱情度 +3000），因此数值直接按实际回答命名。 */
-typedef enum RickBlueHeartResponse
-{
-    RICK_BLUE_HEART_RESPONSE_BORED = 0,
-    RICK_BLUE_HEART_RESPONSE_NOT_BORED = 1,
-} RickBlueHeartResponse;
-
-/* Gray's purple-heart event stores the literal wording selected by the player.
- * Assuming that Gray will eventually become a master is value 0 and loses
- * 2000 love; praising him as a master already is value 1 and gains 3000 love.
- * The values are therefore named after the answers rather than reward polarity.
- *
- * Gray 紫心事件保存玩家选择的实际回答。认为 Gray 将来会成为大师对应值 0，
- * 爱情度减少 2000；称赞他现在已经很出色对应值 1，爱情度增加 3000。
- * 因此数值按回答本身命名，而不按奖励的正负命名。 */
-typedef enum GrayPurpleHeartResponse
-{
-    GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER = 0,
-    GRAY_PURPLE_HEART_RESPONSE_ALREADY_GREAT = 1,
-} GrayPurpleHeartResponse;
-
-/* Mary's purple-heart event stores whether the player agreed to help find her
- * missing book. These values follow the two ordered dialogue branches in both
- * FoMT regions.
- *
- * Mary 紫心事件保存玩家是否答应帮助寻找遗失的书。这两个值与 FoMT 两个
- * 地区版本中有序的对话分支一致。 */
-typedef enum MaryPurpleHeartResponse
-{
-    MARY_PURPLE_HEART_RESPONSE_HELP_FIND_BOOK = 0,
-    MARY_PURPLE_HEART_RESPONSE_REFUSE_TO_HELP = 1,
-} MaryPurpleHeartResponse;
-
-/* Ann's blue-heart event stores the literal selected answer, not a universal
- * favorable/unfavorable polarity. Values follow the ordered TalkChoice2
- * branches confirmed in both FoMT regions.
- *
- * Ann 蓝心事件保存玩家选择的实际回答，而不是统一的有利／不利极性。数值顺序
- * 已由 FoMT 的 US/JP 两版 TalkChoice2 分支共同确认。 */
-typedef enum AnnBlueHeartResponse
-{
-    ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC = 0,
-    ANN_BLUE_HEART_RESPONSE_DO_NOT_KNOW = 1,
-} AnnBlueHeartResponse;
-
-/* Ordered answers stored by Ann's purple-heart event in both FoMT regions.
- * The values preserve the physical two-choice branch order.
- *
- * FoMT 两个地区版本的 Ann 紫心事件保存的有序回答；数值保持物理二选一
- * 分支顺序。 */
-typedef enum AnnPurpleHeartResponse
-{
-    ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING = 0,
-    ANN_PURPLE_HEART_RESPONSE_HATE_CLEANING = 1,
-} AnnPurpleHeartResponse;
-
-/* Ordered answers stored by Ann's yellow-heart event in both FoMT regions.
- * The values preserve the physical two-choice branch order.
- *
- * FoMT 两个地区版本的 Ann 黄心事件保存的有序回答；数值保持物理二选一
- * 分支顺序。 */
-typedef enum AnnYellowHeartResponse
-{
-    ANN_YELLOW_HEART_RESPONSE_LIKE_ANN = 0,
-    ANN_YELLOW_HEART_RESPONSE_ONLY_FRIENDS = 1,
-} AnnYellowHeartResponse;
-
-/* Ordered answers stored by Elli's blue-heart event in both FoMT regions.
- * The values preserve the physical two-choice branch order.
- *
- * FoMT 两个地区版本的 Elli 蓝心事件保存的有序回答；数值保持物理二选一
- * 分支顺序。 */
-typedef enum ElliBlueHeartResponse
-{
-    ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH = 0,
-    ELLI_BLUE_HEART_RESPONSE_HELP_FIND_STU = 1,
-} ElliBlueHeartResponse;
-
-/* Ordered seed choices stored by Karen's purple-heart event in both FoMT
- * regions. Values follow the physical menu order.
- *
- * FoMT 两个地区版本的 Karen 紫心事件保存的有序种子选择；数值遵循物理菜单
- * 顺序。 */
-typedef enum KarenPurpleHeartResponse
-{
-    KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS = 0,
-    KAREN_PURPLE_HEART_RESPONSE_PINK_CAT_SEEDS = 1,
-} KarenPurpleHeartResponse;
-
-/* Ordered activity choices stored by Popuri's blue-heart event in both FoMT
- * regions. Values follow the physical dialogue branch order.
- *
- * FoMT 两个地区版本的 Popuri 蓝心事件保存的有序行动选择；数值遵循物理对话
- * 分支顺序。 */
-typedef enum PopuriBlueHeartResponse
-{
-    POPURI_BLUE_HEART_RESPONSE_PLAY_WITH_CHILDREN = 0,
-    POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK = 1,
-} PopuriBlueHeartResponse;
-
-/* Ordered medicine answers stored by Doctor's black-heart event in both
- * MFoMT regions. Values follow the physical dialogue branch order.
- *
- * MFoMT 两个地区版本的 Doctor 黑心事件保存的有序药物回答；数值遵循物理对话
- * 分支顺序。 */
-typedef enum DoctorBlackHeartResponse
-{
-    DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE = 0,
-    DOCTOR_BLACK_HEART_RESPONSE_TRY_MEDICINE = 1,
-} DoctorBlackHeartResponse;
-
-/* Ordered advice answers stored by Doctor's yellow-heart event in both MFoMT
- * regions. Values follow the physical dialogue branch order.
- *
- * MFoMT 两个地区版本的 Doctor 黄心事件保存的有序建议回答；数值遵循物理对话
- * 分支顺序。 */
-typedef enum DoctorYellowHeartResponse
-{
-    DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART = 0,
-    DOCTOR_YELLOW_HEART_RESPONSE_SAY_DOCTOR_IS_FINE = 1,
-} DoctorYellowHeartResponse;
-
-/* Ordered answers stored by Gray's yellow-heart event in both MFoMT regions.
- * Values follow the physical dialogue branch order.
- *
- * MFoMT 两个地区版本的 Gray 黄心事件保存的有序回答；数值遵循物理对话分支
- * 顺序。 */
-typedef enum GrayYellowHeartResponse
-{
-    GRAY_YELLOW_HEART_RESPONSE_BELIEVE_HE_WILL_STAY = 0,
-    GRAY_YELLOW_HEART_RESPONSE_EXPRESS_UNCERTAINTY = 1,
-} GrayYellowHeartResponse;
-
-/* Ordered answers stored by Kai's yellow-heart event in both MFoMT regions.
- * Values follow the physical dialogue branch order.
- *
- * MFoMT 两个地区版本的 Kai 黄心事件保存的有序回答；数值遵循物理对话分支
- * 顺序。 */
-typedef enum KaiYellowHeartResponse
-{
-    KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST = 0,
-    KAI_YELLOW_HEART_RESPONSE_SUGGEST_CHANGING = 1,
-} KaiYellowHeartResponse;
-
-/* Ordered food-preference answers stored by Rick's black-heart event in both
- * MFoMT regions. Values follow the physical dialogue branch order.
- *
- * MFoMT 两个地区版本的 Rick 黑心事件保存的有序食物偏好回答；数值遵循物理
- * 对话分支顺序。 */
-typedef enum RickBlackHeartResponse
-{
-    RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS = 0,
-    RICK_BLACK_HEART_RESPONSE_DISLIKE_SPA_BOILED_EGGS = 1,
-} RickBlackHeartResponse;
-
-/* Ordered time estimates stored by Rick's purple-heart event in both MFoMT
- * regions. Values follow the physical dialogue branch order.
- *
- * MFoMT 两个地区版本的 Rick 紫心事件保存的有序时间估计；数值遵循物理对话
- * 分支顺序。 */
-typedef enum RickPurpleHeartResponse
-{
-    RICK_PURPLE_HEART_RESPONSE_THREE_DAYS = 0,
-    RICK_PURPLE_HEART_RESPONSE_ONE_WEEK = 1,
-} RickPurpleHeartResponse;
-
-/* This MFoMT slot is never written by any script in either region. Its only
- * observed use selects Doug's inherited Ann-related line at value 0 and his
- * normal meal invitation otherwise, so the enum describes behavior rather
- * than claiming an unobserved player choice.
- *
- * 此 MFoMT 槽位在两个地区版本的全部脚本中均没有写入点。唯一可观察用途是：
- * 值 0 显示 Doug 沿用的 Ann 相关台词，其他值显示普通用餐邀请，因此枚举按
- * 实际行为命名，不把它伪称为未经观察的玩家选择。 */
-typedef enum CliffYellowHeartDougFollowupState
-{
-    CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_ASK_CARE_FOR_ANN = 0,
-    CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_OFFER_MEAL = 1,
-} CliffYellowHeartDougFollowupState;
-
-/* Popuri's yellow-heart event stores which side the player chose during the
- * family argument. The three values come directly from the ordered TalkChoice3
- * branches and their subsequent dialogue in both FoMT regions.
- *
- * Popuri 黄心事件保存玩家在家庭争执中支持的一方。三个值直接来自 FoMT
- * 两个地区版本中 TalkChoice3 的选项顺序及其后续对话。 */
-typedef enum PopuriYellowHeartChoice
-{
-    POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI = 0,
-    POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK = 1,
-    POPURI_YELLOW_HEART_CHOICE_SYMPATHIZE_WITH_LILLIA = 2,
-} PopuriYellowHeartChoice;
-
-/* Kai's purple-heart event stores the player's answer about current crops.
- * The values match the ordered TalkChoice3 branches in both MFoMT regions.
- *
- * Kai 紫心事件保存玩家对当前种植作物的回答。各值对应 MFoMT 两个地区版本
- * 中 TalkChoice3 的选项顺序。 */
-typedef enum KaiPurpleHeartChoice
-{
-    KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS = 0,
-    KAI_PURPLE_HEART_CHOICE_MANY_PINEAPPLES = 1,
-    KAI_PURPLE_HEART_CHOICE_NOTHING_YET = 2,
-} KaiPurpleHeartChoice;
-
-/* Cliff's winery employment status. Value 1 is used while he has the
- * temporary grape-harvest job; the permanent-job event writes value 2.
- *
- * Cliff 的酒庄就业状态。1 表示葡萄收获期间的临时工作，永久雇佣事件写入 2。 */
-typedef enum CliffWineryEmploymentStatus
-{
-    CLIFF_WINERY_NOT_EMPLOYED = 0,
-    CLIFF_WINERY_TEMPORARY_HARVEST_WORKER = 1,
-    CLIFF_WINERY_PERMANENT_EMPLOYEE = 2,
-} CliffWineryEmploymentStatus;
-
-/* Requested-item indices for Thomas's wager errand with the mayor of the
- * neighboring town. All four targets select the same ten items in the same
- * order and later dispatch item validation and reminder dialogue through this
- * stored index.
- *
- * Thomas 与邻镇镇长打赌后委托玩家寻找物品时使用的索引。四个目标版本以相同
- * 顺序选择同一组十件物品，之后据此分派物品验证和提醒对话。 */
-typedef enum ThomasRandomItemRequestItem
-{
-    THOMAS_RANDOM_ITEM_REQUEST_DIAMOND = 0,
-    THOMAS_RANDOM_ITEM_REQUEST_BRACELET = 1,
-    THOMAS_RANDOM_ITEM_REQUEST_GREEN_PEPPER = 2,
-    THOMAS_RANDOM_ITEM_REQUEST_GOLDEN_EGG = 3,
-    THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS = 4,
-    THOMAS_RANDOM_ITEM_REQUEST_WHITE_GRASS = 5,
-    THOMAS_RANDOM_ITEM_REQUEST_TRUFFLE = 6,
-    THOMAS_RANDOM_ITEM_REQUEST_MOON_STONE = 7,
-    THOMAS_RANDOM_ITEM_REQUEST_AEPFE_APPLE = 8,
-    THOMAS_RANDOM_ITEM_REQUEST_RICE_CAKE = 9,
-} ThomasRandomItemRequestItem;
-
-/* Classification produced while Thomas checks the player's held item against
- * his random request. Zero is an unrelated item, one is an exact match, and
- * the remaining values identify deliberately handled near-misses that select
- * a more specific rejection dialogue. The four script sets use the same
- * physical values, including the non-sequential mushroom value 12.
- *
- * Thomas 核对玩家手持物与随机委托时产生的分类。0 表示无关物品，1 表示完全
- * 匹配，其余值表示会触发专用拒绝对话的易混淆物品。四套脚本使用相同物理值，
- * 其中蘑菇类别特意使用不连续的数值 12。 */
-typedef enum ThomasRandomItemDeliveryMatchResult
-{
-    THOMAS_RANDOM_ITEM_DELIVERY_UNRELATED_ITEM = 0,
-    THOMAS_RANDOM_ITEM_DELIVERY_EXACT_MATCH = 1,
-    THOMAS_RANDOM_ITEM_DELIVERY_PINK_DIAMOND = 2,
-    THOMAS_RANDOM_ITEM_DELIVERY_OTHER_JEWELRY = 3,
-    THOMAS_RANDOM_ITEM_DELIVERY_NON_GOLDEN_EGG = 4,
-    THOMAS_RANDOM_ITEM_DELIVERY_EGG_DISH = 5,
-    THOMAS_RANDOM_ITEM_DELIVERY_WRONG_GRASS = 6,
-    THOMAS_RANDOM_ITEM_DELIVERY_TRUFFLE_RICE = 7,
-    THOMAS_RANDOM_ITEM_DELIVERY_REGULAR_APPLE = 8,
-    THOMAS_RANDOM_ITEM_DELIVERY_OTHER_SPECIAL_APPLE = 9,
-    THOMAS_RANDOM_ITEM_DELIVERY_COOKED_APPLE = 10,
-    THOMAS_RANDOM_ITEM_DELIVERY_ROASTED_RICE_CAKE = 11,
-    THOMAS_RANDOM_ITEM_DELIVERY_MUSHROOM = 12,
-} ThomasRandomItemDeliveryMatchResult;
-
-/* Alternating phases of the town's Golden Lumber anger sequence. The event
- * dispatcher enters phase 1, the first dialogue sequence advances it to 2,
- * and the second sequence resets it to 0.
- *
- * 全镇居民因黄金木材发怒事件的交替阶段。调度器进入阶段 1，第一段对话推进到
- * 阶段 2，第二段对话再重置为 0。 */
-typedef enum GoldenLumberAngerDialoguePhase
-{
-    GOLDEN_LUMBER_ANGER_DIALOGUE_INACTIVE = 0,
-    GOLDEN_LUMBER_ANGER_DIALOGUE_FIRST_SEQUENCE = 1,
-    GOLDEN_LUMBER_ANGER_DIALOGUE_SECOND_SEQUENCE = 2,
-} GoldenLumberAngerDialoguePhase;
-
-/* Accepted Starry Night Festival invitation host. FoMT uses values 1-5;
- * MFoMT retains those household values and adds the five bachelors at 6-10.
- * Value 0 means no accepted invitation or that the event has been cleared.
- *
- * 已接受的星夜祭邀请对象。FoMT 使用 1-5；MFoMT 保留这些家庭编号，并在
- * 6-10 添加五位男性候选。0 表示尚未接受邀请或事件已经清除。 */
-typedef enum FestivalStarryNightHost
-{
-    STARRY_NIGHT_HOST_NONE = 0,
-    STARRY_NIGHT_HOST_POPURI_HOUSEHOLD = 1,
-    STARRY_NIGHT_HOST_ANN_HOUSEHOLD = 2,
-    STARRY_NIGHT_HOST_ELLI_HOUSEHOLD = 3,
-    STARRY_NIGHT_HOST_KAREN_HOUSEHOLD = 4,
-    STARRY_NIGHT_HOST_MARY_HOUSEHOLD = 5,
-    STARRY_NIGHT_HOST_RICK = 6,
-    STARRY_NIGHT_HOST_KAI = 7,
-    STARRY_NIGHT_HOST_CLIFF = 8,
-    STARRY_NIGHT_HOST_GRAY = 9,
-    STARRY_NIGHT_HOST_DOCTOR = 10,
-} FestivalStarryNightHost;
-
-/* Cooking Festival theme category, not the player's contest outcome.
- * Both families use VAR_COOKING_FESTIVAL_DISH_CATEGORY, with their own IDs.
- * Native getters read bits 1..3 at save offsets 0x219B (FoMT) / 0x21BC
- * (MFoMT). The five supported themes are shared; raw values 5..7 are not
- * additional themes and are rejected by the dish-rating handler.
- *
- * 料理祭主题类别，并不是玩家的比赛胜负。男女版均使用
- * VAR_COOKING_FESTIVAL_DISH_CATEGORY，但保留各自 ID。原生读取器提取存档偏移 0x219B
- * （FoMT）／0x21BC（MFoMT）的第 1..3 位。支持的五类主题共用同一枚举；
- * 原始值 5..7 不是额外主题，料理评分处理器会判为不合格。 */
-typedef enum FestivalCookingDishCategory
-{
-    FESTIVAL_COOKING_DISH_CATEGORY_JUICE = 0,
-    FESTIVAL_COOKING_DISH_CATEGORY_DESSERT = 1,
-    FESTIVAL_COOKING_DISH_CATEGORY_BREAD = 2,
-    FESTIVAL_COOKING_DISH_CATEGORY_NOODLES = 3,
-    FESTIVAL_COOKING_DISH_CATEGORY_RICE = 4,
-} FestivalCookingDishCategory;
-
-/* Binary contest result shared by animal and minigame festivals. Native
- * contest functions return the same 0/1 convention used by script-written
- * cow and sheep results: 1 selects winner dialogue and reward paths.
- *
- * 动物比赛及小游戏节日共用的二态赛果。原生比赛函数与脚本写入的牛羊比赛
- * 使用相同的 0/1 约定：1 选择获胜对话及奖励路径。 */
-typedef enum FestivalContestResult
-{
-    FESTIVAL_CONTEST_RESULT_NOT_WON = 0,
-    FESTIVAL_CONTEST_RESULT_WON = 1,
-} FestivalContestResult;
-
-/* Harvest Festival session phase shared by all four targets. The event starts
- * at zero and advances to one when judging begins.
- *
- * 四个目标共用的收获节会话阶段。事件以 0 开始，并在评审开始时推进到 1。 */
-typedef enum FestivalHarvestSessionPhase
-{
-    HARVEST_FESTIVAL_SESSION_BEFORE_JUDGING = 0,
-    HARVEST_FESTIVAL_SESSION_JUDGING_STARTED = 1,
-} FestivalHarvestSessionPhase;
-
-/* Ordered accept/decline result of Thomas's random-item request. The two
- * values follow the physical dialogue-choice order in both game families.
- *
- * Thomas 随机物品委托的有序接受／拒绝结果；两个值遵循男女两版的物理对话
- * 选择顺序。 */
-typedef enum ThomasRandomItemRequestChoice
-{
-    THOMAS_RANDOM_ITEM_REQUEST_ACCEPTED = 0,
-    THOMAS_RANDOM_ITEM_REQUEST_DECLINED = 1,
-} ThomasRandomItemRequestChoice;
-
-/* Ordered advice choices in Basil's letter event, confirmed by the paired
- * dialogue branches in both regions of the applicable game.
- *
- * Basil 信件事件中的有序建议选项；由对应游戏两个地区版本的配套对话分支确认。 */
-typedef enum BasilLetterAdviceChoice
-{
-    BASIL_LETTER_ADVICE_APOLOGIZE = 0,
-    BASIL_LETTER_ADVICE_EXPLAIN_ERROR = 1,
-} BasilLetterAdviceChoice;
-
-/* Ordered intervention choices in Doug and Duke's argument event, confirmed
- * by the paired dialogue branches in both regions.
- *
- * Doug 与 Duke 争执事件中的有序介入选项；由两个地区版本的配套对话分支确认。 */
-typedef enum DougDukeArgumentChoice
-{
-    DOUG_DUKE_ARGUMENT_STOP_FIGHT = 0,
-    DOUG_DUKE_ARGUMENT_DO_NOT_INTERVENE = 1,
-} DougDukeArgumentChoice;
-
-/* Ordered advice choices in Harris's Aja letter event, confirmed by the paired
- * dialogue branches in both regions of the applicable game.
- *
- * Harris 的 Aja 信件事件中的有序建议选项；由对应游戏两个地区版本的配套对话
- * 分支确认。 */
-typedef enum HarrisAjaLetterAdviceChoice
-{
-    HARRIS_AJA_LETTER_ADVICE_TELL_HER_FEELINGS = 0,
-    HARRIS_AJA_LETTER_ADVICE_THINK_FOR_YOURSELF = 1,
-} HarrisAjaLetterAdviceChoice;
-
-/* Ordered advice selected after Zack finds the shipping bin empty. The
- * complete eight-value cycle is written and dispatched directly by the same
- * script in all four original targets, then wraps from fishing back to
- * chickens.
- *
- * Zack 发现出货箱为空后依次给出的建议。四套原版脚本都直接写入并分派同一套
- * 八值完整循环，钓鱼建议之后会回到养鸡建议。 */
-typedef enum ZackEmptyShippingBinAdvice
-{
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_CHICKENS_FOR_EGGS = 0,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_COWS_FOR_MILK = 1,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_SHEEP_FOR_WOOL = 2,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_MINE_ORE = 3,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_WINTER_LAKE_MINE_GEMS = 4,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_FORAGE_MOUNTAINS_AND_FORESTS = 5,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_GROW_CROPS = 6,
-    ZACK_EMPTY_SHIPPING_BIN_ADVICE_CATCH_FISH = 7,
-} ZackEmptyShippingBinAdvice;
-
-/* Persistent marker written only when the player names the hidden marriage
- * candidate in the Harvest Goddess's ten-offering matchmaking question. The
- * menu's sixth entry is stored as zero-based marker 5. FoMT's hidden choice is
- * the Harvest Goddess; MFoMT's is Kappa.
- *
- * 女神十次供奉牵线问题中，玩家选择隐藏结婚候选人时写入的持久标记。菜单第六项
- * 以从零计数的标记 5 保存；FoMT 对应女神，MFoMT 对应河童。 */
-typedef enum HiddenMarriageCandidatePreference
-{
-    HIDDEN_MARRIAGE_CANDIDATE_NOT_SELECTED = 0,
-    HIDDEN_MARRIAGE_CANDIDATE_HARVEST_GODDESS = 5,
-} HiddenMarriageCandidatePreference;
-
-/* General event-script lifecycle used by ordinary story and system events.
- * The verified dispatchers initialize these fields to 0, write 1 when an
- * event is scheduled or running, and write 2 after its final side effects.
- * Recurring events may later reset COMPLETED to NOT_STARTED. Domains with
- * more specific meanings keep their dedicated enum types instead.
- *
- * 普通剧情与系统事件使用的通用脚本生命周期。已核实的调度器以 0 初始化，
- * 在事件已调度或正在执行时写入 1，并在最终副作用完成后写入 2。可重复事件
- * 之后可能将 COMPLETED 重置为 NOT_STARTED；具有更具体含义的值域继续使用
- * 各自的专用枚举。 */
-typedef enum EventLifecycleState
-{
-    EVENT_LIFECYCLE_NOT_STARTED = 0,
-    EVENT_LIFECYCLE_IN_PROGRESS = 1,
-    EVENT_LIFECYCLE_COMPLETED = 2,
-} EventLifecycleState;
-
-/* Persistent farmhouse construction levels shared by all four targets.
- * Scripts and native accessors use 0 for the original house, 1 after the
- * first extension, and 2 after the second extension.
- *
- * 四个目标版本共用的永久住宅扩建等级。脚本及原生访问器以 0 表示初始住宅，
- * 1 表示第一次扩建完成，2 表示第二次扩建完成。 */
-typedef enum FarmhouseUpgradeLevel
-{
-    FARMHOUSE_UPGRADE_ORIGINAL = 0,
-    FARMHOUSE_UPGRADE_FIRST_EXTENSION = 1,
-    FARMHOUSE_UPGRADE_SECOND_EXTENSION = 2,
-} FarmhouseUpgradeLevel;
-
-/* Rucksack capacity tiers shared by all four targets.
- *
- * 四个目标版本共用的背包容量等级。 */
-typedef enum RucksackUpgradeLevel
-{
-    RUCKSACK_UPGRADE_SMALL = 0,
-    RUCKSACK_UPGRADE_MEDIUM = 1,
-    RUCKSACK_UPGRADE_LARGE = 2,
-} RucksackUpgradeLevel;
-
-/* Coop and barn construction levels. These are upgrade levels, not boolean
- * flags, even though each building currently has only two physical states.
- *
- * 鸡舍及牛羊棚的建筑等级。即使每种建筑当前只有两种物理状态，它们仍是升级
- * 等级而不是布尔标志。 */
-typedef enum FarmBuildingUpgradeLevel
-{
-    FARM_BUILDING_STANDARD = 0,
-    FARM_BUILDING_UPGRADED = 1,
-} FarmBuildingUpgradeLevel;
-
-/* Runtime phase fields used while a festival is being dispatched. Value 0
- * is the inactive/reset state, 1 is the initial active phase, and 2 is the
- * later phase reached after the festival's principal interaction advances.
- * The exact activity represented by phase 2 varies by festival, so the shared
- * names deliberately describe phase order rather than claiming "completed".
- *
- * 节日调度期间使用的运行阶段字段。0 为未激活或已重置，1 为初始活动阶段，
- * 2 为主要交互推进后的后续阶段。不同节日的第 2 阶段具体活动不同，因此共用
- * 名称只描述阶段顺序，不将其误称为“已完成”。 */
-typedef enum FestivalActivityPhase
-{
-    FESTIVAL_PHASE_INACTIVE = 0,
-    FESTIVAL_PHASE_INITIAL = 1,
-    FESTIVAL_PHASE_ADVANCED = 2,
-} FestivalActivityPhase;
-
-/* Growth-stage values returned by the dog and horse growth variables and by
- * GetAnimalGrowthStage for those two pet kinds. FoMT source changes the dog
- * at age 60 days and the horse at age 120 days. MFoMT-US and MFoMT-JP native
- * accessors independently compare the stored age against 59 and 119 and
- * return the same 0/1 stages.
- *
- * 狗、马成长变量以及 GetAnimalGrowthStage 对这两类宠物返回的阶段值。FoMT
- * 源码分别在狗满 60 天、马满 120 天时切换阶段；MFoMT-US/JP 的原生 accessor
- * 又分别以 59、119 为比较上限，并返回相同的 0/1 阶段。
- */
-typedef enum AnimalPetGrowthStage
-{
-    ANIMAL_PET_GROWTH_STAGE_YOUNG = 0,
-    ANIMAL_PET_GROWTH_STAGE_ADULT = 1,
-} AnimalPetGrowthStage;
-
-/* Chicken growth stages. FoMT changes from chick to adult at age seven days;
- * the four script sets use stage 0 when handling a chick and stage 1 when
- * requiring an adult Chicken Festival entrant.
- *
- * 鸡的成长阶段。FoMT 在鸡龄达到七天时由小鸡切换为成年鸡；四套脚本在处理
- * 小鸡时使用阶段 0，在要求斗鸡节成年参赛鸡时使用阶段 1。 */
-typedef enum AnimalChickenGrowthStage
-{
-    ANIMAL_CHICKEN_GROWTH_STAGE_CHICK = 0,
-    ANIMAL_CHICKEN_GROWTH_STAGE_ADULT = 1,
-} AnimalChickenGrowthStage;
-
-/* Cow growth stages. The native FoMT thresholds produce calf, young-cow,
- * and adult stages 0-2; only stage 2 can be milked, made pregnant, or entered
- * in the Cow Festival. The corresponding MFoMT and regional handlers preserve
- * the same three values.
- *
- * 牛的成长阶段。FoMT 原生门槛依次产生 0-2 的小牛、幼年牛与成年牛阶段；只有
- * 阶段 2 可以挤奶、怀孕或参加评牛节。MFoMT 及不同地区版的对应处理函数保持
- * 相同的三个值。 */
-typedef enum AnimalCowGrowthStage
-{
-    ANIMAL_COW_GROWTH_STAGE_CALF = 0,
-    ANIMAL_COW_GROWTH_STAGE_YOUNG = 1,
-    ANIMAL_COW_GROWTH_STAGE_ADULT = 2,
-} AnimalCowGrowthStage;
-
-/* Sheep growth stages. FoMT changes from lamb to adult after the native
- * age/fed-day threshold; only stage 1 can be sheared, made pregnant, or enter
- * the Sheep Festival. All four targets use the same two values.
- *
- * 羊的成长阶段。FoMT 在原生年龄／喂养天数门槛后由羔羊切换为成年羊；只有
- * 阶段 1 可以剪毛、怀孕或参加评羊节。四个目标版本使用相同的两个值。 */
-typedef enum AnimalSheepGrowthStage
-{
-    ANIMAL_SHEEP_GROWTH_STAGE_LAMB = 0,
-    ANIMAL_SHEEP_GROWTH_STAGE_ADULT = 1,
-} AnimalSheepGrowthStage;
+};
 
 /* VAR_SEASON values are shared by all four targets. The FoMT engine Season
  * enum and each ROM's calendar-formatting script independently use this
@@ -6917,13 +3071,13 @@ typedef enum AnimalSheepGrowthStage
  *
  * 四个目标版本共用 VAR_SEASON 的取值。FoMT 引擎 Season 枚举和各 ROM 的
  * 日历格式化脚本分别确认了这一顺序。 */
-typedef enum Season
+enum Season
 {
     SEASON_SPRING = 0,
     SEASON_SUMMER = 1,
     SEASON_FALL = 2,
     SEASON_WINTER = 3,
-} Season;
+};
 
 /* Keep the count outside Season: saved season fields are only two bits wide.
  * 计数不纳入 Season 枚举，存档季节字段只有两位。 */
@@ -6935,7 +3089,7 @@ typedef enum Season
  *
  * VAR_DAY 表示当前 30 天季节内从 1 开始的日期。本作每个季节同时相当于一个
  * 月份，并不存在一月至十二月的独立月份取值域。 */
-typedef enum DayOfMonth
+enum DayOfMonth
 {
     DAY_01 = 1,
     DAY_02 = 2,
@@ -6967,7 +3121,7 @@ typedef enum DayOfMonth
     DAY_28 = 28,
     DAY_29 = 29,
     DAY_30 = 30,
-} DayOfMonth;
+};
 
 /* Calendar encodings. DATE_* event constants use zero-based annual indices;
  * BIRTHDAY_* and SPECIALDAY_* use packed one-based NPC dates. Neither
@@ -7064,7 +3218,7 @@ typedef enum DayOfMonth
  *
  * 四个目标版本共用 VAR_DAY_OF_WEEK 的取值。日历脚本把每个数值直接映射到
  * 对应的本地化星期文本。 */
-typedef enum DayOfWeek
+enum DayOfWeek
 {
     DAY_OF_WEEK_SUNDAY = 0,
     DAY_OF_WEEK_MONDAY = 1,
@@ -7073,26 +3227,167 @@ typedef enum DayOfWeek
     DAY_OF_WEEK_THURSDAY = 4,
     DAY_OF_WEEK_FRIDAY = 5,
     DAY_OF_WEEK_SATURDAY = 6,
-} DayOfWeek;
+};
 
-/* Weather values used by both current- and next-day weather variables. The
- * order is confirmed by the forecast branches in all four ROMs.
+/* Absolute romantic-love value and the seven visible heart-colour lower
+ * bounds. The game stores a continuous 0-65535 value, so arbitrary numeric
+ * values remain valid; these named members are the exact boundaries used by
+ * romance and rival-event dispatchers. A comparison against the next colour's
+ * lower bound expresses the upper edge of the current colour, for example
+ * `love < LOVE_HEART_PURPLE_MIN` means a black heart.
  *
- * 今日与明日天气变量共用的天气值；顺序已经由四套 ROM 的天气预报分支确认。 */
-typedef enum Weather
+ * 爱情度的绝对值，以及七种可见心色的下界。游戏实际保存的是
+ * 0--65535 连续数值，因此仍允许任意数字；下列名称是恋爱与情敌事件
+ * 分派器实际使用的精确边界。与下一心色下界比较即表示当前心色的
+ * 上界，例如 `love < LOVE_HEART_PURPLE_MIN` 表示黑心。
+ */
+enum CharacterLoveValue
 {
-    WEATHER_SUNNY = 0,
-    WEATHER_RAIN = 1,
-    WEATHER_SNOW = 2,
-    WEATHER_TYPHOON = 3,
-    WEATHER_SNOWSTORM = 4,
-} Weather;
+    LOVE_HEART_BLACK_MIN = 0,
+    LOVE_HEART_PURPLE_MIN = 10000,
+    LOVE_HEART_BLUE_MIN = 20000,
+    LOVE_HEART_GREEN_MIN = 30000,
+    LOVE_HEART_YELLOW_MIN = 40000,
+    LOVE_HEART_ORANGE_MIN = 50000,
+    LOVE_HEART_RED_MIN = 60000,
+};
 
-/* Values of this type come from fomt_scripts.mary.h. The ordered script table
- * supplies the actual symbols for the selected ROM target.
+/* Complete held-item interaction category used by the ordinary NPC dialogue
+ * and gift-response scripts. Each script constructs this value from the
+ * concrete food, article, animal, and current event state, then consumes it
+ * in response selection, friendship/love adjustment, and item-consumption
+ * branches. Category 0 is the additional highest preference band used by
+ * marriage candidates. Categories 1-5 are the common gift bands; 6 bypasses
+ * gift handling; 7 and 8 select favorable and unfavorable animal reactions.
+ * Categories 9-11 are the shared accessory, cosmetic, and perfume groups.
+ * Category 12 is present in the contiguous physical value domain but is never
+ * produced or consumed by any of the four complete retail script sets, so it
+ * remains an explicit unused value instead of borrowing a neighboring meaning.
+ * Category 13 is reserved for a character-specific event item (for example
+ * Cliff's photograph or Ellen's stocking-event yarn), so its name remains
+ * intentionally generic. Category 14 is selected only by the Spring or
+ * Winter Thanksgiving gift-exchange paths. The physical domain is shared by
+ * FoMT and MFoMT, while individual item classification remains script- and
+ * target-specific.
  *
- * 此类型的值来自 fomt_scripts.mary.h；有序脚本表为当前 ROM 目标提供实际符号。 */
-typedef int MaryScriptId;
+ * 普通 NPC 对话及礼物回应脚本使用的完整手持物交互类别。每个脚本根据具体食品、
+ * 物品、动物及当前事件状态构造该值，再用它选择回应、调整友好度／爱情度并判断
+ * 是否消耗手持物。类别 0 是婚恋候选额外使用的最高偏好档；1～5 是通用五档
+ * 礼物偏好；6 跳过礼物处理；7、8 分别选择正面和负面的动物回应；9～11 分别
+ * 表示饰品、化妆品和香水。类别 12 位于连续物理取值域中，但四套完整零售脚本
+ * 均未产生或消费该值，因此显式保留为未使用项，不套用相邻类别的含义。类别 13
+ * 专用于人物各自的事件物品（例如 Cliff 的
+ * 照片或 Ellen 织袜事件所需的毛线），因此有意保留通用名称；类别 14 只由春季
+ * 或冬季感恩节礼物交换路径设置。FoMT 与 MFoMT 共用该物理域，但具体物品归类
+ * 仍由各脚本及目标版本独立决定。 */
+enum NpcHeldItemInteractionCategory
+{
+    NPC_INTERACTION_SPECIAL_FAVORITE_GIFT = 0,
+    NPC_INTERACTION_FAVORITE_GIFT = 1,
+    NPC_INTERACTION_LIKED_GIFT = 2,
+    NPC_INTERACTION_NEUTRAL_GIFT = 3,
+    NPC_INTERACTION_DISLIKED_GIFT = 4,
+    NPC_INTERACTION_HATED_GIFT = 5,
+    NPC_INTERACTION_NO_APPLICABLE_GIFT = 6,
+    NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE = 7,
+    NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE = 8,
+    NPC_INTERACTION_ACCESSORY = 9,
+    NPC_INTERACTION_COSMETIC = 10,
+    NPC_INTERACTION_PERFUME = 11,
+    NPC_INTERACTION_UNUSED_12 = 12,
+    NPC_INTERACTION_CHARACTER_EVENT_ITEM = 13,
+    NPC_INTERACTION_THANKSGIVING_GIFT = 14,
+};
+
+/* One-based result domain returned by TalkPromptChoice2 through
+ * TalkPromptChoice4. The native menu builder stores ordinal values 1 through
+ * N in the visible menu entries; selecting an entry returns that stored value,
+ * rather than exposing the cursor's zero-based array index. These handlers
+ * combine a prompt with the choices and return 1 for the first visible option,
+ * up to 4 for the fourth. Forced UI teardown is not a visible menu choice and
+ * is outside this successful-selection domain.
+ *
+ * TalkPromptChoice2 至 TalkPromptChoice4 返回的从 1 开始结果域。这组处理
+ * 函数会把提示与选项组合显示；原生菜单构造器把 1 至 N 的序号值存入各可见
+ * 菜单项，选择时返回该项携带的值，而不是暴露光标的从 0 开始数组下标。因此
+ * 1 表示第一项，依次到 4 表示第四项。强制销毁 UI 不属于可见菜单选项，也不在
+ * 此成功选择结果域内。 */
+enum PromptChoiceResult
+{
+    PROMPT_CHOICE_OPTION_1 = 1,
+    PROMPT_CHOICE_OPTION_2 = 2,
+    PROMPT_CHOICE_OPTION_3 = 3,
+    PROMPT_CHOICE_OPTION_4 = 4,
+};
+
+/* One-based result domain returned by TalkChoice2 through TalkChoice6.
+ * The native menu builder stores ordinals 1 through N in its visible entries,
+ * and the four vanilla script sets consistently branch on 1 for the first
+ * visible option, up to 6 for the sixth. No direct choice dispatch treats
+ * zero as the first option. Forced UI teardown is outside this successful
+ * selection domain.
+ *
+ * TalkChoice2 至 TalkChoice6 返回的从 1 开始结果域。原生菜单构造器把 1 至 N
+ * 的序号存入可见菜单项，四套原版脚本也稳定以 1 表示第一项、依次到 6 表示
+ * 第六项；没有直接选项分派把 0 作为第一项。强制销毁 UI 不属于此成功选择
+ * 结果域。 */
+enum ChoiceResult
+{
+    CHOICE_OPTION_1 = 1,
+    CHOICE_OPTION_2 = 2,
+    CHOICE_OPTION_3 = 3,
+    CHOICE_OPTION_4 = 4,
+    CHOICE_OPTION_5 = 5,
+    CHOICE_OPTION_6 = 6,
+};
+
+/* Complete screen-transition selector domains shared by all four targets.
+ * The native dispatcher maps styles 0-4 to GBA BLDCNT brightness decrease
+ * (black), brightness increase (white), either brightness mode combined with
+ * all four MOSAIC size fields, or mosaic alone. Speed selectors 0-2 use
+ * 16-bit progress steps 0x1112, 0x0889, and 0x0444, completing in about 15,
+ * 30, and 60 frames respectively. All four vanilla script sets collectively
+ * use every style and speed.
+ *
+ * 四个目标版本共用的完整屏幕过渡选择域。原生分派器把样式 0-4 分别映射到
+ * GBA BLDCNT 的亮度降低（黑场）、亮度提高（白场）、两种亮度模式与四项
+ * MOSAIC 尺寸的组合，以及纯马赛克。速度 0-2 使用 16 位进度步长 0x1112、
+ * 0x0889、0x0444，约在 15、30、60 帧完成。四套原版脚本合计使用了全部样式
+ * 与速度。 */
+enum ScreenFadeStyle
+{
+    SCREEN_FADE_STYLE_BLACK = 0,
+    SCREEN_FADE_STYLE_WHITE = 1,
+    SCREEN_FADE_STYLE_BLACK_MOSAIC = 2,
+    SCREEN_FADE_STYLE_WHITE_MOSAIC = 3,
+    SCREEN_FADE_STYLE_MOSAIC = 4,
+};
+
+/* Screen-fade timing presets shared by all four targets. Native progress steps
+ * 0x1112, 0x0889, and 0x0444 complete in approximately 15, 30, and 60 frames.
+ *
+ * 四个目标共用的屏幕渐变速度预设。原生进度步长 0x1112、0x0889、0x0444
+ * 分别约在 15、30、60 帧完成。 */
+enum ScreenFadeSpeed
+{
+    SCREEN_FADE_SPEED_FAST = 0,
+    SCREEN_FADE_SPEED_NORMAL = 1,
+    SCREEN_FADE_SPEED_SLOW = 2,
+};
+
+/* Complete zero-based text-substitution slot domain shared by all targets.
+ * The character maps expose exactly four physical control codes, {Var1}
+ * through {Var4}; callable indices 0 through 3 address those slots directly.
+ *
+ * 四个目标共用的完整文本替换槽域，从 0 开始编号。码表恰好提供四个物理控制码
+ * {Var1} 至 {Var4}；callable 参数 0 至 3 会直接访问这些槽。 */
+enum TextVariableSlot
+{
+    TEXT_VARIABLE_1 = 0,
+    TEXT_VARIABLE_2 = 1,
+    TEXT_VARIABLE_3 = 2,
+    TEXT_VARIABLE_4 = 3,
+};
 
 /* FoMT door IDs select fixed visual and terrain patches. OpenDoor and
  * CloseDoor apply the selected patch to the current map. The script ChangeMap
@@ -7100,7 +3395,7 @@ typedef int MaryScriptId;
  *
  * FoMT 的门编号对应固定的图块和地形补丁。开门和关门把所选补丁应用到当前地图。
  * 脚本 ChangeMap 会清除存档中的开门标志。 */
-typedef enum DoorIndex
+enum DoorIndex
 {
     DOOR_AJA_WINERY_MANNA_ROOM = 0,
     DOOR_INN_BACK_ROOM         = 1,
@@ -7116,7 +3411,296 @@ typedef enum DoorIndex
     DOOR_CHURCH_CONFESSIONAL   = 11,
     DOOR_FARMHOUSE_BATHROOM    = 12,
     DOOR_HOT_SPRING_ENTRANCE   = 13,
-} DoorIndex;
+};
+
+/* Runtime entity facing values are shared by all four targets. The mapping is
+ * confirmed by entrance, bed, and scripted-movement call sites: 0 faces down,
+ * 1 up, 2 left, and 3 right.
+ *
+ * 四个目标版本共用运行时实体朝向值。入口、床铺及脚本移动调用点共同确认：
+ * 0 向下、1 向上、2 向左、3 向右。 */
+enum FacingDirection
+{
+    FACING_DOWN = 0,
+    FACING_UP = 1,
+    FACING_LEFT = 2,
+    FACING_RIGHT = 3,
+};
+
+/* Open integer movement-speed domain used by MoveEntityXTo and MoveEntityYTo.
+ * The native wrappers convert the argument to signed Q16.16, so these names
+ * express exact pixels per frame rather than invented slow/normal/fast modes.
+ * Vanilla scripts use 1, 2, 3, and 5; 4 is included because the physical
+ * domain is continuous. Other integer speeds remain valid as original values.
+ *
+ * MoveEntityXTo 与 MoveEntityYTo 使用的开放整数移动速度域。原生包装函数会把
+ * 参数转换成有符号 Q16.16，因此这些名称表达精确的每帧像素数，而不是虚构的
+ * 慢／普通／快三档。原版脚本使用 1、2、3、5；由于物理域连续，这里也列出 4。
+ * 其他整数速度仍可直接使用原始数值。 */
+enum EntityMoveSpeed
+{
+    ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME = 1,
+    ENTITY_MOVE_SPEED_2_PIXELS_PER_FRAME = 2,
+    ENTITY_MOVE_SPEED_3_PIXELS_PER_FRAME = 3,
+    ENTITY_MOVE_SPEED_4_PIXELS_PER_FRAME = 4,
+    ENTITY_MOVE_SPEED_5_PIXELS_PER_FRAME = 5,
+};
+
+/* Open signed Q16.16 movement-speed domain used by the Raw movement
+ * callables. The half-pixel value is used by all four vanilla script sets;
+ * the whole-pixel values document the exact fixed-point equivalents and may
+ * be used without changing emitted bytes. Other Q16.16 values remain valid.
+ *
+ * Raw 移动 callable 使用的开放有符号 Q16.16 速度域。四套原版脚本均使用每帧
+ * 半像素；整像素常量记录其精确的定点等价值，使用后不会改变编译字节。其他
+ * Q16.16 数值仍然有效。 */
+enum EntityMoveSpeedQ16
+{
+    ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME = 0x00008000,
+    ENTITY_MOVE_SPEED_Q16_1_PIXEL_PER_FRAME = 0x00010000,
+    ENTITY_MOVE_SPEED_Q16_2_PIXELS_PER_FRAME = 0x00020000,
+    ENTITY_MOVE_SPEED_Q16_3_PIXELS_PER_FRAME = 0x00030000,
+    ENTITY_MOVE_SPEED_Q16_4_PIXELS_PER_FRAME = 0x00040000,
+    ENTITY_MOVE_SPEED_Q16_5_PIXELS_PER_FRAME = 0x00050000,
+};
+
+/* Camera-pan speed values observed across all four retail script sets. The
+ * native field controller consumes this as an integer movement quantity, not
+ * as an ordinal slow/normal/fast selector. Values 1, 2, and 5 are named here
+ * because they are physically present; the compiler preserves unlisted
+ * integers, but this does not establish safe native behavior for every value.
+ * The controller divides integer distance by speed to obtain an update count,
+ * then derives Q16.16 axis increments; rounding prevents an exact constant
+ * pixels-per-update guarantee. Zero uses one. Names retain numeric magnitude
+ * rather than implying visual speed presets or an exact displacement.
+ *
+ * 四套原版脚本中实际出现的镜头平移速度值。原生场景控制器把它作为整数移动量
+ * 使用，而不是慢／普通／快三档的序号选择器。这里为物理出现的 1、2、5 建立
+ * 名称；编译器保留未列出的整数，但这不代表所有值的原生行为均已确认安全。
+ * 控制器以整数距离除以速度求出更新次数，再计算 Q16.16 轴向增量；取整使其
+ * 无法保证每次更新精确移动固定像素数。0 按 1 处理。名称保留数值大小，不将其
+ * 描述为视觉速度档位，也不承诺精确位移。 */
+enum CameraMoveSpeed
+{
+    CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE = 1,
+    CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE = 2,
+    CAMERA_MOVE_SPEED_NOMINAL_5_PIXELS_PER_UPDATE = 5,
+};
+
+/* Default entity OBJ priorities, not seating-state values. The actor renderer
+ * reads byte +0x21, masks it with 3 and repeats the pair four times before
+ * passing it to the shared OBJ renderer. Verified read paths: FoMT-US
+ * 0x080327D4, FoMT-JP 0x08032568, MFoMT-US 0x08032B90, MFoMT-JP 0x08032A04.
+ * Lower values have higher priority relative to backgrounds. The semantic
+ * HIGHEST/HIGH/LOW/LOWEST names describe this four-value hardware ordering;
+ * replaced numbered semantic spellings are not accepted.
+ * Visual-controller modes 1/2 can replace this with mappings 0x19/0x1A. Tea-party use of 1/2 is
+ * occlusion control, not evidence of a general seated/released state machine.
+ *
+ * 实体默认 OBJ 显示优先级，不是就座状态。绘制端读取角色 +0x21 字节，与 3
+ * 相与后将该两位值重复四次，交给共享 OBJ 绘制函数。四版读取入口分别为
+ * FoMT-US 0x080327D4、FoMT-JP 0x08032568、MFoMT-US 0x08032B90、
+ * MFoMT-JP 0x08032A04。数值越小，相对背景的优先级越高；
+ * HIGHEST/HIGH/LOW/LOWEST 表示这四级硬件顺序；已替换的编号语义名不再接受。
+ * 视觉控制器模式 1/2 可以用 0x19/0x1A 映射覆盖此值。茶会使用 1/2 是遮挡控制，
+ * 并非通用就座状态机。 */
+enum EntitySpritePriority
+{
+    ENTITY_SPRITE_PRIORITY_HIGHEST = 0,
+    ENTITY_SPRITE_PRIORITY_HIGH = 1,
+    ENTITY_SPRITE_PRIORITY_LOW = 2,
+    ENTITY_SPRITE_PRIORITY_LOWEST = 3,
+};
+
+/* Auxiliary render-component profiles assigned to temporary event entities.
+ * The native renderer maps values 0, 1, and 2 to visual-controller components
+ * 0, 1, and 2; value 3 skips the auxiliary render call. Native constructors
+ * establish profile 1 as the default. Across all four retail script sets,
+ * profile 0 is used only for chickens and dogs, profile 2 only for cows,
+ * sheep, and horses, and profile 3 only for human or Harvest Goddess actors.
+ * These animal labels describe proven script usage, while the enum name keeps
+ * the underlying rendering effect explicit.
+ *
+ * 临时事件实体使用的辅助渲染组件配置。原生渲染器把值 0、1、2 分别映射到
+ * 视觉控制器组件 0、1、2，值 3 则跳过辅助渲染调用；原生构造器证明配置 1 是
+ * 默认配置。四套原版脚本中，配置 0 只用于鸡和狗，配置 2 只用于牛、羊和马，
+ * 配置 3 只用于人物或女神角色。这些动物名称描述的是已经证实的脚本用途，
+ * 枚举类型名则明确保留该字段真实的渲染作用。 */
+enum EntityAuxRenderProfile
+{
+    ENTITY_AUX_RENDER_SMALL_ANIMAL = 0,
+    ENTITY_AUX_RENDER_DEFAULT = 1,
+    ENTITY_AUX_RENDER_LIVESTOCK = 2,
+    ENTITY_AUX_RENDER_DISABLED = 3,
+};
+
+enum EntityEffectOffsetKind
+{
+    ENTITY_EFFECT_OFFSET_SMALL_ANIMAL = 6,
+    ENTITY_EFFECT_OFFSET_CHICKEN = 7,
+    ENTITY_EFFECT_OFFSET_DOG = 8,
+    ENTITY_EFFECT_OFFSET_CALF = 9,
+    ENTITY_EFFECT_OFFSET_LAMB = 10,
+    ENTITY_EFFECT_OFFSET_YOUNG_COW = 11,
+    ENTITY_EFFECT_OFFSET_COW = 12,
+    ENTITY_EFFECT_OFFSET_SHEEP = 13,
+    ENTITY_EFFECT_OFFSET_FOAL = 14,
+    ENTITY_EFFECT_OFFSET_HORSE = 15,
+};
+
+/* Entity emote-bubble animation IDs shared by all four targets. Callable
+ * 0x011 forwards this value unchanged to the entity's emote DefinedSprite;
+ * FOMT-DOC identifies that resource, and equivalent US/JP scripts in both game
+ * families establish the meanings used below. Although ID 8 is unused by all
+ * four vanilla script sets, its physical animation is now independently bound
+ * and decoded in every ROM: animation 8 uses frames 23, 20, 21, 22, 21, 20,
+ * whose identical graphics show a blank lead-in followed by one, two and three
+ * `Z` sleep marks. This confirms SLEEP without relying on the community label.
+ * HEART corrects the source
+ * catalog's `Hearth` typo, with the heart-event call sites as the primary
+ * evidence for the corrected meaning.
+ *
+ * 四个目标版本共用的实体表情气泡动画 ID。callable 0x011 会把该值原样交给
+ * 实体的 emote DefinedSprite；FOMT-DOC 确认资源身份，男女版 US/JP 的对应脚本
+ * 则证实下列已命名成员的含义。ID 8 虽未被四套原版脚本使用，但现已在每套 ROM
+ * 中独立绑定并解码其物理动画：动画 8 依次使用帧 23、20、21、22、21、20，
+ * 四版一致的图形从空白引入帧逐步显示一、二、三个 `Z` 睡眠符号。因此 SLEEP
+ * 不再依赖社区标签。HEART 修正来源目录中的 `Hearth` 拼写错误，
+ * 其主要依据是实际爱心事件调用点。 */
+enum EntityEmoteId
+{
+    ENTITY_EMOTE_ANGRY = 0,
+    ENTITY_EMOTE_HEART = 1,
+    ENTITY_EMOTE_EXCLAMATION = 2,
+    ENTITY_EMOTE_QUESTION = 3,
+    ENTITY_EMOTE_AFRAID = 4,
+    ENTITY_EMOTE_HAPPY = 5,
+    ENTITY_EMOTE_THINKING = 6,
+    ENTITY_EMOTE_SKULL = 7,
+    ENTITY_EMOTE_SLEEP = 8,
+    ENTITY_EMOTE_GOOD = 9,
+    ENTITY_EMOTE_BAD = 10,
+};
+
+/* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
+ * uses all four for the farmhouse mirror transformation, the opening-event
+ * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
+ * Harvest Goddess appearance effects. Their stable meaning is therefore the
+ * script-local effect slot, not any one event or character.
+ *
+ * 实体槽 70-73 构成可复用的四槽视觉特效组。MFoMT 在农舍镜子换装、开场事件
+ * 变身以及新年噩梦中都会使用全部四槽；FoMT 还会把槽 70 用于女神出现特效。
+ * 因而其稳定语义是“脚本局部特效槽”，不能绑定到某个单独事件或人物。 */
+
+/* Slots 94-97 are private actors of the crop and animal-care tutorials in all
+ * four ROMs. Slot 94 consistently uses player animations; slots 95 and 96 are
+ * the two adult chicken/cow/sheep demonstrations, and slot 97 is the
+ * chick/calf/lamb demonstration. The animal names therefore describe the
+ * slots' roles rather than one species.
+ *
+ * 四套 ROM 的种植及动物照料教程均把 94-97 用作教程私有演员。槽 94 始终使用
+ * 主角动画；槽 95、96 分别演示两只成年鸡／牛／羊，槽 97 演示雏鸡／牛犊／
+ * 羔羊。因此动物槽名称表示其教程角色，而不是绑定某一种动物。 */
+
+/* Runtime entity 75 is the persistent ball actor. Across all four targets it
+ * can occupy arbitrary maps, contributes an occupied rectangle when carried
+ * into a generated mine floor, and is moved beside the basket and farm dog
+ * when a festival reuses the current map. This behavior uniquely matches the
+ * movable ITEM_ARTICLE_BALL in the complete article domain.
+ *
+ * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
+ * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
+ * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
+
+/* NPCs use the same IDs for their scene objects and character records.
+ * Slot 34 names the visiting cook Lou (Ruby in the earlier English link games). */
+enum EntityId
+{
+    ENTITY_PLAYER = 0,
+
+    ENTITY_LILLIA = 1,
+    ENTITY_RICK = 2,
+    ENTITY_POPURI = 3,
+    ENTITY_BARLEY = 4,
+    ENTITY_MAY = 5,
+    ENTITY_SAIBARA = 6,
+    ENTITY_GRAY = 7,
+    ENTITY_DUKE = 8,
+    ENTITY_MANNA = 9,
+    ENTITY_BASIL = 10,
+    ENTITY_ANNA = 11,
+    ENTITY_MARY = 12,
+    ENTITY_THOMAS = 13,
+    ENTITY_HARRIS = 14,
+    ENTITY_ELLEN = 15,
+    ENTITY_STU = 16,
+    ENTITY_JEFF = 17,
+    ENTITY_SASHA = 18,
+    ENTITY_KAREN = 19,
+    ENTITY_DOCTOR = 20,
+    ENTITY_ELLI = 21,
+    ENTITY_CARTER = 22,
+    ENTITY_CLIFF = 23,
+    ENTITY_DOUG = 24,
+    ENTITY_ANN = 25,
+    ENTITY_KAI = 26,
+    ENTITY_GOTZ = 27,
+    ENTITY_ZACK = 28,
+    ENTITY_WON = 29,
+    ENTITY_GOURMET = 30,
+    ENTITY_HARVEST_GODDESS = 31,
+    ENTITY_KAPPA = 32,
+    ENTITY_VAN = 33,
+    ENTITY_LOU_OR_RUBY = 34,
+    ENTITY_CHILD = 35,
+    ENTITY_STAID = 36,
+    ENTITY_NAPPY = 37,
+    ENTITY_BOLD = 38,
+    ENTITY_CHEF = 39,
+    ENTITY_AQUA = 40,
+    ENTITY_HOGGY = 41,
+    ENTITY_TIMID = 42,
+
+    ENTITY_FARM_DOG = 43,
+    ENTITY_FARM_HORSE = 44,
+    ENTITY_WILD_DOG = 45,
+    ENTITY_ANIMAL_CHICKEN_SLOT_1 = 46,
+    ENTITY_ANIMAL_CHICKEN_SLOT_2 = 47,
+    ENTITY_ANIMAL_CHICKEN_SLOT_3 = 48,
+    ENTITY_ANIMAL_CHICKEN_SLOT_4 = 49,
+    ENTITY_ANIMAL_CHICKEN_SLOT_5 = 50,
+    ENTITY_ANIMAL_CHICKEN_SLOT_6 = 51,
+    ENTITY_ANIMAL_CHICKEN_SLOT_7 = 52,
+    ENTITY_ANIMAL_CHICKEN_SLOT_8 = 53,
+    ENTITY_BARN_ANIMAL_SLOT_1 = 54,
+    ENTITY_BARN_ANIMAL_SLOT_2 = 55,
+    ENTITY_BARN_ANIMAL_SLOT_3 = 56,
+    ENTITY_BARN_ANIMAL_SLOT_4 = 57,
+    ENTITY_BARN_ANIMAL_SLOT_5 = 58,
+    ENTITY_BARN_ANIMAL_SLOT_6 = 59,
+    ENTITY_BARN_ANIMAL_SLOT_7 = 60,
+    ENTITY_BARN_ANIMAL_SLOT_8 = 61,
+    ENTITY_BARN_ANIMAL_SLOT_9 = 62,
+    ENTITY_BARN_ANIMAL_SLOT_10 = 63,
+    ENTITY_BARN_ANIMAL_SLOT_11 = 64,
+    ENTITY_BARN_ANIMAL_SLOT_12 = 65,
+    ENTITY_BARN_ANIMAL_SLOT_13 = 66,
+    ENTITY_BARN_ANIMAL_SLOT_14 = 67,
+    ENTITY_BARN_ANIMAL_SLOT_15 = 68,
+    ENTITY_BARN_ANIMAL_SLOT_16 = 69,
+    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0 = 70,
+    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_1 = 71,
+    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_2 = 72,
+    ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3 = 73,
+    ENTITY_BASKET = 74,
+    ENTITY_BALL = 75,
+    ENTITY_TUTORIAL_PLAYER = 94,
+    ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_1 = 95,
+    ENTITY_TUTORIAL_ADULT_ANIMAL_SLOT_2 = 96,
+    ENTITY_TUTORIAL_YOUNG_ANIMAL = 97,
+    ENTITY_TUTORIAL_EGG_SLOT_1 = 98,
+    ENTITY_TUTORIAL_EGG_SLOT_2 = 99,
+};
 
 /* Event-local handle used to create and later remove one temporary scene
  * icon. Slot meaning belongs to the current script, not to a global icon.
@@ -7135,7 +3719,7 @@ typedef enum DoorIndex
  * FoMT-JP 0x0801953E、MFoMT-US 0x0801992E、MFoMT-JP 0x080197A2。
  * 创建／删除仍直接索引数组，没有范围检查；
  * 不能因为包装函数接受整数，就认为 5 以外的槽位也受支持。 */
-typedef enum EventIconSlot
+enum EventIconSlot
 {
     EVENT_ICON_SLOT_0 = 0,
     EVENT_ICON_SLOT_1 = 1,
@@ -7143,7 +3727,7 @@ typedef enum EventIconSlot
     EVENT_ICON_SLOT_3 = 3,
     EVENT_ICON_SLOT_4 = 4,
     EVENT_ICON_SLOT_5 = 5,
-} EventIconSlot;
+};
 
 /* Complete two-bit stored layer domain for temporary event icons. Headless
  * disassembly of all four native creation routines confirms layer & 3 is
@@ -7185,261 +3769,848 @@ typedef enum EventIconSlot
  * 不是地图层 ID。数值越小，相对背景的优先级越高；同级精灵还受排列顺序影响，
  * 不应把 0 称为“永远在最前”。语义名表达四级硬件顺序，旧编号写法保留为兼容
  * 别名。硬件位定义见上面的 Tonc 文档链接。 */
-typedef enum EventIconLayer
+enum EventIconLayer
 {
     EVENT_ICON_LAYER_HIGHEST_PRIORITY = 0,
     EVENT_ICON_LAYER_HIGH_PRIORITY = 1,
     EVENT_ICON_LAYER_LOW_PRIORITY = 2,
     EVENT_ICON_LAYER_LOWEST_PRIORITY = 3,
-} EventIconLayer;
+};
 
-/* Engine icon ID accepted by CreateEventIcon and returned by GetFoodIconId,
- * GetArticleIconId, or GetToolIconId. Keeping one opaque type connects these
- * producers and consumer without inventing names for the renderer's full
- * internal icon table. The FoMT CreateEventIcon wrapper explicitly narrows
- * this operand to 16 bits before dispatching it to the scene object.
+/* Tool selected while the MFoMT protagonist repeatedly attacks Thomas during
+ * the opening farm-offer scene. This is not ItemToolKind: its one-based values
+ * are a private dialogue-state domain used to select Thomas's matching reply,
+ * and the menu order places the hoe before the sickle.
  *
- * CreateEventIcon 接受、且可由 GetFoodIconId、GetArticleIconId 或
- * GetToolIconId 返回的引擎图标 ID。统一的不透明类型可连接这些生产者与消费者，
- * 同时避免为渲染器完整内部图标表虚构名称。FoMT 的 CreateEventIcon 包装函数会
- * 在交给场景对象前明确把该操作数收窄为 16 位。 */
-typedef int MaryEventIconId;
+ * MFoMT 开场农场转让事件中，主角反复攻击 Thomas 时所选的工具。它不是
+ * ItemToolKind：这里从 1 开始的数值是脚本私有的对话状态域，用于选择 Thomas
+ * 对应的制止台词，而且菜单顺序是锄头先于镰刀。 */
+enum MFoMTOpeningAttackTool
+{
+    MFOMT_OPENING_ATTACK_TOOL_HOE = 1,
+    MFOMT_OPENING_ATTACK_TOOL_SICKLE = 2,
+    MFOMT_OPENING_ATTACK_TOOL_AXE = 3,
+    MFOMT_OPENING_ATTACK_TOOL_HAMMER = 4,
+    MFOMT_OPENING_ATTACK_TOOL_WATERING_CAN = 5,
+};
 
-/* Confirmed from the FoMT HeldItem implementation and its entity-pickup call
- * sites: entity 0x2B is the farm dog, entities 0x2E through 0x35 are the eight
- * coop chicken slots, and the unique entity 0x4A path carries the basket.
- * Kind 5 stores the actor-graphic ID installed by BeginHoldingActorGraphic.
- * GetPlayerHeldItemKind returns the separate -1 sentinel when no object is
- * held. The corresponding MFoMT-US/JP native handlers preserve the same six
- * object values and the same sentinel.
+/* MFoMT's five girls' cooking requests share one state encoding. Zero means
+ * that no dish has been selected. Values 1 and 2 are deliberately named as
+ * recipe-selection seeds rather than dishes: each script combines the seed
+ * with the current minute modulo five to select its requested recipe. Value 3
+ * means that the requested dish was delivered; once all five fields reach 3,
+ * the event clears all five back to zero.
  *
- * 已由 FoMT HeldItem 实现及实体拾取调用链确认：实体 0x2B 为农场狗，
- * 0x2E～0x35 为鸡舍的八个鸡槽，唯一的 0x4A 路径为篮子。类别 5
- * 保存 BeginHoldingActorGraphic 安装的角色图形 ID。GetPlayerHeldItemKind 在
- * 未手持对象时返回独立的 -1 哨兵。MFoMT-US/JP 的对应原生 handler 保持相同
- * 六种对象值及同一哨兵。 */
-typedef enum HeldItemKind
+ * MFoMT 五位女孩的料理请求共用同一套状态编码。0 表示尚未选择菜品；1、2
+ * 有意命名为配方选择种子，而不是某道固定料理，因为各脚本会把该值与当前分钟
+ * 对 5 取模后共同决定请求内容。3 表示已经交付请求的料理；五个字段全部达到 3
+ * 后，事件会把它们一起清零。 */
+enum GirlsCookingRequestState
 {
-    HELD_ITEM_KIND_NONE = -1,
-    HELD_ITEM_KIND_FOOD = 0,
-    HELD_ITEM_KIND_ARTICLE = 1,
-    HELD_ITEM_KIND_DOG = 2,
-    HELD_ITEM_KIND_CHICKEN = 3,
-    HELD_ITEM_KIND_BASKET = 4,
-    HELD_ITEM_KIND_ACTOR_GRAPHIC = 5,
-} HeldItemKind;
+    GIRLS_COOKING_REQUEST_STATE_INACTIVE = 0,
+    GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_1 = 1,
+    GIRLS_COOKING_REQUEST_STATE_RECIPE_SEED_2 = 2,
+    GIRLS_COOKING_REQUEST_STATE_COMPLETED = 3,
+};
 
-/* Complete interaction-category domain built by each Harvest Sprite dialogue
- * script after inspecting the object held by the player. Values 1 through 5
- * are the five gift-preference bands and directly select both the response
- * text and the base friendship change. Value 6 is the no-applicable-gift
- * sentinel and continues into ordinary dialogue. Values 7 and 8 distinguish
- * a young animal from an adult animal; 9 through 11 group accessories,
- * cosmetics, and perfume. Value 12 is the tea-party invitation and enters the
- * separate season, location, time, and all-sprites-present validation path.
- * The seven sprite scripts in both FoMT and MFoMT use this same physical
- * domain; individual items assigned to preference bands differ by sprite.
+/* Temporary response state used by each of MFoMT's five individual cooking-
+ * request scripts. Zero is the initialization state before the player answers;
+ * one follows choice option 1 and keeps the request active, while two follows
+ * choice option 2 and immediately runs the shared cancellation cleanup.
  *
- * 各小矮人对话脚本在检查玩家手持物后构造的完整交互类别域。值 1～5 是五档
- * 礼物偏好，会直接选择回应文本和基础友好度变化；值 6 表示没有可处理的礼物，
- * 随后进入普通对话。值 7、8 分别表示幼年与成年动物；9～11 分别归类饰品、
- * 化妆品和香水；值 12 表示茶会邀请函，并进入独立的季节、地点、时间及七名
- * 小矮人是否全部在场的检查流程。FoMT 与 MFoMT 的七个小矮人脚本共用同一
- * 物理取值域，但每名小矮人划入各偏好档的具体物品不同。 */
-typedef enum HarvestSpriteInteractionCategory
+ * MFoMT 五个独立料理请求脚本共用的临时回答状态。0 是玩家回答前的初始化
+ * 状态；1 对应选项一并保留请求，2 对应选项二并立即执行整组请求的取消清理。 */
+enum GirlsCookingRequestResponse
 {
-    HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT = 1,
-    HARVEST_SPRITE_INTERACTION_LIKED_GIFT = 2,
-    HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT = 3,
-    HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT = 4,
-    HARVEST_SPRITE_INTERACTION_HATED_GIFT = 5,
-    HARVEST_SPRITE_INTERACTION_NO_APPLICABLE_GIFT = 6,
-    HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL = 7,
-    HARVEST_SPRITE_INTERACTION_ADULT_ANIMAL = 8,
-    HARVEST_SPRITE_INTERACTION_ACCESSORY = 9,
-    HARVEST_SPRITE_INTERACTION_COSMETIC = 10,
-    HARVEST_SPRITE_INTERACTION_PERFUME = 11,
-    HARVEST_SPRITE_INTERACTION_TEA_PARTY_INVITATION = 12,
-} HarvestSpriteInteractionCategory;
+    GIRLS_COOKING_REQUEST_RESPONSE_PENDING = 0,
+    GIRLS_COOKING_REQUEST_RESPONSE_ACCEPTED = 1,
+    GIRLS_COOKING_REQUEST_RESPONSE_DECLINED = 2,
+};
 
-/* Complete held-item interaction category used by the ordinary NPC dialogue
- * and gift-response scripts. Each script constructs this value from the
- * concrete food, article, animal, and current event state, then consumes it
- * in response selection, friendship/love adjustment, and item-consumption
- * branches. Category 0 is the additional highest preference band used by
- * marriage candidates. Categories 1-5 are the common gift bands; 6 bypasses
- * gift handling; 7 and 8 select favorable and unfavorable animal reactions.
- * Categories 9-11 are the shared accessory, cosmetic, and perfume groups.
- * Category 12 is present in the contiguous physical value domain but is never
- * produced or consumed by any of the four complete retail script sets, so it
- * remains an explicit unused value instead of borrowing a neighboring meaning.
- * Category 13 is reserved for a character-specific event item (for example
- * Cliff's photograph or Ellen's stocking-event yarn), so its name remains
- * intentionally generic. Category 14 is selected only by the Spring or
- * Winter Thanksgiving gift-exchange paths. The physical domain is shared by
- * FoMT and MFoMT, while individual item classification remains script- and
- * target-specific.
+/* Popuri's recipe indices in MFoMT's five-girl cooking request. Her order
+ * script derives one index from its saved recipe seed and the current minute.
  *
- * 普通 NPC 对话及礼物回应脚本使用的完整手持物交互类别。每个脚本根据具体食品、
- * 物品、动物及当前事件状态构造该值，再用它选择回应、调整友好度／爱情度并判断
- * 是否消耗手持物。类别 0 是婚恋候选额外使用的最高偏好档；1～5 是通用五档
- * 礼物偏好；6 跳过礼物处理；7、8 分别选择正面和负面的动物回应；9～11 分别
- * 表示饰品、化妆品和香水。类别 12 位于连续物理取值域中，但四套完整零售脚本
- * 均未产生或消费该值，因此显式保留为未使用项，不套用相邻类别的含义。类别 13
- * 专用于人物各自的事件物品（例如 Cliff 的
- * 照片或 Ellen 织袜事件所需的毛线），因此有意保留通用名称；类别 14 只由春季
- * 或冬季感恩节礼物交换路径设置。FoMT 与 MFoMT 共用该物理域，但具体物品归类
- * 仍由各脚本及目标版本独立决定。 */
-typedef enum NpcHeldItemInteractionCategory
+ * MFoMT 五位女孩料理委托中 Popuri 的配方索引。她的点餐脚本根据已保存的
+ * 配方种子与当前分钟计算出其中一个索引。 */
+enum PopuriCookingRequestDish
 {
-    NPC_INTERACTION_SPECIAL_FAVORITE_GIFT = 0,
-    NPC_INTERACTION_FAVORITE_GIFT = 1,
-    NPC_INTERACTION_LIKED_GIFT = 2,
-    NPC_INTERACTION_NEUTRAL_GIFT = 3,
-    NPC_INTERACTION_DISLIKED_GIFT = 4,
-    NPC_INTERACTION_HATED_GIFT = 5,
-    NPC_INTERACTION_NO_APPLICABLE_GIFT = 6,
-    NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE = 7,
-    NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE = 8,
-    NPC_INTERACTION_ACCESSORY = 9,
-    NPC_INTERACTION_COSMETIC = 10,
-    NPC_INTERACTION_PERFUME = 11,
-    NPC_INTERACTION_UNUSED_12 = 12,
-    NPC_INTERACTION_CHARACTER_EVENT_ITEM = 13,
-    NPC_INTERACTION_THANKSGIVING_GIFT = 14,
-} NpcHeldItemInteractionCategory;
+    POPURI_COOKING_REQUEST_DISH_JAPANESE_OMELET = 0,
+    POPURI_COOKING_REQUEST_DISH_OMELET = 1,
+    POPURI_COOKING_REQUEST_DISH_OMELET_RICE = 2,
+    POPURI_COOKING_REQUEST_DISH_BOILED_EGG = 3,
+    POPURI_COOKING_REQUEST_DISH_EGG_BOWL = 4,
+};
 
-/* Complete shipping-product ID table. This domain is distinct from
- * ItemFoodId and ItemArticleId: it indexes the ShippingBin statistics array.
- * FoMT data/item/product.def defines 103 contiguous entries, and all four ROM
- * handlers index matching 0x00-0x66 arrays directly. The complete packed
- * product records were checked at ROM
- * offsets FoMT-US 0x0F0348, FoMT-JP 0x0EFBAC, MFoMT-US 0x0F8B40, and
- * MFoMT-JP 0x0F8B1C. Every type/item pair agrees; FoMT-JP only changes the
- * prices of product slots 0x3D and 0x3F. Symbols therefore follow the physical
- * product semantics independently verified from each ROM rather than relying
- * on labels from an unverified external source tree.
+/* Karen's separate recipe-index domain. Its numeric values must not be
+ * interpreted through another girl's dish list.
  *
- * 完整的出货产品 ID 表。该编号域不同于 ItemFoodId 和 ItemArticleId，它直接
- * 索引 ShippingBin 的统计数组。FoMT 的 data/item/product.def 定义了 103 个
- * 连续项目；四个 ROM 的处理函数也直接索引相应的 0x00-0x66 数组。完整压缩
- * 产品记录已在 FoMT-US 0x0F0348、FoMT-JP
- * 0x0EFBAC、MFoMT-US 0x0F8B40、MFoMT-JP 0x0F8B1C 处逐项核对；所有类型/物品
- * 配对一致，只有 FoMT-JP 调整了产品槽 0x3D 与 0x3F 的价格。因此符号以四个 ROM
- * 分别验证的物理产品语义为准，不依赖尚未确认身份的外部源码树标签。 */
-typedef enum ProductId
+ * Karen 的独立配方索引域；其中的数字不能按照其他女孩的料理列表解释。 */
+enum KarenCookingRequestDish
 {
-    PRODUCT_TURNIP = 0x00,
-    PRODUCT_POTATO = 0x01,
-    PRODUCT_CUCUMBER = 0x02,
-    PRODUCT_CABBAGE = 0x03,
-    PRODUCT_STRAWBERRY = 0x04,
-    PRODUCT_TOMATO = 0x05,
-    PRODUCT_CORN = 0x06,
-    PRODUCT_ONION = 0x07,
-    PRODUCT_PINEAPPLE = 0x08,
-    PRODUCT_PUMPKIN = 0x09,
-    PRODUCT_EGGPLANT = 0x0A,
-    PRODUCT_CARROT = 0x0B,
-    PRODUCT_SWEET_POTATO = 0x0C,
-    PRODUCT_GREEN_PEPPER = 0x0D,
-    PRODUCT_SPINACH = 0x0E,
-    PRODUCT_REGULAR_QUALITY_EGG = 0x0F,
-    PRODUCT_GOOD_QUALITY_EGG = 0x10,
-    PRODUCT_HIGH_QUALITY_EGG = 0x11,
-    PRODUCT_GOLDEN_EGG = 0x12,
-    PRODUCT_P_EGG = 0x13,
-    PRODUCT_X_EGG = 0x14,
-    PRODUCT_SPA_BOILED_EGG = 0x15,
-    PRODUCT_MAYONNAISE_S = 0x16,
-    PRODUCT_MAYONNAISE_M = 0x17,
-    PRODUCT_MAYONNAISE_L = 0x18,
-    PRODUCT_MAYONNAISE_G = 0x19,
-    PRODUCT_MAYONNAISE_P = 0x1A,
-    PRODUCT_MAYONNAISE_X = 0x1B,
-    PRODUCT_MILK_S = 0x1C,
-    PRODUCT_MILK_M = 0x1D,
-    PRODUCT_MILK_L = 0x1E,
-    PRODUCT_MILK_G = 0x1F,
-    PRODUCT_MILK_P = 0x20,
-    PRODUCT_MILK_X = 0x21,
-    PRODUCT_CHEESE_S = 0x22,
-    PRODUCT_CHEESE_M = 0x23,
-    PRODUCT_CHEESE_L = 0x24,
-    PRODUCT_CHEESE_G = 0x25,
-    PRODUCT_CHEESE_P = 0x26,
-    PRODUCT_CHEESE_X = 0x27,
-    PRODUCT_APPLE = 0x28,
-    PRODUCT_SUGDW_APPLE = 0x29,
-    PRODUCT_HMSGB_APPLE = 0x2A,
-    PRODUCT_AEPFE_APPLE = 0x2B,
-    PRODUCT_HONEY = 0x2C,
-    PRODUCT_BAMBOO_SHOOT = 0x2D,
-    PRODUCT_WILD_GRAPES = 0x2E,
-    PRODUCT_MUSHROOM = 0x2F,
-    PRODUCT_POISONOUS_MUSHROOM = 0x30,
-    PRODUCT_TRUFFLE = 0x31,
-    PRODUCT_BLUE_GRASS = 0x32,
-    PRODUCT_GREEN_GRASS = 0x33,
-    PRODUCT_RED_GRASS = 0x34,
-    PRODUCT_YELLOW_GRASS = 0x35,
-    PRODUCT_ORANGE_GRASS = 0x36,
-    PRODUCT_PURPLE_GRASS = 0x37,
-    PRODUCT_INDIGO_GRASS = 0x38,
-    PRODUCT_BLACK_GRASS = 0x39,
-    PRODUCT_WHITE_GRASS = 0x3A,
-    PRODUCT_CHOCOLATE = 0x3B,
-    PRODUCT_RELAX_TEA_LEAVES = 0x3C,
-    PRODUCT_SMALL_FISH = 0x3D,
-    PRODUCT_MEDIUM_FISH = 0x3E,
-    PRODUCT_LARGE_FISH = 0x3F,
-    PRODUCT_PIRATE_TREASURE = 0x40,
-    PRODUCT_FOSSIL_OF_FISH = 0x41,
-    PRODUCT_RED_MAGIC_GRASS = 0x42,
-    PRODUCT_WOOL_S = 0x43,
-    PRODUCT_WOOL_M = 0x44,
-    PRODUCT_WOOL_L = 0x45,
-    PRODUCT_WOOL_G = 0x46,
-    PRODUCT_WOOL_P = 0x47,
-    PRODUCT_WOOL_X = 0x48,
-    PRODUCT_YARN_S = 0x49,
-    PRODUCT_YARN_M = 0x4A,
-    PRODUCT_YARN_L = 0x4B,
-    PRODUCT_YARN_G = 0x4C,
-    PRODUCT_YARN_P = 0x4D,
-    PRODUCT_YARN_X = 0x4E,
-    PRODUCT_BRACELET = 0x4F,
-    PRODUCT_NECKLACE = 0x50,
-    PRODUCT_EARRINGS = 0x51,
-    PRODUCT_BROOCH = 0x52,
-    PRODUCT_JUNK_ORE = 0x53,
-    PRODUCT_COPPER = 0x54,
-    PRODUCT_SILVER = 0x55,
-    PRODUCT_GOLD = 0x56,
-    PRODUCT_MYSTRILE = 0x57,
-    PRODUCT_ORICHALC = 0x58,
-    PRODUCT_ADAMANTITE = 0x59,
-    PRODUCT_MYTHIC_STONE = 0x5A,
-    PRODUCT_PINK_DIAMOND = 0x5B,
-    PRODUCT_ALEXANDRITE = 0x5C,
-    PRODUCT_MOON_STONE = 0x5D,
-    PRODUCT_SAND_ROSE = 0x5E,
-    PRODUCT_DIAMOND = 0x5F,
-    PRODUCT_EMERALD = 0x60,
-    PRODUCT_RUBY = 0x61,
-    PRODUCT_TOPAZ = 0x62,
-    PRODUCT_PERIDOT = 0x63,
-    PRODUCT_FLUORITE = 0x64,
-    PRODUCT_AGATE = 0x65,
-    PRODUCT_AMETHYST = 0x66,
-    PRODUCT_NONE = 0x67,
-} ProductId;
+    KAREN_COOKING_REQUEST_DISH_FRENCH_FRIES = 0,
+    KAREN_COOKING_REQUEST_DISH_POPCORN = 1,
+    KAREN_COOKING_REQUEST_DISH_PIZZA = 2,
+    KAREN_COOKING_REQUEST_DISH_SASHIMI = 3,
+    KAREN_COOKING_REQUEST_DISH_TEMPURA = 4,
+};
 
-/* Number of physical product records, excluding the sentinel. 不含哨兵的产品记录数。 */
-typedef enum ProductCount
+/* Ann's separate recipe-index domain. The selected index is compared with the
+ * food held by the player before her request is accepted.
+ *
+ * Ann 的独立配方索引域；接受她的委托前，所选索引会与玩家手持料理核对。 */
+enum AnnCookingRequestDish
 {
-    NUM_PRODUCTS = 0x67,
-} ProductCount;
+    ANN_COOKING_REQUEST_DISH_CHEESE_FONDUE = 0,
+    ANN_COOKING_REQUEST_DISH_TRUFFLE_RICE = 1,
+    ANN_COOKING_REQUEST_DISH_CAKE = 2,
+    ANN_COOKING_REQUEST_DISH_PANCAKES = 3,
+    ANN_COOKING_REQUEST_DISH_STEW = 4,
+};
+
+/* Mary's separate recipe-index domain. These five values describe only Mary's
+ * requested dishes in this event.
+ *
+ * Mary 的独立配方索引域；这五个值只描述本事件中 Mary 请求的料理。 */
+enum MaryCookingRequestDish
+{
+    MARY_COOKING_REQUEST_DISH_VEGGIE_JUICE = 0,
+    MARY_COOKING_REQUEST_DISH_RELAX_TEA = 1,
+    MARY_COOKING_REQUEST_DISH_RAISIN_BREAD = 2,
+    MARY_COOKING_REQUEST_DISH_CHOCOLATE_CAKE = 3,
+    MARY_COOKING_REQUEST_DISH_VEGGIE_LATTE = 4,
+};
+
+/* Elli's separate recipe-index domain. Sharing the numeric range zero through
+ * four with the other girls does not make their dish meanings interchangeable.
+ *
+ * Elli 的独立配方索引域。虽然同样使用 0 至 4，但不能与其他女孩的料理含义互换。 */
+enum ElliCookingRequestDish
+{
+    ELLI_COOKING_REQUEST_DISH_HOT_MILK = 0,
+    ELLI_COOKING_REQUEST_DISH_MOON_DUMPLINGS = 1,
+    ELLI_COOKING_REQUEST_DISH_STRAWBERRY_MILK = 2,
+    ELLI_COOKING_REQUEST_DISH_SALAD = 3,
+    ELLI_COOKING_REQUEST_DISH_SANDWICH = 4,
+};
+
+/* Source of the Moon Dumplings given to the selected partner in MFoMT's Moon
+ * Viewing event. Zero means that no gift can be made; one makes the script lift
+ * and consume a matching rucksack entry, while two consumes the matching food
+ * that the player was already holding. Both nonzero paths grant the same love
+ * increase and partner response.
+ *
+ * MFoMT 月见节向所选伴侣赠送赏月丸子时使用的来源状态。0 表示无法赠送；1 会
+ * 从背包找到对应食物、举起后消耗该格；2 则直接消耗玩家已经手持的对应食物。
+ * 两个非零分支都会增加相同爱情度并进入伴侣回应。 */
+enum MoonDumplingGiftSource
+{
+    MOON_DUMPLING_GIFT_UNAVAILABLE = 0,
+    MOON_DUMPLING_GIFT_FROM_RUCKSACK = 1,
+    MOON_DUMPLING_GIFT_FROM_HELD_ITEM = 2,
+};
+
+/* Six examination results computed by the clinic script from the player's
+ * stamina percentage and fatigue. Results 0-2 cover stamina at or above 50
+ * percent; results 3-5 cover stamina below 50 percent. Result 1 combines two
+ * paths: stamina at 50-69 percent with fatigue below 70, or stamina at least
+ * 70 percent with fatigue from 50 through 69. It is therefore a health-state
+ * classification rather than a fatigue-only grade or a disease diagnosis.
+ * Results 4 and 5 currently display the same final recommendation, but remain
+ * distinct because they represent moderate and high fatigue respectively.
+ *
+ * 诊所脚本根据玩家体力百分比与疲劳值计算六种检查结果。0-2 对应
+ * 不低于 50% 的体力，3-5 对应低于 50% 的体力。结果 1 合并了两条
+ * 路径：体力 50%-69% 且疲劳低于 70，或体力不低于 70% 且疲劳为
+ * 50-69。因此它是综合健康状态分类，不是纯疲劳等级或疾病诊断。结果 4
+ * 与 5 目前显示相同的最终建议，但分别代表中等疲劳与高疲劳，必须保持为两个物理值。 */
+enum ClinicExaminationResult
+{
+    CLINIC_EXAM_RESULT_HEALTHY = 0,
+    CLINIC_EXAM_RESULT_MODERATE_STAMINA_OR_FATIGUE = 1,
+    CLINIC_EXAM_RESULT_HIGH_FATIGUE = 2,
+    CLINIC_EXAM_RESULT_LOW_STAMINA = 3,
+    CLINIC_EXAM_RESULT_LOW_STAMINA_AND_MODERATE_FATIGUE = 4,
+    CLINIC_EXAM_RESULT_LOW_STAMINA_AND_HIGH_FATIGUE = 5,
+};
+
+/* Thomas's winter request interaction uses the same three transient values in
+ * all four targets. The script sets 1 while examining the held item, returns
+ * to 0 after every rejected item, and writes 2 only after accepting the exact
+ * requested item. FoMT stores it at 266 and MFoMT at 274. MFoMT-US/JP Ghidra
+ * VarGet dispatch independently resolves slot 274 to the same physical field.
+ *
+ * 托马斯冬季委托交付在四个目标版本中使用相同的三种临时状态。脚本检查手持
+ * 物品时写入 1；任何错误物品都会恢复为 0；只有接受正确委托物品后才写入 2。
+ * FoMT 使用槽 266，MFoMT 使用槽 274；MFoMT-US/JP 的 Ghidra VarGet 分发表
+ * 又分别确认槽 274 指向相同的物理字段。 */
+enum ThomasRandomItemRequestDeliveryState
+{
+    THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE = 0,
+    THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_CHECKING_ITEM = 1,
+    THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_COMPLETED = 2,
+};
+
+/* Thomas chooses one of five mineral gifts for the Winter 25 stocking event.
+ * Zero is the cleared/inactive value; the native selector returns 1-5 and the
+ * event script maps each value directly to the corresponding article. The
+ * exact native outcome counts out of 256 are 126, 43, 43, 43 and 1 in the
+ * declaration order below.
+ *
+ * Thomas 会为冬 25 日袜子事件选择五种矿石礼物之一。零表示已清除／未激活；
+ * 原生选择函数返回 1-5，事件脚本会把每个值直接映射到对应物品。按照下列声明
+ * 顺序，五种结果在 256 种原生随机输入中精确占 126、43、43、43、1 种。 */
+enum ThomasStockingGift
+{
+    THOMAS_STOCKING_GIFT_NONE = 0,
+    THOMAS_STOCKING_GIFT_MYSTRILE = 1,
+    THOMAS_STOCKING_GIFT_ORICHALC = 2,
+    THOMAS_STOCKING_GIFT_MOON_STONE = 3,
+    THOMAS_STOCKING_GIFT_SAND_ROSE = 4,
+    THOMAS_STOCKING_GIFT_ALEXANDRITE = 5,
+};
+
+/* Achievement event variables use a common three-state lifecycle in all four
+ * targets. The threshold check starts only from 0, writes 1 before the Harvest
+ * Goddess presentation begins, and writes 2 after the dialogue and reward-side
+ * effects finish. This applies to the pedometer, shipping, fishing, and mine
+ * achievement variables named above.
+ *
+ * 四个目标版本的成就事件变量共用三阶段生命周期。阈值检查只从 0 状态触发，
+ * 女神演出开始前写入 1，对话及奖励副作用结束后写入 2。该状态适用于上方已
+ * 命名的计步、出货、钓鱼与矿场成就变量。 */
+enum AchievementEventState
+{
+    ACHIEVEMENT_EVENT_NOT_REACHED = 0,
+    ACHIEVEMENT_EVENT_PRESENTING = 1,
+    ACHIEVEMENT_EVENT_COMPLETED = 2,
+};
+
+/* Cliff's winery employment status. Value 1 is used while he has the
+ * temporary grape-harvest job; the permanent-job event writes value 2.
+ *
+ * Cliff 的酒庄就业状态。1 表示葡萄收获期间的临时工作，永久雇佣事件写入 2。 */
+enum CliffWineryEmploymentStatus
+{
+    CLIFF_WINERY_NOT_EMPLOYED = 0,
+    CLIFF_WINERY_TEMPORARY_HARVEST_WORKER = 1,
+    CLIFF_WINERY_PERMANENT_EMPLOYEE = 2,
+};
+
+/* Requested-item indices for Thomas's wager errand with the mayor of the
+ * neighboring town. All four targets select the same ten items in the same
+ * order and later dispatch item validation and reminder dialogue through this
+ * stored index.
+ *
+ * Thomas 与邻镇镇长打赌后委托玩家寻找物品时使用的索引。四个目标版本以相同
+ * 顺序选择同一组十件物品，之后据此分派物品验证和提醒对话。 */
+enum ThomasRandomItemRequestItem
+{
+    THOMAS_RANDOM_ITEM_REQUEST_DIAMOND = 0,
+    THOMAS_RANDOM_ITEM_REQUEST_BRACELET = 1,
+    THOMAS_RANDOM_ITEM_REQUEST_GREEN_PEPPER = 2,
+    THOMAS_RANDOM_ITEM_REQUEST_GOLDEN_EGG = 3,
+    THOMAS_RANDOM_ITEM_REQUEST_BLACK_GRASS = 4,
+    THOMAS_RANDOM_ITEM_REQUEST_WHITE_GRASS = 5,
+    THOMAS_RANDOM_ITEM_REQUEST_TRUFFLE = 6,
+    THOMAS_RANDOM_ITEM_REQUEST_MOON_STONE = 7,
+    THOMAS_RANDOM_ITEM_REQUEST_AEPFE_APPLE = 8,
+    THOMAS_RANDOM_ITEM_REQUEST_RICE_CAKE = 9,
+};
+
+/* Classification produced while Thomas checks the player's held item against
+ * his random request. Zero is an unrelated item, one is an exact match, and
+ * the remaining values identify deliberately handled near-misses that select
+ * a more specific rejection dialogue. The four script sets use the same
+ * physical values, including the non-sequential mushroom value 12.
+ *
+ * Thomas 核对玩家手持物与随机委托时产生的分类。0 表示无关物品，1 表示完全
+ * 匹配，其余值表示会触发专用拒绝对话的易混淆物品。四套脚本使用相同物理值，
+ * 其中蘑菇类别特意使用不连续的数值 12。 */
+enum ThomasRandomItemDeliveryMatchResult
+{
+    THOMAS_RANDOM_ITEM_DELIVERY_UNRELATED_ITEM = 0,
+    THOMAS_RANDOM_ITEM_DELIVERY_EXACT_MATCH = 1,
+    THOMAS_RANDOM_ITEM_DELIVERY_PINK_DIAMOND = 2,
+    THOMAS_RANDOM_ITEM_DELIVERY_OTHER_JEWELRY = 3,
+    THOMAS_RANDOM_ITEM_DELIVERY_NON_GOLDEN_EGG = 4,
+    THOMAS_RANDOM_ITEM_DELIVERY_EGG_DISH = 5,
+    THOMAS_RANDOM_ITEM_DELIVERY_WRONG_GRASS = 6,
+    THOMAS_RANDOM_ITEM_DELIVERY_TRUFFLE_RICE = 7,
+    THOMAS_RANDOM_ITEM_DELIVERY_REGULAR_APPLE = 8,
+    THOMAS_RANDOM_ITEM_DELIVERY_OTHER_SPECIAL_APPLE = 9,
+    THOMAS_RANDOM_ITEM_DELIVERY_COOKED_APPLE = 10,
+    THOMAS_RANDOM_ITEM_DELIVERY_ROASTED_RICE_CAKE = 11,
+    THOMAS_RANDOM_ITEM_DELIVERY_MUSHROOM = 12,
+};
+
+/* Alternating phases of the town's Golden Lumber anger sequence. The event
+ * dispatcher enters phase 1, the first dialogue sequence advances it to 2,
+ * and the second sequence resets it to 0.
+ *
+ * 全镇居民因黄金木材发怒事件的交替阶段。调度器进入阶段 1，第一段对话推进到
+ * 阶段 2，第二段对话再重置为 0。 */
+enum GoldenLumberAngerDialoguePhase
+{
+    GOLDEN_LUMBER_ANGER_DIALOGUE_INACTIVE = 0,
+    GOLDEN_LUMBER_ANGER_DIALOGUE_FIRST_SEQUENCE = 1,
+    GOLDEN_LUMBER_ANGER_DIALOGUE_SECOND_SEQUENCE = 2,
+};
+
+/* Ordered accept/decline result of Thomas's random-item request. The two
+ * values follow the physical dialogue-choice order in both game families.
+ *
+ * Thomas 随机物品委托的有序接受／拒绝结果；两个值遵循男女两版的物理对话
+ * 选择顺序。 */
+enum ThomasRandomItemRequestChoice
+{
+    THOMAS_RANDOM_ITEM_REQUEST_ACCEPTED = 0,
+    THOMAS_RANDOM_ITEM_REQUEST_DECLINED = 1,
+};
+
+/* Ordered advice choices in Basil's letter event, confirmed by the paired
+ * dialogue branches in both regions of the applicable game.
+ *
+ * Basil 信件事件中的有序建议选项；由对应游戏两个地区版本的配套对话分支确认。 */
+enum BasilLetterAdviceChoice
+{
+    BASIL_LETTER_ADVICE_APOLOGIZE = 0,
+    BASIL_LETTER_ADVICE_EXPLAIN_ERROR = 1,
+};
+
+/* Ordered intervention choices in Doug and Duke's argument event, confirmed
+ * by the paired dialogue branches in both regions.
+ *
+ * Doug 与 Duke 争执事件中的有序介入选项；由两个地区版本的配套对话分支确认。 */
+enum DougDukeArgumentChoice
+{
+    DOUG_DUKE_ARGUMENT_STOP_FIGHT = 0,
+    DOUG_DUKE_ARGUMENT_DO_NOT_INTERVENE = 1,
+};
+
+/* Ordered advice choices in Harris's Aja letter event, confirmed by the paired
+ * dialogue branches in both regions of the applicable game.
+ *
+ * Harris 的 Aja 信件事件中的有序建议选项；由对应游戏两个地区版本的配套对话
+ * 分支确认。 */
+enum HarrisAjaLetterAdviceChoice
+{
+    HARRIS_AJA_LETTER_ADVICE_TELL_HER_FEELINGS = 0,
+    HARRIS_AJA_LETTER_ADVICE_THINK_FOR_YOURSELF = 1,
+};
+
+/* Ordered advice selected after Zack finds the shipping bin empty. The
+ * complete eight-value cycle is written and dispatched directly by the same
+ * script in all four original targets, then wraps from fishing back to
+ * chickens.
+ *
+ * Zack 发现出货箱为空后依次给出的建议。四套原版脚本都直接写入并分派同一套
+ * 八值完整循环，钓鱼建议之后会回到养鸡建议。 */
+enum ZackEmptyShippingBinAdvice
+{
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_CHICKENS_FOR_EGGS = 0,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_COWS_FOR_MILK = 1,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_RAISE_SHEEP_FOR_WOOL = 2,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_MINE_ORE = 3,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_WINTER_LAKE_MINE_GEMS = 4,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_FORAGE_MOUNTAINS_AND_FORESTS = 5,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_GROW_CROPS = 6,
+    ZACK_EMPTY_SHIPPING_BIN_ADVICE_CATCH_FISH = 7,
+};
+
+/* Persistent marker written only when the player names the hidden marriage
+ * candidate in the Harvest Goddess's ten-offering matchmaking question. The
+ * menu's sixth entry is stored as zero-based marker 5. FoMT's hidden choice is
+ * the Harvest Goddess; MFoMT's is Kappa.
+ *
+ * 女神十次供奉牵线问题中，玩家选择隐藏结婚候选人时写入的持久标记。菜单第六项
+ * 以从零计数的标记 5 保存；FoMT 对应女神，MFoMT 对应河童。 */
+enum HiddenMarriageCandidatePreference
+{
+    HIDDEN_MARRIAGE_CANDIDATE_NOT_SELECTED = 0,
+    HIDDEN_MARRIAGE_CANDIDATE_HARVEST_GODDESS = 5,
+};
+
+/* General event-script lifecycle used by ordinary story and system events.
+ * The verified dispatchers initialize these fields to 0, write 1 when an
+ * event is scheduled or running, and write 2 after its final side effects.
+ * Recurring events may later reset COMPLETED to NOT_STARTED. Domains with
+ * more specific meanings keep their dedicated enum types instead.
+ *
+ * 普通剧情与系统事件使用的通用脚本生命周期。已核实的调度器以 0 初始化，
+ * 在事件已调度或正在执行时写入 1，并在最终副作用完成后写入 2。可重复事件
+ * 之后可能将 COMPLETED 重置为 NOT_STARTED；具有更具体含义的值域继续使用
+ * 各自的专用枚举。 */
+enum EventLifecycleState
+{
+    EVENT_LIFECYCLE_NOT_STARTED = 0,
+    EVENT_LIFECYCLE_IN_PROGRESS = 1,
+    EVENT_LIFECYCLE_COMPLETED = 2,
+};
+
+/* Marriage-state values are shared by the ten standard spouse candidates and
+ * the five rival couples. Each target's wedding dispatcher changes 0 to 1
+ * immediately before entering or deferring the wedding script; that script
+ * writes 2 after the ceremony completes. FoMT and MFoMT assign different IDs
+ * to the rival couples, but US/JP preserve each game's order. MFoMT-US/JP
+ * Ghidra VarGet tables independently confirm the five physical slots.
+ *
+ * 十位常规结婚候选人与五组竞争情侣共用的婚姻状态值。各目标版本的婚礼调度
+ * 脚本会在进入或暂缓婚礼脚本前把 0 改为 1，婚礼完成后再写入 2。FoMT 与
+ * MFoMT 为竞争情侣分配了不同编号，但各自 US/JP 的顺序一致；MFoMT-US/JP 的
+ * Ghidra VarGet 表又分别确认了五个物理槽位。 */
+enum MarriageState
+{
+    MARRIAGE_STATE_SINGLE = 0,
+    MARRIAGE_STATE_WEDDING_IN_PROGRESS = 1,
+    MARRIAGE_STATE_MARRIED = 2,
+};
+
+/* Proven pregnancy-counter thresholds shared by the applicable original
+ * scripts. The counter begins after the pregnancy-discovery event and its
+ * native daily update stops only when the stored value is exactly 60. Day 60
+ * is the engine-level childbirth scheduling threshold. Day 59 is used both by
+ * spouse dialogue and the MFoMT clinic for an imminent birth; day 40 begins
+ * their common late-pregnancy dialogue range. Days 1 and 20 are MFoMT clinic
+ * examination cutoffs, while day 9 only starts the second spouse-dialogue
+ * range. Their names deliberately preserve those narrower uses.
+ *
+ * 已证实的孕期计数门槛。计数在怀孕发现事件后开始推进，原生每日更新仅在存储值
+ * 恰好等于 60 时停止。第 60 天是引擎层面的分娩事件调度门槛；第 59 天同时用于
+ * 配偶对白和 MFoMT 诊所的“即将出生”提示；第 40 天开始两者共用的孕晚期对白
+ * 范围。第 1、20 天只用于 MFoMT 诊所检查分段，第 9 天只开始第二段配偶对白，
+ * 因此名称有意保留这些较窄的用途，不把它们包装成通用生命周期状态。
+ */
+enum PregnancyDays
+{
+    PREGNANCY_DAYS_CLINIC_CONFIRMED_START = 1,
+    PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START = 9,
+    PREGNANCY_DAYS_CLINIC_VISIBLE_CHANGE_START = 20,
+    PREGNANCY_DAYS_LATE_STAGE_START = 40,
+    PREGNANCY_DAYS_BIRTH_IMMINENT_START = 59,
+    PREGNANCY_DAYS_CHILDBIRTH_EVENT_START = 60,
+};
+
+/* Proven child-age day thresholds shared by all four targets. The child age is
+ * initialized to zero at construction, incremented once by the native daily
+ * update, and saturates at 255. At day 60 family/festival scenes begin placing
+ * the child outside the infant-only presentation and the child-injury event
+ * becomes eligible. At day 120 the daily event scheduler may start the
+ * first-steps event. Intermediate dialogue-only cutoffs are intentionally not
+ * listed here because they do not define a shared engine milestone.
+ *
+ * 四个目标版本共用且已经证实的孩子年龄天数门槛。孩子年龄在构造时初始化为
+ * 零，由原生每日更新递增一次，并在 255 饱和。达到第 60 天后，家庭／节日场景
+ * 开始把孩子放入非襁褓演出，孩子受伤事件也获得触发资格；达到第 120 天后，
+ * 每日事件调度器可以启动学步事件。这里只收录共享的引擎里程碑，不把仅用于
+ * 切换对白的中间数值包装成通用成长阶段。
+ */
+enum ChildAgeDays
+{
+    CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START = 60,
+    CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START = 120,
+    CHILD_AGE_DAYS_SATURATED_MAXIMUM = 255,
+};
+
+/* Child walking-state values returned by VAR_CHILD_CAN_WALK. The child object
+ * stores this as bit 0 of its milestone byte; all four ROMs use 0 before the
+ * first-steps event and set it to 1 when that event completes.
+ * VarSet is set-only here: zero does not clear the bit. A nonzero write sets
+ * it only when a child exists and the bit is not already set.
+ *
+ * VAR_CHILD_CAN_WALK 返回的孩子学步状态。孩子对象把它保存在里程碑字节的
+ * 第 0 位；四个 ROM 均在学步事件前使用 0，并在事件完成时写入 1。
+ * 此变量的 VarSet 只能置位：写入 0 不会清除。非零写入仅在孩子存在且
+ * 尚未置位时设置该位。
+ */
+enum ChildWalkingState
+{
+    CHILD_WALKING_NOT_YET = 0,
+    CHILD_WALKING_CAN_WALK = 1,
+};
+
+/* Livestock-family selectors used specifically by the festival-entry screen.
+ * This domain differs from AnimalKind: chicken is zero here, followed by
+ * cow and sheep. All four ROM script sets use the same order.
+ *
+ * 祭典参赛选择界面专用的家畜类别。该编号域不同于 AnimalKind：鸡为 0，
+ * 随后是牛和羊；四套 ROM 脚本使用相同顺序。 */
+enum FestivalAnimalKind
+{
+    FESTIVAL_ANIMAL_CHICKEN = 0,
+    FESTIVAL_ANIMAL_COW = 1,
+    FESTIVAL_ANIMAL_SHEEP = 2,
+};
+
+/* Horse-race interface modes confirmed by the race-start and betting branches
+ * in all four ROM script sets.
+ *
+ * 四套 ROM 的正式开赛与下注分支共同确认的赛马界面模式。 */
+enum FestivalHorseRaceMode
+{
+    FESTIVAL_HORSE_RACE_MODE_BETTING = 0,
+    FESTIVAL_HORSE_RACE_MODE_COMPETE = 1,
+};
+
+/* Results returned by the horse-race interface in both betting and player-
+ * competition modes. All four event scripts dispatch the same four values:
+ * -1 cancels the interface, 0 closes without a race result, 1 reports a player
+ * victory, and 2 reports a player loss.
+ *
+ * 赛马界面在投注及玩家参赛模式下返回的结果。四个版本的事件脚本都分派相同的
+ * 四个值：-1 表示取消界面，0 表示未产生比赛结果便关闭，1 表示玩家获胜，2 表示
+ * 玩家落败。 */
+enum FestivalHorseRaceInterfaceResult
+{
+    FESTIVAL_HORSE_RACE_INTERFACE_CANCELLED = -1,
+    FESTIVAL_HORSE_RACE_INTERFACE_CLOSED_WITHOUT_RESULT = 0,
+    FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_WON = 1,
+    FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST = 2,
+};
+
+/* Horse-race entry generation modes confirmed by the invitation choice and
+ * daily race-state reset scripts in all four targets.
+ *
+ * 四个目标的参赛邀请选项及每日赛马状态重置脚本共同确认的参赛阵容生成模式。 */
+enum FestivalHorseRaceEntryMode
+{
+    FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY = 0,
+    FESTIVAL_HORSE_RACE_ENTRIES_INCLUDE_PLAYER_HORSE = 1,
+};
+
+/* Dog-frisbee interface modes confirmed by the beach practice and festival
+ * contest scripts in all four targets.
+ *
+ * 四个目标的海滩自由练习与祭典比赛脚本共同确认的爱犬飞盘界面模式。 */
+enum FestivalFrisbeeMode
+{
+    FESTIVAL_FRISBEE_MODE_PRACTICE = 0,
+    FESTIVAL_FRISBEE_MODE_CONTEST = 1,
+};
+
+/* Cooking Festival dish-rating results. The native evaluator first checks the
+ * current year's dish category, then grades stamina gain minus fatigue gain
+ * against that category's thresholds. Event dialogue confirms the five graded
+ * tiers; 5 is returned for an invalid or off-theme dish.
+ *
+ * 料理祭菜品评价结果。原生评价器先检查当年料理类别，再以“体力恢复减疲劳变化”
+ * 对照该类别阈值评分。事件对话确认五个评价等级；无效或不合主题的料理返回 5。 */
+enum FestivalCookingDishRating
+{
+    FESTIVAL_COOKING_DISH_RATING_EXCELLENT = 0,
+    FESTIVAL_COOKING_DISH_RATING_GREAT = 1,
+    FESTIVAL_COOKING_DISH_RATING_GOOD = 2,
+    FESTIVAL_COOKING_DISH_RATING_FAIR = 3,
+    FESTIVAL_COOKING_DISH_RATING_POOR = 4,
+    FESTIVAL_COOKING_DISH_RATING_INELIGIBLE = 5,
+};
+
+/* Candidate indices selected for the Moon-Viewing Festival. The engine uses
+ * the same numeric range in both games, but each index names a bachelorette
+ * in FoMT and a bachelor in MFoMT. These are returned indices, not the native
+ * character IDs or the selector's internal scan order. See
+ * SelectMoonViewingPartner for its marriage, eligibility, threshold, tie and
+ * fallback rules.
+ *
+ * 赏月节同行候选人的索引。两款游戏使用相同的数字范围，但 FoMT 的每个索引
+ * 对应女性候选人，MFoMT 则对应男性候选人。这些值是函数返回索引，不是原生
+ * 人物 ID，也不是选择器内部扫描顺序。结婚、资格、门槛、同分及回退规则参见
+ * SelectMoonViewingPartner。 */
+enum FestivalMoonViewingPartner
+{
+    FESTIVAL_MOON_VIEWING_PARTNER_KAREN = 0,
+    FESTIVAL_MOON_VIEWING_PARTNER_ANN = 1,
+    FESTIVAL_MOON_VIEWING_PARTNER_POPURI = 2,
+    FESTIVAL_MOON_VIEWING_PARTNER_MARY = 3,
+    FESTIVAL_MOON_VIEWING_PARTNER_ELLI = 4,
+};
+
+/* Fireworks Festival partner-selection values. Zero means no invitation was
+ * accepted; values 1-5 identify the accepted standard spouse candidate. The
+ * numeric order differs from FestivalMoonViewingPartner and is gender-specific.
+ *
+ * 烟火大会同行对象选择值。0 表示尚未接受任何邀请，1-5 表示已接受邀请的常规
+ * 结婚候选人。其编号顺序不同于 FestivalMoonViewingPartner，并且男女版分别定义。 */
+enum FestivalFireworksPartner
+{
+    FESTIVAL_FIREWORKS_PARTNER_NONE = 0,
+    FESTIVAL_FIREWORKS_PARTNER_KAREN = 1,
+    FESTIVAL_FIREWORKS_PARTNER_POPURI = 2,
+    FESTIVAL_FIREWORKS_PARTNER_MARY = 3,
+    FESTIVAL_FIREWORKS_PARTNER_ELLI = 4,
+    FESTIVAL_FIREWORKS_PARTNER_ANN = 5,
+};
+
+/* Festival invitation variables use the same 0/1/2 lifecycle in all four
+ * targets: the dispatcher writes 1 before calling the home invitation scene,
+ * and that scene writes 2 after the visitor leaves regardless of whether the
+ * player enters an animal. Animal-entry variables are separate booleans; 1
+ * means the player's selected animal was registered for that contest.
+ *
+ * 四个目标版本的节日邀请变量都使用同一套 0/1/2 生命周期：派发器在调用上门
+ * 邀请场景前写入 1，来访者离开后场景写入 2，与玩家是否报名动物无关。动物报名
+ * 变量是独立布尔值；1 表示玩家选定的动物已经登记参加该项比赛。 */
+enum FestivalInvitationState
+{
+    FESTIVAL_INVITATION_NOT_TRIGGERED = 0,
+    FESTIVAL_INVITATION_IN_PROGRESS = 1,
+    FESTIVAL_INVITATION_COMPLETED = 2,
+};
+
+/* Binary festival-entry selection state shared by all four targets. Festival
+ * registration scripts clear it before selection and set it only after the
+ * chosen animal has been registered successfully.
+ *
+ * 四个目标共用的二态节日报名选择状态。节日报名脚本会在选择前清零，并且只在
+ * 所选动物成功登记后将其设为已选择。 */
+enum FestivalEntrySelection
+{
+    FESTIVAL_PLAYER_ENTRY_NOT_SELECTED = 0,
+    FESTIVAL_PLAYER_ENTRY_SELECTED = 1,
+};
+
+/* Horse-race result state shared by the spring and fall race fields. The
+ * festival host writes 1 only for the winning result branch and clears the
+ * field to 0 for every non-winning/reset branch in all four script sets.
+ *
+ * 春、秋赛马结果字段共用的状态。四套脚本中，节日主持人仅在获胜分支写入 1，
+ * 所有未获胜及重置分支均写入 0。 */
+enum FestivalHorseRaceResult
+{
+    FESTIVAL_HORSE_RACE_RESULT_NOT_WON = 0,
+    FESTIVAL_HORSE_RACE_RESULT_WON = 1,
+};
+
+/* Accepted Starry Night Festival invitation host. FoMT uses values 1-5;
+ * MFoMT retains those household values and adds the five bachelors at 6-10.
+ * Value 0 means no accepted invitation or that the event has been cleared.
+ *
+ * 已接受的星夜祭邀请对象。FoMT 使用 1-5；MFoMT 保留这些家庭编号，并在
+ * 6-10 添加五位男性候选。0 表示尚未接受邀请或事件已经清除。 */
+enum FestivalStarryNightHost
+{
+    STARRY_NIGHT_HOST_NONE = 0,
+    STARRY_NIGHT_HOST_POPURI_HOUSEHOLD = 1,
+    STARRY_NIGHT_HOST_ANN_HOUSEHOLD = 2,
+    STARRY_NIGHT_HOST_ELLI_HOUSEHOLD = 3,
+    STARRY_NIGHT_HOST_KAREN_HOUSEHOLD = 4,
+    STARRY_NIGHT_HOST_MARY_HOUSEHOLD = 5,
+    STARRY_NIGHT_HOST_RICK = 6,
+    STARRY_NIGHT_HOST_KAI = 7,
+    STARRY_NIGHT_HOST_CLIFF = 8,
+    STARRY_NIGHT_HOST_GRAY = 9,
+    STARRY_NIGHT_HOST_DOCTOR = 10,
+};
+
+/* Cooking Festival theme category, not the player's contest outcome.
+ * Both families use VAR_COOKING_FESTIVAL_DISH_CATEGORY, with their own IDs.
+ * Native getters read bits 1..3 at save offsets 0x219B (FoMT) / 0x21BC
+ * (MFoMT). The five supported themes are shared; raw values 5..7 are not
+ * additional themes and are rejected by the dish-rating handler.
+ *
+ * 料理祭主题类别，并不是玩家的比赛胜负。男女版均使用
+ * VAR_COOKING_FESTIVAL_DISH_CATEGORY，但保留各自 ID。原生读取器提取存档偏移 0x219B
+ * （FoMT）／0x21BC（MFoMT）的第 1..3 位。支持的五类主题共用同一枚举；
+ * 原始值 5..7 不是额外主题，料理评分处理器会判为不合格。 */
+enum FestivalCookingDishCategory
+{
+    FESTIVAL_COOKING_DISH_CATEGORY_JUICE = 0,
+    FESTIVAL_COOKING_DISH_CATEGORY_DESSERT = 1,
+    FESTIVAL_COOKING_DISH_CATEGORY_BREAD = 2,
+    FESTIVAL_COOKING_DISH_CATEGORY_NOODLES = 3,
+    FESTIVAL_COOKING_DISH_CATEGORY_RICE = 4,
+};
+
+/* Binary contest result shared by animal and minigame festivals. Native
+ * contest functions return the same 0/1 convention used by script-written
+ * cow and sheep results: 1 selects winner dialogue and reward paths.
+ *
+ * 动物比赛及小游戏节日共用的二态赛果。原生比赛函数与脚本写入的牛羊比赛
+ * 使用相同的 0/1 约定：1 选择获胜对话及奖励路径。 */
+enum FestivalContestResult
+{
+    FESTIVAL_CONTEST_RESULT_NOT_WON = 0,
+    FESTIVAL_CONTEST_RESULT_WON = 1,
+};
+
+/* Harvest Festival session phase shared by all four targets. The event starts
+ * at zero and advances to one when judging begins.
+ *
+ * 四个目标共用的收获节会话阶段。事件以 0 开始，并在评审开始时推进到 1。 */
+enum FestivalHarvestSessionPhase
+{
+    HARVEST_FESTIVAL_SESSION_BEFORE_JUDGING = 0,
+    HARVEST_FESTIVAL_SESSION_JUDGING_STARTED = 1,
+};
+
+/* Runtime phase fields used while a festival is being dispatched. Value 0
+ * is the inactive/reset state, 1 is the initial active phase, and 2 is the
+ * later phase reached after the festival's principal interaction advances.
+ * The exact activity represented by phase 2 varies by festival, so the shared
+ * names deliberately describe phase order rather than claiming "completed".
+ *
+ * 节日调度期间使用的运行阶段字段。0 为未激活或已重置，1 为初始活动阶段，
+ * 2 为主要交互推进后的后续阶段。不同节日的第 2 阶段具体活动不同，因此共用
+ * 名称只描述阶段顺序，不将其误称为“已完成”。 */
+enum FestivalActivityPhase
+{
+    FESTIVAL_PHASE_INACTIVE = 0,
+    FESTIVAL_PHASE_INITIAL = 1,
+    FESTIVAL_PHASE_ADVANCED = 2,
+};
+
+enum FieldSoilState
+{
+    FIELD_SOIL_UNTILLED = 0,
+    FIELD_SOIL_TILLED = 1,
+    FIELD_SOIL_WATERED = 2,
+};
+
+enum FieldPlotType
+{
+    FIELD_PLOT_TURNIP = 0,
+    FIELD_PLOT_POTATO = 1,
+    FIELD_PLOT_CUCUMBER = 2,
+    FIELD_PLOT_STRAWBERRY = 3,
+    FIELD_PLOT_CABBAGE = 4,
+    FIELD_PLOT_TOMATO = 5,
+    FIELD_PLOT_CORN = 6,
+    FIELD_PLOT_ONION = 7,
+    FIELD_PLOT_PUMPKIN = 8,
+    FIELD_PLOT_PINEAPPLE = 9,
+    FIELD_PLOT_EGGPLANT = 10,
+    FIELD_PLOT_CARROT = 11,
+    FIELD_PLOT_SWEET_POTATO = 12,
+    FIELD_PLOT_SPINACH = 13,
+    FIELD_PLOT_GREEN_PEPPER = 14,
+    FIELD_PLOT_MOON_DROP = 15,
+    FIELD_PLOT_PINK_CAT = 16,
+    FIELD_PLOT_BLUE_MAGIC_GRASS = 17,
+    FIELD_PLOT_RED_MAGIC_GRASS = 18,
+    FIELD_PLOT_TOY_FLOWER = 19,
+    FIELD_PLOT_PASTURE_GRASS = 20,
+    FIELD_PLOT_WEED = 21,
+    FIELD_PLOT_STONE = 22,
+    FIELD_PLOT_BRANCH = 23,
+    FIELD_PLOT_LUMBER = 24,
+    FIELD_PLOT_GOLDEN_LUMBER = 26,
+    FIELD_PLOT_STUMP_TOP_LEFT = 27,
+    FIELD_PLOT_STUMP_TOP_RIGHT = 28,
+    FIELD_PLOT_STUMP_BOTTOM_LEFT = 29,
+    FIELD_PLOT_STUMP_BOTTOM_RIGHT = 30,
+    FIELD_PLOT_LARGE_STONE_TOP_LEFT = 31,
+    FIELD_PLOT_LARGE_STONE_TOP_RIGHT = 32,
+    FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT = 33,
+    FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT = 34,
+    FIELD_PLOT_HUGE_STONE_TOP_LEFT = 35,
+    FIELD_PLOT_HUGE_STONE_TOP_RIGHT = 36,
+    FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT = 37,
+    FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT = 38,
+};
+
+enum FieldPlotStage
+{
+    FIELD_STAGE_EMPTY = 0,
+    FIELD_STAGE_SEEDED = 1,
+    FIELD_STAGE_OBJECT = 8,
+};
+
+enum WorldSpriteEffectKind
+{
+    WORLD_SPRITE_EFFECT_CUT_VEGETATION = 0,
+    WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER = 1,
+    WORLD_SPRITE_EFFECT_BREAK_LUMBER = 2,
+    WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE = 3,
+    WORLD_SPRITE_EFFECT_BREAK_BRANCH = 4,
+    WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK = 5,
+    WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE = 6,
+    WORLD_SPRITE_EFFECT_BREAK_STUMP = 7,
+    WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE = 8,
+    WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE = 9,
+    WORLD_SPRITE_EFFECT_COUNT,
+};
+
+/* Complete fishing-record slot order. The FoMT-US save/RAM record published
+ * for the original GBA release is a contiguous 59-entry array beginning with
+ * eight non-fish catches, followed by 45 ordinary fish and six fish kings.
+ * The independently audited MFoMT-US and MFoMT-JP native record getters use
+ * the same 59-entry, eight-byte-per-entry layout and treat slots 53-58 as the
+ * fish kings. Names reproduce the official US in-game spellings, including
+ * `Fatminnow`, `Brown Hakeling`, and `Jp. Huchen`. Slots 22 and 37 are distinct
+ * physical records that are both displayed as `Silver Carp`. Record 22 is
+ * silver crucian carp (ginbuna), whereas record 37 is silver carp (hakuren).
+ * Use these English fish names for identifiers without numeric suffixes.
+ *
+ * 完整的钓鱼纪录槽顺序。GBA 原版 FoMT-US 的存档／内存纪录是一组连续 59 项：
+ * 前八项是非鱼类钓获物，随后是 45 种普通鱼及六种鱼王。独立审计的
+ * MFoMT-US、MFoMT-JP 原生纪录 getter 使用相同的 59 项、每项八字节布局，
+ * 并把 53-58 作为鱼王。名称保留 US 游戏实际显示拼写，包括 `Fatminnow`、
+ * `Brown Hakeling` 和 `Jp. Huchen`。槽 22 与 37 是两个不同物理纪录，但画面
+ * 都显示 `Silver Carp`。槽 22 实为银鲫（ギンブナ，silver crucian carp），
+ * 槽 37 为鲢鱼（ハクレン，silver carp）。标识符采用英文鱼名，不附数字后缀。
+ */
+enum FishingRecordId
+{
+    FISHING_RECORD_PIRATE_FORTUNE = 0,
+    FISHING_RECORD_FOSSIL_OF_FISH = 1,
+    FISHING_RECORD_POWER_BERRY = 2,
+    FISHING_RECORD_MESSAGE_BOTTLE = 3,
+    FISHING_RECORD_EMPTY_CAN = 4,
+    FISHING_RECORD_BRANCH = 5,
+    FISHING_RECORD_FISH_BONES = 6,
+    FISHING_RECORD_BOOTS = 7,
+    FISHING_RECORD_ROCK_TROUT = 8,
+    FISHING_RECORD_SCAD = 9,
+    FISHING_RECORD_FATMINNOW = 10,
+    FISHING_RECORD_CHERRY_SALMON = 11,
+    FISHING_RECORD_PIGFISH = 12,
+    FISHING_RECORD_SARDINE = 13,
+    FISHING_RECORD_MOUNTAIN_TROUT = 14,
+    FISHING_RECORD_WHITEFISH = 15,
+    FISHING_RECORD_EEL = 16,
+    FISHING_RECORD_BITTERLING = 17,
+    FISHING_RECORD_BONITO = 18,
+    FISHING_RECORD_FLUKE = 19,
+    FISHING_RECORD_FILEFISH = 20,
+    FISHING_RECORD_GOLDEN_CARP = 21,
+    FISHING_RECORD_SILVER_CRUCIAN = 22,
+    FISHING_RECORD_KELP_BASS = 23,
+    FISHING_RECORD_BIGHEAD = 24,
+    FISHING_RECORD_SALMON = 25,
+    FISHING_RECORD_MACKEREL = 26,
+    FISHING_RECORD_NEEDLEFISH = 27,
+    FISHING_RECORD_SPANISH_MACKEREL = 28,
+    FISHING_RECORD_SAURY_PIKE = 29,
+    FISHING_RECORD_DORADO = 30,
+    FISHING_RECORD_RED_SNAPPER = 31,
+    FISHING_RECORD_COD = 32,
+    FISHING_RECORD_ROACH = 33,
+    FISHING_RECORD_BROWN_HAKELING = 34,
+    FISHING_RECORD_RAINBOW_TROUT = 35,
+    FISHING_RECORD_HERRING = 36,
+    FISHING_RECORD_SILVER_CARP = 37,
+    FISHING_RECORD_SANDFISH = 38,
+    FISHING_RECORD_FLOUNDER = 39,
+    FISHING_RECORD_BLOWFISH = 40,
+    FISHING_RECORD_BLACK_BASS = 41,
+    FISHING_RECORD_YELLOWTAIL = 42,
+    FISHING_RECORD_BLUEGILL = 43,
+    FISHING_RECORD_CRUCIAN_CARP = 44,
+    FISHING_RECORD_GREENLING = 45,
+    FISHING_RECORD_TUNA = 46,
+    FISHING_RECORD_OCEAN_SUNFISH = 47,
+    FISHING_RECORD_LIONFISH = 48,
+    FISHING_RECORD_ROCKFISH = 49,
+    FISHING_RECORD_LARGE_SALMON = 50,
+    FISHING_RECORD_SNAKEHEAD = 51,
+    FISHING_RECORD_LAKE_SMELT = 52,
+    FISHING_RECORD_JAPANESE_HUCHEN = 53,
+    FISHING_RECORD_MONKFISH = 54,
+    FISHING_RECORD_CATFISH = 55,
+    FISHING_RECORD_CARP = 56,
+    FISHING_RECORD_COELACANTH = 57,
+    FISHING_RECORD_SQUID = 58,
+    FISHING_RECORD_COUNT = 59,
+};
 
 /* Complete physical food-ID table. ITEM_FOOD_NOT_PRESENT is the separate -1 value
  * returned by the held-food VM wrapper when the current object is absent or
@@ -7456,7 +4627,7 @@ typedef enum ProductCount
  * 其中明确的 0x00-0xAA 顺序也与 MFoMT 脚本调用及 US/JP ROM 物品表一致。同一
  * 物理食品若在 FoMT-US 与 MFoMT-US 使用了不同官方英文译名，符号以 OR 同时
  * 保留两种名称，不再静默偏向其中一作的措辞。 */
-typedef enum ItemFoodId
+enum ItemFoodId
 {
     ITEM_FOOD_NOT_PRESENT = -1,
     ITEM_FOOD_TURNIP = 0x00,
@@ -7631,327 +4802,624 @@ typedef enum ItemFoodId
     ITEM_FOOD_CANDIED_POTATO = 0xA9,
     ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE = 0xAA,
     ITEM_FOOD_NONE = 0xAB,
-} ItemFoodId;
+};
 
-/* FoMT-US and MFoMT-US display 0x86 and 0x89 with the same official localized
- * name, "Fried Noodles", and even reuse the same name/description pointers.
- * The JP tables distinguish 焼きうどん at 0x86 from 焼きそば at 0x89; the
- * physical recipe identity therefore uses the descriptive English symbol
- * ITEM_FOOD_FRIED_BUCKWHEAT_NOODLES.
+/* Canonical boolean values used by predicate callables and two-state game
+ * variables. They remain ordinary VM integers and therefore preserve the
+ * original bytes exactly.
  *
- * FoMT-US 与 MFoMT-US 把 0x86、0x89 都显示为官方本地化名称“Fried Noodles”，
- * 甚至复用同一组名称／说明指针。日版表则明确区分 0x86 的“焼きうどん”和
- * 0x89 的“焼きそば”，因此物理菜谱身份使用描述性的英文符号
- * ITEM_FOOD_FRIED_BUCKWHEAT_NOODLES。 */
+ * 谓词 callable 与二态游戏变量使用的统一布尔值。它们仍是普通 VM 整数，
+ * 因而会精确保留原始字节。 */
+enum Bool
+{
+    FALSE = 0,
+    TRUE = 1,
+};
 
-/*
- * Ordered IDs used by the supermarket's staple-product quantity purchase
- * interface. Script calls and product dialogue confirm the same order in
- * FoMT-US, FoMT-JP, MFoMT-US, and MFoMT-JP.
+/* Harvest Sprite work-contract duration in days. Vanilla hiring dialogue offers
+ * one day, three days, or one week. The engine stores a numeric day count, so
+ * other integer durations remain valid and are emitted numerically.
  *
- * 杂货店常备商品数量购买界面使用的有序 ID。四个目标版本的脚本调用及商品
- * 对话共同确认了相同顺序。
+ * 小矮人工作委托的天数。原版雇佣对话提供一天、三天或一周；引擎实际保存数字
+ * 天数，因此其他整数时长仍然有效，并保持数字形式输出。
  */
-typedef enum SupermarketItemId
+enum HarvestSpriteWorkDays
 {
-    SUPERMARKET_ITEM_RICE_BALL = 0,
-    SUPERMARKET_ITEM_BREAD = 1,
-    SUPERMARKET_ITEM_OIL = 2,
-    SUPERMARKET_ITEM_FLOUR = 3,
-    SUPERMARKET_ITEM_CURRY_POWDER = 4,
-    SUPERMARKET_ITEM_DUMPLING_POWDER = 5,
-    SUPERMARKET_ITEM_CHOCOLATE = 6,
-} SupermarketItemId;
+    HARVEST_SPRITE_WORK_DAYS_ONE_DAY = 1,
+    HARVEST_SPRITE_WORK_DAYS_THREE_DAYS = 3,
+    HARVEST_SPRITE_WORK_DAYS_ONE_WEEK = 7,
+};
 
-/*
- * Name-entry target kinds shared by all four targets. MFoMT-JP independently
- * uses 1 for newborn cows, 2 for newborn sheep, 3 for newborn chickens, and
- * 4 for childbirth naming; its native callable at raw slot 0x0A6 enters the
- * same name-entry task used by the other three ROMs.
+/* Harvest Sprite experience in one work category. Vanilla dialogue divides the
+ * continuous value into four bands at 50, 100, and 150; values other than the
+ * three proven boundaries remain numeric.
  *
- * 四个目标版本共用的命名输入目标类型。MFoMT-JP 原始脚本分别以 1 命名新生
- * 牛、2 命名新生羊、3 命名新生鸡、4 命名孩子；其原始槽 0x0A6 的 native
- * callable 也进入与另外三版相同的命名任务。
+ * 小矮人在一种工作类别中的经验值。原版对话以 50、100、150 为边界，将连续数值
+ * 分成四档；除这三个已确认边界外，其他数值仍保持数字形式。
  */
-typedef enum NameEntryKind
+enum HarvestSpriteTaskExperience
 {
-    NAME_ENTRY_HORSE = 0,
-    NAME_ENTRY_COW = 1,
-    NAME_ENTRY_SHEEP = 2,
-    NAME_ENTRY_CHICKEN = 3,
-    NAME_ENTRY_CHILD = 4,
-    NAME_ENTRY_SPOUSE_NICKNAME = 5,
-} NameEntryKind;
+    HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX = 50,
+    HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX = 100,
+    HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX = 150,
+};
 
-/* The original games have exactly one horse-name target, one child-name
- * target, and one custom spouse-nickname target. All four vanilla script sets
- * select slot zero for those three modes. This symbol describes that proven
- * vanilla singleton slot; it does not claim that native code validates or
- * rejects nonzero injected values.
+/* Harvest Sprite task values are shared by all four targets. The order is
+ * confirmed by the engine Task enum and by each ROM's hiring dialogue.
  *
- * 原版游戏的马名、孩子名及自定义配偶昵称都各自只有一个目标，四套原版脚本在
- * 这三种模式下均选择槽 0。该符号只描述已证实的原版单目标槽，不表示原生代码会
- * 校验或拒绝人为注入的非零值。 */
-typedef enum SingletonNameEntrySlot
+ * 四个目标版本共用的小矮人工作类型。其顺序已经由引擎 Task 枚举和各 ROM 的
+ * 雇佣对话共同确认。 */
+enum HarvestSpriteTask
 {
-    NAME_ENTRY_SINGLETON_SLOT = 0,
-} SingletonNameEntrySlot;
+    HARVEST_SPRITE_TASK_HARVEST = 0,
+    HARVEST_SPRITE_TASK_WATER = 1,
+    HARVEST_SPRITE_TASK_ANIMALS = 2,
+    HARVEST_SPRITE_TASK_NONE = 3,
+};
 
-/* Article IDs 0x00-0x32 are shared by both game families. FoMT continues with
- * its romance keepsakes and fifteen albums through 0x5F. MFoMT instead uses
- * 0x33-0x69 for recipe sheets, GameCube-link collectibles, ten albums, beauty
- * items, farm supplies, the five bachelor keepsakes, and Won's Mystery Ticket;
- * 0x6A is the physical empty sentinel. ITEM_ARTICLE_NOT_PRESENT is the separate
- * script-facing -1 result produced by wrappers such as GetVaseArticleId when
- * that physical empty value is observed. The family-specific
- * tail is confirmed by the official US item text selected by Won's complete
- * held-article switch; the JP script has the identical case layout.
+/* Complete interaction-category domain built by each Harvest Sprite dialogue
+ * script after inspecting the object held by the player. Values 1 through 5
+ * are the five gift-preference bands and directly select both the response
+ * text and the base friendship change. Value 6 is the no-applicable-gift
+ * sentinel and continues into ordinary dialogue. Values 7 and 8 distinguish
+ * a young animal from an adult animal; 9 through 11 group accessories,
+ * cosmetics, and perfume. Value 12 is the tea-party invitation and enters the
+ * separate season, location, time, and all-sprites-present validation path.
+ * The seven sprite scripts in both FoMT and MFoMT use this same physical
+ * domain; individual items assigned to preference bands differ by sprite.
  *
- * 两个游戏族共用 0x00-0x32 的物品 ID。FoMT 随后排列恋爱纪念品和十五张唱片，
- * 直到 0x5F；MFoMT 的 0x33-0x69 则改为菜谱纸、GameCube 联动物品、十张唱片、
- * 美容用品、农场物资、五位男性候选人的纪念品及 Won 的 Mystery Ticket；
- * 0x6A 是物理空值哨兵；ITEM_ARTICLE_NOT_PRESENT 是 GetVaseArticleId 等包装器
- * 发现该物理空值后向脚本返回的另一种 -1 结果。女孩版的专属尾表已经由 Won
- * 完整手持物品分支所选择的官方 US 物品文本确认，JP 脚本也使用完全相同的 case
- * 布局。 */
-typedef enum ItemArticleId
+ * 各小矮人对话脚本在检查玩家手持物后构造的完整交互类别域。值 1～5 是五档
+ * 礼物偏好，会直接选择回应文本和基础友好度变化；值 6 表示没有可处理的礼物，
+ * 随后进入普通对话。值 7、8 分别表示幼年与成年动物；9～11 分别归类饰品、
+ * 化妆品和香水；值 12 表示茶会邀请函，并进入独立的季节、地点、时间及七名
+ * 小矮人是否全部在场的检查流程。FoMT 与 MFoMT 的七个小矮人脚本共用同一
+ * 物理取值域，但每名小矮人划入各偏好档的具体物品不同。 */
+enum HarvestSpriteInteractionCategory
 {
-    ITEM_ARTICLE_NOT_PRESENT = -1,
-    ITEM_ARTICLE_FLOWER_MOON_DROP = 0x00,
-    ITEM_ARTICLE_FLOWER_PINK_CAT = 0x01,
-    ITEM_ARTICLE_FLOWER_MAGIC_BLUE = 0x02,
-    ITEM_ARTICLE_FLOWER_MAGIC_RED = 0x03,
-    ITEM_ARTICLE_FLOWER_TOY = 0x04,
-    ITEM_ARTICLE_WOOL_S = 0x05,
-    ITEM_ARTICLE_WOOL_M = 0x06,
-    ITEM_ARTICLE_WOOL_L = 0x07,
-    ITEM_ARTICLE_WOOL_G = 0x08,
-    /*
-     * Wool P and Wool X are distinct physical article IDs in all four targets.
-     * FoMT-US alone reuses Wool P's display-name and description pointers for
-     * Wool X, even though its icon and shipping value remain those of Wool X.
-     * MFoMT-US and both JP targets keep independent Wool X text. The symbolic
-     * ID therefore follows the article identity rather than that FoMT-US data
-     * error.
-     *
-     * 羊毛 P 与羊毛 X 在四个目标中都是不同的物理物品 ID。只有 FoMT-US
-     * 为羊毛 X 错误复用了羊毛 P 的显示名与说明指针，但其图标和出货价格仍然
-     * 属于羊毛 X；MFoMT-US 与两个日版均保留独立的羊毛 X 文本。因此符号 ID
-     * 按物品的真实身份命名，而不沿用 FoMT-US 的数据错误。
-     */
-    ITEM_ARTICLE_WOOL_P = 0x09,
-    ITEM_ARTICLE_WOOL_X = 0x0A,
-    ITEM_ARTICLE_YARN_S = 0x0B,
-    ITEM_ARTICLE_YARN_M = 0x0C,
-    ITEM_ARTICLE_YARN_L = 0x0D,
-    ITEM_ARTICLE_YARN_G = 0x0E,
-    ITEM_ARTICLE_YARN_P = 0x0F,
-    ITEM_ARTICLE_YARN_X = 0x10,
-    ITEM_ARTICLE_JUNK_ORE = 0x11,
-    ITEM_ARTICLE_COPPER = 0x12,
-    ITEM_ARTICLE_SILVER = 0x13,
-    ITEM_ARTICLE_GOLD = 0x14,
-    ITEM_ARTICLE_MYSTRILE = 0x15,
-    ITEM_ARTICLE_ORICHALC = 0x16,
-    ITEM_ARTICLE_ADAMANTITE = 0x17,
-    ITEM_ARTICLE_MOON_STONE = 0x18,
-    ITEM_ARTICLE_SAND_ROSE = 0x19,
-    ITEM_ARTICLE_PINK_DIAMOND = 0x1A,
-    ITEM_ARTICLE_ALEXANDRITE = 0x1B,
-    ITEM_ARTICLE_MYTHIC_STONE = 0x1C,
-    ITEM_ARTICLE_DIAMOND = 0x1D,
-    ITEM_ARTICLE_EMERALD = 0x1E,
-    ITEM_ARTICLE_RUBY = 0x1F,
-    ITEM_ARTICLE_TOPAZ = 0x20,
-    ITEM_ARTICLE_PERIDOT = 0x21,
-    ITEM_ARTICLE_FLUORITE = 0x22,
-    ITEM_ARTICLE_AGATE = 0x23,
-    ITEM_ARTICLE_AMETHYST = 0x24,
-    ITEM_ARTICLE_HARVEST_GODDESS_JEWEL = 0x25,
-    ITEM_ARTICLE_KAPPA_JEWEL = 0x26,
-    ITEM_ARTICLE_JEWEL_OF_TRUTH = 0x27,
-    ITEM_ARTICLE_SPRING_SUN = 0x28,
-    ITEM_ARTICLE_SUMMER_SUN = 0x29,
-    ITEM_ARTICLE_AUTUMN_SUN = 0x2A,
-    ITEM_ARTICLE_WINTER_SUN = 0x2B,
-    ITEM_ARTICLE_BRACELET = 0x2C,
-    ITEM_ARTICLE_NECKLACE = 0x2D,
-    ITEM_ARTICLE_EARRINGS = 0x2E,
-    ITEM_ARTICLE_BROOCH = 0x2F,
-    ITEM_ARTICLE_WEEDS = 0x30,
-    ITEM_ARTICLE_STONES = 0x31,
-    ITEM_ARTICLE_BRANCHES = 0x32,
-        ITEM_ARTICLE_LITHOGRAPH = 0x33,
-        ITEM_ARTICLE_MESSAGE_IN_A_BOTTLE = 0x34,
-        ITEM_ARTICLE_BALL = 0x35,
-        ITEM_ARTICLE_PIRATE_TREASURE = 0x36,
-        ITEM_ARTICLE_FOSSIL_OF_FISH = 0x37,
-        ITEM_ARTICLE_EMPTY_CAN = 0x38,
-        ITEM_ARTICLE_BOOTS = 0x39,
-        ITEM_ARTICLE_FISH_BONES = 0x3A,
-        ITEM_ARTICLE_KARENS_WINE = 0x3B,
-        ITEM_ARTICLE_POPURIS_MUD_BALL = 0x3C,
-        ITEM_ARTICLE_ANNS_MUSIC_BOX = 0x3D,
-        ITEM_ARTICLE_MARYS_GREAT_BOOK = 0x3E,
-        ITEM_ARTICLE_ELLIS_PRESSED_FLOWER = 0x3F,
-        ITEM_ARTICLE_ALBUM_1 = 0x40,
-        ITEM_ARTICLE_ALBUM_2 = 0x41,
-        ITEM_ARTICLE_ALBUM_3 = 0x42,
-        ITEM_ARTICLE_ALBUM_4 = 0x43,
-        ITEM_ARTICLE_ALBUM_5 = 0x44,
-        ITEM_ARTICLE_ALBUM_6 = 0x45,
-        ITEM_ARTICLE_ALBUM_7 = 0x46,
-        ITEM_ARTICLE_ALBUM_8 = 0x47,
-        ITEM_ARTICLE_ALBUM_9 = 0x48,
-        ITEM_ARTICLE_ALBUM_10 = 0x49,
-        ITEM_ARTICLE_ALBUM_11 = 0x4A,
-        ITEM_ARTICLE_ALBUM_12 = 0x4B,
-        ITEM_ARTICLE_ALBUM_13 = 0x4C,
-        ITEM_ARTICLE_ALBUM_14 = 0x4D,
-        ITEM_ARTICLE_ALBUM_15 = 0x4E,
-        ITEM_ARTICLE_BAND_AID = 0x4F,
-        ITEM_ARTICLE_BOOK = 0x50,
-        ITEM_ARTICLE_PERFUME = 0x51,
-        ITEM_ARTICLE_PHOTO = 0x52,
-        ITEM_ARTICLE_PLANT_ENCYCLOPEDIA = 0x53,
-        ITEM_ARTICLE_INVITATION = 0x54,
-        ITEM_ARTICLE_DRESS = 0x55,
-        ITEM_ARTICLE_FACIAL_PACK = 0x56,
-        ITEM_ARTICLE_SKIN_LOTION = 0x57,
-        ITEM_ARTICLE_SUNBLOCK = 0x58,
-        ITEM_ARTICLE_LUMBER = 0x59,
-        ITEM_ARTICLE_GOLDEN_LUMBER = 0x5A,
-        ITEM_ARTICLE_ANIMAL_FODDER = 0x5B,
-        ITEM_ARTICLE_CHICKEN_FEED = 0x5C,
-        ITEM_ARTICLE_LOTTERY = 0x5D,
-        ITEM_ARTICLE_FRISBEE = 0x5E,
-        ITEM_ARTICLE_NONE = 0x5F,
-} ItemArticleId;
+    HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT = 1,
+    HARVEST_SPRITE_INTERACTION_LIKED_GIFT = 2,
+    HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT = 3,
+    HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT = 4,
+    HARVEST_SPRITE_INTERACTION_HATED_GIFT = 5,
+    HARVEST_SPRITE_INTERACTION_NO_APPLICABLE_GIFT = 6,
+    HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL = 7,
+    HARVEST_SPRITE_INTERACTION_ADULT_ANIMAL = 8,
+    HARVEST_SPRITE_INTERACTION_ACCESSORY = 9,
+    HARVEST_SPRITE_INTERACTION_COSMETIC = 10,
+    HARVEST_SPRITE_INTERACTION_PERFUME = 11,
+    HARVEST_SPRITE_INTERACTION_TEA_PARTY_INVITATION = 12,
+};
 
-/* Map IDs use the engine's 10-bit map field. Spring Mine floors occupy
- * 0x0034-0x0133 and Lake Mine floors occupy 0x0134-0x0233; within either
- * range, the displayed floor number is added to the range base. The ranges
- * and representative floors are independently confirmed by the FoMT-US and
- * FoMT-JP cheat references. The 0x00-0x33 physical location order is confirmed
- * by the FoMT map-header table, FOMT Studio's map table, and matching entrance
- * and ChangeMap call sites in all four script sets. The preserved-location
- * scripts independently prove that the no-map sentinel is 0x0234 in FoMT and
- * 0x023A in MFoMT. Values 0x0234-0x0239 are not presented as MFoMT maps because
- * the current evidence proves the sentinel difference, not six extra maps.
+/* Rick's blue-heart event stores the literal answer to whether his story was
+ * boring. Value 0 is
+ * the hurtful answer (-2000 love) and value 1 is the supportive answer
+ * (+3000 love), so the values are named after the answers themselves.
  *
- * 地图 ID 使用引擎的 10 位地图字段。泉矿楼层占 0x0034-0x0133，湖矿楼层占
- * 0x0134-0x0233；两个范围内均以范围起点加显示楼层数。范围及代表楼层已经由
- * FoMT-US 与 FoMT-JP 金手指资料分别确认。0x00-0x33 的物理地点顺序又由 FoMT
- * 地图头表、FOMT Studio 地图表以及四套脚本中一致的入口与 ChangeMap 调用共同
- * 确认。保存位置相关脚本又分别证明：FoMT 的无地图哨兵为 0x0234，MFoMT 则为
- * 0x023A。当前证据只能证明哨兵差异，不能证明中间的 0x0234-0x0239 是六张额外
- * 地图，因此不为它们编造地图名称。 */
-/* Mine families used by the procedural mine-floor generator. These values are
- * shared by all four targets and select which 256-floor map range and item
- * rules to use; the separate floor_index argument is zero-based.
- *
- * 程序化矿层生成器使用的矿场类别。四个目标版本共用这些值，用于选择对应的
- * 256 层地图范围及物品规则；配套的 floor_index 参数从 0 开始。 */
-typedef enum MineKind
+ * Rick 蓝心事件保存玩家对“故事是否无聊”的实际回答。它与通用二选一爱情
+ * 事件变量不同：值 0 是伤人的回答（爱情度 -2000），值 1 是支持性的回答
+ *（爱情度 +3000），因此数值直接按实际回答命名。 */
+enum RickBlueHeartResponse
 {
-    MINE_SPRING = 0,
-    MINE_LAKE = 1,
-} MineKind;
+    RICK_BLUE_HEART_RESPONSE_BORED = 0,
+    RICK_BLUE_HEART_RESPONSE_NOT_BORED = 1,
+};
 
-/* Horse creation presets are shared by all four targets. The native callable
- * converts these stage values to age in days by multiplying by 120.
+/* Gray's purple-heart event stores the literal wording selected by the player.
+ * Assuming that Gray will eventually become a master is value 0 and loses
+ * 2000 love; praising him as a master already is value 1 and gains 3000 love.
+ * The values are therefore named after the answers rather than reward polarity.
  *
- * 四个目标版本共用的建马年龄预设。原生 callable 会把阶段值乘以 120，换算
- * 为年龄天数。
+ * Gray 紫心事件保存玩家选择的实际回答。认为 Gray 将来会成为大师对应值 0，
+ * 爱情度减少 2000；称赞他现在已经很出色对应值 1，爱情度增加 3000。
+ * 因此数值按回答本身命名，而不按奖励的正负命名。 */
+enum GrayPurpleHeartResponse
+{
+    GRAY_PURPLE_HEART_RESPONSE_FUTURE_MASTER = 0,
+    GRAY_PURPLE_HEART_RESPONSE_ALREADY_GREAT = 1,
+};
+
+/* Mary's purple-heart event stores whether the player agreed to help find her
+ * missing book. These values follow the two ordered dialogue branches in both
+ * FoMT regions.
+ *
+ * Mary 紫心事件保存玩家是否答应帮助寻找遗失的书。这两个值与 FoMT 两个
+ * 地区版本中有序的对话分支一致。 */
+enum MaryPurpleHeartResponse
+{
+    MARY_PURPLE_HEART_RESPONSE_HELP_FIND_BOOK = 0,
+    MARY_PURPLE_HEART_RESPONSE_REFUSE_TO_HELP = 1,
+};
+
+/* Ann's blue-heart event stores the literal selected answer, not a universal
+ * favorable/unfavorable polarity. Values follow the ordered TalkChoice2
+ * branches confirmed in both FoMT regions.
+ *
+ * Ann 蓝心事件保存玩家选择的实际回答，而不是统一的有利／不利极性。数值顺序
+ * 已由 FoMT 的 US/JP 两版 TalkChoice2 分支共同确认。 */
+enum AnnBlueHeartResponse
+{
+    ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC = 0,
+    ANN_BLUE_HEART_RESPONSE_DO_NOT_KNOW = 1,
+};
+
+/* Ordered answers stored by Ann's purple-heart event in both FoMT regions.
+ * The values preserve the physical two-choice branch order.
+ *
+ * FoMT 两个地区版本的 Ann 紫心事件保存的有序回答；数值保持物理二选一
+ * 分支顺序。 */
+enum AnnPurpleHeartResponse
+{
+    ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING = 0,
+    ANN_PURPLE_HEART_RESPONSE_HATE_CLEANING = 1,
+};
+
+/* Ordered answers stored by Ann's yellow-heart event in both FoMT regions.
+ * The values preserve the physical two-choice branch order.
+ *
+ * FoMT 两个地区版本的 Ann 黄心事件保存的有序回答；数值保持物理二选一
+ * 分支顺序。 */
+enum AnnYellowHeartResponse
+{
+    ANN_YELLOW_HEART_RESPONSE_LIKE_ANN = 0,
+    ANN_YELLOW_HEART_RESPONSE_ONLY_FRIENDS = 1,
+};
+
+/* Ordered answers stored by Elli's blue-heart event in both FoMT regions.
+ * The values preserve the physical two-choice branch order.
+ *
+ * FoMT 两个地区版本的 Elli 蓝心事件保存的有序回答；数值保持物理二选一
+ * 分支顺序。 */
+enum ElliBlueHeartResponse
+{
+    ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH = 0,
+    ELLI_BLUE_HEART_RESPONSE_HELP_FIND_STU = 1,
+};
+
+/* Ordered seed choices stored by Karen's purple-heart event in both FoMT
+ * regions. Values follow the physical menu order.
+ *
+ * FoMT 两个地区版本的 Karen 紫心事件保存的有序种子选择；数值遵循物理菜单
+ * 顺序。 */
+enum KarenPurpleHeartResponse
+{
+    KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS = 0,
+    KAREN_PURPLE_HEART_RESPONSE_PINK_CAT_SEEDS = 1,
+};
+
+/* Ordered activity choices stored by Popuri's blue-heart event in both FoMT
+ * regions. Values follow the physical dialogue branch order.
+ *
+ * FoMT 两个地区版本的 Popuri 蓝心事件保存的有序行动选择；数值遵循物理对话
+ * 分支顺序。 */
+enum PopuriBlueHeartResponse
+{
+    POPURI_BLUE_HEART_RESPONSE_PLAY_WITH_CHILDREN = 0,
+    POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK = 1,
+};
+
+/* Ordered medicine answers stored by Doctor's black-heart event in both
+ * MFoMT regions. Values follow the physical dialogue branch order.
+ *
+ * MFoMT 两个地区版本的 Doctor 黑心事件保存的有序药物回答；数值遵循物理对话
+ * 分支顺序。 */
+enum DoctorBlackHeartResponse
+{
+    DOCTOR_BLACK_HEART_RESPONSE_REFUSE_MEDICINE = 0,
+    DOCTOR_BLACK_HEART_RESPONSE_TRY_MEDICINE = 1,
+};
+
+/* Ordered advice answers stored by Doctor's yellow-heart event in both MFoMT
+ * regions. Values follow the physical dialogue branch order.
+ *
+ * MFoMT 两个地区版本的 Doctor 黄心事件保存的有序建议回答；数值遵循物理对话
+ * 分支顺序。 */
+enum DoctorYellowHeartResponse
+{
+    DOCTOR_YELLOW_HEART_RESPONSE_OPEN_YOUR_HEART = 0,
+    DOCTOR_YELLOW_HEART_RESPONSE_SAY_DOCTOR_IS_FINE = 1,
+};
+
+/* Ordered answers stored by Gray's yellow-heart event in both MFoMT regions.
+ * Values follow the physical dialogue branch order.
+ *
+ * MFoMT 两个地区版本的 Gray 黄心事件保存的有序回答；数值遵循物理对话分支
+ * 顺序。 */
+enum GrayYellowHeartResponse
+{
+    GRAY_YELLOW_HEART_RESPONSE_BELIEVE_HE_WILL_STAY = 0,
+    GRAY_YELLOW_HEART_RESPONSE_EXPRESS_UNCERTAINTY = 1,
+};
+
+/* Ordered answers stored by Kai's yellow-heart event in both MFoMT regions.
+ * Values follow the physical dialogue branch order.
+ *
+ * MFoMT 两个地区版本的 Kai 黄心事件保存的有序回答；数值遵循物理对话分支
+ * 顺序。 */
+enum KaiYellowHeartResponse
+{
+    KAI_YELLOW_HEART_RESPONSE_FORGET_ABOUT_PAST = 0,
+    KAI_YELLOW_HEART_RESPONSE_SUGGEST_CHANGING = 1,
+};
+
+/* Ordered food-preference answers stored by Rick's black-heart event in both
+ * MFoMT regions. Values follow the physical dialogue branch order.
+ *
+ * MFoMT 两个地区版本的 Rick 黑心事件保存的有序食物偏好回答；数值遵循物理
+ * 对话分支顺序。 */
+enum RickBlackHeartResponse
+{
+    RICK_BLACK_HEART_RESPONSE_LOVE_SPA_BOILED_EGGS = 0,
+    RICK_BLACK_HEART_RESPONSE_DISLIKE_SPA_BOILED_EGGS = 1,
+};
+
+/* Ordered time estimates stored by Rick's purple-heart event in both MFoMT
+ * regions. Values follow the physical dialogue branch order.
+ *
+ * MFoMT 两个地区版本的 Rick 紫心事件保存的有序时间估计；数值遵循物理对话
+ * 分支顺序。 */
+enum RickPurpleHeartResponse
+{
+    RICK_PURPLE_HEART_RESPONSE_THREE_DAYS = 0,
+    RICK_PURPLE_HEART_RESPONSE_ONE_WEEK = 1,
+};
+
+/* This MFoMT slot is never written by any script in either region. Its only
+ * observed use selects Doug's inherited Ann-related line at value 0 and his
+ * normal meal invitation otherwise, so the enum describes behavior rather
+ * than claiming an unobserved player choice.
+ *
+ * 此 MFoMT 槽位在两个地区版本的全部脚本中均没有写入点。唯一可观察用途是：
+ * 值 0 显示 Doug 沿用的 Ann 相关台词，其他值显示普通用餐邀请，因此枚举按
+ * 实际行为命名，不把它伪称为未经观察的玩家选择。 */
+enum CliffYellowHeartDougFollowupState
+{
+    CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_ASK_CARE_FOR_ANN = 0,
+    CLIFF_YELLOW_HEART_DOUG_FOLLOWUP_OFFER_MEAL = 1,
+};
+
+/* Popuri's yellow-heart event stores which side the player chose during the
+ * family argument. The three values come directly from the ordered TalkChoice3
+ * branches and their subsequent dialogue in both FoMT regions.
+ *
+ * Popuri 黄心事件保存玩家在家庭争执中支持的一方。三个值直接来自 FoMT
+ * 两个地区版本中 TalkChoice3 的选项顺序及其后续对话。 */
+enum PopuriYellowHeartChoice
+{
+    POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI = 0,
+    POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK = 1,
+    POPURI_YELLOW_HEART_CHOICE_SYMPATHIZE_WITH_LILLIA = 2,
+};
+
+/* Kai's purple-heart event stores the player's answer about current crops.
+ * The values match the ordered TalkChoice3 branches in both MFoMT regions.
+ *
+ * Kai 紫心事件保存玩家对当前种植作物的回答。各值对应 MFoMT 两个地区版本
+ * 中 TalkChoice3 的选项顺序。 */
+enum KaiPurpleHeartChoice
+{
+    KAI_PURPLE_HEART_CHOICE_PINK_CAT_FLOWERS = 0,
+    KAI_PURPLE_HEART_CHOICE_MANY_PINEAPPLES = 1,
+    KAI_PURPLE_HEART_CHOICE_NOTHING_YET = 2,
+};
+
+/* Complete rucksack slot/result domain shared by all four targets. Successful
+ * results are zero-based indices in the currently unlocked range; the native
+ * upgrade routine proves an eight-slot physical maximum. -1 means that no
+ * matching item or free slot exists. FoMT source returns unsigned -1 from all
+ * four lookup helpers, and the MFoMT-US/JP native loops independently use the
+ * same sentinel. Mary-C emits a named negative constant using the same
+ * push-positive followed by integer-negation shape as a source-level `-1`, so
+ * decompilation can expose this symbol without changing the original bytes.
+ *
+ * 四个目标版本共用的完整背包槽／查找结果域。成功时返回当前已解锁背包范围内
+ * 从零开始的槽位编号；原生升级函数确认物理上限为八槽。-1 表示没有匹配物品
+ * 或空闲槽。FoMT 源码的四个查找函数均返回无符号 -1，MFoMT-US/JP 的原生循环
+ * 也分别确认使用相同哨兵值。Mary-C 会把具名负常量编译成与源码字面量 `-1`
+ * 相同的“压入正数后取负”结构，因此反编译可以显示该符号而不改变原始字节。 */
+enum RucksackSlotIndex
+{
+    RUCKSACK_SLOT_NOT_FOUND = -1,
+    RUCKSACK_SLOT_1 = 0,
+    RUCKSACK_SLOT_2 = 1,
+    RUCKSACK_SLOT_3 = 2,
+    RUCKSACK_SLOT_4 = 3,
+    RUCKSACK_SLOT_5 = 4,
+    RUCKSACK_SLOT_6 = 5,
+    RUCKSACK_SLOT_7 = 6,
+    RUCKSACK_SLOT_8 = 7,
+};
+
+/* Result domain for the held tool-stack count. Positive values are ordinary
+ * quantities (1-99) and intentionally remain numeric; -1 is the distinct
+ * state in which no valid held tool stack exists. Named negative constants
+ * preserve the VM's push-one followed by negation instruction shape, allowing
+ * this state to be printed symbolically without weakening byte-exact rebuilds.
+ *
+ * 手持农具堆数量的返回域。正数 1-99 是普通数量，故意保留数字形式；-1 是
+ * 当前不存在有效手持农具堆的独立状态。具名负常量会保留虚拟机“压入 1 后
+ * 取负”的指令结构，因此可以在不削弱逐字节重建的前提下输出该状态符号。 */
+enum ItemToolStackCount
+{
+    ITEM_TOOL_STACK_NOT_PRESENT = -1,
+};
+
+/* Result domain for AddArticleToRucksack, AddFoodToRucksack, and
+ * AddToolToRucksack. The native result is the unsigned remainder of the
+ * original request. Positive values are the ordinary number of copies that did
+ * not fit; zero is the semantic state in which the complete request was added.
+ * Invalid item IDs return the request unchanged. A negative requested_count is
+ * reinterpreted as unsigned, so its returned remainder must not be treated as
+ * an ordinary small positive count.
+ *
+ * AddArticleToRucksack、AddFoodToRucksack 与 AddToolToRucksack 的返回域。
+ * 原生返回值是原请求的无符号余量。正数是未能装入的普通剩余数量；0 表示
+ * 请求数量已全部加入。无效物品 ID 会原样返回请求数量；负的 requested_count
+ * 会被重新解释为无符号数，其返回余量不能当作普通的小正数。 */
+enum ItemUnaddedCount
+{
+    ITEM_UNADDED_COUNT_NONE = 0,
+};
+
+/* Confirmed from the FoMT HeldItem implementation and its entity-pickup call
+ * sites: entity 0x2B is the farm dog, entities 0x2E through 0x35 are the eight
+ * coop chicken slots, and the unique entity 0x4A path carries the basket.
+ * Kind 5 stores the actor-graphic ID installed by BeginHoldingActorGraphic.
+ * GetPlayerHeldItemKind returns the separate -1 sentinel when no object is
+ * held. The corresponding MFoMT-US/JP native handlers preserve the same six
+ * object values and the same sentinel.
+ *
+ * 已由 FoMT HeldItem 实现及实体拾取调用链确认：实体 0x2B 为农场狗，
+ * 0x2E～0x35 为鸡舍的八个鸡槽，唯一的 0x4A 路径为篮子。类别 5
+ * 保存 BeginHoldingActorGraphic 安装的角色图形 ID。GetPlayerHeldItemKind 在
+ * 未手持对象时返回独立的 -1 哨兵。MFoMT-US/JP 的对应原生 handler 保持相同
+ * 六种对象值及同一哨兵。 */
+enum HeldItemKind
+{
+    HELD_ITEM_KIND_NONE = -1,
+    HELD_ITEM_KIND_FOOD = 0,
+    HELD_ITEM_KIND_ARTICLE = 1,
+    HELD_ITEM_KIND_DOG = 2,
+    HELD_ITEM_KIND_CHICKEN = 3,
+    HELD_ITEM_KIND_BASKET = 4,
+    HELD_ITEM_KIND_ACTOR_GRAPHIC = 5,
+};
+
+/* Physical mailbox-letter IDs. The native mailbox state stores independent
+ * pending/unread and read/archive bitmaps indexed by letter_id - 77. FoMT
+ * bounds the index to 0-59 (IDs 77-136; two 8-byte maps), whereas MFoMT bounds
+ * it to 0-112 (IDs 77-189; two 16-byte maps). The semantic ordering also
+ * differs after ID 86.
+ *
+ * 邮箱信件的物理 ID。原生邮箱状态保存相互独立的待阅读与已读／归档位图，
+ * 均以 letter_id - 77 为索引。FoMT 将索引限制为 0-59（ID 77-136，两张
+ * 8 字节位图）；MFoMT 将其限制为 0-112（ID 77-189，两张 16 字节位图）。
+ * 两个游戏族在 ID 86 之后的语义顺序也不同。 */
+enum LetterId
+{
+    LETTER_NEW_YEAR_CLIFF_AT_WINERY = 77,
+    LETTER_NEW_YEAR_CLIFF_AT_INN = 78,
+    LETTER_NEW_YEAR_CLIFF_AND_ANN = 79,
+    LETTER_NEW_YEAR_DOCTOR_WITH_ELLI = 80,
+    LETTER_NEW_YEAR_DOCTOR_AND_ELLI = 81,
+    LETTER_NEW_YEAR_MINERAL_CLINIC = 82,
+    LETTER_NEW_YEAR_POULTRY_FARM_FAMILY = 83,
+    LETTER_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI = 84,
+    LETTER_NEW_YEAR_POULTRY_FARM_TO_POPURI = 85,
+    LETTER_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN = 86,
+    LETTER_NEW_YEAR_GRAY_FORMAL = 87,
+    LETTER_NEW_YEAR_GRAY_FRIENDLY = 88,
+    LETTER_NEW_YEAR_KAI = 89,
+    LETTER_NEW_YEAR_KAI_AND_POPURI = 90,
+    LETTER_NEW_YEAR_JEFF = 91,
+    LETTER_NEW_YEAR_SAIBARA = 92,
+    LETTER_NEW_YEAR_DOUG_INN = 93,
+    LETTER_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER = 94,
+    LETTER_NEW_YEAR_CARTER = 95,
+    LETTER_NEW_YEAR_BASIL_AND_ANNA = 96,
+    LETTER_NEW_YEAR_MAY_AND_BARLEY = 97,
+    LETTER_NEW_YEAR_THOMAS_AND_HARRIS_FARM = 98,
+    LETTER_NEW_YEAR_THOMAS_AND_HARRIS_TOWN = 99,
+    LETTER_NEW_YEAR_MANNA_AND_DUKE = 100,
+    LETTER_NEW_YEAR_ELLEN = 101,
+    LETTER_NEW_YEAR_HARVEST_SPRITES = 102,
+    LETTER_NEW_YEAR_POPURI = 103,
+    LETTER_NEW_YEAR_ANN = 104,
+    LETTER_NEW_YEAR_KAREN = 105,
+    LETTER_NEW_YEAR_ELLI = 106,
+    LETTER_NEW_YEAR_MARY = 107,
+    LETTER_DOUGS_INN_EARLY_CLOSING_NOTICE = 108,
+    LETTER_BIRTHDAY_POPURI = 109,
+    LETTER_BIRTHDAY_ANN = 110,
+    LETTER_BIRTHDAY_KAREN = 111,
+    LETTER_BIRTHDAY_ELLI = 112,
+    LETTER_BIRTHDAY_MARY = 113,
+    LETTER_BIRTHDAY_KAI = 114,
+    LETTER_BIRTHDAY_CLIFF = 115,
+    LETTER_BIRTHDAY_DOCTOR = 116,
+    LETTER_CHILD_BIRTH_KAI_AND_POPURI = 117,
+    LETTER_CHILD_BIRTH_CLIFF_AND_ANN = 118,
+    LETTER_CHILD_BIRTH_RICK_AND_KAREN = 119,
+    LETTER_CHILD_BIRTH_DOCTOR_AND_ELLI = 120,
+    LETTER_CHILD_BIRTH_MARY_AND_GRAY = 121,
+    LETTER_CHILD_BIRTH_THOMAS_AND_HARRIS = 122,
+    LETTER_SHOP_NEWS_STRAWBERRY_SEEDS = 123,
+    LETTER_SHOP_NEWS_PUMPKIN_SEEDS = 124,
+    LETTER_SHOP_NEWS_SPINACH_SEEDS = 125,
+    LETTER_SHOP_NEWS_BLUE_FEATHER = 126,
+    LETTER_SHOP_NEWS_LARGE_RUCKSACK = 127,
+    LETTER_SHOP_NEWS_BODIGIZER_XL = 128,
+    LETTER_SHOP_NEWS_TURBOJOLT_XL = 129,
+    LETTER_SHOP_NEWS_BRUSH = 130,
+    LETTER_SHOP_NEWS_MILKER = 131,
+    LETTER_SHOP_NEWS_CLIPPERS = 132,
+    LETTER_LIBRARY_DAY_OFF_CHANGE = 133,
+    LETTER_HARVEST_SPRITE_TEA_PARTY_INVITATION = 134,
+    LETTER_STAFF_CREDITS = 135,
+    LETTER_USEFUL_CONTROLS = 136,
+};
+
+/* Terminal results returned by the Game Boy Advance/GameCube communication
+ * task. The FoMT-US native state machine establishes these values directly:
+ * 0 follows the "Communication complete" path; 1 is the shared unsuccessful
+ * or canceled path; 2 is emitted for the incompatible-save-data path whose
+ * message says the two games' data do not work together; 3 is the VM wrapper's
+ * fallback when no completed communication task is available. FoMT-JP and
+ * both MFoMT ROMs use structurally equivalent wrappers and state machines.
+ *
+ * GBA/GameCube 通信任务返回的终态结果。FoMT-US 原生状态机可直接确认：
+ * 0 走“通信完成”路径；1 是共用的未成功或取消路径；2 用于存档数据
+ * 不兼容路径，对应“两个游戏的数据无法配合”的提示；3 是没有可用的
+ * 已结束通信任务时，VM 包装层使用的后备值。FoMT-JP 及 MFoMT 两版的
+ * 包装层与状态机结构等价。 */
+enum GameCubeLinkResult
+{
+    GAMECUBE_LINK_RESULT_SUCCESS = 0,
+    GAMECUBE_LINK_RESULT_CANCELED_OR_FAILED = 1,
+    GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA = 2,
+    GAMECUBE_LINK_RESULT_UNAVAILABLE = 3,
+};
+
+/* Complete A Wonderful Life character-profile progress domain shared by all
+ * four targets. Each received profile-progress milestone increments the
+ * corresponding field while its value is at most LEVEL_2, so the persistent
+ * range is 0-3. The bookshelf menu treats only zero as unavailable and opens
+ * the character's reference page for levels 1-3. The numbered unlocked tiers
+ * are intentional: scripts prove their order and bounds, but do not expose
+ * distinct official English labels for the three page-content levels.
+ *
+ * 四个目标版本共用的《A Wonderful Life》人物资料进度完整取值域。收到对应的
+ * 资料进度里程碑时，只要当前值不高于 LEVEL_2，脚本就会将字段加一，因此持久
+ * 范围为 0-3。书架菜单只把 0 视为不可用，等级 1-3 均会打开对应人物资料页。
+ * 三个已解锁等级有意保留编号：脚本能够证明其顺序和边界，但没有提供三档页面
+ * 内容各自的官方英文名称。 */
+enum AwlProfileLevel
+{
+    AWL_PROFILE_LOCKED = 0,
+    AWL_PROFILE_LEVEL_1 = 1,
+    AWL_PROFILE_LEVEL_2 = 2,
+    AWL_PROFILE_LEVEL_3 = 3,
+};
+
+/* Complete local GBA-to-GameCube milestone bit domain. The shipped FoMT
+ * dispatcher enumerates slots 0-21; MFoMT extends the same physical domain
+ * through slot 27. Slots 0-9 are proven by their sole dialogue writers and
+ * consumers. Slots 10-26 are paired directly with named completion predicates
+ * and persistent "milestone recorded" variables in both regions; slot 27 is
+ * the MFoMT-only ten-cooking-festival-wins record handled by Thomas.
+ *
+ * 完整的 GBA→GameCube 本地里程碑位域。FoMT 原版派发脚本枚举 0-21；
+ * MFoMT 把相同物理域扩展到 27。槽 0-9 由其唯一的对话写入者和消费者确认；
+ * 10-26 在两个地区版本中都直接与具名完成条件及持久化“已记录里程碑”变量配对；
+ * 27 是 MFoMT 独有、由 Thomas 处理的料理节十胜记录。
  */
-typedef enum AnimalHorseAgeStage
+enum LocalLinkMilestoneId
 {
-    ANIMAL_HORSE_AGE_STAGE_FOAL = 0,
-    ANIMAL_HORSE_AGE_STAGE_ADULT = 1,
-} AnimalHorseAgeStage;
+    LOCAL_LINK_MILESTONE_VAN_ALBUM_PROGRESS = 0,
+    LOCAL_LINK_MILESTONE_LOU_OR_RUBY_RECIPE_PROGRESS = 1,
+    LOCAL_LINK_MILESTONE_DOCTOR_FORGET_ME_NOT_VALLEY_DIALOGUE = 2,
+    LOCAL_LINK_MILESTONE_MANNA_AJA_UPDATE_DIALOGUE = 3,
+    LOCAL_LINK_MILESTONE_LILLIA_ROD_LETTER_DIALOGUE = 4,
+    LOCAL_LINK_MILESTONE_ZACK_FISHING_ROD_DIALOGUE = 5,
+    LOCAL_LINK_MILESTONE_THOMAS_KANO_DIALOGUE = 6,
+    LOCAL_LINK_MILESTONE_GOTZ_LOUIS_DIALOGUE = 7,
+    LOCAL_LINK_MILESTONE_MAY_JOANNA_PHONE_UPDATE_DIALOGUE = 8,
+    LOCAL_LINK_MILESTONE_DOUG_GOURMET_DIALOGUE = 9,
+    LOCAL_LINK_MILESTONE_HUNDRED_MILLION_G = 10,
+    LOCAL_LINK_MILESTONE_VILLAGER_FRIENDSHIP = 11,
+    LOCAL_LINK_MILESTONE_ALL_CROPS_SHIPPED = 12,
+    LOCAL_LINK_MILESTONE_FARM_ANIMAL_AFFECTION = 13,
+    LOCAL_LINK_MILESTONE_ALL_MINERALS_SHIPPED = 14,
+    LOCAL_LINK_MILESTONE_ALL_FISH_SPECIES_CAUGHT = 15,
+    LOCAL_LINK_MILESTONE_ONE_MILLION_STEPS = 16,
+    LOCAL_LINK_MILESTONE_FIFTY_YEARS_PLAYED = 17,
+    LOCAL_LINK_MILESTONE_TEN_THOUSAND_FISH_CAUGHT = 18,
+    LOCAL_LINK_MILESTONE_GOLDEN_LUMBER_ON_FARM = 19,
+    LOCAL_LINK_MILESTONE_MOUNTAIN_AND_SEASIDE_COTTAGES_BUILT = 20,
+    LOCAL_LINK_MILESTONE_MYTHIC_TOOL_OBTAINED = 21,
+};
 
-/* Complete fishing-record slot order. The FoMT-US save/RAM record published
- * for the original GBA release is a contiguous 59-entry array beginning with
- * eight non-fish catches, followed by 45 ordinary fish and six fish kings.
- * The independently audited MFoMT-US and MFoMT-JP native record getters use
- * the same 59-entry, eight-byte-per-entry layout and treat slots 53-58 as the
- * fish kings. Names reproduce the official US in-game spellings, including
- * `Fatminnow`, `Brown Hakeling`, and `Jp. Huchen`. Slots 22 and 37 are distinct
- * physical records that are both displayed as `Silver Carp`. Record 22 is
- * silver crucian carp (ginbuna), whereas record 37 is silver carp (hakuren).
- * Use these English fish names for identifiers without numeric suffixes.
+/* Complete GameCube-to-GBA received-milestone bit domain. The four shipped
+ * dispatchers prove slots 0-2 and 4-38 from the exact profile or unlock state
+ * each bit advances, and slots 39 onward from the exact one-shot dialogue flag
+ * each bit sets. Slot 3 is present in the transferred bit layout but none of
+ * the four GBA dispatchers consumes it, so it remains explicitly reserved.
+ * FoMT handles slots 0-48; MFoMT extends the same ordered domain through 60.
+ * This is intentionally a different type from local milestones because equal
+ * numeric IDs in the two directions do not imply equal meaning.
  *
- * 完整的钓鱼纪录槽顺序。GBA 原版 FoMT-US 的存档／内存纪录是一组连续 59 项：
- * 前八项是非鱼类钓获物，随后是 45 种普通鱼及六种鱼王。独立审计的
- * MFoMT-US、MFoMT-JP 原生纪录 getter 使用相同的 59 项、每项八字节布局，
- * 并把 53-58 作为鱼王。名称保留 US 游戏实际显示拼写，包括 `Fatminnow`、
- * `Brown Hakeling` 和 `Jp. Huchen`。槽 22 与 37 是两个不同物理纪录，但画面
- * 都显示 `Silver Carp`。槽 22 实为银鲫（ギンブナ，silver crucian carp），
- * 槽 37 为鲢鱼（ハクレン，silver carp）。标识符采用英文鱼名，不附数字后缀。
+ * 完整的 GameCube→GBA 接收里程碑位域。四套原版派发脚本通过每一位推进的
+ * 具体人物资料或解锁状态，直接确认了槽 0-2 与 4-38；槽 39 以后则由每一位
+ * 设置的具体一次性对话标志确认。槽 3 存在于传输位布局中，但四套 GBA 派发
+ * 脚本均不消费它，因此明确保留为保留槽。FoMT 处理 0-48，MFoMT 将相同有序
+ * 域扩展到 60。它有意与本地里程碑使用不同类型，因为两个方向中相同的数字
+ * ID 并不表示相同语义。
  */
-typedef enum FishingRecordId
+enum ReceivedLinkMilestoneId
 {
-    FISHING_RECORD_PIRATE_FORTUNE = 0,
-    FISHING_RECORD_FOSSIL_OF_FISH = 1,
-    FISHING_RECORD_POWER_BERRY = 2,
-    FISHING_RECORD_MESSAGE_BOTTLE = 3,
-    FISHING_RECORD_EMPTY_CAN = 4,
-    FISHING_RECORD_BRANCH = 5,
-    FISHING_RECORD_FISH_BONES = 6,
-    FISHING_RECORD_BOOTS = 7,
-    FISHING_RECORD_ROCK_TROUT = 8,
-    FISHING_RECORD_SCAD = 9,
-    FISHING_RECORD_FATMINNOW = 10,
-    FISHING_RECORD_CHERRY_SALMON = 11,
-    FISHING_RECORD_PIGFISH = 12,
-    FISHING_RECORD_SARDINE = 13,
-    FISHING_RECORD_MOUNTAIN_TROUT = 14,
-    FISHING_RECORD_WHITEFISH = 15,
-    FISHING_RECORD_EEL = 16,
-    FISHING_RECORD_BITTERLING = 17,
-    FISHING_RECORD_BONITO = 18,
-    FISHING_RECORD_FLUKE = 19,
-    FISHING_RECORD_FILEFISH = 20,
-    FISHING_RECORD_GOLDEN_CARP = 21,
-    FISHING_RECORD_SILVER_CRUCIAN = 22,
-    FISHING_RECORD_KELP_BASS = 23,
-    FISHING_RECORD_BIGHEAD = 24,
-    FISHING_RECORD_SALMON = 25,
-    FISHING_RECORD_MACKEREL = 26,
-    FISHING_RECORD_NEEDLEFISH = 27,
-    FISHING_RECORD_SPANISH_MACKEREL = 28,
-    FISHING_RECORD_SAURY_PIKE = 29,
-    FISHING_RECORD_DORADO = 30,
-    FISHING_RECORD_RED_SNAPPER = 31,
-    FISHING_RECORD_COD = 32,
-    FISHING_RECORD_ROACH = 33,
-    FISHING_RECORD_BROWN_HAKELING = 34,
-    FISHING_RECORD_RAINBOW_TROUT = 35,
-    FISHING_RECORD_HERRING = 36,
-    FISHING_RECORD_SILVER_CARP = 37,
-    FISHING_RECORD_SANDFISH = 38,
-    FISHING_RECORD_FLOUNDER = 39,
-    FISHING_RECORD_BLOWFISH = 40,
-    FISHING_RECORD_BLACK_BASS = 41,
-    FISHING_RECORD_YELLOWTAIL = 42,
-    FISHING_RECORD_BLUEGILL = 43,
-    FISHING_RECORD_CRUCIAN_CARP = 44,
-    FISHING_RECORD_GREENLING = 45,
-    FISHING_RECORD_TUNA = 46,
-    FISHING_RECORD_OCEAN_SUNFISH = 47,
-    FISHING_RECORD_LIONFISH = 48,
-    FISHING_RECORD_ROCKFISH = 49,
-    FISHING_RECORD_LARGE_SALMON = 50,
-    FISHING_RECORD_SNAKEHEAD = 51,
-    FISHING_RECORD_LAKE_SMELT = 52,
-    FISHING_RECORD_JAPANESE_HUCHEN = 53,
-    FISHING_RECORD_MONKFISH = 54,
-    FISHING_RECORD_CATFISH = 55,
-    FISHING_RECORD_CARP = 56,
-    FISHING_RECORD_COELACANTH = 57,
-    FISHING_RECORD_SQUID = 58,
-    FISHING_RECORD_COUNT = 59,
-} FishingRecordId;
+    RECEIVED_LINK_MILESTONE_VAN_INTRODUCTION_AND_ALBUM_PROGRESS = 0,
+    RECEIVED_LINK_MILESTONE_LOU_OR_RUBY_INTRODUCTION_AND_RECIPE_PROGRESS = 1,
+    RECEIVED_LINK_MILESTONE_AWL_PLAYER_PROFILE_PROGRESS = 2,
+    RECEIVED_LINK_MILESTONE_RESERVED_03 = 3,
+    RECEIVED_LINK_MILESTONE_AWL_TAKAKURA_PROFILE_PROGRESS = 4,
+    RECEIVED_LINK_MILESTONE_AWL_ROMANA_PROFILE_PROGRESS = 5,
+    RECEIVED_LINK_MILESTONE_AWL_LUMINA_PROFILE_PROGRESS = 6,
+    RECEIVED_LINK_MILESTONE_AWL_SEBASTIAN_PROFILE_PROGRESS = 7,
+    RECEIVED_LINK_MILESTONE_AWL_WALLY_PROFILE_PROGRESS = 8,
+    RECEIVED_LINK_MILESTONE_AWL_CHRIS_PROFILE_PROGRESS = 9,
+    RECEIVED_LINK_MILESTONE_AWL_HUGH_PROFILE_PROGRESS = 10,
+    RECEIVED_LINK_MILESTONE_AWL_GRANT_PROFILE_PROGRESS = 11,
+    RECEIVED_LINK_MILESTONE_AWL_SAMANTHA_PROFILE_PROGRESS = 12,
+    RECEIVED_LINK_MILESTONE_AWL_KATE_PROFILE_PROGRESS = 13,
+    RECEIVED_LINK_MILESTONE_AWL_GALEN_PROFILE_PROGRESS = 14,
+    RECEIVED_LINK_MILESTONE_AWL_NINA_PROFILE_PROGRESS = 15,
+    RECEIVED_LINK_MILESTONE_AWL_DARYL_PROFILE_PROGRESS = 16,
+    RECEIVED_LINK_MILESTONE_AWL_GUSTAFA_PROFILE_PROGRESS = 17,
+    RECEIVED_LINK_MILESTONE_AWL_CODY_PROFILE_PROGRESS = 18,
+    RECEIVED_LINK_MILESTONE_AWL_KASSEY_PROFILE_PROGRESS = 19,
+    RECEIVED_LINK_MILESTONE_AWL_PATRICK_PROFILE_PROGRESS = 20,
+    RECEIVED_LINK_MILESTONE_AWL_MURREY_PROFILE_PROGRESS = 21,
+    RECEIVED_LINK_MILESTONE_AWL_TIM_PROFILE_PROGRESS = 22,
+    RECEIVED_LINK_MILESTONE_AWL_LOU_OR_RUBY_PROFILE_PROGRESS = 23,
+    RECEIVED_LINK_MILESTONE_AWL_NAMI_PROFILE_PROGRESS = 24,
+    RECEIVED_LINK_MILESTONE_AWL_ROCK_PROFILE_PROGRESS = 25,
+    RECEIVED_LINK_MILESTONE_AWL_GRIFFIN_PROFILE_PROGRESS = 26,
+    RECEIVED_LINK_MILESTONE_AWL_MUFFY_PROFILE_PROGRESS = 27,
+    RECEIVED_LINK_MILESTONE_AWL_CARTER_PROFILE_PROGRESS = 28,
+    RECEIVED_LINK_MILESTONE_AWL_FLORA_PROFILE_PROGRESS = 29,
+    RECEIVED_LINK_MILESTONE_AWL_VESTA_PROFILE_PROGRESS = 30,
+    RECEIVED_LINK_MILESTONE_AWL_MARLIN_PROFILE_PROGRESS = 31,
+    RECEIVED_LINK_MILESTONE_AWL_CELIA_PROFILE_PROGRESS = 32,
+    RECEIVED_LINK_MILESTONE_AWL_HARDY_PROFILE_PROGRESS = 33,
+    RECEIVED_LINK_MILESTONE_AWL_VAN_PROFILE_PROGRESS = 34,
+    RECEIVED_LINK_MILESTONE_AWL_MOOKY_PROFILE_PROGRESS = 35,
+    RECEIVED_LINK_MILESTONE_AWL_NAK_PROFILE_PROGRESS = 36,
+    RECEIVED_LINK_MILESTONE_AWL_NIC_PROFILE_PROGRESS = 37,
+    RECEIVED_LINK_MILESTONE_AWL_FLAK_PROFILE_PROGRESS = 38,
+    RECEIVED_LINK_MILESTONE_VAN_DIALOGUE_UPDATE = 39,
+    RECEIVED_LINK_MILESTONE_LOU_OR_RUBY_DIALOGUE_UPDATE = 40,
+    RECEIVED_LINK_MILESTONE_ELLEN_DIALOGUE_UPDATE = 41,
+    RECEIVED_LINK_MILESTONE_BARLEY_DIALOGUE_UPDATE = 42,
+    RECEIVED_LINK_MILESTONE_RICK_DIALOGUE_UPDATE = 43,
+    RECEIVED_LINK_MILESTONE_THOMAS_DIALOGUE_UPDATE = 44,
+    RECEIVED_LINK_MILESTONE_JEFF_DIALOGUE_UPDATE = 45,
+    RECEIVED_LINK_MILESTONE_CARTER_DIALOGUE_UPDATE = 46,
+    RECEIVED_LINK_MILESTONE_GOTZ_DIALOGUE_UPDATE = 47,
+    RECEIVED_LINK_MILESTONE_HARVEST_SPRITES_DIALOGUE_UPDATE = 48,
+};
+
+/* Control result of the GameCube-link AWL character-profile menu. Page changes
+ * leave the menu in browsing state; successfully displaying a profile exits
+ * the loop, while selecting a locked profile shows the unavailable message and
+ * is then reset to browsing.
+ *
+ * GameCube 联动 AWL 人物资料菜单的控制结果。翻页会保持浏览状态；成功显示资料
+ * 后退出循环；选择尚未解锁的资料时先显示不可用提示，再重置为浏览状态。 */
+enum AwlProfileMenuResult
+{
+    AWL_PROFILE_MENU_CONTINUE_BROWSING = 0,
+    AWL_PROFILE_MENU_PROFILE_DISPLAYED = 1,
+    AWL_PROFILE_MENU_PROFILE_LOCKED = 2,
+};
 
 /* Complete physical map selector domains for the four targets. FoMT uses
  * 0x0000-0x0233 followed by the 0x0234 no-map sentinel. MFoMT inserts six
@@ -7972,7 +5440,7 @@ typedef enum FishingRecordId
  * 槽 5 是主角走向电话并致电地产商的场景。由于四张蒙太奇各自描绘的具体地点仍
  * 未确认，它们继续使用有序后缀而不猜测地点。有正式英文地点名的项目使用官方
  * 英文名，矿洞地图则在每个目标中保持真实楼层编号。 */
-typedef enum MapId
+enum MapId
 {
     MAP_MOTHERS_HILL_MIDDLE = 0x0000,
     MAP_MINERAL_BEACH = 0x0001,
@@ -8538,8 +6006,1226 @@ typedef enum MapId
     MAP_LAKE_MINE_FLOOR_253 = 0x0231,
     MAP_LAKE_MINE_FLOOR_254 = 0x0232,
     MAP_LAKE_MINE_FLOOR_255 = 0x0233,
-        MAP_NONE = 0x0234,
-} MapId;
+    MAP_NONE = 0x0234,
+};
+
+/* Map IDs use the engine's 10-bit map field. Spring Mine floors occupy
+ * 0x0034-0x0133 and Lake Mine floors occupy 0x0134-0x0233; within either
+ * range, the displayed floor number is added to the range base. The ranges
+ * and representative floors are independently confirmed by the FoMT-US and
+ * FoMT-JP cheat references. The 0x00-0x33 physical location order is confirmed
+ * by the FoMT map-header table, FOMT Studio's map table, and matching entrance
+ * and ChangeMap call sites in all four script sets. The preserved-location
+ * scripts independently prove that the no-map sentinel is 0x0234 in FoMT and
+ * 0x023A in MFoMT. Values 0x0234-0x0239 are not presented as MFoMT maps because
+ * the current evidence proves the sentinel difference, not six extra maps.
+ *
+ * 地图 ID 使用引擎的 10 位地图字段。泉矿楼层占 0x0034-0x0133，湖矿楼层占
+ * 0x0134-0x0233；两个范围内均以范围起点加显示楼层数。范围及代表楼层已经由
+ * FoMT-US 与 FoMT-JP 金手指资料分别确认。0x00-0x33 的物理地点顺序又由 FoMT
+ * 地图头表、FOMT Studio 地图表以及四套脚本中一致的入口与 ChangeMap 调用共同
+ * 确认。保存位置相关脚本又分别证明：FoMT 的无地图哨兵为 0x0234，MFoMT 则为
+ * 0x023A。当前证据只能证明哨兵差异，不能证明中间的 0x0234-0x0239 是六张额外
+ * 地图，因此不为它们编造地图名称。 */
+/* Mine families used by the procedural mine-floor generator. These values are
+ * shared by all four targets and select which 256-floor map range and item
+ * rules to use; the separate floor_index argument is zero-based.
+ *
+ * 程序化矿层生成器使用的矿场类别。四个目标版本共用这些值，用于选择对应的
+ * 256 层地图范围及物品规则；配套的 floor_index 参数从 0 开始。 */
+enum MineKind
+{
+    MINE_SPRING = 0,
+    MINE_LAKE = 1,
+};
+
+/* Complete six-way result domain computed by MFoMT's Won lottery. Values 1-3
+ * distinguish which pair of digits matches because each branch draws prizes
+ * from a different seed pool; four is a three-digit ascending or descending
+ * sequence, and five is three identical digits. Only zero grants no prize.
+ *
+ * MFoMT Won 抽奖计算出的完整六态结果。1-3 必须区分具体哪一对数字相同，因为
+ * 三个分支从不同种子奖池抽奖；4 表示三个数字按升序或降序连续，5 表示三位数字
+ * 完全相同。只有 0 不发放奖品。 */
+enum WonLotteryResult
+{
+    WON_LOTTERY_RESULT_NO_MATCH = 0,
+    WON_LOTTERY_RESULT_SECOND_AND_THIRD_MATCH = 1,
+    WON_LOTTERY_RESULT_FIRST_AND_THIRD_MATCH = 2,
+    WON_LOTTERY_RESULT_FIRST_AND_SECOND_MATCH = 3,
+    WON_LOTTERY_RESULT_SEQUENTIAL_DIGITS = 4,
+    WON_LOTTERY_RESULT_THREE_MATCHING_DIGITS = 5,
+};
+
+/* Three drawing stages used by MFoMT's Won lottery animation. Each pass locks
+ * one more digit: all digits spin first, then only the last two, and finally
+ * only the third digit before the prize result is evaluated.
+ *
+ * MFoMT Won 抽奖动画使用的三个抽取阶段。每轮会多锁定一位数字：先三位全部
+ * 滚动，随后只滚动后两位，最后只滚动第三位，然后计算奖项。 */
+enum WonLotteryDrawStage
+{
+    WON_LOTTERY_DRAW_STAGE_ALL_DIGITS_SPINNING = 0,
+    WON_LOTTERY_DRAW_STAGE_FIRST_DIGIT_LOCKED = 1,
+    WON_LOTTERY_DRAW_STAGE_FIRST_TWO_DIGITS_LOCKED = 2,
+};
+
+/* Seasonal and weekday bonus schedules applied by MFoMT's Won item-selling
+ * service. Values 1-4 identify the item's native season and increase its offer
+ * outside that season. Values 10-16 identify one weekday that receives a five
+ * percent bonus. Zero means that neither schedule applies and is intentionally
+ * left as the local variable's default rather than a switch branch.
+ *
+ * MFoMT Won 物品出售服务采用的季节及星期加价计划。1-4 表示商品所属季节，并在
+ * 非该季节出售时提高报价；10-16 表示获得 5% 加价的星期。0 表示不采用任何计划，
+ * 有意作为局部变量默认值存在，而不是显式 switch 分支。 */
+enum WonSellingPriceSchedule
+{
+    WON_SELLING_PRICE_SCHEDULE_NONE = 0,
+    WON_SELLING_PRICE_SCHEDULE_SPRING_PRODUCT = 1,
+    WON_SELLING_PRICE_SCHEDULE_SUMMER_PRODUCT = 2,
+    WON_SELLING_PRICE_SCHEDULE_FALL_PRODUCT = 3,
+    WON_SELLING_PRICE_SCHEDULE_WINTER_PRODUCT = 4,
+    WON_SELLING_PRICE_SCHEDULE_SUNDAY_PRODUCT = 10,
+    WON_SELLING_PRICE_SCHEDULE_MONDAY_PRODUCT = 11,
+    WON_SELLING_PRICE_SCHEDULE_TUESDAY_PRODUCT = 12,
+    WON_SELLING_PRICE_SCHEDULE_WEDNESDAY_PRODUCT = 13,
+    WON_SELLING_PRICE_SCHEDULE_THURSDAY_PRODUCT = 14,
+    WON_SELLING_PRICE_SCHEDULE_FRIDAY_PRODUCT = 15,
+    WON_SELLING_PRICE_SCHEDULE_SATURDAY_PRODUCT = 16,
+};
+
+/* Shared round-result encoding used by both Harvest Goddess television games.
+ * In Rock-Paper-Scissors, zero is a player win, one a draw, and two a loss. In
+ * Number Guessing, the same values mean a correct directional guess, an equal
+ * number (replay), and an incorrect guess. Both scripts continue on zero or
+ * one and terminate the round on two.
+ *
+ * 两个女神电视小游戏共用的回合结果编码。猜拳中 0/1/2 分别表示玩家胜／平／负；
+ * 猜数字中相同数值分别表示方向猜对、数字相等而重来、方向猜错。两个脚本都会在
+ * 0 或 1 时继续，并在 2 时结束该轮。 */
+enum HarvestGoddessGameRoundResult
+{
+    HARVEST_GODDESS_GAME_ROUND_WIN = 0,
+    HARVEST_GODDESS_GAME_ROUND_DRAW = 1,
+    HARVEST_GODDESS_GAME_ROUND_LOSS = 2,
+};
+
+/* Apple identity selected by Won after shuffling. These values identify the
+ * Super, Hyper, and Angel apples and are deliberately separate from the
+ * numerically identical screen-position domain below.
+ *
+ * Won 洗牌后要求玩家寻找的苹果身份。三个数值分别标识 Super、Hyper、Angel
+ * Apple；它们与下方数值相同的画面位置域含义不同，故意使用独立类型。 */
+enum AppleShuffleApple
+{
+    APPLE_SHUFFLE_APPLE_SUPER = 1,
+    APPLE_SHUFFLE_APPLE_HYPER = 2,
+    APPLE_SHUFFLE_APPLE_ANGEL = 3,
+};
+
+/* Current screen position of each named apple during Won's shuffle game.
+ * The shuffle permutations update three independent locals with this domain;
+ * the player's three-choice answer is then compared with the selected apple's
+ * position.
+ *
+ * Won 洗苹果游戏中每个命名苹果当前所在的画面位置。洗牌排列会用此类型更新三个
+ * 独立局部变量，随后把玩家的三选一回答与目标苹果的位置进行比较。 */
+enum AppleShufflePosition
+{
+    APPLE_SHUFFLE_POSITION_LEFT = 1,
+    APPLE_SHUFFLE_POSITION_CENTER = 2,
+    APPLE_SHUFFLE_POSITION_RIGHT = 3,
+};
+
+/* One of the six position transformations randomly applied during each round
+ * of Won's apple shuffle. The values cover the identity, all three pairwise
+ * swaps, and both three-position rotations.
+ *
+ * Won 苹果洗牌每回合随机采用的六种位置变换。取值完整覆盖保持原位、三种两两
+ * 交换以及两个方向的三位置轮转。 */
+enum AppleShuffleTransformation
+{
+    APPLE_SHUFFLE_TRANSFORMATION_KEEP_POSITIONS = 0,
+    APPLE_SHUFFLE_TRANSFORMATION_SWAP_CENTER_RIGHT = 1,
+    APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_CENTER = 2,
+    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_RIGHT = 3,
+    APPLE_SHUFFLE_TRANSFORMATION_ROTATE_LEFT = 4,
+    APPLE_SHUFFLE_TRANSFORMATION_SWAP_LEFT_RIGHT = 5,
+};
+
+/*
+ * Name-entry target kinds shared by all four targets. MFoMT-JP independently
+ * uses 1 for newborn cows, 2 for newborn sheep, 3 for newborn chickens, and
+ * 4 for childbirth naming; its native callable at raw slot 0x0A6 enters the
+ * same name-entry task used by the other three ROMs.
+ *
+ * 四个目标版本共用的命名输入目标类型。MFoMT-JP 原始脚本分别以 1 命名新生
+ * 牛、2 命名新生羊、3 命名新生鸡、4 命名孩子；其原始槽 0x0A6 的 native
+ * callable 也进入与另外三版相同的命名任务。
+ */
+enum NameEntryKind
+{
+    NAME_ENTRY_HORSE = 0,
+    NAME_ENTRY_COW = 1,
+    NAME_ENTRY_SHEEP = 2,
+    NAME_ENTRY_CHICKEN = 3,
+    NAME_ENTRY_CHILD = 4,
+    NAME_ENTRY_SPOUSE_NICKNAME = 5,
+};
+
+/* The original games have exactly one horse-name target, one child-name
+ * target, and one custom spouse-nickname target. All four vanilla script sets
+ * select slot zero for those three modes. This symbol describes that proven
+ * vanilla singleton slot; it does not claim that native code validates or
+ * rejects nonzero injected values.
+ *
+ * 原版游戏的马名、孩子名及自定义配偶昵称都各自只有一个目标，四套原版脚本在
+ * 这三种模式下均选择槽 0。该符号只描述已证实的原版单目标槽，不表示原生代码会
+ * 校验或拒绝人为注入的非零值。 */
+enum SingletonNameEntrySlot
+{
+    NAME_ENTRY_SINGLETON_SLOT = 0,
+};
+
+/* Dialogue portrait IDs are ordered identically by physical portrait slot in
+ * all four targets. Each ROM's portrait table independently declares 0xB8
+ * entries; its program references resolve to A4NJ:0x2B3AE0,
+ * A4NE:0x52D984, BFGE:0x4C4A44, and BFGJ:0x4C64B4. Character ownership is
+ * confirmed primarily from SetTalkNameplateCharacter / SetTalkPortrait call-site
+ * pairs and the corresponding family source tables. Decoded portrait images are
+ * only supporting clues because the current extraction path is known to produce
+ * incorrect output for some entries; they are never accepted as independent
+ * proof. Expression and costume suffixes are retained only where script context
+ * or another independent mapping supports the visual interpretation. The
+ * Lou/Ruby character occupies slots
+ * 94-97 and Van occupies
+ * 141-144 in all four targets. The four GBA ROMs spell this same character's
+ * name differently by language/release. Both Japanese GBA ROMs use the actual
+ * Japanese spelling `ルウ`. FoMT-US uses `Lou` consistently in its character
+ * name table and dialogue (including "My name's Lou."), while MFoMT-US uses
+ * `Ruby` consistently (including "The name's Ruby."). The numeric character ID
+ * remains 34 and the portrait range remains 94-97 in both games, so these are
+ * two English localizations of one character, not two indexed characters.
+ *
+ * In North American release order, FoMT-US was the character's first English
+ * localization and used `Lou`. AWL-US subsequently changed the English name to
+ * `Ruby`; MFoMT-US, Another Wonderful Life, A Wonderful Life Special Edition,
+ * Harvest Moon DS, and Harvest Moon DS Cute then followed that `Ruby` naming.
+ * The DS games apply it to their later-era counterpart/descendant. Thus the old
+ * English localization sequence is: first `Lou` in FoMT-US, then `Ruby` from
+ * AWL-US onward through MFoMT and the DS-era works.
+ *
+ * The official English Story of Seasons remakes of Friends of Mineral Town
+ * (2020) and A Wonderful Life (2023) both return to and standardize `Lou`.
+ * XSEED's localization blog
+ * documents that the remake staff deliberately reconsidered legacy character
+ * names; the modern choice must therefore not be described as simply forgetting
+ * `Ruby`. `Lou` is an attested English localization name, not a spelling inferred
+ * here from `ルウ`. Mary-C deliberately uses the neutral combined symbol
+ * `LOU_OR_RUBY` so generated source preserves both attested English names without
+ * declaring either localization universally canonical.
+ * Sources checked 2026-09-02:
+ * https://www.gamingalexandria.com/gc/Harvest%20Moon%20A%20Wonderful%20Life/Harvest%20Moon%20A%20Wonderful%20Life%20-%20Clearscan.pdf
+ * https://www.storyofseasons.com/fomt/welcometotown/Lou.php
+ * https://www.storyofseasons.com/awl/townsfolk/
+ * https://www.xseedgames.com/2023/05/04/story-of-seasons-a-wonderful-life-localization-blog-1/
+ * https://fogu.com/hm6/chan7/vanabuse.php
+ *
+ * 四个目标版本的对话头像 ID 均按相同的物理头像槽顺序排列，各 ROM 的立绘表
+ * 均独立声明 0xB8 项；程序引用解析到 A4NJ:0x2B3AE0、A4NE:0x52D984、
+ * BFGE:0x4C4A44、BFGJ:0x4C64B4。人物归属由 SetTalkNameplateCharacter/SetTalkPortrait
+ * 调用配对及相应版本族源码表作为主要依据。当前图片提取流程已知会对部分项目
+ * 产生错误输出，因此解包立绘只能作为辅助线索，绝不能独立证明编号语义。表情
+ * 与服装后缀仅在脚本上下文或另一份独立映射能够支持视觉解释时保留。四版本的
+ * 94-97 槽均属于 Lou／Ruby，
+ * 141-144 槽均属于 Van。两个日版 GBA ROM 的实际日文名均为 `ルウ`。FoMT-US 的
+ * 人物姓名表和对话始终使用 `Lou`（包括 “My name's Lou.”），MFoMT-US 的姓名表
+ * 和对话则始终使用 `Ruby`（包括 “The name's Ruby.”）。两版人物数字 ID 都是 34，
+ * 头像范围也都是 94-97，因此这是同一人物的两套英文本地化，不是两个索引人物。
+ *
+ * 按北美发售顺序，FoMT-US 是该人物第一次进入英文本地化，最初采用 `Lou`。
+ * 随后的 AWL-US 将英文名改为 `Ruby`；MFoMT-US、《Another Wonderful Life》、
+ * 《A Wonderful Life Special Edition》《Harvest Moon DS》和《Harvest Moon
+ * DS Cute》又继续沿用 `Ruby`。DS 两作是在其后世对应人物／后代上使用该名。
+ * 因此旧英文版的沿革是：FoMT-US 首次采用 `Lou`，从 AWL-US 开始改用 `Ruby`，
+ * 女孩版及 DS 时代作品继续沿用 `Ruby`。
+ *
+ * 官方英文《Story of Seasons: Friends of Mineral Town》（2020）与《Story of
+ * Seasons: A Wonderful Life》（2023）两部重制版均重新采用并统一为 `Lou`。
+ * XSEED 的本地化
+ * 文章说明团队会有意识地重新讨论旧人物名，故不能把现代选择简单描述成“忘记了
+ * Ruby”。`Lou` 是游戏实际采用过的英文名，并非本项目从 `ルウ` 自行音译。Mary-C
+ * 特意采用中立组合符号 `LOU_OR_RUBY`，同时保留两套已有英文名，不宣布其中任一套
+ * 在所有历史版本中绝对规范。来源链接见上。 */
+enum TalkPortraitId
+{
+    TALK_PORTRAIT_RICK_NORMAL = 0,
+    TALK_PORTRAIT_RICK_HAPPY = 1,
+    TALK_PORTRAIT_RICK_ANGRY = 2,
+    TALK_PORTRAIT_RICK_AFRAID = 3,
+    TALK_PORTRAIT_RICK_SURPRISED = 4,
+    TALK_PORTRAIT_RICK_BLUSHING = 5,
+    TALK_PORTRAIT_RICK_WEDDING = 6,
+
+    TALK_PORTRAIT_POPURI_NORMAL = 7,
+    TALK_PORTRAIT_POPURI_HAPPY = 8,
+    TALK_PORTRAIT_POPURI_ANGRY = 9,
+    TALK_PORTRAIT_POPURI_AFRAID = 10,
+    TALK_PORTRAIT_POPURI_SURPRISED = 11,
+    TALK_PORTRAIT_POPURI_BLUSHING = 12,
+    TALK_PORTRAIT_POPURI_WEDDING = 13,
+
+    TALK_PORTRAIT_LILLIA_NORMAL = 14,
+    TALK_PORTRAIT_LILLIA_HAPPY = 15,
+    TALK_PORTRAIT_LILLIA_ANGRY = 16,
+    TALK_PORTRAIT_LILLIA_AFRAID = 17,
+
+    TALK_PORTRAIT_BABY_NORMAL = 18,
+    TALK_PORTRAIT_BABY_HAPPY = 19,
+    TALK_PORTRAIT_BABY_ANGRY = 20,
+    TALK_PORTRAIT_BABY_CRYING = 21,
+    TALK_PORTRAIT_BABY_INDIGNATED = 22,
+
+    TALK_PORTRAIT_CLIFF_NORMAL = 23,
+    TALK_PORTRAIT_CLIFF_HAPPY = 24,
+    TALK_PORTRAIT_CLIFF_ANGRY = 25,
+    TALK_PORTRAIT_CLIFF_AFRAID = 26,
+    TALK_PORTRAIT_CLIFF_SURPRISED = 27,
+    TALK_PORTRAIT_CLIFF_BLUSHING = 28,
+    TALK_PORTRAIT_CLIFF_WEDDING = 29,
+    TALK_PORTRAIT_CLIFF_COLLAPSED = 30,
+
+    TALK_PORTRAIT_ZACK_NORMAL = 31,
+    TALK_PORTRAIT_ZACK_HAPPY = 32,
+    TALK_PORTRAIT_ZACK_ANGRY = 33,
+    TALK_PORTRAIT_ZACK_AFRAID = 34,
+
+    TALK_PORTRAIT_DOCTOR_NORMAL = 35,
+    TALK_PORTRAIT_DOCTOR_HAPPY = 36,
+    TALK_PORTRAIT_DOCTOR_ANGRY = 37,
+    TALK_PORTRAIT_DOCTOR_AFRAID = 38,
+    TALK_PORTRAIT_DOCTOR_SURPRISED = 39,
+    TALK_PORTRAIT_DOCTOR_BLUSHING = 40,
+    TALK_PORTRAIT_DOCTOR_WEDDING = 41,
+
+    TALK_PORTRAIT_STAID_NORMAL = 42,
+    TALK_PORTRAIT_STAID_SCARED = 43,
+
+    TALK_PORTRAIT_NAPPY_NORMAL = 44,
+    TALK_PORTRAIT_NAPPY_SCARED = 45,
+
+    TALK_PORTRAIT_BOLD_NORMAL = 46,
+    TALK_PORTRAIT_BOLD_SCARED = 47,
+
+    TALK_PORTRAIT_CHEF_NORMAL = 48,
+    TALK_PORTRAIT_CHEF_SCARED = 49,
+
+    TALK_PORTRAIT_AQUA_NORMAL = 50,
+    TALK_PORTRAIT_AQUA_SCARED = 51,
+
+    TALK_PORTRAIT_HOGGY_NORMAL = 52,
+    TALK_PORTRAIT_HOGGY_SCARED = 53,
+
+    TALK_PORTRAIT_TIMID_NORMAL = 54,
+    TALK_PORTRAIT_TIMID_SCARED = 55,
+
+    TALK_PORTRAIT_HARVEST_GODDESS_NORMAL = 56,
+    TALK_PORTRAIT_HARVEST_GODDESS_HAPPY = 57,
+    TALK_PORTRAIT_HARVEST_GODDESS_ANGRY = 58,
+
+    TALK_PORTRAIT_GOURMET_NORMAL = 59,
+    TALK_PORTRAIT_GOURMET_HAPPY = 60,
+    TALK_PORTRAIT_GOURMET_ANGRY = 61,
+    TALK_PORTRAIT_GOURMET_AFRAID = 62,
+
+    TALK_PORTRAIT_ELLEN_NORMAL = 63,
+    TALK_PORTRAIT_ELLEN_HAPPY = 64,
+    TALK_PORTRAIT_ELLEN_ANGRY = 65,
+    TALK_PORTRAIT_ELLEN_AFRAID = 66,
+
+    TALK_PORTRAIT_JEFF_NORMAL = 67,
+    TALK_PORTRAIT_JEFF_HAPPY = 68,
+    TALK_PORTRAIT_JEFF_ANGRY = 69,
+    TALK_PORTRAIT_JEFF_AFRAID = 70,
+    TALK_PORTRAIT_JEFF_HURT = 71,
+
+    TALK_PORTRAIT_KAREN_NORMAL = 72,
+    TALK_PORTRAIT_KAREN_HAPPY = 73,
+    TALK_PORTRAIT_KAREN_ANGRY = 74,
+    TALK_PORTRAIT_KAREN_AFRAID = 75,
+    TALK_PORTRAIT_KAREN_SURPRISED = 76,
+    TALK_PORTRAIT_KAREN_BLUSHING = 77,
+    TALK_PORTRAIT_KAREN_WEDDING = 78,
+
+    TALK_PORTRAIT_SASHA_NORMAL = 79,
+    TALK_PORTRAIT_SASHA_HAPPY = 80,
+    TALK_PORTRAIT_SASHA_ANGRY = 81,
+    TALK_PORTRAIT_SASHA_AFRAID = 82,
+
+    TALK_PORTRAIT_DOUG_NORMAL = 83,
+    TALK_PORTRAIT_DOUG_HAPPY = 84,
+    TALK_PORTRAIT_DOUG_ANGRY = 85,
+    TALK_PORTRAIT_DOUG_AFRAID = 86,
+
+    TALK_PORTRAIT_ANN_NORMAL = 87,
+    TALK_PORTRAIT_ANN_HAPPY = 88,
+    TALK_PORTRAIT_ANN_ANGRY = 89,
+    TALK_PORTRAIT_ANN_AFRAID = 90,
+    TALK_PORTRAIT_ANN_SURPRISED = 91,
+    TALK_PORTRAIT_ANN_BLUSHING = 92,
+    TALK_PORTRAIT_ANN_WEDDING = 93,
+
+    TALK_PORTRAIT_LOU_OR_RUBY_NORMAL = 94,
+    TALK_PORTRAIT_LOU_OR_RUBY_HAPPY = 95,
+    TALK_PORTRAIT_LOU_OR_RUBY_ANGRY = 96,
+    TALK_PORTRAIT_LOU_OR_RUBY_AFRAID = 97,
+
+    TALK_PORTRAIT_KAPPA_NORMAL = 98,
+
+    TALK_PORTRAIT_BASIL_NORMAL = 99,
+    TALK_PORTRAIT_BASIL_HAPPY = 100,
+    TALK_PORTRAIT_BASIL_ANGRY = 101,
+    TALK_PORTRAIT_BASIL_AFRAID = 102,
+
+    TALK_PORTRAIT_MARY_NORMAL = 103,
+    TALK_PORTRAIT_MARY_HAPPY = 104,
+    TALK_PORTRAIT_MARY_ANGRY = 105,
+    TALK_PORTRAIT_MARY_AFRAID = 106,
+    TALK_PORTRAIT_MARY_SURPRISED = 107,
+    TALK_PORTRAIT_MARY_BLUSHING = 108,
+    TALK_PORTRAIT_MARY_WEDDING = 109,
+
+    TALK_PORTRAIT_ANNA_NORMAL = 110,
+    TALK_PORTRAIT_ANNA_HAPPY = 111,
+    TALK_PORTRAIT_ANNA_ANGRY = 112,
+    TALK_PORTRAIT_ANNA_AFRAID = 113,
+
+    TALK_PORTRAIT_WON_NORMAL = 114,
+    TALK_PORTRAIT_WON_HAPPY = 115,
+    TALK_PORTRAIT_WON_ANGRY = 116,
+
+    TALK_PORTRAIT_THOMAS_NORMAL = 117,
+    TALK_PORTRAIT_THOMAS_HAPPY = 118,
+    TALK_PORTRAIT_THOMAS_ANGRY = 119,
+    TALK_PORTRAIT_THOMAS_AFRAID = 120,
+
+    TALK_PORTRAIT_ELLI_NORMAL = 121,
+    TALK_PORTRAIT_ELLI_HAPPY = 122,
+    TALK_PORTRAIT_ELLI_ANGRY = 123,
+    TALK_PORTRAIT_ELLI_AFRAID = 124,
+    TALK_PORTRAIT_ELLI_SURPRISED = 125,
+    TALK_PORTRAIT_ELLI_BLUSHING = 126,
+    TALK_PORTRAIT_ELLI_WEDDING = 127,
+
+    TALK_PORTRAIT_STU_NORMAL = 128,
+    TALK_PORTRAIT_STU_HAPPY = 129,
+    TALK_PORTRAIT_STU_ANGRY = 130,
+    TALK_PORTRAIT_STU_AFRAID = 131,
+    TALK_PORTRAIT_STU_CRYING = 132,
+
+    TALK_PORTRAIT_DUKE_NORMAL = 133,
+    TALK_PORTRAIT_DUKE_HAPPY = 134,
+    TALK_PORTRAIT_DUKE_ANGRY = 135,
+    TALK_PORTRAIT_DUKE_AFRAID = 136,
+
+    TALK_PORTRAIT_MANNA_NORMAL = 137,
+    TALK_PORTRAIT_MANNA_HAPPY = 138,
+    TALK_PORTRAIT_MANNA_ANGRY = 139,
+    TALK_PORTRAIT_MANNA_AFRAID = 140,
+
+    TALK_PORTRAIT_VAN_NORMAL = 141,
+    TALK_PORTRAIT_VAN_HAPPY = 142,
+    TALK_PORTRAIT_VAN_ANGRY = 143,
+    TALK_PORTRAIT_VAN_AFRAID = 144,
+
+    TALK_PORTRAIT_HARRIS_NORMAL = 145,
+    TALK_PORTRAIT_HARRIS_HAPPY = 146,
+    TALK_PORTRAIT_HARRIS_ANGRY = 147,
+    TALK_PORTRAIT_HARRIS_AFRAID = 148,
+
+    TALK_PORTRAIT_CARTER_NORMAL = 149,
+    TALK_PORTRAIT_CARTER_HAPPY = 150,
+    TALK_PORTRAIT_CARTER_ANGRY = 151,
+    TALK_PORTRAIT_CARTER_AFRAID = 152,
+
+    TALK_PORTRAIT_KAI_NORMAL = 153,
+    TALK_PORTRAIT_KAI_HAPPY = 154,
+    TALK_PORTRAIT_KAI_ANGRY = 155,
+    TALK_PORTRAIT_KAI_AFRAID = 156,
+    TALK_PORTRAIT_KAI_SURPRISED = 157,
+    TALK_PORTRAIT_KAI_BLUSHING = 158,
+    TALK_PORTRAIT_KAI_WEDDING = 159,
+
+    TALK_PORTRAIT_GRAY_NORMAL = 160,
+    TALK_PORTRAIT_GRAY_HAPPY = 161,
+    TALK_PORTRAIT_GRAY_ANGRY = 162,
+    TALK_PORTRAIT_GRAY_AFRAID = 163,
+    TALK_PORTRAIT_GRAY_SURPRISED = 164,
+    TALK_PORTRAIT_GRAY_SHY = 165,
+    TALK_PORTRAIT_GRAY_BLUSHING = 166,
+    TALK_PORTRAIT_GRAY_WEDDING = 167,
+
+    TALK_PORTRAIT_SAIBARA_NORMAL = 168,
+    TALK_PORTRAIT_SAIBARA_HAPPY = 169,
+    TALK_PORTRAIT_SAIBARA_ANGRY = 170,
+    TALK_PORTRAIT_SAIBARA_AFRAID = 171,
+
+    TALK_PORTRAIT_GOTZ_NORMAL = 172,
+    TALK_PORTRAIT_GOTZ_HAPPY = 173,
+    TALK_PORTRAIT_GOTZ_ANGRY = 174,
+    TALK_PORTRAIT_GOTZ_AFRAID = 175,
+
+    TALK_PORTRAIT_MAY_NORMAL = 176,
+    TALK_PORTRAIT_MAY_HAPPY = 177,
+    TALK_PORTRAIT_MAY_ANGRY = 178,
+    TALK_PORTRAIT_MAY_AFRAID = 179,
+
+    TALK_PORTRAIT_BARLEY_NORMAL = 180,
+    TALK_PORTRAIT_BARLEY_HAPPY = 181,
+    TALK_PORTRAIT_BARLEY_ANGRY = 182,
+    TALK_PORTRAIT_BARLEY_AFRAID = 183,
+};
+
+/* Complete shipping-product ID table. This domain is distinct from
+ * ItemFoodId and ItemArticleId: it indexes the ShippingBin statistics array.
+ * FoMT data/item/product.def defines 103 contiguous entries, and all four ROM
+ * handlers index matching 0x00-0x66 arrays directly. The complete packed
+ * product records were checked at ROM
+ * offsets FoMT-US 0x0F0348, FoMT-JP 0x0EFBAC, MFoMT-US 0x0F8B40, and
+ * MFoMT-JP 0x0F8B1C. Every type/item pair agrees; FoMT-JP only changes the
+ * prices of product slots 0x3D and 0x3F. Symbols therefore follow the physical
+ * product semantics independently verified from each ROM rather than relying
+ * on labels from an unverified external source tree.
+ *
+ * 完整的出货产品 ID 表。该编号域不同于 ItemFoodId 和 ItemArticleId，它直接
+ * 索引 ShippingBin 的统计数组。FoMT 的 data/item/product.def 定义了 103 个
+ * 连续项目；四个 ROM 的处理函数也直接索引相应的 0x00-0x66 数组。完整压缩
+ * 产品记录已在 FoMT-US 0x0F0348、FoMT-JP
+ * 0x0EFBAC、MFoMT-US 0x0F8B40、MFoMT-JP 0x0F8B1C 处逐项核对；所有类型/物品
+ * 配对一致，只有 FoMT-JP 调整了产品槽 0x3D 与 0x3F 的价格。因此符号以四个 ROM
+ * 分别验证的物理产品语义为准，不依赖尚未确认身份的外部源码树标签。 */
+enum ProductId
+{
+    PRODUCT_TURNIP = 0x00,
+    PRODUCT_POTATO = 0x01,
+    PRODUCT_CUCUMBER = 0x02,
+    PRODUCT_CABBAGE = 0x03,
+    PRODUCT_STRAWBERRY = 0x04,
+    PRODUCT_TOMATO = 0x05,
+    PRODUCT_CORN = 0x06,
+    PRODUCT_ONION = 0x07,
+    PRODUCT_PINEAPPLE = 0x08,
+    PRODUCT_PUMPKIN = 0x09,
+    PRODUCT_EGGPLANT = 0x0A,
+    PRODUCT_CARROT = 0x0B,
+    PRODUCT_SWEET_POTATO = 0x0C,
+    PRODUCT_GREEN_PEPPER = 0x0D,
+    PRODUCT_SPINACH = 0x0E,
+    PRODUCT_REGULAR_QUALITY_EGG = 0x0F,
+    PRODUCT_GOOD_QUALITY_EGG = 0x10,
+    PRODUCT_HIGH_QUALITY_EGG = 0x11,
+    PRODUCT_GOLDEN_EGG = 0x12,
+    PRODUCT_P_EGG = 0x13,
+    PRODUCT_X_EGG = 0x14,
+    PRODUCT_SPA_BOILED_EGG = 0x15,
+    PRODUCT_MAYONNAISE_S = 0x16,
+    PRODUCT_MAYONNAISE_M = 0x17,
+    PRODUCT_MAYONNAISE_L = 0x18,
+    PRODUCT_MAYONNAISE_G = 0x19,
+    PRODUCT_MAYONNAISE_P = 0x1A,
+    PRODUCT_MAYONNAISE_X = 0x1B,
+    PRODUCT_MILK_S = 0x1C,
+    PRODUCT_MILK_M = 0x1D,
+    PRODUCT_MILK_L = 0x1E,
+    PRODUCT_MILK_G = 0x1F,
+    PRODUCT_MILK_P = 0x20,
+    PRODUCT_MILK_X = 0x21,
+    PRODUCT_CHEESE_S = 0x22,
+    PRODUCT_CHEESE_M = 0x23,
+    PRODUCT_CHEESE_L = 0x24,
+    PRODUCT_CHEESE_G = 0x25,
+    PRODUCT_CHEESE_P = 0x26,
+    PRODUCT_CHEESE_X = 0x27,
+    PRODUCT_APPLE = 0x28,
+    PRODUCT_SUGDW_APPLE = 0x29,
+    PRODUCT_HMSGB_APPLE = 0x2A,
+    PRODUCT_AEPFE_APPLE = 0x2B,
+    PRODUCT_HONEY = 0x2C,
+    PRODUCT_BAMBOO_SHOOT = 0x2D,
+    PRODUCT_WILD_GRAPES = 0x2E,
+    PRODUCT_MUSHROOM = 0x2F,
+    PRODUCT_POISONOUS_MUSHROOM = 0x30,
+    PRODUCT_TRUFFLE = 0x31,
+    PRODUCT_BLUE_GRASS = 0x32,
+    PRODUCT_GREEN_GRASS = 0x33,
+    PRODUCT_RED_GRASS = 0x34,
+    PRODUCT_YELLOW_GRASS = 0x35,
+    PRODUCT_ORANGE_GRASS = 0x36,
+    PRODUCT_PURPLE_GRASS = 0x37,
+    PRODUCT_INDIGO_GRASS = 0x38,
+    PRODUCT_BLACK_GRASS = 0x39,
+    PRODUCT_WHITE_GRASS = 0x3A,
+    PRODUCT_CHOCOLATE = 0x3B,
+    PRODUCT_RELAX_TEA_LEAVES = 0x3C,
+    PRODUCT_SMALL_FISH = 0x3D,
+    PRODUCT_MEDIUM_FISH = 0x3E,
+    PRODUCT_LARGE_FISH = 0x3F,
+    PRODUCT_PIRATE_TREASURE = 0x40,
+    PRODUCT_FOSSIL_OF_FISH = 0x41,
+    PRODUCT_RED_MAGIC_GRASS = 0x42,
+    PRODUCT_WOOL_S = 0x43,
+    PRODUCT_WOOL_M = 0x44,
+    PRODUCT_WOOL_L = 0x45,
+    PRODUCT_WOOL_G = 0x46,
+    PRODUCT_WOOL_P = 0x47,
+    PRODUCT_WOOL_X = 0x48,
+    PRODUCT_YARN_S = 0x49,
+    PRODUCT_YARN_M = 0x4A,
+    PRODUCT_YARN_L = 0x4B,
+    PRODUCT_YARN_G = 0x4C,
+    PRODUCT_YARN_P = 0x4D,
+    PRODUCT_YARN_X = 0x4E,
+    PRODUCT_BRACELET = 0x4F,
+    PRODUCT_NECKLACE = 0x50,
+    PRODUCT_EARRINGS = 0x51,
+    PRODUCT_BROOCH = 0x52,
+    PRODUCT_JUNK_ORE = 0x53,
+    PRODUCT_COPPER = 0x54,
+    PRODUCT_SILVER = 0x55,
+    PRODUCT_GOLD = 0x56,
+    PRODUCT_MYSTRILE = 0x57,
+    PRODUCT_ORICHALC = 0x58,
+    PRODUCT_ADAMANTITE = 0x59,
+    PRODUCT_MYTHIC_STONE = 0x5A,
+    PRODUCT_PINK_DIAMOND = 0x5B,
+    PRODUCT_ALEXANDRITE = 0x5C,
+    PRODUCT_MOON_STONE = 0x5D,
+    PRODUCT_SAND_ROSE = 0x5E,
+    PRODUCT_DIAMOND = 0x5F,
+    PRODUCT_EMERALD = 0x60,
+    PRODUCT_RUBY = 0x61,
+    PRODUCT_TOPAZ = 0x62,
+    PRODUCT_PERIDOT = 0x63,
+    PRODUCT_FLUORITE = 0x64,
+    PRODUCT_AGATE = 0x65,
+    PRODUCT_AMETHYST = 0x66,
+    PRODUCT_NONE = 0x67,
+};
+
+/* Number of physical product records, excluding the sentinel. 不含哨兵的产品记录数。 */
+enum ProductCount
+{
+    NUM_PRODUCTS = 0x67,
+};
+
+/* Reference-page IDs from all four physical page tables. Ghidra confirms that
+ * ShowReferencePage indexes the top-level pointer table directly. Entries
+ * 0-76 have the same order in every target. The later mail/notice region is
+ * selected by protagonist version: FoMT has 137 total entries, MFoMT has 190,
+ * and each family's US/JP tables preserve the same semantic order. The
+ * character profiles at 18-54 describe the linked Forget-Me-Not Valley cast,
+ * not Mineral Town's ordinary talk-character ID table.
+ *
+ * 四张物理页面表的资料页 ID。Ghidra 已确认 ShowReferencePage 直接索引顶层
+ * 指针表；0-76 在所有目标中同序。后续邮件／通知区按男女版选择：FoMT 共 137
+ * 项，MFoMT 共 190 项；同一游戏族的 US/JP 保持相同语义顺序。18-54 是联动用
+ * 遗忘谷人物资料，并非矿石镇普通对话人物 ID 表。 */
+enum ReferencePageId
+{
+    REFERENCE_PAGE_HARVEST_SPRITE_MINIGAMES = 0,
+    REFERENCE_PAGE_FESTIVAL_MINIGAMES = 1,
+    REFERENCE_PAGE_CONTROLS = 2,
+    REFERENCE_PAGE_TELEVISION_CONTROLS = 3,
+    REFERENCE_PAGE_MESSAGE_WINDOW_CONTROLS = 4,
+    REFERENCE_PAGE_DIARY_CONTROLS = 5,
+    REFERENCE_PAGE_TOWN_MAP_CONTROLS = 6,
+    REFERENCE_PAGE_FARM_MAP_CONTROLS = 7,
+    REFERENCE_PAGE_TOOL_AND_ITEM_CONTROLS = 8,
+    REFERENCE_PAGE_RAISING_CROPS = 9,
+    REFERENCE_PAGE_SEASONAL_CROPS = 10,
+    REFERENCE_PAGE_MINES = 11,
+    REFERENCE_PAGE_COOKING = 12,
+    REFERENCE_PAGE_STAMINA_AND_FATIGUE = 13,
+    REFERENCE_PAGE_SHIPPING_PRICES = 14,
+    REFERENCE_PAGE_USING_TOOLS = 15,
+    REFERENCE_PAGE_FISHING = 16,
+    REFERENCE_PAGE_CARING_FOR_ANIMALS = 17,
+    REFERENCE_PAGE_AWL_TAKAKURA = 18,
+    REFERENCE_PAGE_AWL_ROMANA = 19,
+    REFERENCE_PAGE_AWL_LUMINA = 20,
+    REFERENCE_PAGE_AWL_SEBASTIAN = 21,
+    REFERENCE_PAGE_AWL_WALLY = 22,
+    REFERENCE_PAGE_AWL_CHRIS = 23,
+    REFERENCE_PAGE_AWL_HUGH = 24,
+    REFERENCE_PAGE_AWL_GRANT = 25,
+    REFERENCE_PAGE_AWL_SAMANTHA = 26,
+    REFERENCE_PAGE_AWL_KATE = 27,
+    REFERENCE_PAGE_AWL_GALEN = 28,
+    REFERENCE_PAGE_AWL_NINA = 29,
+    REFERENCE_PAGE_AWL_DARYL = 30,
+    REFERENCE_PAGE_AWL_GUSTAFA = 31,
+    REFERENCE_PAGE_AWL_CODY = 32,
+    REFERENCE_PAGE_AWL_KASSEY = 33,
+    REFERENCE_PAGE_AWL_PATRICK = 34,
+    REFERENCE_PAGE_AWL_MURREY = 35,
+    REFERENCE_PAGE_AWL_TIM = 36,
+    REFERENCE_PAGE_AWL_LOU_OR_RUBY = 37,
+    REFERENCE_PAGE_AWL_NAMI = 38,
+    REFERENCE_PAGE_AWL_ROCK = 39,
+    REFERENCE_PAGE_AWL_GRIFFIN = 40,
+    REFERENCE_PAGE_AWL_MUFFY = 41,
+    REFERENCE_PAGE_AWL_CARTER = 42,
+    REFERENCE_PAGE_AWL_FLORA = 43,
+    REFERENCE_PAGE_AWL_VESTA = 44,
+    REFERENCE_PAGE_AWL_MARLIN = 45,
+    REFERENCE_PAGE_AWL_CELIA = 46,
+    REFERENCE_PAGE_AWL_HARDY = 47,
+    REFERENCE_PAGE_AWL_VAN = 48,
+    REFERENCE_PAGE_AWL_MOOKY = 49,
+    REFERENCE_PAGE_AWL_CHILD = 50,
+    REFERENCE_PAGE_AWL_NAK = 51,
+    REFERENCE_PAGE_AWL_NIC = 52,
+    REFERENCE_PAGE_AWL_FLAK = 53,
+    REFERENCE_PAGE_AWL_PLAYER = 54,
+    REFERENCE_PAGE_COOKBOOK_1 = 55,
+    REFERENCE_PAGE_COOKBOOK_2 = 56,
+    REFERENCE_PAGE_COOKBOOK_3 = 57,
+    REFERENCE_PAGE_COOKBOOK_4 = 58,
+    REFERENCE_PAGE_ACQUIRING_A_KITCHEN = 59,
+    REFERENCE_PAGE_HARVEST_SPRITE_HELP = 60,
+    REFERENCE_PAGE_PHONE_SAIBARA_BLACKSMITH = 61,
+    REFERENCE_PAGE_PHONE_SUPERMARKET = 62,
+    REFERENCE_PAGE_PHONE_WOODCUTTER_HOUSE = 63,
+    REFERENCE_PAGE_PHONE_MINERAL_TOWN_CLINIC = 64,
+    REFERENCE_PAGE_PHONE_AJA_WINERY = 65,
+    REFERENCE_PAGE_PHONE_DOUGS_INN = 66,
+    REFERENCE_PAGE_PHONE_KAIS_SEASIDE_LODGE = 67,
+    REFERENCE_PAGE_PHONE_POULTRY_FARM = 68,
+    REFERENCE_PAGE_PHONE_YODEL_FARM = 69,
+    REFERENCE_PAGE_PHONE_WONS_SHOP = 70,
+    REFERENCE_PAGE_PHONE_VANS_SHOP = 71,
+    REFERENCE_PAGE_RECORD_PLAYER = 72,
+    REFERENCE_PAGE_BATH = 73,
+    REFERENCE_PAGE_VASE = 74,
+    REFERENCE_PAGE_REFRIGERATOR = 75,
+    REFERENCE_PAGE_SHELF = 76,
+    REFERENCE_PAGE_NEW_YEAR_CLIFF_AT_WINERY = 77,
+    REFERENCE_PAGE_NEW_YEAR_CLIFF_AT_INN = 78,
+    REFERENCE_PAGE_NEW_YEAR_CLIFF_AND_ANN = 79,
+    REFERENCE_PAGE_NEW_YEAR_DOCTOR_WITH_ELLI = 80,
+    REFERENCE_PAGE_NEW_YEAR_DOCTOR_AND_ELLI = 81,
+    REFERENCE_PAGE_NEW_YEAR_MINERAL_CLINIC = 82,
+    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_FAMILY = 83,
+    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI = 84,
+    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_TO_POPURI = 85,
+    REFERENCE_PAGE_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN = 86,
+    REFERENCE_PAGE_NEW_YEAR_GRAY_FORMAL = 87,
+    REFERENCE_PAGE_NEW_YEAR_GRAY_FRIENDLY = 88,
+    REFERENCE_PAGE_NEW_YEAR_KAI = 89,
+    REFERENCE_PAGE_NEW_YEAR_KAI_AND_POPURI = 90,
+    REFERENCE_PAGE_NEW_YEAR_JEFF = 91,
+    REFERENCE_PAGE_NEW_YEAR_SAIBARA = 92,
+    REFERENCE_PAGE_NEW_YEAR_DOUG_INN = 93,
+    REFERENCE_PAGE_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER = 94,
+    REFERENCE_PAGE_NEW_YEAR_CARTER = 95,
+    REFERENCE_PAGE_NEW_YEAR_BASIL_AND_ANNA = 96,
+    REFERENCE_PAGE_NEW_YEAR_MAY_AND_BARLEY = 97,
+    REFERENCE_PAGE_NEW_YEAR_THOMAS_AND_HARRIS_FARM = 98,
+    REFERENCE_PAGE_NEW_YEAR_THOMAS_AND_HARRIS_TOWN = 99,
+    REFERENCE_PAGE_NEW_YEAR_MANNA_AND_DUKE = 100,
+    REFERENCE_PAGE_NEW_YEAR_ELLEN = 101,
+    REFERENCE_PAGE_NEW_YEAR_HARVEST_SPRITES = 102,
+    REFERENCE_PAGE_NEW_YEAR_POPURI = 103,
+    REFERENCE_PAGE_NEW_YEAR_ANN = 104,
+    REFERENCE_PAGE_NEW_YEAR_KAREN = 105,
+    REFERENCE_PAGE_NEW_YEAR_ELLI = 106,
+    REFERENCE_PAGE_NEW_YEAR_MARY = 107,
+    REFERENCE_PAGE_DOUGS_INN_EARLY_CLOSING_NOTICE = 108,
+    REFERENCE_PAGE_BIRTHDAY_POPURI = 109,
+    REFERENCE_PAGE_BIRTHDAY_ANN = 110,
+    REFERENCE_PAGE_BIRTHDAY_KAREN = 111,
+    REFERENCE_PAGE_BIRTHDAY_ELLI = 112,
+    REFERENCE_PAGE_BIRTHDAY_MARY = 113,
+    REFERENCE_PAGE_BIRTHDAY_KAI = 114,
+    REFERENCE_PAGE_BIRTHDAY_CLIFF = 115,
+    REFERENCE_PAGE_BIRTHDAY_DOCTOR = 116,
+    REFERENCE_PAGE_CHILD_BIRTH_KAI_AND_POPURI = 117,
+    REFERENCE_PAGE_CHILD_BIRTH_CLIFF_AND_ANN = 118,
+    REFERENCE_PAGE_CHILD_BIRTH_RICK_AND_KAREN = 119,
+    REFERENCE_PAGE_CHILD_BIRTH_DOCTOR_AND_ELLI = 120,
+    REFERENCE_PAGE_CHILD_BIRTH_MARY_AND_GRAY = 121,
+    REFERENCE_PAGE_CHILD_BIRTH_THOMAS_AND_HARRIS = 122,
+    REFERENCE_PAGE_SHOP_NEWS_STRAWBERRY_SEEDS = 123,
+    REFERENCE_PAGE_SHOP_NEWS_PUMPKIN_SEEDS = 124,
+    REFERENCE_PAGE_SHOP_NEWS_SPINACH_SEEDS = 125,
+    REFERENCE_PAGE_SHOP_NEWS_BLUE_FEATHER = 126,
+    REFERENCE_PAGE_SHOP_NEWS_LARGE_RUCKSACK = 127,
+    REFERENCE_PAGE_SHOP_NEWS_BODIGIZER_XL = 128,
+    REFERENCE_PAGE_SHOP_NEWS_TURBOJOLT_XL = 129,
+    REFERENCE_PAGE_SHOP_NEWS_BRUSH = 130,
+    REFERENCE_PAGE_SHOP_NEWS_MILKER = 131,
+    REFERENCE_PAGE_SHOP_NEWS_CLIPPERS = 132,
+    REFERENCE_PAGE_LIBRARY_DAY_OFF_CHANGE = 133,
+    REFERENCE_PAGE_HARVEST_SPRITE_TEA_PARTY_INVITATION = 134,
+    REFERENCE_PAGE_STAFF_CREDITS = 135,
+    REFERENCE_PAGE_USEFUL_CONTROLS = 136,
+};
+
+/* FoMT-US and MFoMT-US display 0x86 and 0x89 with the same official localized
+ * name, "Fried Noodles", and even reuse the same name/description pointers.
+ * The JP tables distinguish 焼きうどん at 0x86 from 焼きそば at 0x89; the
+ * physical recipe identity therefore uses the descriptive English symbol
+ * ITEM_FOOD_FRIED_BUCKWHEAT_NOODLES.
+ *
+ * FoMT-US 与 MFoMT-US 把 0x86、0x89 都显示为官方本地化名称“Fried Noodles”，
+ * 甚至复用同一组名称／说明指针。日版表则明确区分 0x86 的“焼きうどん”和
+ * 0x89 的“焼きそば”，因此物理菜谱身份使用描述性的英文符号
+ * ITEM_FOOD_FRIED_BUCKWHEAT_NOODLES。 */
+
+/*
+ * Ordered IDs used by the supermarket's staple-product quantity purchase
+ * interface. Script calls and product dialogue confirm the same order in
+ * FoMT-US, FoMT-JP, MFoMT-US, and MFoMT-JP.
+ *
+ * 杂货店常备商品数量购买界面使用的有序 ID。四个目标版本的脚本调用及商品
+ * 对话共同确认了相同顺序。
+ */
+enum SupermarketItemId
+{
+    SUPERMARKET_ITEM_RICE_BALL = 0,
+    SUPERMARKET_ITEM_BREAD = 1,
+    SUPERMARKET_ITEM_OIL = 2,
+    SUPERMARKET_ITEM_FLOUR = 3,
+    SUPERMARKET_ITEM_CURRY_POWDER = 4,
+    SUPERMARKET_ITEM_DUMPLING_POWDER = 5,
+    SUPERMARKET_ITEM_CHOCOLATE = 6,
+};
+
+/* MusicPlayer start operations are shared by all four targets. Native
+ * handlers in each ROM dispatch 0 to startSong, 1 to startSongWeak, and 2 to
+ * startOrContinueSong before passing the sequence ID to the m4a player.
+ * WEAK is not a volume setting: for the same sequence pointer it leaves an
+ * active player unchanged, but starts it again when the stop bit is set.
+ * OR_CONTINUE instead resumes the stopped same sequence. Both request a new
+ * start when the sequence pointer differs; START always requests a start.
+ * A start request still passes through m4a's player-ident and conditional
+ * priority checks. START does not mean an unconditional priority override.
+ * However, all five player-table entries in each vanilla ROM initialize the
+ * priority-check enable field to zero, bypassing that priority restriction
+ * by default. The conditional mechanism matters if runtime code enables it.
+ *
+ * 四个目标版本共用 MusicPlayer 启动操作。各 ROM 的原生处理函数均将 0 分派到
+ * startSong、1 分派到 startSongWeak、2 分派到 startOrContinueSong，随后把
+ * 序列 ID 交给 m4a 播放器。
+ * WEAK 不是音量设置：序列指针相同且播放器未停止时保持现状，停止位已置位时
+ * 则重新启动。OR_CONTINUE 对相同且已停止的序列执行继续播放。两者在序列指针
+ * 不同时均请求启动新序列；START 则总是请求启动。
+ * 启动请求仍需通过 m4a 的播放器标识检查和有条件的优先级检查。START 并不
+ * 表示无条件覆盖优先级。不过四个原版 ROM 的五个播放器表项均将优先级检查
+ * 开关初始化为零，默认绕过该优先级限制；运行时代码启用开关时才需考虑它。 */
+enum AudioStartMode
+{
+    AUDIO_START = 0,
+    AUDIO_START_WEAK = 1,
+    AUDIO_START_OR_CONTINUE = 2,
+};
+
+/* Complete physical m4a sequence-ID domain. Each target independently has 211
+ * consecutive SongEnt records: FoMT-US 0x0813ABF0-0x0813B288, FoMT-JP
+ * 0x0813BD34-0x0813C3CC, MFoMT-US 0x08144FF4-0x0814568C, and MFoMT-JP
+ * 0x08146A64-0x081470FC. Every table is followed by a null word, and every
+ * entry's sequence pointer resolves inside its own ROM. Every slot is retained
+ * even when no vanilla event script references it. Proven early BGM, ambience,
+ * record, and minigame sequences use semantic names; all remaining numbered
+ * names are deliberate evidence-neutral placeholders until a sequence's
+ * official English identity is established. A numbered placeholder is not a
+ * claim about whether that slot is music, ambience, or an effect.
+ * RecordPlayer's native 15-entry table maps Album 1 through Album 15 directly
+ * to sequence IDs 18 through 32. The official US item text calls the final
+ * five only Album 11 through Album 15 and marks them unused; it provides no
+ * song titles, so those five constants deliberately retain the album numbers.
+ *
+ * 完整的 m4a 物理序列 ID 域。四个目标各自独立具有 211 条连续 SongEnt：
+ * FoMT-US 为 0x0813ABF0-0x0813B288，FoMT-JP 为
+ * 0x0813BD34-0x0813C3CC，MFoMT-US 为 0x08144FF4-0x0814568C，
+ * MFoMT-JP 为 0x08146A64-0x081470FC。每张表之后都是空字，且每条记录的
+ * 序列指针都落在各自 ROM 内。即使四套原版事件脚本
+ * 从未引用某个槽，也必须保留。已经证实的前段背景音乐、环境声、唱片和小游戏
+ * 序列使用语义名称；其余编号名称是在序列的官方英文身份得到确认前采用的中性
+ * 占位，不表示该槽究竟属于音乐、环境音还是音效。
+ * RecordPlayer 的原生 15 项表将唱片 1 至 15 直接映射到序列 18 至 32。US 官方
+ * 物品文本只把最后五项称为 Album 11 至 Album 15，并标明它们未使用，没有提供
+ * 曲名，因此这五项常量有意保留唱片编号。
+ */
+enum AudioSequenceId
+{
+    AUDIO_UNUSED_SLOT_000 = 0,
+    AUDIO_BGM_SPRING = 1,
+    AUDIO_BGM_SUMMER = 2,
+    AUDIO_BGM_AUTUMN = 3,
+    AUDIO_BGM_WINTER = 4,
+    AUDIO_BGM_SADNESS = 5,
+    AUDIO_BGM_WEDDING = 6,
+    AUDIO_BGM_FESTIVAL = 7,
+    AUDIO_BGM_MUSIC_FESTIVAL = 8,
+    AUDIO_BGM_ANIMAL_FESTIVAL = 9,
+    AUDIO_AMBIENCE_RAIN = 10,
+    AUDIO_AMBIENCE_STORM = 11,
+    AUDIO_AMBIENCE_BEACH = 12,
+    AUDIO_BGM_MINERAL_TOWN = 13,
+    AUDIO_AMBIENCE_NIGHT = 14,
+    AUDIO_BGM_MUSIC_FESTIVAL_PERFORMANCE = 15,
+    AUDIO_BGM_RIVAL_EVENT = 16,
+    AUDIO_BGM_LOVE_EVENT = 17,
+    AUDIO_RECORD_SPRING_SONG = 18,
+    AUDIO_RECORD_TOWN_SPIRIT = 19,
+    AUDIO_RECORD_FLOWER_BUD_FALL = 20,
+    AUDIO_RECORD_64_MEMORIES = 21,
+    AUDIO_RECORD_MARINE_JAZZ = 22,
+    AUDIO_RECORD_BUTTERFLY = 23,
+    AUDIO_RECORD_SUMMER_MEMORIES = 24,
+    AUDIO_RECORD_AUTUMN_JOY = 25,
+    AUDIO_RECORD_QUIET_WINTER = 26,
+    AUDIO_RECORD_GRIFFIN_BLUE = 27,
+    AUDIO_RECORD_ALBUM_11 = 28,
+    AUDIO_RECORD_ALBUM_12 = 29,
+    AUDIO_RECORD_ALBUM_13 = 30,
+    AUDIO_RECORD_ALBUM_14 = 31,
+    AUDIO_RECORD_ALBUM_15 = 32,
+    AUDIO_BGM_FESTIVAL_HORSE_RACE_MINIGAME = 33,
+    AUDIO_BGM_HARVEST_SPRITE_MINIGAME = 34,
+    AUDIO_BGM_TITLE_SCREEN = 35,
+    AUDIO_BGM_CREDITS = 36,
+    AUDIO_BGM_CHILDHOOD = 37,
+    AUDIO_UNUSED_SLOT_038 = 38,
+    AUDIO_UNUSED_SLOT_039 = 39,
+    AUDIO_UNUSED_SLOT_040 = 40,
+    AUDIO_UNUSED_SLOT_041 = 41,
+    AUDIO_UNUSED_SLOT_042 = 42,
+    AUDIO_UNUSED_SLOT_043 = 43,
+    AUDIO_UNUSED_SLOT_044 = 44,
+    AUDIO_UNUSED_SLOT_045 = 45,
+    AUDIO_UNUSED_SLOT_046 = 46,
+    AUDIO_UNUSED_SLOT_047 = 47,
+    AUDIO_UNUSED_SLOT_048 = 48,
+    AUDIO_UNUSED_SLOT_049 = 49,
+    AUDIO_UNUSED_SLOT_050 = 50,
+    AUDIO_UNUSED_SLOT_051 = 51,
+    AUDIO_UNUSED_SLOT_052 = 52,
+    AUDIO_UNUSED_SLOT_053 = 53,
+    AUDIO_UNUSED_SLOT_054 = 54,
+    AUDIO_UNUSED_SLOT_055 = 55,
+    AUDIO_UNUSED_SLOT_056 = 56,
+    AUDIO_UNUSED_SLOT_057 = 57,
+    AUDIO_UNUSED_SLOT_058 = 58,
+    AUDIO_UNUSED_SLOT_059 = 59,
+    AUDIO_UNUSED_SLOT_060 = 60,
+    AUDIO_UNUSED_SLOT_061 = 61,
+    AUDIO_UNUSED_SLOT_062 = 62,
+    AUDIO_UNUSED_SLOT_063 = 63,
+    AUDIO_UNUSED_SLOT_064 = 64,
+    AUDIO_UNUSED_SLOT_065 = 65,
+    AUDIO_UNUSED_SLOT_066 = 66,
+    AUDIO_UNUSED_SLOT_067 = 67,
+    AUDIO_UNUSED_SLOT_068 = 68,
+    AUDIO_UNUSED_SLOT_069 = 69,
+    AUDIO_UNUSED_SLOT_070 = 70,
+    AUDIO_UNUSED_SLOT_071 = 71,
+    AUDIO_UNUSED_SLOT_072 = 72,
+    AUDIO_UNUSED_SLOT_073 = 73,
+    AUDIO_UNUSED_SLOT_074 = 74,
+    AUDIO_UNUSED_SLOT_075 = 75,
+    AUDIO_UNUSED_SLOT_076 = 76,
+    AUDIO_UNUSED_SLOT_077 = 77,
+    AUDIO_UNUSED_SLOT_078 = 78,
+    AUDIO_UNUSED_SLOT_079 = 79,
+    AUDIO_UNUSED_SLOT_080 = 80,
+    AUDIO_UNUSED_SLOT_081 = 81,
+    AUDIO_UNUSED_SLOT_082 = 82,
+    AUDIO_UNUSED_SLOT_083 = 83,
+    AUDIO_UNUSED_SLOT_084 = 84,
+    AUDIO_UNUSED_SLOT_085 = 85,
+    AUDIO_UNUSED_SLOT_086 = 86,
+    AUDIO_UNUSED_SLOT_087 = 87,
+    AUDIO_UNUSED_SLOT_088 = 88,
+    AUDIO_UNUSED_SLOT_089 = 89,
+    AUDIO_UNUSED_SLOT_090 = 90,
+    AUDIO_UNUSED_SLOT_091 = 91,
+    AUDIO_UNUSED_SLOT_092 = 92,
+    AUDIO_UNUSED_SLOT_093 = 93,
+    AUDIO_UNUSED_SLOT_094 = 94,
+    AUDIO_UNUSED_SLOT_095 = 95,
+    AUDIO_UNUSED_SLOT_096 = 96,
+    AUDIO_UNUSED_SLOT_097 = 97,
+    AUDIO_UNUSED_SLOT_098 = 98,
+    AUDIO_UNUSED_SLOT_099 = 99,
+    AUDIO_UNUSED_SLOT_100 = 100,
+    AUDIO_SFX_EAT = 101,
+    AUDIO_SFX_DRINK = 102,
+    AUDIO_SEQUENCE_103 = 103,
+    AUDIO_SEQUENCE_104 = 104,
+    AUDIO_SFX_ENTER_HOT_SPRING = 105,
+    AUDIO_SFX_PICK_UP_ITEM = 106,
+    AUDIO_SFX_RUCKSACK_ITEM_TRANSFER = 107,
+    AUDIO_SFX_THROW_ITEM = 108,
+    AUDIO_SFX_THROWN_ITEM_LANDS = 109,
+    AUDIO_SFX_SHIPMENT_DEPOSIT = 110,
+    AUDIO_SFX_SICKLE_CUT = 111,
+    AUDIO_SFX_SICKLE_VARIANT_1 = 112,
+    AUDIO_SFX_SICKLE_VARIANT_2 = 113,
+    AUDIO_SFX_SICKLE_VARIANT_3 = 114,
+    AUDIO_SFX_SICKLE_VARIANT_4 = 115,
+    AUDIO_SFX_SICKLE_VARIANT_5 = 116,
+    AUDIO_SFX_SICKLE_VARIANT_6 = 117,
+    AUDIO_SFX_HOE_TILL = 118,
+    AUDIO_SEQUENCE_119 = 119,
+    AUDIO_SEQUENCE_120 = 120,
+    AUDIO_SFX_LIGHT_FIREPLACE = 121,
+    AUDIO_SEQUENCE_122 = 122,
+    AUDIO_SEQUENCE_123 = 123,
+    AUDIO_SFX_ADD_ITEM_TO_FIRE = 124,
+    AUDIO_SFX_HAMMER_SMALL_STONE = 125,
+    AUDIO_SFX_HAMMER_LARGE_STONE = 126,
+    AUDIO_SFX_HAMMER_HUGE_STONE = 127,
+    AUDIO_SFX_HAMMER_VARIANT_1 = 128,
+    AUDIO_SFX_HAMMER_VARIANT_2 = 129,
+    AUDIO_SFX_HAMMER_VARIANT_3 = 130,
+    AUDIO_SFX_HAMMER_MAX_CHARGED_SWING = 131,
+    AUDIO_SFX_AXE_BRANCH_CHOP = 132,
+    AUDIO_SFX_AXE_STUMP_CHOP = 133,
+    AUDIO_SFX_AXE_VARIANT_1 = 134,
+    AUDIO_SFX_AXE_VARIANT_2 = 135,
+    AUDIO_SFX_AXE_VARIANT_3 = 136,
+    AUDIO_SFX_AXE_VARIANT_4 = 137,
+    AUDIO_SFX_AXE_MAX_CHARGED_SWING = 138,
+    AUDIO_SFX_WATERING_CAN_POUR = 139,
+    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_1 = 140,
+    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_2 = 141,
+    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_3 = 142,
+    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_4 = 143,
+    AUDIO_SFX_WATERING_CAN_POUR_VARIANT_5 = 144,
+    AUDIO_SFX_WATERING_CAN_MAX_CHARGED_POUR = 145,
+    AUDIO_SFX_WATER_SPLASH = 146,
+    AUDIO_SFX_BRUSH_LIVESTOCK = 147,
+    AUDIO_SFX_SOW_SEEDS = 148,
+    AUDIO_SFX_DOCTOR_EXAMINATION = 149,
+    AUDIO_SEQUENCE_150 = 150,
+    AUDIO_SEQUENCE_151 = 151,
+    AUDIO_SEQUENCE_152 = 152,
+    AUDIO_SEQUENCE_153 = 153,
+    AUDIO_SEQUENCE_154 = 154,
+    AUDIO_SEQUENCE_155 = 155,
+    AUDIO_SFX_OPEN_DOOR = 156,
+    AUDIO_SFX_HEAL_OR_PURIFY = 157,
+    AUDIO_SEQUENCE_158 = 158,
+    AUDIO_SFX_MILK_COW = 159,
+    AUDIO_SFX_SHEAR_SHEEP = 160,
+    AUDIO_SFX_COW_MOO = 161,
+    AUDIO_SEQUENCE_162 = 162,
+    AUDIO_SFX_SHEEP_BLEAT = 163,
+    AUDIO_SEQUENCE_164 = 164,
+    AUDIO_SEQUENCE_165 = 165,
+    AUDIO_SEQUENCE_166 = 166,
+    AUDIO_SFX_FOAL_NEIGH = 167,
+    AUDIO_SFX_HORSE_NEIGH = 168,
+    AUDIO_SFX_DOG_BARK = 169,
+    AUDIO_SFX_MENU_CANCEL_DUPLICATE = 170,
+    AUDIO_SEQUENCE_171 = 171,
+    AUDIO_SFX_BABY_CRY = 172,
+    AUDIO_SFX_HARVEST_SPRITE_FUSION_FINISH = 173,
+    AUDIO_SFX_HARVEST_SPRITE_FUSION_PULSE = 174,
+    AUDIO_SFX_TIME_PASSES = 175,
+    AUDIO_SFX_SUCCESS = 176,
+    AUDIO_SFX_FIREWORK_LAUNCH = 177,
+    AUDIO_SFX_FIREWORK_EXPLOSION = 178,
+    AUDIO_SFX_CEREMONIAL_CHIME = 179,
+    AUDIO_SEQUENCE_180 = 180,
+    AUDIO_SFX_VICTORY = 181,
+    AUDIO_SFX_ITEM_OBTAINED = 182,
+    AUDIO_SEQUENCE_183 = 183,
+    AUDIO_SFX_ATTENTION_CHIME = 184,
+    AUDIO_SEQUENCE_185 = 185,
+    AUDIO_SEQUENCE_186 = 186,
+    AUDIO_SFX_MINIGAME_TIME_UP = 187,
+    AUDIO_SFX_STAR_SPARKLE = 188,
+    AUDIO_SEQUENCE_189 = 189,
+    AUDIO_SFX_HARVEST_GODDESS_APPEARS = 190,
+    AUDIO_SEQUENCE_191 = 191,
+    AUDIO_SFX_QUESTION_EMOTE = 192,
+    AUDIO_SFX_APPLAUSE = 193,
+    AUDIO_UNUSED_SLOT_194 = 194,
+    AUDIO_UNUSED_SLOT_195 = 195,
+    AUDIO_UNUSED_SLOT_196 = 196,
+    AUDIO_SFX_MENU_CONFIRM = 197,
+    AUDIO_SFX_MENU_CANCEL = 198,
+    AUDIO_SFX_INCORRECT_ANSWER = 199,
+    AUDIO_SFX_KAPPA_SURPRISE = 200,
+    AUDIO_SEQUENCE_201 = 201,
+    AUDIO_SEQUENCE_202 = 202,
+    AUDIO_SFX_MENU_CURSOR = 203,
+    AUDIO_SFX_CHICKEN_CLUCK = 204,
+    AUDIO_SFX_CLOSE_DOOR = 205,
+    AUDIO_SEQUENCE_206 = 206,
+    AUDIO_SEQUENCE_207 = 207,
+    AUDIO_SEQUENCE_208 = 208,
+    AUDIO_SEQUENCE_209 = 209,
+    AUDIO_SEQUENCE_210 = 210,
+};
+
+/* Ordered TV Shopping item IDs shared by all four targets. Delivery dispatch
+ * in the engine maps 0-14 to farmhouse upgrades and 15 to the Power Berry;
+ * the shopping state uses 16 as its no-selection/no-order sentinel.
+ *
+ * 四个目标版本共用的电视购物商品顺序 ID。引擎的送货分派将 0-14 映射到
+ * 农舍设施与厨具，将 15 映射到力量果实；购物状态以 16 明确表示当前没有
+ * 选择商品或等待送货的订单。 */
+enum TVShoppingItemId
+{
+    TV_SHOPPING_ITEM_CLOCK = 0,
+    TV_SHOPPING_ITEM_MIRROR = 1,
+    TV_SHOPPING_ITEM_REFRIGERATOR = 2,
+    TV_SHOPPING_ITEM_SHELF = 3,
+    TV_SHOPPING_ITEM_KITCHEN = 4,
+    TV_SHOPPING_ITEM_CARPET = 5,
+    TV_SHOPPING_ITEM_LARGE_BED = 6,
+    TV_SHOPPING_ITEM_KNIFE = 7,
+    TV_SHOPPING_ITEM_FRYING_PAN = 8,
+    TV_SHOPPING_ITEM_POT = 9,
+    TV_SHOPPING_ITEM_MIXER = 10,
+    TV_SHOPPING_ITEM_WHISK = 11,
+    TV_SHOPPING_ITEM_ROLLING_PIN = 12,
+    TV_SHOPPING_ITEM_OVEN = 13,
+    TV_SHOPPING_ITEM_SEASONING_SET = 14,
+    TV_SHOPPING_ITEM_POWER_BERRY = 15,
+    TV_SHOPPING_ITEM_NONE = 16,
+};
+
+/* Final result of a TV Shopping phone purchase attempt. Every merchandise
+ * branch in all four vanilla script sets assigns exactly these values, and
+ * the common closing switch maps them to order confirmation, insufficient
+ * funds, or the player's explicit refusal.
+ *
+ * 电视购物电话订单的最终结果。四套原版脚本中的每个商品分支都只赋予这三个
+ * 值，公共结尾 switch 分别将其映射到确认订单、余额不足以及玩家主动放弃。 */
+enum TVShoppingPhoneOrderOutcome
+{
+    TV_SHOPPING_PHONE_ORDER_PURCHASED = 0,
+    TV_SHOPPING_PHONE_ORDER_INSUFFICIENT_FUNDS = 1,
+    TV_SHOPPING_PHONE_ORDER_DECLINED = 2,
+};
+
+/* Television presentation slots shared by all four targets. These IDs select
+ * the television frame, presenter, or weather image used by subsequent text;
+ * they are not script IDs. The mapping is established by the complete channel
+ * dispatchers, the program-transition test script, and matching US/JP calls in
+ * both protagonist versions. HARVEST_THEATER is intentionally a presentation
+ * family used by several drama programs. LATE_NIGHT and NO_SIGNAL describe
+ * their proven scheduling roles without guessing the exact artwork.
+ *
+ * 四个目标版本共用的电视显示槽。这些 ID 选择后续文本使用的电视边框、主持人或
+ * 天气画面，并不是脚本 ID。映射由完整频道分派脚本、节目切换测试脚本，以及
+ * 男女版 US/JP 的一致调用共同确认。HARVEST_THEATER 刻意表示多个电视剧共用的
+ * 显示族；LATE_NIGHT 与 NO_SIGNAL 只描述已证实的播放时段作用，不猜测具体图像。 */
+enum TelevisionProgramId
+{
+    TELEVISION_PROGRAM_CARD_COLLECTOR_CHISATO = 0,
+    TELEVISION_PROGRAM_LATE_NIGHT = 1,
+    TELEVISION_PROGRAM_MY_DEAR_PRINCESS = 2,
+    TELEVISION_PROGRAM_DUELING_CHEFS = 3,
+    TELEVISION_PROGRAM_HARVEST_THEATER = 4,
+    TELEVISION_PROGRAM_FISHING_HOUR = 5,
+    TELEVISION_PROGRAM_F314M_GRAND_PRIX = 6,
+    TELEVISION_PROGRAM_HARVEST_GODDESS_GAME = 7,
+    TELEVISION_PROGRAM_LIFE_ON_THE_FARM_ADVANCED = 8,
+    TELEVISION_PROGRAM_LIFE_ON_THE_FARM_BEGINNER = 9,
+    TELEVISION_PROGRAM_AARON_CHANGES = 10,
+    TELEVISION_PROGRAM_MECHABOT_ULTROR = 11,
+    TELEVISION_PROGRAM_MECHABOT_ZERO = 12,
+    TELEVISION_PROGRAM_MINERAL_TOWN_FRIENDS = 13,
+    TELEVISION_PROGRAM_CALENDAR = 14,
+    TELEVISION_PROGRAM_NEW_YEAR_SPRING_SPECIAL = 15,
+    TELEVISION_PROGRAM_NO_SIGNAL = 16,
+    TELEVISION_PROGRAM_STAR_LILY_BANDIT_GIRL = 17,
+    TELEVISION_PROGRAM_ST_EMERALD_ACADEMY = 18,
+    TELEVISION_PROGRAM_MINE_RESEARCH_GROUP = 19,
+    TELEVISION_PROGRAM_TV_SHOPPING = 20,
+    TELEVISION_PROGRAM_WEATHER_CLEAR = 21,
+    TELEVISION_PROGRAM_WEATHER_RAIN = 22,
+    TELEVISION_PROGRAM_WEATHER_SNOW = 23,
+    TELEVISION_PROGRAM_WEATHER_TYPHOON = 24,
+    TELEVISION_PROGRAM_WEATHER_SNOWSTORM = 25,
+    TELEVISION_PROGRAM_NEW_YEAR_WINTER_SPECIAL = 26,
+};
+
+/* Input results returned by ShowTelevisionMessage. The four directional
+ * values are confirmed by both the native television dispatcher and the
+ * official English "Life on the Farm" tutorial: Up selects weather, Down
+ * keeps the farming program, Right selects news, and Left selects variety.
+ * A non-directional advance result continues/fast-forwards the text, while B
+ * turns the television off.
+ *
+ * ShowTelevisionMessage 返回的输入结果。四个方向值已由原生电视分派脚本和
+ * 官方英文版 "Life on the Farm" 教学共同确认：上键选择天气，下键保留农业
+ * 教学节目，右键选择新闻，左键选择综艺。非方向键的继续结果用于继续／快进
+ * 文本，B 键结果用于关闭电视。 */
+enum TelevisionInput
+{
+    TELEVISION_INPUT_UP_WEATHER = 0,
+    TELEVISION_INPUT_DOWN_FARM_PROGRAM = 1,
+    TELEVISION_INPUT_RIGHT_NEWS = 2,
+    TELEVISION_INPUT_LEFT_VARIETY = 3,
+    TELEVISION_INPUT_ADVANCE_TEXT = 4,
+    TELEVISION_INPUT_TURN_OFF = 5,
+};
+
+/* TV Shopping delivery-state values are shared by all sixteen products. The
+ * FoMT and MFoMT tables are eight slots apart, while US and JP preserve the
+ * same order within each game. All four sets of delivery scripts write 1 on
+ * entering Thomas's delivery scene and 2 only after granting the corresponding
+ * furnishing, utensil, or Power Berry.
+ *
+ * 电视购物十六种商品共用的配送状态。FoMT 与 MFoMT 的整张表相差八个槽位，
+ * 同一游戏的 US/JP 顺序一致。四套配送脚本都在进入托马斯送货场景时写入 1，
+ * 并且只在实际授予对应家具、厨具或力量果实后写入 2。 */
+enum TVShoppingDeliveryState
+{
+    TV_SHOPPING_DELIVERY_NOT_STARTED = 0,
+    TV_SHOPPING_DELIVERY_IN_PROGRESS = 1,
+    TV_SHOPPING_DELIVERY_COMPLETED = 2,
+};
+
+/* Tool categories used by MFoMT's tool-experience query. The public order is
+ * sickle, hoe, axe, hammer, watering can, and fishing rod; the engine maps the
+ * first two to its older internal hoe/sickle storage order.
+ *
+ * MFoMT 农具经验查询使用的农具类别。对外顺序依次为镰刀、锄头、斧头、
+ * 锤子、洒水壶和钓竿；引擎会把前两项映射到较早的“锄头/镰刀”内部存储顺序。 */
+enum ItemToolKind
+{
+    ITEM_TOOL_KIND_SICKLE = 0,
+    ITEM_TOOL_KIND_HOE = 1,
+    ITEM_TOOL_KIND_AXE = 2,
+    ITEM_TOOL_KIND_HAMMER = 3,
+    ITEM_TOOL_KIND_WATERING_CAN = 4,
+    ITEM_TOOL_KIND_FISHING_ROD = 5,
+};
+
+/* Raw tool-experience requirements used by the blacksmith upgrade check in all
+ * four targets. The selected upgrade material is an Article ID, while these
+ * values are thresholds compared against the selected tool's unsigned 16-bit
+ * experience. Mystrile and Mythic Stone both require the storage maximum.
+ *
+ * 四个版本铁匠升级判断使用的原始农具经验要求。升级材料使用 Article ID，
+ * 下列数值则与所选农具的无符号16位经验比较。秘银与贤者之石均要求达到
+ * 该字段的存储上限。 */
+enum ItemToolExperienceRequirement
+{
+    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_COPPER = 6000,
+    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_SILVER = 18000,
+    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_GOLD = 36000,
+    ITEM_TOOL_EXPERIENCE_REQUIRED_FOR_MYSTRILE_OR_MYTHIC = 65535,
+};
 
 /* Tool IDs are kept in physical numeric order and currently treated as one
  * shared table across all four targets. ITEM_TOOL_NOT_PRESENT is the script-facing
@@ -8554,7 +7240,7 @@ typedef enum MapId
  * 与物理表成员 ITEM_TOOL_NONE 不同。源码表、
  * FoMT-US/FoMT-JP 金手指资料以及 MFoMT-JP 解除诅咒流程分别为该布局提供了
  * 证据；后续若证实某目标存在差异，只对相应成员缩小定义范围。 */
-typedef enum ItemToolId
+enum ItemToolId
 {
     ITEM_TOOL_NOT_PRESENT = -1,
     ITEM_TOOL_SICKLE_IRON = 0x00,
@@ -8639,7 +7325,1174 @@ typedef enum ItemToolId
     ITEM_TOOL_GEM_KAPPA = 0x4F,
     ITEM_TOOL_GEM_TRUTH = 0x50,
     ITEM_TOOL_NONE = 0x51,
-} ItemToolId;
+};
+
+/* Interactive tutorial categories offered by Thomas during the opening farm
+ * guidance. All four targets use the same two-value order.
+ *
+ * Thomas 在开场农场说明中提供的交互式教程类别。四个目标共用相同的两项顺序。 */
+enum FarmingTutorialKind
+{
+    FARMING_TUTORIAL_CROPS = 0,
+    FARMING_TUTORIAL_ANIMALS = 1,
+};
+
+/* Persistent farmhouse construction levels shared by all four targets.
+ * Scripts and native accessors use 0 for the original house, 1 after the
+ * first extension, and 2 after the second extension.
+ *
+ * 四个目标版本共用的永久住宅扩建等级。脚本及原生访问器以 0 表示初始住宅，
+ * 1 表示第一次扩建完成，2 表示第二次扩建完成。 */
+enum FarmhouseUpgradeLevel
+{
+    FARMHOUSE_UPGRADE_ORIGINAL = 0,
+    FARMHOUSE_UPGRADE_FIRST_EXTENSION = 1,
+    FARMHOUSE_UPGRADE_SECOND_EXTENSION = 2,
+};
+
+/* Rucksack capacity tiers shared by all four targets.
+ *
+ * 四个目标版本共用的背包容量等级。 */
+enum RucksackUpgradeLevel
+{
+    RUCKSACK_UPGRADE_SMALL = 0,
+    RUCKSACK_UPGRADE_MEDIUM = 1,
+    RUCKSACK_UPGRADE_LARGE = 2,
+};
+
+/* Coop and barn construction levels. These are upgrade levels, not boolean
+ * flags, even though each building currently has only two physical states.
+ *
+ * 鸡舍及牛羊棚的建筑等级。即使每种建筑当前只有两种物理状态，它们仍是升级
+ * 等级而不是布尔标志。 */
+enum FarmBuildingUpgradeLevel
+{
+    FARM_BUILDING_STANDARD = 0,
+    FARM_BUILDING_UPGRADED = 1,
+};
+
+/* Core calendar/time, player-condition, farm-facility, storage, and inventory
+ * variables. FoMT's VarGet dispatch reads the player's stored birthday and
+ * calls the Farmer stamina/fatigue, FarmHouse, Coop, Barn, and Rucksack
+ * getters for the IDs below. MFoMT-US and MFoMT-JP retain equivalent dispatch
+ * cases for the proven core fields in this range; ID 53 is deliberately
+ * excluded because its two native access paths differ and no vanilla script
+ * identifies the field. Vanilla scripts use
+ * 8/9 to exclude the player's birthday from other calendar events and use
+ * 10-12 for stamina-percentage and fatigue dialogue. The field handlers add
+ * one or six units to ID 40 for branches or stumps, while the beehive script
+ * reads ID 43 before harvesting and the daily farm update restores it. ID 13
+ * is the Mystic Berry state set by ObtainMysticBerry; its Farmer fatigue path
+ * halves positive fatigue gain after acquisition. IDs 17-19 are the Mountain,
+ * Town, and Seaside Cottage ownership bits. The two event callables set bits 0
+ * and 2 respectively, while the Town Cottage inspection/purchase path reads
+ * bit 1. FoMT source and both MFoMT ROM regions preserve this ordering.
+ * IDs 45-52 expose the step counter, child age/walking state and birthday,
+ * elapsed married days, and the stored wedding date. From ID 54 onward the
+ * two game families diverge: FoMT enumerates six final player-event timer
+ * accessors and five final rival-event timers, whereas MFoMT enumerates eight
+ * bachelor player-event accessors and five rival timers. The player-event
+ * accessor first requires the final player-event count (5), but then calls a
+ * bugged native getter that reads the rival-event timer; the rival accessor
+ * requires count 4 and reads that same timer normally. The duplicate eight-
+ * byte getter bodies are independently present in all four ROMs. The public
+ * names therefore expose the bug instead of pretending that the inaccessible
+ * player-event timer was returned. The following dog and horse accessors are
+ * shifted by two slots in MFoMT. FoMT source establishes the field contract;
+ * MFoMT-US and MFoMT-JP native dispatches independently confirm the character
+ * order, duplicate getter behavior, and shifted animal fields. FoMT ID 53
+ * records whether Ann, Karen, or Popuri
+ * continues helping her family business after marriage; MFoMT retains a
+ * native field at the corresponding slot but lacks equivalent script evidence
+ * and therefore keeps that ID as an explicit UNKNOWN_SLOT placeholder.
+ * The named heart-event fields below come from the actual event writers rather
+ * than an assumed contiguous layout: every symbol is written by the matching
+ * black/purple/blue/yellow-heart, proposal, wedding, or nickname script in
+ * both regions. Separate `*_CHOICE` fields are named only where that script
+ * demonstrably stores the player's branch result. Unproven gaps deliberately
+ * remain explicit UNKNOWN_SLOT placeholders. In particular, MFoMT 86, 94,
+ * 96, and 115 have no access in either regional script set; the adjacent Kai,
+ * Cliff, and Doctor events do not persist choices there. MFoMT-US/JP Ghidra
+ * VarGet tables independently confirm every physical slot from 72 through 120.
+ * The five rival-couple groups are likewise named from their four concrete
+ * event writers followed by the wedding writer. MFoMT shifts the whole family
+ * by eight slots. Rick and Karen alone have a second wedding entry in which
+ * Popuri introduces the ceremony; it remains a distinct state field in both
+ * games. Neutral event numbers are retained because the local source and ROM
+ * evidence proves order and participants, but not an official heart-color
+ * label for every rival stage.
+ * Each rival wedding then has two boolean control fields. `*_DEFERRED` is set
+ * when the player answers “not now”, suppresses the first invitation, and
+ * installs the after-work attendance choice. `*_MISSED` is set only when the
+ * active wedding reaches the overnight “cannot go outside” cleanup; the next
+ * daily update clears it, applies the missed-wedding friendship penalty, and
+ * finalizes the couple as married. All four script sets use the same behavior.
+ * The first shared town-event block starts at 226 in FoMT and 234 in MFoMT.
+ * Matching US/JP dispatchers and event writers prove the same eight-slot
+ * gender shift for the festival announcement, collapse recovery, Lillia/Rick/
+ * Popuri/Kai family events, Joanna's phone calls, Saibara's visits to Ellen,
+ * and Gray's friendship event with Kai. Unused holes remain deliberately
+ * unnamed instead of being inferred from adjacency.
+ * FoMT 293 and MFoMT 301 are Cliff's collapse-followup delay counters. Their
+ * respective daily scripts increment the counter while the adjacent followup
+ * state is 1 and complete that state after the counter has passed 2.
+ * FoMT 275 and MFoMT 283 are the same extra read-only eligibility gate in
+ * Ellen's yarn-gift path: both regions require the slot to equal zero before
+ * calling the stocking-knitting event. No vanilla script writes either slot,
+ * and the event separately writes VAR_HAS_STOCKING and
+ * VAR_ELLEN_KNITS_STOCKING_EVENT_STATE. Its production cause remains unknown,
+ * but its sole proven consumer supports the narrower behavioral name
+ * VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED: when set, yarn falls back
+ * to the ordinary favorite-gift response. It must not be named as either of
+ * those neighboring storage concepts. FOMT
+ * Studio's FoMT flag database also leaves physical slot 275 (`0x113`) as the
+ * generic `Flag_0x113`; its similarly numbered animation and script tables are
+ * different ID domains and provide no variable semantics. The native
+ * VarGet dispatchers store an indirect pointer to the first table entry; using
+ * that real base and following the shared accessors proves a one-bit field
+ * in all four targets: FoMT save byte 0x217C bit 7, MFoMT byte 0x2195 bit 5.
+ * The Mary-C boolean binding and behavioral name do not imply a producer or
+ * broader event identity.
+ * A complete scan of all four vanilla script sets finds no other semantic
+ * event producer for a still-unknown event-range slot. Their apparent repeated
+ * reads come only from the shared shop-counter guard, which ORs every candidate
+ * event field against value 1 to block shopping while any event is active.
+ * FoMT slot 449 has one additional write in both regions: the daily world-state
+ * reset clears it to zero together with the surrounding seasonal-event fields.
+ * That reset establishes daily event-state storage, but neither it nor the
+ * generic guard identifies the owning event, so the slot must remain unknown
+ * rather than being named from its neighbors.
+ * FoMT 420 and MFoMT 464 are the Harvest Festival active lifecycle fields.
+ * Festival setup writes 1, normal completion or the following daily rollover
+ * writes 2, and an aborted pre-judging exit can restore 0.
+ * FoMT 423 and MFoMT 467 are boolean slots immediately after their respective
+ * Harvest Festival blocks. Both daily-reset scripts clear them, but no retail
+ * script reads either slot or writes a nonzero value. A FoMT native aligned-
+ * literal/reference scan likewise finds no direct bit-4 consumer or producer
+ * outside the generic accessors. The native VarGet/VarSet tables independently
+ * prove that FoMT-US slot 423 is save offset 0x21A0 bit 4 and MFoMT-US slot
+ * 467 is save offset 0x21C1 bit 4. Their JP counterparts independently mask
+ * the same slots to one bit and store them at bit 4 of offsets 0xA0 and 0xC1
+ * respectively in the region-specific save substructure. Physical position
+ * and reset grouping still do not prove that either stores a festival result.
+ * Both targets therefore retain explicit UNKNOWN_SLOT names with a boolean
+ * domain.
+ * The four gaps immediately after the special-spouse family blocks are not
+ * omitted table entries. FoMT 381-383/385 and MFoMT 411-413/415 each have
+ * real two-bit VarGet/VarSet storage handlers. The complete vanilla script
+ * corpora only read them through the generic "any event active" guard and
+ * contain no individual writer that establishes their meaning. MFoMT-US
+ * Ghidra additionally confirms the packed save fields at 0x21B6-0x21B7,
+ * while MFoMT-JP independently retains valid handlers despite its regional
+ * save-layout packing difference. They therefore remain explicit unknown
+ * slots instead of being mislabeled from the neighboring spouse or festival
+ * fields.
+ * Thanksgiving uses different physical layouts in the two games. In FoMT,
+ * 386-390 record the five spring gift exchanges, while 438-447 alternate a
+ * candidate's winter visit lifecycle with the pending received-gift marker.
+ * In MFoMT, 421-425 record exchange completion for the five standard
+ * bachelors, while 428-433 are per-character interaction states reused by
+ * winter visits and reciprocal-gift dialogue; the latter group therefore is
+ * intentionally not described as a simple boolean visit flag.
+ * Two later runtime fields retain the same meaning at gender-specific IDs.
+ * GAMECUBE_LINK_LEVEL is the Harvest Goddess mediated GBA/GameCube link
+ * progress accumulator (capped at 138 in FoMT and 158 in MFoMT).
+ * SHARED_CALLED_SCRIPT_ARGUMENT is the explicit integer channel used to pass
+ * context through argument-free CallScript calls; it is transient plumbing,
+ * not a persistent story flag.
+ * Starry Night is modeled separately. FoMT has five invitation and five
+ * candidate-household event fields plus the married farmhouse event. Its next
+ * fields are Thomas's winter-25 stocking visit state and route token, followed
+ * by the New Year's Eve noodle and New Year sunrise event states. MFoMT has ten
+ * invitation fields, five female-friend household
+ * events, a shared married-spouse farmhouse event, and five ordered bachelor
+ * event slots. Slot 518 is Kai's position immediately before the independently
+ * written Cliff, Doctor, Rick, and Gray fields. The daily reset and global
+ * event-active guard preserve it even though vanilla winter scheduling leaves
+ * no script writer for Kai's reserved event state.
+ * FoMT fields 467-481 are one-time recipe-teaching states. Each corresponding
+ * character dialogue checks the field, friendship threshold, gift category,
+ * and first-gift status before teaching a recipe and setting the field.
+ * FoMT fields 482-495 are the television series/program cursors advanced by
+ * the Friday daily update. The Harvest Goddess number game also advances its
+ * own cursor while a session is being played; Fishing Hour combines its
+ * four-entry cursor with the current season.
+ * FoMT fields 513-524 guard one-time local GameCube-link milestones. Each is
+ * set alongside SetLocalLinkMilestone after its concrete completion predicate
+ * succeeds. Slot 523 intentionally describes the shipped predicate literally:
+ * it checks mountain cottage twice and seaside cottage once, not town cottage.
+ * Received link milestones 39-48 set FoMT fields 496-505 as pending one-shot
+ * dialogue notifications for Van, Lou/Ruby, seven named villagers, or the Harvest
+ * Sprites. Field 506 separately queues Van's next album-unlock dialogue.
+ * Fields 508 and 510 track Lou/Ruby recipes learned and pending respectively.
+ * Field 507 brackets a single link-level/recipe update and is independently
+ * identified as the GameCube sync-active field. Field 509 is the pending
+ * Lou/Ruby reward-dialogue counter: the dialogue checks its quantity and
+ * decrements it after handling a pending reward, as MFoMT does with 595.
+ * This consumer-side name does not imply that the external link writer's
+ * complete update contract has been established. Fields 511-512 enable the Van
+ * and Lou/Ruby introduction events after the corresponding received milestones.
+ * The script-visible Jewel of Truth acquisition guards are named by their
+ * exact source: refrigerator, calendar, bookshelf, Harvest Goddess math quiz,
+ * dog house, street lamp, and water tank. Native merchandise handlers further
+ * identify 527 as the 1,000-medal horse-race prize and 528 as Won's item-ID
+ * 0x27 offer costing 50,000G.
+ * FoMT fields 535-571 and MFoMT fields 627-663 are the unlock levels for the
+ * 37 A Wonderful Life profiles shown by farmhouse bookshelf
+ * reference pages 18-54. Their names follow the explicit ShowReferencePage
+ * argument and the ReferencePageId table, not a positional character guess.
+ * The profile-text filter independently maps page marker 32 (Child) to FoMT
+ * field 536 and MFoMT field 628 in both regions; the catalogue menu does not
+ * expose a separate selectable Child row, but the stored unlock field is real.
+ * FoMT daily interaction fields 572-579 cover the day-start golden-lumber
+ * snapshot, once-per-day Harvest Goddess/Kappa offerings, their cyclic reward
+ * counters, daily confession use, farmhouse entry, and the confessional
+ * blessing required by the Harvest Goddess proposal. The offering counters
+ * are cyclic cumulative counters, not uninterrupted-day streaks.
+ * FoMT fields 581-585 are transient rival-wedding routing states, one for
+ * each couple. The event dispatcher sets one when the final rival wedding is
+ * due but cannot enter its normal branch immediately; church/entrance routing
+ * consumes it, and the daily rollover either clears it after attendance or
+ * finalizes the marriage. Field 586 counts elapsed wedding anniversaries and
+ * gates the fiftieth-anniversary event. Fields 587-588 guard the one-time
+ * Power Berries awarded for winning the horse race and Frisbee tournament.
+ * Field 589 is Zack's eight-entry cyclic advice cursor when the shipping bin
+ * is empty.
+ * FoMT 466 and MFoMT 527 are write-only New Year sunrise scene markers. The
+ * byte-identical event position writes 1 after the player reaches the viewing
+ * point and immediately before the sunrise-effect callables. Complete vanilla
+ * script access and MFoMT native storage-reference analysis find no reader, so
+ * the name deliberately describes the observed write rather than claiming the
+ * field enables or controls the effect.
+ * MFoMT fields 523-526 mirror the verified Thomas stocking visit, route token,
+ * New Year's Eve noodle festival, and New Year sunrise lifecycles. Fields
+ * 528-532 are the three-state introduction-event lifecycles for Karen, Popuri,
+ * Ann, Mary, and Elli.
+ * MFoMT fields 533-547 are the same fifteen one-time character recipe lessons
+ * as FoMT at their girl-version positions. Fields 548-561 are the corresponding
+ * television series/program cursors; both MFoMT regions use the same order.
+ * Received MFoMT link milestones 39-48 queue the same ten one-shot dialogue
+ * notifications as FoMT in fields 562-571. Later milestones 49-60 use a second
+ * topic-specific dialogue family in fields 572-583: Thomas/cooking records,
+ * Murrey, the strange forest creature, the valley lizard, Tartan, Hugh's track
+ * record, Takakura, Cody, the land turtle, the Chihuahua, Griffin, and the
+ * moving teddy bear. The names describe the actual English dialogue topics.
+ * MFoMT field 593 is the same GameCube-link update critical-section marker as
+ * FoMT 507: both scripts write 1 immediately before updating Lou/Ruby's pending
+ * recipe count and restore 0 immediately afterward. Fields 592, 594-596, and
+ * 597-598 hold Van's album notification, Lou/Ruby's learned/reward/pending recipe
+ * counts, and the Van/Lou-or-Ruby introduction gates. Field 595 is externally
+ * read as Lou/Ruby's pending reward-dialogue count. Fields 599-610 are the common local-link milestone guards; 611-615
+ * add MFoMT's ten-win guards for Frisbee, horse, chicken, cow, and sheep
+ * contests. Field 616 advances Thomas's cooking-record response sequence.
+ * The underlying capped win counters are 682-687 in Frisbee, horse, chicken,
+ * cow, sheep, and cooking-festival order.
+ * MFoMT fields 416-420 are the Spring Thanksgiving cookie exchanges with
+ * Karen, Popuri, Mary, Elli, and Ann. Field 434 is Gourmet's corresponding
+ * interaction state. Fields 437, 448-449, and 466 are the horse-race session,
+ * Frisbee-tournament session/result, and Harvest Festival session phase.
+ * Cooking Festival fields 443-445 record whether the player entered, the
+ * native six-level dish rating returned by GetCookingFestivalDishRating, and
+ * the entered dish's ItemFoodId used to draw its judging-table icon.
+ * Fields 689-696 cover the Queen of the Night offering counter, four proven
+ * achievement guards, Gourmet's monthly lunch/dinner visits, and the girls'
+ * sleepover. Fields 698-702 are the five girls' cooking-request states;
+ * 703-704 and 706-707 are Won-event and hundred-question-quiz completion
+ * guards. Fields 709-717 record completion of the nine MFoMT television
+ * dramas, and 718-720 count large, medium, and small fish in the pond.
+ * Slots 697 and 705 have no vanilla script access and retain UNKNOWN_SLOT placeholders.
+ * MFoMT 690 is also independently linked to the native recipe writer in both
+ * regions: after recording a successful recipe, it compares the number of
+ * marked records with the stored recipe-list count and sets the completion
+ * byte when equal. VarGet(690) reads that same byte. This is a recorded
+ * completion latch, not a fresh count comparison on every VarGet, and the
+ * FoMT recipe writer does not have this additional completion update.
+ * MFoMT fields 478-480 are the three Pumpkin Festival child-visitor
+ * lifecycles for May, Stu, and Popuri. Field 481 is the married farmhouse
+ * Pumpkin Festival event, and 492 is the married farmhouse Winter
+ * Thanksgiving gift event. Field 500 gates Thomas's Winter 23 delivery of
+ * Starry Night invitation letters and is completed before he presents the
+ * eligible letters. US and JP use the same slots and the same 0=inactive,
+ * 1=running, 2=completed lifecycle.
+ * Fields 483, 485, 487, 489, 491, and 493-499 record the player's Winter
+ * Thanksgiving gift interaction with Popuri, Ann, Elli, Karen, Mary, Kai,
+ * Cliff, Doctor, Rick, Gray, Won, and Gourmet in that physical order; the
+ * unused gaps remain explicit UNKNOWN_SLOT entries. The shipped Kai dialogue
+ * checks Karen's 489 field while selecting its special chocolate response but correctly writes
+ * Kai's 493 field afterward. This cross-read is preserved as an original game
+ * behavior and is not used to merge the two symbols.
+ * FoMT field 250 and MFoMT field 258 record Cliff's permanent winery
+ * employment after the corresponding event. Their writers and the surrounding
+ * eight-slot event-family shift independently establish the shared meaning.
+ * FoMT 412-413 are the cow-festival session and the player's contest result.
+ * MFoMT's script-visible Jewel of Truth guards are 618 and 621-626, matching
+ * the same seven physical sources as FoMT; native-only 619-620 identify the
+ * horse-race prize exchange and Won purchase respectively.
+ * Fields 664-670 are the girl-version positions of the day-start golden-lumber
+ * snapshot, Goddess/Kappa offering flags and cycles, confession use, and
+ * farmhouse entry. Field 671 is specifically the church blessing required for
+ * proposing to Kappa. Fields 673-677 are the five rival-wedding routing states,
+ * followed by the anniversary count, horse/Frisbee Power Berry guards, and
+ * Zack's empty-bin advice cursor in 678-681.
+ *
+ * 核心日期/时间、玩家状态、农场设施、库存和背包变量。FoMT 的 VarGet
+ * 分发表会读取玩家生日，并调用 Farmer 体力/疲劳、FarmHouse、Coop、Barn
+ * 和 Rucksack getter；MFoMT-US 与 MFoMT-JP 在此范围保留逐条指令完全相同的
+ * 分支。原版脚本用 8/9 在其他日历事件中排除玩家生日，用 10-12 选择体力百分比
+ * 与疲劳对话。编号 13 是 ObtainMysticBerry 设置的神秘果实状态；获得后，Farmer
+ * 疲劳路径会把正疲劳增量减半。编号 17-19 依次是山中、镇上和海边别墅的所有权
+ * 位：两个事件 callable 分别设置第 0、2 位，镇上别墅的查看/购买路径读取第 1 位；
+ * FoMT 源码与 MFoMT 两个地区 ROM 都保持这一顺序。田地处理器会在处理树枝/树桩
+ * 时分别向编号 40 增加 1/6 份木材；蜂巢脚本会在采蜜前读取编号 43，农场每日
+ * 更新会重置它。
+ * 编号 45-52 依次公开步数、孩子年龄/学步状态与生日、结婚经过天数及保存的
+ * 婚礼日期。从编号 54 起男女版发生分歧：FoMT 依次提供六位结婚候选人的最终
+ * 玩家事件计时访问器和五组最终情敌事件计时；MFoMT 则提供八位男性候选人的
+ * 玩家事件访问器及五组情敌事件计时。玩家事件访问器会先要求玩家事件计数达到
+ * 最终状态 5，却随后调用一个错误的原生 getter，实际读取情敌事件计时；情敌事件
+ * 访问器要求计数达到 4，并正常读取同一个计时字段。四个 ROM 中都独立存在两份
+ * 完全相同的八字节 getter 函数体。因此公开名称明确暴露该 bug，不再伪装成能够
+ * 读取实际上没有返回的玩家事件计时。其后的狗与马字段在 MFoMT 中整体后移两个
+ * 槽。FoMT 源码确认字段契约，MFoMT-US/JP 原生分发表又分别确认人物顺序、重复
+ * getter 行为和动物字段偏移。FoMT 的编号 53 记录 Ann、Karen 或 Popuri
+ * 婚后是否继续帮助各自的家庭生意；MFoMT 对应位置虽有原生字段，却没有等价的
+ * 脚本证据，因此女孩版仍故意保留明确的 UNKNOWN_SLOT 占位。下方爱情事件字段来自实际写入脚本，
+ * 而不是假定连续布局：每个符号都能在两个地区版本对应的黑心、紫心、蓝心、黄心、
+ * 求婚、婚礼或昵称脚本中找到写入点。只有脚本明确另存玩家分支结果时才命名
+ * `*_CHOICE` 字段，未证实的间隙继续保留 UNKNOWN_SLOT 占位。具体而言，MFoMT
+ * 的 86、94、96、115 在 US/JP 两套脚本中均无访问；相邻的 Kai、Cliff、Doctor
+ * 事件也没有在这些位置保存选择。MFoMT-US/JP 的 Ghidra VarGet 表又分别确认了
+ * 72 到 120 的全部物理槽位。五组竞争情侣也由四个实际事件写入点
+ * 加随后的婚礼写入点逐组命名；MFoMT 将整组编号后移八个槽。只有 Rick/Karen
+ * 另有一个由 Popuri 引出婚礼的入口，因此两个游戏都保留独立字段。本地源码和
+ * ROM 能确认事件顺序及参与人物，但不足以证明每一阶段的官方心色称呼，所以这里
+ * 有意使用中性的事件序号。每组竞争情侣婚礼随后还有两个布尔控制字段：玩家回答
+ * “现在不参加”时设置 `*_DEFERRED`，它会跳过首次邀请并安装下班后的再次询问；
+ * 只有进行中的婚礼拖到过夜、进入“现在不能外出”的清理路径时才设置 `*_MISSED`。
+ * 次日更新会清除此值、扣除缺席婚礼的友好度并把情侣婚姻状态最终写成已婚；四套
+ * 脚本的行为一致。第一组共通城镇事件变量在 FoMT 从 226 开始，在 MFoMT 从 234
+ * 开始。US/JP 对应的派发脚本和事件写入脚本共同确认：节日当日通知、昏倒恢复、
+ * Lillia/Rick/Popuri/Kai 家庭事件、Joanna 电话、Saibara 探望 Ellen，以及 Gray
+ * 与 Kai 的友情事件都遵循相同的男女版八槽偏移。未使用的间隙有意不命名，不凭
+ * 相邻编号推测语义。FoMT 293 与 MFoMT 301 是 Cliff 昏倒后续事件的等待日计数；
+ * 各自的每日脚本会在相邻后续状态为 1 时递增计数，并在计数超过 2 后完成该状态。
+ * FoMT 275 与 MFoMT 283 是 Ellen 收到毛线时使用的同一项额外只读资格门控：
+ * 两个地区版本都要求该槽为 0，才会调用编织袜子事件。四套原版脚本均不写入
+ * 该槽，而事件本身另行写入 VAR_HAS_STOCKING 与
+ * VAR_ELLEN_KNITS_STOCKING_EVENT_STATE。因此，在原生生产者和值域契约得到证实
+ * 之前，仍不能推断它由哪个流程设置；但唯一已证实的消费者足以采用更窄的行为名
+ * VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED：该位为真时，毛线会退回普通
+ * “最喜欢礼物”响应。该名称不能被解释为上述任一相邻存储概念。FOMT
+ * Studio 的 FoMT 标记数据库同样只把物理槽 275（`0x113`）记为通用
+ * `Flag_0x113`；其中同编号的动画表和脚本表属于不同 ID 域，不能提供变量语义。
+ * 原生 VarGet 分派器保存的是指向首个表项的间接指针；按该真实表首对齐后可证明：
+ * 跟踪共享读写辅助函数后，四版均为一位字段：FoMT 为存档字节 0x217C 的位 7，
+ * MFoMT 为字节 0x2195 的位 5。Mary-C 的布尔绑定不代表已证实具体事件归属。
+ * 对四套原版脚本的完整扫描没有发现其他尚未命名事件区间槽的明确事件生产者。
+ * 它们看似大量出现的读取全部来自各商店柜台共用的保护条件：该条件把所有候选
+ * 事件字段与数值 1 逐项 OR，用来在任一事件活动时禁止购物。FoMT 的 449 在两个
+ * 地区版本中另有一处写入：每日世界状态重置会把它与附近的季节事件字段一起清零。
+ * 该写入能证明它是每日事件状态存储，却仍不能确定具体归属哪个事件；因此它与
+ * 通用保护条件都不足以支持按相邻编号命名，该槽仍必须保留未知。
+ * FoMT 420 与 MFoMT 464 是收获祭事件生命周期字段：节日场景初始化时写入 1，
+ * 正常结束或随后每日更新时写入 2，评审前中止离场时可以恢复为 0。
+ * FoMT 423 与 MFoMT 467 是紧随各自收获祭字段块之后的布尔槽。每日重置脚本会
+ * 清零两者，但四套零售脚本都不读取它们，也不写入非零值；对 FoMT 原生对齐
+ * 字面量与引用的扫描同样没有在通用访问器之外找到 bit 4 的直接消费者或生产者。
+ * 原生 VarGet/VarSet 表分别证明 FoMT-US 槽 423 位于存档偏移 0x21A0 的 bit 4，
+ * MFoMT-US 槽 467 位于存档偏移 0x21C1 的 bit 4；对应 JP 版本也各自独立将同一槽
+ * 限制为一位，并分别写入地区版存档子结构偏移 0xA0、0xC1 的 bit 4。物理位置和
+ * 重置分组仍不足以证明其中任一个保存“收获祭结果”。因此两个目标都保留明确的
+ * UNKNOWN_SLOT 名称，同时记录其布尔取值域。
+ * 特殊配偶家庭事件块后紧接的四个空缺并不是变量表漏项。FoMT 的 381-383、385
+ * 与 MFoMT 的 411-413、415 都有真实的二位宽 VarGet/VarSet 存储处理器；四套
+ * 原版脚本只在“任意事件正在进行”的总保护条件中读取这些槽，没有能够证明具体
+ * 语义的独立写入点。Ghidra 进一步确认 MFoMT-US 将其打包在存档偏移
+ * 0x21B6-0x21B7，而 MFoMT-JP 虽有地区版存档打包差异，也独立保留有效处理器。
+ * 因此这些编号继续显式标为未知槽，不能按相邻的配偶或节日字段猜测命名。
+ * 感恩祭在两个游戏中采用不同的物理布局：FoMT 的 386-390
+ * 记录五位候选人的春季送礼，438-447 则按人物交替存放冬季登门事件生命周期与
+ * “已经收到礼物、等待回礼”标记；MFoMT 的 421-425 记录五位常规男候选人的
+ * 互赠完成状态，428-433 是按人物保存的交互状态，同时被冬季登门及回礼对话
+ * 复用，因此后者不能错误描述成单纯的布尔登门标记。
+ * 两个更靠后的运行时字段在男女版使用不同编号但保持相同语义：
+ * GAMECUBE_LINK_LEVEL 是由女神界面维护的 GBA/GameCube 联动进度累计值（FoMT
+ * 上限 138，MFoMT 上限 158）；SHARED_CALLED_SCRIPT_ARGUMENT 是无参数
+ * CallScript 调用之间显式传递整数上下文的临时通道，不是持久剧情 Flag。
+ * 星夜祭也按男女版分别建模：FoMT 有五个邀请状态、五个候选人家庭事件状态，
+ * 以及一个婚后自宅事件；随后依次是 Thomas 冬 25 日袜子送礼事件及其离场路线
+ * 标记、除夕荞麦面祭事件和元旦日出事件。MFoMT 有十个邀请状态、五个女性朋友
+ * 家庭聚餐事件、一个婚后自宅配偶事件，以及五个按顺序排列的男候选人事件槽。
+ * 518 是 Kai 的位置，紧接其后的是已有独立写入脚本的 Cliff、Doctor、Rick 与
+ * Gray。虽然原版冬季日程没有为 Kai 留下脚本写入点，每日重置与全局“事件进行
+ * 中”互斥检查仍保留这个预留事件状态槽。
+ * FoMT 的 467-481 是一次性料理教学状态：对应人物的对话会先检查该字段、友好度
+ * 门槛、礼物类别及当日首次送礼状态，讲授料理后再设置相应字段。
+ * FoMT 的 482-495 是由周五每日更新推进的电视连续剧／节目游标。女神猜数字节目
+ * 在单次游玩期间还会推进自己的游标；Fishing Hour 则把四项游标与当前季节组合。
+ * FoMT 的 513-524 用于防止本地 GameCube 联动里程碑重复登记；每个字段都在相应
+ * 完成条件成立并调用 SetLocalLinkMilestone 时写入。523 严格按原版实际条件命名：
+ * 脚本检查山中别墅两次和海边别墅一次，并未检查镇上别墅。
+ * 收到联动里程碑 39-48 后，FoMT 的 496-505 会分别排队 Van、Lou／Ruby、七位村民或
+ * 小矮人的一次性联动对话；506 单独排队 Van 的下一张唱片解锁对话。508 与 510
+ * 分别记录已学会及待领取的 Lou／Ruby 料理；507 会包围一次联动等级／料理更新，且
+ * 外部状态表独立确认其为 GameCube 同步活动字段。509 是 Lou／Ruby 待处理奖励对话
+ * 计数：对话判断数量并在处理待领取奖励后减一，MFoMT 的 595 也有相同的消费方式。
+ * 这一基于读取／消费行为的命名不表示外部联动写入方的完整更新契约已经确认。
+ * 511-512 在收到对应里程碑后开放 Van 与 Lou／Ruby 的
+ * 初次登场事件。
+ * 脚本可见的真实之玉取得状态按确切来源命名：冰箱、日历、书架、女神算术问答、
+ * 狗屋、路灯和水槽。原生商品处理路径进一步确认 527 是赛马奖品兑换表中价值
+ * 1000 枚奖牌的真实之玉，528 是 Won 商品表中 ID 0x27、价格 50000G 的真实之玉。
+ * FoMT 的 535-571 与 MFoMT 的 627-663 是农舍书架资料页 18-54 所显示
+ * 的 37 个《A Wonderful Life》人物档案解锁等级。名称依据脚本明确传入的
+ * ShowReferencePage 参数及 ReferencePageId 表，而不是按人物位置猜测。资料
+ * 文本过滤器又在两个游戏、两个地区中分别把页面标记 32（Child）映射到 FoMT
+ * 槽 536 与 MFoMT 槽 628；目录菜单虽没有独立可选的 Child 行，存储字段真实存在。
+ * FoMT 的每日交互字段 572-579 依次涵盖当日开始时的黄金资材快照、女神／河童
+ * 每日一次献礼、两者的循环奖励计数、当日忏悔使用、自宅进入状态，以及向女神
+ * 求婚所需的教堂祝福。献礼计数是循环累计值，并不要求连续每天献礼。
+ * FoMT 的 581-585 是五组情敌婚礼各自的临时路由状态：最终婚礼到期但无法立即
+ * 进入常规分支时由事件派发器写入，教堂／入口路由会读取它，日更则在出席后清除，
+ * 或在未处理时完成结婚状态。586 累计已经度过的结婚纪念日，并用于触发第 50 次
+ * 结婚纪念事件。587-588 分别防止赛马和飞盘大会冠军力量果实被重复领取；589 是
+ * 出货箱为空时 Zack 给出的八条经营建议的循环游标。
+ * FoMT 466 与 MFoMT 527 是只写的元旦日出场景标记。两版完全对应的事件都在玩家
+ * 到达观景位置后、调用日出特效函数前立即写入 1；完整原版脚本访问记录与 MFoMT
+ * 原生存储偏移引用分析均未发现读取者。因此名称只描述已观察到的场景写入，不把
+ * 它猜成负责启用或控制特效的开关。
+ * MFoMT 的 523-526 依次对应已经确认的 Thomas 袜子送礼事件、离场路线标记、
+ * 除夕荞麦面祭事件和元旦日出事件。528-532 是 Karen、Popuri、Ann、Mary、Elli
+ * 五个初次见面事件的三阶段生命周期状态。MFoMT 的 533-547 是与男孩版相同的
+ * 15 个人物一次性料理教学状态；548-561 是相应的电视连续剧／节目游标，女孩版
+ * US/JP 使用相同顺序。
+ * MFoMT 收到联动里程碑 39-48 后，会在 562-571 排队与男孩版相同的十组一次性
+ * 人物／小矮人对话。里程碑 49-60 在 572-583 使用另一组按主题区分的传闻对话：
+ * Thomas／料理大会成绩、Murrey、森林怪物、山谷蜥蜴、Tartan、Hugh 的田径成绩、
+ * Takakura、Cody、陆龟、吉娃娃、Griffin 和会动的泰迪熊。名称严格描述英文原版
+ * 对话所说的主题。
+ * MFoMT 593 与 FoMT 507 是同一个 GameCube 联动更新临界区标记：两版脚本都在
+ * 更新 Lou／Ruby 待解锁料理计数前写入 1，完成后立即恢复为 0。592、594-596 与
+ * 597-598 分别保存 Van 唱片通知、Lou／Ruby 已学／待播放奖励／待解锁料理数，
+ * 以及 Van／Lou-or-Ruby 初次登场开放状态；595 会被该人物对话作为待播放奖励
+ * 对话计数读取。
+ * 599-610 是男女版共通的本地联动里程碑防重复字段；611-615 额外记录
+ * 女孩版飞盘、赛马、鸡、牛、羊大会十胜里程碑。616 推进 Thomas 对料理大会成绩
+ * 的分阶段回应。其底层累计胜场位于 682-687，依次为飞盘、赛马、鸡、牛、羊和
+ * 料理大会，原版均封顶 100。
+ * MFoMT 的 416-420 依次记录与 Karen、Popuri、Mary、Elli、Ann 的春季感恩节
+ * 曲奇交换；434 是 Gourmet 的对应互动状态。437、448-449、466 分别是赛马大会
+ * 会话状态、飞盘大会会话／结果以及收获祭阶段。料理祭的 443-445 依次记录玩家
+ * 是否参赛、GetCookingFestivalDishRating 返回的六级料理评价，以及用于绘制
+ * 评审桌图标的参赛料理 ItemFoodId。689-696 包含月下美人献花累计、
+ * 四项已证实成就、Gourmet 每月午餐／晚餐来访及女孩留宿事件；698-702 是五位
+ * 女孩的料理请求状态，703-704、706-707 是 Won 事件及百问测验完成状态。
+ * 709-717 记录女孩版九套电视连续剧完结，718-720 保存鱼塘的大、中、小鱼数量。
+ * 697、705 没有原版脚本访问，继续保留 UNKNOWN_SLOT 占位而不猜。
+ * MFoMT 的 690 还已在 US／JP 分别追溯到原生料理记录写入方：成功记录料理后，
+ * 比较已标记记录数与保存的料理列表总数，相等时设置完成字节；VarGet(690)
+ * 读取的就是同一字节。这是保存下来的完成标记，不是每次 VarGet 时重新统计。
+ * FoMT 的料理记录写入函数没有这一额外完成状态更新。
+ * MFoMT 的 478-480 分别是 May、Stu、Popuri 三个南瓜祭上门索要点心事件的
+ * 生命周期；481 是婚后自宅南瓜祭事件，492 是婚后自宅冬季感恩节送礼事件。
+ * 500 控制 Thomas 在冬 23 日送达星夜祭邀请信的事件，并在展示符合条件的邀请信
+ * 前写成完成。US 与 JP 使用相同槽位，并采用相同的 0=未激活、1=进行中、
+ * 2=完成状态。
+ * 483、485、487、489、491 及 493-499 按物理顺序记录玩家在冬季感恩节与
+ * Popuri、Ann、Elli、Karen、Mary、Kai、Cliff、Doctor、Rick、Gray、Won、
+ * Gourmet 的送礼互动；未使用间隙继续保留显式 UNKNOWN_SLOT。原版 Kai 对话在
+ * 选择巧克力专用回应时读取了 Karen 的 489，但随后会正确写入 Kai 的 493。
+ * 这是保留的原版交叉读取行为，
+ * 不能据此把两个符号合并。
+ * FoMT 的 250 与 MFoMT 的 258 都在对应事件后记录 Cliff 已获得酒庄长期工作；
+ * 两边的实际写入点以及周围事件族整体后移八槽共同确认了这一共享语义。
+ * FoMT 的 412-413 分别是牛祭会话状态和玩家参赛结果。
+ * MFoMT 脚本可见的真实之玉取得状态位于 618、621-626，对应与男孩版相同的七个
+ * 实体来源；原生路径可见的 619-620 分别对应赛马奖品兑换与 Won 商店购买。664-670 是女孩版的每日开始
+ * 黄金资材快照、女神／河童献礼状态与循环计数、忏悔使用和自宅进入字段。671 明确
+ * 是向河童求婚所需的教堂祝福。673-677 是五组情敌婚礼路由状态，随后 678-681
+ * 依次为结婚纪念日累计、赛马／飞盘力量果实领取状态和 Zack 空出货箱建议游标。
+ */
+enum VarId
+{
+    VAR_YEAR = 0,
+    VAR_SEASON = 1,
+    VAR_DAY = 2,
+    VAR_HOUR = 3,
+    VAR_MINUTE = 4,
+    VAR_DAY_OF_WEEK = 5,
+    VAR_WEATHER_TODAY = 6,
+    VAR_WEATHER_TOMORROW = 7,
+    VAR_PLAYER_BIRTHDAY_SEASON = 8,
+    VAR_PLAYER_BIRTHDAY_DAY = 9,
+    VAR_PLAYER_STAMINA = 10,
+    VAR_PLAYER_MAX_STAMINA = 11,
+    VAR_PLAYER_FATIGUE = 12,
+    VAR_HAS_MYSTIC_BERRY = 13,
+    VAR_FARMHOUSE_UPGRADE_LEVEL = 14,
+    VAR_COOP_UPGRADE_LEVEL = 15,
+    VAR_BARN_UPGRADE_LEVEL = 16,
+    VAR_HAS_MOUNTAIN_COTTAGE = 17,
+    VAR_HAS_TOWN_COTTAGE = 18,
+    VAR_HAS_SEASIDE_COTTAGE = 19,
+    VAR_HAS_BATHROOM = 20,
+    VAR_HAS_REFRIGERATOR = 21,
+    VAR_HAS_SHELF = 22,
+    VAR_HAS_KITCHEN = 23,
+    VAR_HAS_CARPET = 24,
+    VAR_HAS_LARGE_BED = 25,
+    VAR_HAS_MIRROR = 26,
+    VAR_HAS_CLOCK = 27,
+    VAR_HAS_VASE = 28,
+    VAR_HAS_RECORD_PLAYER = 29,
+    VAR_HAS_STOCKING = 30,
+    VAR_STOCKING_ARTICLE_ID = 31,
+    VAR_HAS_KITCHEN_KNIFE = 32,
+    VAR_HAS_KITCHEN_FRYING_PAN = 33,
+    VAR_HAS_KITCHEN_POT = 34,
+    VAR_HAS_KITCHEN_MIXER = 35,
+    VAR_HAS_KITCHEN_WHISK = 36,
+    VAR_HAS_KITCHEN_ROLLING_PIN = 37,
+    VAR_HAS_KITCHEN_OVEN = 38,
+    VAR_HAS_KITCHEN_SEASONING_SET = 39,
+    VAR_STORED_LUMBER = 40,
+    VAR_BARN_STORED_FODDER = 41,
+    VAR_COOP_STORED_CHICKEN_FEED = 42,
+    VAR_BEEHIVE_HONEY_AVAILABLE = 43,
+    VAR_RUCKSACK_UPGRADE_LEVEL = 44,
+    VAR_PLAYER_STEP_COUNT = 45,
+    /* Native child age and birthday fields (46, 48, 49) are read-only through
+     * VarSet; attempted writes leave them unchanged. Use VarGet to read them.
+     * The walking state (47) has a separate set-only operation.
+     *
+     * 孩子年龄及生日字段（46、48、49）通过 VarSet 不可写；尝试写入不会
+     * 修改字段，应通过 VarGet 读取。学步状态（47）则有单独的只置位操作。 */
+    VAR_CHILD_AGE_DAYS = 46,
+    VAR_CHILD_CAN_WALK = 47,
+    VAR_CHILD_BIRTHDAY_SEASON = 48,
+    VAR_CHILD_BIRTHDAY_DAY = 49,
+    /* Days advanced after a pregnancy event completes, not days since marriage.
+     * Native daily updates stop at exactly 60; reads do not clamp edited data.
+     *
+     * 怀孕事件完成后推进的天数，不是结婚天数。
+     * 原生日更新在恰好60时停止；读取不会钳位修改过的数据。 */
+    VAR_DAYS_SINCE_PREGNANCY_EVENT = 50,
+    VAR_WEDDING_SEASON = 51,
+    VAR_WEDDING_DAY = 52,
+    VAR_SPOUSE_CONTINUES_FAMILY_WORK = 53,
+    VAR_BUGGED_KAREN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 54,
+    VAR_BUGGED_POPURI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 55,
+    VAR_BUGGED_MARY_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 56,
+    VAR_BUGGED_ELLI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 57,
+    VAR_BUGGED_ANN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 58,
+    VAR_BUGGED_HARVEST_GODDESS_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER = 59,
+    VAR_DAYS_SINCE_KAREN_FINAL_RIVAL_EVENT = 60,
+    VAR_DAYS_SINCE_POPURI_FINAL_RIVAL_EVENT = 61,
+    VAR_DAYS_SINCE_MARY_FINAL_RIVAL_EVENT = 62,
+    VAR_DAYS_SINCE_ELLI_FINAL_RIVAL_EVENT = 63,
+    VAR_DAYS_SINCE_ANN_FINAL_RIVAL_EVENT = 64,
+    VAR_DOG_GROWTH_STAGE = 65,
+    VAR_DOG_AFFECTION = 66,
+    VAR_HAS_HORSE = 67,
+    VAR_HORSE_GROWTH_STAGE = 68,
+    VAR_HORSE_AFFECTION = 69,
+    VAR_KAREN_BLACK_HEART_EVENT_STATE = 70,
+    VAR_KAREN_PURPLE_HEART_EVENT_STATE = 71,
+    VAR_KAREN_PURPLE_HEART_EVENT_CHOICE = 72,
+    VAR_KAREN_BLUE_HEART_EVENT_STATE = 73,
+    VAR_KAREN_YELLOW_HEART_EVENT_STATE = 74,
+    VAR_KAREN_PROPOSAL_EVENT_STATE = 75,
+    VAR_KAREN_MARRIAGE_STATE = 76,
+    VAR_KAREN_NICKNAME_EVENT_STATE = 77,
+    VAR_POPURI_BLACK_HEART_EVENT_STATE = 78,
+    VAR_POPURI_PURPLE_HEART_EVENT_STATE = 79,
+    VAR_POPURI_BLUE_HEART_EVENT_STATE = 80,
+    VAR_POPURI_BLUE_HEART_EVENT_CHOICE = 81,
+    VAR_POPURI_YELLOW_HEART_EVENT_STATE = 82,
+    VAR_POPURI_YELLOW_HEART_EVENT_CHOICE = 83,
+    VAR_POPURI_PROPOSAL_EVENT_STATE = 84,
+    VAR_POPURI_MARRIAGE_STATE = 85,
+    VAR_POPURI_NICKNAME_EVENT_STATE = 86,
+    VAR_ANN_BLACK_HEART_EVENT_STATE = 87,
+    VAR_ANN_PURPLE_HEART_EVENT_STATE = 88,
+    VAR_ANN_PURPLE_HEART_EVENT_CHOICE = 89,
+    VAR_ANN_BLUE_HEART_EVENT_STATE = 90,
+    VAR_ANN_BLUE_HEART_EVENT_CHOICE = 91,
+    VAR_ANN_YELLOW_HEART_EVENT_STATE = 92,
+    VAR_ANN_YELLOW_HEART_EVENT_CHOICE = 93,
+    VAR_ANN_PROPOSAL_EVENT_STATE = 94,
+    VAR_ANN_MARRIAGE_STATE = 95,
+    VAR_ANN_NICKNAME_EVENT_STATE = 96,
+    VAR_MARY_BLACK_HEART_EVENT_STATE = 97,
+    VAR_MARY_PURPLE_HEART_EVENT_STATE = 98,
+    VAR_MARY_PURPLE_HEART_EVENT_CHOICE = 99,
+    VAR_MARY_BLUE_HEART_EVENT_STATE = 100,
+    VAR_MARY_YELLOW_HEART_EVENT_STATE = 101,
+    VAR_MARY_PROPOSAL_EVENT_STATE = 102,
+    VAR_MARY_MARRIAGE_STATE = 103,
+    VAR_MARY_NICKNAME_EVENT_STATE = 104,
+    VAR_ELLI_BLACK_HEART_EVENT_STATE = 105,
+    VAR_ELLI_PURPLE_HEART_EVENT_STATE = 106,
+    VAR_ELLI_BLUE_HEART_EVENT_STATE = 107,
+    VAR_ELLI_BLUE_HEART_EVENT_CHOICE = 108,
+    VAR_ELLI_YELLOW_HEART_EVENT_STATE = 109,
+    VAR_ELLI_PROPOSAL_EVENT_STATE = 110,
+    VAR_ELLI_MARRIAGE_STATE = 111,
+    VAR_ELLI_NICKNAME_EVENT_STATE = 112,
+    VAR_RICK_KAREN_RIVAL_EVENT_1_STATE = 113,
+    VAR_RICK_KAREN_RIVAL_EVENT_2_STATE = 114,
+    VAR_RICK_KAREN_RIVAL_EVENT_3_STATE = 115,
+    VAR_RICK_KAREN_RIVAL_EVENT_4_STATE = 116,
+    VAR_RICK_KAREN_WEDDING_EVENT_STATE = 117,
+    VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE = 118,
+    VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE = 119,
+    VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED = 120,
+    VAR_RICK_KAREN_WEDDING_MISSED = 121,
+    VAR_POPURI_KAI_RIVAL_EVENT_1_STATE = 122,
+    VAR_POPURI_KAI_RIVAL_EVENT_2_STATE = 123,
+    VAR_POPURI_KAI_RIVAL_EVENT_3_STATE = 124,
+    VAR_POPURI_KAI_RIVAL_EVENT_4_STATE = 125,
+    VAR_POPURI_KAI_WEDDING_EVENT_STATE = 126,
+    VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE = 127,
+    VAR_POPURI_KAI_WEDDING_ATTENDANCE_DEFERRED = 128,
+    VAR_POPURI_KAI_WEDDING_MISSED = 129,
+    VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE = 130,
+    VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE = 131,
+    VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE = 132,
+    VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE = 133,
+    VAR_ANN_CLIFF_WEDDING_EVENT_STATE = 134,
+    VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE = 135,
+    VAR_ANN_CLIFF_WEDDING_ATTENDANCE_DEFERRED = 136,
+    VAR_ANN_CLIFF_WEDDING_MISSED = 137,
+    VAR_MARY_GRAY_RIVAL_EVENT_1_STATE = 138,
+    VAR_MARY_GRAY_RIVAL_EVENT_2_STATE = 139,
+    VAR_MARY_GRAY_RIVAL_EVENT_3_STATE = 140,
+    VAR_MARY_GRAY_RIVAL_EVENT_4_STATE = 141,
+    VAR_MARY_GRAY_WEDDING_EVENT_STATE = 142,
+    VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE = 143,
+    VAR_MARY_GRAY_WEDDING_ATTENDANCE_DEFERRED = 144,
+    VAR_MARY_GRAY_WEDDING_MISSED = 145,
+    VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE = 146,
+    VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE = 147,
+    VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE = 148,
+    VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE = 149,
+    VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE = 150,
+    VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE = 151,
+    VAR_ELLI_DOCTOR_WEDDING_ATTENDANCE_DEFERRED = 152,
+    VAR_ELLI_DOCTOR_WEDDING_MISSED = 153,
+    VAR_TV_SHOPPING_REFRIGERATOR_DELIVERY_STATE = 154,
+    VAR_TV_SHOPPING_SHELF_DELIVERY_STATE = 155,
+    VAR_TV_SHOPPING_KITCHEN_DELIVERY_STATE = 156,
+    VAR_TV_SHOPPING_CARPET_DELIVERY_STATE = 157,
+    VAR_TV_SHOPPING_LARGE_BED_DELIVERY_STATE = 158,
+    VAR_TV_SHOPPING_KNIFE_DELIVERY_STATE = 159,
+    VAR_TV_SHOPPING_FRYING_PAN_DELIVERY_STATE = 160,
+    VAR_TV_SHOPPING_POT_DELIVERY_STATE = 161,
+    VAR_TV_SHOPPING_MIXER_DELIVERY_STATE = 162,
+    VAR_TV_SHOPPING_WHISK_DELIVERY_STATE = 163,
+    VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE = 164,
+    VAR_TV_SHOPPING_OVEN_DELIVERY_STATE = 165,
+    VAR_TV_SHOPPING_SEASONING_SET_DELIVERY_STATE = 166,
+    VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE = 167,
+    VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE = 168,
+    VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE = 169,
+    VAR_POPURI_ANNIVERSARY_EVENT_STATE = 170,
+    VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE = 171,
+    VAR_ANN_ANNIVERSARY_EVENT_STATE = 172,
+    VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE = 173,
+    VAR_ELLI_ANNIVERSARY_EVENT_STATE = 174,
+    VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE = 175,
+    VAR_KAREN_ANNIVERSARY_EVENT_STATE = 176,
+    VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE = 177,
+    VAR_MARY_ANNIVERSARY_EVENT_STATE = 178,
+    VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE = 179,
+    VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE = 180,
+    VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE = 181,
+    VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE = 182,
+    VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE = 183,
+    VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE = 184,
+    VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE = 185,
+    VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE = 186,
+    VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE = 187,
+    VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE = 188,
+    VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE = 189,
+    VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE = 190,
+    VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE = 191,
+    VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE = 192,
+    VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE = 193,
+    VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE = 194,
+    VAR_POPURI_PREGNANCY_EVENT_STATE = 195,
+    VAR_ANN_PREGNANCY_EVENT_STATE = 196,
+    VAR_ELLI_PREGNANCY_EVENT_STATE = 197,
+    VAR_KAREN_PREGNANCY_EVENT_STATE = 198,
+    VAR_MARY_PREGNANCY_EVENT_STATE = 199,
+    VAR_POPURI_CHILDBIRTH_EVENT_STATE = 200,
+    VAR_ANN_CHILDBIRTH_EVENT_STATE = 201,
+    VAR_ELLI_CHILDBIRTH_EVENT_STATE = 202,
+    VAR_KAREN_CHILDBIRTH_EVENT_STATE = 203,
+    VAR_MARY_CHILDBIRTH_EVENT_STATE = 204,
+    VAR_POPURI_CHILD_FIRST_STEPS_EVENT_STATE = 205,
+    VAR_ANN_CHILD_FIRST_STEPS_EVENT_STATE = 206,
+    VAR_ELLI_CHILD_FIRST_STEPS_EVENT_STATE = 207,
+    VAR_KAREN_CHILD_FIRST_STEPS_EVENT_STATE = 208,
+    VAR_MARY_CHILD_FIRST_STEPS_EVENT_STATE = 209,
+    VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE = 210,
+    VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE = 211,
+    VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE = 212,
+    VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE = 213,
+    VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE = 214,
+    VAR_POPURI_CHILD_INJURY_EVENT_STATE = 215,
+    VAR_ANN_CHILD_INJURY_EVENT_STATE = 216,
+    VAR_ELLI_CHILD_INJURY_EVENT_STATE = 217,
+    VAR_KAREN_CHILD_INJURY_EVENT_STATE = 218,
+    VAR_MARY_CHILD_INJURY_EVENT_STATE = 219,
+    VAR_BARLEY_FOAL_OFFER_EVENT_STATE = 220,
+    VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE = 221,
+    VAR_DAYS_SINCE_FAILED_HORSE_YEAR_EVALUATION = 222,
+    VAR_BARLEY_REPLACEMENT_FOAL_EVENT_STATE = 223,
+    VAR_FESTIVAL_DAY_ANNOUNCEMENT_EVENT_STATE = 226,
+    VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE = 227,
+    VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE = 228,
+    VAR_RICK_AND_POPURI_SICK_LILLIA_FOLLOWUP_STATE = 229,
+    VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE = 230,
+    VAR_RICK_CONFRONTS_KAI_ABOUT_POPURI_EVENT_STATE = 231,
+    VAR_KAREN_COMFORTS_LONELY_RICK_EVENT_STATE = 232,
+    VAR_POPURI_ASKS_KAI_FOR_NECKLACE_EVENT_STATE = 233,
+    VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE = 234,
+    VAR_BARLEY_AND_DOUG_DISCUSS_JOANNAS_PHONE_CALL_EVENT_STATE = 235,
+    VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE = 238,
+    VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE = 239,
+    VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE = 240,
+    VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE = 241,
+    VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE = 243,
+    VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB = 244,
+    VAR_TOLD_GRAY_ABOUT_GRAPE_HARVEST_JOB = 245,
+    VAR_TOLD_BASIL_ABOUT_GRAPE_HARVEST_JOB = 246,
+    VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB = 247,
+    VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB = 248,
+    VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE = 249,
+    VAR_CLIFF_WINERY_EMPLOYMENT_STATUS = 250,
+    VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE = 251,
+    VAR_MANNA_FLATTERS_JEFF_EVENT_STATE = 252,
+    VAR_BASIL_LETTER_ADVICE_EVENT_STATE = 253,
+    VAR_BASIL_LETTER_ADVICE_CHOICE = 254,
+    VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE = 255,
+    VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE = 256,
+    VAR_ANNA_COOKING_LESSONS_ACCEPTED = 257,
+    VAR_ANNA_COOKING_LESSON_EVENT_STATE = 258,
+    VAR_ANNA_COOKING_LESSONS_COMPLETED_COUNT = 259,
+    VAR_MARY_AND_GRAY_BOOK_AND_HEALTH_EVENT_STATE = 260,
+    VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE = 261,
+    VAR_FARM_INTRODUCTION_AND_SHIPPING_TUTORIAL_STATE = 262,
+    VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE = 263,
+    VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX = 264,
+    VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE = 265,
+    VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE = 266,
+    VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE = 267,
+    VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE = 268,
+    VAR_DAYS_SINCE_HARRIS_AJA_LETTER_ADVICE = 269,
+    VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE = 270,
+    VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE = 271,
+    VAR_ELLEN_WHITE_FLOWER_DISCOVERY_EVENT_STATE = 272,
+    VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE = 273,
+    VAR_ELLEN_KNITS_STOCKING_EVENT_STATE = 274,
+    VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE = 277,
+    VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE = 278,
+    VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE = 279,
+    VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE = 280,
+    VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE = 281,
+    VAR_KAREN_AND_DUKE_DRINKING_CONTEST_EVENT_STATE = 282,
+    VAR_WON_AND_KAREN_FIRST_MEETING_AT_ZACKS_HOUSE_EVENT_STATE = 283,
+    VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE = 284,
+    VAR_JEFF_BLOOD_TYPE_CORRECTION_EVENT_STATE = 285,
+    VAR_ELLI_STUDIES_MEDICINE_FOR_ELLENS_LEGS_EVENT_STATE = 286,
+    VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE = 287,
+    VAR_CARTER_CONFESSIONAL_DREAM_PREDICTS_GOOD_FORTUNE_EVENT_STATE = 288,
+    VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE = 289,
+    VAR_PLAYER_SNEAKS_PAST_SLEEPING_CARTER_EVENT_STATE = 290,
+    VAR_CLIFF_COLLAPSES_IN_SNOW_EVENT_STATE = 291,
+    VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE = 292,
+    VAR_CLIFF_COLLAPSE_FOLLOWUP_DELAY_DAY_COUNTER = 293,
+    VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE = 294,
+    VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE = 295,
+    VAR_DOUG_AND_DUKE_ARGUMENT_EVENT_STATE = 296,
+    VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE = 297,
+    VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE = 298,
+    VAR_ANN_AND_CLIFF_SIBLING_COMPARISON_ARGUMENT_EVENT_STATE = 299,
+    VAR_POPURI_BRINGS_CUSTOMERS_TO_KAIS_BEACH_CAFE_EVENT_STATE = 300,
+    VAR_KAI_RETURNS_FOR_SUMMER_EVENT_STATE = 301,
+    VAR_KAI_RETURN_GREETING_EVENT_STATE = 302,
+    VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE = 303,
+    VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE = 304,
+    VAR_GOTZ_WORK_SUSPENDED = 305,
+    VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE = 306,
+    VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE = 307,
+    VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE = 308,
+    VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE = 309,
+    VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE = 310,
+    VAR_WON_INTRODUCTION_EVENT_STATE = 311,
+    VAR_WON_APPLE_CHALLENGE_EVENT_STATE = 312,
+    VAR_WON_VASE_PURCHASE_EVENT_STATE = 313,
+    VAR_VAN_INTRODUCTION_EVENT_STATE = 315,
+    VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE = 318,
+    VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE = 321,
+    VAR_HARVEST_GODDESS_FIRST_OFFERING_EVENT_STATE = 322,
+    VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE = 323,
+    VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE = 324,
+    VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE = 325,
+    VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE = 326,
+    VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE = 328,
+    VAR_COLLECT_POWER_BERRY_EVENT_STATE = 329,
+    VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE = 330,
+    VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE = 331,
+    VAR_KAPPA_JEWEL_EXCHANGE_STATE = 332,
+    VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE = 337,
+    VAR_GOLDEN_LUMBER_ANGER_EVENT_TODAY_STATE = 338,
+    VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE = 339,
+    VAR_JEWELS_OF_TRUTH_FOUND_COUNT = 340,
+    VAR_JEWELS_OF_TRUTH_REWARD_STATE = 341,
+    VAR_SHOOTING_STAR_WISH_EVENT_STATE = 342,
+    VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE = 345,
+    VAR_ACHIEVEMENT_WALKED_100000_STEPS_STATE = 346,
+    VAR_ACHIEVEMENT_WALKED_1000000_STEPS_STATE = 347,
+    VAR_ACHIEVEMENT_WALKED_10000000_STEPS_STATE = 348,
+    VAR_ACHIEVEMENT_WALKED_100000000_STEPS_STATE = 349,
+    VAR_ACHIEVEMENT_WALKED_1000000000_STEPS_STATE = 350,
+    VAR_ACHIEVEMENT_SHIPPED_10000_ITEMS_STATE = 351,
+    VAR_ACHIEVEMENT_SHIPPED_100000_ITEMS_STATE = 352,
+    VAR_ACHIEVEMENT_SHIPPED_1000000_ITEMS_STATE = 353,
+    VAR_ACHIEVEMENT_SHIPPED_10000000_ITEMS_STATE = 354,
+    VAR_ACHIEVEMENT_SHIPPED_100000000_ITEMS_STATE = 355,
+    VAR_ACHIEVEMENT_SHIPPED_1000000000_ITEMS_STATE = 356,
+    VAR_ACHIEVEMENT_SHIPPED_EVERY_ITEM_KIND_STATE = 357,
+    VAR_ACHIEVEMENT_CAUGHT_10000_FISH_STATE = 358,
+    VAR_ACHIEVEMENT_CAUGHT_100000_FISH_STATE = 359,
+    VAR_ACHIEVEMENT_CAUGHT_1000000_FISH_STATE = 360,
+    VAR_ACHIEVEMENT_CAUGHT_10000000_FISH_STATE = 361,
+    VAR_ACHIEVEMENT_CAUGHT_100000000_FISH_STATE = 362,
+    VAR_ACHIEVEMENT_CAUGHT_1000000000_FISH_STATE = 363,
+    VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE = 364,
+    VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B100_STATE = 365,
+    VAR_ACHIEVEMENT_REACHED_SPRING_MINE_B200_STATE = 366,
+    VAR_ACHIEVEMENT_REACHED_SPRING_MINE_BOTTOM_STATE = 367,
+    VAR_ACHIEVEMENT_COLLECTED_EVERY_SPRING_MINE_ITEM_STATE = 368,
+    VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE = 369,
+    VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE = 370,
+    VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE = 371,
+    VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE = 372,
+    VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE = 373,
+    VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE = 374,
+    VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE = 375,
+    VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE = 376,
+    VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE = 377,
+    VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE = 378,
+    VAR_HARVEST_GODDESS_CHILD_FIRST_STEPS_EVENT_STATE = 379,
+    VAR_HARVEST_GODDESS_CHILD_INJURY_EVENT_STATE = 380,
+    VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE = 384,
+    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN = 386,
+    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI = 387,
+    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY = 388,
+    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI = 389,
+    VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN = 390,
+    VAR_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE = 391,
+    VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED = 392,
+    VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT = 394,
+    VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE = 395,
+    VAR_COOKING_FESTIVAL_PLAYER_ENTERED = 399,
+    VAR_COOKING_FESTIVAL_PLAYER_DISH_RATING = 400,
+    VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID = 401,
+    VAR_FRISBEE_TOURNAMENT_INVITATION_EVENT_STATE = 402,
+    VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED = 403,
+    VAR_FRISBEE_TOURNAMENT_RESULT = 405,
+    VAR_CHICKEN_FESTIVAL_INVITATION_EVENT_STATE = 406,
+    VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED = 407,
+    VAR_CHICKEN_FESTIVAL_RESULT = 409,
+    VAR_COW_FESTIVAL_INVITATION_EVENT_STATE = 410,
+    VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED = 411,
+    VAR_COW_FESTIVAL_SESSION_STATE = 412,
+    VAR_COW_FESTIVAL_PLAYER_RESULT = 413,
+    VAR_FIREWORKS_FESTIVAL_PARTNER = 415,
+    VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE = 416,
+    VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED = 417,
+    VAR_MUSIC_FESTIVAL_ACTIVE = 418,
+    VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE = 419,
+    VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED = 421,
+    VAR_HARVEST_FESTIVAL_SESSION_PHASE = 422,
+    VAR_UNKNOWN_022 = 423,
+    VAR_MOON_VIEWING_FESTIVAL_EVENT_STATE = 424,
+    VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX = 425,
+    VAR_FALL_FESTIVAL_HORSE_RACE_INVITATION_EVENT_STATE = 426,
+    VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED = 427,
+    VAR_FALL_FESTIVAL_HORSE_RACE_RESULT = 429,
+    VAR_SHEEP_FESTIVAL_INVITATION_EVENT_STATE = 430,
+    VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED = 431,
+    VAR_SHEEP_FESTIVAL_RESULT = 433,
+    VAR_PUMPKIN_FESTIVAL_MAY_TREAT_VISIT_STATE = 434,
+    VAR_PUMPKIN_FESTIVAL_STU_TREAT_VISIT_STATE = 435,
+    VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE = 436,
+    VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE = 437,
+    VAR_WINTER_THANKSGIVING_POPURI_VISIT_EVENT_STATE = 438,
+    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI = 439,
+    VAR_WINTER_THANKSGIVING_ANN_VISIT_EVENT_STATE = 440,
+    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ANN = 441,
+    VAR_WINTER_THANKSGIVING_ELLI_VISIT_EVENT_STATE = 442,
+    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI = 443,
+    VAR_WINTER_THANKSGIVING_KAREN_VISIT_EVENT_STATE = 444,
+    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN = 445,
+    VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE = 446,
+    VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY = 447,
+    VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE = 448,
+    VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX = 450,
+    VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED = 451,
+    VAR_STARRY_NIGHT_ANN_INVITATION_HANDLED = 452,
+    VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED = 453,
+    VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED = 454,
+    VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED = 455,
+    VAR_STARRY_NIGHT_POPURI_EVENT_STATE = 456,
+    VAR_STARRY_NIGHT_ANN_EVENT_STATE = 457,
+    VAR_STARRY_NIGHT_ELLI_EVENT_STATE = 458,
+    VAR_STARRY_NIGHT_KAREN_EVENT_STATE = 459,
+    VAR_STARRY_NIGHT_MARY_EVENT_STATE = 460,
+    VAR_STARRY_NIGHT_FARMHOUSE_SPOUSE_EVENT_STATE = 461,
+    VAR_THOMAS_STOCKING_DELIVERY_EVENT_STATE = 462,
+    VAR_THOMAS_STOCKING_GIFT_SELECTION = 463,
+    VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE = 464,
+    VAR_NEW_YEAR_SUNRISE_EVENT_STATE = 465,
+    VAR_RECIPE_LEARNED_FROM_LILLIA = 467,
+    VAR_RECIPE_LEARNED_FROM_BARLEY = 468,
+    VAR_RECIPE_LEARNED_FROM_SAIBARA = 469,
+    VAR_RECIPE_LEARNED_FROM_MANNA = 470,
+    VAR_RECIPE_LEARNED_FROM_BASIL = 471,
+    VAR_RECIPE_LEARNED_FROM_HARRIS = 472,
+    VAR_RECIPE_LEARNED_FROM_ELLEN = 473,
+    VAR_RECIPE_LEARNED_FROM_SASHA = 474,
+    VAR_RECIPE_LEARNED_FROM_DOCTOR = 475,
+    VAR_RECIPE_LEARNED_FROM_CARTER = 476,
+    VAR_RECIPE_LEARNED_FROM_DOUG = 477,
+    VAR_RECIPE_LEARNED_FROM_KAI = 478,
+    VAR_RECIPE_LEARNED_FROM_GOTZ = 479,
+    VAR_RECIPE_LEARNED_FROM_ZACK = 480,
+    VAR_RECIPE_LEARNED_FROM_CHEF = 481,
+    VAR_TV_CARD_COLLECTOR_CHISATO_EPISODE_INDEX = 482,
+    VAR_TV_MY_DEAR_PRINCESS_EPISODE_INDEX = 483,
+    VAR_TV_DUELING_CHEFS_EPISODE_INDEX = 484,
+    VAR_TV_FAIRY_AND_ME_HIS_STORY_EPISODE_INDEX = 485,
+    VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX = 486,
+    VAR_TV_AARON_CHANGES_EPISODE_INDEX = 487,
+    VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX = 488,
+    VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX = 489,
+    VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX = 490,
+    VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX = 491,
+    VAR_TV_MINE_RESEARCH_GROUP_EPISODE_INDEX = 492,
+    VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX = 493,
+    VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS = 494,
+    VAR_TV_FISHING_HOUR_SEGMENT_INDEX = 495,
+    VAR_GAMECUBE_LINK_VAN_DIALOGUE_PENDING = 496,
+    /* These fields are consumed by the same linked Inner Inn cook represented
+     * as Lou-or-Ruby above. FoMT-US `Lou`, MFoMT-US `Ruby`, and Japanese `ルウ` do not
+     * create separate characters or target-specific variable domains.
+     *
+     * 这些字段由上方以 Lou-or-Ruby 表示的同一位联动旅馆厨师使用。FoMT-US 的
+     * `Lou`、MFoMT-US 的 `Ruby` 与日版的 `ルウ`，并不代表不同人物或目标版本
+     * 专属变量域。 */
+    VAR_GAMECUBE_LINK_LOU_OR_RUBY_DIALOGUE_PENDING = 497,
+    VAR_GAMECUBE_LINK_ELLEN_DIALOGUE_PENDING = 498,
+    VAR_GAMECUBE_LINK_BARLEY_DIALOGUE_PENDING = 499,
+    VAR_GAMECUBE_LINK_RICK_DIALOGUE_PENDING = 500,
+    VAR_GAMECUBE_LINK_THOMAS_DIALOGUE_PENDING = 501,
+    VAR_GAMECUBE_LINK_JEFF_DIALOGUE_PENDING = 502,
+    VAR_GAMECUBE_LINK_CARTER_DIALOGUE_PENDING = 503,
+    VAR_GAMECUBE_LINK_GOTZ_DIALOGUE_PENDING = 504,
+    VAR_GAMECUBE_LINK_HARVEST_SPRITES_DIALOGUE_PENDING = 505,
+    VAR_GAMECUBE_LINK_VAN_ALBUM_UNLOCK_DIALOGUE_PENDING = 506,
+    VAR_GAMECUBE_LINK_LOU_OR_RUBY_RECIPES_LEARNED = 508,
+    VAR_GAMECUBE_LINK_LOU_OR_RUBY_REWARD_DIALOGUES_PENDING = 509,
+    VAR_GAMECUBE_LINK_LOU_OR_RUBY_RECIPE_UNLOCKS_PENDING = 510,
+    VAR_GAMECUBE_LINK_VAN_INTRODUCTION_AVAILABLE = 511,
+    VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE = 512,
+    VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED = 513,
+    VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED = 514,
+    VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED = 515,
+    VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED = 516,
+    VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED = 517,
+    VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED = 518,
+    VAR_GAMECUBE_LINK_ONE_MILLION_STEPS_MILESTONE_RECORDED = 519,
+    VAR_GAMECUBE_LINK_FIFTY_YEARS_MILESTONE_RECORDED = 520,
+    VAR_GAMECUBE_LINK_TEN_THOUSAND_FISH_CAUGHT_MILESTONE_RECORDED = 521,
+    VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED = 522,
+    VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED = 523,
+    VAR_GAMECUBE_LINK_MYTHIC_TOOL_MILESTONE_RECORDED = 524,
+    VAR_GAMECUBE_LINK_LEVEL = 525,
+    VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED = 526,
+    VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED = 527,
+    VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON = 528,
+    VAR_JEWEL_OF_TRUTH_FROM_CALENDAR_COLLECTED = 529,
+    VAR_JEWEL_OF_TRUTH_FROM_BOOKSHELF_COLLECTED = 530,
+    VAR_JEWEL_OF_TRUTH_FROM_HARVEST_GODDESS_MATH_QUIZ_COLLECTED = 531,
+    VAR_JEWEL_OF_TRUTH_FROM_DOG_HOUSE_COLLECTED = 532,
+    VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED = 533,
+    VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED = 534,
+    VAR_GAMECUBE_LINK_AWL_PLAYER_PROFILE_LEVEL = 535,
+    VAR_GAMECUBE_LINK_AWL_CHILD_PROFILE_LEVEL = 536,
+    VAR_GAMECUBE_LINK_AWL_TAKAKURA_PROFILE_LEVEL = 537,
+    VAR_GAMECUBE_LINK_AWL_ROMANA_PROFILE_LEVEL = 538,
+    VAR_GAMECUBE_LINK_AWL_LUMINA_PROFILE_LEVEL = 539,
+    VAR_GAMECUBE_LINK_AWL_SEBASTIAN_PROFILE_LEVEL = 540,
+    VAR_GAMECUBE_LINK_AWL_WALLY_PROFILE_LEVEL = 541,
+    VAR_GAMECUBE_LINK_AWL_CHRIS_PROFILE_LEVEL = 542,
+    VAR_GAMECUBE_LINK_AWL_HUGH_PROFILE_LEVEL = 543,
+    VAR_GAMECUBE_LINK_AWL_GRANT_PROFILE_LEVEL = 544,
+    VAR_GAMECUBE_LINK_AWL_SAMANTHA_PROFILE_LEVEL = 545,
+    VAR_GAMECUBE_LINK_AWL_KATE_PROFILE_LEVEL = 546,
+    VAR_GAMECUBE_LINK_AWL_GALEN_PROFILE_LEVEL = 547,
+    VAR_GAMECUBE_LINK_AWL_NINA_PROFILE_LEVEL = 548,
+    VAR_GAMECUBE_LINK_AWL_DARYL_PROFILE_LEVEL = 549,
+    VAR_GAMECUBE_LINK_AWL_GUSTAFA_PROFILE_LEVEL = 550,
+    VAR_GAMECUBE_LINK_AWL_CODY_PROFILE_LEVEL = 551,
+    VAR_GAMECUBE_LINK_AWL_KASSEY_PROFILE_LEVEL = 552,
+    VAR_GAMECUBE_LINK_AWL_PATRICK_PROFILE_LEVEL = 553,
+    VAR_GAMECUBE_LINK_AWL_MURREY_PROFILE_LEVEL = 554,
+    VAR_GAMECUBE_LINK_AWL_TIM_PROFILE_LEVEL = 555,
+    VAR_GAMECUBE_LINK_AWL_LOU_OR_RUBY_PROFILE_LEVEL = 556,
+    VAR_GAMECUBE_LINK_AWL_NAMI_PROFILE_LEVEL = 557,
+    VAR_GAMECUBE_LINK_AWL_ROCK_PROFILE_LEVEL = 558,
+    VAR_GAMECUBE_LINK_AWL_GRIFFIN_PROFILE_LEVEL = 559,
+    VAR_GAMECUBE_LINK_AWL_MUFFY_PROFILE_LEVEL = 560,
+    VAR_GAMECUBE_LINK_AWL_CARTER_PROFILE_LEVEL = 561,
+    VAR_GAMECUBE_LINK_AWL_FLORA_PROFILE_LEVEL = 562,
+    VAR_GAMECUBE_LINK_AWL_VESTA_PROFILE_LEVEL = 563,
+    VAR_GAMECUBE_LINK_AWL_MARLIN_PROFILE_LEVEL = 564,
+    VAR_GAMECUBE_LINK_AWL_CELIA_PROFILE_LEVEL = 565,
+    VAR_GAMECUBE_LINK_AWL_HARDY_PROFILE_LEVEL = 566,
+    VAR_GAMECUBE_LINK_AWL_VAN_PROFILE_LEVEL = 567,
+    VAR_GAMECUBE_LINK_AWL_MOOKY_PROFILE_LEVEL = 568,
+    VAR_GAMECUBE_LINK_AWL_NAK_PROFILE_LEVEL = 569,
+    VAR_GAMECUBE_LINK_AWL_NIC_PROFILE_LEVEL = 570,
+    VAR_GAMECUBE_LINK_AWL_FLAK_PROFILE_LEVEL = 571,
+    VAR_GOLDEN_LUMBER_WAS_ON_FARM_AT_DAY_START = 572,
+    VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY = 573,
+    VAR_HARVEST_GODDESS_OFFERING_REWARD_CYCLE = 574,
+    VAR_KAPPA_CUCUMBER_OFFERING_MADE_TODAY = 575,
+    VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE = 576,
+    VAR_CHURCH_CONFESSION_USED_TODAY = 577,
+    VAR_ENTERED_FARMHOUSE_TODAY = 578,
+    VAR_HARVEST_GODDESS_MARRIAGE_BLESSING_RECEIVED = 579,
+    VAR_SHARED_CALLED_SCRIPT_ARGUMENT = 580,
+    VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE = 581,
+    VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE = 582,
+    VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE = 583,
+    VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE = 584,
+    VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE = 585,
+    VAR_WEDDING_ANNIVERSARIES_ELAPSED = 586,
+    VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED = 587,
+    VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED = 588,
+    VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE = 589,
+    /* Unknown variables whose matching FoMT/MFoMT fields are proven by native
+     * table layout and surrounding event anchors use one stable VAR_UNKNOWN_NNN
+     * identity. The number is a logical audit identity, not a physical slot;
+     * each target branch binds it to that ROM's actual slot. Unrelated or
+     * unreferenced fields without a proven match retain VAR_UNKNOWN_SLOT_NNN.
+     *
+     * 已由原生变量表布局和相邻事件锚点证明男女版对应关系、但尚未确认具体用途的
+     * 变量，共用稳定的 VAR_UNKNOWN_NNN 逻辑身份。该编号是审计编号，不是物理槽；
+     * 各目标分支仍绑定到对应 ROM 的实际槽。没有可靠对应关系或完全未引用的字段
+     * 继续保留 VAR_UNKNOWN_SLOT_NNN。 */
+    VAR_UNKNOWN_001 = 224,
+    VAR_UNKNOWN_002 = 225,
+    VAR_UNKNOWN_003 = 236,
+    VAR_UNKNOWN_004 = 237,
+    VAR_UNKNOWN_005 = 242,
+    VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED = 275,
+    VAR_UNKNOWN_006 = 276,
+    VAR_UNKNOWN_007 = 314,
+    VAR_UNKNOWN_008 = 316,
+    VAR_UNKNOWN_009 = 317,
+    VAR_UNKNOWN_010 = 319,
+    VAR_UNKNOWN_011 = 320,
+    VAR_UNKNOWN_012 = 327,
+    VAR_UNKNOWN_013 = 333,
+    VAR_UNKNOWN_SLOT_334 = 334,
+    VAR_UNKNOWN_014 = 335,
+    VAR_UNKNOWN_015 = 336,
+    VAR_UNKNOWN_016 = 343,
+    VAR_UNKNOWN_017 = 344,
+    VAR_UNKNOWN_018 = 381,
+    VAR_UNKNOWN_019 = 382,
+    VAR_UNKNOWN_020 = 383,
+    VAR_UNKNOWN_021 = 385,
+    VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE = 393,
+    VAR_COOKING_FESTIVAL_ACTIVE = 396,
+    VAR_COOKING_FESTIVAL_DISH_CATEGORY = 397,
+    VAR_COOKING_FESTIVAL_COMPLETED = 398,
+    VAR_BEACH_DAY_FESTIVAL_ACTIVE = 404,
+    VAR_CHICKEN_FESTIVAL_ACTIVE = 408,
+    VAR_FIREWORKS_FESTIVAL_ACTIVE = 414,
+    VAR_HARVEST_FESTIVAL_ACTIVE = 420,
+    VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE = 428,
+    VAR_SHEEP_FESTIVAL_ACTIVE = 432,
+    VAR_UNKNOWN_SLOT_449 = 449,
+    VAR_NEW_YEAR_SUNRISE_SCENE_WRITE_MARKER = 466,
+    VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS = 507,
+};
+
+/* Weather values used by both current- and next-day weather variables. The
+ * order is confirmed by the forecast branches in all four ROMs.
+ *
+ * 今日与明日天气变量共用的天气值；顺序已经由四套 ROM 的天气预报分支确认。 */
+enum Weather
+{
+    WEATHER_SUNNY = 0,
+    WEATHER_RAIN = 1,
+    WEATHER_SNOW = 2,
+    WEATHER_TYPHOON = 3,
+    WEATHER_SNOWSTORM = 4,
+};
+
+
+// Script-only value types and relationships.
+/* Open signed map-space X coordinate shared by entity placement, map loading,
+ * event-camera movement, relative entity offsets, and temporary event icons. X(value) is a typed
+ * identity wrapper: it preserves the exact integer and emits no callable or runtime
+ * operation. Negative coordinates therefore use ordinary C spelling such as
+ * X(-122). The wrappers distinguish coordinate axes without pretending that
+ * the open coordinate domain is a finite enum. The callable determines whether
+ * the value is an absolute position or a displacement; X/Y only identify axes.
+ *
+ * 实体定位、地图加载、事件镜头移动、相对实体位移及临时事件图标共用的开放有符号地图空间 X 坐标。
+ * X(value) 是带类型的恒等包装：它保留精确整数，不产生 callable
+ * 或运行时操作。因此负坐标使用普通 C 写法，例如 X(-122)。该包装可以区分坐标
+ * 轴，同时不会把开放坐标域伪装成有限枚举。值是绝对位置还是位移由 callable
+ * 决定，X/Y 只标明坐标轴。 */
+typedef int MapSpaceX;
+
+/* Open signed map-space Y coordinate paired with MapSpaceX. Y(value) is
+ * the corresponding typed identity wrapper and uses the same local-map pixel
+ * space without implying a world-map coordinate.
+ *
+ * 与 MapSpaceX 配套的开放有符号地图空间 Y 坐标。Y(value) 是相应的带类型
+ * 恒等包装，使用同一张局部地图的像素空间，不表示世界大地图坐标。 */
+typedef int MapSpaceY;
+
+/* Values of this type come from fomt_scripts.mary.h. The ordered script table
+ * supplies the actual symbols for the selected ROM target.
+ *
+ * 此类型的值来自 fomt_scripts.mary.h；有序脚本表为当前 ROM 目标提供实际符号。 */
+typedef int ScriptId;
+
+mary_typed_identity(MapSpaceX, X);
+mary_typed_identity(MapSpaceY, Y);
+
+/* Tool experience value for one tool family; emitted as a plain integer.
+ *
+ * 一类农具的经验值；输出时保持普通整数。
+ */
+typedef int MaryItemToolExperienceValue;
+
+/* Number of animals with festival-win records; emitted as a plain integer.
+ *
+ * 拥有祭典优胜记录的动物数量；输出时保持普通整数。
+ */
+typedef int MaryFestivalWinningAnimalCount;
 
 mary_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
 mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
@@ -8672,10 +8525,10 @@ mary_var_type(VAR_CHURCH_CONFESSION_USED_TODAY, Bool);
 mary_var_type(VAR_ENTERED_FARMHOUSE_TODAY, Bool);
 mary_var_type(VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED, Bool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_FARM_ANIMALS_MAX_AFFECTION_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED, Bool);
-mary_var_type(VAR_GAMECUBE_LINK_ALL_VILLAGERS_MAX_FRIENDSHIP_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_FIFTY_YEARS_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_GOLDEN_LUMBER_ON_FARM_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_MOUNTAIN_AND_SEASIDE_COTTAGES_MILESTONE_RECORDED, Bool);
@@ -8683,7 +8536,7 @@ mary_var_type(VAR_GAMECUBE_LINK_MYTHIC_TOOL_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_ONE_MILLION_STEPS_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_TEN_THOUSAND_FISH_CAUGHT_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_UPDATE_IN_PROGRESS, Bool);
-mary_var_type(VAR_GAMECUBE_LINK_VACATION_VILLA_MILESTONE_RECORDED, Bool);
+mary_var_type(VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED, Bool);
 mary_var_type(VAR_GAMECUBE_LINK_AWL_PLAYER_PROFILE_LEVEL, AwlProfileLevel);
 mary_var_type(VAR_GAMECUBE_LINK_AWL_CHILD_PROFILE_LEVEL, AwlProfileLevel);
 mary_var_type(VAR_GAMECUBE_LINK_AWL_TAKAKURA_PROFILE_LEVEL, AwlProfileLevel);
@@ -9281,7 +9134,7 @@ mary_callable_parameter_type_when(OpenNameEntry, 0, NAME_ENTRY_SPOUSE_NICKNAME, 
  * 鸡时，以下元数据恢复鸡槽位符号。祭典参赛选择器使用另一套
  * FESTIVAL_ANIMAL_* 判别顺序。 */
 mary_callable_parameter_type_when(DoesAnimalExist, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
+mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_CHICKEN, 2, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_CHICKEN, 1, AnimalChickenSlotIndex);
@@ -9299,8 +9152,8 @@ mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_HORSE, 1
 mary_callable_parameter_type_when(HasAnimalBeenTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(SetAnimalTalkedTo, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
-mary_callable_parameter_type_when(GetAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_HORSE, 2, AnimalIgnoredPetIndexArgument);
+mary_callable_parameter_type_when(SetTextVariableToAnimalName, 1, ANIMAL_KIND_DOG, 2, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(AddAnimalAffection, 0, ANIMAL_KIND_DOG, 1, AnimalIgnoredPetIndexArgument);
 mary_callable_parameter_type_when(IsAnimalUnhappy, 0, ANIMAL_KIND_HORSE, 1, AnimalIgnoredPetIndexArgument);
@@ -9320,11 +9173,4 @@ mary_callable_parameter_type_when(GetAnimalGrowthStage, 0, ANIMAL_KIND_DOG, 1, A
 mary_callable_return_type_when(GetContestAnimalIndex, 0, ANIMAL_KIND_CHICKEN, AnimalChickenSlotIndex);
 mary_callable_return_type_when(SelectFestivalAnimal, 0, FESTIVAL_ANIMAL_CHICKEN, AnimalChickenSlotIndex);
 
-#if !defined(MARY_C)
-#undef mary_typed_identity
-#undef mary_type_subset
-#undef mary_var_type
-#undef mary_callable_return_type_when
-#undef mary_callable_return_type_when_callable
-#undef mary_callable_parameter_type_when
-#endif
+#endif // GUARD_FOMT_CONSTANTS_MARY_H

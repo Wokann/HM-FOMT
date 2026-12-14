@@ -12,7 +12,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
         if (IsPlayerRidingHorse() == TRUE)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationTransition_EnterFarmhouseSecondExtensionWithDailyEventDispatch);
+            TalkMessageInstant(gText_LocationTransition_EnterFarmhouseSecondExtensionWithDailyEventDispatch);
             TalkClose();
             return;
         }

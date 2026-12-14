@@ -11,7 +11,7 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
     {
         return;
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
         if (PlayerOwnsTool(ITEM_TOOL_BLUE_FEATHER) != TRUE)
         {

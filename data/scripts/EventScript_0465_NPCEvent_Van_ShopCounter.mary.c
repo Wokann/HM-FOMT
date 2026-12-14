@@ -15,7 +15,7 @@ void EventScript_0465_NPCEvent_Van_ShopCounter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_RIGHT)
     {
-        if (GetEntityLocation(ENTITY_VAN) == MAP_INN_2F)
+        if (GetEntityMap(ENTITY_VAN) == MAP_INN_2F)
         {
             MarkNpcSpokenTo(ENTITY_VAN);
             TalkOpen();

@@ -519,7 +519,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_BASIL))
+                    switch (GetEntityMap(ENTITY_BASIL))
                     {
                         case MAP_BASIL_HOUSE_2F:
                             if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)

@@ -11,7 +11,7 @@ void EventScript_0169_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRe
         if (IsPlayerRidingHorse() == TRUE)
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRestriction);
+            TalkMessageInstant(gText_LocationTransition_EnterFarmhouseFirstExtensionWithHorseRestriction);
             TalkClose();
             return;
         }

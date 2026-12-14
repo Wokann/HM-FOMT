@@ -226,7 +226,7 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     {
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    AddCharacterLove(ENTITY_ELLI, 3000);
+    AddMarriageCandidateLove(ENTITY_ELLI, 3000);
     AddNpcFriendship(ENTITY_STU, 20);
     AddNpcFriendship(ENTITY_ELLEN, 20);
     AddNpcFriendship(ENTITY_DOCTOR, 20);

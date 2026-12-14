@@ -1015,7 +1015,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
     }
     else
     {
-        switch (GetEntityLocation(ENTITY_CHILD))
+        switch (GetEntityMap(ENTITY_CHILD))
         {
             case MAP_FARMHOUSE:
                 if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)

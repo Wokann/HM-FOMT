@@ -60,7 +60,7 @@ void EventScript_0342_LocationInteraction_FarmhouseBedSleepForDayChoice(void)
                 }
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_HIGH_JUMP);
                 WaitFrames(12);
-                MoveEntityXToRaw(ENTITY_PLAYER, X(GetEntityX(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME);
+                MoveEntityXToQ16(ENTITY_PLAYER, X(GetEntityX(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME);
                 WaitFrames(32);
                 switch (VarGet(VAR_FARMHOUSE_UPGRADE_LEVEL))
                 {

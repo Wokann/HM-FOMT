@@ -2,6 +2,7 @@
 #include "constants/calendar.h"
 #include "constants/weather.h"
 #include "config.h"
+#include "constants/field.h"
 #include "field.hh"
 #include "field_data.hh"
 #include "fomt_scripts.mary.h"
@@ -1054,13 +1055,13 @@ u16 const * FieldPlot::GetGroundTiles() const
     u16 const soil = soil_state;
     switch (soil)
     {
-        case 0:
+        case FIELD_SOIL_UNTILLED:
             return gFieldPlotUntilledGroundTiles;
 
-        case 1:
+        case FIELD_SOIL_TILLED:
             return gFieldPlotTilledGroundTiles;
 
-        case 2:
+        case FIELD_SOIL_WATERED:
             return gFieldPlotWateredGroundTiles;
 
         case 3:
@@ -1076,13 +1077,13 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
     FieldPlotRenderData const * variants = gFieldPlotTypeDefinitions[GetContentsType()].render_variants;
     fu8 variant_index = UINT8_MAX;
 
-    if (static_cast<int>(contents_stage) == 0)
+    if (static_cast<int>(contents_stage) == FIELD_STAGE_EMPTY)
         return &gFieldPlotEmptyOverlayTiles;
 
-    if (static_cast<int>(contents_stage) == 1)
+    if (static_cast<int>(contents_stage) == FIELD_STAGE_SEEDED)
         return &gFieldPlotSeededOverlayTiles;
 
-    if (GetContentsType() != 0x14)
+    if (GetContentsType() != FIELD_PLOT_PASTURE_GRASS)
     {
         switch (static_cast<int>(contents_stage))
         {
@@ -1106,7 +1107,7 @@ FieldPlotRenderData const * FieldPlot::GetOverlayTiles(FieldPlot const * below, 
                 variant_index = gFieldPlotTypeDefinitions[GetContentsType()].state_6_variant_index;
                 break;
 
-            case 8:
+            case FIELD_STAGE_OBJECT:
                 if (GetSoilState() != 3)
                     variant_index = 0;
                 else

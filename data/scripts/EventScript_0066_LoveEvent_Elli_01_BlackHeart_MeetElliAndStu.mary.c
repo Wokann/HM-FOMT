@@ -224,7 +224,7 @@ void EventScript_0066_LoveEvent_Elli_01_BlackHeart_MeetElliAndStu(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_DOCTOR, 20);
             AddNpcFriendship(ENTITY_STU, 20);
             TalkClose();
@@ -268,7 +268,7 @@ void EventScript_0066_LoveEvent_Elli_01_BlackHeart_MeetElliAndStu(void)
             VarSet(VAR_ELLI_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_ELLI, 3000);
+            AddMarriageCandidateLove(ENTITY_ELLI, 3000);
             AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
             TalkClose();
             TalkOpen();

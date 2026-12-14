@@ -20,7 +20,7 @@ void EventScript_0344_SystemMenu_Bookshelf(void)
         case CHOICE_OPTION_2:
             if (GetSavedLetterCount() == 0)
             {
-                TalkAppendMessage(gText_SystemMenu_Bookshelf_NoLetterInside);
+                TalkMessageInstant(gText_SystemMenu_Bookshelf_NoLetterInside);
                 TalkClose();
             }
             else

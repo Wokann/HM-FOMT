@@ -11,7 +11,7 @@ void EventScript_0362_LocationTransition_EnterHarvestSpritesHutWithAccessGuard(v
     {
         var_0 = FALSE;
         var_1 = VarGet(VAR_HOUR);
-        if (GetEntityLocation(ENTITY_STAID) != MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_NAPPY) != MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_BOLD) != MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_CHEF) != MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_AQUA) != MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_HOGGY) != MAP_HARVEST_SPRITES_HUT && GetEntityLocation(ENTITY_TIMID) != MAP_HARVEST_SPRITES_HUT)
+        if (GetEntityMap(ENTITY_STAID) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_NAPPY) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_BOLD) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_CHEF) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_AQUA) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_HOGGY) != MAP_HARVEST_SPRITES_HUT && GetEntityMap(ENTITY_TIMID) != MAP_HARVEST_SPRITES_HUT)
         {
             var_0 = FALSE;
         }

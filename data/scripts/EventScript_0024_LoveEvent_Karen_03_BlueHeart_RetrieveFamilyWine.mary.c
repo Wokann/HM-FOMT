@@ -81,7 +81,7 @@ void EventScript_0024_LoveEvent_Karen_03_BlueHeart_RetrieveFamilyWine(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_KAREN, 3000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 3000);
             AddNpcFriendship(ENTITY_SASHA, 20);
             AddNpcFriendship(ENTITY_JEFF, 20);
             AddNpcFriendship(ENTITY_DUKE, 20);
@@ -290,7 +290,7 @@ void EventScript_0024_LoveEvent_Karen_03_BlueHeart_RetrieveFamilyWine(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));

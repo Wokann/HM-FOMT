@@ -8,7 +8,7 @@ void EventScript_1154_FestivalEvent_ChickenFestival_PostTournamentDialogue_Rick(
 {
     int var_0;
     var_0 = GetContestAnimalIndex(ANIMAL_KIND_CHICKEN);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_0);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_0);
     if (HasMetNpc(ENTITY_RICK) == FALSE)
     {
         MarkNpcSpokenTo(ENTITY_RICK);

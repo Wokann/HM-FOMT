@@ -900,11 +900,11 @@ extern "C" u32 GetDogEffectOffsetKind(u32 growth_stage)
     switch (growth_stage)
     {
     case ANIMAL_PET_GROWTH_STAGE_YOUNG:
-        return 6;
+        return ENTITY_EFFECT_OFFSET_SMALL_ANIMAL;
     case ANIMAL_PET_GROWTH_STAGE_ADULT:
-        return 8;
+        return ENTITY_EFFECT_OFFSET_DOG;
     }
-    return 6;
+    return ENTITY_EFFECT_OFFSET_SMALL_ANIMAL;
 }
 
 EntityVisualController * DogActor::CreateVisualController()
@@ -1309,11 +1309,11 @@ extern "C" u32 GetHorseEffectOffsetKind(u32 growth_stage)
 {
     switch (growth_stage) {
     case ANIMAL_PET_GROWTH_STAGE_YOUNG:
-        return 14;
+        return ENTITY_EFFECT_OFFSET_FOAL;
     case ANIMAL_PET_GROWTH_STAGE_ADULT:
-        return 15;
+        return ENTITY_EFFECT_OFFSET_HORSE;
     }
-    return 14;
+    return ENTITY_EFFECT_OFFSET_FOAL;
 }
 
 EntityVisualController * HorseActor::CreateVisualController()
@@ -1584,11 +1584,11 @@ extern "C" u32 GetChickenEffectOffsetKind(u32 growth_stage)
     switch (growth_stage)
     {
     case ANIMAL_CHICKEN_GROWTH_STAGE_CHICK:
-        return 6;
+        return ENTITY_EFFECT_OFFSET_SMALL_ANIMAL;
     case ANIMAL_CHICKEN_GROWTH_STAGE_ADULT:
-        return 7;
+        return ENTITY_EFFECT_OFFSET_CHICKEN;
     }
-    return 6;
+    return ENTITY_EFFECT_OFFSET_SMALL_ANIMAL;
 }
 
 EntityVisualController * ChickenActor::CreateVisualController()
@@ -2009,13 +2009,13 @@ extern "C" u32 GetCowEffectOffsetKind(u32 growth_stage)
     switch (growth_stage)
     {
     case ANIMAL_COW_GROWTH_STAGE_CALF:
-        return 9;
+        return ENTITY_EFFECT_OFFSET_CALF;
     case ANIMAL_COW_GROWTH_STAGE_YOUNG:
-        return 0xB;
+        return ENTITY_EFFECT_OFFSET_YOUNG_COW;
     case ANIMAL_COW_GROWTH_STAGE_ADULT:
-        return 0xC;
+        return ENTITY_EFFECT_OFFSET_COW;
     }
-    return 9;
+    return ENTITY_EFFECT_OFFSET_CALF;
 }
 
 EntityVisualController * CowActor::CreateVisualController()
@@ -2433,11 +2433,11 @@ extern "C" u32 GetSheepEffectOffsetKind(u32 growth_stage)
     switch (growth_stage)
     {
     case ANIMAL_SHEEP_GROWTH_STAGE_LAMB:
-        return 0xA;
+        return ENTITY_EFFECT_OFFSET_LAMB;
     case ANIMAL_SHEEP_GROWTH_STAGE_ADULT:
-        return 0xD;
+        return ENTITY_EFFECT_OFFSET_SHEEP;
     }
-    return 0xA;
+    return ENTITY_EFFECT_OFFSET_LAMB;
 }
 
 EntityVisualController * SheepActor::CreateVisualController()

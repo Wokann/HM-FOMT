@@ -13,7 +13,7 @@ void EventScript_0098_LocationInteraction_InspectWaterTank(void)
     if (VarGet(VAR_JEWEL_OF_TRUTH_FROM_WATER_TANK_COLLECTED) == TRUE)
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectWaterTank_Label);
+        TalkMessageInstant(gText_LocationInteraction_InspectWaterTank_Label);
     }
     else
     {
@@ -36,7 +36,7 @@ void EventScript_0098_LocationInteraction_InspectWaterTank(void)
         else
         {
             TalkOpen();
-            TalkAppendMessage(gText_LocationInteraction_InspectWaterTank_Label);
+            TalkMessageInstant(gText_LocationInteraction_InspectWaterTank_Label);
         }
     }
     TalkClose();

@@ -18,7 +18,7 @@ void EventScript_0767_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling(void)
     }
     SetEntityPosition(ENTITY_DOCTOR, X(422), Y(556), FACING_UP);
     SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
-    if (GetEntityLocation(ENTITY_GOTZ) == MAP_MOTHERS_HILL_MIDDLE)
+    if (GetEntityMap(ENTITY_GOTZ) == MAP_MOTHERS_HILL_MIDDLE)
     {
         HideEntity(ENTITY_GOTZ);
     }

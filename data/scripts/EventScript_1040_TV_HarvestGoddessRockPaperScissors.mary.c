@@ -97,17 +97,17 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     {
                         case 0:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_DRAW;
                             break;
                         case 1:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
                             break;
                         case 2:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_LOSS;
                             break;
                     }
@@ -118,17 +118,17 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     {
                         case 0:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_LOSS;
                             break;
                         case 1:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_DRAW;
                             break;
                         case 2:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
                             break;
                     }
@@ -139,17 +139,17 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     {
                         case 0:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
                             break;
                         case 1:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_LOSS;
                             break;
                         case 2:
                             TalkOpen();
-                            TalkAppendMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw);
+                            TalkMessageInstant(gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw);
                             var_2 = HARVEST_GODDESS_GAME_ROUND_DRAW;
                             break;
                     }

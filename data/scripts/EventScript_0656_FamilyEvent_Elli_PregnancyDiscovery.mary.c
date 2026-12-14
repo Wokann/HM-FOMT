@@ -114,7 +114,7 @@ void EventScript_0656_FamilyEvent_Elli_PregnancyDiscovery(void)
     WaitFrames(30);
     MarkNpcSpokenTo(ENTITY_ELLI);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
-    AddCharacterLove(ENTITY_ELLI, 3000);
+    AddMarriageCandidateLove(ENTITY_ELLI, 3000);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     VarSet(VAR_ELLI_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

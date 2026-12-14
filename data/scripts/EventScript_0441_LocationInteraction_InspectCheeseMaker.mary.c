@@ -51,7 +51,7 @@ void EventScript_0441_LocationInteraction_InspectCheeseMaker(void)
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectCheeseMaker);
+        TalkMessageInstant(gText_LocationInteraction_InspectCheeseMaker);
         TalkClose();
     }
 }

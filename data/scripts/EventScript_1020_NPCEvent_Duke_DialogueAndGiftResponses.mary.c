@@ -491,7 +491,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_DUKE))
+                switch (GetEntityMap(ENTITY_DUKE))
                 {
                     case MAP_NORTH_SIDE_TOWN:
                         if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 14 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 15 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19))

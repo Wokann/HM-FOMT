@@ -7,6 +7,6 @@
 void EventScript_0128_LocationInteraction_InspectLilliaHouse2FChair(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectLilliaHouse2FChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectLilliaHouse2FChair);
     TalkClose();
 }

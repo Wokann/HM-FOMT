@@ -7,6 +7,6 @@
 void EventScript_0184_LocationInteraction_InspectEllenHousePlant(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectEllenHousePlant);
+    TalkMessageInstant(gText_LocationInteraction_InspectEllenHousePlant);
     TalkClose();
 }

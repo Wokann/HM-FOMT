@@ -8,7 +8,7 @@ void EventScript_1190_FestivalEvent_CowFestival_PlayerVictory(void)
 {
     int unused_0, var_1;
     var_1 = GetContestAnimalIndex(ANIMAL_KIND_COW);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_1);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_1);
     ChangeMap(MAP_ROSE_SQUARE, X(220), Y(94));
     StopBGM();
     SetEntityPosition(ENTITY_BARLEY, X(220), Y(76), FACING_DOWN);
@@ -28,7 +28,7 @@ void EventScript_1190_FestivalEvent_CowFestival_PlayerVictory(void)
     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(200), Y(98), FACING_UP);
     SetEntityAuxRenderProfile(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ENTITY_AUX_RENDER_LIVESTOCK);
     SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_COW_IDLE);
-    if (GetEntityLocation(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
+    if (GetEntityMap(ENTITY_FARM_DOG) == MAP_ROSE_SQUARE)
     {
         SetEntityPosition(ENTITY_FARM_DOG, X(416), Y(133), FACING_DOWN);
     }

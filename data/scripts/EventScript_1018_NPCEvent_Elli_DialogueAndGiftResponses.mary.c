@@ -7,7 +7,7 @@
 void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
-    if (VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityLocation(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityLocation(ENTITY_ELLI) == MAP_FARMHOUSE)
+    if (VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityMap(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMap(ENTITY_ELLI) == MAP_FARMHOUSE)
     {
         SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WITH_NEWBORN);
         var_5 = FALSE;
@@ -21,7 +21,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_14)
     {
-        switch (GetEntityLocation(ENTITY_ELLI))
+        switch (GetEntityMap(ENTITY_ELLI))
         {
             case MAP_FARM:
                 CallScript(EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli);
@@ -839,7 +839,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                 var_1 = var_1 + var_1 / 4;
             }
             AddNpcFriendship(ENTITY_ELLI, var_1);
-            AddCharacterLove(ENTITY_ELLI, var_2);
+            AddMarriageCandidateLove(ENTITY_ELLI, var_2);
             TalkClose();
             if (var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_THANKSGIVING_GIFT)
             {
@@ -854,7 +854,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                 switch (GetPlayerHeldToolId())
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
-                        if (VarGet(VAR_ELLI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
+                        if (VarGet(VAR_ELLI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                             ShowTalkHeartIndicator(ENTITY_ELLI);
@@ -886,7 +886,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                     ShowTalkHeartIndicator(ENTITY_ELLI);
@@ -911,7 +911,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_ELLI))
+                    switch (GetEntityMap(ENTITY_ELLI))
                     {
                         case MAP_FARMHOUSE:
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23)
@@ -1088,7 +1088,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
+                                        if (GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                             {
@@ -1105,7 +1105,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                                             {
                                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                 {
@@ -1143,7 +1143,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                     {
@@ -1181,7 +1181,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
+                                                    if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                         {
@@ -1219,7 +1219,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
+                                                        if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                             {
@@ -1306,7 +1306,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
+                                        if (GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                             {
@@ -1323,7 +1323,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                                             {
                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                 {
@@ -1340,7 +1340,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
                                                 {
                                                     if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                     {
@@ -1357,7 +1357,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
+                                                    if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
                                                     {
                                                         if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                         {
@@ -1374,7 +1374,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
+                                                        if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
                                                         {
                                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                             {
@@ -1579,7 +1579,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_PURPLE_MIN)
+                                            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_BLACK_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_PURPLE_MIN)
                                             {
                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                 {
@@ -1596,7 +1596,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_BLUE_MIN)
+                                                if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_PURPLE_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_BLUE_MIN)
                                                 {
                                                     if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                     {
@@ -1613,7 +1613,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
+                                                    if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_BLUE_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
                                                     {
                                                         if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                         {
@@ -1630,7 +1630,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                                                        if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                                                         {
                                                             if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                             {
@@ -1647,7 +1647,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                         }
                                                         else
                                                         {
-                                                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
+                                                            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
                                                             {
                                                                 if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                                 {
@@ -1664,7 +1664,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                             }
                                                             else
                                                             {
-                                                                if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
+                                                                if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
                                                                 {
                                                                     if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                                     {
@@ -1681,7 +1681,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
+                                                                    if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
                                                                     {
                                                                         if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                                         {

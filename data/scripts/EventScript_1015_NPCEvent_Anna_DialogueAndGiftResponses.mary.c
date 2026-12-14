@@ -495,7 +495,7 @@ void EventScript_1015_NPCEvent_Anna_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_ANNA))
+                switch (GetEntityMap(ENTITY_ANNA))
                 {
                     case MAP_BASIL_HOUSE_1F:
                         if (VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)

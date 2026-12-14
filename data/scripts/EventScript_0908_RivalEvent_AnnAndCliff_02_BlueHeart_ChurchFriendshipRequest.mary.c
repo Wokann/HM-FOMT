@@ -23,23 +23,23 @@ void EventScript_0908_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipReques
     SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
     SetEntityPosition(ENTITY_CARTER, X(172), Y(120), FACING_RIGHT);
     SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }
-    if (GetEntityLocation(ENTITY_POPURI) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_POPURI) == MAP_CHURCH)
     {
         HideEntity(ENTITY_POPURI);
     }

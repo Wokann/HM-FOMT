@@ -25,7 +25,7 @@ void EventScript_0484_ShopEvent_Inn_Counter(void)
                 return;
             }
         }
-        if (GetEntityLocation(ENTITY_DOUG) == MAP_INN_1F && (VarGet(VAR_HOUR) >= 8 && VarGet(VAR_HOUR) < 22))
+        if (GetEntityMap(ENTITY_DOUG) == MAP_INN_1F && (VarGet(VAR_HOUR) >= 8 && VarGet(VAR_HOUR) < 22))
         {
             MarkNpcSpokenTo(ENTITY_DOUG);
             if (IsPlayerHoldingNothing() == TRUE)

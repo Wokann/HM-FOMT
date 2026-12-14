@@ -46,23 +46,23 @@ void EventScript_0898_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony(void)
     SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
     SetEntityPosition(ENTITY_RICK, X(264), Y(195), FACING_LEFT);
     SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_IDLE);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CLIFF);
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }

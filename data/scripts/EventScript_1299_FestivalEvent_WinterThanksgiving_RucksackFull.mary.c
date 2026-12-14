@@ -106,19 +106,19 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
             SetTalkNameplateCharacter(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_KarenLeavesWithoutGivingGift);
             TalkClose();
-            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
             {
                 AddFoodToRucksack(ITEM_FOOD_CHOCOLATE_CAKE, 1);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
                     AddFoodToRucksack(ITEM_FOOD_CHOCOLATE, 1);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-            AddCharacterLove(ENTITY_KAREN, 1000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 1000);
         }
     }
     else
@@ -143,19 +143,19 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                 SetTalkNameplateCharacter(ENTITY_MARY);
                 TalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_MaryLeavesWithoutGivingGift);
                 TalkClose();
-                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
                 {
                     AddFoodToRucksack(ITEM_FOOD_CHOCOLATE_CAKE, 1);
                 }
                 else
                 {
-                    if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                     {
                         AddFoodToRucksack(ITEM_FOOD_CHOCOLATE, 1);
                     }
                 }
                 VarSet(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                AddCharacterLove(ENTITY_MARY, 1000);
+                AddMarriageCandidateLove(ENTITY_MARY, 1000);
             }
         }
         else
@@ -184,19 +184,19 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                     SetTalkNameplateCharacter(ENTITY_ANN);
                     TalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_AnnLeavesWithoutGivingGift);
                     TalkClose();
-                    if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
                     {
                         AddFoodToRucksack(ITEM_FOOD_CHOCOLATE_CAKE, 1);
                     }
                     else
                     {
-                        if (GetCharacterLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
+                        if (GetMarriageCandidateLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
                         {
                             AddFoodToRucksack(ITEM_FOOD_CHOCOLATE, 1);
                         }
                     }
                     VarSet(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                    AddCharacterLove(ENTITY_ANN, 1000);
+                    AddMarriageCandidateLove(ENTITY_ANN, 1000);
                 }
             }
             else
@@ -225,19 +225,19 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                         SetTalkNameplateCharacter(ENTITY_POPURI);
                         TalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriLeavesWithoutGivingGift);
                         TalkClose();
-                        if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
+                        if (GetMarriageCandidateLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
                         {
                             AddFoodToRucksack(ITEM_FOOD_CHOCOLATE_CAKE, 1);
                         }
                         else
                         {
-                            if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                             {
                                 AddFoodToRucksack(ITEM_FOOD_CHOCOLATE, 1);
                             }
                         }
                         VarSet(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                        AddCharacterLove(ENTITY_POPURI, 1000);
+                        AddMarriageCandidateLove(ENTITY_POPURI, 1000);
                     }
                 }
                 else
@@ -266,19 +266,19 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                             SetTalkNameplateCharacter(ENTITY_ELLI);
                             TalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliLeavesWithoutGivingGift);
                             TalkClose();
-                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
+                            if (GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
                             {
                                 AddFoodToRucksack(ITEM_FOOD_CHOCOLATE_CAKE, 1);
                             }
                             else
                             {
-                                if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
+                                if (GetMarriageCandidateLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                                 {
                                     AddFoodToRucksack(ITEM_FOOD_CHOCOLATE, 1);
                                 }
                             }
                             VarSet(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                            AddCharacterLove(ENTITY_ELLI, 1000);
+                            AddMarriageCandidateLove(ENTITY_ELLI, 1000);
                         }
                     }
                     else
@@ -303,19 +303,19 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                 TalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_HarvestGoddessLeavesGiftInSleepingPlayersRucksack);
                                 TalkClose();
-                                if (GetCharacterLove(ENTITY_HARVEST_GODDESS) >= LOVE_HEART_YELLOW_MIN)
+                                if (GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS) >= LOVE_HEART_YELLOW_MIN)
                                 {
                                     AddFoodToRucksack(ITEM_FOOD_CHOCOLATE_CAKE, 1);
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(ENTITY_HARVEST_GODDESS) < LOVE_HEART_YELLOW_MIN)
+                                    if (GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS) < LOVE_HEART_YELLOW_MIN)
                                     {
                                         AddFoodToRucksack(ITEM_FOOD_CHOCOLATE, 1);
                                     }
                                 }
                                 VarSet(VAR_WINTER_THANKSGIVING_FARMHOUSE_SPOUSE_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-                                AddCharacterLove(ENTITY_HARVEST_GODDESS, 1000);
+                                AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 1000);
                             }
                         }
                     }

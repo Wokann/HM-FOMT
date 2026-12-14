@@ -560,7 +560,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_LOU_OR_RUBY))
+                    switch (GetEntityMap(ENTITY_LOU_OR_RUBY))
                     {
                         case MAP_INN_2F:
                             if (GetNpcFriendship(ENTITY_LOU_OR_RUBY) <= 100)

@@ -69,7 +69,7 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
             TalkClose();
             TalkOpen();
@@ -130,7 +130,7 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
             VarSet(VAR_ELLI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_ELLI, 3000);
+            AddMarriageCandidateLove(ENTITY_ELLI, 3000);
             AddNpcFriendship(ENTITY_ELLEN, 20);
             AddNpcFriendship(ENTITY_STU, 20);
             TalkClose();
@@ -149,19 +149,19 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             SetEntityPosition(ENTITY_STU, X(1264), Y(216), FACING_UP);
             SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
-            if (GetEntityLocation(ENTITY_CARTER) == MAP_NORTH_SIDE_TOWN)
+            if (GetEntityMap(ENTITY_CARTER) == MAP_NORTH_SIDE_TOWN)
             {
                 HideEntity(ENTITY_CARTER);
             }
-            if (GetEntityLocation(ENTITY_DOCTOR) == MAP_NORTH_SIDE_TOWN)
+            if (GetEntityMap(ENTITY_DOCTOR) == MAP_NORTH_SIDE_TOWN)
             {
                 HideEntity(ENTITY_DOCTOR);
             }
-            if (GetEntityLocation(ENTITY_CLIFF) == MAP_NORTH_SIDE_TOWN)
+            if (GetEntityMap(ENTITY_CLIFF) == MAP_NORTH_SIDE_TOWN)
             {
                 HideEntity(ENTITY_CLIFF);
             }
-            if (GetEntityLocation(ENTITY_ZACK) == MAP_NORTH_SIDE_TOWN)
+            if (GetEntityMap(ENTITY_ZACK) == MAP_NORTH_SIDE_TOWN)
             {
                 HideEntity(ENTITY_ZACK);
             }

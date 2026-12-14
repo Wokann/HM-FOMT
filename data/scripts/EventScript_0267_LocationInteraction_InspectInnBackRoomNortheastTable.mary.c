@@ -7,6 +7,6 @@
 void EventScript_0267_LocationInteraction_InspectInnBackRoomNortheastTable(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInnBackRoomNortheastTable);
+    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomNortheastTable);
     TalkClose();
 }

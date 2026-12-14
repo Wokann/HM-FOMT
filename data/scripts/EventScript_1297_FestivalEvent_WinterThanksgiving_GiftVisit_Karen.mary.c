@@ -25,19 +25,19 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, TRUE);
-            AddCharacterLove(ENTITY_KAREN, 1000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_KAREN)) != X(340))
             {
@@ -67,20 +67,20 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetMarriageCandidateLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetMarriageCandidateLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, FALSE);
-            AddCharacterLove(ENTITY_KAREN, 1000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_KAREN)) != X(340))
             {

@@ -8,7 +8,7 @@ void EventScript_1157_FestivalEvent_ChickenFestival_PostTournamentDialogue_Thoma
 {
     int var_0;
     var_0 = GetContestAnimalIndex(ANIMAL_KIND_CHICKEN);
-    GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_0);
+    SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_0);
     if (HasMetNpc(ENTITY_THOMAS) == FALSE)
     {
         MarkNpcSpokenTo(ENTITY_THOMAS);

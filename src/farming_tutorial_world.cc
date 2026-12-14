@@ -238,10 +238,6 @@ inline FarmingTutorialActor::FarmingTutorialActor(FarmingTutorialWorldBase * wor
 
 void FarmingTutorialWorld::vfunc_38(u32 entity_id)
 {
-    enum {
-        ENTITY_TUTORIAL_EGG_SLOT_1 = 98,
-        ENTITY_TUTORIAL_EGG_SLOT_2 = 99,
-    };
     AEntity ** entry = data.entities;
     std::advance(entry, entity_id);
     if (*entry != nullptr) {

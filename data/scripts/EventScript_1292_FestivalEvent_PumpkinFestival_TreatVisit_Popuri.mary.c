@@ -74,7 +74,7 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
         {
             if (var_0 == 16)
             {
-                AddCharacterLove(ENTITY_POPURI, 1000);
+                AddMarriageCandidateLove(ENTITY_POPURI, 1000);
                 SetTalkNameplateCharacter(ENTITY_POPURI);
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))

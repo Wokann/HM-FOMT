@@ -52,7 +52,7 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_POPURI);
@@ -67,7 +67,7 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_POPURI, 3000);
+            AddMarriageCandidateLove(ENTITY_POPURI, 3000);
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_POPURI);
@@ -112,7 +112,7 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_POPURI);

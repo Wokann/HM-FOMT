@@ -521,7 +521,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_VAN))
+                    switch (GetEntityMap(ENTITY_VAN))
                     {
                         case MAP_INN_2F:
                             if (GetNpcFriendship(ENTITY_VAN) <= 100)

@@ -534,7 +534,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_MANNA))
+                    switch (GetEntityMap(ENTITY_MANNA))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                             if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16) || VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 16))

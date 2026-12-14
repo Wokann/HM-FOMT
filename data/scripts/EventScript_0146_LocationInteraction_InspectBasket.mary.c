@@ -7,6 +7,6 @@
 void EventScript_0146_LocationInteraction_InspectBasket(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectBasket);
+    TalkMessageInstant(gText_LocationInteraction_InspectBasket);
     TalkClose();
 }

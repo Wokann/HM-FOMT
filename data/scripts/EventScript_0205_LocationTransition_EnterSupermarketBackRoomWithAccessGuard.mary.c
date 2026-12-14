@@ -18,14 +18,14 @@ void EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
         {
             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                if (GetEntityLocation(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
+                if (GetEntityMap(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
                 {
                     var_0 = TRUE;
                 }
             }
             else
             {
-                if (GetEntityLocation(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
+                if (GetEntityMap(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
                 {
                     if (GetNpcFriendship(ENTITY_SASHA) <= 100)
                     {

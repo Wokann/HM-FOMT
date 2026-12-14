@@ -22,7 +22,7 @@ void EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary(void)
     var_2 = VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED;
     var_3 = VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE;
     var_4 = VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED;
-    if (var_1 && var_3 && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN || var_4 || var_2)
+    if (var_1 && var_3 && GetMarriageCandidateLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN || var_4 || var_2)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
         SetTalkNameplateCharacter(ENTITY_MARY);
@@ -35,7 +35,7 @@ void EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary(void)
     }
     else
     {
-        if (var_1 && var_3 && GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN)
+        if (var_1 && var_3 && GetMarriageCandidateLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             SetTalkNameplateCharacter(ENTITY_MARY);

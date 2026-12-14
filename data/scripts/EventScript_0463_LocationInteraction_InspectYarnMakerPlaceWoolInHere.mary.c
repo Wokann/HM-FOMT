@@ -51,7 +51,7 @@ void EventScript_0463_LocationInteraction_InspectYarnMakerPlaceWoolInHere(void)
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectYarnMakerPlaceWoolInHere);
+        TalkMessageInstant(gText_LocationInteraction_InspectYarnMakerPlaceWoolInHere);
         TalkClose();
     }
 }

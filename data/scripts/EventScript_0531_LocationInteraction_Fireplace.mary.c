@@ -8,7 +8,7 @@ void EventScript_0531_LocationInteraction_Fireplace(void)
 {
     int var_0, var_1, var_2;
     var_1 = VarGet(VAR_SEASON);
-    var_2 = GetEntityLocation(ENTITY_PLAYER);
+    var_2 = GetEntityMap(ENTITY_PLAYER);
     var_0 = FALSE;
     if (!IsPlayerHoldingNothing())
     {

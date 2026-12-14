@@ -10,7 +10,7 @@ void EventScript_0694_NPCEvent_Doctor_PlayerCollapseRecovery(void)
     ExitHotSpringBathingState();
     VarSet(VAR_PLAYER_COLLAPSE_RECOVERY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_MINERAL_TOWN);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
     {
         ChangeMap(MAP_MINERAL_CLINIC_1F, X(241), Y(306));
         SetEntityPosition(ENTITY_PLAYER, X(320 + 112), Y(232), FACING_DOWN);
@@ -64,7 +64,7 @@ void EventScript_0694_NPCEvent_Doctor_PlayerCollapseRecovery(void)
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Doctor_PlayerCollapseRecovery_DoctorExplainsPlayerCollapsedFromFatigue);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
     {
         TalkClose();
         SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_WALK);

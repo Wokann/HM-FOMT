@@ -506,7 +506,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
             }
             else
             {
-                switch (GetEntityLocation(ENTITY_SAIBARA))
+                switch (GetEntityMap(ENTITY_SAIBARA))
                 {
                     case MAP_BLACKSMITH:
                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 8 || VarGet(VAR_HOUR) >= 22)

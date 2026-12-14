@@ -14,40 +14,40 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
     TalkOpen();
     if (var_0 == 0)
     {
-        TalkAppendMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishWithoutSize);
+        TalkMessageInstant(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishWithoutSize);
     }
     else
     {
         if (var_1 == 0)
         {
             SetTextVariableNumber(TEXT_VARIABLE_2, var_2);
-            TalkAppendMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishSizeInCentimeters);
+            TalkMessageInstant(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishSizeInCentimeters);
         }
         else
         {
             if (var_2 == 0)
             {
                 SetTextVariableNumber(TEXT_VARIABLE_2, var_1);
-                TalkAppendMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishSizeInMeters);
+                TalkMessageInstant(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishSizeInMeters);
             }
             else
             {
                 SetTextVariableNumber(TEXT_VARIABLE_2, var_1);
                 SetTextVariableNumber(TEXT_VARIABLE_3, var_2);
-                TalkAppendMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishSizeInMetersAndCentimeters);
+                TalkMessageInstant(gText_AchievementEvent_Fishing_MilestoneReward_CaughtFishSizeInMetersAndCentimeters);
             }
         }
     }
     if (IsCaughtFishKing())
     {
         PlaySong(AUDIO_START, AUDIO_SFX_SUCCESS);
-        TalkAppendMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtKingFish);
+        TalkMessageInstant(gText_AchievementEvent_Fishing_MilestoneReward_CaughtKingFish);
     }
     else
     {
         if (IsCaughtFishMaximumSize())
         {
-            TalkAppendMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtMaximumSizeFish);
+            TalkMessageInstant(gText_AchievementEvent_Fishing_MilestoneReward_CaughtMaximumSizeFish);
         }
     }
     TalkClose();
@@ -68,7 +68,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught10000FishMilestone);
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_10000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -85,7 +85,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught100000FishMilestone);
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_100000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -102,7 +102,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught1000000FishMilestone);
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_1000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -119,7 +119,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught10000000FishMilestone);
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_10000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -140,7 +140,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
 #endif
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_100000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -157,7 +157,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught1000000000FishMilestone);
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_1000000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -174,7 +174,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtEveryFishSpeciesMilestone);
         TalkClose();
         MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
-        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }

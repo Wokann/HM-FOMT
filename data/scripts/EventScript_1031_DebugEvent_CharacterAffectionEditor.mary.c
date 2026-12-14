@@ -27,16 +27,16 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_POPURI);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetCharacterLove(ENTITY_POPURI));
+                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_POPURI));
                                 var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_PopurisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
-                                        AddCharacterLove(ENTITY_POPURI, 1000);
+                                        AddMarriageCandidateLove(ENTITY_POPURI, 1000);
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddCharacterLove(ENTITY_POPURI, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -64,16 +64,16 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_ANN);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetCharacterLove(ENTITY_ANN));
+                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ANN));
                                 var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_AnnsLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
-                                        AddCharacterLove(ENTITY_ANN, 1000);
+                                        AddMarriageCandidateLove(ENTITY_ANN, 1000);
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -101,7 +101,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_ELLI);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetCharacterLove(ENTITY_ELLI));
+                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_ELLI));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_EllisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -110,11 +110,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
-                                        AddCharacterLove(ENTITY_ELLI, 1000);
+                                        AddMarriageCandidateLove(ENTITY_ELLI, 1000);
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddCharacterLove(ENTITY_ELLI, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -142,7 +142,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_MARY);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetCharacterLove(ENTITY_MARY));
+                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_MARY));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_MarysLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -151,11 +151,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
-                                        AddCharacterLove(ENTITY_MARY, 1000);
+                                        AddMarriageCandidateLove(ENTITY_MARY, 1000);
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddCharacterLove(ENTITY_MARY, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -183,7 +183,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_KAREN);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetCharacterLove(ENTITY_KAREN));
+                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_KAREN));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_KarensLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -192,11 +192,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
-                                        AddCharacterLove(ENTITY_KAREN, 1000);
+                                        AddMarriageCandidateLove(ENTITY_KAREN, 1000);
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddCharacterLove(ENTITY_KAREN, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -224,7 +224,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                             do
                             {
-                                SetTextVariableNumber(TEXT_VARIABLE_1, GetCharacterLove(ENTITY_HARVEST_GODDESS));
+                                SetTextVariableNumber(TEXT_VARIABLE_1, GetMarriageCandidateLove(ENTITY_HARVEST_GODDESS));
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 var_0 = TalkPromptChoice4(gText_DebugEvent_CharacterAffectionEditor_GoddessLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -233,11 +233,11 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                 switch (var_0)
                                 {
                                     case PROMPT_CHOICE_OPTION_1:
-                                        AddCharacterLove(ENTITY_HARVEST_GODDESS, 1000);
+                                        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 1000);
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:

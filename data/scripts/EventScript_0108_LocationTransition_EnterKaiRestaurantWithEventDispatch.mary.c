@@ -27,7 +27,7 @@ void EventScript_0108_LocationTransition_EnterKaiRestaurantWithEventDispatch(voi
             }
             else
             {
-                if (GetEntityLocation(ENTITY_KAI) == MAP_KAI_RESTAURANT)
+                if (GetEntityMap(ENTITY_KAI) == MAP_KAI_RESTAURANT)
                 {
                     if (var_3 >= 11 && var_3 < 13 || var_3 >= 17 && var_3 < 19)
                     {

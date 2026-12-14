@@ -15,7 +15,7 @@ void EventScript_0489_ShopEvent_YodelRanch_Counter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_LEFT)
     {
-        if (GetEntityLocation(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_MONDAY && (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 15))
+        if (GetEntityMap(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_MONDAY && (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 15))
         {
             MarkNpcSpokenTo(ENTITY_BARLEY);
             TalkOpen();

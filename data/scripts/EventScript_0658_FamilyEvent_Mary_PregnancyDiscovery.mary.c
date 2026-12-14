@@ -117,7 +117,7 @@ void EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery(void)
     MarkNpcSpokenTo(ENTITY_MARY);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddCharacterLove(ENTITY_MARY, 3000);
+    AddMarriageCandidateLove(ENTITY_MARY, 3000);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     AddNpcFriendship(ENTITY_ELLI, 20);
     VarSet(VAR_MARY_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

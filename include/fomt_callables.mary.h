@@ -1,373 +1,347 @@
-/* FoMT ordered callable IDs. Select exactly one of MARY_FOMT_JP,
- * MARY_FOMT_US, MARY_FOMT_EU, or MARY_FOMT_DE.
- *
- * Evidence provenance: the current `fomt` source tree represents FoMT-US.
- * Verified localization differences are selected by the matching REGION_*
- * macro derived from the selected target.
- *
- * FoMT 有序 callable ID。必须且只能选择 MARY_FOMT_JP、MARY_FOMT_US、
- * MARY_FOMT_EU 或 MARY_FOMT_DE 之一。
- *
- * 证据来源说明：当前 `fomt` 源码树代表 FoMT-US；经过验证的本地化差异由
- * 所选目标派生出的对应 REGION_* 宏选择。 */
+/* FoMT call IDs follow the game dispatch order. Slots 0 and 1 consume a stack value.
+ * FoMT 调用编号与游戏分发顺序一致。槽位 0 和 1 各弹出一个栈值。 */
 #if defined(MARY_C)
 mary_callable_table
 {
-    /* VM-internal stack/control slots, not source-level calls. */
-    /* 0x000 */ NULL,
-    /* 0x001 */ NULL,
-    /* 0x002 */ SetEntityPosition,
-    /* 0x003 */ GetEntityX,
-    /* 0x004 */ GetEntityY,
-    /* 0x005 */ SetEntityFacing,
-    /* 0x006 */ GetEntityFacing,
-    /* 0x007 */ SetEntitySpritePriority,
-    /* 0x008 */ MoveEntityXTo,
-    /* 0x009 */ MoveEntityXToRaw,
-    /* 0x00A */ MoveEntityYTo,
-    /* 0x00B */ MoveEntityYToRaw,
-    /* 0x00C */ WaitForEntityMovement,
-    /* 0x00D */ SetEntityAnim,
-    /* 0x00E */ NoOp014,
-    /* 0x00F */ HideEntity,
-    /* 0x010 */ SetEntityAuxRenderProfile,
-    /* 0x011 */ StartEntityEffect,
-    /* 0x012 */ StopEntityEffect,
-    /* 0x013 */ GetOppositeFacing,
-    /* 0x014 */ GetEntityLocation,
-    /* 0x015 */ OffsetEntityPosition,
-    /* 0x016 */ ChangeMap,
-    /* 0x017 */ PanCameraTo,
-    /* 0x018 */ WaitForCameraMovement,
-    /* 0x019 */ PlayBGM,
-    /* 0x01A */ StopBGM,
-    /* 0x01B */ PlaySong,
-    /* 0x01C */ StopAllSongs,
-    /* 0x01D */ FadeOutBGM,
-    /* 0x01E */ ResetTalkUi,
-    /* 0x01F */ TalkOpen,
-    /* 0x020 */ TalkClose,
-    /* 0x021 */ TalkMessage,
-    /* 0x022 */ TalkMessageSlow,
-    /* 0x023 */ TalkAppendMessage,
-    /* 0x024 */ TalkPromptChoice2,
-    /* 0x025 */ TalkPromptChoice3,
-    /* 0x026 */ TalkPromptChoice4,
-    /* 0x027 */ TalkChoice2,
-    /* 0x028 */ TalkChoice3,
-    /* 0x029 */ TalkChoice4,
-    /* 0x02A */ TalkChoice5,
-    /* 0x02B */ TalkChoice6,
-    /* 0x02C */ SetTalkNameplateCharacter,
-    /* 0x02D */ SetTalkNameplateText,
-    /* 0x02E */ ClearTalkNameplate,
-    /* 0x02F */ SetTalkPortrait,
-    /* 0x030 */ ClearTalkPortrait,
-    /* 0x031 */ ShowTalkHeartIndicator,
-    /* 0x032 */ HideTalkHeartIndicator,
-    /* 0x033 */ FadeOutScreen,
-    /* 0x034 */ FadeInScreen,
-    /* 0x035 */ FadeInScreenWithoutSceneHook,
-    /* 0x036 */ WaitFrames,
-    /* 0x037 */ CallScript,
-    /* 0x038 */ SetTextVariableNumber,
-    /* 0x039 */ SetTextVariableNumberFieldWidth,
-    /* 0x03A */ SetTextVariableString,
-    /* 0x03B */ RandomU15,
-    /* 0x03C */ RandomIntInclusive,
-    /* 0x03D */ VarGet,
-    /* 0x03E */ VarSet,
-    /* 0x03F */ IsPlayerHoldingNothing,
-    /* 0x040 */ GetPlayerHeldItemKind,
-    /* 0x041 */ IsPlayerHeldItemWrapped,
-    /* 0x042 */ GetPlayerHeldFoodId,
-    /* 0x043 */ GetPlayerHeldArticleId,
-    /* 0x044 */ GetPlayerHeldChickenId,
-    /* 0x045 */ UsePlayerHeldItem,
-    /* 0x046 */ ClearPlayerHeldItem,
-    /* 0x047 */ SetPlayerHeldFood,
-    /* 0x048 */ SetPlayerHeldArticle,
-    /* 0x049 */ SetPlayerHeldWrappedFood,
-    /* 0x04A */ SetPlayerHeldWrappedArticle,
-    /* 0x04B */ CanDiscardPlayerHeldArticle,
-    /* 0x04C */ TryShipPlayerHeldItem,
-    /* 0x04D */ ThrowPlayerHeldItem,
-    /* 0x04E */ GetPlayerHeldToolId,
-    /* 0x04F */ GetPlayerHeldToolStackCount,
-    /* 0x050 */ SetPlayerHeldTool,
-    /* 0x051 */ ClearPlayerHeldTool,
-    /* 0x052 */ FindFoodInRucksack,
-    /* 0x053 */ FindArticleInRucksack,
-    /* 0x054 */ ClearRucksackItemSlot,
-    /* 0x055 */ GetFirstFreeRucksackToolSlot,
-    /* 0x056 */ GetFirstFreeRucksackItemSlot,
-    /* 0x057 */ AddArticleToRucksack,
-    /* 0x058 */ AddFoodToRucksack,
-    /* 0x059 */ AddToolToRucksack,
-    /* 0x05A */ ShowPlayerHoldingTool,
-    /* 0x05B */ ChangePlayerStaminaAndFatigue,
-    /* 0x05C */ IsPlayerHoldingTool,
-    /* 0x05D */ PlayerOwnsTool,
-    /* 0x05E */ PlayerOwnsFood,
-    /* 0x05F */ PlayerOwnsArticle,
-    /* 0x060 */ RemoveAllOwnedArticles,
-    /* 0x061 */ ObtainPowerBerry,
-    /* 0x062 */ ObtainMysticBerry,
-    /* 0x063 */ IsPlayerRidingHorse,
-    /* 0x064 */ EnterHotSpringBathingState,
-    /* 0x065 */ ExitHotSpringBathingState,
-    /* 0x066 */ PreservePlayerLocationForNextDay,
-    /* 0x067 */ ClearPreservedPlayerLocation,
-    /* 0x068 */ GetPreservedPlayerMapId,
-    /* 0x069 */ EatRandomMeal,
-    /* 0x06A */ PreparePlayerForScriptedAnimation,
-    /* 0x06B */ RestorePlayerAfterScriptedAnimation,
-    /* 0x06C */ GetPresentedItemKind,
-    /* 0x06D */ GetPresentedItemId,
-    /* 0x06E */ IsPresentedItemGiftWrapped,
-    /* 0x06F */ CanReceiveTool,
-    /* 0x070 */ CanReceiveFood,
-    /* 0x071 */ CanReceiveArticle,
-    /* 0x072 */ GivePlayerBasket,
-    /* 0x073 */ PlayerHasBasket,
-    /* 0x074 */ UpgradeRucksack,
-    /* 0x075 */ GetRucksackUpgradeLevel,
-    /* 0x076 */ SetPlayerActorUpdateSuspended,
-    /* 0x077 */ HasLocalLinkMilestone,
-    /* 0x078 */ HasReceivedLinkMilestone,
-    /* 0x079 */ SetLocalLinkMilestone,
-    /* 0x07A */ ClearLocalLinkMilestone,
-    /* 0x07B */ IsCharacterBirthdayToday,
-    /* 0x07C */ GetNpcFriendship,
-    /* 0x07D */ AddNpcFriendship,
-    /* 0x07E */ SetNpcFriendship,
-    /* 0x07F */ GetDaysSinceLastSpokenToNpc,
-    /* 0x080 */ MarkNpcSpokenTo,
-    /* 0x081 */ WasNpcSpokenToToday,
-    /* 0x082 */ WasNpcSpokenToJustNow,
-    /* 0x083 */ HasMetNpc,
-    /* 0x084 */ MarkNpcGifted,
-    /* 0x085 */ WasNpcGiftedToday,
-    /* 0x086 */ GetCharacterLove,
-    /* 0x087 */ AddCharacterLove,
-    /* 0x088 */ SetCharacterLove,
-    /* 0x089 */ SetEntityEventScript,
-    /* 0x08A */ ClearEntityEventScript,
-    /* 0x08B */ OpenSupermarketShop,
-    /* 0x08C */ PurchaseSupermarketItem,
-    /* 0x08D */ OpenWonShop,
-    /* 0x08E */ OpenCarpenterShop,
-    /* 0x08F */ OpenBlacksmithShop,
-    /* 0x090 */ OpenClinicShop,
-    /* 0x091 */ OpenBeachCafeShop,
-    /* 0x092 */ OpenYodelRanchShop,
-    /* 0x093 */ OpenWineryShop,
-    /* 0x094 */ OpenInnShop,
-    /* 0x095 */ OpenPoultryFarmShop,
-    /* 0x096 */ OpenSpecialMerchantShop,
-    /* 0x097 */ OpenGiftWrappingMenu,
-    /* 0x098 */ ShowReferencePage,
-    /* 0x099 */ OpenBookList,
-    /* 0x09A */ OpenLetterList,
-    /* 0x09B */ OpenCalendar,
-    /* 0x09C */ OpenToolChest,
-    /* 0x09D */ OpenRefrigerator,
-    /* 0x09E */ OpenShelf,
-    /* 0x09F */ OpenClock,
-    /* 0x0A0 */ OpenCookingMenu,
-    /* 0x0A1 */ OpenRecipeList,
-    /* 0x0A2 */ RunGameCubeLink,
-    /* 0x0A3 */ OpenNameEntry,
-    /* 0x0A4 */ StartFarmInheritanceFlashback,
-    /* 0x0A5 */ OpenNameEntryKeyboard,
-    /* 0x0A6 */ OpenTownMap,
-    /* 0x0A7 */ SelectFestivalAnimal,
-    /* 0x0A8 */ RunStaffCredits,
-    /* 0x0A9 */ OpenFarmingTutorial,
-    /* 0x0AA */ PrepareClockMenuTransition,
-    /* 0x0AB */ RestoreAfterClockMenu,
-    /* 0x0AC */ PrepareCookingMenuTransition,
-    /* 0x0AD */ RestoreAfterCookingMenu,
-    /* 0x0AE */ PrepareRecipeMenuTransition,
-    /* 0x0AF */ RestoreAfterRecipeMenu,
-    /* 0x0B0 */ RecordPlayerHasAlbum,
-    /* 0x0B1 */ SwapRecordPlayerAlbum,
-    /* 0x0B2 */ RemoveRecordPlayerAlbum,
-    /* 0x0B3 */ LightFireplaceAtLocation,
-    /* 0x0B4 */ IsFireplaceLitAtLocation,
-    /* 0x0B5 */ SetVaseArticleId,
-    /* 0x0B6 */ GetVaseArticleId,
-    /* 0x0B7 */ IsChickenFeedTroughFilled,
-    /* 0x0B8 */ FillChickenFeedTrough,
-    /* 0x0B9 */ BeginEggIncubation,
-    /* 0x0BA */ IsIncubatorOccupied,
-    /* 0x0BB */ GetIncubatorCapacity,
-    /* 0x0BC */ IsEggReadyToHatch,
-    /* 0x0BD */ AttemptEggHatch,
-    /* 0x0BE */ IsBarnFeedTroughFilled,
-    /* 0x0BF */ FillBarnFeedTrough,
-    /* 0x0C0 */ StartShipmentBoxDepositAnimation,
-    /* 0x0C1 */ GetPregnancyStallCapacity,
-    /* 0x0C2 */ IsBarnAnimalReadyToGiveBirth,
-    /* 0x0C3 */ AttemptBarnAnimalBirth,
-    /* 0x0C4 */ BuildMountainCottage,
-    /* 0x0C5 */ BuildSeasideCottage,
-    /* 0x0C6 */ HasGoldenLumberOnFarm,
-    /* 0x0C7 */ OpenDoor,
-    /* 0x0C8 */ CloseDoor,
-    /* 0x0C9 */ RedrawRucksackShelfAfterPurchase,
-    /* 0x0CA */ RedrawBlueFeatherShelfAfterPurchase,
-    /* 0x0CB */ GetHarvestSpriteCurrentTask,
-    /* 0x0CC */ GetHarvestSpriteWorkDaysLeft,
-    /* 0x0CD */ GetHarvestSpriteTaskExperience,
-    /* 0x0CE */ HasHarvestSpritePlayedMinigameToday,
-    /* 0x0CF */ HasHarvestSpriteMinigameExperience,
-    /* 0x0D0 */ StartHarvestSpriteTask,
-    /* 0x0D1 */ ScheduleHarvestSpriteTaskToEndAfterToday,
-    /* 0x0D2 */ IsHarvestSpriteDailyWorkComplete,
-    /* 0x0D3 */ RunHarvestSpriteAnimalCareMinigame,
-    /* 0x0D4 */ RunHarvestSpriteHarvestingMinigame,
-    /* 0x0D5 */ RunHarvestSpriteWateringMinigame,
-    /* 0x0D6 */ RunChickenFestivalContest,
-    /* 0x0D7 */ RunHorseRace,
-    /* 0x0D8 */ PrepareHorseRaceEntries,
-    /* 0x0D9 */ OpenHorseRaceMedalExchange,
-    /* 0x0DA */ RunFrisbeeGame,
-    /* 0x0DB */ RunFrisbeeTournamentRound,
-    /* 0x0DC */ PrepareAnimalFestivalOpponents,
-    /* 0x0DD */ GetTVShoppingSelection,
-    /* 0x0DE */ GetPendingTVShoppingItem,
-    /* 0x0DF */ IsTVShoppingDeliveryReady,
-    /* 0x0E0 */ SetTVShoppingSelection,
-    /* 0x0E1 */ ConfirmTVShoppingOrder,
-    /* 0x0E2 */ CompleteTVShoppingDelivery,
-    /* 0x0E3 */ IsVacationVillaBuilt,
-    /* 0x0E4 */ AreAllRequiredVillagersAtMaxFriendship,
-    /* 0x0E5 */ HasShippedOneOfEachCrop,
-    /* 0x0E6 */ AreAllFarmAnimalsAtMaxAffection,
-    /* 0x0E7 */ HasShippedOneOfEachMineral,
-    /* 0x0E8 */ HasCaughtEveryFishSpecies,
-    /* 0x0E9 */ GetTotalFishCaught,
-    /* 0x0EA */ HasObtainedMythicTool,
-    /* 0x0EB */ HasShippedOneOfEachProduct,
-    /* 0x0EC */ GetMoney,
-    /* 0x0ED */ AddMoney,
-    /* 0x0EE */ SubtractMoney,
-    /* 0x0EF */ EnableScriptedNpcControl,
-    /* 0x0F0 */ DisableScriptedNpcControl,
-    /* 0x0F1 */ GetBlacksmithOrderId,
-    /* 0x0F2 */ IsBlacksmithOrderReady,
-    /* 0x0F3 */ CollectBlacksmithOrder,
-    /* 0x0F4 */ SetGameTime,
-    /* 0x0F5 */ IsLetterWaiting,
-    /* 0x0F6 */ HasReceivedLetter,
-    /* 0x0F7 */ DeliverLetter,
-    /* 0x0F8 */ MarkLetterRead,
-    /* 0x0F9 */ GetWaitingLetterCount,
-    /* 0x0FA */ GetSavedLetterCount,
-    /* 0x0FB */ ShowTelevisionMessage,
-    /* 0x0FC */ SetTelevisionProgram,
-    /* 0x0FD */ EndTelevisionProgram,
-    /* 0x0FE */ RefreshAllNpcSchedules,
-    /* 0x0FF */ DoesAnimalExist,
-    /* 0x100 */ CreateFarmHorse,
-    /* 0x101 */ RemoveFarmHorse,
-    /* 0x102 */ GetAnimalName,
-    /* 0x103 */ GetInteractingAnimalIndex,
-    /* 0x104 */ HasAnimalBeenTalkedTo,
-    /* 0x105 */ SetAnimalTalkedTo,
-    /* 0x106 */ AddAnimalAffection,
-    /* 0x107 */ IsAnimalUnhappy,
-    /* 0x108 */ IsAnimalSick,
-    /* 0x109 */ IsAnimalPregnant,
-    /* 0x10A */ GetAnimalHealthyPregnancyDays,
-    /* 0x10B */ GetAnimalAge,
-    /* 0x10C */ GetAnimalAffection,
-    /* 0x10D */ GetAnimalGrowthStage,
-    /* 0x10E */ IsSheepSheared,
-    /* 0x10F */ CountAnimalsByLifeState,
-    /* 0x110 */ ShowLivestockNeglectDeathSummary,
-    /* 0x111 */ RemoveLivestockDeadFromNeglect,
-    /* 0x112 */ ShowNaturalLivestockDeathSummary,
-    /* 0x113 */ RemoveNaturallyDeadLivestock,
-    /* 0x114 */ IsCowAtBarnSlot,
-    /* 0x115 */ GetCowCount,
-    /* 0x116 */ GetSheepCount,
-    /* 0x117 */ GetChickenCount,
-    /* 0x118 */ SetContestAnimal,
-    /* 0x119 */ ClearContestAnimal,
-    /* 0x11A */ GetContestAnimalIndex,
-    /* 0x11B */ SetTextVariableToCaughtFishName,
-    /* 0x11C */ GetCaughtFishSize,
-    /* 0x11D */ IsCaughtFishMaximumSize,
-    /* 0x11E */ IsCaughtFishKing,
-    /* 0x11F */ SelectMoonViewingPartner,
-    /* 0x120 */ GetCookingFestivalDishRating,
-    /* 0x121 */ SelectThomasStockingGift,
-    /* 0x122 */ GetRandomSpouseGiftArticleId,
-    /* 0x123 */ UnlockNextVanAlbum,
-    /* 0x124 */ AreAllVanAlbumsAvailable,
-    /* 0x125 */ SetPlayerNicknameForSpouse,
-    /* 0x126 */ PlacePlayerAtFarmhouseBed,
-    /* 0x127 */ FlashScreenColor,
-    /* 0x128 */ RebuildMapEntitiesForNewDay,
-    /* 0x129 */ CureAllSickLivestock,
-    /* 0x12A */ AddAffectionToAllFarmAnimals,
-    /* 0x12B */ EnableShootingStarShippingBonus,
-    /* 0x12C */ GetAmountShipped,
-    /* 0x12D */ CreatePlayerChildEntity,
-    /* 0x12E */ RelocateEntityToMap,
-    /* 0x12F */ CreateNewYearSunriseEffect,
-    /* 0x130 */ PlayNewYearSunriseEffect,
-    /* 0x131 */ DestroyNewYearSunriseEffect,
-    /* 0x132 */ PlayStarSparkleEffect,
-    /* 0x133 */ GetKnownRecipeCount,
-    /* 0x134 */ GenerateMineFloorLayout,
-    /* 0x135 */ DescendMineFloor,
-    /* 0x136 */ IsToolCursed,
-    /* 0x137 */ AdvanceCursedToolLiftProgress,
-    /* 0x138 */ AttemptChurchCursedToolRemoval,
-    /* 0x139 */ CreateEventIcon,
-    /* 0x13A */ RemoveEventIcon,
-    /* 0x13B */ GetFoodIconId,
-    /* 0x13C */ GetArticleIconId,
-    /* 0x13D */ GetToolIconId,
-    /* 0x13E */ NoOpTutorialFieldTile,
-    /* 0x13F */ NoOpTutorialFieldObject,
-    /* 0x140 */ NoOpTutorialEggDefinition,
-    /* 0x141 */ NoOpTutorialEggSelection,
-    /* 0x142 */ BeginHoldingActorGraphic,
-    /* 0x143 */ NoOpAnimalEventEntityInitialization,
-    /* 0x144 */ SetTextVariableToProductName,
-    /* 0x145 */ GetEventContextValue,
-    /* 0x146 */ CycleBackwardToNonCursedTool,
+        /* 0x000 */ NULL,
+        /* 0x001 */ NULL,
+#else
+struct ScriptCall {
+    enum Id {
+        DiscardArgument0,
+        DiscardArgument1,
+#endif
+        /* 0x002 */ SetEntityPosition,
+        /* 0x003 */ GetEntityX,
+        /* 0x004 */ GetEntityY,
+        /* 0x005 */ SetEntityFacing,
+        /* 0x006 */ GetEntityFacing,
+        /* 0x007 */ SetEntitySpritePriority,
+        /* 0x008 */ MoveEntityXTo,
+        /* 0x009 */ MoveEntityXToQ16,
+        /* 0x00A */ MoveEntityYTo,
+        /* 0x00B */ MoveEntityYToQ16,
+        /* 0x00C */ WaitForEntityMovement,
+        /* 0x00D */ SetEntityAnim,
+        /* 0x00E */ IgnoreScriptArgument,
+        /* 0x00F */ HideEntity,
+        /* 0x010 */ SetEntityAuxRenderProfile,
+        /* 0x011 */ StartEntityEffect,
+        /* 0x012 */ StopEntityEffect,
+        /* 0x013 */ GetOppositeFacing,
+        /* 0x014 */ GetEntityMap,
+        /* 0x015 */ OffsetEntityPosition,
+        /* 0x016 */ ChangeMap,
+        /* 0x017 */ PanCameraTo,
+        /* 0x018 */ WaitForCameraMovement,
+        /* 0x019 */ PlayBGM,
+        /* 0x01A */ StopBGM,
+        /* 0x01B */ PlaySong,
+        /* 0x01C */ StopAllSongs,
+        /* 0x01D */ FadeOutBGM,
+        /* 0x01E */ ResetTalkUi,
+        /* 0x01F */ TalkOpen,
+        /* 0x020 */ TalkClose,
+        /* 0x021 */ TalkMessage,
+        /* 0x022 */ TalkMessageSlow,
+        /* 0x023 */ TalkMessageInstant,
+        /* 0x024 */ TalkPromptChoice2,
+        /* 0x025 */ TalkPromptChoice3,
+        /* 0x026 */ TalkPromptChoice4,
+        /* 0x027 */ TalkChoice2,
+        /* 0x028 */ TalkChoice3,
+        /* 0x029 */ TalkChoice4,
+        /* 0x02A */ TalkChoice5,
+        /* 0x02B */ TalkChoice6,
+        /* 0x02C */ SetTalkNameplateCharacter,
+        /* 0x02D */ SetTalkNameplateText,
+        /* 0x02E */ ClearTalkNameplate,
+        /* 0x02F */ SetTalkPortrait,
+        /* 0x030 */ ClearTalkPortrait,
+        /* 0x031 */ ShowTalkHeartIndicator,
+        /* 0x032 */ HideTalkHeartIndicator,
+        /* 0x033 */ FadeOutScreen,
+        /* 0x034 */ FadeInScreen,
+        /* 0x035 */ FadeInScreenWithoutSceneHook,
+        /* 0x036 */ WaitFrames,
+        /* 0x037 */ CallScript,
+        /* 0x038 */ SetTextVariableNumber,
+        /* 0x039 */ SetTextVariableNumberFieldWidth,
+        /* 0x03A */ SetTextVariableString,
+        /* 0x03B */ RandomU15,
+        /* 0x03C */ RandomIntInclusive,
+        /* 0x03D */ VarGet,
+        /* 0x03E */ VarSet,
+        /* 0x03F */ IsPlayerHoldingNothing,
+        /* 0x040 */ GetPlayerHeldItemKind,
+        /* 0x041 */ IsPlayerHeldItemWrapped,
+        /* 0x042 */ GetPlayerHeldFoodId,
+        /* 0x043 */ GetPlayerHeldArticleId,
+        /* 0x044 */ GetHeldChickenSlot,
+        /* 0x045 */ UsePlayerHeldItem,
+        /* 0x046 */ ClearPlayerHeldItem,
+        /* 0x047 */ SetPlayerHeldFood,
+        /* 0x048 */ SetPlayerHeldArticle,
+        /* 0x049 */ SetPlayerHeldWrappedFood,
+        /* 0x04A */ SetPlayerHeldWrappedArticle,
+        /* 0x04B */ CanDiscardPlayerHeldArticle,
+        /* 0x04C */ TryShipPlayerHeldItem,
+        /* 0x04D */ ThrowPlayerHeldItem,
+        /* 0x04E */ GetPlayerHeldToolId,
+        /* 0x04F */ GetPlayerHeldToolStackCount,
+        /* 0x050 */ SetPlayerHeldTool,
+        /* 0x051 */ ClearPlayerHeldTool,
+        /* 0x052 */ FindFoodInRucksack,
+        /* 0x053 */ FindArticleInRucksack,
+        /* 0x054 */ ClearRucksackItemSlot,
+        /* 0x055 */ GetFirstFreeRucksackToolSlot,
+        /* 0x056 */ GetFirstFreeRucksackItemSlot,
+        /* 0x057 */ AddArticleToRucksack,
+        /* 0x058 */ AddFoodToRucksack,
+        /* 0x059 */ AddToolToRucksack,
+        /* 0x05A */ ShowPlayerHoldingTool,
+        /* 0x05B */ ChangePlayerStaminaAndFatigue,
+        /* 0x05C */ IsPlayerHoldingTool,
+        /* 0x05D */ PlayerOwnsTool,
+        /* 0x05E */ PlayerOwnsFood,
+        /* 0x05F */ PlayerOwnsArticle,
+        /* 0x060 */ RemoveAllOwnedArticles,
+        /* 0x061 */ ObtainPowerBerry,
+        /* 0x062 */ ObtainMysticBerry,
+        /* 0x063 */ IsPlayerRidingHorse,
+        /* 0x064 */ EnterHotSpringBathingState,
+        /* 0x065 */ ExitHotSpringBathingState,
+        /* 0x066 */ PreservePlayerLocationForNextDay,
+        /* 0x067 */ ClearPreservedPlayerLocation,
+        /* 0x068 */ GetPreservedPlayerMapId,
+        /* 0x069 */ EatRandomMeal,
+        /* 0x06A */ PreparePlayerForScriptedAnimation,
+        /* 0x06B */ RestorePlayerAfterScriptedAnimation,
+        /* 0x06C */ GetPresentedItemKind,
+        /* 0x06D */ GetPresentedItemId,
+        /* 0x06E */ IsPresentedItemGiftWrapped,
+        /* 0x06F */ CanReceiveTool,
+        /* 0x070 */ CanReceiveFood,
+        /* 0x071 */ CanReceiveArticle,
+        /* 0x072 */ GivePlayerBasket,
+        /* 0x073 */ PlayerHasBasket,
+        /* 0x074 */ UpgradeRucksack,
+        /* 0x075 */ GetRucksackUpgradeLevel,
+        /* 0x076 */ SetPlayerActorUpdateSuspended,
+        /* 0x077 */ HasLocalLinkMilestone,
+        /* 0x078 */ HasReceivedLinkMilestone,
+        /* 0x079 */ SetLocalLinkMilestone,
+        /* 0x07A */ ClearLocalLinkMilestone,
+        /* 0x07B */ IsCharacterBirthdayToday,
+        /* 0x07C */ GetNpcFriendship,
+        /* 0x07D */ AddNpcFriendship,
+        /* 0x07E */ SetNpcFriendship,
+        /* 0x07F */ GetDaysSinceLastSpokenToNpc,
+        /* 0x080 */ MarkNpcSpokenTo,
+        /* 0x081 */ WasNpcSpokenToToday,
+        /* 0x082 */ WasNpcSpokenToJustNow,
+        /* 0x083 */ HasMetNpc,
+        /* 0x084 */ MarkNpcGifted,
+        /* 0x085 */ WasNpcGiftedToday,
+        /* 0x086 */ GetMarriageCandidateLove,
+        /* 0x087 */ AddMarriageCandidateLove,
+        /* 0x088 */ SetMarriageCandidateLove,
+        /* 0x089 */ SetEntityEventScript,
+        /* 0x08A */ ClearEntityEventScript,
+        /* 0x08B */ OpenSupermarketShop,
+        /* 0x08C */ OpenSupermarketPurchase,
+        /* 0x08D */ OpenWonShop,
+        /* 0x08E */ OpenCarpenterShop,
+        /* 0x08F */ OpenBlacksmithShop,
+        /* 0x090 */ OpenClinicShop,
+        /* 0x091 */ OpenBeachCafeShop,
+        /* 0x092 */ OpenYodelRanchShop,
+        /* 0x093 */ OpenWineryShop,
+        /* 0x094 */ OpenInnShop,
+        /* 0x095 */ OpenPoultryFarmShop,
+        /* 0x096 */ OpenSpecialMerchantShop,
+        /* 0x097 */ OpenGiftWrappingMenu,
+        /* 0x098 */ ShowReferencePage,
+        /* 0x099 */ OpenBookList,
+        /* 0x09A */ OpenLetterList,
+        /* 0x09B */ OpenCalendar,
+        /* 0x09C */ OpenToolChest,
+        /* 0x09D */ OpenRefrigerator,
+        /* 0x09E */ OpenShelf,
+        /* 0x09F */ OpenClock,
+        /* 0x0A0 */ OpenCookingMenu,
+        /* 0x0A1 */ OpenRecipeList,
+        /* 0x0A2 */ RunGameCubeLink,
+        /* 0x0A3 */ OpenNameEntry,
+        /* 0x0A4 */ StartFarmInheritanceFlashback,
+        /* 0x0A5 */ OpenRucksackMenu,
+        /* 0x0A6 */ OpenTownMap,
+        /* 0x0A7 */ SelectFestivalAnimal,
+        /* 0x0A8 */ RunStaffCredits,
+        /* 0x0A9 */ OpenFarmingTutorial,
+        /* 0x0AA */ PrepareClockMenuTransition,
+        /* 0x0AB */ RestoreAfterClockMenu,
+        /* 0x0AC */ PrepareCookingMenuTransition,
+        /* 0x0AD */ RestoreAfterCookingMenu,
+        /* 0x0AE */ PrepareRecipeMenuTransition,
+        /* 0x0AF */ RestoreAfterRecipeMenu,
+        /* 0x0B0 */ RecordPlayerHasAlbum,
+        /* 0x0B1 */ SwapRecordPlayerAlbum,
+        /* 0x0B2 */ RemoveRecordPlayerAlbum,
+        /* 0x0B3 */ LightFireplaceAtLocation,
+        /* 0x0B4 */ IsFireplaceLitAtLocation,
+        /* 0x0B5 */ SetVaseArticleId,
+        /* 0x0B6 */ GetVaseArticleId,
+        /* 0x0B7 */ IsChickenFeedTroughFilled,
+        /* 0x0B8 */ FillChickenFeedTrough,
+        /* 0x0B9 */ BeginEggIncubation,
+        /* 0x0BA */ IsIncubatorOccupied,
+        /* 0x0BB */ GetIncubatorCapacity,
+        /* 0x0BC */ IsEggReadyToHatch,
+        /* 0x0BD */ AttemptEggHatch,
+        /* 0x0BE */ IsBarnFeedTroughFilled,
+        /* 0x0BF */ FillBarnFeedTrough,
+        /* 0x0C0 */ StartShipmentBoxDepositAnimation,
+        /* 0x0C1 */ GetPregnancyStallCapacity,
+        /* 0x0C2 */ IsBarnAnimalReadyToGiveBirth,
+        /* 0x0C3 */ AttemptBarnAnimalBirth,
+        /* 0x0C4 */ BuildMountainCottage,
+        /* 0x0C5 */ BuildSeasideCottage,
+        /* 0x0C6 */ HasGoldenLumberOnFarm,
+        /* 0x0C7 */ OpenDoor,
+        /* 0x0C8 */ CloseDoor,
+        /* 0x0C9 */ RedrawRucksackShelfAfterPurchase,
+        /* 0x0CA */ RedrawBlueFeatherShelfAfterPurchase,
+        /* 0x0CB */ GetHarvestSpriteCurrentTask,
+        /* 0x0CC */ GetHarvestSpriteWorkDaysLeft,
+        /* 0x0CD */ GetHarvestSpriteTaskExperience,
+        /* 0x0CE */ HasHarvestSpritePlayedMinigameToday,
+        /* 0x0CF */ HasHarvestSpriteMinigameExperience,
+        /* 0x0D0 */ StartHarvestSpriteTask,
+        /* 0x0D1 */ ScheduleHarvestSpriteTaskToEndAfterToday,
+        /* 0x0D2 */ IsHarvestSpriteDailyWorkComplete,
+        /* 0x0D3 */ RunHarvestSpriteAnimalCareMinigame,
+        /* 0x0D4 */ RunHarvestSpriteHarvestingMinigame,
+        /* 0x0D5 */ RunHarvestSpriteWateringMinigame,
+        /* 0x0D6 */ RunChickenFestivalContest,
+        /* 0x0D7 */ RunHorseRace,
+        /* 0x0D8 */ PrepareHorseRaceEntries,
+        /* 0x0D9 */ OpenHorseRaceMedalExchange,
+        /* 0x0DA */ RunFrisbeeGame,
+        /* 0x0DB */ ShowFrisbeeScoreboard,
+        /* 0x0DC */ PrepareAnimalFestivalOpponents,
+        /* 0x0DD */ GetTVShoppingSelection,
+        /* 0x0DE */ GetPendingTVShoppingItem,
+        /* 0x0DF */ IsTVShoppingDeliveryReady,
+        /* 0x0E0 */ SetTVShoppingSelection,
+        /* 0x0E1 */ ConfirmTVShoppingOrder,
+        /* 0x0E2 */ CompleteTVShoppingDelivery,
+        /* 0x0E3 */ HasReachedHundredMillionG,
+        /* 0x0E4 */ HasRequiredVillagerFriendship,
+        /* 0x0E5 */ HasShippedOneOfEachCrop,
+        /* 0x0E6 */ AllAnimalsHaveHighAffection,
+        /* 0x0E7 */ HasShippedOneOfEachMineral,
+        /* 0x0E8 */ HasCaughtEveryFishSpecies,
+        /* 0x0E9 */ GetTotalFishCaught,
+        /* 0x0EA */ HasObtainedMythicTool,
+        /* 0x0EB */ HasShippedOneOfEachProduct,
+        /* 0x0EC */ GetMoney,
+        /* 0x0ED */ AddMoney,
+        /* 0x0EE */ SubtractMoney,
+        /* 0x0EF */ EnableScriptedNpcControl,
+        /* 0x0F0 */ DisableScriptedNpcControl,
+        /* 0x0F1 */ GetBlacksmithOrderId,
+        /* 0x0F2 */ IsBlacksmithOrderReady,
+        /* 0x0F3 */ CollectBlacksmithOrder,
+        /* 0x0F4 */ SetGameTime,
+        /* 0x0F5 */ IsLetterWaiting,
+        /* 0x0F6 */ HasReceivedLetter,
+        /* 0x0F7 */ DeliverLetter,
+        /* 0x0F8 */ MarkLetterRead,
+        /* 0x0F9 */ GetWaitingLetterCount,
+        /* 0x0FA */ GetSavedLetterCount,
+        /* 0x0FB */ ShowTelevisionMessage,
+        /* 0x0FC */ SetTelevisionProgram,
+        /* 0x0FD */ EndTelevisionProgram,
+        /* 0x0FE */ RefreshAllNpcSchedules,
+        /* 0x0FF */ DoesAnimalExist,
+        /* 0x100 */ CreateFarmHorse,
+        /* 0x101 */ RemoveFarmHorse,
+        /* 0x102 */ SetTextVariableToAnimalName,
+        /* 0x103 */ GetInteractingAnimalIndex,
+        /* 0x104 */ HasAnimalBeenTalkedTo,
+        /* 0x105 */ SetAnimalTalkedTo,
+        /* 0x106 */ AddAnimalAffection,
+        /* 0x107 */ IsAnimalUnhappy,
+        /* 0x108 */ IsAnimalSick,
+        /* 0x109 */ IsAnimalPregnant,
+        /* 0x10A */ GetAnimalHealthyPregnancyDays,
+        /* 0x10B */ GetAnimalAge,
+        /* 0x10C */ GetAnimalAffection,
+        /* 0x10D */ GetAnimalGrowthStage,
+        /* 0x10E */ IsSheepSheared,
+        /* 0x10F */ CountAnimalsByLifeState,
+        /* 0x110 */ ShowLivestockNeglectDeathSummary,
+        /* 0x111 */ RemoveLivestockDeadFromNeglect,
+        /* 0x112 */ ShowNaturalLivestockDeathSummary,
+        /* 0x113 */ RemoveNaturallyDeadLivestock,
+        /* 0x114 */ IsCowAtBarnSlot,
+        /* 0x115 */ GetCowCount,
+        /* 0x116 */ GetSheepCount,
+        /* 0x117 */ GetChickenCount,
+        /* 0x118 */ SetContestAnimal,
+        /* 0x119 */ ClearContestAnimal,
+        /* 0x11A */ GetContestAnimalIndex,
+        /* 0x11B */ SetTextVariableToCaughtFishName,
+        /* 0x11C */ GetCaughtFishSize,
+        /* 0x11D */ IsCaughtFishMaximumSize,
+        /* 0x11E */ IsCaughtFishKing,
+        /* 0x11F */ SelectMoonViewingPartner,
+        /* 0x120 */ GetCookingFestivalDishRating,
+        /* 0x121 */ SelectThomasStockingGift,
+        /* 0x122 */ GetRandomSpouseGiftArticleId,
+        /* 0x123 */ UnlockNextVanAlbum,
+        /* 0x124 */ AreAllVanAlbumsAvailable,
+        /* 0x125 */ SetPlayerNicknameForSpouse,
+        /* 0x126 */ PlacePlayerAtFarmhouseBed,
+        /* 0x127 */ FlashScreenColor,
+        /* 0x128 */ RebuildMapEntitiesForNewDay,
+        /* 0x129 */ CureAllSickLivestock,
+        /* 0x12A */ AddAffectionToAllFarmAnimals,
+        /* 0x12B */ EnableShootingStarShippingBonus,
+        /* 0x12C */ GetAmountShipped,
+        /* 0x12D */ CreatePlayerChildEntity,
+        /* 0x12E */ RelocateEntityToMap,
+        /* 0x12F */ CreateNewYearSunriseEffect,
+        /* 0x130 */ PlayNewYearSunriseEffect,
+        /* 0x131 */ DestroyNewYearSunriseEffect,
+        /* 0x132 */ PlayStarSparkleEffect,
+        /* 0x133 */ GetKnownRecipeCount,
+        /* 0x134 */ GenerateMineFloorLayout,
+        /* 0x135 */ DescendMineFloor,
+        /* 0x136 */ IsToolCursed,
+        /* 0x137 */ AdvanceCursedToolEquippedDays,
+        /* 0x138 */ AttemptChurchCursedToolRemoval,
+        /* 0x139 */ CreateEventIcon,
+        /* 0x13A */ RemoveEventIcon,
+        /* 0x13B */ GetFoodIconId,
+        /* 0x13C */ GetArticleIconId,
+        /* 0x13D */ GetToolIconId,
+        /* 0x13E */ SetTutorialFieldPlot,
+        /* 0x13F */ SpawnTutorialFieldEffect,
+        /* 0x140 */ PlaceTutorialEgg,
+        /* 0x141 */ HideTutorialEgg,
+        /* 0x142 */ BeginHoldingActorGraphic,
+        /* 0x143 */ SetTutorialActorRenderProfile,
+        /* 0x144 */ SetTextVariableToProductName,
+        /* 0x145 */ GetEventContextValue,
+        /* 0x146 */ CycleBackwardToNonCursedTool,
+#if !defined(MARY_C)
+    };
+#endif
 };
 
-/*
- * Mary-C callable declarations
- *
- * Declaration order exactly follows mary_callable_table and therefore mirrors
- * its logical callable ID order.
- *
- * Mary*Id and Mary*Kind accept symbols from fomt_constants.mary.h or original
- * integers; both compile to identical bytes.
- *
- * Every callable currently exposed by name has been assigned from source and
- * native handler behavior, with script call sites where the shipped scripts
- * provide them. Remaining NULL slots are documented internal, duplicate, or
- * unreferenced entries rather than guessed declarations.
- *
- * Mary-C 可调用函数声明
- *
- * 声明顺序严格跟随 mary_callable_table，亦即逻辑 callable ID 顺序。
- *
- * Mary*Id、Mary*Kind 可使用 fomt_constants.mary.h 的符号或原始整数，
- * 两者编译字节完全相同。
- *
- * 当前所有具名 callable 均已根据源码和原生处理函数行为确定；原版脚本存在
- * 调用点时也会一并验证。剩余 NULL 均已标记为内部、重复或原版未引用入口，
- * 不会用猜测性声明填充。
- */
+#if defined(MARY_C)
 
 /*
  * Callable naming convention
@@ -393,25 +367,9 @@ mary_callable_table
  * 空操作属性，不编造语义契约。
  */
 
-/*
- * Audited legacy event helpers
- *
- * - Five late tutorial slots are verified retail no-ops. All four ROMs route
- *   them directly to the dispatcher return block without popping their
- *   operands or writing game state. Their declarations retain the observed
- *   operand counts solely so original bytecode can round-trip losslessly.
- * - MFoMT IsMapRegistered is a native callable slot absent from the older
- *   library. It tests membership in the initialized map-metadata registry; it
- *   does not test story access or whether the map is unlocked.
- *
- * 已审计的旧式事件辅助函数
- *
- * - 五个靠后的教程槽已经确认是零售版空操作。四个 ROM 都把它们直接指向
- *   dispatcher 返回块，不弹出操作数，也不写入游戏状态。声明中保留已观察到的
- *   操作数数量，仅用于让原始字节码无损往返。
- * - MFoMT IsMapRegistered 是旧库遗漏的原生 callable 槽，用于检测地图是否存在于
- *   初始化后的地图元数据注册表；它不表示剧情上可进入或已经解锁该地图。
- */
+/* The tutorial has its own dispatcher. Its field, egg and render calls
+ * have no effect in the ordinary scene.
+ * 农场教程独立分发田块、鸡蛋及绘制调用，普通场景忽略这几项。 */
 
 /*
  * Sets a runtime map entity's position and facing.
@@ -565,7 +523,7 @@ void MoveEntityXTo(EntityId entity_id, MapSpaceX x, EntityMoveSpeed speed);
  * x 为绝对目标坐标；speed_q16 为 EntityMoveSpeedQ16，会直接传入而不做缩放。
  * 同样遵循 MoveEntityXTo 的共用命令、零速度及 u16 目标字段规则。
  */
-void MoveEntityXToRaw(EntityId entity_id, MapSpaceX x, EntityMoveSpeedQ16 speed_q16);
+void MoveEntityXToQ16(EntityId entity_id, MapSpaceX x, EntityMoveSpeedQ16 speed_q16);
 
 /*
  * Starts vertical movement toward an absolute Y coordinate.
@@ -593,7 +551,7 @@ void MoveEntityYTo(EntityId entity_id, MapSpaceY y, EntityMoveSpeed speed);
  * y 为绝对目标坐标；speed_q16 为 EntityMoveSpeedQ16，会直接传入而不做缩放。
  * 同样遵循 MoveEntityXTo 的共用命令、零速度及 u16 目标字段规则。
  */
-void MoveEntityYToRaw(EntityId entity_id, MapSpaceY y, EntityMoveSpeedQ16 speed_q16);
+void MoveEntityYToQ16(EntityId entity_id, MapSpaceY y, EntityMoveSpeedQ16 speed_q16);
 
 /*
  * Suspends the current script until the selected scene entity finishes its
@@ -648,7 +606,7 @@ void SetEntityAnim(EntityId entity_id, AnimationId animation_id);
  * 随后退出。公开它仅用于让包含该槽的二进制输入仍能无损往返，而不是建议新脚本使用。
  * 参数：unused_value 仅用于保留观察到的栈操作数；原生空操作不会检查它。
  */
-void NoOp014(int unused_value);
+void IgnoreScriptArgument(int unused_value);
 
 /*
  * Hides a live scene entity by moving it to the engine's reserved off-map
@@ -755,7 +713,7 @@ FacingDirection GetOppositeFacing(FacingDirection facing);
  * 0x0234，MFoMT 为 0x023A）。脱离地图／隐藏的实体也可以具有该值，因此它
  * 不是“实体不存在”的唯一标志。
  */
-MapId GetEntityLocation(EntityId entity_id);
+MapId GetEntityMap(EntityId entity_id);
 
 /*
  * Moves a live scene entity relative to its current position.
@@ -978,24 +936,6 @@ void ResetTalkUi(void);
 void TalkOpen(void);
 
 /*
- * Opens MFoMT's dialogue window without a portrait or named speaker. The
- * native handler first removes the same pause-menu page selector/header and
- * composite Time Window HUD,
- * then unconditionally creates a fresh text-window component and
- * replaces any existing text window. Unlike TalkOpen, it does not reuse an
- * already allocated text window. Use this for narration and other speakerless
- * messages; ordinary character dialogue uses TalkOpen().
- * Parameters: none.
- *
- * 打开 MFoMT 的无头像、无说话者姓名对话框。原生处理函数会先移除上述暂停菜单
- * 页签选择／标题组件和复合 Time Window HUD，再无条件创建新的文本窗口，并替换已有文本窗口；它不像
- * TalkOpen 那样复用已经分配的文本窗口。旁白及其他无说话者文本使用本函数；
- * 普通人物对话使用 TalkOpen()。
- * 参数：无。
- */
-void TalkOpenNoPortrait(void);
-
-/*
  * Closes the dialogue window opened by TalkOpen.
  * With no text-window object, the native close routine does nothing. Otherwise
  * it requests the closing state and clears internal window flags; unlike
@@ -1046,7 +986,7 @@ void TalkMessageSlow(const char *message);
  * 参数：message 为当前脚本中的文本符号。日期后再追加按条件选择的时间字符串
  * 等组合显示会使用本函数。
  */
-void TalkAppendMessage(const char *message);
+void TalkMessageInstant(const char *message);
 
 /*
  * Displays a prompt followed by two choices.
@@ -1582,7 +1522,7 @@ ItemArticleId GetPlayerHeldArticleId(void);
  * 返回值：手持有效鸡记录时为 ANIMAL_CHICKEN_SLOT_1 至 ANIMAL_CHICKEN_SLOT_8；当前手持物
  * 不是有效鸡记录时为 ANIMAL_CHICKEN_SLOT_NONE。
  */
-AnimalChickenSlotIndex GetPlayerHeldChickenId(void);
+AnimalChickenSlotIndex GetHeldChickenSlot(void);
 
 /*
  * Runs the player's normal context-sensitive action for the current held
@@ -2518,43 +2458,42 @@ Bool WasNpcGiftedToday(EntityId character_id);
  * 返回值：当前爱情度；ID 不是恋爱候选人时返回零。FOMT 对应女性候选人，
  * MFOMT 对应男性候选人。
  */
-CharacterLoveValue GetCharacterLove(EntityId character_id);
+CharacterLoveValue GetMarriageCandidateLove(EntityId character_id);
 
 /*
  * Adds a signed amount to a romance candidate's love points.
  * Parameters: character_id selects the target-specific candidate; amount is
- * the signed adjustment. This is the modifying counterpart of GetCharacterLove.
+ * the signed adjustment. This is the modifying counterpart of GetMarriageCandidateLove.
  * The native 32-bit sum is limited to 0-65535, not the friendship range
  * 0-255. Extreme adjustments can overflow before these limit checks.
  *
  * 对恋爱候选人的爱情度点数增加一个有符号数值。
  * 参数：character_id 选择目标版本中的恋爱候选人；amount 为有符号调整量。
- * 本函数是 GetCharacterLove 对应的修改操作。
+ * 本函数是 GetMarriageCandidateLove 对应的修改操作。
  * 原生 32 位加法结果限制到 0-65535，并非友好度的 0-255；极端调整量
  * 可能在范围检查前溢出。
  */
-void AddCharacterLove(EntityId character_id, int amount);
+void AddMarriageCandidateLove(EntityId character_id, int amount);
 
 /*
  * Replaces a romance candidate's love points with an exact value.
  * Parameters: character_id selects the target-specific candidate; love is the
- * new absolute value. Unlike AddCharacterLove(), this does not apply a delta.
+ * new absolute value. Unlike AddMarriageCandidateLove(), this does not apply a delta.
  * Only the low 16 bits are stored: 65536 becomes 0 and -1 becomes 65535.
  * Invalid or non-romance character IDs leave the candidate table unchanged.
  *
  * 将恋爱候选人的爱情度直接替换为指定值。
  * 参数：character_id 选择目标版本中的恋爱候选人；love 为新的绝对值。与
- * AddCharacterLove() 不同，本函数不会把参数当作增量。无效或非恋爱候选人的
+ * AddMarriageCandidateLove() 不同，本函数不会把参数当作增量。无效或非恋爱候选人的
  * ID 不会修改候选人表。
  * 仅写入低 16 位：65536 变成 0，-1 变成 65535，并非封顶处理。
  */
-void SetCharacterLove(EntityId character_id, CharacterLoveValue love);
+void SetMarriageCandidateLove(EntityId character_id, CharacterLoveValue love);
 
 /*
  * Assigns an event script to a live scene entity.
  * Parameters: entity_id selects the scene entity; script_id is a symbol from
  * fomt_scripts.mary.h or the exact target-specific script-table ID.
- * entity_id selects the live scene entity.
  * For NPC entities, stores the low 16 bits as a script override, without
  * executing the script immediately. Zero selects the entity's default script
  * instead of overriding it. Entities 70-73 instead store a record's low-16-bit
@@ -2596,26 +2535,18 @@ void ClearEntityEventScript(EntityId entity_id);
 
 /*
  * Opens the supermarket's main shopping interface and waits until it closes.
- * Individual staple purchases are completed by PurchaseSupermarketItem.
+ * Individual staple purchases are completed by OpenSupermarketPurchase.
  * Parameters: none.
  *
  * 打开杂货店主购物界面并等待其关闭。具体常备商品的购买由
- * PurchaseSupermarketItem 完成。
+ * OpenSupermarketPurchase 完成。
  * 参数：无。
  */
 void OpenSupermarketShop(void);
 
-/*
- * Runs the quantity-purchase flow for one of the supermarket's seven staple
- * products.
- * Parameter: item_id is SUPERMARKET_ITEM_* or the exact original
- * integer. The item order is shared by all four verified targets.
- *
- * 执行杂货店七种常备商品之一的数量购买流程。参数 item_id 为
- * SUPERMARKET_ITEM_* 或精确原始整数；四个已验证目标共用同一商品顺序。
- * 参数：item_id 为 SUPERMARKET_ITEM_* 或精确原始整数。
- */
-void PurchaseSupermarketItem(SupermarketItemId item_id);
+/* Opens the purchase screen for the given product. The player can still cancel.
+ * 打开指定商品的购买界面，玩家仍可取消。 */
+void OpenSupermarketPurchase(SupermarketItemId item_id);
 
 /*
  * Opens Won's merchant interface and waits until it closes.
@@ -2874,20 +2805,9 @@ void OpenNameEntry(NameEntryKind kind, int target_index);
  */
 void StartFarmInheritanceFlashback(void);
 
-/*
- * Opens the reusable on-screen keyboard used by the naming sequence and waits
- * for editing to finish. The MFoMT-US/JP task implementations create a
- * 31-byte edit buffer, character-selection state machine, and commit the
- * resulting string back to the naming workflow. FoMT exposes the same stage at
- * raw callable slot 0x0A5; MFoMT uses 0x0A8.
- * Parameters: none.
- *
- * 打开命名流程复用的屏幕键盘，并等待编辑完成。MFoMT-US/JP 的任务实现会创建
- * 31 字节编辑缓冲区和字符选择状态机，最后把结果字符串写回命名流程。FoMT 的
- * 原始 callable 槽为 0x0A5，MFoMT 为 0x0A8。
- * 参数：无。
- */
-void OpenNameEntryKeyboard(void);
+/* Opens the rucksack to manage tools and items, then resumes the script on return.
+ * 打开背包管理工具和物品，退出后继续脚本。 */
+void OpenRucksackMenu(void);
 
 /*
  * Opens the town map and waits for the scene to return.
@@ -3725,18 +3645,9 @@ void OpenHorseRaceMedalExchange(void);
  */
 FestivalContestResult RunFrisbeeGame(FestivalFrisbeeMode game_mode);
 
-/* Runs the Frisbee Tournament round entered from the beach-rules sign while
- * the tournament state is active. Normal-day practice uses
- * RunFrisbeeGame(FESTIVAL_FRISBEE_MODE_PRACTICE) instead. The tournament path creates
- * its own modal task in every ROM (MFoMT-US kind 0x28; JP kind 0x27).
- * Parameters: none.
- *
- * 在飞盘大会状态生效时，从海滩规则牌入口运行大会回合。普通日期的练习改走
- * RunFrisbeeGame(FESTIVAL_FRISBEE_MODE_PRACTICE)。四个 ROM 的大会路径都会创建独立的
- * 模态任务（MFoMT-US 类型 0x28，JP 类型 0x27）。
- * 参数：无。
- */
-void RunFrisbeeTournamentRound(void);
+/* Shows the frisbee records screen after practice.
+ * 显示飞盘练习成绩画面。 */
+void ShowFrisbeeScoreboard(void);
 
 /*
  * Rebuilds the ten randomized NPC opponent records used by the animal-festival
@@ -3849,44 +3760,13 @@ void ConfirmTVShoppingOrder(void);
  */
 void CompleteTVShoppingDelivery(void);
 
-/*
- * Tests whether Gotz's Vacation Villa has been built. All four native handlers
- * read bit 1 of the same persistent facility byte whose bit 0 is set by
- * BuildMountainCottage and whose bit 2 is set by BuildSeasideCottage. FoMT
- * stores that account/facility record at save offset 0x1AA8 and MFoMT at
- * 0x1AB8. This reads the completed persistent unlock, not a pending order or
- * construction timer.
- * Parameters: none.
- * Return value: nonzero after Gotz's Vacation Villa construction completes;
- * zero otherwise.
- *
- * 判断 Gotz 建造的 Vacation Villa 是否已经建成。四版原生 handler 均读取同一
- * 持久设施字节的 bit 1；该字节的 bit 0 由 BuildMountainCottage 设置，bit 2
- * 由 BuildSeasideCottage 设置。该账户／设施记录在 FoMT 存档中的偏移为
- * 0x1AA8，在 MFoMT 中为 0x1AB8。本函数读取的是已经完成的持久解锁状态，
- * 不是等待中的订单或施工倒计时。
- * 参数：无。
- * 返回值：Gotz 完成别墅施工后为非零，否则为零。
- */
-Bool IsVacationVillaBuilt(void);
+/* Tests the persistent flag set when the account balance reaches 100,000,000 G.
+ * 读取余额曾达到一亿 G 的标志，之后花钱不会清除。 */
+Bool HasReachedHundredMillionG(void);
 
-/*
- * Tests the maximum-friendship completion condition for every required,
- * currently present villager. The native loop covers character IDs 1 through
- * 42, statically excludes Cliff, Kai, Gourmet, Kappa, and the player's child,
- * skips absent NPC records, and requires friendship greater than 249 for every
- * remaining record. It tests current friendship, not a recorded milestone.
- * Parameters: none.
- * Return value: nonzero when the condition is satisfied; zero otherwise.
- *
- * 判断所有要求计入且当前存在的村民是否满足最高友好度完成条件。原生循环覆盖
- * 人物 ID 1 至 42，固定排除 Cliff、Kai、Gourmet、Kappa 及玩家孩子，跳过当前
- * 不存在的 NPC 记录，并要求其余每条记录的友好度均大于 249。检查的是当前
- * 友好度，不是已经登记过的里程碑。
- * 参数：无。
- * 返回值：满足条件时为非零，否则为零。
- */
-Bool AreAllRequiredVillagersAtMaxFriendship(void);
+/* Checks that each eligible villager has at least 250 friendship points.
+ * 检查参与判定的村民友好度是否均达到 250。 */
+Bool HasRequiredVillagerFriendship(void);
 
 /*
  * Tests all 15 crop-product records. Every record must be visible in the
@@ -3902,21 +3782,9 @@ Bool AreAllRequiredVillagersAtMaxFriendship(void);
  */
 Bool HasShippedOneOfEachCrop(void);
 
-/*
- * Tests the maximum-affection condition for the dog, the horse when present,
- * and every present chicken, cow, and sheep in the active coop/barn capacity.
- * Empty animal slots are skipped; every present animal must have affection
- * greater than 199. This reads current affection, not a recorded milestone.
- * Parameters: none.
- * Return value: nonzero when the condition is satisfied; zero otherwise.
- *
- * 检查狗、当前存在的马，以及鸡舍／畜棚有效容量内所有实际存在的鸡、牛、羊
- * 是否满足最高好感度条件。空动物槽会跳过；所有存在动物的好感度必须大于
- * 199。读取的是当前好感度，不是已经登记的里程碑。
- * 参数：无。
- * 返回值：满足条件时为非零，否则为零。
- */
-Bool AreAllFarmAnimalsAtMaxAffection(void);
+/* Checks the dog and each present farm animal for at least 200 affection points.
+ * 检查狗和当前饲养的其他动物友好度是否均达到 200。 */
+Bool AllAnimalsHaveHighAffection(void);
 
 /*
  * Tests all 20 mineral-product records. Every record must be visible in the
@@ -4405,7 +4273,7 @@ void RemoveFarmHorse(Bool skip_removal, int unused_value);
  * 原生复制器在计算目标地址前不检查 text_variable 边界。仅使用声明的四个
  * TEXT_VARIABLE_* 槽；越界整数不是可用的额外替换槽。
  */
-void GetAnimalName(
+void SetTextVariableToAnimalName(
     TextVariableSlot text_variable,
     AnimalKind animal_kind,
     AnimalSlotIndex animal_index
@@ -5390,7 +5258,7 @@ Bool IsToolCursed(ItemToolId tool_id);
  * 参数：tool_id 必须为 ITEM_TOOL_SICKLE_CURSED 或 ITEM_TOOL_HAMMER_CURSED。
  * 返回值：本次调用恰好完成第十天解除条件时为 TRUE，否则为 FALSE。
  */
-Bool AdvanceCursedToolLiftProgress(ItemToolId tool_id);
+Bool AdvanceCursedToolEquippedDays(ItemToolId tool_id);
 
 /*
  * Applies one paid church/confessional removal visit to the cursed hoe or
@@ -5500,64 +5368,21 @@ int GetArticleIconId(ItemArticleId article_id);
  */
 int GetToolIconId(ItemToolId tool_id);
 
-/*
- * Verified retail no-op retained by the farming-tutorial bytecode. The VM
- * pushes five values that resemble grid x/y, tile state, object ID, and
- * variant, but all four ROMs dispatch this slot directly to the common return
- * block. The handler does not pop or inspect them and changes no field state.
- * Parameters: unused_operand_1 through unused_operand_5 preserve the five
- * original stack operands; none is consumed by the native handler. Their
- * positional values often resemble tutorial grid fields, but the no-op cannot
- * establish those as native parameter types.
- *
- * 种田教程字节码中保留的已确认零售版空操作。VM 会压入五个看似网格 x/y、
- * 格子状态、对象 ID 与变体的值，但四个 ROM 都把该槽直接派发到共用返回块；
- * handler 不弹出也不检查这些值，不会改变农田状态。
- * 参数：unused_operand_1 至 unused_operand_5 保留五个原始栈操作数；原生
- * handler 不消费其中任何一个。各位置数值经常看似教程网格字段，但空操作本身
- * 无法证明它们是原生参数类型。
- */
-void NoOpTutorialFieldTile(
-    int unused_operand_1,
-    int unused_operand_2,
-    int unused_operand_3,
-    int unused_operand_4,
-    int unused_operand_5
-);
+/* Sets soil, contents and stage at a plot coordinate in the farming tutorial.
+ * 按田块坐标设置农耕教程中的土壤、内容和阶段。 */
+void SetTutorialFieldPlot(int x, int y, FieldSoilState soil, FieldPlotType type, FieldPlotStage stage);
 
-/*
- * Verified three-operand retail no-op adjacent to NoOpTutorialFieldTile. Its
- * coordinate-like operands are retained only to preserve the original stack
- * program and emitted bytes.
- * Parameters: unused_operand_1 through unused_operand_3 preserve the three original stack
- * operands; none is consumed by the native handler.
- *
- * 与 NoOpTutorialFieldTile 相邻的已确认三操作数零售版空操作。看似坐标与状态的
- * 操作数仅为保存原始栈程序及编译字节而保留。
- * 参数：unused_operand_1 至 unused_operand_3 保留三个原始栈操作数；原生
- * handler 不消费它们。
- */
-void NoOpTutorialFieldObject(int unused_operand_1, int unused_operand_2, int unused_operand_3);
+/* Plays the field effect at a tutorial plot. Coordinates are in plots.
+ * 按田块坐标播放农耕教程特效。 */
+void SpawnTutorialFieldEffect(int x, int y, WorldSpriteEffectKind kind);
 
-/*
- * Verified three-operand retail no-op found in the chicken tutorial. The
- * coordinate- and slot-like values are not consumed by the native handler.
- * Parameters: unused_operand_1 through unused_operand_3 preserve the three original stack operands.
- *
- * 养鸡教程中的已确认三操作数零售版空操作。看似坐标与槽位的值不会被原生
- * handler 消费。
- * 参数：unused_operand_1 至 unused_operand_3 保留三个原始栈操作数。
- */
-void NoOpTutorialEggDefinition(int unused_operand_1, int unused_operand_2, int unused_operand_3);
+/* Positions the selected tutorial egg in map pixels. The egg index starts at zero.
+ * 按地图像素坐标放置教程中的鸡蛋，索引从 0 开始。 */
+void PlaceTutorialEgg(MapSpaceX x, MapSpaceY y, int egg_index);
 
-/* Verified one-operand retail no-op paired with NoOpTutorialEggDefinition.
- * Parameter: unused_operand preserves the original stack operand; the native
- * handler does not consume it.
- *
- * 与 NoOpTutorialEggDefinition 配对的已确认单操作数零售版空操作。
- * 参数：unused_operand 保留原始栈操作数；原生 handler 不消费它。
- */
-void NoOpTutorialEggSelection(int unused_operand);
+/* Moves the selected tutorial egg off the map.
+ * 将指定的教程鸡蛋移出地图。 */
+void HideTutorialEgg(int egg_index);
 
 /*
  * Puts the player into the scripted state for holding an actor graphic above
@@ -5574,28 +5399,12 @@ void NoOpTutorialEggSelection(int unused_operand);
  */
 void BeginHoldingActorGraphic(AnimationId animation_id);
 
-/*
- * Verified three-operand retail no-op found before animal animation setup in
- * tutorial scripts. All four retail script sets consistently pass tutorial
- * entity slots 95-97 as the first operand, so that operand retains EntityId.
- * The remaining growth- and actor-kind-like values are not consumed and do not
- * have independently verified native domains, so they deliberately remain int.
- * Actual entity setup is performed by other engine paths.
- * Parameters: entity_id preserves the verified tutorial entity; growth_stage
- * and animal_actor_kind preserve raw stack operands. The native handler
- * consumes none of the three values.
- *
- * 教程脚本在设置动物动画前保留的已确认三操作数零售版空操作。四套零售脚本都
- * 一致地把教程实体槽 95-97 作为第一个操作数，因此该操作数保留 EntityId。
- * 其余看似成长阶段和角色类别的值既不被消费，也没有独立确认的原生取值域，故意
- * 继续使用 int；实际实体初始化由其他引擎路径完成。
- * 参数：entity_id 保留已确认的教程实体；growth_stage 与 animal_actor_kind 仅保留
- * 原始栈操作数，原生 handler 不消费三者。
- */
-void NoOpAnimalEventEntityInitialization(
+/* Selects the render profile and the facing-dependent effect offset for a tutorial actor.
+ * 设置教程角色的绘制方案和各朝向的特效偏移组。 */
+void SetTutorialActorRenderProfile(
     EntityId entity_id,
-    int growth_stage,
-    int animal_actor_kind
+    EntityAuxRenderProfile profile,
+    EntityEffectOffsetKind offset_kind
 );
 
 /*

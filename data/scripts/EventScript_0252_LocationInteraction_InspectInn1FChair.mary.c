@@ -7,6 +7,6 @@
 void EventScript_0252_LocationInteraction_InspectInn1FChair(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInn1FChair);
+    TalkMessageInstant(gText_LocationInteraction_InspectInn1FChair);
     TalkClose();
 }

@@ -16,16 +16,16 @@ void EventScript_0240_LocationInteraction_ClinicElliRoomLocked(void)
     {
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
         {
-            if (GetCharacterLove(ENTITY_ELLI) <= LOVE_HEART_PURPLE_MIN)
+            if (GetMarriageCandidateLove(ENTITY_ELLI) <= LOVE_HEART_PURPLE_MIN)
             {
                 var_0 = FALSE;
             }
             else
             {
-                if (GetCharacterLove(ENTITY_ELLI) > LOVE_HEART_PURPLE_MIN)
+                if (GetMarriageCandidateLove(ENTITY_ELLI) > LOVE_HEART_PURPLE_MIN)
                 {
                     var_0 = FALSE;
-                    if (GetCharacterLove(ENTITY_ELLI) > LOVE_HEART_GREEN_MIN)
+                    if (GetMarriageCandidateLove(ENTITY_ELLI) > LOVE_HEART_GREEN_MIN)
                     {
                         var_0 = TRUE;
                     }

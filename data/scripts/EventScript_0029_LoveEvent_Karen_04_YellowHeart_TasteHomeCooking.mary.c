@@ -176,7 +176,7 @@ void EventScript_0029_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_KAREN, 3000);
+            AddMarriageCandidateLove(ENTITY_KAREN, 3000);
             AddNpcFriendship(ENTITY_SASHA, 20);
             AddNpcFriendship(ENTITY_JEFF, 20);
             TalkClose();
@@ -301,7 +301,7 @@ void EventScript_0029_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking(void)
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityPosition(ENTITY_DOCTOR, X(311), Y(263), FACING_RIGHT);
             SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
-            if (GetEntityLocation(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
+            if (GetEntityMap(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
             {
                 HideEntity(ENTITY_CLIFF);
             }
@@ -372,7 +372,7 @@ void EventScript_0029_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-10));
             AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-10));
             TalkClose();

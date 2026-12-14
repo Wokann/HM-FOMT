@@ -9,7 +9,7 @@ void EventScript_0368_CollectibleEvent_TownNorthStreetLampJewelOfTruth(void)
     if (VarGet(VAR_JEWEL_OF_TRUTH_FROM_STREET_LAMP_COLLECTED) == TRUE)
     {
         TalkOpen();
-        TalkAppendMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
+        TalkMessageInstant(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
     }
     else
     {
@@ -32,7 +32,7 @@ void EventScript_0368_CollectibleEvent_TownNorthStreetLampJewelOfTruth(void)
         else
         {
             TalkOpen();
-            TalkAppendMessage(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
+            TalkMessageInstant(gText_CollectibleEvent_TownNorthStreetLampJewelOfTruth_AfterCollection);
         }
     }
     TalkClose();

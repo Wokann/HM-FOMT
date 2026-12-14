@@ -121,7 +121,7 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
     MarkNpcSpokenTo(ENTITY_ANN);
     MarkNpcSpokenTo(ENTITY_DOCTOR);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddCharacterLove(ENTITY_ANN, 3000);
+    AddMarriageCandidateLove(ENTITY_ANN, 3000);
     AddNpcFriendship(ENTITY_DOCTOR, 20);
     AddNpcFriendship(ENTITY_ELLI, 20);
     VarSet(VAR_ANN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

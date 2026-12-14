@@ -7,6 +7,6 @@
 void EventScript_0185_LocationInteraction_InspectEllenHouseRefrigerator(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectEllenHouseRefrigerator);
+    TalkMessageInstant(gText_LocationInteraction_InspectEllenHouseRefrigerator);
     TalkClose();
 }

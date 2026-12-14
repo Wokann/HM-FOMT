@@ -54,7 +54,7 @@ void EventScript_0688_FamilyEvent_Mary_ChildInjury(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
             AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
             TalkClose();
             TalkOpen();
@@ -77,7 +77,7 @@ void EventScript_0688_FamilyEvent_Mary_ChildInjury(void)
             CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_MARY, 3000);
+            AddMarriageCandidateLove(ENTITY_MARY, 3000);
             AddNpcFriendship(ENTITY_CHILD, 20);
             AddNpcFriendship(ENTITY_DOCTOR, 20);
             TalkClose();

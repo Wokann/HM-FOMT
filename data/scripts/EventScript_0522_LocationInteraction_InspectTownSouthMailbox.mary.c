@@ -7,6 +7,6 @@
 void EventScript_0522_LocationInteraction_InspectTownSouthMailbox(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectTownSouthMailbox);
+    TalkMessageInstant(gText_LocationInteraction_InspectTownSouthMailbox);
     TalkClose();
 }

@@ -7,6 +7,6 @@
 void EventScript_0386_LocationInteraction_InspectAjaWinery1FRefrigerator(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWinery1FRefrigerator);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery1FRefrigerator);
     TalkClose();
 }

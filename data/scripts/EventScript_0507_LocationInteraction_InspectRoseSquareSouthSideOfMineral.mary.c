@@ -7,6 +7,6 @@
 void EventScript_0507_LocationInteraction_InspectRoseSquareSouthSideOfMineral(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectRoseSquareSouthSideOfMineral);
+    TalkMessageInstant(gText_LocationInteraction_InspectRoseSquareSouthSideOfMineral);
     TalkClose();
 }

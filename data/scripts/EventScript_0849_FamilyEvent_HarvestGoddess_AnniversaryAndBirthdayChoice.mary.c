@@ -64,7 +64,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
@@ -91,7 +91,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+            AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
@@ -146,7 +146,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);

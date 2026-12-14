@@ -22,27 +22,27 @@ void EventScript_0078_LoveEvent_Elli_Wedding(void)
     SetEntityAnim(ENTITY_STU, ANIMATION_STU_IDLE);
     SetEntityPosition(ENTITY_ELLEN, X(264), Y(120), FACING_DOWN);
     SetEntityAnim(ENTITY_ELLEN, ANIMATION_ELLEN_IDLE);
-    if (GetEntityLocation(ENTITY_CLIFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_CLIFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_CLIFF);
     }
-    if (GetEntityLocation(ENTITY_JEFF) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_JEFF) == MAP_CHURCH)
     {
         HideEntity(ENTITY_JEFF);
     }
-    if (GetEntityLocation(ENTITY_DOCTOR) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DOCTOR) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DOCTOR);
     }
-    if (GetEntityLocation(ENTITY_DUKE) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_DUKE) == MAP_CHURCH)
     {
         HideEntity(ENTITY_DUKE);
     }
-    if (GetEntityLocation(ENTITY_MANNA) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_MANNA) == MAP_CHURCH)
     {
         HideEntity(ENTITY_MANNA);
     }
-    if (GetEntityLocation(ENTITY_POPURI) == MAP_CHURCH)
+    if (GetEntityMap(ENTITY_POPURI) == MAP_CHURCH)
     {
         HideEntity(ENTITY_POPURI);
     }

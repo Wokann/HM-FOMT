@@ -7,6 +7,6 @@
 void EventScript_0365_LocationInteraction_InspectGrapeVine(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectGrapeVine);
+    TalkMessageInstant(gText_LocationInteraction_InspectGrapeVine);
     TalkClose();
 }

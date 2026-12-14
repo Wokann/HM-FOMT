@@ -7,6 +7,6 @@
 void EventScript_0326_LocationInteraction_InspectHarvestSpritesHutPlant(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectHarvestSpritesHutPlant);
+    TalkMessageInstant(gText_LocationInteraction_InspectHarvestSpritesHutPlant);
     TalkClose();
 }

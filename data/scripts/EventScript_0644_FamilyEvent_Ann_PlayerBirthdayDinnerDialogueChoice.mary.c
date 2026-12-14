@@ -34,7 +34,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_ANN);
@@ -54,7 +54,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(ENTITY_ANN, 3000);
+                        AddMarriageCandidateLove(ENTITY_ANN, 3000);
                         TalkClose();
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_ANN);
@@ -91,7 +91,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
                         SetTalkNameplateCharacter(ENTITY_ANN);
@@ -118,7 +118,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(ENTITY_ANN, 3000);
+                        AddMarriageCandidateLove(ENTITY_ANN, 3000);
                         AddNpcFriendship(ENTITY_CHILD, 20);
                         TalkClose();
                         TalkOpen();
@@ -161,7 +161,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
                         AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
@@ -183,7 +183,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
                         AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();

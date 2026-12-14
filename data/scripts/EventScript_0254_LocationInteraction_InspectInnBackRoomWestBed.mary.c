@@ -7,6 +7,6 @@
 void EventScript_0254_LocationInteraction_InspectInnBackRoomWestBed(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectInnBackRoomWestBed);
+    TalkMessageInstant(gText_LocationInteraction_InspectInnBackRoomWestBed);
     TalkClose();
 }

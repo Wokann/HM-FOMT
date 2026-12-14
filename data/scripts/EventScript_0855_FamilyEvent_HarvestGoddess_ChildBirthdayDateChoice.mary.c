@@ -30,7 +30,7 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
+                    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
                     AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
@@ -64,7 +64,7 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
-                    AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
+                    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
                     AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
@@ -98,7 +98,7 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
-                    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+                    AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 3000);
                     AddNpcFriendship(ENTITY_CHILD, 20);
                     TalkClose();
                     TalkOpen();

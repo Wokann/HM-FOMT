@@ -7,6 +7,6 @@
 void EventScript_0302_LocationInteraction_InspectLibrary1FCounter(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectLibrary1FCounter);
+    TalkMessageInstant(gText_LocationInteraction_InspectLibrary1FCounter);
     TalkClose();
 }

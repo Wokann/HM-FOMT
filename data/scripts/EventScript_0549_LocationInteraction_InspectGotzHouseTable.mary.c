@@ -7,6 +7,6 @@
 void EventScript_0549_LocationInteraction_InspectGotzHouseTable(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectGotzHouseTable);
+    TalkMessageInstant(gText_LocationInteraction_InspectGotzHouseTable);
     TalkClose();
 }

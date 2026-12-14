@@ -8,6 +8,6 @@ void EventScript_0163_LocationInteraction_InspectFarmFodderStorageAmount(void)
 {
     TalkOpen();
     SetTextVariableNumberFieldWidth(TEXT_VARIABLE_1, VarGet(VAR_BARN_STORED_FODDER), 3);
-    TalkAppendMessage(gText_LocationInteraction_InspectFarmFodderStorageAmount);
+    TalkMessageInstant(gText_LocationInteraction_InspectFarmFodderStorageAmount);
     TalkClose();
 }

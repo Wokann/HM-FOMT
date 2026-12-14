@@ -7,6 +7,6 @@
 void EventScript_0388_LocationInteraction_InspectAjaWinery1FTable(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectAjaWinery1FTable);
+    TalkMessageInstant(gText_LocationInteraction_InspectAjaWinery1FTable);
     TalkClose();
 }

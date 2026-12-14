@@ -15,7 +15,7 @@ void EventScript_0482_ShopEvent_Clinic_Counter(void)
     }
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (GetEntityLocation(ENTITY_ELLI) == MAP_MINERAL_CLINIC_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_WEDNESDAY)
+        if (GetEntityMap(ENTITY_ELLI) == MAP_MINERAL_CLINIC_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_WEDNESDAY)
         {
             MarkNpcSpokenTo(ENTITY_ELLI);
             TalkOpen();

@@ -57,7 +57,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                 TalkOpen();
                 var_4 = RandomIntInclusive(0, 9);
                 SetTextVariableNumber(TEXT_VARIABLE_2, var_4);
-                TalkAppendMessage(gText_TV_HarvestGoddessNumberGuessing_NumberDisplay);
+                TalkMessageInstant(gText_TV_HarvestGoddessNumberGuessing_NumberDisplay);
                 var_0 = TalkPromptChoice2(gText_TV_HarvestGoddessNumberGuessing_InitialOrSharedComparisonPrompt, gText_TV_HarvestGoddessNumberGuessing_ChoiceHigher, gText_TV_HarvestGoddessNumberGuessing_ChoiceLower);
                 var_6 = TRUE;
             }
@@ -87,7 +87,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             var_1 = RandomIntInclusive(0, 9);
             SetTextVariableNumber(TEXT_VARIABLE_1, var_1);
             SetTextVariableNumber(TEXT_VARIABLE_2, var_4);
-            TalkAppendMessage(gText_TV_HarvestGoddessNumberGuessing_NextNumberDisplay);
+            TalkMessageInstant(gText_TV_HarvestGoddessNumberGuessing_NextNumberDisplay);
             if (var_5 == TRUE)
             {
                 TalkOpen();

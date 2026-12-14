@@ -14,7 +14,7 @@ void EventScript_0154_LocationInteraction_InspectBeehive(void)
     else
     {
         TalkOpen();
-        TalkAppendMessage(gText_LocationInteraction_InspectBeehive);
+        TalkMessageInstant(gText_LocationInteraction_InspectBeehive);
         TalkClose();
     }
 }

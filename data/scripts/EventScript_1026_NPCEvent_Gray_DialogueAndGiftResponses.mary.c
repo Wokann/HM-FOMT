@@ -513,7 +513,7 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    switch (GetEntityLocation(ENTITY_GRAY))
+                    switch (GetEntityMap(ENTITY_GRAY))
                     {
                         case MAP_NORTH_SIDE_TOWN:
                         case MAP_ROSE_SQUARE:

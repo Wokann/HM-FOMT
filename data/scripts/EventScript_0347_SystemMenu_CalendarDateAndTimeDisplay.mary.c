@@ -48,7 +48,7 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
             SetTextVariableString(TEXT_VARIABLE_4, gText_SystemMenu_CalendarDateAndTimeDisplay_Saturday);
             break;
     }
-    TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_CurrentDate);
+    TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_CurrentDate);
     if (VarGet(VAR_HOUR) < 12)
     {
         SetTextVariableNumber(TEXT_VARIABLE_1, VarGet(VAR_HOUR));
@@ -58,17 +58,17 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
         }
@@ -77,21 +77,21 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeZeroPaddedMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_MorningTimeSpacedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
         }
@@ -109,21 +109,21 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeSpacedZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeSpacedZeroPaddedMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeSpacedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeSpacedMinutes);
 #elif defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
         }
@@ -132,17 +132,17 @@ void EventScript_0347_SystemMenu_CalendarDateAndTimeDisplay(void)
             if (VarGet(VAR_MINUTE) < 10)
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeZeroPaddedMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithZeroPaddedMinutes);
 #endif
             }
             else
             {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_AfternoonTimeMinutes);
 #elif defined(REGION_DE)
-                TalkAppendMessage(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
+                TalkMessageInstant(gText_SystemMenu_CalendarDateAndTimeDisplay_TimeWithMinutes);
 #endif
             }
         }

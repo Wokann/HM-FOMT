@@ -7,6 +7,6 @@
 void EventScript_0553_LocationInteraction_InspectYodelRanchHouse1FClock(void)
 {
     TalkOpen();
-    TalkAppendMessage(gText_LocationInteraction_InspectYodelRanchHouse1FClock);
+    TalkMessageInstant(gText_LocationInteraction_InspectYodelRanchHouse1FClock);
     TalkClose();
 }
