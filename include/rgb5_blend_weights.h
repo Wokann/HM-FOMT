@@ -8,7 +8,14 @@
 struct Rgb5BlendWeights {
     u32 first : 5;
     u32 second : 5;
-};
 
+#ifdef __cplusplus
+    void Set(u32 first_weight, u32 second_weight)
+    {
+        first = first_weight;
+        second = second_weight;
+    }
+#endif
+};
 
 #endif // RGB5_BLEND_WEIGHTS_H

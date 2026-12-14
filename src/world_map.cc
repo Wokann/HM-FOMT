@@ -458,8 +458,7 @@ void GameSceneWorldMap::BlendTimeOfDayPalettes(u32 first_weight, u32 second_weig
     for (; bank < TIME_PALETTE_BANK_COUNT; ++bank) {
         // Stage the first factor as a byte before inserting the second field.
         u8 & low_byte = reinterpret_cast<u8 &>(weights);
-        u32 narrow = (static_cast<i8>(low_byte) & ~31) | first_bits;
-        low_byte = narrow;
+        low_byte = (static_cast<i8>(low_byte) & ~31) | first_bits;
         weights.second = second_weight;
         BlendRgb5PaletteBank(destination->colors, first->colors, second->colors, weights);
         ++second;

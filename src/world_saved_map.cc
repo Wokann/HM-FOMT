@@ -797,25 +797,16 @@ EC u16 const gForestSpringNightPalette[];
 EC u16 const gForestFallNightPalette[];
 EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 buffer_index);
 
-typedef void (*BlendBank)(u16 *, u16 const *, u16 const *, Rgb5BlendWeights);
-
 static inline void BlendFarmPalette(IndexedResourcePaletteBank * base,
-    Rgb5BlendWeights const & weights, u16 * colors, u32 first, u32 last)
+    Rgb5BlendWeights const & weights, u32 first, u32 last)
 {
     u32 color = RGB(5, 5, 5);
-    std::fill(colors, colors + 16, color);
+    IndexedResourcePaletteBank tint;
+    std::fill(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), color);
     u32 i = first;
     IndexedResourcePaletteBank * bank = base + i;
-    // The two night passes keep the bank mixer in different Thumb registers.
-    if (first == 9) {
-        register BlendBank blend asm("r5") = BlendRgb5PaletteBank;
-        for (; i < last; ++bank, ++i)
-            blend(bank->colors, colors, bank->colors, weights);
-    } else {
-        register BlendBank blend asm("r6") = BlendRgb5PaletteBank;
-        for (; i < last; ++bank, ++i)
-            blend(bank->colors, colors, bank->colors, weights);
-    }
+    for (; i < last; ++bank, ++i)
+        BlendRgb5PaletteBank(bank->colors, tint.colors, bank->colors, weights);
 }
 
 static inline void CopyMapPalette(IndexedResourceGroupResult const & group,
@@ -951,15 +942,10 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         if (period == TIME_OF_DAY_PERIOD_NIGHT) {
             // Resolve the destination slot before loading the bank and the blend weights.
             IndexedResourcePaletteBank ** buffers = time_palette_buffers;
-            IndexedResourcePaletteBank ** destination = buffers + index;
-            u16 colors[16];
+            IndexedResourcePaletteBank ** destination = &buffers[index];
             Rgb5BlendWeights weights;
-            Rgb5BlendWeights * mix = &weights;
-            u32 first = 10;
-            mix->first = first;
-            u32 second = 20;
-            mix->second = second;
-            BlendFarmPalette(*destination, weights, colors, 9, 15);
+            weights.Set(10, 20);
+            BlendFarmPalette(*destination, weights, 9, GameSceneWorldMap::TIME_PALETTE_BANK_COUNT);
         }
         break;
     case MAP_DATA_FARM_WINTER:
@@ -968,15 +954,10 @@ void GameSceneSavedMap::LoadTimeOfDayPalette(i32 period, u32 index)
         if (period == TIME_OF_DAY_PERIOD_NIGHT) {
             // Resolve the destination slot before loading the bank and the blend weights.
             IndexedResourcePaletteBank ** buffers = time_palette_buffers;
-            IndexedResourcePaletteBank ** destination = buffers + index;
-            u16 colors[16];
+            IndexedResourcePaletteBank ** destination = &buffers[index];
             Rgb5BlendWeights weights;
-            Rgb5BlendWeights * mix = &weights;
-            u32 first = 10;
-            mix->first = first;
-            u32 second = 20;
-            mix->second = second;
-            BlendFarmPalette(*destination, weights, colors, 8, 15);
+            weights.Set(10, 20);
+            BlendFarmPalette(*destination, weights, 8, GameSceneWorldMap::TIME_PALETTE_BANK_COUNT);
         }
         break;
     case MAP_DATA_FOREST:
@@ -1141,36 +1122,30 @@ EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 b
         && weather - WEATHER_RAIN <= WEATHER_SNOW - WEATHER_RAIN)
         bad_weather = true;
 
-    typedef void (*BlendBank)(u16 *, u16 const *, u16 const *, Rgb5BlendWeights);
     IndexedResourcePaletteBank fill;
     u32 index;
     IndexedResourcePaletteBank * bank;
 
-// Each pass blends all 15 map banks with a single solid-color bank.
-// Keep the mixer and its weights in the registers used by the indirect Thumb calls.
-#define TINT_SAVED_MAP(tint_weight, map_weight, tint_color, blend_register, ...) \
+// Scale the buffer index before forming the palette table address.
+// Capture the weights after loading the bank, before filling the tint colors.
+#define TINT_SAVED_MAP(tint_weight, map_weight, tint_color) \
     { \
         u32 offset = buffer_index * sizeof(*map->time_palette_buffers); \
         IndexedResourcePaletteBank ** buffers = map->time_palette_buffers; \
         IndexedResourcePaletteBank ** slot = reinterpret_cast<IndexedResourcePaletteBank **>( \
             reinterpret_cast<u8 *>(buffers) + offset); \
         Rgb5BlendWeights weights; \
-        Rgb5BlendWeights * factors = &weights; \
-        u32 first = (tint_weight); \
-        factors->first = first; \
         u32 second = (map_weight); \
-        factors->second = second; \
+        weights.Set(tint_weight, second); \
         IndexedResourcePaletteBank * start = *slot; \
-        register Rgb5BlendWeights * active __VA_ARGS__ = factors; \
+        Rgb5BlendWeights const & active = weights; \
         u32 color = (tint_color); \
-        register BlendBank blend asm(blend_register); \
         std::fill(fill.colors, fill.colors + ARRAY_COUNT(fill.colors), color); \
         index = 0; \
         bank = start; \
-        blend = BlendRgb5PaletteBank; \
         u32 limit; \
         do { \
-            blend(bank->colors, fill.colors, bank->colors, *active); \
+            BlendRgb5PaletteBank(bank->colors, fill.colors, bank->colors, active); \
             ++bank; \
             ++index; \
             limit = GameSceneWorldMap::TIME_PALETTE_BANK_COUNT; \
@@ -1178,7 +1153,7 @@ EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 b
     }
 
     if (bad_weather) {
-        TINT_SAVED_MAP(10, 20, RGB(14, 13, 12), "r7");
+        TINT_SAVED_MAP(10, 20, RGB(14, 13, 12));
         return;
     }
 
@@ -1186,28 +1161,26 @@ EC void ApplySavedWorldMapPaletteTint(GameSceneSavedMap * map, i32 period, u32 b
         switch (period) {
         case TIME_OF_DAY_PERIOD_MORNING:
             // The morning green channel reuses the shifted map weight (21 + 1).
-            TINT_SAVED_MAP(9, 21, (second << 5) + RGB(3, 1, 0), "r7", asm("r8"));
+            TINT_SAVED_MAP(9, 21, (second << 5) + RGB(3, 1, 0));
             break;
         case TIME_OF_DAY_PERIOD_AFTERNOON:
             break;
         case TIME_OF_DAY_PERIOD_EVENING:
-            TINT_SAVED_MAP(3, 27, RGB(31, 0, 0), "r7", asm("r8"));
+            TINT_SAVED_MAP(3, 27, RGB(31, 0, 0));
             break;
         }
     }
 
     // Keep the season test separate from the time-of-day test.
-    register u32 seasonal asm("r1") = season_tint;
-    asm("" : "+l"(seasonal));
-    if (seasonal) {
+    if (season_tint) {
         switch (season) {
         case SEASON_SPRING:
-            TINT_SAVED_MAP(4, 26, RGB(31, 30, 0), "r6");
+            TINT_SAVED_MAP(4, 26, RGB(31, 30, 0));
             break;
         case SEASON_SUMMER:
             break;
         case SEASON_FALL:
-            TINT_SAVED_MAP(4, 26, RGB(31, 12, 21), "r6");
+            TINT_SAVED_MAP(4, 26, RGB(31, 12, 21));
             break;
         }
     }

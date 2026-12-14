@@ -1059,9 +1059,7 @@ static inline void FillSpritePaletteTint(u16 * first, u16 * last, u32 const * va
 static inline Rgb5BlendWeights MakeSpritePaletteBlendWeights(u32 first_weight, u32 second_weight)
 {
     Rgb5BlendWeights value;
-    Rgb5BlendWeights * fields = &value;
-    fields->first = first_weight;
-    fields->second = second_weight;
+    value.Set(first_weight, second_weight);
     return value;
 }
 
@@ -1097,51 +1095,36 @@ static inline void FillEveningTint(u16 * first, u32 const * color)
         green | RGB(0, 0, channel); \
     })
 
-// Each blend builds its own two bitfields on the stack. Passing a returned
-// weight object here introduces an additional copy for each bank.
-#define SET_TINT_WEIGHTS(WEIGHTS, TINT, SOURCE) \
-    { \
-        Rgb5BlendWeights * fields = &(WEIGHTS); \
-        { \
-            u32 tint_weight = (TINT); \
-            fields->first = tint_weight; \
-        } \
-        { \
-            u32 source_weight = (SOURCE); \
-            fields->second = source_weight; \
-        } \
-    }
-
+// Keep a reference to the packed fields across the fill to avoid another copy.
 #define TINT_WORLD_BANK(DEST, SOURCE, FIRST, SECOND, COLOR, FILL) \
     do { \
         Rgb5BlendWeights weights; \
-        SET_TINT_WEIGHTS(weights, FIRST, SECOND) \
+        weights.Set(FIRST, SECOND); \
         u16 * destination = (DEST); \
         { \
-            Rgb5BlendWeights * packed = &weights; \
+            Rgb5BlendWeights const & packed_weights = weights; \
             u32 color = (COLOR); \
             FILL(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color); \
-            BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, *packed); \
+            BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
         } \
     } while (0)
 
-// Hold the rain color across the weight load. The second bank reuses it,
-// leaving the first destination in the high register until the mixer call.
+// The second bank reuses the rain color. Both constraints keep the first
+// destination in the high register until the mixer call.
 #define TINT_RAIN_BANK(SOURCE) \
     do { \
         Rgb5BlendWeights weights; \
-        SET_TINT_WEIGHTS(weights, 10, 20) \
+        weights.Set(10, 20); \
         u16 * destination = (SOURCE)->transition_palettes[0].colors; \
         { \
-            Rgb5BlendWeights * packed = &weights; \
+            Rgb5BlendWeights const & packed_weights = weights; \
             u32 rain; \
             THUMB_REGISTER_SCOPE(2, rain = RGB(18, 17, 26);); \
             u32 color = rain; \
             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color); \
             asm("" : : "r"(rain)); \
-            Rgb5BlendWeights factors = *packed; \
             asm("" : : "l"(rain)); \
-            BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, factors); \
+            BlendRgb5PaletteBank(destination, tint.colors, (SOURCE)->base_palette.colors, packed_weights); \
         } \
     } while (0)
 
@@ -1200,16 +1183,16 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                     // The first fill needs its own register scope before the morning colors.
                     do {
                         Rgb5BlendWeights weights;
-                        SET_TINT_WEIGHTS(weights, 10, 20)
+                        weights.Set(10, 20);
                         u16 * destination = resource->transition_palettes[0].colors;
                         {
-                            Rgb5BlendWeights * packed = &weights;
+                            Rgb5BlendWeights const & packed_weights = weights;
                             // Keep the night color in r3 through the fill of the first bank.
                             register u32 night asm("r3") = RGB(9, 9, 9);
                             u32 color = night;
                             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
                             asm("" : : "r"(night));
-                            BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, *packed);
+                            BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
                         }
                     } while (0);
                     TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
@@ -1239,13 +1222,13 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                     // Keep the first blend separate from the night fill.
                     do {
                         Rgb5BlendWeights weights;
-                        SET_TINT_WEIGHTS(weights, 3, 27)
+                        weights.Set(3, 27);
                         u16 * destination = resource->transition_palettes[0].colors;
                         {
-                            Rgb5BlendWeights * packed = &weights;
+                            Rgb5BlendWeights const & packed_weights = weights;
                             u32 color = EVENING_TINT_COLOR;
                             FillEveningTint(tint.colors, &color);
-                            BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, *packed);
+                            BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
                         }
                     } while (0);
                     TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
@@ -1981,13 +1964,13 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                     case TIME_OF_DAY_PERIOD_MORNING:
                     {
                         Rgb5BlendWeights weights;
-                        SET_TINT_WEIGHTS(weights, 9, 21)
+                        weights.Set(9, 21);
                         u16 * destination = palette->transition_palettes[0].colors;
                         {
-                            Rgb5BlendWeights * packed_weights = &weights;
+                            Rgb5BlendWeights const & packed_weights = weights;
                             u32 color = RGB(10, 29, 6);
                             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
-                            BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, *packed_weights);
+                            BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, packed_weights);
                         }
                         void const * const source = &palette->base_palette;
                         memcpy(NextSpritePaletteBank(palette->transition_palettes),
@@ -1999,14 +1982,14 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         Rgb5BlendWeights weights;
                         void const * const source = &palette->base_palette;
                         memcpy(&palette->transition_palettes[0], source, sizeof(palette->base_palette));
-                        SET_TINT_WEIGHTS(weights, 3, 27)
+                        weights.Set(3, 27);
                         u16 * destination = NextSpritePaletteBank(palette->transition_palettes)->colors;
                         {
-                            Rgb5BlendWeights * packed_weights = &weights;
+                            Rgb5BlendWeights const & packed_weights = weights;
                             temporary_channel = 8;
                             u32 color = ((temporary_channel << 5) | (palette_word = 0x20)) | (temporary_channel << 10);
                             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
-                            BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, *packed_weights);
+                            BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, packed_weights);
                         }
                         break;
                     }
@@ -2016,10 +1999,10 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         u32 color;
                         {
                             u16 * destination;
-                            SET_TINT_WEIGHTS(weights, 3, 27)
+                            weights.Set(3, 27);
                             destination = palette->transition_palettes[0].colors;
                             {
-                                Rgb5BlendWeights * packed_weights = &weights;
+                                Rgb5BlendWeights const & packed_weights = weights;
                                 u32 tint_channel;
                                 u32 packed_tint;
                                 u16 * first_color;
@@ -2048,7 +2031,7 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                                         : "g"(reinterpret_cast<uptr>(first_color) ^ reinterpret_cast<uptr>(last_color)));
                                 }
                                 BlendRgb5PaletteBank(
-                                    destination, tint.colors, palette->base_palette.colors, *packed_weights);
+                                    destination, tint.colors, palette->base_palette.colors, packed_weights);
                             }
                         }
                         do {
@@ -2130,7 +2113,6 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
 }
 
 #undef TINT_WORLD_BANK
-#undef SET_TINT_WEIGHTS
 
 void GameSceneWorld::QueueDogBallRemoval(u8 missing_terrain)
 {
