@@ -431,46 +431,6 @@ void DrawTownMap(TownMapUiCore * core)
 #define TOWN_MAP_HALFWORD_DEPENDENCY(value) (((u32)(u16)(uptr)(value)) >> 16)
 #define TOWN_MAP_BYTE_DEPENDENCY(value) (((u32)(u8)(uptr)(value)) >> 8)
 
-static inline char * AppendTownMapText(char * text, char const * suffix)
-{
-    char * const original = text;
-    u32 length = strlen(text);
-    char * end = text + length;
-    u32 remaining = FixedStr<127>::MAX_LENGTH - length;
-    if (remaining != 0) {
-        u32 size = strlen(suffix);
-        if (size > remaining)
-            size = remaining;
-        memcpy(end, suffix, size);
-        end[size] = 0;
-    }
-    return original;
-}
-
-static inline char * AppendTownMapFarmName(char * text, char const * name)
-{
-    char * const original = text;
-    // Keep the source of the length calculation live separately from the copy.
-    char const * measure = name + TOWN_MAP_HALFWORD_DEPENDENCY(name);
-    u32 length = strlen(text);
-    char * end = text + length;
-    u32 remaining = FixedStr<127>::MAX_LENGTH - length;
-    if (remaining != 0) {
-        u32 size = strlen(measure);
-        if (size > remaining)
-            size = remaining;
-        memcpy(end, name, size);
-        end[size] = 0;
-    }
-    return original;
-}
-
-static inline char * AppendTownMapFarmName(char * text, GameStateSaveImage const * save)
-{
-    char const * name = save->farm.GetName();
-    return AppendTownMapFarmName(text, name);
-}
-
 enum TownMapMarkerIndex {
     TOWN_MAP_MARKER_PLAYER,
     TOWN_MAP_MARKER_DOG,
@@ -571,13 +531,13 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
     u32 cursor = 0;
     u32 cursor_count = cursor_archive->group_descriptor_count;
     u16 * marker_ids;
-    char * label;
+    FixedStr<127> * label;
     void * returned;
     IndexedResourceResult * snapshot;
     IndexedResourceResult * entries;
     IndexedResourceArchive * marker_archive;
-    char * description = &core->farm_description[0];
-    label = &core->farm_label[0];
+    FixedStr<127> * description = &core->farm_description;
+    label = &core->farm_label;
     marker_archive = &core->marker_archive;
     marker_ids = state.cursor.marker_ids;
     returned = state.returned_entries;
@@ -631,9 +591,19 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         }
     } while (marker <= ARRAY_COUNT(state.cursor.marker_ids) - 1);
 
-    AppendTownMapText(AppendTownMapText(AppendTownMapFarmName(description, core->save),
-        gText_TownMap_PlayerFarmNameSuffix), gText_TownMap_PlayerFarmDescription);
-    AppendTownMapText(AppendTownMapFarmName(label, core->save), gText_TownMap_PlayerFarmLabel);
+    {
+        char const * const & name = core->save->farm.GetName();
+        FixedStr<127> & text = *description;
+        text += name;
+        text += gText_TownMap_PlayerFarmNameSuffix;
+        text += gText_TownMap_PlayerFarmDescription;
+    }
+    {
+        char const * const & name = core->save->farm.GetName();
+        FixedStr<127> & text = *label;
+        text += name;
+        text += gText_TownMap_PlayerFarmLabel;
+    }
 
     // Keep the save pointer in the original register across the actor and basket calls.
     register GameStateSaveImage * save asm("r4") = core->save;
