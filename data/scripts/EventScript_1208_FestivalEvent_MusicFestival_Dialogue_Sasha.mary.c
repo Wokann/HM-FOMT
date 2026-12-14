@@ -6,20 +6,20 @@
 
 void EventScript_1208_FestivalEvent_MusicFestival_Dialogue_Sasha(void)
 {
-    if (HasMetNpc(CHARACTER_SASHA) == FALSE)
+    if (HasMetNpc(ENTITY_SASHA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_SASHA);
+    SetTalkNameplateCharacter(ENTITY_SASHA);
     TalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_Sasha);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_SASHA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_SASHA, 5);
+        AddNpcFriendship(ENTITY_SASHA, 5);
     }
     SetEntityFacing(ENTITY_SASHA, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_SASHA);
+    MarkNpcSpokenTo(ENTITY_SASHA);
 }

@@ -15,8 +15,8 @@ void EventScript_0077_LoveEvent_Elli_ProposalAccepted(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_Proposal_ElliSuggestsTalkingPrivately);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -31,16 +31,16 @@ void EventScript_0077_LoveEvent_Elli_ProposalAccepted(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_Proposal_ElliAcceptsProposal);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_Proposal_ElliLeavesToTellEllen);
     TalkClose();
     ClearPlayerHeldTool();
@@ -51,7 +51,7 @@ void EventScript_0077_LoveEvent_Elli_ProposalAccepted(void)
     WaitForEntityMovement(ENTITY_ELLI);
     SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
     HideEntity(ENTITY_ELLI);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLI);
     VarSet(VAR_ELLI_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

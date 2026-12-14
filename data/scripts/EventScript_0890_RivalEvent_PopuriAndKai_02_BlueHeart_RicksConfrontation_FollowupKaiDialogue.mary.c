@@ -9,9 +9,9 @@ void EventScript_0890_RivalEvent_PopuriAndKai_02_BlueHeart_RicksConfrontation_Fo
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_KAI);
+    SetTalkNameplateCharacter(ENTITY_KAI);
     TalkMessage(gText_RivalEvent_PopuriAndKai_02_BlueHeart_RicksConfrontation_FollowupKaiDialogue_KaiComplainsAboutRicksInterference);
     TalkClose();
     SetEntityFacing(ENTITY_KAI, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
 }

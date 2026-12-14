@@ -24,68 +24,6 @@ enum CharacterLoveValue
     LOVE_HEART_RED_MIN = 60000,
 };
 
-/* One-based character-name IDs. All four targets use the same physical order.
- * ID 34 is the same Inner Inn cook linked from A Wonderful Life in every
- * target. Mary-C uses `LOU_OR_RUBY` as the neutral cross-title identity:
- * FoMT-US and the current English remakes use `Lou`; AWL-US introduced `Ruby`,
- * which MFoMT-US and the DS-era English releases continued to use. Both
- * Japanese ROMs use `ルウ`.
- * No Latin-script spelling is inferred from the Japanese text. Van remains ID 33.
- *
- * 从 1 开始的人物名 ID。四个目标使用相同的物理顺序；编号 34 在四版中均为
- * 《A Wonderful Life》联动而来的同一位 Inner Inn 厨师。Mary-C 采用中立的
- * `LOU_OR_RUBY` 作为跨作品统一标识：FoMT-US 最初使用 `Lou`；AWL-US 改用
- * `Ruby`，MFoMT-US 及 DS 时代英文作品继续沿用 `Ruby`；近年的英文重制版则
- * 重新统一为 `Lou`。两个日版 ROM 均写作 `ルウ`，本项目不从日文自行推导
- * 拉丁字母拼法。Van 在四版中均为编号 33。 */
-enum CharacterId
-{
-    CHARACTER_LILLIA = 1,
-    CHARACTER_RICK = 2,
-    CHARACTER_POPURI = 3,
-    CHARACTER_BARLEY = 4,
-    CHARACTER_MAY = 5,
-    CHARACTER_SAIBARA = 6,
-    CHARACTER_GRAY = 7,
-    CHARACTER_DUKE = 8,
-    CHARACTER_MANNA = 9,
-    CHARACTER_BASIL = 10,
-    CHARACTER_ANNA = 11,
-    CHARACTER_MARY = 12,
-    CHARACTER_THOMAS = 13,
-    CHARACTER_HARRIS = 14,
-    CHARACTER_ELLEN = 15,
-    CHARACTER_STU = 16,
-    CHARACTER_JEFF = 17,
-    CHARACTER_SASHA = 18,
-    CHARACTER_KAREN = 19,
-    CHARACTER_DOCTOR = 20,
-    CHARACTER_ELLI = 21,
-    CHARACTER_CARTER = 22,
-    CHARACTER_CLIFF = 23,
-    CHARACTER_DOUG = 24,
-    CHARACTER_ANN = 25,
-    CHARACTER_KAI = 26,
-    CHARACTER_GOTZ = 27,
-    CHARACTER_ZACK = 28,
-    CHARACTER_WON = 29,
-    CHARACTER_GOURMET = 30,
-    CHARACTER_HARVEST_GODDESS = 31,
-    CHARACTER_KAPPA = 32,
-
-    CHARACTER_VAN = 33,
-    CHARACTER_LOU_OR_RUBY = 34,
-
-    CHARACTER_CHILD = 35,
-    CHARACTER_STAID = 36,
-    CHARACTER_NAPPY = 37,
-    CHARACTER_BOLD = 38,
-    CHARACTER_CHEF = 39,
-    CHARACTER_AQUA = 40,
-    CHARACTER_HOGGY = 41,
-    CHARACTER_TIMID = 42,
-};
-
 /* Complete held-item interaction category used by the ordinary NPC dialogue
  * and gift-response scripts. Each script constructs this value from the
  * concrete food, article, animal, and current event state, then consumes it

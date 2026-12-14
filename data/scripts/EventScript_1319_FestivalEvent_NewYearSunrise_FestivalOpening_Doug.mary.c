@@ -37,7 +37,7 @@ void EventScript_1319_FestivalEvent_NewYearSunrise_FestivalOpening_Doug(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOUG);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
     TalkMessage(gText_FestivalEvent_NewYearSunrise_FestivalOpening_Doug);
     TalkClose();
     WaitFrames(60);

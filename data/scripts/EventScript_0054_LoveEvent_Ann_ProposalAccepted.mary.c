@@ -15,8 +15,8 @@ void EventScript_0054_LoveEvent_Ann_ProposalAccepted(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_Proposal_AnnSuggestsTalkingPrivately);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -31,16 +31,16 @@ void EventScript_0054_LoveEvent_Ann_ProposalAccepted(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_Proposal_AnnAcceptsProposal);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_Proposal_AnnLeavesToTellDoug);
     TalkClose();
     ClearPlayerHeldTool();
@@ -51,7 +51,7 @@ void EventScript_0054_LoveEvent_Ann_ProposalAccepted(void)
     WaitForEntityMovement(ENTITY_ANN);
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
     HideEntity(ENTITY_ANN);
-    MarkNpcSpokenTo(CHARACTER_ANN);
+    MarkNpcSpokenTo(ENTITY_ANN);
     VarSet(VAR_ANN_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

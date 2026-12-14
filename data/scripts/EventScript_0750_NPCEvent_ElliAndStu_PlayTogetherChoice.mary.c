@@ -26,22 +26,22 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuCallsForGrandmother);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenAnswersStu);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAsksEllenToReadStory);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenAgreesToReadStory);
     TalkClose();
     WaitFrames(60);
@@ -68,10 +68,10 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
     }
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliGreetsPlayer);
     TalkClose();
@@ -79,27 +79,27 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuGreetsPlayerAsOlderSibling);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenExplainsStuLooksUpToPlayerAsOlderSibling);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuInvitesPlayerToPlay);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliSaysPlayerMayBeBusy);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuPleadsWithPlayerToPlay);
     TalkClose();
     TalkOpen();
@@ -110,10 +110,10 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliConfirmsPlayerDoesNotMind);
             TalkClose();
@@ -129,7 +129,7 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuCelebratesAcceptance);
             TalkClose();
             WaitFrames(30);
@@ -150,43 +150,43 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             WaitFrames(30);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAsksToKeepPlaying);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliEndsPlaytime);
             TalkClose();
             SetEntityFacing(ENTITY_STU, FACING_UP);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuReluctantlyAgrees);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ELLEN);
+            SetTalkNameplateCharacter(ENTITY_ELLEN);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenPromptsStuToThankPlayer);
             TalkClose();
             SetEntityFacing(ENTITY_STU, FACING_DOWN);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuThanksPlayer);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliThanksPlayerForHelpingWithStu);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ELLEN);
+            SetTalkNameplateCharacter(ENTITY_ELLEN);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenInvitesPlayerBack);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -200,9 +200,9 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            AddNpcFriendship(CHARACTER_STU, 20);
-            AddNpcFriendship(CHARACTER_ELLI, 20);
-            AddNpcFriendship(CHARACTER_ELLEN, 20);
+            AddNpcFriendship(ENTITY_STU, 20);
+            AddNpcFriendship(ENTITY_ELLI, 20);
+            AddNpcFriendship(ENTITY_ELLEN, 20);
             SetGameTime(19, 0);
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(400), Y(168));
             SetEntityPosition(ENTITY_PLAYER, X(400), Y(168), FACING_DOWN);
@@ -229,27 +229,27 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_CRYING);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuCriesAfterRefusal);
             TalkClose();
             StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_AFRAID, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliReassuresStuAfterRefusal);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_CRYING);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAcceptsRefusal);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliOffersStuTreatAndTakesHimHome);
             TalkClose();
@@ -265,18 +265,18 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             TalkMessage(gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliApologizesToPlayer);
             TalkClose();
             WaitFrames(30);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            AddNpcFriendship(CHARACTER_STU, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_ELLI, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_ELLEN, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(400), Y(168));
             SetEntityPosition(ENTITY_PLAYER, X(400), Y(168), FACING_DOWN);
             if (IsPlayerHoldingNothing() == TRUE)
@@ -290,8 +290,8 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             break;
     }
     VarSet(VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    MarkNpcSpokenTo(CHARACTER_STU);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
-    MarkNpcSpokenTo(CHARACTER_ELLEN);
+    MarkNpcSpokenTo(ENTITY_STU);
+    MarkNpcSpokenTo(ENTITY_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLEN);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
 }

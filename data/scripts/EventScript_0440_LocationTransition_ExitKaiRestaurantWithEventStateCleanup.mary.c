@@ -19,10 +19,10 @@ void EventScript_0440_LocationTransition_ExitKaiRestaurantWithEventStateCleanup(
                 VarSet(VAR_GRAY_AND_KAI_FRIENDSHIP_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 ClearEntityEventScript(ENTITY_KAI);
                 DisableScriptedNpcControl();
-                MarkNpcSpokenTo(CHARACTER_KAI);
-                AddNpcFriendship(CHARACTER_KAI, 20);
-                MarkNpcSpokenTo(CHARACTER_GRAY);
-                AddNpcFriendship(CHARACTER_GRAY, 20);
+                MarkNpcSpokenTo(ENTITY_KAI);
+                AddNpcFriendship(ENTITY_KAI, 20);
+                MarkNpcSpokenTo(ENTITY_GRAY);
+                AddNpcFriendship(ENTITY_GRAY, 20);
             }
         }
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

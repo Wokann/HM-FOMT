@@ -46,7 +46,7 @@ void EventScript_0767_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_DoctorSaysHeWasThinkingAboutParents);
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     TalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_DoctorExplainsFamilyMedicalProfession);
@@ -64,13 +64,13 @@ void EventScript_0767_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_DoctorRecallsLonelinessAndResentingParentsWork);
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
     TalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_DoctorUnderstandsParentsAfterBecomingDoctor);
     TalkClose();
     SetEntityFacing(ENTITY_DOCTOR, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
     EnableScriptedNpcControl();
     VarSet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     SetEntityEventScript(ENTITY_DOCTOR, EventScript_0768_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_FollowupDoctorDialogue);

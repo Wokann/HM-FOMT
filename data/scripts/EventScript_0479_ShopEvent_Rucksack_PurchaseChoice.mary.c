@@ -13,10 +13,10 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
     }
     if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_WelcomeWantToBuyARucksack);
         if (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_SMALL)
         {

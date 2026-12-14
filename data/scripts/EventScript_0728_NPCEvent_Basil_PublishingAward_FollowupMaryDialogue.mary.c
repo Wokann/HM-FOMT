@@ -9,10 +9,10 @@ void EventScript_0728_NPCEvent_Basil_PublishingAward_FollowupMaryDialogue(void)
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_NPCEvent_Basil_PublishingAward_MaryResolvesToImproveHerNovel);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, FACING_UP);
     return;
 }

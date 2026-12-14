@@ -15,8 +15,8 @@ void EventScript_0033_LoveEvent_Karen_ProposalAccepted(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_LoveEvent_Karen_Proposal_Karen_RequestsPrivacy);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -31,16 +31,16 @@ void EventScript_0033_LoveEvent_Karen_ProposalAccepted(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_LoveEvent_Karen_Proposal_Karen_AcceptsBlueFeather);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_LoveEvent_Karen_Proposal_Karen_GoesToTellParents);
     TalkClose();
     ClearPlayerHeldTool();
@@ -51,7 +51,7 @@ void EventScript_0033_LoveEvent_Karen_ProposalAccepted(void)
     WaitForEntityMovement(ENTITY_KAREN);
     SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
     HideEntity(ENTITY_KAREN);
-    MarkNpcSpokenTo(CHARACTER_KAREN);
+    MarkNpcSpokenTo(ENTITY_KAREN);
     VarSet(VAR_KAREN_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

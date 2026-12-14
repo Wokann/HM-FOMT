@@ -64,7 +64,7 @@ void EventScript_0143_LocationTransition_ExitChurchWithEventStateCleanupAndMusic
                                     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
-                                    SetTalkNameplateCharacter(CHARACTER_CARTER);
+                                    SetTalkNameplateCharacter(ENTITY_CARTER);
                                     TalkMessage(gText_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard_CarterBlocksExitDuringMusicFestival);
                                     TalkClose();
                                     var_0 = 0;

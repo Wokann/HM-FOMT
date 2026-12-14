@@ -9,9 +9,9 @@ void EventScript_0897_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_Fol
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_FollowupLilliaDialogue_LilliaAnticipatesPreparationsAndMissesRod);
     TalkClose();
     SetEntityFacing(ENTITY_LILLIA, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_LILLIA);
+    MarkNpcSpokenTo(ENTITY_LILLIA);
 }

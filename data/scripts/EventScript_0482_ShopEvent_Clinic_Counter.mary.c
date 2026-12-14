@@ -17,10 +17,10 @@ void EventScript_0482_ShopEvent_Clinic_Counter(void)
     {
         if (GetEntityLocation(ENTITY_ELLI) == MAP_MINERAL_CLINIC_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_WEDNESDAY)
         {
-            MarkNpcSpokenTo(CHARACTER_ELLI);
+            MarkNpcSpokenTo(ENTITY_ELLI);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             TalkMessage(gText_ShopEvent_Clinic_Counter_HowAreYouFeelingNowThere);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

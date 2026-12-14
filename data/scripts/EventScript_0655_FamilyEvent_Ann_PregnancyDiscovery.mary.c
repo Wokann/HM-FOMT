@@ -22,9 +22,9 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     VarSet(VAR_ANN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_AFRAID);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_AnnFeelsUnwellAtFarmhouse);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -40,9 +40,9 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
     StartEntityEffect(ENTITY_ANN, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_AnnThanksPlayerForConcern);
     TalkClose();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -66,7 +66,7 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
 #if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_DoctorExplainsAnnIsPregnant);
 #elif defined(REGION_DE)
@@ -78,7 +78,7 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_DoctorCongratulatesPlayerAndAnn);
     TalkClose();
     StartEntityEffect(ENTITY_ANN, ENTITY_EMOTE_HEART, FALSE);
@@ -86,23 +86,23 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_ElliCongratulatesAnn);
     TalkClose();
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_AnnAcknowledgesPregnancy);
     TalkClose();
     SetEntityFacing(ENTITY_ANN, FACING_UP);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_AnnMarvelsAtHavingBaby);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_PregnancyDiscovery_AnnLooksForwardToTellingDoug);
     TalkClose();
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
@@ -118,12 +118,12 @@ void EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     WaitFrames(30);
-    MarkNpcSpokenTo(CHARACTER_ANN);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
-    AddCharacterLove(CHARACTER_ANN, 3000);
-    AddNpcFriendship(CHARACTER_DOCTOR, 20);
-    AddNpcFriendship(CHARACTER_ELLI, 20);
+    MarkNpcSpokenTo(ENTITY_ANN);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_ELLI);
+    AddCharacterLove(ENTITY_ANN, 3000);
+    AddNpcFriendship(ENTITY_DOCTOR, 20);
+    AddNpcFriendship(ENTITY_ELLI, 20);
     VarSet(VAR_ANN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();

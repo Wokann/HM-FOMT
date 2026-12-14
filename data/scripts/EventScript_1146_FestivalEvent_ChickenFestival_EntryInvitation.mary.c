@@ -43,7 +43,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     if (var_5 == 0)
     {
         TalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable);
@@ -54,7 +54,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable);
         }
         else
@@ -70,7 +70,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_RICK);
+                    SetTalkNameplateCharacter(ENTITY_RICK);
                     TalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_WillYouSelectWhichChickenYou);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -106,14 +106,14 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_RICK);
+                    SetTalkNameplateCharacter(ENTITY_RICK);
                 }
             }
             else
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_RICK);
+                SetTalkNameplateCharacter(ENTITY_RICK);
                 TalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy);
             }
         }
@@ -137,7 +137,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_RICK);
+        SetTalkNameplateCharacter(ENTITY_RICK);
         TalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_RickConfirmsSelectedChickenAndStartTime);
         TalkClose();
         SetEntityAnim(ENTITY_RICK, ANIMATION_RICK_WALK);

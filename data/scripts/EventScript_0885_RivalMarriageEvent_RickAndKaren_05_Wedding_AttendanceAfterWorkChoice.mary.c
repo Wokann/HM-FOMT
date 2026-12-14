@@ -10,7 +10,7 @@ void EventScript_0885_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfter
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfterWorkChoice_CarterAsksWhetherFarmWorkIsFinished);
     TalkClose();
     TalkOpen();
@@ -18,23 +18,23 @@ void EventScript_0885_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfter
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddNpcFriendship(CHARACTER_KAREN, 20);
-            AddNpcFriendship(CHARACTER_CARTER, 20);
-            AddNpcFriendship(CHARACTER_LILLIA, 20);
-            AddNpcFriendship(CHARACTER_JEFF, 20);
-            AddNpcFriendship(CHARACTER_SASHA, 20);
-            SetNpcFriendship(CHARACTER_RICK, 200);
+            AddNpcFriendship(ENTITY_KAREN, 20);
+            AddNpcFriendship(ENTITY_CARTER, 20);
+            AddNpcFriendship(ENTITY_LILLIA, 20);
+            AddNpcFriendship(ENTITY_JEFF, 20);
+            AddNpcFriendship(ENTITY_SASHA, 20);
+            SetNpcFriendship(ENTITY_RICK, 200);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfterWorkChoice_CarterBeginsWeddingCelebration);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             TalkOpen();
             TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfterWorkChoice_GuestsToastNewlyweds);
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             DisableScriptedNpcControl();
             ClearEntityEventScript(ENTITY_CARTER);
             ClearEntityEventScript(ENTITY_RICK);
@@ -52,11 +52,11 @@ void EventScript_0885_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfter
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceAfterWorkChoice_CarterInvitesPlayerWhenReady);
             TalkClose();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_WEDDING_IN_PROGRESS);
             break;
     }

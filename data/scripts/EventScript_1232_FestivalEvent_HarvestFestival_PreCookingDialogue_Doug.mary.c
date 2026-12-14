@@ -6,20 +6,20 @@
 
 void EventScript_1232_FestivalEvent_HarvestFestival_PreCookingDialogue_Doug(void)
 {
-    if (HasMetNpc(CHARACTER_DOUG) == FALSE)
+    if (HasMetNpc(ENTITY_DOUG) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_DOUG);
+        MarkNpcSpokenTo(ENTITY_DOUG);
     }
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_DOUG);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
     TalkMessage(gText_FestivalEvent_HarvestFestival_PreCookingDialogue_Doug);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_DOUG) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_DOUG) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_DOUG, 5);
+        AddNpcFriendship(ENTITY_DOUG, 5);
     }
     SetEntityFacing(ENTITY_DOUG, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_DOUG);
+    MarkNpcSpokenTo(ENTITY_DOUG);
 }

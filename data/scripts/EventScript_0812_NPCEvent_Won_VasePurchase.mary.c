@@ -20,7 +20,7 @@ void EventScript_0812_NPCEvent_Won_VasePurchase(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_WON);
+    SetTalkNameplateCharacter(ENTITY_WON);
     TalkMessage(gText_NPCEvent_Won_VasePurchase_WonComplimentsFarmhouse);
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
     TalkMessage(gText_NPCEvent_Won_VasePurchase_WonOffersVaseFor5000G);
@@ -30,7 +30,7 @@ void EventScript_0812_NPCEvent_Won_VasePurchase(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_WON);
+            SetTalkNameplateCharacter(ENTITY_WON);
             TalkMessage(gText_NPCEvent_Won_VasePurchase_WonClaimsVaseIsRareMingDynastyPiece);
             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
             TalkMessage(gText_NPCEvent_Won_VasePurchase_WonSaysPlayerMustSupplyFlowers);
@@ -40,7 +40,7 @@ void EventScript_0812_NPCEvent_Won_VasePurchase(void)
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_WON);
+            SetTalkNameplateCharacter(ENTITY_WON);
             TalkMessage(gText_NPCEvent_Won_VasePurchase_WonClaimsBeautyBenefitsSoul);
             break;
     }
@@ -53,7 +53,7 @@ void EventScript_0812_NPCEvent_Won_VasePurchase(void)
     MoveEntityYTo(ENTITY_WON, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_WON);
     HideEntity(ENTITY_WON);
-    MarkNpcSpokenTo(CHARACTER_WON);
+    MarkNpcSpokenTo(ENTITY_WON);
     VarSet(VAR_WON_VASE_PURCHASE_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

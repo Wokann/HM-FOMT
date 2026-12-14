@@ -10,9 +10,9 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
     var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
     var_3 = 0;
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-    if (WasNpcSpokenToToday(CHARACTER_HARVEST_GODDESS) == TRUE)
+    if (WasNpcSpokenToToday(ENTITY_HARVEST_GODDESS) == TRUE)
     {
         var_4 = ShowTelevisionMessage(gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction);
         EndTelevisionProgram();
@@ -160,7 +160,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                 case HARVEST_GODDESS_GAME_ROUND_WIN:
                     PlaySong(AUDIO_START, AUDIO_SFX_ATTENTION_CHIME);
                     WaitFrames(30);
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
                     TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RoundWin);
                     if (var_3 != 100)
@@ -169,14 +169,14 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     }
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_DRAW:
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
                     TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayAgainPrompt);
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_LOSS:
                     PlaySong(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
                     WaitFrames(30);
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                     TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RoundLoss);
                     break;
@@ -330,13 +330,13 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_RewardPostponedInventoryFull);
                 }
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 TalkMessage(gText_TV_HarvestGoddessRockPaperScissors_SessionEndedAfterReward);
             }
         }
     }
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     EndTelevisionProgram();
     TalkClose();
 }

@@ -9,9 +9,9 @@ void EventScript_0893_RivalEvent_PopuriAndKai_03_GreenHeart_FamilyDepartureConfl
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_KAI);
+    SetTalkNameplateCharacter(ENTITY_KAI);
     TalkMessage(gText_RivalEvent_PopuriAndKai_03_GreenHeart_FamilyDepartureConflict_FollowupKaiDialogue_KaiWondersWhetherPopuriIsSeriousAboutLeaving);
     TalkClose();
     SetEntityFacing(ENTITY_KAI, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
 }

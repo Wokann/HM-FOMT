@@ -1,6 +1,5 @@
 
 #include "constants/animations.h"
-#include "constants/characters.h"
 #include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/family.h"
@@ -875,7 +874,7 @@ EC void RefreshPopuriNpcAnimations(ANpcEntity & self)
     u32 walk = ANIMATION_POPURI_WALK;
     GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
-    if (npcs.GetSpouseCharacterId() == CHARACTER_POPURI && self.location_map == MAP_FARMHOUSE) {
+    if (npcs.GetSpouseCharacterId() == ENTITY_POPURI && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.popuri_spouse_collapse_event_state == 1) {
             idle = ANIMATION_POPURI_IN_BED;
         } else {
@@ -1014,7 +1013,7 @@ EC void RefreshMaryNpcAnimations(ANpcEntity & self)
     u32 walk = ANIMATION_MARY_WALK;
     GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
-    if (npcs.GetSpouseCharacterId() == CHARACTER_MARY && self.location_map == MAP_FARMHOUSE) {
+    if (npcs.GetSpouseCharacterId() == ENTITY_MARY && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.mary_spouse_collapse_event_state == 1) {
             idle = ANIMATION_MARY_IN_BED;
         } else {
@@ -1129,7 +1128,7 @@ EC void RefreshKarenNpcAnimations(ANpcEntity & self)
     u32 walk = ANIMATION_KAREN_WALK;
     GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
-    if (npcs.GetSpouseCharacterId() == CHARACTER_KAREN && self.location_map == MAP_FARMHOUSE) {
+    if (npcs.GetSpouseCharacterId() == ENTITY_KAREN && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.karen_spouse_collapse_event_state == 1) {
             idle = ANIMATION_KAREN_IN_BED;
         } else {
@@ -1184,7 +1183,7 @@ EC void RefreshElliNpcAnimations(ANpcEntity & self)
     u32 walk = ANIMATION_ELLI_WALK;
     GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
-    if (npcs.GetSpouseCharacterId() == CHARACTER_ELLI && self.location_map == MAP_FARMHOUSE) {
+    if (npcs.GetSpouseCharacterId() == ENTITY_ELLI && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.elli_spouse_collapse_event_state == 1) {
             idle = ANIMATION_ELLI_IN_BED;
         } else {
@@ -1298,7 +1297,7 @@ EC void RefreshAnnNpcAnimations(ANpcEntity & self)
     u32 walk = ANIMATION_ANN_WALK;
     GameStateSaveImage const * game = self.schedule_context;
     NpcCollection const & npcs = game->npcs;
-    if (npcs.GetSpouseCharacterId() == CHARACTER_ANN && self.location_map == MAP_FARMHOUSE) {
+    if (npcs.GetSpouseCharacterId() == ENTITY_ANN && self.location_map == MAP_FARMHOUSE) {
         if (IsNpcInUpperFarmhouseStrip(self) || game->event_state.ann_spouse_collapse_event_state == 1) {
             idle = ANIMATION_ANN_IN_BED;
         } else {

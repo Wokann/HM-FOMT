@@ -12,10 +12,10 @@ void EventScript_0472_ShopEvent_Supermarket_ChocolatePurchase(void)
     }
     if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_ShopEvent_Supermarket_ChocolatePurchase_WelcomeChocolatesAre100GEachHow);
         if (GetMoney() >= 100)
         {

@@ -20,7 +20,7 @@ void EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DUKE);
+    SetTalkNameplateCharacter(ENTITY_DUKE);
     TalkMessage(gText_NPCEvent_Duke_GrapeHarvestInvitation_DukeInvitesPlayerToGrapeHarvest);
     TalkClose();
     TalkOpen();
@@ -31,7 +31,7 @@ void EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_NPCEvent_Duke_GrapeHarvestInvitation_DukeSchedulesTenAmPaidWork);
             TalkClose();
             SetEntityFacing(ENTITY_DUKE, FACING_RIGHT);
@@ -44,7 +44,7 @@ void EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation(void)
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_NPCEvent_Duke_GrapeHarvestInvitation_DukeAsksPlayerToInviteAnotherWorker);
             TalkClose();
             SetEntityAnim(ENTITY_DUKE, ANIMATION_DUKE_WALK);
@@ -52,13 +52,13 @@ void EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation(void)
             MoveEntityYTo(ENTITY_DUKE, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_DUKE);
             HideEntity(ENTITY_DUKE);
-            AddNpcFriendship(CHARACTER_DUKE, 20);
+            AddNpcFriendship(ENTITY_DUKE, 20);
             break;
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_NPCEvent_Duke_GrapeHarvestInvitation_DukeAcceptsDeclineAndStillRequestsRecruitment);
             TalkClose();
             SetEntityFacing(ENTITY_DUKE, FACING_RIGHT);
@@ -69,10 +69,10 @@ void EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation(void)
             MoveEntityYTo(ENTITY_DUKE, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_DUKE);
             HideEntity(ENTITY_DUKE);
-            AddNpcFriendship(CHARACTER_DUKE, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
             break;
     }
     VarSet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    MarkNpcSpokenTo(CHARACTER_DUKE);
+    MarkNpcSpokenTo(ENTITY_DUKE);
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
 }

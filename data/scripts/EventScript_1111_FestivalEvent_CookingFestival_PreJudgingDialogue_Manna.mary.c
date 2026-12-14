@@ -6,20 +6,20 @@
 
 void EventScript_1111_FestivalEvent_CookingFestival_PreJudgingDialogue_Manna(void)
 {
-    if (HasMetNpc(CHARACTER_MANNA) == FALSE)
+    if (HasMetNpc(ENTITY_MANNA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     TalkMessageSlow(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Manna);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_MANNA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_MANNA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MANNA, 5);
+        AddNpcFriendship(ENTITY_MANNA, 5);
     }
     SetEntityFacing(ENTITY_MANNA, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_MANNA);
+    MarkNpcSpokenTo(ENTITY_MANNA);
 }

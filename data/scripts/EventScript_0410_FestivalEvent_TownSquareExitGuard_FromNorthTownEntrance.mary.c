@@ -16,11 +16,11 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
     {
         if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
         {
-            if (WasNpcSpokenToToday(CHARACTER_GOURMET) == FALSE)
+            if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CookingFestivalCompetitionNotStartedExitWarning);
                 TalkClose();
                 var_7 = 0;
@@ -58,7 +58,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CookingFestivalJudgingNotStartedExitWarning);
                 TalkClose();
                 var_7 = 0;
@@ -113,7 +113,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                     {
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
                         TalkClose();
                         var_7 = 0;
@@ -124,7 +124,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                         {
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
                             TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
                             TalkClose();
                             var_7 = 0;
@@ -137,7 +137,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                                     TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_HorseRaceStillInProgressExitWarning);
                                     TalkClose();
                                     var_7 = 0;
@@ -181,7 +181,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                        SetTalkNameplateCharacter(CHARACTER_RICK);
+                                        SetTalkNameplateCharacter(ENTITY_RICK);
                                         TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_ChickenFestivalStillInProgressExitWarning);
                                         TalkClose();
                                         var_7 = 0;
@@ -217,7 +217,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                                            SetTalkNameplateCharacter(ENTITY_BARLEY);
                                             TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_CowFestivalStillInProgressExitWarning);
                                             TalkClose();
                                             var_7 = 0;
@@ -263,7 +263,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                             {
                                                 TalkOpen();
                                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                                                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                                SetTalkNameplateCharacter(ENTITY_THOMAS);
                                                 TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_HorseRaceStillInProgressExitWarning);
                                                 TalkClose();
                                                 var_7 = 0;
@@ -307,7 +307,7 @@ void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(vo
                                                 {
                                                     TalkOpen();
                                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                                                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                                                     TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance_SheepFestivalStillInProgressExitWarning);
                                                     TalkClose();
                                                     var_7 = 0;

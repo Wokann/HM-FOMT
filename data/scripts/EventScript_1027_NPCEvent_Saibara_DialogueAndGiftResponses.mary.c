@@ -11,12 +11,12 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_SAIBARA);
     SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
-    if (HasMetNpc(CHARACTER_SAIBARA) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
+    if (HasMetNpc(ENTITY_SAIBARA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
         TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_SAIBARA);
+        MarkNpcSpokenTo(ENTITY_SAIBARA);
     }
     else
     {
@@ -345,7 +345,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_SAIBARA))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_SAIBARA))
             {
                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_BirthdayGiftInitialReaction);
@@ -398,7 +398,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_SAIBARA) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_SAIBARA) == FALSE)
             {
                 switch (var_0)
                 {
@@ -470,7 +470,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_SAIBARA))
+            if (IsCharacterBirthdayToday(ENTITY_SAIBARA))
             {
                 var_1 *= 5;
             }
@@ -478,8 +478,8 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_SAIBARA, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_SAIBARA) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_SAIBARA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_SAIBARA, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_SAIBARA) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_SAIBARA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_TeachesMisoSoupRecipeAfterAcceptedGift);
@@ -490,7 +490,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_SAIBARA);
+            MarkNpcGifted(ENTITY_SAIBARA);
         }
         else
         {
@@ -511,7 +511,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                     case MAP_BLACKSMITH:
                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 8 || VarGet(VAR_HOUR) >= 22)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithEarlyMorningOrLateNightFirstConversationPraisesEarlyRising);
@@ -524,9 +524,9 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (GetNpcFriendship(CHARACTER_SAIBARA) <= 100)
+                            if (GetNpcFriendship(ENTITY_SAIBARA) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversationOffersService);
@@ -539,7 +539,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                     TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversationEncouragesDailyLearning);
@@ -582,9 +582,9 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_SUPERMARKET:
-                        if (GetNpcFriendship(CHARACTER_SAIBARA) <= 100)
+                        if (GetNpcFriendship(ENTITY_SAIBARA) <= 100)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversationWarnsAgainstOverwork);
@@ -597,7 +597,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies);
@@ -610,9 +610,9 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_INN_1F:
-                        if (GetNpcFriendship(CHARACTER_SAIBARA) <= 100)
+                        if (GetNpcFriendship(ENTITY_SAIBARA) <= 100)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageLowFriendshipFirstConversationAsksAboutWine);
@@ -625,7 +625,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer);
@@ -640,7 +640,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                     case MAP_MOTHERS_HILL_SUMMIT:
                         if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_AFRAID);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfterMaryGrayMarriageFirstConversationComplainsGrayAvoidsTraining);
@@ -653,7 +653,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking);
@@ -666,7 +666,7 @@ void EventScript_1027_NPCEvent_Saibara_DialogueAndGiftResponses(void)
                         }
                         break;
                 }
-                MarkNpcSpokenTo(CHARACTER_SAIBARA);
+                MarkNpcSpokenTo(ENTITY_SAIBARA);
             }
         }
     }

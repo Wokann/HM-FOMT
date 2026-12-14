@@ -9,9 +9,9 @@ void EventScript_0928_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_
     SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
     TalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_FollowupSaibaraDialogue_SaibaraNoticesGrayCannotStopSmiling);
     TalkClose();
     SetEntityFacing(ENTITY_SAIBARA, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_SAIBARA);
+    MarkNpcSpokenTo(ENTITY_SAIBARA);
 }

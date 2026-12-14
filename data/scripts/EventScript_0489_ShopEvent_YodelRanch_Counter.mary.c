@@ -17,10 +17,10 @@ void EventScript_0489_ShopEvent_YodelRanch_Counter(void)
     {
         if (GetEntityLocation(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_MONDAY && (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 15))
         {
-            MarkNpcSpokenTo(CHARACTER_BARLEY);
+            MarkNpcSpokenTo(ENTITY_BARLEY);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_ShopEvent_YodelRanch_Counter_BarleyOffersRanchGoods);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

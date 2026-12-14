@@ -27,12 +27,12 @@ void EventScript_0484_ShopEvent_Inn_Counter(void)
         }
         if (GetEntityLocation(ENTITY_DOUG) == MAP_INN_1F && (VarGet(VAR_HOUR) >= 8 && VarGet(VAR_HOUR) < 22))
         {
-            MarkNpcSpokenTo(CHARACTER_DOUG);
+            MarkNpcSpokenTo(ENTITY_DOUG);
             if (IsPlayerHoldingNothing() == TRUE)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_DOUG);
+                SetTalkNameplateCharacter(ENTITY_DOUG);
                 TalkMessage(gText_ShopEvent_Inn_Counter_WelcomeAllFoodsCantBeTaken);
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -43,7 +43,7 @@ void EventScript_0484_ShopEvent_Inn_Counter(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_DOUG);
+                SetTalkNameplateCharacter(ENTITY_DOUG);
                 TalkMessage(gText_ShopEvent_Inn_Counter_CannotOrderFoodWhileHoldingItem);
                 TalkClose();
             }

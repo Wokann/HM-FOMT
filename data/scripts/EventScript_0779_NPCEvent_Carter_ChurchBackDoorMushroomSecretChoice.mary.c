@@ -115,7 +115,7 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterEnjoysAutumnMushroomGathering);
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterWorriesOthersWillDiscoverArea);
@@ -144,7 +144,7 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAsksWhyPlayerFollowed);
     SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_PlayerSaysDoorWasOpen);
@@ -153,14 +153,14 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterExplainsGatheringMushrooms);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAsksPlayerNotToJudge);
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
     TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterExplainsBackAreaIsGoodForMushrooms);
@@ -177,14 +177,14 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterThanksPlayerForKeepingSecret);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
             TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
             TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
             TalkClose();
-            AddNpcFriendship(CHARACTER_CARTER, 20);
+            AddNpcFriendship(ENTITY_CARTER, 20);
             SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             SetEntityFacing(ENTITY_CARTER, FACING_LEFT);
             MoveEntityXTo(ENTITY_CARTER, X(103), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -200,14 +200,14 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAcceptsPlayersRefusalToKeepSecret);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
             TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeCarterReturnsToMushrooms);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
             TalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
             TalkClose();
-            AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
             SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             SetEntityFacing(ENTITY_CARTER, FACING_LEFT);
             MoveEntityXTo(ENTITY_CARTER, X(103), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -220,6 +220,6 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
     }
     PanCameraTo(X(140), Y(135), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();
-    MarkNpcSpokenTo(CHARACTER_CARTER);
+    MarkNpcSpokenTo(ENTITY_CARTER);
     VarSet(VAR_CARTER_CHURCH_BACK_DOOR_MUSHROOM_SECRET_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
 }

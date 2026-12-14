@@ -9,10 +9,10 @@ void EventScript_0793_FamilyEvent_Doug_BirthdayGiftFromAnn_FollowupDougDialogue(
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DOUG);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
     TalkMessage(gText_FamilyEvent_Doug_BirthdayGiftFromAnn_Followup_DougPraisesAnnAndResolvesToWorkForHer);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_DOUG);
+    MarkNpcSpokenTo(ENTITY_DOUG);
     SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
     return;
 }

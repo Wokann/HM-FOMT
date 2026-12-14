@@ -22,7 +22,7 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_PuppyFestivalAnnouncement);
 #elif defined(REGION_DE)
@@ -46,7 +46,7 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDogEntryInvitation);
 #elif defined(REGION_DE)
@@ -82,7 +82,7 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_ZACK);
+                SetTalkNameplateCharacter(ENTITY_ZACK);
                 TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_InThatCaseIllTakeHim);
                 TalkClose();
                 SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
@@ -115,7 +115,7 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
                 break;
             case CHOICE_OPTION_2:
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_ZACK);
+                SetTalkNameplateCharacter(ENTITY_ZACK);
                 TalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_IfYouHaveTheTimeCome);
                 TalkClose();
                 SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);

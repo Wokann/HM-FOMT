@@ -15,8 +15,8 @@ void EventScript_0043_LoveEvent_Popuri_ProposalAccepted(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_Proposal_Popuri_RequestsPrivacy);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -31,16 +31,16 @@ void EventScript_0043_LoveEvent_Popuri_ProposalAccepted(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_Proposal_Popuri_AcceptsBlueFeather);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_Proposal_Popuri_GoesToTellFamily);
     TalkClose();
     ClearPlayerHeldTool();
@@ -51,7 +51,7 @@ void EventScript_0043_LoveEvent_Popuri_ProposalAccepted(void)
     WaitForEntityMovement(ENTITY_POPURI);
     SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
     HideEntity(ENTITY_POPURI);
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
     VarSet(VAR_POPURI_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

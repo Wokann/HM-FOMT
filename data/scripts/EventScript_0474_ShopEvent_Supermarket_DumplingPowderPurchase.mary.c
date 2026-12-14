@@ -12,10 +12,10 @@ void EventScript_0474_ShopEvent_Supermarket_DumplingPowderPurchase(void)
     }
     if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_ShopEvent_Supermarket_DumplingPowderPurchase_WelcomeDumplingPowderIs100GEach);
         if (GetMoney() >= 100)
         {

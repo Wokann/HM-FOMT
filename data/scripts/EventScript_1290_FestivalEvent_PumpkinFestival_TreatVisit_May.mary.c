@@ -38,14 +38,14 @@ void EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
     }
     var_1 = GetEntityFacing(ENTITY_MAY);
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (HasMetNpc(CHARACTER_MAY) == FALSE)
+    if (HasMetNpc(ENTITY_MAY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MAY);
+        MarkNpcSpokenTo(ENTITY_MAY);
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_MAY);
+        SetTalkNameplateCharacter(ENTITY_MAY);
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
         TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_TodayIsThePumpkinFestivalYou);
         TalkClose();
@@ -54,7 +54,7 @@ void EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
     else
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_MAY);
+        SetTalkNameplateCharacter(ENTITY_MAY);
         if (IsPlayerHoldingNothing())
         {
             SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
@@ -66,7 +66,7 @@ void EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
         {
             if (var_0 == 16)
             {
-                AddNpcFriendship(CHARACTER_MAY, 20);
+                AddNpcFriendship(ENTITY_MAY, 20);
                 SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_May_MayThanksPlayerAndLeaves);
                 TalkClose();
@@ -98,5 +98,5 @@ void EventScript_1290_FestivalEvent_PumpkinFestival_TreatVisit_May(void)
         }
     }
     SetEntityFacing(ENTITY_MAY, var_1);
-    MarkNpcSpokenTo(CHARACTER_MAY);
+    MarkNpcSpokenTo(ENTITY_MAY);
 }

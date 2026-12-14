@@ -11,10 +11,10 @@ void EventScript_0785_FamilyEvent_Ann_MothersDeathAnniversary_FollowupDougDialog
         SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
-        SetTalkNameplateCharacter(CHARACTER_DOUG);
+        SetTalkNameplateCharacter(ENTITY_DOUG);
         TalkMessage(gText_FamilyEvent_Ann_MothersDeathAnniversary_Followup_DougReflectsOnLateWife);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_DOUG);
+        MarkNpcSpokenTo(ENTITY_DOUG);
         SetEntityFacing(ENTITY_DOUG, FACING_UP);
     }
 }

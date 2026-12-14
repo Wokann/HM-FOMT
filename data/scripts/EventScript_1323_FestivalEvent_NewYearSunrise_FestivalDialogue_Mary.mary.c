@@ -6,26 +6,26 @@
 
 void EventScript_1323_FestivalEvent_NewYearSunrise_FestivalDialogue_Mary(void)
 {
-    if (HasMetNpc(CHARACTER_MARY) == FALSE)
+    if (HasMetNpc(ENTITY_MARY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MARY);
+        MarkNpcSpokenTo(ENTITY_MARY);
     }
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_MARY);
+        ShowTalkHeartIndicator(ENTITY_MARY);
     }
     TalkMessage(gText_FestivalEvent_NewYearSunrise_FestivalDialogue_Mary);
     TalkClose();
-    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MARY, 5);
+        AddNpcFriendship(ENTITY_MARY, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_MARY);
-    if ((VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(CHARACTER_CLIFF)) && WasNpcSpokenToJustNow(CHARACTER_DOUG) && WasNpcSpokenToJustNow(CHARACTER_ANNA) && WasNpcSpokenToJustNow(CHARACTER_BASIL) && WasNpcSpokenToJustNow(CHARACTER_MARY) && WasNpcSpokenToJustNow(CHARACTER_SAIBARA) && WasNpcSpokenToJustNow(CHARACTER_GRAY))
+    MarkNpcSpokenTo(ENTITY_MARY);
+    if ((VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(ENTITY_CLIFF)) && WasNpcSpokenToJustNow(ENTITY_DOUG) && WasNpcSpokenToJustNow(ENTITY_ANNA) && WasNpcSpokenToJustNow(ENTITY_BASIL) && WasNpcSpokenToJustNow(ENTITY_MARY) && WasNpcSpokenToJustNow(ENTITY_SAIBARA) && WasNpcSpokenToJustNow(ENTITY_GRAY))
     {
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         CallScript(EventScript_1319_FestivalEvent_NewYearSunrise_FestivalOpening_Doug);

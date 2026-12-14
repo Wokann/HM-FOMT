@@ -9,16 +9,16 @@ void EventScript_1154_FestivalEvent_ChickenFestival_PostTournamentDialogue_Rick(
     int var_0;
     var_0 = GetContestAnimalIndex(ANIMAL_KIND_CHICKEN);
     GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_0);
-    if (HasMetNpc(CHARACTER_RICK) == FALSE)
+    if (HasMetNpc(ENTITY_RICK) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_RICK);
+        MarkNpcSpokenTo(ENTITY_RICK);
     }
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_RICK);
+        SetTalkNameplateCharacter(ENTITY_RICK);
         TalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Rick_ThisYearsCompetitionWasGreatDont);
     }
     else
@@ -27,22 +27,22 @@ void EventScript_1154_FestivalEvent_ChickenFestival_PostTournamentDialogue_Rick(
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Rick_PraisesSelectedChickenStrength);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_FestivalEvent_ChickenFestival_PostTournamentDialogue_Rick_SorryYouDidntWinAllThe);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_RICK) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_RICK) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_RICK, 5);
+        AddNpcFriendship(ENTITY_RICK, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_RICK);
+    MarkNpcSpokenTo(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, FACING_LEFT);
 }

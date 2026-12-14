@@ -12,10 +12,10 @@ void EventScript_0471_ShopEvent_Supermarket_BreadPurchase(void)
     }
     if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_ShopEvent_Supermarket_BreadPurchase_WelcomeBreadIs100GEachHow);
         if (GetMoney() >= 100)
         {

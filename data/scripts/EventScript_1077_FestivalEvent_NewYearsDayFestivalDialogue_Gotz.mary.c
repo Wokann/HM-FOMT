@@ -6,21 +6,21 @@
 
 void EventScript_1077_FestivalEvent_NewYearsDayFestivalDialogue_Gotz(void)
 {
-    if (HasMetNpc(CHARACTER_GOTZ) == FALSE)
+    if (HasMetNpc(ENTITY_GOTZ) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_GOTZ);
+        MarkNpcSpokenTo(ENTITY_GOTZ);
     }
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Gotz);
     ClearTalkPortrait();
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_GOTZ) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_GOTZ) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_GOTZ, 5);
+        AddNpcFriendship(ENTITY_GOTZ, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_GOTZ);
+    MarkNpcSpokenTo(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_LEFT);
 }

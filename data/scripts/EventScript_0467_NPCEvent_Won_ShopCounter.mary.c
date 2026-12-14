@@ -17,10 +17,10 @@ void EventScript_0467_NPCEvent_Won_ShopCounter(void)
     {
         if (GetEntityLocation(ENTITY_WON) == MAP_ZACK_HOUSE)
         {
-            MarkNpcSpokenTo(CHARACTER_WON);
+            MarkNpcSpokenTo(ENTITY_WON);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_WON);
+            SetTalkNameplateCharacter(ENTITY_WON);
             TalkMessage(gText_NPCEvent_Won_ShopCounter_Welcome);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

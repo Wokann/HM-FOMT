@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/weather.h"
 #include "npc_schedule_elli.hh"
 #include "game_state.hh"
@@ -15,7 +16,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
     u8 weekday = date.weekday;
     NpcCollection const & characters = save->npcs;
     u32 spouse = characters.GetSpouseCharacterId();
-    if (spouse == CHARACTER_ELLI) {
+    if (spouse == ENTITY_ELLI) {
         if (season == SEASON_FALL) {
             if (day == DAY_09)
                 return 14;
@@ -48,7 +49,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
             return 4;
         return 3;
     }
-    Bachelorette const * elli = characters.GetBachelorette(CHARACTER_ELLI);
+    Bachelorette const * elli = characters.GetBachelorette(ENTITY_ELLI);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && elli != nullptr && elli->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save->event_state.winter_thanksgiving_elli_visit_event_state != 2)

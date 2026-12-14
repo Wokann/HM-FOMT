@@ -6,20 +6,20 @@
 
 void EventScript_1214_FestivalEvent_MusicFestival_Dialogue_May(void)
 {
-    if (HasMetNpc(CHARACTER_MAY) == FALSE)
+    if (HasMetNpc(ENTITY_MAY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MAY);
+        MarkNpcSpokenTo(ENTITY_MAY);
     }
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MAY);
+    SetTalkNameplateCharacter(ENTITY_MAY);
     TalkMessage(gText_FestivalEvent_MusicFestival_Dialogue_May);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_MAY) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_MAY) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MAY, 5);
+        AddNpcFriendship(ENTITY_MAY, 5);
     }
     SetEntityFacing(ENTITY_MAY, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_MAY);
+    MarkNpcSpokenTo(ENTITY_MAY);
 }

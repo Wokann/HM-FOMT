@@ -30,7 +30,7 @@ void EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
             {
                 if (GetEntityLocation(ENTITY_MANNA) == MAP_AJA_WINERY_1F)
                 {
-                    if (GetNpcFriendship(CHARACTER_MANNA) <= 100)
+                    if (GetNpcFriendship(ENTITY_MANNA) <= 100)
                     {
                         if (var_3 >= 10 && var_3 < 19)
                         {
@@ -39,13 +39,13 @@ void EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
                     }
                     else
                     {
-                        if (GetNpcFriendship(CHARACTER_MANNA) > 100)
+                        if (GetNpcFriendship(ENTITY_MANNA) > 100)
                         {
                             if (var_3 >= 8 && var_3 < 20)
                             {
                                 var_0 = TRUE;
                             }
-                            if (GetNpcFriendship(CHARACTER_MANNA) > 200)
+                            if (GetNpcFriendship(ENTITY_MANNA) > 200)
                             {
                                 if (var_3 >= 6 && var_3 < 22)
                                 {
@@ -69,7 +69,7 @@ void EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch(void)
             }
             else
             {
-                if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 20 && var_3 < 22) && HasMetNpc(CHARACTER_DUKE) == TRUE && HasMetNpc(CHARACTER_MANNA) == TRUE && GetNpcFriendship(CHARACTER_DUKE) >= 100 && GetNpcFriendship(CHARACTER_MANNA) > 200)
+                if (VarGet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 20 && var_3 < 22) && HasMetNpc(ENTITY_DUKE) == TRUE && HasMetNpc(ENTITY_MANNA) == TRUE && GetNpcFriendship(ENTITY_DUKE) >= 100 && GetNpcFriendship(ENTITY_MANNA) > 200)
                 {
                     VarSet(VAR_DUKE_AND_MANNA_MISSING_JUICE_ARGUMENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                     CallScript(EventScript_0718_NPCEvent_DukeAndManna_MissingJuiceArgument);

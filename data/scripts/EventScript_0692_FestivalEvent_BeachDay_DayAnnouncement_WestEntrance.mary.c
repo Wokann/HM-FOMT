@@ -28,7 +28,7 @@ void EventScript_0692_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance(void)
     if (VarGet(VAR_BEACH_DAY_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_01)
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         TalkMessage(gText_FestivalEvent_BeachDay_DayAnnouncement_WestEntrance_ThomasAnnouncesStartTimeAndInvitesPlayer);
         TalkClose();

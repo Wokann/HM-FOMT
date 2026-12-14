@@ -1153,7 +1153,7 @@ ChoiceResult TalkChoice6(const char *choice_1, const char *choice_2, const char 
 
 /*
  * Displays a character's localized name in the talk-window nameplate.
- * Parameter: character_id is CHARACTER_* or the exact target-specific numeric
+ * Parameter: character_id is ENTITY_* or the exact target-specific numeric
  * ID. The handler resolves the ID through the character-name table, then uses
  * the same nameplate renderer as SetTalkNameplateText. It does not store a
  * persistent speaker or interaction-character identity. Use SetTalkPortrait
@@ -1161,13 +1161,13 @@ ChoiceResult TalkChoice6(const char *choice_1, const char *choice_2, const char 
  * leave the nameplate unchanged when the player's "Name" display option is off.
  *
  * 在对话框姓名牌中显示指定人物的本地化姓名。
- * 参数：character_id 为 CHARACTER_* 或目标版本的精确数字 ID。处理函数先经
+ * 参数：character_id 为 ENTITY_* 或目标版本的精确数字 ID。处理函数先经
  * 人物姓名表把 ID 转成字符串，再进入与 SetTalkNameplateText 相同的姓名牌
  * 渲染函数；它不会保存持久的说话者或交互人物身份。头像及表情需另外通过
  * SetTalkPortrait 设置。玩家关闭“Name／姓名显示”选项时，两种姓名牌设置函数
  * 都保持当前姓名牌不变。
  */
-void SetTalkNameplateCharacter(CharacterId character_id);
+void SetTalkNameplateCharacter(EntityId character_id);
 
 /*
  * Displays caller-supplied text in the talk-window nameplate. The native
@@ -1229,17 +1229,17 @@ void ClearTalkPortrait(void);
 
 /*
  * Shows the talk-window heart indicator for a marriage candidate.
- * Parameter: character_id is CHARACTER_* or the exact target-specific numeric ID.
+ * Parameter: character_id is ENTITY_* or the exact target-specific numeric ID.
  * The native handler reads that character's current love points and maps them
  * to the black, purple, blue, green, yellow, orange, or red heart level. It
  * does not store a persistent "current interaction character".
  *
  * 显示指定结婚候补人物的对话框爱心指示。
- * 参数：character_id 为 CHARACTER_* 或目标版本的精确数字 ID。
+ * 参数：character_id 为 ENTITY_* 或目标版本的精确数字 ID。
  * 原生处理函数会读取该人物当前爱情度，并映射为黑、紫、蓝、绿、黄、橙、红
  * 七档爱心；它不会保存一个持久的“当前交互人物”。
  */
-void ShowTalkHeartIndicator(CharacterId character_id);
+void ShowTalkHeartIndicator(EntityId character_id);
 
 /* Hides the talk-window heart indicator.
  * Parameters: none. The FoMT handler clears the heart-display enable flag;
@@ -2372,29 +2372,29 @@ void ClearLocalLinkMilestone(LocalLinkMilestoneId milestone_id);
  * its low seven date bits with the current calendar date. Gift scripts use
  * this result both to select birthday dialogue and to apply the fivefold
  * birthday relationship bonus.
- * Parameter: character_id is CHARACTER_* or the exact target-specific ID.
+ * Parameter: character_id is ENTITY_* or the exact target-specific ID.
  * Return value: nonzero when today is that character's birthday; zero
  * otherwise.
  *
  * 判断今天是否为指定人物的生日。原生处理函数从 gCharacterNameEntries 取得编码
  * 后的生日，对部分人物应用原版的生日冲突调整规则，再将日期低七位与当前日历日期
  * 比较。礼物脚本同时用该结果选择生日台词，并应用五倍的生日关系值奖励。
- * 参数：character_id 为 CHARACTER_* 或目标版本的精确人物 ID。
+ * 参数：character_id 为 ENTITY_* 或目标版本的精确人物 ID。
  * 返回值：今天是该人物生日时为非零，否则为零。
  */
-Bool IsCharacterBirthdayToday(CharacterId character_id);
+Bool IsCharacterBirthdayToday(EntityId character_id);
 
 /*
  * Gets an NPC's friendship points.
- * Parameter: character_id is CHARACTER_* or the exact target-specific ID.
+ * Parameter: character_id is ENTITY_* or the exact target-specific ID.
  * Return value: the NPC's current friendship value, or zero when the ID does
  * not resolve to an NPC.
  *
  * 获取 NPC 的友好度点数。
- * 参数：character_id 为 CHARACTER_* 或目标版本的精确 ID。
+ * 参数：character_id 为 ENTITY_* 或目标版本的精确 ID。
  * 返回值：NPC 当前的友好度；ID 无法解析为 NPC 时返回零。
  */
-int GetNpcFriendship(CharacterId character_id);
+int GetNpcFriendship(EntityId character_id);
 
 /*
  * Adds a signed amount to an NPC's friendship points.
@@ -2411,7 +2411,7 @@ int GetNpcFriendship(CharacterId character_id);
  * 溢出的极端调整量，因为结果可能在范围检查前回绕。人物 ID 无法解析时，
  * 不修改 NPC 状态。
  */
-void AddNpcFriendship(CharacterId character_id, int amount);
+void AddNpcFriendship(EntityId character_id, int amount);
 
 /*
  * Replaces an NPC's friendship value.
@@ -2424,7 +2424,7 @@ void AddNpcFriendship(CharacterId character_id, int amount);
  * 本函数直接写入低八位，不执行 AddNpcFriendship 的范围限制：256 变成 0，
  * -1 变成 255。无法解析的人物 ID 被忽略。
  */
-void SetNpcFriendship(CharacterId character_id, int friendship);
+void SetNpcFriendship(EntityId character_id, int friendship);
 
 /*
  * Gets the number of days since the player last spoke to an NPC.
@@ -2435,7 +2435,7 @@ void SetNpcFriendship(CharacterId character_id, int friendship);
  * 参数：character_id 选择 NPC。
  * 返回值：保存的天数；ID 无效时返回零。
  */
-int GetDaysSinceLastSpokenToNpc(CharacterId character_id);
+int GetDaysSinceLastSpokenToNpc(EntityId character_id);
 
 /*
  * Records a conversation attempt with an NPC and resets days-since-last-spoken
@@ -2449,7 +2449,7 @@ int GetDaysSinceLastSpokenToNpc(CharacterId character_id);
  * 交谈和刚刚交谈标志。
  * 参数：character_id 选择 NPC。
  */
-void MarkNpcSpokenTo(CharacterId character_id);
+void MarkNpcSpokenTo(EntityId character_id);
 
 /*
  * Tests whether the player has spoken to an NPC today.
@@ -2460,7 +2460,7 @@ void MarkNpcSpokenTo(CharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：今天交谈过时为非零；否则或 ID 无效时为零。
  */
-Bool WasNpcSpokenToToday(CharacterId character_id);
+Bool WasNpcSpokenToToday(EntityId character_id);
 
 /*
  * Tests whether an NPC was spoken to in the engine's current interaction window.
@@ -2471,7 +2471,7 @@ Bool WasNpcSpokenToToday(CharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：被标记为刚刚交谈过时为非零，否则为零。
  */
-Bool WasNpcSpokenToJustNow(CharacterId character_id);
+Bool WasNpcSpokenToJustNow(EntityId character_id);
 
 /*
  * Tests whether the player has met an NPC.
@@ -2482,7 +2482,7 @@ Bool WasNpcSpokenToJustNow(CharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：已经见过时为非零；否则或 ID 无效时为零。
  */
-Bool HasMetNpc(CharacterId character_id);
+Bool HasMetNpc(EntityId character_id);
 
 /*
  * Records that an NPC has received a gift today and resets
@@ -2494,7 +2494,7 @@ Bool HasMetNpc(CharacterId character_id);
  * 已见面或交谈标志。
  * 参数：character_id 选择 NPC。本操作会更新 WasNpcGiftedToday 查询的状态。
  */
-void MarkNpcGifted(CharacterId character_id);
+void MarkNpcGifted(EntityId character_id);
 
 /*
  * Tests whether an NPC has already received a gift today.
@@ -2505,7 +2505,7 @@ void MarkNpcGifted(CharacterId character_id);
  * 参数：character_id 选择 NPC。
  * 返回值：今天已收礼时为非零；否则或 ID 无效时为零。
  */
-Bool WasNpcGiftedToday(CharacterId character_id);
+Bool WasNpcGiftedToday(EntityId character_id);
 
 /*
  * Gets a romance candidate's love points.
@@ -2518,7 +2518,7 @@ Bool WasNpcGiftedToday(CharacterId character_id);
  * 返回值：当前爱情度；ID 不是恋爱候选人时返回零。FOMT 对应女性候选人，
  * MFOMT 对应男性候选人。
  */
-CharacterLoveValue GetCharacterLove(CharacterId character_id);
+CharacterLoveValue GetCharacterLove(EntityId character_id);
 
 /*
  * Adds a signed amount to a romance candidate's love points.
@@ -2533,7 +2533,7 @@ CharacterLoveValue GetCharacterLove(CharacterId character_id);
  * 原生 32 位加法结果限制到 0-65535，并非友好度的 0-255；极端调整量
  * 可能在范围检查前溢出。
  */
-void AddCharacterLove(CharacterId character_id, int amount);
+void AddCharacterLove(EntityId character_id, int amount);
 
 /*
  * Replaces a romance candidate's love points with an exact value.
@@ -2548,14 +2548,13 @@ void AddCharacterLove(CharacterId character_id, int amount);
  * ID 不会修改候选人表。
  * 仅写入低 16 位：65536 变成 0，-1 变成 65535，并非封顶处理。
  */
-void SetCharacterLove(CharacterId character_id, CharacterLoveValue love);
+void SetCharacterLove(EntityId character_id, CharacterLoveValue love);
 
 /*
  * Assigns an event script to a live scene entity.
  * Parameters: entity_id selects the scene entity; script_id is a symbol from
  * fomt_scripts.mary.h or the exact target-specific script-table ID.
- * entity_id uses EntityId (ENTITY_*), not CharacterId (CHARACTER_*):
- * it addresses a live scene entity rather than the character-name table.
+ * entity_id selects the live scene entity.
  * For NPC entities, stores the low 16 bits as a script override, without
  * executing the script immediately. Zero selects the entity's default script
  * instead of overriding it. Entities 70-73 instead store a record's low-16-bit
@@ -2566,8 +2565,7 @@ void SetCharacterLove(CharacterId character_id, CharacterLoveValue love);
  *
  * 为当前场景中的实体绑定事件脚本。
  * 参数：entity_id 选择场景实体；script_id 为 fomt_scripts.mary.h 中的符号或
- * 目标版本脚本表的精确 ID。entity_id 使用 EntityId（ENTITY_*），
- * 而不是 CharacterId（CHARACTER_*）；它指向运行时场景实体，并非人物名称表。
+ * 目标版本脚本表的精确 ID。entity_id 指定场景中实际存在的实体。
  * 对 NPC 实体，将脚本 ID 的低 16 位保存为覆盖值，不会立即执行该脚本。
  * 零表示使用实体默认脚本，而不是覆盖它。实体 70-73 则直接保存记录中的
  * 低 16 位脚本值；四个版本的读取函数均没有零值回退到默认脚本的逻辑。
@@ -3507,57 +3505,57 @@ void RedrawBlueFeatherShelfAfterPurchase(void);
 
 /*
  * Gets a Harvest Sprite's current assigned task.
- * Parameter: sprite_id is the sprite's CHARACTER_* ID.
+ * Parameter: sprite_id is the sprite's ENTITY_* ID.
  * Return value: HARVEST_SPRITE_TASK_*; HARVEST_SPRITE_TASK_NONE is returned
  * when idle or when the ID does not resolve to a Harvest Sprite.
  *
  * 获取指定小矮人当前承担的工作。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：HARVEST_SPRITE_TASK_*；空闲或 ID 无法解析为小矮人时返回
  * HARVEST_SPRITE_TASK_NONE。
  */
-HarvestSpriteTask GetHarvestSpriteCurrentTask(CharacterId sprite_id);
+HarvestSpriteTask GetHarvestSpriteCurrentTask(EntityId sprite_id);
 
 /*
  * Gets the remaining work days for a Harvest Sprite's current assignment.
- * Parameter: sprite_id is the sprite's CHARACTER_* ID.
+ * Parameter: sprite_id is the sprite's ENTITY_* ID.
  * Return value: remaining days, or zero when the ID is invalid.
  *
  * 获取指定小矮人当前委托的剩余工作天数。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：剩余天数；ID 无效时返回零。
  */
-HarvestSpriteWorkDays GetHarvestSpriteWorkDaysLeft(CharacterId sprite_id);
+HarvestSpriteWorkDays GetHarvestSpriteWorkDaysLeft(EntityId sprite_id);
 
 /*
  * Gets a Harvest Sprite's experience for one task category.
- * Parameters: sprite_id is the sprite's CHARACTER_* ID; task is
+ * Parameters: sprite_id is the sprite's ENTITY_* ID; task is
  * HARVEST_SPRITE_TASK_HARVEST, WATER, or ANIMALS.
  * Return value: the stored task experience, or zero when the ID is invalid.
  *
  * 获取指定小矮人在某类工作中的经验值。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID；task 为
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID；task 为
  * HARVEST_SPRITE_TASK_HARVEST、WATER 或 ANIMALS。
  * 返回值：保存的工作经验值；ID 无效时返回零。
  */
 HarvestSpriteTaskExperience GetHarvestSpriteTaskExperience(
-    CharacterId sprite_id,
+    EntityId sprite_id,
     HarvestSpriteTask task
 );
 
 /*
  * Tests whether a Harvest Sprite has played a minigame today.
- * Parameter: sprite_id is the sprite's CHARACTER_* ID.
+ * Parameter: sprite_id is the sprite's ENTITY_* ID.
  * Return value: nonzero when already played today; zero otherwise.
  *
  * 判断指定小矮人今天是否已经玩过小游戏。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：今天已经玩过时为非零，否则为零。
  */
-Bool HasHarvestSpritePlayedMinigameToday(CharacterId sprite_id);
+Bool HasHarvestSpritePlayedMinigameToday(EntityId sprite_id);
 
 /* Tests whether the selected sprite has nonzero minigame experience for a
- * task category. Parameters: sprite_id is the sprite's CHARACTER_* ID; task
+ * task category. Parameters: sprite_id is the sprite's ENTITY_* ID; task
  * is HARVEST_SPRITE_TASK_HARVEST, WATER, or ANIMALS. This reads the separate
  * minigame-experience array, not the ordinary task-experience array returned
  * by GetHarvestSpriteTaskExperience(). Return value: nonzero when minigame
@@ -3565,30 +3563,30 @@ Bool HasHarvestSpritePlayedMinigameToday(CharacterId sprite_id);
  * task, or an ID that does not resolve to a Harvest Sprite.
  *
  * 判断指定小矮人在某类工作小游戏中是否拥有非零经验。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID；task 为
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID；task 为
  * HARVEST_SPRITE_TASK_HARVEST、WATER 或 ANIMALS。本函数读取独立的小游戏
  * 经验数组，并非 GetHarvestSpriteTaskExperience() 返回的普通工作经验数组。
  * 返回值：该类小游戏已有经验时为非零；没有经验、工作类型无效或人物 ID
  * 无法解析为小矮人时返回零。
  */
 Bool HasHarvestSpriteMinigameExperience(
-    CharacterId sprite_id,
+    EntityId sprite_id,
     HarvestSpriteTask task
 );
 
 /*
  * Assigns work to a Harvest Sprite.
- * Parameters: sprite_id is the sprite's CHARACTER_* ID; task is a working
+ * Parameters: sprite_id is the sprite's ENTITY_* ID; task is a working
  * HARVEST_SPRITE_TASK_* value; days is the assignment duration. Vanilla
  * dialogue passes HARVEST_SPRITE_WORK_DAYS_ONE_DAY, THREE_DAYS, or ONE_WEEK.
  *
  * 为指定小矮人安排工作。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID；task 为实际工作用的
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID；task 为实际工作用的
  * HARVEST_SPRITE_TASK_*；days 为委托天数。原版雇佣对话传入
  * HARVEST_SPRITE_WORK_DAYS_ONE_DAY、THREE_DAYS 或 ONE_WEEK。
  */
 void StartHarvestSpriteTask(
-    CharacterId sprite_id,
+    EntityId sprite_id,
     HarvestSpriteTask task,
     HarvestSpriteWorkDays days
 );
@@ -3597,70 +3595,70 @@ void StartHarvestSpriteTask(
  * Schedules the selected Harvest Sprite's assignment to end at the next daily
  * task update by setting its remaining-work-days field to one. It does not
  * immediately clear the current task. Parameter: sprite_id is the sprite's
- * CHARACTER_* ID; an ID that does not resolve to a Harvest Sprite is a no-op.
+ * ENTITY_* ID; an ID that does not resolve to a Harvest Sprite is a no-op.
  *
  * 把指定小矮人的剩余工作天数字段设为一，使当前委托在下一次每日任务更新时
- * 结束；它不会立即清除当前工作。参数 sprite_id 为该小矮人的 CHARACTER_* ID；
+ * 结束；它不会立即清除当前工作。参数 sprite_id 为该小矮人的 ENTITY_* ID；
  * 无法解析为小矮人的 ID 不产生操作。
- * 参数：sprite_id 为小矮人的 CHARACTER_* ID。
+ * 参数：sprite_id 为小矮人的 ENTITY_* ID。
  */
-void ScheduleHarvestSpriteTaskToEndAfterToday(CharacterId sprite_id);
+void ScheduleHarvestSpriteTaskToEndAfterToday(EntityId sprite_id);
 
 /*
  * Tests whether the selected Harvest Sprite's runtime entity has completed or
  * exhausted the work currently available for the assigned task on the current
  * map. This is a daily/runtime work query, not a test of assignment days left.
- * Parameter: sprite_id is the sprite's CHARACTER_* ID. Return value: nonzero
+ * Parameter: sprite_id is the sprite's ENTITY_* ID. Return value: nonzero
  * when no currently available work remains; zero when work remains, the ID is
  * outside the seven Harvest Sprite IDs, or the sprite has no entity on the
  * current map.
  *
  * 检查指定小矮人的运行时实体是否已完成当前地图上该工作当天可执行的目标，或
  * 已无可继续处理的目标。这是当日运行时工作查询，不是委托剩余天数查询。
- * 参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：当天已无可执行工作时为非零；仍有工作、ID 不属于七名小矮人或当前
  * 地图不存在该小矮人实体时为零。
  */
-Bool IsHarvestSpriteDailyWorkComplete(CharacterId sprite_id);
+Bool IsHarvestSpriteDailyWorkComplete(EntityId sprite_id);
 
 /*
  * Runs the selected Harvest Sprite's animal-care training minigame and waits
  * for it to finish. Returns 1 for the successful/improved result and 0 for the
  * unsuccessful result.
- * Parameters: sprite_id is the sprite's CHARACTER_* ID.
+ * Parameters: sprite_id is the sprite's ENTITY_* ID.
  * Return value: TRUE for the successful/improved result; FALSE otherwise.
  *
  * 运行指定小矮人的动物照料训练小游戏，并等待小游戏结束。成功或能力提升结果
- * 返回 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 返回 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：成功或能力提升时为 TRUE，否则为 FALSE。
  */
-Bool RunHarvestSpriteAnimalCareMinigame(CharacterId sprite_id);
+Bool RunHarvestSpriteAnimalCareMinigame(EntityId sprite_id);
 
 /*
  * Runs the selected Harvest Sprite's harvesting training minigame and waits
  * for it to finish. Returns 1 for the successful/improved result and 0 for the
  * unsuccessful result.
- * Parameters: sprite_id is the sprite's CHARACTER_* ID.
+ * Parameters: sprite_id is the sprite's ENTITY_* ID.
  * Return value: TRUE for the successful/improved result; FALSE otherwise.
  *
  * 运行指定小矮人的收获训练小游戏，并等待小游戏结束。成功或能力提升结果返回
- * 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：成功或能力提升时为 TRUE，否则为 FALSE。
  */
-Bool RunHarvestSpriteHarvestingMinigame(CharacterId sprite_id);
+Bool RunHarvestSpriteHarvestingMinigame(EntityId sprite_id);
 
 /*
  * Runs the selected Harvest Sprite's watering training minigame and waits for
  * it to finish. Returns 1 for the successful/improved result and 0 for the
  * unsuccessful result.
- * Parameters: sprite_id is the sprite's CHARACTER_* ID.
+ * Parameters: sprite_id is the sprite's ENTITY_* ID.
  * Return value: TRUE for the successful/improved result; FALSE otherwise.
  *
  * 运行指定小矮人的浇水训练小游戏，并等待小游戏结束。成功或能力提升结果返回
- * 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 CHARACTER_* ID。
+ * 1，未成功结果返回 0。参数：sprite_id 为该小矮人的 ENTITY_* ID。
  * 返回值：成功或能力提升时为 TRUE，否则为 FALSE。
  */
-Bool RunHarvestSpriteWateringMinigame(CharacterId sprite_id);
+Bool RunHarvestSpriteWateringMinigame(EntityId sprite_id);
 
 /*
  * Runs the Chicken Festival contest sequence and waits for its result. Returns

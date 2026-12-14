@@ -11,13 +11,13 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
     var_0 = GetEntityFacing(ENTITY_KAREN);
     SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
     if (IsPlayerHoldingNothing())
     {
         if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Karen_ThisIsFromMeIHope);
             TalkClose();
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_GESTURE);
@@ -25,19 +25,19 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, TRUE);
-            AddCharacterLove(CHARACTER_KAREN, 1000);
+            AddCharacterLove(ENTITY_KAREN, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_KAREN)) != X(340))
             {
@@ -59,7 +59,7 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Karen_ThisIsForTheCookiesYou);
             TalkClose();
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_GESTURE);
@@ -67,20 +67,20 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, FALSE);
-            AddCharacterLove(CHARACTER_KAREN, 1000);
+            AddCharacterLove(ENTITY_KAREN, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_KAREN)) != X(340))
             {
@@ -103,11 +103,11 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Karen_ICameToGiveYouSomething);
         TalkClose();
         VarSet(VAR_WINTER_THANKSGIVING_KAREN_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_KAREN, var_0);
-    MarkNpcSpokenTo(CHARACTER_KAREN);
+    MarkNpcSpokenTo(ENTITY_KAREN);
 }

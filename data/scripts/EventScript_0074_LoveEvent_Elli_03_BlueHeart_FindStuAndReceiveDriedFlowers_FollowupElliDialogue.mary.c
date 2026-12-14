@@ -14,23 +14,23 @@ void EventScript_0074_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_
         SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
-        SetTalkNameplateCharacter(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
+        SetTalkNameplateCharacter(ENTITY_ELLI);
         TalkMessage(gText_LoveEvent_Elli_03_BlueHeart_RefusalResponse_FollowupElliImprovesCooking);
         TalkClose();
         SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_ELLI);
+        MarkNpcSpokenTo(ENTITY_ELLI);
     }
     else
     {
         SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ELLI);
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        SetTalkNameplateCharacter(ENTITY_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
         TalkMessage(gText_LoveEvent_Elli_03_BlueHeart_HelpResponse_FollowupElliRetriesDinner);
         TalkClose();
         SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_ELLI);
+        MarkNpcSpokenTo(ENTITY_ELLI);
     }
 }

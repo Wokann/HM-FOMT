@@ -9,16 +9,16 @@ void EventScript_0768_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_Followu
     if (VarGet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-        if (HasMetNpc(CHARACTER_DOCTOR) == FALSE)
+        if (HasMetNpc(ENTITY_DOCTOR) == FALSE)
         {
-            MarkNpcSpokenTo(CHARACTER_DOCTOR);
+            MarkNpcSpokenTo(ENTITY_DOCTOR);
         }
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+        SetTalkNameplateCharacter(ENTITY_DOCTOR);
         TalkMessage(gText_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling_FollowupDoctorDialogue_DoctorRemainsLostInThought);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_DOCTOR);
+        MarkNpcSpokenTo(ENTITY_DOCTOR);
         SetEntityFacing(ENTITY_DOCTOR, FACING_UP);
     }
 }

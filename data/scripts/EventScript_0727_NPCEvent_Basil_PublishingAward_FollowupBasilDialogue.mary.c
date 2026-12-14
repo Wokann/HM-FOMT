@@ -9,10 +9,10 @@ void EventScript_0727_NPCEvent_Basil_PublishingAward_FollowupBasilDialogue(void)
     SetEntityFacing(ENTITY_BASIL, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_BASIL);
+    SetTalkNameplateCharacter(ENTITY_BASIL);
     TalkMessage(gText_NPCEvent_Basil_PublishingAward_BasilCreditsHisFamily);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_BASIL);
+    MarkNpcSpokenTo(ENTITY_BASIL);
     SetEntityFacing(ENTITY_BASIL, FACING_DOWN);
     return;
 }

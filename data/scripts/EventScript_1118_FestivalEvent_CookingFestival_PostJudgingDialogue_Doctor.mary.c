@@ -6,20 +6,20 @@
 
 void EventScript_1118_FestivalEvent_CookingFestival_PostJudgingDialogue_Doctor(void)
 {
-    if (HasMetNpc(CHARACTER_DOCTOR) == FALSE)
+    if (HasMetNpc(ENTITY_DOCTOR) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_DOCTOR);
+        MarkNpcSpokenTo(ENTITY_DOCTOR);
     }
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_FestivalEvent_CookingFestival_PostJudgingDialogue_Doctor);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_DOCTOR) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_DOCTOR) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_DOCTOR, 5);
+        AddNpcFriendship(ENTITY_DOCTOR, 5);
     }
     SetEntityFacing(ENTITY_DOCTOR, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
 }

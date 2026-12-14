@@ -9,9 +9,9 @@ void EventScript_0917_RivalEvent_AnnAndCliff_04_OrangeHeart_WineryProposalAdvice
     SetEntityFacing(ENTITY_DUKE, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DUKE);
+    SetTalkNameplateCharacter(ENTITY_DUKE);
     TalkMessage(gText_RivalEvent_AnnAndCliff_04_OrangeHeart_WineryProposalAdvice_FollowupDukeDialogue_DukeWondersWhatCliffWillDecide);
     TalkClose();
     SetEntityFacing(ENTITY_DUKE, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_DUKE);
+    MarkNpcSpokenTo(ENTITY_DUKE);
 }

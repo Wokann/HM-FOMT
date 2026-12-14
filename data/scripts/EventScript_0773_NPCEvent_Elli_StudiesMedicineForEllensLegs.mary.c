@@ -24,29 +24,29 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliAsksDoctorAboutStudyMaterial);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_DoctorExplainsStudyMaterial);
     TalkClose();
     StartEntityEffect(ENTITY_ELLI, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliThanksDoctorForExplanation);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_DoctorOffersFurtherHelp);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliPraisesDoctorsKindness);
     TalkClose();
     if (IsPlayerHoldingNothing() == TRUE)
@@ -73,15 +73,15 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_DoctorGreetsPlayer);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
     }
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliGreetsPlayer);
     TalkClose();
@@ -97,10 +97,10 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
     }
     TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliExplainsStudyingMedicineToHealEllen);
     TalkClose();
@@ -111,10 +111,10 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliVowsNeverToGiveUp);
             TalkClose();
@@ -122,26 +122,26 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
             WaitFrames(30);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+            SetTalkNameplateCharacter(ENTITY_DOCTOR);
             TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_DoctorExpressesConfidenceInElli);
             TalkClose();
             SetEntityFacing(ENTITY_ELLI, FACING_RIGHT);
             WaitFrames(30);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliThanksForSupport);
             TalkClose();
-            AddNpcFriendship(CHARACTER_ELLI, 20);
-            AddNpcFriendship(CHARACTER_DOCTOR, 20);
+            AddNpcFriendship(ENTITY_ELLI, 20);
+            AddNpcFriendship(ENTITY_DOCTOR, 20);
             break;
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliRefusesHospitalBecauseEllenWantsToStay);
             TalkClose();
@@ -149,22 +149,22 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
             WaitFrames(30);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+            SetTalkNameplateCharacter(ENTITY_DOCTOR);
             TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_DoctorReassuresElliThereIsNoNeedToRush);
             TalkClose();
             SetEntityFacing(ENTITY_ELLI, FACING_RIGHT);
             WaitFrames(30);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliThanksForSupport);
             TalkClose();
-            AddNpcFriendship(CHARACTER_ELLI, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_DOCTOR, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_DOCTOR, mary_negated_int(-10));
             break;
     }
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_ELLI);
     EnableScriptedNpcControl();
     PanCameraTo(X(220), Y(151), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();

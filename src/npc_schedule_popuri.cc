@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/weather.h"
 #include "npc_schedule_popuri.hh"
 #include "game_state.hh"
@@ -15,7 +16,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     u32 spouse = save.npcs.GetSpouseCharacterId();
-    if (spouse == CHARACTER_POPURI) {
+    if (spouse == ENTITY_POPURI) {
         if (season == SEASON_FALL && day == DAY_13)
             return 22;
         if (save.event_state.popuri_spouse_collapse_event_state == 1)
@@ -61,7 +62,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
     if (season == SEASON_FALL && day == DAY_30
         && save.event_state.pumpkin_festival_popuri_treat_visit_state != 2)
         return 17;
-    Bachelorette const * popuri = save.npcs.GetBachelorette(CHARACTER_POPURI);
+    Bachelorette const * popuri = save.npcs.GetBachelorette(ENTITY_POPURI);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && popuri != nullptr && popuri->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_popuri_visit_event_state != 2)

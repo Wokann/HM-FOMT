@@ -20,14 +20,14 @@ void EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasAsksPlayerForHelp);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasExplainsBoastingMatchWithNeighboringMayor);
     var_1 = RandomIntInclusive(0, 9);
     switch (var_1)
@@ -84,7 +84,7 @@ void EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasThanksPlayerAndSchedulesSevenPmPickup);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -97,16 +97,16 @@ void EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice(void)
             {
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            AddNpcFriendship(CHARACTER_THOMAS, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
             VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE, THOMAS_RANDOM_ITEM_REQUEST_ACCEPTED);
             break;
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasExpressesDisappointmentAndHandlesRequestHimself);
             TalkClose();
-            AddNpcFriendship(CHARACTER_THOMAS, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
             VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE, THOMAS_RANDOM_ITEM_REQUEST_DECLINED);
             break;
     }
@@ -118,7 +118,7 @@ void EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice(void)
     MoveEntityYTo(ENTITY_THOMAS, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_THOMAS);
     HideEntity(ENTITY_THOMAS);
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     RefreshAllNpcSchedules();
     return;

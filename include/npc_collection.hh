@@ -106,7 +106,7 @@ struct NpcCollection
     HarvestSprite const * GetHarvestSpriteByIndex(u32 index) const;
 
     // Preserve the native candidate priority and the two distinct event counts.
-    // A zero result means no matching candidate, not CHARACTER_PLAYER.
+    // A zero result means no matching candidate, not the player.
     u32 GetPartnerCharacterId() const;
     u32 GetSpouseCharacterId() const;
     bool IsMarried() const;

@@ -14,23 +14,23 @@ void EventScript_0022_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupK
         SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_FavorableChoice);
         TalkClose();
         SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
-        MarkNpcSpokenTo(CHARACTER_KAREN);
+        MarkNpcSpokenTo(ENTITY_KAREN);
     }
     else
     {
         SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_UnfavorableChoice);
         TalkClose();
         SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
-        MarkNpcSpokenTo(CHARACTER_KAREN);
+        MarkNpcSpokenTo(ENTITY_KAREN);
     }
 }

@@ -6,30 +6,30 @@
 
 void EventScript_1085_FestivalEvent_SpringHorseRace_SpectatorDialogue_Zack(void)
 {
-    if (HasMetNpc(CHARACTER_ZACK) == FALSE)
+    if (HasMetNpc(ENTITY_ZACK) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_ZACK);
+        MarkNpcSpokenTo(ENTITY_ZACK);
     }
     SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
         TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Zack_GrayWantedToComeTooBut);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
         TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Zack_YoureGoingToRaceGoodLuck);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_ZACK) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_ZACK) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_ZACK, 5);
+        AddNpcFriendship(ENTITY_ZACK, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
 }

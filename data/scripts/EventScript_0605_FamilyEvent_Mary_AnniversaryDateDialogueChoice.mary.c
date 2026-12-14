@@ -42,9 +42,9 @@ void EventScript_0605_FamilyEvent_Mary_AnniversaryDateDialogueChoice(void)
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_OpeningQuestion);
     TalkClose();
     TalkOpen();
@@ -52,12 +52,12 @@ void EventScript_0605_FamilyEvent_Mary_AnniversaryDateDialogueChoice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_IncorrectSpouseBirthdayResponse);
             TalkClose();
             VarSet(VAR_MARY_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
@@ -67,17 +67,17 @@ void EventScript_0605_FamilyEvent_Mary_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_MARY, 3000);
+            AddCharacterLove(ENTITY_MARY, 3000);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             if (IsPlayerHoldingNothing())
             {
                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
@@ -112,12 +112,12 @@ void EventScript_0605_FamilyEvent_Mary_AnniversaryDateDialogueChoice(void)
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse);
             TalkClose();
             VarSet(VAR_MARY_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
@@ -127,5 +127,5 @@ void EventScript_0605_FamilyEvent_Mary_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
     }
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
 }

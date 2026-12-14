@@ -6,21 +6,21 @@
 
 void EventScript_1072_FestivalEvent_NewYearsDayFestivalDialogue_Stu(void)
 {
-    if (HasMetNpc(CHARACTER_STU) == FALSE)
+    if (HasMetNpc(ENTITY_STU) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_STU);
+        MarkNpcSpokenTo(ENTITY_STU);
     }
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Stu);
     ClearTalkPortrait();
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_STU) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_STU) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_STU, 5);
+        AddNpcFriendship(ENTITY_STU, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_STU);
+    MarkNpcSpokenTo(ENTITY_STU);
     SetEntityFacing(ENTITY_STU, FACING_RIGHT);
 }

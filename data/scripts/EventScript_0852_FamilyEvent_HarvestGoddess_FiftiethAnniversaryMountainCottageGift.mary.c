@@ -55,14 +55,14 @@ void EventScript_0852_FamilyEvent_HarvestGoddess_FiftiethAnniversaryMountainCott
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     TalkMessage(gText_FamilyEvent_HarvestGoddess_FiftiethAnniversaryMountainCottageGift_Announcement);
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
     TalkMessage(gText_FamilyEvent_HarvestGoddess_FiftiethAnniversaryMountainCottageGift_VisitSuggestion);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     WaitFrames(60);
     PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
     SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_HARVEST_GODDESS)), Y(GetEntityY(ENTITY_HARVEST_GODDESS) + 4), FACING_DOWN);

@@ -24,7 +24,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
         CallScript(EventScript_0820_AchievementEvent_Collection_JewelsOfTruthExchange);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (IsPlayerHoldingNothing() || (VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS) || (VarGet(VAR_KAREN_BLACK_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAREN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAREN_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_KAREN_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_MANNA_FLATTERS_JEFF_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_WON_OFFERS_TO_BUY_JEFFS_PAINTING_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_JEFF_AND_SASHA_STORE_CREDIT_LESSON_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS) || (VarGet(VAR_ANN_BLACK_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS))
     {
         var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
@@ -345,7 +345,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
     }
     if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
     {
-        if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_THOMAS))
+        if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_THOMAS))
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
             TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
@@ -396,7 +396,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                     break;
             }
         }
-        if (WasNpcGiftedToday(CHARACTER_THOMAS) == FALSE)
+        if (WasNpcGiftedToday(ENTITY_THOMAS) == FALSE)
         {
             switch (var_0)
             {
@@ -468,7 +468,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                     break;
             }
         }
-        if (IsCharacterBirthdayToday(CHARACTER_THOMAS))
+        if (IsCharacterBirthdayToday(ENTITY_THOMAS))
         {
             var_1 *= 5;
         }
@@ -476,13 +476,13 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
         {
             var_1 = var_1 + var_1 / 4;
         }
-        AddNpcFriendship(CHARACTER_THOMAS, var_1);
+        AddNpcFriendship(ENTITY_THOMAS, var_1);
         TalkClose();
         if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
         {
             UsePlayerHeldItem();
         }
-        MarkNpcGifted(CHARACTER_THOMAS);
+        MarkNpcGifted(ENTITY_THOMAS);
     }
     else
     {
@@ -506,7 +506,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_THOMAS) > 250 && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_THOMAS_KANO_DIALOGUE) == FALSE)
+                if (GetNpcFriendship(ENTITY_THOMAS) > 250 && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_THOMAS_KANO_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                     TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_LocalLinkKanoIntroduction);
@@ -557,9 +557,9 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                         case MAP_ELLEN_HOUSE:
                         case MAP_SUPERMARKET:
                         case MAP_MAYOR_HOUSE:
-                            if (GetNpcFriendship(CHARACTER_THOMAS) <= 100)
+                            if (GetNpcFriendship(ENTITY_THOMAS) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                     TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipUpTo100FirstConversation);
@@ -572,9 +572,9 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_THOMAS) > 100 && GetNpcFriendship(CHARACTER_THOMAS) <= 200)
+                                if (GetNpcFriendship(ENTITY_THOMAS) > 100 && GetNpcFriendship(ENTITY_THOMAS) <= 200)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                         TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendship101To200FirstConversation);
@@ -587,7 +587,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                                         TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200FirstConversation);
@@ -601,9 +601,9 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_ROSE_SQUARE:
-                            if (GetNpcFriendship(CHARACTER_THOMAS) <= 100)
+                            if (GetNpcFriendship(ENTITY_THOMAS) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                                     TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100FirstConversation);
@@ -616,7 +616,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
                                     TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipAbove100FirstConversation);
@@ -629,9 +629,9 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_INN_1F:
-                            if (GetNpcFriendship(CHARACTER_THOMAS) <= 100)
+                            if (GetNpcFriendship(ENTITY_THOMAS) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                                     TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_Inn1FFriendshipUpTo100FirstConversation);
@@ -644,7 +644,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
                                     TalkMessage(gText_NPCEvent_Thomas_DialogueAndGiftResponses_Inn1FFriendshipAbove100FirstConversation);
@@ -657,7 +657,7 @@ void EventScript_1017_NPCEvent_Thomas_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_THOMAS);
+                    MarkNpcSpokenTo(ENTITY_THOMAS);
                 }
             }
         }

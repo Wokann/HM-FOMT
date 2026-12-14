@@ -6,20 +6,20 @@
 
 void EventScript_1112_FestivalEvent_CookingFestival_PreJudgingDialogue_Carter(void)
 {
-    if (HasMetNpc(CHARACTER_CARTER) == FALSE)
+    if (HasMetNpc(ENTITY_CARTER) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_CARTER);
+        MarkNpcSpokenTo(ENTITY_CARTER);
     }
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Carter);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_CARTER) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_CARTER) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_CARTER, 5);
+        AddNpcFriendship(ENTITY_CARTER, 5);
     }
     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_CARTER);
+    MarkNpcSpokenTo(ENTITY_CARTER);
 }

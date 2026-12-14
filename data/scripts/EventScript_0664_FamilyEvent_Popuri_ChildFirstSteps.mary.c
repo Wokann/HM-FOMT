@@ -23,20 +23,20 @@ void EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps(void)
     SetEntityAnim(ENTITY_CHILD, ANIMATION_CHILD_WALKING_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriRevealsSurprise);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriCallsChildToShowPlayer);
     TalkClose();
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_CHILD);
+    SetTalkNameplateCharacter(ENTITY_CHILD);
     SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_ChildBabblesBeforeWalking);
     TalkClose();
@@ -51,9 +51,9 @@ void EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps(void)
     WaitFrames(60);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriCelebratesChildsFirstSteps);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -68,23 +68,23 @@ void EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriSaysChildStartedWalkingThatMorning);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriMarvelsAtChildGrowingQuickly);
 #elif defined(REGION_DE)
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriSaysChildStartedWalkingThatMorning);
 #endif
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_POPURI);
-    MarkNpcSpokenTo(CHARACTER_CHILD);
-    AddCharacterLove(CHARACTER_POPURI, 3000);
-    AddNpcFriendship(CHARACTER_CHILD, 20);
+    MarkNpcSpokenTo(ENTITY_POPURI);
+    MarkNpcSpokenTo(ENTITY_CHILD);
+    AddCharacterLove(ENTITY_POPURI, 3000);
+    AddNpcFriendship(ENTITY_CHILD, 20);
     VarSet(VAR_CHILD_CAN_WALK, CHILD_WALKING_CAN_WALK);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_POPURI, EventScript_0665_FamilyEvent_Popuri_ChildFirstSteps_FollowupPopuriDialogue);

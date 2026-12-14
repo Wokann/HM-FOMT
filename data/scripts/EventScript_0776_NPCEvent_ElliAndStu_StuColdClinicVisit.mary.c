@@ -25,40 +25,40 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliSuggestsDoctorVisit);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_EllenAgreesDoctorVisit);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuInsistsHeFeelsFine);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliPointsOutStusFever);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuSaysElliWorriesTooMuch);
     TalkClose();
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliPleadsStuToVisitClinic);
     TalkClose();
     StartEntityEffect(ENTITY_STU, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuReluctantlyAgreesToClinicVisit);
     TalkClose();
     WaitFrames(30);
@@ -84,10 +84,10 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
     }
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliGreetsPlayerAndRequestsHelp);
     TalkClose();
@@ -95,10 +95,10 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
     }
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliAsksPlayerToAccompanyStu);
     TalkClose();
@@ -114,10 +114,10 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ELLI);
+        ShowTalkHeartIndicator(ENTITY_ELLI);
     }
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliThanksPlayerForHelping);
     TalkClose();
@@ -156,29 +156,29 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorDiagnosesColdAndPrescribesMedicine);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliRelievedByDiagnosis);
     TalkClose();
     SetEntityFacing(ENTITY_STU, FACING_LEFT);
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuSaysHeWasRight);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliScoldsStuForDismissiveResponse);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuApologizesToElli);
     TalkClose();
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
@@ -186,14 +186,14 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliRemindsStuToThankPlayer);
     TalkClose();
     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuThanksPlayer);
     TalkClose();
     WaitFrames(30);
@@ -201,7 +201,7 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscortStuHome);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -226,13 +226,13 @@ void EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit(void)
     {
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    AddCharacterLove(CHARACTER_ELLI, 3000);
-    AddNpcFriendship(CHARACTER_STU, 20);
-    AddNpcFriendship(CHARACTER_ELLEN, 20);
-    AddNpcFriendship(CHARACTER_DOCTOR, 20);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
-    MarkNpcSpokenTo(CHARACTER_STU);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    AddCharacterLove(ENTITY_ELLI, 3000);
+    AddNpcFriendship(ENTITY_STU, 20);
+    AddNpcFriendship(ENTITY_ELLEN, 20);
+    AddNpcFriendship(ENTITY_DOCTOR, 20);
+    MarkNpcSpokenTo(ENTITY_ELLI);
+    MarkNpcSpokenTo(ENTITY_STU);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
     SetGameTime(15, 0);
     VarSet(VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

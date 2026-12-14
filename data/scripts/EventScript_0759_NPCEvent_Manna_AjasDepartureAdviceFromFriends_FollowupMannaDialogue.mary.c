@@ -6,28 +6,28 @@
 
 void EventScript_0759_NPCEvent_Manna_AjasDepartureAdviceFromFriends_FollowupMannaDialogue(void)
 {
-    if (HasMetNpc(CHARACTER_MANNA) == FALSE)
+    if (HasMetNpc(ENTITY_MANNA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     if (VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
         SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
-        if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessageSlow(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Manna_Followup_MannaAppreciatesHerFriends);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessageSlow(gText_NPCEvent_Manna_AjasDepartureAdviceFromFriends_Manna_Followup_MannaHopesAjaReturnsHome);
         }
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
         SetEntityFacing(ENTITY_MANNA, FACING_UP);
     }
 }

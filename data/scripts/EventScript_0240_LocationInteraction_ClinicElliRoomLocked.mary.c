@@ -16,16 +16,16 @@ void EventScript_0240_LocationInteraction_ClinicElliRoomLocked(void)
     {
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
         {
-            if (GetCharacterLove(CHARACTER_ELLI) <= LOVE_HEART_PURPLE_MIN)
+            if (GetCharacterLove(ENTITY_ELLI) <= LOVE_HEART_PURPLE_MIN)
             {
                 var_0 = FALSE;
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_ELLI) > LOVE_HEART_PURPLE_MIN)
+                if (GetCharacterLove(ENTITY_ELLI) > LOVE_HEART_PURPLE_MIN)
                 {
                     var_0 = FALSE;
-                    if (GetCharacterLove(CHARACTER_ELLI) > LOVE_HEART_GREEN_MIN)
+                    if (GetCharacterLove(ENTITY_ELLI) > LOVE_HEART_GREEN_MIN)
                     {
                         var_0 = TRUE;
                     }
@@ -34,16 +34,16 @@ void EventScript_0240_LocationInteraction_ClinicElliRoomLocked(void)
         }
         else
         {
-            if (GetNpcFriendship(CHARACTER_ELLI) <= 100)
+            if (GetNpcFriendship(ENTITY_ELLI) <= 100)
             {
                 var_0 = FALSE;
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_ELLI) > 100)
+                if (GetNpcFriendship(ENTITY_ELLI) > 100)
                 {
                     var_0 = FALSE;
-                    if (GetNpcFriendship(CHARACTER_ELLI) > 200)
+                    if (GetNpcFriendship(ENTITY_ELLI) > 200)
                     {
                         var_0 = TRUE;
                     }

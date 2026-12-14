@@ -36,7 +36,7 @@ void EventScript_0929_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer(void
     SetEntityFacing(ENTITY_MARY, FACING_LEFT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryGreetsGrayAtLibrary);
 #elif defined(REGION_DE)
@@ -48,7 +48,7 @@ void EventScript_0929_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer(void
     SetEntityFacing(ENTITY_GRAY, FACING_RIGHT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayGreetsMary);
 #elif defined(REGION_DE)
@@ -57,51 +57,51 @@ void EventScript_0929_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer(void
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryThanksGrayForVisitingLibrary);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayPraisesLibraryBookSelection);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryAppreciatesGraysInterestInBooks);
     TalkClose();
     StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryOffersGrayHerNovelAndAsksForOpinion);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayIsImpressedMaryWritesNovels);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryDownplaysNovelAndRepeatsOffer);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayAcceptsOfferToReadNovel);
     TalkClose();
     StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_MaryPromisesToBringNovelLater);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     TalkMessage(gText_RivalEvent_MaryAndGray_02_BlueHeart_LibraryNovelOffer_GrayAgrees);
     TalkClose();
     PanCameraTo(X(120), Y(144), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);

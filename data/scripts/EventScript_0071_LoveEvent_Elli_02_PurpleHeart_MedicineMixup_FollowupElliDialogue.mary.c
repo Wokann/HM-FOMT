@@ -12,10 +12,10 @@ void EventScript_0071_LoveEvent_Elli_02_PurpleHeart_MedicineMixup_FollowupElliDi
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_02_PurpleHeart_MedicineMixup_FollowupElliDialogue);
     TalkClose();
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLI);
 }

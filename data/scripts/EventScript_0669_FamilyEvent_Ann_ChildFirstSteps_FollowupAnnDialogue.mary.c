@@ -8,11 +8,11 @@ void EventScript_0669_FamilyEvent_Ann_ChildFirstSteps_FollowupAnnDialogue(void)
 {
     SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_ChildFirstSteps_FollowupAnnDialogue_AnnPlansFamilyMountainHike);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_ANN);
+    MarkNpcSpokenTo(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
 }

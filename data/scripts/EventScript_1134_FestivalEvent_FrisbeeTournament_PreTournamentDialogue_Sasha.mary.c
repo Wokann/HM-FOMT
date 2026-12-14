@@ -6,29 +6,29 @@
 
 void EventScript_1134_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha(void)
 {
-    if (HasMetNpc(CHARACTER_SASHA) == FALSE)
+    if (HasMetNpc(ENTITY_SASHA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_ICantBelieveDogsCanLearn);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_GoodLuckPlayer);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_SASHA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_SASHA, 5);
+        AddNpcFriendship(ENTITY_SASHA, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_SASHA);
+    MarkNpcSpokenTo(ENTITY_SASHA);
     SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
 }

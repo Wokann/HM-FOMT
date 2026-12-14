@@ -10,7 +10,7 @@ void EventScript_0237_NPCEvent_Doctor_BlocksClinicUpstairsAccess(void)
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
         var_0 = FALSE;
-        if (GetNpcFriendship(CHARACTER_DOCTOR) <= 100)
+        if (GetNpcFriendship(ENTITY_DOCTOR) <= 100)
         {
             var_0 = FALSE;
         }
@@ -36,7 +36,7 @@ void EventScript_0237_NPCEvent_Doctor_BlocksClinicUpstairsAccess(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+            SetTalkNameplateCharacter(ENTITY_DOCTOR);
             TalkMessage(gText_NPCEvent_Doctor_BlocksClinicUpstairsAccess);
             TalkClose();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);

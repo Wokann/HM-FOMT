@@ -34,7 +34,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeyTheOwnerOfThisFarm);
     TalkClose();
     StopEntityEffect(ENTITY_PLAYER);
@@ -44,7 +44,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WhatYouKnewHimAndYou);
     TalkClose();
     WaitFrames(30);
@@ -54,7 +54,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAboutOh6Months);
     TalkClose();
     WaitFrames(60);
@@ -62,7 +62,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WhatYouSayYourePlayer);
     TalkClose();
     WaitFrames(60);
@@ -72,7 +72,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WillYouTellMeHowYou);
     TalkClose();
     WaitFrames(30);
@@ -90,7 +90,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     StopEntityEffect(ENTITY_THOMAS);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_YouWereWritingLettersToEach);
     TalkClose();
     WaitFrames(60);
@@ -102,7 +102,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_SinceHeLeftYouTheFarm);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
@@ -113,7 +113,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_GreatFromHereOnOutThis);
     TalkClose();
     WaitFrames(30);
@@ -125,7 +125,7 @@ void EventScript_0867_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction(void
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_ItWontBeEasyButIf);
     TalkClose();
     WaitFrames(30);

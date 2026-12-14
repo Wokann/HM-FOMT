@@ -6,16 +6,16 @@
 
 void EventScript_1279_FestivalEvent_SheepFestival_PostJudgingDialogue_Jeff(void)
 {
-    if (HasMetNpc(CHARACTER_JEFF) == FALSE)
+    if (HasMetNpc(ENTITY_JEFF) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
     }
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Jeff_SheepAreSoGentleAndCalm);
     }
     else
@@ -24,22 +24,22 @@ void EventScript_1279_FestivalEvent_SheepFestival_PostJudgingDialogue_Jeff(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_JEFF);
+            SetTalkNameplateCharacter(ENTITY_JEFF);
             TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Jeff_ICanTellThatYouPut);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_JEFF);
+            SetTalkNameplateCharacter(ENTITY_JEFF);
             TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Jeff_IHeardYouDidntWinI);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_JEFF) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_JEFF) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_JEFF, 5);
+        AddNpcFriendship(ENTITY_JEFF, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_JEFF);
+    MarkNpcSpokenTo(ENTITY_JEFF);
     SetEntityFacing(ENTITY_JEFF, FACING_LEFT);
 }

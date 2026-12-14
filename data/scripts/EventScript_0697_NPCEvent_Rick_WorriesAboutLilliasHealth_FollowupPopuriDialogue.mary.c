@@ -9,14 +9,14 @@ void EventScript_0697_NPCEvent_Rick_WorriesAboutLilliasHealth_FollowupPopuriDial
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
     }
     TalkMessage(gText_NPCEvent_Rick_WorriesAboutLilliasHealth_PopuriWorriesAboutLilliasIllness);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, FACING_UP);
     return;
 }

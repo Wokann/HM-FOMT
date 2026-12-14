@@ -7,13 +7,13 @@
 void EventScript_0513_LocationInteraction_SaibaraPrivateRoomDoor(void)
 {
     int var_0;
-    if (GetNpcFriendship(CHARACTER_SAIBARA) <= 200)
+    if (GetNpcFriendship(ENTITY_SAIBARA) <= 200)
     {
         var_0 = FALSE;
     }
     else
     {
-        if (GetNpcFriendship(CHARACTER_SAIBARA) > 200)
+        if (GetNpcFriendship(ENTITY_SAIBARA) > 200)
         {
             var_0 = TRUE;
         }

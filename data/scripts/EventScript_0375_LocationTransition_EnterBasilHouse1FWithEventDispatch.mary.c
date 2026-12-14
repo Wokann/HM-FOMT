@@ -44,7 +44,7 @@ void EventScript_0375_LocationTransition_EnterBasilHouse1FWithEventDispatch(void
                 {
                     if (GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_1F)
                     {
-                        if (GetNpcFriendship(CHARACTER_ANNA) <= 100)
+                        if (GetNpcFriendship(ENTITY_ANNA) <= 100)
                         {
                             if (var_3 >= 10 && var_3 < 19)
                             {
@@ -53,13 +53,13 @@ void EventScript_0375_LocationTransition_EnterBasilHouse1FWithEventDispatch(void
                         }
                         else
                         {
-                            if (GetNpcFriendship(CHARACTER_ANNA) > 100)
+                            if (GetNpcFriendship(ENTITY_ANNA) > 100)
                             {
                                 if (var_3 >= 8 && var_3 < 20)
                                 {
                                     var_0 = TRUE;
                                 }
-                                if (GetNpcFriendship(CHARACTER_ANNA) > 200)
+                                if (GetNpcFriendship(ENTITY_ANNA) > 200)
                                 {
                                     if (var_3 >= 6 && var_3 < 22)
                                     {
@@ -87,21 +87,21 @@ void EventScript_0375_LocationTransition_EnterBasilHouse1FWithEventDispatch(void
             }
             else
             {
-                if (VarGet(VAR_MARY_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_MONDAY && (var_3 >= 10 && var_3 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN && (GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_1F || GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_2F) && (GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_1F || GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_2F) && (GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_1F || GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_2F) && IsPlayerHoldingNothing() == TRUE)
+                if (VarGet(VAR_MARY_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_MONDAY && (var_3 >= 10 && var_3 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && (GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_1F || GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_2F) && (GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_1F || GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_2F) && (GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_1F || GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_2F) && IsPlayerHoldingNothing() == TRUE)
                 {
                     VarSet(VAR_MARY_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                     CallScript(EventScript_0062_LoveEvent_Mary_04_YellowHeart_SuggestNovelSubject);
                 }
                 else
                 {
-                    if (VarGet(VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_THURSDAY && (var_3 >= 16 && var_3 < 19) && GetNpcFriendship(CHARACTER_BASIL) >= 250 && (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED) && GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_1F && GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_1F && GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_1F && GetEntityLocation(ENTITY_GRAY) == MAP_BASIL_HOUSE_1F && HasMetNpc(CHARACTER_BASIL) == TRUE && HasMetNpc(CHARACTER_ANNA) == TRUE && HasMetNpc(CHARACTER_MARY) == TRUE && HasMetNpc(CHARACTER_GRAY) == TRUE)
+                    if (VarGet(VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_THURSDAY && (var_3 >= 16 && var_3 < 19) && GetNpcFriendship(ENTITY_BASIL) >= 250 && (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED) && GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_1F && GetEntityLocation(ENTITY_ANNA) == MAP_BASIL_HOUSE_1F && GetEntityLocation(ENTITY_MARY) == MAP_BASIL_HOUSE_1F && GetEntityLocation(ENTITY_GRAY) == MAP_BASIL_HOUSE_1F && HasMetNpc(ENTITY_BASIL) == TRUE && HasMetNpc(ENTITY_ANNA) == TRUE && HasMetNpc(ENTITY_MARY) == TRUE && HasMetNpc(ENTITY_GRAY) == TRUE)
                     {
                         VarSet(VAR_BASIL_PUBLISHING_AWARD_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                         CallScript(EventScript_0726_NPCEvent_Basil_PublishingAward);
                     }
                     else
                     {
-                        if (VarGet(VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 10 && var_3 < 13) && GetNpcFriendship(CHARACTER_ANNA) >= 200 && GetEntityLocation(ENTITY_MANNA) == MAP_BASIL_HOUSE_1F && HasMetNpc(CHARACTER_MANNA) == TRUE && HasMetNpc(CHARACTER_ANNA) == TRUE)
+                        if (VarGet(VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_SATURDAY && (var_3 >= 10 && var_3 < 13) && GetNpcFriendship(ENTITY_ANNA) >= 200 && GetEntityLocation(ENTITY_MANNA) == MAP_BASIL_HOUSE_1F && HasMetNpc(ENTITY_MANNA) == TRUE && HasMetNpc(ENTITY_ANNA) == TRUE)
                         {
                             VarSet(VAR_ANNA_COOKING_LESSONS_INVITATION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                             CallScript(EventScript_0731_NPCEvent_Anna_CookingLessonsInvitationChoice);

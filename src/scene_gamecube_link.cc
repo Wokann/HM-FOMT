@@ -1,4 +1,4 @@
-#include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/link.h"
 #include "config.h"
 #include "obj_palette_collection.hh"
@@ -39,7 +39,7 @@ void GameCubeLinkUiCore::Run()
     FillHardwareDma3(0x03FF03FF, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     OpenUiWindow(&ui);
     ui.ShowPortrait(0x38);
-    SetUiWindowNameplate(&ui, save->npcs.GetCharacterName(CHARACTER_HARVEST_GODDESS));
+    SetUiWindowNameplate(&ui, save->npcs.GetCharacterName(ENTITY_HARVEST_GODDESS));
     ExchangeInterruptHandler(7, HandleJoyBusInterrupt);
     AcknowledgeAndEnableInterrupts(0x80);
     SetInterruptNestingMask(0, 0x80);

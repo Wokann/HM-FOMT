@@ -17,10 +17,10 @@ void EventScript_0465_NPCEvent_Van_ShopCounter(void)
     {
         if (GetEntityLocation(ENTITY_VAN) == MAP_INN_2F)
         {
-            MarkNpcSpokenTo(CHARACTER_VAN);
+            MarkNpcSpokenTo(ENTITY_VAN);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_VAN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_VAN);
+            SetTalkNameplateCharacter(ENTITY_VAN);
             TalkMessage(gText_NPCEvent_Van_ShopCounter_Welcome);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

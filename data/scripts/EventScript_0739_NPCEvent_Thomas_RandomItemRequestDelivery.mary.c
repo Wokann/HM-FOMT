@@ -15,7 +15,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
         TalkOpen();
         VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAsksToSeeRequestedItem);
         TalkClose();
         return;
@@ -169,7 +169,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsUnrelatedItem);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
@@ -213,19 +213,19 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasAcceptsItemAndPreparesToShowNeighboringMayor);
                 TalkClose();
                 SetPlayerHeldArticle(ITEM_ARTICLE_GOLDEN_LUMBER);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasExplainsGoldenLumberRewardAndWarning);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasThanksPlayerAgain);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
-                AddNpcFriendship(CHARACTER_THOMAS, 30);
+                AddNpcFriendship(ENTITY_THOMAS, 30);
                 if (X(GetEntityX(ENTITY_THOMAS)) != X(340))
                 {
                     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
@@ -247,7 +247,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsPinkDiamond);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -256,7 +256,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOtherJewelry);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -265,7 +265,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOrdinaryEgg);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -274,7 +274,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsEggDish);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -283,7 +283,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsWrongGrass);
                 switch (VarGet(VAR_THOMAS_RANDOM_ITEM_REQUESTED_ITEM_INDEX))
                 {
@@ -301,7 +301,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsTruffleRice);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -310,7 +310,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsMushroomForTruffle);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -319,7 +319,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsRegularAppleForAEPFEApple);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -328,7 +328,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsSUGDWOrHMSGBAppleForAEPFEApple);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -337,7 +337,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsCookedAppleForAEPFEApple);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
@@ -346,7 +346,7 @@ void EventScript_0739_NPCEvent_Thomas_RandomItemRequestDelivery(void)
                 VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_STATE, THOMAS_RANDOM_ITEM_REQUEST_DELIVERY_IDLE);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsRoastedRiceCake);
                 TalkClose();
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);

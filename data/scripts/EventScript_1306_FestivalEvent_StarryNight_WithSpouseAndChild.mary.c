@@ -74,30 +74,30 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
     {
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_KarenDinnerWithoutChild);
         }
         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_PopuriDinnerWithoutChild);
         }
         if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_AnnDinnerWithoutChild);
         }
         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithoutChild);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -106,9 +106,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithoutChild);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -117,9 +117,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
         {
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_HARVEST_GODDESS);
+            ShowTalkHeartIndicator(ENTITY_HARVEST_GODDESS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithoutChild);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -134,9 +134,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
     {
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_KarenDinnerWithChild);
 #elif defined(REGION_DE)
@@ -145,9 +145,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_PopuriDinnerWithChild);
 #elif defined(REGION_DE)
@@ -156,16 +156,16 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_AnnDinnerWithChild);
         }
         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_MaryDinnerWithChild);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -174,9 +174,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithChild);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -185,9 +185,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
         {
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_HARVEST_GODDESS);
+            ShowTalkHeartIndicator(ENTITY_HARVEST_GODDESS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithChild);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -196,7 +196,7 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         TalkClose();
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_CHILD);
+        SetTalkNameplateCharacter(ENTITY_CHILD);
         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
         TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_GooGoo);
         TalkClose();
@@ -205,44 +205,44 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         TalkOpen();
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_LetsGoToTheMountaintopWe);
         }
         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_TheySayThisIsWhenThe);
         }
         if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_YoureAlreadyTiredCantYouAt);
         }
         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_TheStarsShouldBeOutBy);
         }
         if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_ThisIsPerfectStarViewingWeather);
         }
         if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
         {
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_HARVEST_GODDESS);
+            ShowTalkHeartIndicator(ENTITY_HARVEST_GODDESS);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_WantToGoToTheMountaintop);
         }
         TalkClose();
@@ -288,9 +288,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         TalkOpen();
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_INeverGetTiredOfLooking);
             SetEntityFacing(ENTITY_KAREN, FACING_UP);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
@@ -298,9 +298,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_WhenISeeAWholeSky);
             SetEntityFacing(ENTITY_POPURI, FACING_UP);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
@@ -308,9 +308,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_LookAFallingStarDidYou);
             SetEntityFacing(ENTITY_ANN, FACING_UP);
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
@@ -318,9 +318,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_TheseStarsWereLookingAtNow);
             SetEntityFacing(ENTITY_MARY, FACING_UP);
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
@@ -328,9 +328,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_LookAtAllTheStarsWhen);
             SetEntityFacing(ENTITY_ELLI, FACING_UP);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
@@ -338,9 +338,9 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
         }
         if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
         {
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_HARVEST_GODDESS);
+            ShowTalkHeartIndicator(ENTITY_HARVEST_GODDESS);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessEnjoysWatchingStarrySky);
             SetEntityFacing(ENTITY_HARVEST_GODDESS, FACING_UP);
             TalkMessage(gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessWishesForHoliday);
@@ -353,31 +353,31 @@ void EventScript_1306_FestivalEvent_StarryNight_WithSpouseAndChild(void)
     }
     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        AddCharacterLove(CHARACTER_KAREN, 1000);
+        AddCharacterLove(ENTITY_KAREN, 1000);
     }
     if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        AddCharacterLove(CHARACTER_POPURI, 1000);
+        AddCharacterLove(ENTITY_POPURI, 1000);
     }
     if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        AddCharacterLove(CHARACTER_ANN, 1000);
+        AddCharacterLove(ENTITY_ANN, 1000);
     }
     if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        AddCharacterLove(CHARACTER_MARY, 1000);
+        AddCharacterLove(ENTITY_MARY, 1000);
     }
     if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        AddCharacterLove(CHARACTER_ELLI, 1000);
+        AddCharacterLove(ENTITY_ELLI, 1000);
     }
     if (VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 1000);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 1000);
     }
     if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
-        AddNpcFriendship(CHARACTER_CHILD, 20);
+        AddNpcFriendship(ENTITY_CHILD, 20);
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();

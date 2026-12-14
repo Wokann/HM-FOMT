@@ -1,6 +1,5 @@
 
 #include "constants/articles.h"
-#include "constants/characters.h"
 #include "constants/entities.h"
 #include "constants/food.h"
 #include "constants/maps.h"
@@ -46,8 +45,8 @@ extern "C" u8 const gHarvestSpriteWorkExperienceChances[] = {
 };
 
 extern "C" u32 const gHarvestSpriteCharacterIds[] = {
-    CHARACTER_STAID, CHARACTER_NAPPY, CHARACTER_BOLD, CHARACTER_CHEF,
-    CHARACTER_AQUA, CHARACTER_HOGGY, CHARACTER_TIMID,
+    ENTITY_STAID, ENTITY_NAPPY, ENTITY_BOLD, ENTITY_CHEF,
+    ENTITY_AQUA, ENTITY_HOGGY, ENTITY_TIMID,
 };
 
 extern "C" u32 const gHarvestSpritePaletteKinds[] = {

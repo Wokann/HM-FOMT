@@ -14,21 +14,21 @@ void EventScript_0053_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn_FollowupDoug
         SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_DOUG);
+        SetTalkNameplateCharacter(ENTITY_DOUG);
         TalkMessage(gText_LoveEvent_Ann_04_YellowHeart_LikeAnnResponse_FollowupDougAsksPlayerToCareForAnn);
         TalkClose();
         SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_DOUG);
+        MarkNpcSpokenTo(ENTITY_DOUG);
     }
     else
     {
         SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_DOUG);
+        SetTalkNameplateCharacter(ENTITY_DOUG);
         TalkMessage(gText_LoveEvent_Ann_04_YellowHeart_OnlyFriendsResponse_FollowupDougOffersMeal);
         TalkClose();
         SetEntityFacing(ENTITY_DOUG, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_DOUG);
+        MarkNpcSpokenTo(ENTITY_DOUG);
     }
 }

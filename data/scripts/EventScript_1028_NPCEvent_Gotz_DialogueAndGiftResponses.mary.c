@@ -11,12 +11,12 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
-    if (HasMetNpc(CHARACTER_GOTZ) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
+    if (HasMetNpc(ENTITY_GOTZ) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_GOTZ);
+        MarkNpcSpokenTo(ENTITY_GOTZ);
     }
     else
     {
@@ -343,7 +343,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_GOTZ))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_GOTZ))
             {
                 SetTalkPortrait(TALK_PORTRAIT_GOTZ_AFRAID);
                 TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -394,7 +394,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_GOTZ) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_GOTZ) == FALSE)
             {
                 switch (var_0)
                 {
@@ -466,7 +466,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_GOTZ))
+            if (IsCharacterBirthdayToday(ENTITY_GOTZ))
             {
                 var_1 *= 5;
             }
@@ -474,8 +474,8 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_GOTZ, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_GOTZ) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_GOTZ) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_GOTZ, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_GOTZ) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_GOTZ) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
                 TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_TeachesSavoryPancakesRecipeIntroduction);
@@ -490,7 +490,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_GOTZ);
+            MarkNpcGifted(ENTITY_GOTZ);
         }
         else
         {
@@ -514,7 +514,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    if (GetNpcFriendship(CHARACTER_GOTZ) > 250 && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_GOTZ_LOUIS_DIALOGUE) == FALSE)
+                    if (GetNpcFriendship(ENTITY_GOTZ) > 250 && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_GOTZ_LOUIS_DIALOGUE) == FALSE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_GameCubeLinkLouisMemory);
@@ -527,7 +527,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                             case MAP_GOTZ_HOUSE:
                                 if ((VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 11 || VarGet(VAR_HOUR) >= 16) && !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SUNDAY))
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseClosedHoursFirstConversationResting);
@@ -540,9 +540,9 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_GOTZ) <= 100)
+                                    if (GetNpcFriendship(ENTITY_GOTZ) <= 100)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                             TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipFirstConversationGreeting);
@@ -555,9 +555,9 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_GOTZ) > 100)
+                                        if (GetNpcFriendship(ENTITY_GOTZ) > 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenHighFriendshipFirstConversationWarnsAboutMountainSafety);
@@ -580,7 +580,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ForestWorkFirstConversationSearchesForLumberTrees);
@@ -610,9 +610,9 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 break;
                             case MAP_SUPERMARKET:
                             case MAP_MAYOR_HOUSE:
-                                if (GetNpcFriendship(CHARACTER_GOTZ) <= 100)
+                                if (GetNpcFriendship(ENTITY_GOTZ) <= 100)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshipFirstConversationExplainsSaturdayVisits);
@@ -625,9 +625,9 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_GOTZ) > 100)
+                                    if (GetNpcFriendship(ENTITY_GOTZ) > 100)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                             TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipFirstConversationEncouragesPlayer);
@@ -643,7 +643,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                             case MAP_MOTHERS_HILL_SUMMIT:
                                 if (VarGet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventFirstConversationEnjoysSummit);
@@ -658,7 +658,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GOTZ_AFRAID);
                                         TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventFirstConversationGreeting);
@@ -674,7 +674,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                             case MAP_CHICKEN_COOP:
                             case MAP_FARMHOUSE:
                             case MAP_BARN:
-                                if (WasNpcSpokenToJustNow(CHARACTER_GOTZ) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_GOTZ) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                                     TalkMessage(gText_NPCEvent_Gotz_DialogueAndGiftResponses_ConstructionSiteFirstConversationReportsProgress);
@@ -686,7 +686,7 @@ void EventScript_1028_NPCEvent_Gotz_DialogueAndGiftResponses(void)
                                 }
                                 break;
                         }
-                        MarkNpcSpokenTo(CHARACTER_GOTZ);
+                        MarkNpcSpokenTo(ENTITY_GOTZ);
                     }
                 }
             }

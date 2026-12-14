@@ -22,7 +22,7 @@ void EventScript_1099_FestivalEvent_CookingFestival_Invitation(void)
     VarSet(VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_CookingFestival_Invitation);
     TalkClose();
     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
@@ -37,7 +37,7 @@ void EventScript_1099_FestivalEvent_CookingFestival_Invitation(void)
     WaitForEntityMovement(ENTITY_THOMAS);
     SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_IDLE);
     HideEntity(ENTITY_THOMAS);
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     VarSet(VAR_COOKING_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
     return;
 }

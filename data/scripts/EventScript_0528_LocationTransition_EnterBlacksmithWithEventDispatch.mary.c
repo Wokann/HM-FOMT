@@ -28,7 +28,7 @@ void EventScript_0528_LocationTransition_EnterBlacksmithWithEventDispatch(void)
             {
                 if (GetEntityLocation(ENTITY_SAIBARA) == MAP_BLACKSMITH)
                 {
-                    if (GetNpcFriendship(CHARACTER_SAIBARA) <= 100)
+                    if (GetNpcFriendship(ENTITY_SAIBARA) <= 100)
                     {
                         if (var_3 >= 10 && var_3 < 19)
                         {
@@ -51,7 +51,7 @@ void EventScript_0528_LocationTransition_EnterBlacksmithWithEventDispatch(void)
                     }
                     else
                     {
-                        if (GetNpcFriendship(CHARACTER_SAIBARA) > 100)
+                        if (GetNpcFriendship(ENTITY_SAIBARA) > 100)
                         {
                             if (var_3 >= 8 && var_3 < 20)
                             {
@@ -71,7 +71,7 @@ void EventScript_0528_LocationTransition_EnterBlacksmithWithEventDispatch(void)
                                     }
                                 }
                             }
-                            if (GetNpcFriendship(CHARACTER_SAIBARA) > 200)
+                            if (GetNpcFriendship(ENTITY_SAIBARA) > 200)
                             {
                                 if (var_3 >= 6 && var_3 < 22)
                                 {
@@ -103,7 +103,7 @@ void EventScript_0528_LocationTransition_EnterBlacksmithWithEventDispatch(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_BLACKSMITH, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-            if (VarGet(VAR_MARY_GRAY_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 != DAY_OF_WEEK_MONDAY && (var_3 >= 10 && var_3 < 13) && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_PURPLE_MIN && GetEntityLocation(ENTITY_GRAY) == MAP_BLACKSMITH && HasMetNpc(CHARACTER_MARY) == TRUE && HasMetNpc(CHARACTER_GRAY) == TRUE && GetEntityLocation(ENTITY_SAIBARA) == MAP_BLACKSMITH)
+            if (VarGet(VAR_MARY_GRAY_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 != DAY_OF_WEEK_MONDAY && (var_3 >= 10 && var_3 < 13) && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_PURPLE_MIN && GetEntityLocation(ENTITY_GRAY) == MAP_BLACKSMITH && HasMetNpc(ENTITY_MARY) == TRUE && HasMetNpc(ENTITY_GRAY) == TRUE && GetEntityLocation(ENTITY_SAIBARA) == MAP_BLACKSMITH)
             {
                 VarSet(VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 CallScript(EventScript_0926_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury);

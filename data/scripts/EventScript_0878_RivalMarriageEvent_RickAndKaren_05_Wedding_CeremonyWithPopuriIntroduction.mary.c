@@ -25,26 +25,26 @@ void EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPop
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_PopuriAnnouncesRicksWeddingToKaren);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_RickExplainsPopurisMarriageRelievedHisWorry);
     TalkClose();
     SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_PopuriTeasesRickThatHerMarriageEnabledHis);
     TalkClose();
     WaitFrames(30);
     SetEntityFacing(ENTITY_RICK, FACING_LEFT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
 #if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_RickDismissesPopurisTeasingAndInvitesPlayer);
 #elif defined(REGION_DE)
@@ -95,7 +95,7 @@ void EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPop
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_WEDDING);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_CarterPronouncesCoupleMarried);
     TalkClose();
     SetEntityFacing(ENTITY_RICK, FACING_RIGHT);
@@ -139,8 +139,8 @@ void EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPop
     TalkOpen();
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction_GuestsToastNewlyweds);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_POPURI);
-    MarkNpcSpokenTo(CHARACTER_RICK);
+    MarkNpcSpokenTo(ENTITY_POPURI);
+    MarkNpcSpokenTo(ENTITY_RICK);
     VarSet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

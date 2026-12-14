@@ -23,7 +23,7 @@ void EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_WereHavingTheMusicFestivalTomorrow);
     TalkClose();
     TalkOpen();
@@ -34,10 +34,10 @@ void EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_InThatCaseYouCanPlay);
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_DontBeLateTomorrow);
             TalkClose();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
@@ -52,7 +52,7 @@ void EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter(void)
             WaitForEntityMovement(ENTITY_CARTER);
             SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
             HideEntity(ENTITY_CARTER);
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, TRUE);
             VarSet(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
             break;
@@ -60,7 +60,7 @@ void EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_FestivalEvent_MusicFestival_Invitation_Carter_YoullBeAbleToHearKarens);
             TalkClose();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
@@ -75,7 +75,7 @@ void EventScript_1203_FestivalEvent_MusicFestival_Invitation_Carter(void)
             WaitForEntityMovement(ENTITY_CARTER);
             SetEntityAnim(ENTITY_CARTER, ANIMATION_CARTER_IDLE);
             HideEntity(ENTITY_CARTER);
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED, FALSE);
             VarSet(VAR_MUSIC_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
             break;

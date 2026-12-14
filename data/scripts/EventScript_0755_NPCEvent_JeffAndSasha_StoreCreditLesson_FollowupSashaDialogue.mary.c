@@ -11,10 +11,10 @@ void EventScript_0755_NPCEvent_JeffAndSasha_StoreCreditLesson_FollowupSashaDialo
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_NPCEvent_JeffAndSasha_StoreCreditLesson_Sasha_Followup_SashaHopesLessonCuresJeffsCreditHabit);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
     }
 }

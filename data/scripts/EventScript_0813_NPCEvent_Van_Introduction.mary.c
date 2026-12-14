@@ -19,7 +19,7 @@ void EventScript_0813_NPCEvent_Van_Introduction(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_VAN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_VAN);
+    SetTalkNameplateCharacter(ENTITY_VAN);
     TalkMessage(gText_NPCEvent_Van_Introduction_VanIntroducesWednesdayTravelingShopAtInn);
     TalkClose();
     SetEntityFacing(ENTITY_VAN, FACING_RIGHT);
@@ -30,7 +30,7 @@ void EventScript_0813_NPCEvent_Van_Introduction(void)
     MoveEntityYTo(ENTITY_VAN, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_VAN);
     HideEntity(ENTITY_VAN);
-    MarkNpcSpokenTo(CHARACTER_VAN);
+    MarkNpcSpokenTo(ENTITY_VAN);
     VarSet(VAR_VAN_INTRODUCTION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

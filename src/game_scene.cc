@@ -467,7 +467,7 @@ void GameScene::TalkShowHeartIndicator(u32 id)
     GameSceneState * current = state;
     if (current->talk_window.Get() != nullptr &&
         current->save->display_options.show_portrait &&
-        id != CHARACTER_HARVEST_GODDESS) {
+        id != ENTITY_HARVEST_GODDESS) {
         Bachelorette * girl = current->save->npcs.GetBachelorette(id);
         if (girl != nullptr) {
             u32 love = girl->GetLove();
@@ -1605,7 +1605,7 @@ bool GameScene::IsHarvestSpriteDailyWorkComplete(i32 sprite_id)
 {
     GameSceneState * current = state;
     // These seven character IDs are also their runtime entity IDs.
-    if (static_cast<u32>(sprite_id) - CHARACTER_STAID <= CHARACTER_TIMID - CHARACTER_STAID) {
+    if (static_cast<u32>(sprite_id) - ENTITY_STAID <= ENTITY_TIMID - ENTITY_STAID) {
         AEntity * entity = current->game_object->GetEntity(sprite_id);
         if (entity != nullptr)
             return HasNoAvailableHarvestSpriteWorkTarget(static_cast<HarvestSpriteActor *>(entity));

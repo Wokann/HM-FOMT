@@ -8,7 +8,7 @@ void EventScript_0702_NPCEvent_Lillia_ReadsRodsLetter_FollowupLilliaDialogue(voi
 {
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaRemainsHappyAfterLetter);
     TalkClose();

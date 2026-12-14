@@ -63,12 +63,12 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught10000FishMilestone);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_10000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -80,12 +80,12 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught100000FishMilestone);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_100000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -97,12 +97,12 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught1000000FishMilestone);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_1000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -114,12 +114,12 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught10000000FishMilestone);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_10000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -131,7 +131,7 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught100000000FishMilestone);
@@ -139,8 +139,8 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught10000000FishMilestone);
 #endif
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_100000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -152,12 +152,12 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_Caught1000000000FishMilestone);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_1000000000_FISH_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }
@@ -169,12 +169,12 @@ void EventScript_0976_AchievementEvent_Fishing_MilestoneReward(void)
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+        SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         TalkMessage(gText_AchievementEvent_Fishing_MilestoneReward_CaughtEveryFishSpeciesMilestone);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-        AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+        MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+        AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
         VarSet(VAR_ACHIEVEMENT_CAUGHT_EVERY_FISH_SPECIES_STATE, ACHIEVEMENT_EVENT_COMPLETED);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     }

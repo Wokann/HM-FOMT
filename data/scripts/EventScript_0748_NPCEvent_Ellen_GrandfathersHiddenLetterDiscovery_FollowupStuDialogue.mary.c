@@ -11,10 +11,10 @@ void EventScript_0748_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupS
         SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
-        SetTalkNameplateCharacter(CHARACTER_STU);
+        SetTalkNameplateCharacter(ENTITY_STU);
         TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupStuDialogue_StuMissesGrandfather);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_STU);
+        MarkNpcSpokenTo(ENTITY_STU);
         SetEntityFacing(ENTITY_STU, FACING_LEFT);
     }
 }

@@ -160,30 +160,30 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IN_BED_AWAKE);
             WaitFrames(15);
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            if (GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_GREEN_MIN)
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_GREEN_MIN)
             {
-                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                    ShowTalkHeartIndicator(ENTITY_KAREN);
                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_SorryIDontFeelLikeTalking);
                 }
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                    ShowTalkHeartIndicator(ENTITY_KAREN);
                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_PleaseLeaveMeAlone);
                 }
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                 {
-                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Karen30000To39999_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -193,18 +193,18 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     else
                     {
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IAlwaysWantToGoPlay);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_ORANGE_MIN)
+                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_ORANGE_MIN)
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                            ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen40000To49999_Mary30000To39999_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -214,41 +214,41 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                            ShowTalkHeartIndicator(ENTITY_KAREN);
                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IfYouDontGoToSleep);
                         }
                     }
                     else
                     {
-                        if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_RED_MIN)
+                        if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_RED_MIN)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightGoodWorkToday);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_TomorrowsAnotherDay);
                             }
                         }
                         else
                         {
-                            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_RED_MIN)
+                            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_NickNameGoodNight);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ICantWaitUntilMorningSleeping);
                                 }
                             }
@@ -257,7 +257,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                 }
             }
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_KAREN);
+            MarkNpcSpokenTo(ENTITY_KAREN);
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_SETTLE_IN_BED);
             WaitFrames(15);
         }
@@ -268,81 +268,81 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                 SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
                 WaitFrames(15);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_POPURI);
-                if (GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_GREEN_MIN)
+                SetTalkNameplateCharacter(ENTITY_POPURI);
+                if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN)
                 {
-                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                        ShowTalkHeartIndicator(ENTITY_POPURI);
                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_PopuriBelow30000FirstConversationSilentPause);
                     }
                     else
                     {
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                        ShowTalkHeartIndicator(ENTITY_POPURI);
                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ICantStandThisAnyMore);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_YELLOW_MIN)
+                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                            ShowTalkHeartIndicator(ENTITY_POPURI);
                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IStayedUpLateWaitingFor);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                            ShowTalkHeartIndicator(ENTITY_POPURI);
                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedNowThough);
                         }
                     }
                     else
                     {
-                        if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_ORANGE_MIN)
+                        if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_ORANGE_MIN)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IGetTiredSoEasilyYou);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_LookMyHandsAreAlreadyWarm);
                             }
                         }
                         else
                         {
-                            if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_RED_MIN)
+                            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_YouLookBeatHardDayOn);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_TheBestThingForAHard);
                                 }
                             }
                             else
                             {
-                                if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_RED_MIN)
+                                if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_PopuriAtLeast60000_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -352,7 +352,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ArenYouTiredIMGoing);
                                     }
                                 }
@@ -361,7 +361,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     }
                 }
                 TalkClose();
-                MarkNpcSpokenTo(CHARACTER_POPURI);
+                MarkNpcSpokenTo(ENTITY_POPURI);
                 SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_SETTLE_IN_BED);
                 WaitFrames(15);
             }
@@ -372,47 +372,47 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IN_BED_AWAKE);
                     WaitFrames(15);
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_ANN);
-                    if (GetCharacterLove(CHARACTER_ANN) < LOVE_HEART_GREEN_MIN)
+                    SetTalkNameplateCharacter(ENTITY_ANN);
+                    if (GetCharacterLove(ENTITY_ANN) < LOVE_HEART_GREEN_MIN)
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_ANN) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ANN_AFRAID);
-                            ShowTalkHeartIndicator(CHARACTER_ANN);
+                            ShowTalkHeartIndicator(ENTITY_ANN);
                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_HahIFeelSoDepressed);
                         }
                         else
                         {
                             SetTalkPortrait(TALK_PORTRAIT_ANN_AFRAID);
-                            ShowTalkHeartIndicator(CHARACTER_ANN);
+                            ShowTalkHeartIndicator(ENTITY_ANN);
                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_FineDoWhateverYouWant);
                         }
                     }
                     else
                     {
-                        if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_ANN) < LOVE_HEART_YELLOW_MIN)
+                        if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_ANN) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-                                ShowTalkHeartIndicator(CHARACTER_ANN);
+                                ShowTalkHeartIndicator(ENTITY_ANN);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_YawnImSoTiredToday);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-                                ShowTalkHeartIndicator(CHARACTER_ANN);
+                                ShowTalkHeartIndicator(ENTITY_ANN);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_YouShouldGetToSleepNow);
                             }
                         }
                         else
                         {
-                            if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_ANN) < LOVE_HEART_ORANGE_MIN)
+                            if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ANN) < LOVE_HEART_ORANGE_MIN)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_ANN) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-                                    ShowTalkHeartIndicator(CHARACTER_ANN);
+                                    ShowTalkHeartIndicator(ENTITY_ANN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Ann40000To49999_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -422,41 +422,41 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                                    ShowTalkHeartIndicator(CHARACTER_ANN);
+                                    ShowTalkHeartIndicator(ENTITY_ANN);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_BetterGetToSleepNowSo);
                                 }
                             }
                             else
                             {
-                                if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_ANN) < LOVE_HEART_RED_MIN)
+                                if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ANN) < LOVE_HEART_RED_MIN)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_ANN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                                        ShowTalkHeartIndicator(ENTITY_ANN);
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightYouveGotAFull);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                                        ShowTalkHeartIndicator(ENTITY_ANN);
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IHopeTomorrowWillBeAs);
                                     }
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_RED_MIN)
+                                    if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_RED_MIN)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_ANN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);
-                                            ShowTalkHeartIndicator(CHARACTER_ANN);
+                                            ShowTalkHeartIndicator(ENTITY_ANN);
                                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_AnnAtLeast60000FirstConversationSilentPause);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-                                            ShowTalkHeartIndicator(CHARACTER_ANN);
+                                            ShowTalkHeartIndicator(ENTITY_ANN);
                                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_BoyTheDaysSureGoQuickly);
                                         }
                                     }
@@ -465,7 +465,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         }
                     }
                     TalkClose();
-                    MarkNpcSpokenTo(CHARACTER_ANN);
+                    MarkNpcSpokenTo(ENTITY_ANN);
                     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_SETTLE_IN_BED);
                     WaitFrames(15);
                 }
@@ -476,30 +476,30 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                         SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IN_BED_AWAKE);
                         WaitFrames(15);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
-                        if (GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_GREEN_MIN)
+                        SetTalkNameplateCharacter(ENTITY_MARY);
+                        if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_DontYouThinkYoureALittle);
                             }
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IKnowYouNeedToWork);
                             }
                         }
                         else
                         {
-                            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_YELLOW_MIN)
+                            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_Karen40000To49999_Mary30000To39999_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -509,18 +509,18 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IllGoToBedLaterIm);
                                 }
                             }
                             else
                             {
-                                if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_ORANGE_MIN)
+                                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_ORANGE_MIN)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                        ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -530,41 +530,41 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_DontWorryIWontGoAnywhere);
                                     }
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_RED_MIN)
+                                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_RED_MIN)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_YouSureLookTiredGoTo);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_LetMeKnowIfYouDream);
                                         }
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_RED_MIN)
+                                        if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ILikeStayingUpLateAt);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_IWishWeCouldWakeUp);
                                             }
                                         }
@@ -573,7 +573,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             }
                         }
                         TalkClose();
-                        MarkNpcSpokenTo(CHARACTER_MARY);
+                        MarkNpcSpokenTo(ENTITY_MARY);
                         SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_SETTLE_IN_BED);
                         WaitFrames(15);
                     }
@@ -584,47 +584,47 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                             SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IN_BED_AWAKE);
                             WaitFrames(15);
                             TalkOpen();
-                            SetTalkNameplateCharacter(CHARACTER_ELLI);
-                            if (GetCharacterLove(CHARACTER_ELLI) < LOVE_HEART_GREEN_MIN)
+                            SetTalkNameplateCharacter(ENTITY_ELLI);
+                            if (GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_ELLI) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-                                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                    ShowTalkHeartIndicator(ENTITY_ELLI);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_SorryButImTiredAndDont);
                                 }
                                 else
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                    ShowTalkHeartIndicator(ENTITY_ELLI);
                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ElliBelow30000RepeatConversationSilentPause);
                                 }
                             }
                             else
                             {
-                                if (GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_ELLI) < LOVE_HEART_YELLOW_MIN)
+                                if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_YELLOW_MIN)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_ELLI) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-                                        ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                        ShowTalkHeartIndicator(ENTITY_ELLI);
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ImSoTired);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                                        ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                        ShowTalkHeartIndicator(ENTITY_ELLI);
                                         TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_ImSoSleepy);
                                     }
                                 }
                                 else
                                 {
-                                    if (GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_ELLI) < LOVE_HEART_ORANGE_MIN)
+                                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_ORANGE_MIN)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_ELLI) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                            ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                            ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_FirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -634,41 +634,41 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-                                            ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                            ShowTalkHeartIndicator(ENTITY_ELLI);
                                             TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_DontStayUpLateGoTo);
                                         }
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_ELLI) < LOVE_HEART_RED_MIN)
+                                        if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_ELLI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                                ShowTalkHeartIndicator(ENTITY_ELLI);
                                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_GoToBedEarlySoYoure);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                                ShowTalkHeartIndicator(ENTITY_ELLI);
                                                 TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_HurryUpAndGoToSleep);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_RED_MIN)
+                                            if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_RED_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_ELLI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_ELLI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                                                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                                    ShowTalkHeartIndicator(ENTITY_ELLI);
                                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickName);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                                                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                                    ShowTalkHeartIndicator(ENTITY_ELLI);
                                                     TalkMessage(gText_NPCEvent_Spouse_BedtimeDialogue_GoToBedBeforeMe);
                                                 }
                                             }
@@ -677,7 +677,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
                                 }
                             }
                             TalkClose();
-                            MarkNpcSpokenTo(CHARACTER_ELLI);
+                            MarkNpcSpokenTo(ENTITY_ELLI);
                             SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_SETTLE_IN_BED);
                             WaitFrames(15);
                         }

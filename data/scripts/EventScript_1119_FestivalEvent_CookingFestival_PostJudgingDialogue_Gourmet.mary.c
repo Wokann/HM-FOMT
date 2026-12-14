@@ -6,20 +6,20 @@
 
 void EventScript_1119_FestivalEvent_CookingFestival_PostJudgingDialogue_Gourmet(void)
 {
-    if (HasMetNpc(CHARACTER_GOURMET) == FALSE)
+    if (HasMetNpc(ENTITY_GOURMET) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_GOURMET);
+        MarkNpcSpokenTo(ENTITY_GOURMET);
     }
     SetEntityFacing(ENTITY_GOURMET, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     TalkMessage(gText_FestivalEvent_CookingFestival_PostJudgingDialogue_Gourmet);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_GOURMET) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_GOURMET, 5);
+        AddNpcFriendship(ENTITY_GOURMET, 5);
     }
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_GOURMET);
+    MarkNpcSpokenTo(ENTITY_GOURMET);
 }

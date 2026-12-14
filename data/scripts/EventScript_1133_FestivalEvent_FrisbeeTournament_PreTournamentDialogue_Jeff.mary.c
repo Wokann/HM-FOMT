@@ -6,29 +6,29 @@
 
 void EventScript_1133_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Jeff(void)
 {
-    if (HasMetNpc(CHARACTER_JEFF) == FALSE)
+    if (HasMetNpc(ENTITY_JEFF) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
     }
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     if (VarGet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Jeff_DogsAreSoCleverMaybeI);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Jeff_YoureGoingToCompeteIllBe);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_JEFF) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_JEFF) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_JEFF, 5);
+        AddNpcFriendship(ENTITY_JEFF, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_JEFF);
+    MarkNpcSpokenTo(ENTITY_JEFF);
     SetEntityFacing(ENTITY_JEFF, FACING_RIGHT);
 }

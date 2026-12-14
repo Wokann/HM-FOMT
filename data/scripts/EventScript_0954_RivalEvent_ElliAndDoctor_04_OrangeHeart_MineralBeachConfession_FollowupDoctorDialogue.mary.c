@@ -9,9 +9,9 @@ void EventScript_0954_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfes
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_FollowupDoctorDialogue_DoctorGreetsPlayerNervously);
     TalkClose();
     SetEntityFacing(ENTITY_DOCTOR, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
 }

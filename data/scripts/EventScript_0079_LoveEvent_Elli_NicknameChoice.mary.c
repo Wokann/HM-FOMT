@@ -18,8 +18,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_Nickname_ElliIntroducesNicknameChoice);
     TalkClose();
     TalkOpen();
@@ -30,8 +30,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_PlayerNameNicknameValue);
             TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
             TalkClose();
@@ -43,8 +43,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
             // Store the selected nickname before confirming it, as in JP and DE.
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_ChoiceHoney);
@@ -59,8 +59,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Elli_Nickname_ChoiceDarling);
             TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname);
             TalkClose();
@@ -72,8 +72,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -82,8 +82,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -97,8 +97,8 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -106,11 +106,11 @@ void EventScript_0079_LoveEvent_Elli_NicknameChoice(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_Nickname_ElliThanksPlayerForPermission);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLI);
     VarSet(VAR_ELLI_NICKNAME_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();

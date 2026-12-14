@@ -32,7 +32,7 @@ void EventScript_0532_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+            SetTalkNameplateCharacter(ENTITY_SAIBARA);
             TalkMessage(gText_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard_Warning);
             TalkClose();
             var_1 = 0;

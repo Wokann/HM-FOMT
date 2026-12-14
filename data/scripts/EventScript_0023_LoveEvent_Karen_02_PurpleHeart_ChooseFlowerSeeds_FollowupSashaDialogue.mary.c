@@ -14,21 +14,21 @@ void EventScript_0023_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupS
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSasha_FavorableChoice);
         TalkClose();
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
     }
     else
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSasha_UnfavorableChoice);
         TalkClose();
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
     }
 }

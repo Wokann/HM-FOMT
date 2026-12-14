@@ -55,7 +55,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_OpeningQuestion);
     TalkClose();
@@ -64,10 +64,10 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_HARVEST_GODDESS, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
             TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_IncorrectHarvestGoddessBirthdayResponse);
             TalkClose();
@@ -91,15 +91,15 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+            AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
             TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_CorrectAnniversaryResponse);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             if (IsPlayerHoldingNothing())
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
@@ -146,10 +146,10 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(CHARACTER_HARVEST_GODDESS, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
             TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_IncorrectPlayerBirthdayResponse);
             TalkClose();
@@ -173,5 +173,5 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
     }
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
 }

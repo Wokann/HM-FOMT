@@ -10,7 +10,7 @@ void EventScript_0904_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfter
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfterWorkChoice_CarterAsksIfPlayerFinishedWork);
     TalkClose();
     TalkOpen();
@@ -18,23 +18,23 @@ void EventScript_0904_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfter
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddNpcFriendship(CHARACTER_CARTER, 20);
-            AddNpcFriendship(CHARACTER_LILLIA, 20);
-            AddNpcFriendship(CHARACTER_RICK, 20);
-            AddNpcFriendship(CHARACTER_KAREN, 20);
-            SetNpcFriendship(CHARACTER_POPURI, 200);
-            SetNpcFriendship(CHARACTER_KAI, 200);
+            AddNpcFriendship(ENTITY_CARTER, 20);
+            AddNpcFriendship(ENTITY_LILLIA, 20);
+            AddNpcFriendship(ENTITY_RICK, 20);
+            AddNpcFriendship(ENTITY_KAREN, 20);
+            SetNpcFriendship(ENTITY_POPURI, 200);
+            SetNpcFriendship(ENTITY_KAI, 200);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfterWorkChoice_CarterBeginsWeddingCelebration);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             TalkOpen();
             TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfterWorkChoice_GuestsToastYoungCouple);
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             DisableScriptedNpcControl();
             ClearEntityEventScript(ENTITY_RICK);
             ClearEntityEventScript(ENTITY_POPURI);
@@ -52,11 +52,11 @@ void EventScript_0904_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfter
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceAfterWorkChoice_CarterInvitesPlayerToJoinLater);
             TalkClose();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_WEDDING_IN_PROGRESS);
             break;
     }

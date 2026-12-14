@@ -15,10 +15,10 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
     {
         if (PlayerOwnsTool(ITEM_TOOL_BLUE_FEATHER) != TRUE)
         {
-            MarkNpcSpokenTo(CHARACTER_JEFF);
+            MarkNpcSpokenTo(ENTITY_JEFF);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_JEFF);
+            SetTalkNameplateCharacter(ENTITY_JEFF);
             TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_WelcomeWouldYouLikeToBuy);
             if (GetMoney() >= 1000)
             {
@@ -74,7 +74,7 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_JEFF);
+            SetTalkNameplateCharacter(ENTITY_JEFF);
             TalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ButYouAlreadyHaveABlue);
         }
     }

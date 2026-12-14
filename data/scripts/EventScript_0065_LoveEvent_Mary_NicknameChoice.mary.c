@@ -18,8 +18,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_Nickname_MaryIntroducesNicknameChoice);
     TalkClose();
     TalkOpen();
@@ -30,8 +30,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Mary_Nickname_PlayerNameNicknameValue);
             TalkMessage(gText_LoveEvent_Mary_Nickname_MaryConfirmsSelectedNickname);
             TalkClose();
@@ -43,8 +43,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Mary_Nickname_ChoiceHoney);
             TalkMessage(gText_LoveEvent_Mary_Nickname_MaryConfirmsSelectedNickname);
             TalkClose();
@@ -56,8 +56,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             SetPlayerNicknameForSpouse(gText_LoveEvent_Mary_Nickname_ChoiceDarling);
             TalkMessage(gText_LoveEvent_Mary_Nickname_MaryConfirmsSelectedNickname);
             TalkClose();
@@ -69,8 +69,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_Nickname_MaryRequestsAnotherNickname);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -79,8 +79,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_Nickname_MaryConfirmsCustomNickname);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -90,8 +90,8 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_Nickname_MaryAsksToContinueLibraryWork);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -99,11 +99,11 @@ void EventScript_0065_LoveEvent_Mary_NicknameChoice(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_Nickname_MaryThanksPlayerForPermission);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     VarSet(VAR_MARY_NICKNAME_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();

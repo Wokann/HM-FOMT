@@ -8,11 +8,11 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_AreYouDoneWorking);
     TalkClose();
     TalkOpen();
@@ -22,9 +22,9 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_DoesThisRemindYouOfAnything);
             TalkClose();
             TalkOpen();
@@ -32,13 +32,13 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_MARY);
+                    SetTalkNameplateCharacter(ENTITY_MARY);
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_VeryFunnySometimesIThinkYou);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -54,13 +54,13 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
-                    AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_MARY);
+                    SetTalkNameplateCharacter(ENTITY_MARY);
                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_WhatAreYouTalkingAboutI);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -76,13 +76,13 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
-                    AddCharacterLove(CHARACTER_MARY, 3000);
-                    AddNpcFriendship(CHARACTER_CHILD, 20);
+                    AddCharacterLove(ENTITY_MARY, 3000);
+                    AddNpcFriendship(ENTITY_CHILD, 20);
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_MARY);
+                    SetTalkNameplateCharacter(ENTITY_MARY);
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_YoureAGraetFatherNickNameThanks);
                     TalkClose();
                     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -97,9 +97,9 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
                     }
                     WaitFrames(60);
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_MARY);
+                    SetTalkNameplateCharacter(ENTITY_MARY);
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_ItsNoFunHavingYourBirthday);
                     TalkClose();
                     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -129,9 +129,9 @@ void EventScript_0623_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_HurryUpAndFinishTodayIs);
             TalkClose();
             break;

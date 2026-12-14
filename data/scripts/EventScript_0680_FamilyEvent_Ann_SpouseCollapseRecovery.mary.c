@@ -24,9 +24,9 @@ void EventScript_0680_FamilyEvent_Ann_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IN_BED_AWAKE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_SpouseCollapseRecovery_AnnLamentsUnexpectedCollapse);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -41,15 +41,15 @@ void EventScript_0680_FamilyEvent_Ann_SpouseCollapseRecovery(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_SpouseCollapseRecovery_AnnPlansToSleepAndRecover);
     TalkClose();
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_SETTLE_IN_BED);
     WaitFrames(60);
-    MarkNpcSpokenTo(CHARACTER_ANN);
-    AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
+    MarkNpcSpokenTo(ENTITY_ANN);
+    AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
     VarSet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

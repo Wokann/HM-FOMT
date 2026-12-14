@@ -30,15 +30,15 @@ void EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath(voi
     {
         SetEntityPosition(ENTITY_PLAYER, X(264), Y(120), FACING_DOWN);
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-        AddNpcFriendship(CHARACTER_ELLI, 10);
-        AddNpcFriendship(CHARACTER_CARTER, 10);
-        AddNpcFriendship(CHARACTER_MAY, 10);
-        AddNpcFriendship(CHARACTER_ANN, 10);
-        AddNpcFriendship(CHARACTER_KAREN, 10);
-        AddNpcFriendship(CHARACTER_MARY, 10);
-        AddNpcFriendship(CHARACTER_JEFF, 10);
-        AddNpcFriendship(CHARACTER_SASHA, 10);
-        AddNpcFriendship(CHARACTER_STU, 10);
+        AddNpcFriendship(ENTITY_ELLI, 10);
+        AddNpcFriendship(ENTITY_CARTER, 10);
+        AddNpcFriendship(ENTITY_MAY, 10);
+        AddNpcFriendship(ENTITY_ANN, 10);
+        AddNpcFriendship(ENTITY_KAREN, 10);
+        AddNpcFriendship(ENTITY_MARY, 10);
+        AddNpcFriendship(ENTITY_JEFF, 10);
+        AddNpcFriendship(ENTITY_SASHA, 10);
+        AddNpcFriendship(ENTITY_STU, 10);
     }
     else
     {

@@ -9,9 +9,9 @@ void EventScript_0895_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_Fol
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval_FollowupRickDialogue_RickStillOpposesPopuriLeaving);
     TalkClose();
     SetEntityFacing(ENTITY_RICK, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_RICK);
+    MarkNpcSpokenTo(ENTITY_RICK);
 }

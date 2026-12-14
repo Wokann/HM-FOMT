@@ -20,12 +20,12 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
         }
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_STU);
-    if (HasMetNpc(CHARACTER_STU) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_STU);
+    if (HasMetNpc(ENTITY_STU) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
         TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_STU);
+        MarkNpcSpokenTo(ENTITY_STU);
     }
     else
     {
@@ -351,7 +351,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_STU))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_STU))
             {
                 SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
                 TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_BirthdayGiftResponsePart1);
@@ -412,7 +412,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_STU) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_STU) == FALSE)
             {
                 switch (var_0)
                 {
@@ -484,7 +484,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_STU))
+            if (IsCharacterBirthdayToday(ENTITY_STU))
             {
                 var_1 *= 5;
             }
@@ -492,13 +492,13 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_STU, var_1);
+            AddNpcFriendship(ENTITY_STU, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_STU);
+            MarkNpcGifted(ENTITY_STU);
         }
         else
         {
@@ -519,9 +519,9 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                     case MAP_ELLEN_HOUSE:
                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                         {
-                            if (GetNpcFriendship(CHARACTER_STU) <= 100)
+                            if (GetNpcFriendship(ENTITY_STU) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
@@ -538,9 +538,9 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_STU) > 100 && GetNpcFriendship(CHARACTER_STU) <= 200)
+                                if (GetNpcFriendship(ENTITY_STU) > 100 && GetNpcFriendship(ENTITY_STU) <= 200)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
                                         TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendship101To200FirstConversation);
@@ -553,7 +553,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
                                         TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseMorningFriendshipAbove200FirstConversation);
@@ -574,7 +574,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
                                             TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonSunnyNonMondayOrWednesdayFirstConversation);
@@ -587,7 +587,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_STU_AFRAID);
                                             TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonNonSunnyNonMondayOrWednesdayFirstConversation);
@@ -601,7 +601,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
                                         TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_EllenHouseAfternoonMondayOrWednesdayFirstConversation);
@@ -615,7 +615,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
@@ -633,7 +633,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_NORTH_SIDE_TOWN:
-                        if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
                             TalkMessage(gText_NPCEvent_Stu_DialogueAndGiftResponses_NorthSideTownFirstConversation);
@@ -645,7 +645,7 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         }
                         break;
                 }
-                MarkNpcSpokenTo(CHARACTER_STU);
+                MarkNpcSpokenTo(ENTITY_STU);
             }
         }
     }

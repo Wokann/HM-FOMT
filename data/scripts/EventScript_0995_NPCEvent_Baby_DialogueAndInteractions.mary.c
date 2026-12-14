@@ -18,7 +18,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
     var_2 = GetEntityFacing(ENTITY_CHILD);
     SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_CHILD);
+    SetTalkNameplateCharacter(ENTITY_CHILD);
     if (IsPlayerHoldingNothing())
     {
         var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
@@ -665,7 +665,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
     {
         if (VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_CHILD))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
             {
                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
                 TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantFavorableGiftWithChildNearbyResponse);
@@ -717,7 +717,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_CHILD) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_CHILD) == FALSE)
             {
                 switch (var_0)
                 {
@@ -796,7 +796,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
             {
                 if (VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SATURATED_MAXIMUM)
                 {
-                    if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_CHILD))
+                    if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
                     {
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -874,7 +874,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                 }
                 else
                 {
-                    if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_CHILD))
+                    if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHILD))
                     {
                         SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
                         TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFavorableGiftWithChildNearbyResponse);
@@ -923,7 +923,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         }
                     }
                 }
-                if (WasNpcGiftedToday(CHARACTER_CHILD) == FALSE)
+                if (WasNpcGiftedToday(ENTITY_CHILD) == FALSE)
                 {
                     switch (var_0)
                     {
@@ -997,7 +997,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                 }
             }
         }
-        if (IsCharacterBirthdayToday(CHARACTER_CHILD))
+        if (IsCharacterBirthdayToday(ENTITY_CHILD))
         {
             var_1 *= 5;
         }
@@ -1005,13 +1005,13 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
         {
             var_1 = var_1 + var_1 / 4;
         }
-        AddNpcFriendship(CHARACTER_CHILD, var_1);
+        AddNpcFriendship(ENTITY_CHILD, var_1);
         TalkClose();
         if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
         {
             UsePlayerHeldItem();
         }
-        MarkNpcGifted(CHARACTER_CHILD);
+        MarkNpcGifted(ENTITY_CHILD);
     }
     else
     {
@@ -1020,9 +1020,9 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
             case MAP_FARMHOUSE:
                 if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                 {
-                    if (GetNpcFriendship(CHARACTER_CHILD) <= 100)
+                    if (GetNpcFriendship(ENTITY_CHILD) <= 100)
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_CHILD) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                             TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstConversation);
@@ -1039,9 +1039,9 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                     }
                     else
                     {
-                        if (GetNpcFriendship(CHARACTER_CHILD) > 100 && GetNpcFriendship(CHARACTER_CHILD) <= 200)
+                        if (GetNpcFriendship(ENTITY_CHILD) > 100 && GetNpcFriendship(ENTITY_CHILD) <= 200)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_CHILD) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -1062,7 +1062,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_CHILD) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
                                 TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHighFriendshipFirstConversation);
@@ -1083,7 +1083,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                 {
                     if (VarGet(VAR_CHILD_AGE_DAYS) < 200)
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_CHILD) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                             TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChildUnder200DaysFirstConversation);
@@ -1098,7 +1098,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                     {
                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 200 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SATURATED_MAXIMUM)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_CHILD) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
                                 TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_YoungChild200To254DaysFirstConversation);
@@ -1111,7 +1111,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_CHILD) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CHILD) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
                                 TalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_MatureChildFirstConversation);
@@ -1126,7 +1126,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
                 }
                 break;
         }
-        MarkNpcSpokenTo(CHARACTER_CHILD);
+        MarkNpcSpokenTo(ENTITY_CHILD);
     }
     TalkClose();
     SetEntityFacing(ENTITY_CHILD, var_2);

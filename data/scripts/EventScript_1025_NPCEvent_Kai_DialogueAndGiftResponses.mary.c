@@ -11,12 +11,12 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
     var_4 = GetEntityFacing(ENTITY_KAI);
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAI);
-    if (HasMetNpc(CHARACTER_KAI) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_KAI);
+    if (HasMetNpc(ENTITY_KAI) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
         TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_KAI);
+        MarkNpcSpokenTo(ENTITY_KAI);
     }
     else
     {
@@ -345,7 +345,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_KAI))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_KAI))
             {
                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                 TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -404,7 +404,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_KAI) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_KAI) == FALSE)
             {
                 switch (var_0)
                 {
@@ -476,7 +476,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_KAI))
+            if (IsCharacterBirthdayToday(ENTITY_KAI))
             {
                 var_1 *= 5;
             }
@@ -484,8 +484,8 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_KAI, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_KAI) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_KAI) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_KAI, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_KAI) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_KAI) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                 TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopcornRecipeTeaching);
@@ -496,7 +496,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_KAI);
+            MarkNpcGifted(ENTITY_KAI);
         }
         else
         {
@@ -517,7 +517,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                     case MAP_INN_2F:
                         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                 TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FMarriedToPopuriFirstConversationGreeting);
@@ -532,7 +532,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         {
                             if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                     TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FBeforePopuriKaiRivalEvent01FirstConversationGreeting);
@@ -547,7 +547,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                         TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent01CompletedFirstConversationPraisesPopuri);
@@ -562,7 +562,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                             TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedFirstConversationComplainsAboutRick);
@@ -577,7 +577,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);
                                                 TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedFirstConversationSigh);
@@ -592,7 +592,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
                                                     TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversationUneasyAboutPopularity);
@@ -605,7 +605,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
                                                     TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiMarriageTransitionFirstConversationDiscussesPopurisJealousy);
@@ -634,7 +634,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
                                 TalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayFirstConversationResting);
@@ -647,9 +647,9 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_KAI_RESTAURANT:
-                        if (GetNpcFriendship(CHARACTER_KAI) <= 100)
+                        if (GetNpcFriendship(ENTITY_KAI) <= 100)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -666,7 +666,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -683,7 +683,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         }
                         break;
                 }
-                MarkNpcSpokenTo(CHARACTER_KAI);
+                MarkNpcSpokenTo(ENTITY_KAI);
             }
         }
     }

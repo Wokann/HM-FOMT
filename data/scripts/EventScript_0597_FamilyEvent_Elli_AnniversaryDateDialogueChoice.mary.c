@@ -42,9 +42,9 @@ void EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice(void)
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_OpeningQuestion);
     TalkClose();
     TalkOpen();
@@ -52,12 +52,12 @@ void EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_IncorrectSpouseBirthdayResponse);
             TalkClose();
             VarSet(VAR_ELLI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
@@ -67,17 +67,17 @@ void EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_ELLI, 3000);
+            AddCharacterLove(ENTITY_ELLI, 3000);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             if (IsPlayerHoldingNothing())
             {
                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
@@ -112,12 +112,12 @@ void EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice(void)
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse);
             TalkClose();
             VarSet(VAR_ELLI_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
@@ -127,5 +127,5 @@ void EventScript_0597_FamilyEvent_Elli_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
     }
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLI);
 }

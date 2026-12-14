@@ -11,10 +11,10 @@ void EventScript_0715_NPCEvent_GrayAndKai_KaiCooksForGray_FollowupKaiDialogue(vo
         SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAI);
+        SetTalkNameplateCharacter(ENTITY_KAI);
         TalkMessage(gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiReflectsOnGraysFirstRestaurantVisit);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_KAI);
+        MarkNpcSpokenTo(ENTITY_KAI);
         SetEntityFacing(ENTITY_KAI, FACING_DOWN);
     }
 }

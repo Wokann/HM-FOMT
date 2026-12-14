@@ -6,21 +6,21 @@
 
 void EventScript_1076_FestivalEvent_NewYearsDayFestivalDialogue_Saibara(void)
 {
-    if (HasMetNpc(CHARACTER_SAIBARA) == FALSE)
+    if (HasMetNpc(ENTITY_SAIBARA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_SAIBARA);
+        MarkNpcSpokenTo(ENTITY_SAIBARA);
     }
     SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
     TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Saibara);
     ClearTalkPortrait();
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_SAIBARA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_SAIBARA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_SAIBARA, 5);
+        AddNpcFriendship(ENTITY_SAIBARA, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_SAIBARA);
+    MarkNpcSpokenTo(ENTITY_SAIBARA);
     SetEntityFacing(ENTITY_SAIBARA, FACING_DOWN);
 }

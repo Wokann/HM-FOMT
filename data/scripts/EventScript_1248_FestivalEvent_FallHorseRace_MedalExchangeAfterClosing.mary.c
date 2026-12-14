@@ -6,20 +6,20 @@
 
 void EventScript_1248_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing(void)
 {
-    if (HasMetNpc(CHARACTER_THOMAS) == FALSE)
+    if (HasMetNpc(ENTITY_THOMAS) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_THOMAS);
+        MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_FallHorseRace_MedalExchangeAfterClosing_Reminder);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_THOMAS) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_THOMAS, 5);
+        AddNpcFriendship(ENTITY_THOMAS, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
 }

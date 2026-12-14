@@ -6,30 +6,30 @@
 
 void EventScript_1166_FestivalEvent_CowFestival_PreJudgingDialogue_Rick(void)
 {
-    if (HasMetNpc(CHARACTER_RICK) == FALSE)
+    if (HasMetNpc(ENTITY_RICK) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_RICK);
+        MarkNpcSpokenTo(ENTITY_RICK);
     }
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_RICK);
+        SetTalkNameplateCharacter(ENTITY_RICK);
         TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_AllTheCowsHereAreSuch);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_RICK);
+        SetTalkNameplateCharacter(ENTITY_RICK);
         TalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_YoureEnteringACowFromPlace1);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_RICK) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_RICK) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_RICK, 5);
+        AddNpcFriendship(ENTITY_RICK, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_RICK);
+    MarkNpcSpokenTo(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, FACING_DOWN);
 }

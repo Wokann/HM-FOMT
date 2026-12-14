@@ -33,19 +33,19 @@ void EventScript_1163_FestivalEvent_ChickenFestival_PlayerVictory(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_FestivalEvent_ChickenFestival_PlayerVictory_WinnerAnnouncement);
     TalkClose();
     PlaySong(AUDIO_START, AUDIO_SFX_VICTORY);
     WaitFrames(60 * 4);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    AddNpcFriendship(CHARACTER_RICK, 20);
-    AddNpcFriendship(CHARACTER_BARLEY, 20);
-    AddNpcFriendship(CHARACTER_SAIBARA, 20);
-    AddNpcFriendship(CHARACTER_DUKE, 20);
-    AddNpcFriendship(CHARACTER_THOMAS, 20);
-    AddNpcFriendship(CHARACTER_POPURI, 20);
-    AddNpcFriendship(CHARACTER_DOUG, 20);
+    AddNpcFriendship(ENTITY_RICK, 20);
+    AddNpcFriendship(ENTITY_BARLEY, 20);
+    AddNpcFriendship(ENTITY_SAIBARA, 20);
+    AddNpcFriendship(ENTITY_DUKE, 20);
+    AddNpcFriendship(ENTITY_THOMAS, 20);
+    AddNpcFriendship(ENTITY_POPURI, 20);
+    AddNpcFriendship(ENTITY_DOUG, 20);
     HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
     CallScript(EventScript_1162_FestivalEvent_ChickenFestival_Closing);
 }

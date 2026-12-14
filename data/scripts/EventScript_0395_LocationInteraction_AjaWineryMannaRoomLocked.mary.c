@@ -7,7 +7,7 @@
 void EventScript_0395_LocationInteraction_AjaWineryMannaRoomLocked(void)
 {
     int var_0;
-    if (GetNpcFriendship(CHARACTER_MANNA) <= 200)
+    if (GetNpcFriendship(ENTITY_MANNA) <= 200)
     {
         var_0 = FALSE;
     }

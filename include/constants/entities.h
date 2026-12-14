@@ -1,8 +1,6 @@
 #ifndef GUARD_CONSTANTS_ENTITIES_H
 #define GUARD_CONSTANTS_ENTITIES_H
 
-#include "characters.h"
-
 /* Runtime entity facing values are shared by all four targets. The mapping is
  * confirmed by entrance, bed, and scripted-movement call sites: 0 faces down,
  * 1 up, 2 left, and 3 right.
@@ -188,57 +186,55 @@ enum EntityEmoteId
  * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
  * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
 
-/* Character IDs 1-42 also identify their scene entities. The world factory
- * creates the farm dog, horse and wild dog in slots 43-45. Chickens occupy
- * 46-53, cows and sheep share 54-69, and the tutorials use 94-97.
- *
- * 场景实体 1-42 与角色编号相同。43-45 分别为牧场犬、马和野狗。
- * 46-53 为鸡，54-69 由牛羊共用，94-97 为教程角色。 */
+/* NPCs use the same IDs for their scene objects and character records.
+ * Slot 34 names the visiting cook Lou (Ruby in the earlier English link games). */
 enum EntityId
 {
     ENTITY_PLAYER = 0,
-    ENTITY_LILLIA = CHARACTER_LILLIA,
-    ENTITY_RICK = CHARACTER_RICK,
-    ENTITY_POPURI = CHARACTER_POPURI,
-    ENTITY_BARLEY = CHARACTER_BARLEY,
-    ENTITY_MAY = CHARACTER_MAY,
-    ENTITY_SAIBARA = CHARACTER_SAIBARA,
-    ENTITY_GRAY = CHARACTER_GRAY,
-    ENTITY_DUKE = CHARACTER_DUKE,
-    ENTITY_MANNA = CHARACTER_MANNA,
-    ENTITY_BASIL = CHARACTER_BASIL,
-    ENTITY_ANNA = CHARACTER_ANNA,
-    ENTITY_MARY = CHARACTER_MARY,
-    ENTITY_THOMAS = CHARACTER_THOMAS,
-    ENTITY_HARRIS = CHARACTER_HARRIS,
-    ENTITY_ELLEN = CHARACTER_ELLEN,
-    ENTITY_STU = CHARACTER_STU,
-    ENTITY_JEFF = CHARACTER_JEFF,
-    ENTITY_SASHA = CHARACTER_SASHA,
-    ENTITY_KAREN = CHARACTER_KAREN,
-    ENTITY_DOCTOR = CHARACTER_DOCTOR,
-    ENTITY_ELLI = CHARACTER_ELLI,
-    ENTITY_CARTER = CHARACTER_CARTER,
-    ENTITY_CLIFF = CHARACTER_CLIFF,
-    ENTITY_DOUG = CHARACTER_DOUG,
-    ENTITY_ANN = CHARACTER_ANN,
-    ENTITY_KAI = CHARACTER_KAI,
-    ENTITY_GOTZ = CHARACTER_GOTZ,
-    ENTITY_ZACK = CHARACTER_ZACK,
-    ENTITY_WON = CHARACTER_WON,
-    ENTITY_GOURMET = CHARACTER_GOURMET,
-    ENTITY_HARVEST_GODDESS = CHARACTER_HARVEST_GODDESS,
-    ENTITY_KAPPA = CHARACTER_KAPPA,
-    ENTITY_VAN = CHARACTER_VAN,
-    ENTITY_LOU_OR_RUBY = CHARACTER_LOU_OR_RUBY,
-    ENTITY_CHILD = CHARACTER_CHILD,
-    ENTITY_STAID = CHARACTER_STAID,
-    ENTITY_NAPPY = CHARACTER_NAPPY,
-    ENTITY_BOLD = CHARACTER_BOLD,
-    ENTITY_CHEF = CHARACTER_CHEF,
-    ENTITY_AQUA = CHARACTER_AQUA,
-    ENTITY_HOGGY = CHARACTER_HOGGY,
-    ENTITY_TIMID = CHARACTER_TIMID,
+
+    ENTITY_LILLIA = 1,
+    ENTITY_RICK = 2,
+    ENTITY_POPURI = 3,
+    ENTITY_BARLEY = 4,
+    ENTITY_MAY = 5,
+    ENTITY_SAIBARA = 6,
+    ENTITY_GRAY = 7,
+    ENTITY_DUKE = 8,
+    ENTITY_MANNA = 9,
+    ENTITY_BASIL = 10,
+    ENTITY_ANNA = 11,
+    ENTITY_MARY = 12,
+    ENTITY_THOMAS = 13,
+    ENTITY_HARRIS = 14,
+    ENTITY_ELLEN = 15,
+    ENTITY_STU = 16,
+    ENTITY_JEFF = 17,
+    ENTITY_SASHA = 18,
+    ENTITY_KAREN = 19,
+    ENTITY_DOCTOR = 20,
+    ENTITY_ELLI = 21,
+    ENTITY_CARTER = 22,
+    ENTITY_CLIFF = 23,
+    ENTITY_DOUG = 24,
+    ENTITY_ANN = 25,
+    ENTITY_KAI = 26,
+    ENTITY_GOTZ = 27,
+    ENTITY_ZACK = 28,
+    ENTITY_WON = 29,
+    ENTITY_GOURMET = 30,
+    ENTITY_HARVEST_GODDESS = 31,
+    ENTITY_KAPPA = 32,
+    ENTITY_VAN = 33,
+    ENTITY_LOU_OR_RUBY = 34,
+    ENTITY_CHILD = 35,
+    ENTITY_STAID = 36,
+    ENTITY_NAPPY = 37,
+    ENTITY_BOLD = 38,
+    ENTITY_CHEF = 39,
+    ENTITY_AQUA = 40,
+    ENTITY_HOGGY = 41,
+    ENTITY_TIMID = 42,
+
     ENTITY_FARM_DOG = 43,
     ENTITY_FARM_HORSE = 44,
     ENTITY_WILD_DOG = 45,

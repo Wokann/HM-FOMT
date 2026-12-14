@@ -21,7 +21,7 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryWorriesAboutHerWriting);
     TalkClose();
     SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_WALK);
@@ -32,8 +32,8 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryApologizesForCollision);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -41,12 +41,12 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    if (HasMetNpc(CHARACTER_MARY) == FALSE)
+    if (HasMetNpc(ENTITY_MARY) == FALSE)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_MARY);
-        ShowTalkHeartIndicator(CHARACTER_MARY);
+        SetTalkNameplateCharacter(ENTITY_MARY);
+        ShowTalkHeartIndicator(ENTITY_MARY);
         TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryAsksIfPlayerIsNew);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -54,8 +54,8 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_MARY);
-        ShowTalkHeartIndicator(CHARACTER_MARY);
+        SetTalkNameplateCharacter(ENTITY_MARY);
+        ShowTalkHeartIndicator(ENTITY_MARY);
         TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryRecognizesNewFarmer);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -66,8 +66,8 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_MARY);
-        ShowTalkHeartIndicator(CHARACTER_MARY);
+        SetTalkNameplateCharacter(ENTITY_MARY);
+        ShowTalkHeartIndicator(ENTITY_MARY);
         TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryWelcomesPlayerToLibrary);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -75,8 +75,8 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_MARY);
-        ShowTalkHeartIndicator(CHARACTER_MARY);
+        SetTalkNameplateCharacter(ENTITY_MARY);
+        ShowTalkHeartIndicator(ENTITY_MARY);
         TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryAppreciatesLibraryVisitor);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -85,8 +85,8 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryApologizesAgain);
     TalkClose();
     TalkOpen();
@@ -94,24 +94,24 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_MARY, 3000);
+            AddCharacterLove(ENTITY_MARY, 3000);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryExplainsSheIsWritingNovel);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryAcceptsPlayersHelp);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-            MarkNpcSpokenTo(CHARACTER_MARY);
+            MarkNpcSpokenTo(ENTITY_MARY);
             SetEntityEventScript(ENTITY_MARY, EventScript_0058_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction_FollowupMaryDialogue);
             VarSet(VAR_MARY_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
@@ -119,14 +119,14 @@ void EventScript_0057_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_01_BlackHeart_MaryAcceptsCautiousAdvice);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-            MarkNpcSpokenTo(CHARACTER_MARY);
+            MarkNpcSpokenTo(ENTITY_MARY);
             SetEntityEventScript(ENTITY_MARY, EventScript_0058_LoveEvent_Mary_01_BlackHeart_LibraryIntroduction_FollowupMaryDialogue);
             VarSet(VAR_MARY_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;

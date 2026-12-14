@@ -6,9 +6,9 @@
 
 void EventScript_1142_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas(void)
 {
-    if (HasMetNpc(CHARACTER_THOMAS) == FALSE)
+    if (HasMetNpc(ENTITY_THOMAS) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_THOMAS);
+        MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
@@ -17,27 +17,27 @@ void EventScript_1142_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Tho
         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_NOT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas_BetterLuckNextTimeDogWas);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas_CongratulationsPlayerIThoughtYoudWin);
         }
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas_ThatWasFunThisIsMy);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_THOMAS) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_THOMAS, 5);
+        AddNpcFriendship(ENTITY_THOMAS, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
 }

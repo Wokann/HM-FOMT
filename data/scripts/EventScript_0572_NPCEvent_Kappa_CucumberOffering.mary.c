@@ -28,7 +28,7 @@ void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
     SetEntityAnim(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAPPA);
+    SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
     if (VarGet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE) != EVENT_LIFECYCLE_COMPLETED)
     {

@@ -171,9 +171,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_01)
     {
-        if (HasMetNpc(CHARACTER_CLIFF) == TRUE)
+        if (HasMetNpc(ENTITY_CLIFF) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_CLIFF) >= 100)
+            if (GetNpcFriendship(ENTITY_CLIFF) >= 100)
             {
                 if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
@@ -195,9 +195,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_DOCTOR) == TRUE)
+        if (HasMetNpc(ENTITY_DOCTOR) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_DOCTOR) >= 100)
+            if (GetNpcFriendship(ENTITY_DOCTOR) >= 100)
             {
                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
@@ -216,9 +216,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_RICK) == TRUE || HasMetNpc(CHARACTER_POPURI) == TRUE || HasMetNpc(CHARACTER_LILLIA) == TRUE)
+        if (HasMetNpc(ENTITY_RICK) == TRUE || HasMetNpc(ENTITY_POPURI) == TRUE || HasMetNpc(ENTITY_LILLIA) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_RICK) >= 100 || GetNpcFriendship(CHARACTER_POPURI) >= 100 || GetNpcFriendship(CHARACTER_LILLIA) >= 100)
+            if (GetNpcFriendship(ENTITY_RICK) >= 100 || GetNpcFriendship(ENTITY_POPURI) >= 100 || GetNpcFriendship(ENTITY_LILLIA) >= 100)
             {
                 if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
@@ -241,9 +241,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_GRAY) == TRUE)
+        if (HasMetNpc(ENTITY_GRAY) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_GRAY) >= 100)
+            if (GetNpcFriendship(ENTITY_GRAY) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_GRAY_FORMAL);
             }
@@ -252,9 +252,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 DeliverLetter(LETTER_NEW_YEAR_GRAY_FRIENDLY);
             }
         }
-        if (HasMetNpc(CHARACTER_KAI) == TRUE)
+        if (HasMetNpc(ENTITY_KAI) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_KAI) >= 100)
+            if (GetNpcFriendship(ENTITY_KAI) >= 100)
             {
                 if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
@@ -266,23 +266,23 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_JEFF) == TRUE)
+        if (HasMetNpc(ENTITY_JEFF) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_JEFF) >= 100)
+            if (GetNpcFriendship(ENTITY_JEFF) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_JEFF);
             }
         }
-        if (HasMetNpc(CHARACTER_SAIBARA) == TRUE)
+        if (HasMetNpc(ENTITY_SAIBARA) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_SAIBARA) >= 100)
+            if (GetNpcFriendship(ENTITY_SAIBARA) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_SAIBARA);
             }
         }
-        if (HasMetNpc(CHARACTER_DOUG) == TRUE)
+        if (HasMetNpc(ENTITY_DOUG) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_DOUG) >= 100)
+            if (GetNpcFriendship(ENTITY_DOUG) >= 100)
             {
                 if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
@@ -294,30 +294,30 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_CARTER) == TRUE)
+        if (HasMetNpc(ENTITY_CARTER) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_CARTER) >= 100)
+            if (GetNpcFriendship(ENTITY_CARTER) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_CARTER);
             }
         }
-        if (HasMetNpc(CHARACTER_BASIL) == TRUE && HasMetNpc(CHARACTER_ANNA) == TRUE)
+        if (HasMetNpc(ENTITY_BASIL) == TRUE && HasMetNpc(ENTITY_ANNA) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_BASIL) >= 100 || GetNpcFriendship(CHARACTER_ANNA) >= 100)
+            if (GetNpcFriendship(ENTITY_BASIL) >= 100 || GetNpcFriendship(ENTITY_ANNA) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_BASIL_AND_ANNA);
             }
         }
-        if (HasMetNpc(CHARACTER_MAY) == TRUE && HasMetNpc(CHARACTER_BARLEY) == TRUE)
+        if (HasMetNpc(ENTITY_MAY) == TRUE && HasMetNpc(ENTITY_BARLEY) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_MAY) >= 100 && GetNpcFriendship(CHARACTER_BARLEY) >= 100)
+            if (GetNpcFriendship(ENTITY_MAY) >= 100 && GetNpcFriendship(ENTITY_BARLEY) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_MAY_AND_BARLEY);
             }
         }
-        if (HasMetNpc(CHARACTER_THOMAS) == TRUE && HasMetNpc(CHARACTER_HARRIS) == TRUE)
+        if (HasMetNpc(ENTITY_THOMAS) == TRUE && HasMetNpc(ENTITY_HARRIS) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_THOMAS) >= 100 && GetNpcFriendship(CHARACTER_HARRIS) >= 100)
+            if (GetNpcFriendship(ENTITY_THOMAS) >= 100 && GetNpcFriendship(ENTITY_HARRIS) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_THOMAS_AND_HARRIS_TOWN);
             }
@@ -326,30 +326,30 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 DeliverLetter(LETTER_NEW_YEAR_THOMAS_AND_HARRIS_FARM);
             }
         }
-        if (HasMetNpc(CHARACTER_MANNA) == TRUE && HasMetNpc(CHARACTER_DUKE) == TRUE)
+        if (HasMetNpc(ENTITY_MANNA) == TRUE && HasMetNpc(ENTITY_DUKE) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_MANNA) >= 100 && GetNpcFriendship(CHARACTER_DUKE) >= 100)
+            if (GetNpcFriendship(ENTITY_MANNA) >= 100 && GetNpcFriendship(ENTITY_DUKE) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_MANNA_AND_DUKE);
             }
         }
-        if (HasMetNpc(CHARACTER_ELLEN) == TRUE)
+        if (HasMetNpc(ENTITY_ELLEN) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_ELLEN) >= 100)
+            if (GetNpcFriendship(ENTITY_ELLEN) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_ELLEN);
             }
         }
-        if (HasMetNpc(CHARACTER_STAID) == TRUE && HasMetNpc(CHARACTER_NAPPY) == TRUE && HasMetNpc(CHARACTER_CHEF) == TRUE && HasMetNpc(CHARACTER_AQUA) == TRUE && HasMetNpc(CHARACTER_HOGGY) == TRUE && HasMetNpc(CHARACTER_TIMID) == TRUE && HasMetNpc(CHARACTER_STAID) == TRUE)
+        if (HasMetNpc(ENTITY_STAID) == TRUE && HasMetNpc(ENTITY_NAPPY) == TRUE && HasMetNpc(ENTITY_CHEF) == TRUE && HasMetNpc(ENTITY_AQUA) == TRUE && HasMetNpc(ENTITY_HOGGY) == TRUE && HasMetNpc(ENTITY_TIMID) == TRUE && HasMetNpc(ENTITY_STAID) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_STAID) >= 100 && GetNpcFriendship(CHARACTER_BOLD) >= 100 && GetNpcFriendship(CHARACTER_CHEF) >= 100 && GetNpcFriendship(CHARACTER_AQUA) >= 100 && GetNpcFriendship(CHARACTER_HOGGY) >= 100 && GetNpcFriendship(CHARACTER_TIMID) >= 100 && GetNpcFriendship(CHARACTER_STAID) >= 100)
+            if (GetNpcFriendship(ENTITY_STAID) >= 100 && GetNpcFriendship(ENTITY_BOLD) >= 100 && GetNpcFriendship(ENTITY_CHEF) >= 100 && GetNpcFriendship(ENTITY_AQUA) >= 100 && GetNpcFriendship(ENTITY_HOGGY) >= 100 && GetNpcFriendship(ENTITY_TIMID) >= 100 && GetNpcFriendship(ENTITY_STAID) >= 100)
             {
                 DeliverLetter(LETTER_NEW_YEAR_HARVEST_SPRITES);
             }
         }
-        if (HasMetNpc(CHARACTER_POPURI) == TRUE)
+        if (HasMetNpc(ENTITY_POPURI) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_POPURI) >= 100)
+            if (GetNpcFriendship(ENTITY_POPURI) >= 100)
             {
                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ANN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_MARY_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ELLI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
@@ -357,9 +357,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_ANN) == TRUE)
+        if (HasMetNpc(ENTITY_ANN) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_ANN) >= 100)
+            if (GetNpcFriendship(ENTITY_ANN) >= 100)
             {
                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ANN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_MARY_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ELLI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
@@ -367,9 +367,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_KAREN) == TRUE)
+        if (HasMetNpc(ENTITY_KAREN) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_KAREN) >= 100)
+            if (GetNpcFriendship(ENTITY_KAREN) >= 100)
             {
                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ANN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_MARY_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ELLI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
@@ -377,9 +377,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_ELLI) == TRUE)
+        if (HasMetNpc(ENTITY_ELLI) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_ELLI) >= 100)
+            if (GetNpcFriendship(ENTITY_ELLI) >= 100)
             {
                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ANN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_MARY_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ELLI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
@@ -387,9 +387,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_MARY) == TRUE)
+        if (HasMetNpc(ENTITY_MARY) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_MARY) >= 100)
+            if (GetNpcFriendship(ENTITY_MARY) >= 100)
             {
                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ANN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_MARY_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_ELLI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
                 {
@@ -400,126 +400,126 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_SEASON) == VarGet(VAR_PLAYER_BIRTHDAY_SEASON) && VarGet(VAR_DAY) == VarGet(VAR_PLAYER_BIRTHDAY_DAY))
     {
-        if (HasMetNpc(CHARACTER_POPURI) == TRUE)
+        if (HasMetNpc(ENTITY_POPURI) == TRUE)
         {
             if (VarGet(VAR_POPURI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
             {
                 if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    if (GetNpcFriendship(CHARACTER_POPURI) >= 200)
+                    if (GetNpcFriendship(ENTITY_POPURI) >= 200)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_POPURI);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_POPURI);
                     }
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_ANN) == TRUE)
+        if (HasMetNpc(ENTITY_ANN) == TRUE)
         {
             if (VarGet(VAR_ANN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
             {
                 if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    if (GetNpcFriendship(CHARACTER_ANN) >= 200)
+                    if (GetNpcFriendship(ENTITY_ANN) >= 200)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_ANN);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_ANN);
                     }
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_KAREN) == TRUE)
+        if (HasMetNpc(ENTITY_KAREN) == TRUE)
         {
             if (VarGet(VAR_KAREN_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
             {
                 if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    if (GetNpcFriendship(CHARACTER_KAREN) >= 200)
+                    if (GetNpcFriendship(ENTITY_KAREN) >= 200)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_KAREN);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_KAREN);
                     }
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_ELLI) == TRUE)
+        if (HasMetNpc(ENTITY_ELLI) == TRUE)
         {
             if (VarGet(VAR_ELLI_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
             {
                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    if (GetNpcFriendship(CHARACTER_ELLI) >= 200)
+                    if (GetNpcFriendship(ENTITY_ELLI) >= 200)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_ELLI);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_ELLI);
                     }
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_MARY) == TRUE)
+        if (HasMetNpc(ENTITY_MARY) == TRUE)
         {
             if (VarGet(VAR_MARY_MARRIAGE_STATE) != MARRIAGE_STATE_MARRIED)
             {
                 if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    if (GetNpcFriendship(CHARACTER_MARY) >= 200)
+                    if (GetNpcFriendship(ENTITY_MARY) >= 200)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_MARY);
                     }
                 }
                 else
                 {
-                    if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN)
+                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
                     {
                         DeliverLetter(LETTER_BIRTHDAY_MARY);
                     }
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_KAI) == TRUE)
+        if (HasMetNpc(ENTITY_KAI) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_KAI) >= 100)
+            if (GetNpcFriendship(ENTITY_KAI) >= 100)
             {
                 DeliverLetter(LETTER_BIRTHDAY_KAI);
             }
         }
-        if (HasMetNpc(CHARACTER_CLIFF) == TRUE)
+        if (HasMetNpc(ENTITY_CLIFF) == TRUE)
         {
             if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && VarGet(VAR_YEAR) >= 2)
             {
-                if (GetNpcFriendship(CHARACTER_CLIFF) >= 100)
+                if (GetNpcFriendship(ENTITY_CLIFF) >= 100)
                 {
                     DeliverLetter(LETTER_BIRTHDAY_CLIFF);
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_DOCTOR) == TRUE)
+        if (HasMetNpc(ENTITY_DOCTOR) == TRUE)
         {
-            if (GetNpcFriendship(CHARACTER_DOCTOR) >= 100)
+            if (GetNpcFriendship(ENTITY_DOCTOR) >= 100)
             {
                 DeliverLetter(LETTER_BIRTHDAY_DOCTOR);
             }
@@ -527,7 +527,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     }
     if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
-        if (HasMetNpc(CHARACTER_KAI) == TRUE && HasMetNpc(CHARACTER_POPURI) == TRUE)
+        if (HasMetNpc(ENTITY_KAI) == TRUE && HasMetNpc(ENTITY_POPURI) == TRUE)
         {
             if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
@@ -540,7 +540,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_CLIFF) == TRUE && HasMetNpc(CHARACTER_ANN) == TRUE)
+        if (HasMetNpc(ENTITY_CLIFF) == TRUE && HasMetNpc(ENTITY_ANN) == TRUE)
         {
             if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
@@ -553,7 +553,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_RICK) == TRUE && HasMetNpc(CHARACTER_KAREN) == TRUE)
+        if (HasMetNpc(ENTITY_RICK) == TRUE && HasMetNpc(ENTITY_KAREN) == TRUE)
         {
             if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
@@ -566,7 +566,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_DOCTOR) == TRUE && HasMetNpc(CHARACTER_ELLI) == TRUE)
+        if (HasMetNpc(ENTITY_DOCTOR) == TRUE && HasMetNpc(ENTITY_ELLI) == TRUE)
         {
             if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
@@ -579,7 +579,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_GRAY) == TRUE && HasMetNpc(CHARACTER_MARY) == TRUE)
+        if (HasMetNpc(ENTITY_GRAY) == TRUE && HasMetNpc(ENTITY_MARY) == TRUE)
         {
             if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
@@ -592,7 +592,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
             }
         }
-        if (HasMetNpc(CHARACTER_THOMAS) == TRUE && HasMetNpc(CHARACTER_HARRIS) == TRUE)
+        if (HasMetNpc(ENTITY_THOMAS) == TRUE && HasMetNpc(ENTITY_HARRIS) == TRUE)
         {
             if (HasReceivedLetter(LETTER_CHILD_BIRTH_THOMAS_AND_HARRIS) == FALSE)
             {
@@ -621,7 +621,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             DeliverLetter(LETTER_SHOP_NEWS_SPINACH_SEEDS);
         }
     }
-    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(CHARACTER_HARVEST_GODDESS) >= LOVE_HEART_ORANGE_MIN)
+    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_ORANGE_MIN || GetCharacterLove(ENTITY_HARVEST_GODDESS) >= LOVE_HEART_ORANGE_MIN)
     {
         if (HasReceivedLetter(LETTER_SHOP_NEWS_BLUE_FEATHER) == FALSE)
         {
@@ -663,7 +663,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             DeliverLetter(LETTER_SHOP_NEWS_CLIPPERS);
         }
     }
-    if (HasMetNpc(CHARACTER_GRAY) == TRUE && HasMetNpc(CHARACTER_MARY) == TRUE)
+    if (HasMetNpc(ENTITY_GRAY) == TRUE && HasMetNpc(ENTITY_MARY) == TRUE)
     {
         if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
@@ -677,7 +677,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     {
         VarSet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
-    if (!PlayerOwnsArticle(ITEM_ARTICLE_INVITATION) && VarGet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && (var_2 == DAY_30 || RandomIntInclusive(0, 99) < 30) && GetNpcFriendship(CHARACTER_STAID) >= 75 && GetNpcFriendship(CHARACTER_NAPPY) >= 75 && GetNpcFriendship(CHARACTER_BOLD) >= 75 && GetNpcFriendship(CHARACTER_CHEF) >= 75 && GetNpcFriendship(CHARACTER_AQUA) >= 75 && GetNpcFriendship(CHARACTER_HOGGY) >= 75 && GetNpcFriendship(CHARACTER_TIMID) >= 75)
+    if (!PlayerOwnsArticle(ITEM_ARTICLE_INVITATION) && VarGet(VAR_HARVEST_SPRITE_TEA_PARTY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SPRING && (var_2 == DAY_30 || RandomIntInclusive(0, 99) < 30) && GetNpcFriendship(ENTITY_STAID) >= 75 && GetNpcFriendship(ENTITY_NAPPY) >= 75 && GetNpcFriendship(ENTITY_BOLD) >= 75 && GetNpcFriendship(ENTITY_CHEF) >= 75 && GetNpcFriendship(ENTITY_AQUA) >= 75 && GetNpcFriendship(ENTITY_HOGGY) >= 75 && GetNpcFriendship(ENTITY_TIMID) >= 75)
     {
         DeliverLetter(LETTER_HARVEST_SPRITE_TEA_PARTY_INVITATION);
     }
@@ -1023,12 +1023,12 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         ClearEntityEventScript(ENTITY_JEFF);
         ClearEntityEventScript(ENTITY_KAREN);
         ClearEntityEventScript(ENTITY_SASHA);
-        AddNpcFriendship(CHARACTER_KAREN, mary_negated_int(-10));
-        AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-10));
-        AddNpcFriendship(CHARACTER_LILLIA, mary_negated_int(-10));
-        AddNpcFriendship(CHARACTER_JEFF, mary_negated_int(-10));
-        AddNpcFriendship(CHARACTER_SASHA, mary_negated_int(-10));
-        SetNpcFriendship(CHARACTER_RICK, 100);
+        AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-10));
+        SetNpcFriendship(ENTITY_RICK, 100);
         VarSet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
     }
     else
@@ -1050,11 +1050,11 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 ClearEntityEventScript(ENTITY_KAREN);
                 ClearEntityEventScript(ENTITY_CARTER);
                 ClearEntityEventScript(ENTITY_KAI);
-                AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-10));
-                AddNpcFriendship(CHARACTER_LILLIA, mary_negated_int(-10));
-                AddNpcFriendship(CHARACTER_RICK, mary_negated_int(-10));
-                AddNpcFriendship(CHARACTER_KAREN, mary_negated_int(-10));
-                SetNpcFriendship(CHARACTER_POPURI, 100);
+                AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+                AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-10));
+                AddNpcFriendship(ENTITY_RICK, mary_negated_int(-10));
+                AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-10));
+                SetNpcFriendship(ENTITY_POPURI, 100);
                 VarSet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
             }
             else
@@ -1076,12 +1076,12 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                         ClearEntityEventScript(ENTITY_DUKE);
                         ClearEntityEventScript(ENTITY_MANNA);
                         ClearEntityEventScript(ENTITY_CARTER);
-                        AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-10));
-                        AddNpcFriendship(CHARACTER_MANNA, mary_negated_int(-10));
-                        AddNpcFriendship(CHARACTER_DUKE, mary_negated_int(-10));
-                        AddNpcFriendship(CHARACTER_DOUG, mary_negated_int(-10));
-                        SetNpcFriendship(CHARACTER_ANN, 100);
-                        SetNpcFriendship(CHARACTER_CLIFF, 100);
+                        AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+                        AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-10));
+                        AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
+                        AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
+                        SetNpcFriendship(ENTITY_ANN, 100);
+                        SetNpcFriendship(ENTITY_CLIFF, 100);
                         VarSet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                     }
                     else
@@ -1103,12 +1103,12 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                                 ClearEntityEventScript(ENTITY_CARTER);
                                 ClearEntityEventScript(ENTITY_GRAY);
                                 ClearEntityEventScript(ENTITY_SAIBARA);
-                                AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-10));
-                                AddNpcFriendship(CHARACTER_SAIBARA, mary_negated_int(-10));
-                                AddNpcFriendship(CHARACTER_ANNA, mary_negated_int(-10));
-                                AddNpcFriendship(CHARACTER_BASIL, mary_negated_int(-10));
-                                SetNpcFriendship(CHARACTER_MARY, 100);
-                                SetNpcFriendship(CHARACTER_GRAY, 100);
+                                AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+                                AddNpcFriendship(ENTITY_SAIBARA, mary_negated_int(-10));
+                                AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-10));
+                                AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
+                                SetNpcFriendship(ENTITY_MARY, 100);
+                                SetNpcFriendship(ENTITY_GRAY, 100);
                                 VarSet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                             }
                             else
@@ -1130,12 +1130,12 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                                         ClearEntityEventScript(ENTITY_STU);
                                         ClearEntityEventScript(ENTITY_HARRIS);
                                         ClearEntityEventScript(ENTITY_CARTER);
-                                        AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-10));
-                                        AddNpcFriendship(CHARACTER_ELLEN, mary_negated_int(-10));
-                                        AddNpcFriendship(CHARACTER_STU, mary_negated_int(-10));
-                                        AddNpcFriendship(CHARACTER_HARRIS, mary_negated_int(-10));
-                                        SetNpcFriendship(CHARACTER_ELLI, 100);
-                                        SetNpcFriendship(CHARACTER_DOCTOR, 100);
+                                        AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+                                        AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
+                                        AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
+                                        AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));
+                                        SetNpcFriendship(ENTITY_ELLI, 100);
+                                        SetNpcFriendship(ENTITY_DOCTOR, 100);
                                         VarSet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                                     }
                                     else

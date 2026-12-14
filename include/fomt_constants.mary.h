@@ -85,16 +85,6 @@ typedef int MaryItemToolExperienceValue;
  */
 typedef int MaryFestivalWinningAnimalCount;
 
-/* Character IDs 1-42 are the corresponding stable subset of runtime entity
- * IDs. This compiler-only relation lets a local used by both character and
- * scene-entity callables keep the narrower character symbols. It emits no
- * bytecode and does not claim that temporary entity slots are characters.
- *
- * 人物 ID 1-42 是运行时实体 ID 中一一对应的稳定子域。该编译器元数据使同时传给
- * 人物与场景实体 callable 的局部值仍能保留较窄的人物符号。它不生成字节码，也
- * 不会把临时事件实体槽误认成人物。 */
-mary_type_subset(CharacterId, EntityId);
-
 mary_var_type(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
 mary_var_type(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FestivalHorseRaceResult);
 mary_var_type(VAR_SEASON, Season);

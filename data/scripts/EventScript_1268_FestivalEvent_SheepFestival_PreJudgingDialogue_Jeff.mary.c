@@ -6,30 +6,30 @@
 
 void EventScript_1268_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff(void)
 {
-    if (HasMetNpc(CHARACTER_JEFF) == FALSE)
+    if (HasMetNpc(ENTITY_JEFF) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
     }
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff_NoPlayerEntryComment);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Jeff_CommentsOnPlayersEnteredSheep);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_JEFF) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_JEFF) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_JEFF, 5);
+        AddNpcFriendship(ENTITY_JEFF, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_JEFF);
+    MarkNpcSpokenTo(ENTITY_JEFF);
     SetEntityFacing(ENTITY_JEFF, FACING_LEFT);
 }

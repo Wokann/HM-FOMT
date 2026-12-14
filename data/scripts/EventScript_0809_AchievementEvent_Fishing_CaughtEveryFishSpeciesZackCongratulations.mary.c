@@ -19,7 +19,7 @@ void EventScript_0809_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongrat
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongratulations_ZackPraisesPlayerForCatchingEveryFishSpecies);
     TalkClose();
     SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
@@ -30,7 +30,7 @@ void EventScript_0809_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongrat
     MoveEntityYTo(ENTITY_ZACK, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_ZACK);
     HideEntity(ENTITY_ZACK);
-    AddNpcFriendship(CHARACTER_ZACK, 10);
+    AddNpcFriendship(ENTITY_ZACK, 10);
     VarSet(VAR_ZACK_CONGRATULATES_CATCHING_EVERY_FISH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_ZACK);
 }

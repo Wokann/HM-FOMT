@@ -19,17 +19,17 @@ void EventScript_0810_NPCEvent_Won_Introduction(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_WON);
+    SetTalkNameplateCharacter(ENTITY_WON);
     TalkMessage(gText_NPCEvent_Won_Introduction_WonGreetsPlayer);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_WON);
+    SetTalkNameplateCharacter(ENTITY_WON);
     TalkMessage(gText_NPCEvent_Won_Introduction_WonIntroducesHimselfAsTravelingSalesman);
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_WON);
+    SetTalkNameplateCharacter(ENTITY_WON);
     TalkMessage(gText_NPCEvent_Won_Introduction_WonAdvertisesRareSeedsAtZacksHouse);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -44,7 +44,7 @@ void EventScript_0810_NPCEvent_Won_Introduction(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_WON);
+    SetTalkNameplateCharacter(ENTITY_WON);
     TalkMessage(gText_NPCEvent_Won_Introduction_WonLeavesToContinueSalesRounds);
     TalkClose();
     SetEntityFacing(ENTITY_WON, FACING_RIGHT);
@@ -55,7 +55,7 @@ void EventScript_0810_NPCEvent_Won_Introduction(void)
     MoveEntityYTo(ENTITY_WON, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_WON);
     HideEntity(ENTITY_WON);
-    MarkNpcSpokenTo(CHARACTER_WON);
+    MarkNpcSpokenTo(ENTITY_WON);
     VarSet(VAR_WON_INTRODUCTION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

@@ -8,7 +8,7 @@ void EventScript_0698_NPCEvent_Rick_WorriesAboutLilliasHealth_FollowupLilliaDial
 {
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
     TalkMessage(gText_NPCEvent_Rick_WorriesAboutLilliasHealth_LilliaAppreciatesChildrenAndResolvesToStayHealthy);
     TalkClose();

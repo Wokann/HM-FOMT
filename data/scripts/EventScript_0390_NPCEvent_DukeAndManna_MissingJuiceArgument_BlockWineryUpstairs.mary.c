@@ -12,7 +12,7 @@ void EventScript_0390_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpst
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpstairs);
             TalkClose();
             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);

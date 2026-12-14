@@ -8,11 +8,11 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_AreYouDoneWithWork);
     TalkClose();
     TalkOpen();
@@ -22,9 +22,9 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YouDoKnowWhatDayIt);
             TalkClose();
             TalkOpen();
@@ -32,13 +32,13 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    AddCharacterLove(CHARACTER_POPURI, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -54,13 +54,13 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
-                    AddCharacterLove(CHARACTER_POPURI, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -76,13 +76,13 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
-                    AddCharacterLove(CHARACTER_POPURI, 3000);
-                    AddNpcFriendship(CHARACTER_CHILD, 20);
+                    AddCharacterLove(ENTITY_POPURI, 3000);
+                    AddNpcFriendship(ENTITY_CHILD, 20);
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_OfCourseItIsWhatYou);
                     TalkClose();
                     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -97,9 +97,9 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
                     }
                     WaitFrames(60);
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HeSeemsToBeGettingBigger);
                     TalkClose();
                     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -129,9 +129,9 @@ void EventScript_0610_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HurryUpAndFinishTodayIs);
             TalkClose();
             break;

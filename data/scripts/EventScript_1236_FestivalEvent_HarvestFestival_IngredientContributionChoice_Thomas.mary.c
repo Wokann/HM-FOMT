@@ -7,18 +7,18 @@
 void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas(void)
 {
     int unused_0, var_1;
-    if (HasMetNpc(CHARACTER_THOMAS) == FALSE)
+    if (HasMetNpc(ENTITY_THOMAS) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_THOMAS);
+        MarkNpcSpokenTo(ENTITY_THOMAS);
     }
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (WasNpcSpokenToToday(CHARACTER_THOMAS) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_THOMAS) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_THOMAS, 5);
+        AddNpcFriendship(ENTITY_THOMAS, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
@@ -44,7 +44,7 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AcceptsHeldFoodContribution);
                     TalkClose();
                     switch (GetPlayerHeldItemKind())
@@ -238,7 +238,7 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_RejectsNonFoodContribution);
                     TalkClose();
                 }
@@ -247,7 +247,7 @@ void EventScript_1236_FestivalEvent_HarvestFestival_IngredientContributionChoice
                 TalkClose();
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                 TalkMessage(gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_NoHeldItemOrDeclinedResponse);
 #elif defined(REGION_DE)

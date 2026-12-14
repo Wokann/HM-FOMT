@@ -24,9 +24,9 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_SpouseCollapseRecovery_PopuriAdmitsOverworkCausedCollapse);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -41,15 +41,15 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_SpouseCollapseRecovery_PopuriPlansToSleepAndRecover);
     TalkClose();
     SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_SETTLE_IN_BED);
     WaitFrames(60);
-    MarkNpcSpokenTo(CHARACTER_POPURI);
-    AddCharacterLove(CHARACTER_POPURI, mary_negated_int(-2000));
+    MarkNpcSpokenTo(ENTITY_POPURI);
+    AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
     VarSet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

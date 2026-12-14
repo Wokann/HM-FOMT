@@ -12,12 +12,12 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
     var_5 = GetEntityFacing(ENTITY_CHEF);
     SetEntityFacing(ENTITY_CHEF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_CHEF);
-    if (HasMetNpc(CHARACTER_CHEF) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_CHEF);
+    if (HasMetNpc(ENTITY_CHEF) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_Introduction);
-        MarkNpcSpokenTo(CHARACTER_CHEF);
+        MarkNpcSpokenTo(ENTITY_CHEF);
     }
     else
     {
@@ -406,7 +406,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
             }
             else
             {
-                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_CHEF))
+                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CHEF))
                 {
                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_BirthdayGiftResponse);
@@ -458,7 +458,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_CHEF) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_CHEF) == FALSE)
             {
                 switch (var_0)
                 {
@@ -530,7 +530,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_CHEF))
+            if (IsCharacterBirthdayToday(ENTITY_CHEF))
             {
                 var_1 *= 5;
             }
@@ -538,8 +538,8 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_CHEF, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_CHEF) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_CHEF) >= 101 && (var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_CHEF, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_CHEF) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_CHEF) >= 101 && (var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                 TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TeachesSweetPotatoesRecipe);
@@ -550,7 +550,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_CHEF);
+            MarkNpcGifted(ENTITY_CHEF);
         }
         else
         {
@@ -578,23 +578,23 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                     {
                         if (VarGet(VAR_SEASON) == SEASON_SPRING)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_CHEF) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CHEF) == FALSE)
                             {
-                                if (GetNpcFriendship(CHARACTER_CHEF) <= 50)
+                                if (GetNpcFriendship(ENTITY_CHEF) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship000To050FirstConversationDescribesTeaPartySeason);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_CHEF) <= 100)
+                                    if (GetNpcFriendship(ENTITY_CHEF) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship051To100FirstConversationExplainsTeaPartyWithFriends);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_CHEF) <= 150)
+                                        if (GetNpcFriendship(ENTITY_CHEF) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea);
@@ -609,21 +609,21 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_CHEF) <= 50)
+                                if (GetNpcFriendship(ENTITY_CHEF) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLikesSpringForTeaParties);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_CHEF) <= 100)
+                                    if (GetNpcFriendship(ENTITY_CHEF) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship051To100RepeatConversationOnlyInvitesCloseFriends);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_CHEF) <= 150)
+                                        if (GetNpcFriendship(ENTITY_CHEF) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship101To150RepeatConversationResponsibleForTeaAndTreats);
@@ -639,23 +639,23 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_CHEF) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CHEF) == FALSE)
                             {
-                                if (GetNpcFriendship(CHARACTER_CHEF) <= 50)
+                                if (GetNpcFriendship(ENTITY_CHEF) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationWelcomesPlayer);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_CHEF) <= 100)
+                                    if (GetNpcFriendship(ENTITY_CHEF) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationThanksPlayerForVisiting);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_CHEF) <= 150)
+                                        if (GetNpcFriendship(ENTITY_CHEF) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited);
@@ -670,21 +670,21 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_CHEF) <= 50)
+                                if (GetNpcFriendship(ENTITY_CHEF) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLovesCooking);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_CHEF) <= 100)
+                                    if (GetNpcFriendship(ENTITY_CHEF) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationAsksIfPlayerLikesCooking);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_CHEF) <= 150)
+                                        if (GetNpcFriendship(ENTITY_CHEF) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationChoosesWhatToCook);
@@ -706,22 +706,22 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
-                            if (GetHarvestSpriteWorkDaysLeft(CHARACTER_CHEF) != 0)
+                            if (GetHarvestSpriteWorkDaysLeft(ENTITY_CHEF) != 0)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                SetTalkNameplateCharacter(ENTITY_CHEF);
                                 TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptTaskStartsTomorrow);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_CHEF) <= 74)
+                                if (GetNpcFriendship(ENTITY_CHEF) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_Friendship0To74InsufficientForTask);
                                 }
                                 else
@@ -729,7 +729,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskSelectionPrompt);
                                     TalkClose();
                                     TalkOpen();
@@ -746,21 +746,21 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptWateringFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptWateringFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptWateringFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -774,21 +774,21 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -802,27 +802,27 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_CHEF, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_CHEF, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
                                         case CHOICE_OPTION_4:
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_DeclineTaskResponse);
                                             break;
                                     }
@@ -830,22 +830,22 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                             }
                             break;
                         case CHOICE_OPTION_2:
-                            if (HasHarvestSpritePlayedMinigameToday(CHARACTER_CHEF) == TRUE)
+                            if (HasHarvestSpritePlayedMinigameToday(ENTITY_CHEF) == TRUE)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                SetTalkNameplateCharacter(ENTITY_CHEF);
                                 TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_MinigameAlreadyPlayedToday);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_CHEF) <= 74)
+                                if (GetNpcFriendship(ENTITY_CHEF) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_Friendship0To74InsufficientForMinigame);
                                 }
                                 else
@@ -863,14 +863,14 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_WateringMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteWateringMinigame(CHARACTER_CHEF);
+                                            var_4 = RunHarvestSpriteWateringMinigame(ENTITY_CHEF);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
@@ -895,14 +895,14 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestingMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteHarvestingMinigame(CHARACTER_CHEF);
+                                            var_4 = RunHarvestSpriteHarvestingMinigame(ENTITY_CHEF);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
@@ -927,14 +927,14 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteAnimalCareMinigame(CHARACTER_CHEF);
+                                            var_4 = RunHarvestSpriteAnimalCareMinigame(ENTITY_CHEF);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
@@ -959,7 +959,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_DeclineMinigame);
                                             break;
                                     }
@@ -970,126 +970,126 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                            SetTalkNameplateCharacter(ENTITY_CHEF);
                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_NoRequestResponse);
                             break;
                     }
                 }
                 else
                 {
-                    if (IsHarvestSpriteDailyWorkComplete(CHARACTER_CHEF) == TRUE)
+                    if (IsHarvestSpriteDailyWorkComplete(ENTITY_CHEF) == TRUE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_CHEF);
+                        SetTalkNameplateCharacter(ENTITY_CHEF);
                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_DailyWorkAlreadyCompleted);
                     }
                     else
                     {
-                        switch (GetHarvestSpriteCurrentTask(CHARACTER_CHEF))
+                        switch (GetHarvestSpriteCurrentTask(ENTITY_CHEF))
                         {
                             case HARVEST_SPRITE_TASK_HARVEST:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                        SetTalkNameplateCharacter(ENTITY_CHEF);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_HarvestingExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_WATER:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                        SetTalkNameplateCharacter(ENTITY_CHEF);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_WateringExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_WateringExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_ANIMALS:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                    SetTalkNameplateCharacter(ENTITY_CHEF);
                                     TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                        SetTalkNameplateCharacter(ENTITY_CHEF);
                                         TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_CHEF, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_CHEF, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                            SetTalkNameplateCharacter(ENTITY_CHEF);
                                             TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_AnimalCareExperience151PlusExpert);
                                         }
                                     }
@@ -1097,7 +1097,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                 break;
                         }
                     }
-                    if (GetHarvestSpriteWorkDaysLeft(CHARACTER_CHEF) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
+                    if (GetHarvestSpriteWorkDaysLeft(ENTITY_CHEF) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
                     {
                         TalkClose();
                         TalkOpen();
@@ -1108,21 +1108,21 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                SetTalkNameplateCharacter(ENTITY_CHEF);
                                 TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_ConfirmContinueWork);
                                 break;
                             case CHOICE_OPTION_2:
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_CHEF_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_CHEF);
+                                SetTalkNameplateCharacter(ENTITY_CHEF);
                                 TalkMessage(gText_NPCEvent_Chef_DialogueAndWorkChoices_ConfirmEndWorkAfterToday);
-                                ScheduleHarvestSpriteTaskToEndAfterToday(CHARACTER_CHEF);
+                                ScheduleHarvestSpriteTaskToEndAfterToday(ENTITY_CHEF);
                                 break;
                         }
                     }
                 }
-                MarkNpcSpokenTo(CHARACTER_CHEF);
+                MarkNpcSpokenTo(ENTITY_CHEF);
             }
         }
     }

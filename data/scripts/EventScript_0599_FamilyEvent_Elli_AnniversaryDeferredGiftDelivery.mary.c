@@ -8,8 +8,8 @@ void EventScript_0599_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
@@ -41,6 +41,6 @@ void EventScript_0599_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery(void)
         TalkMessage(gText_FamilyEvent_Elli_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
         TalkClose();
     }
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLI);
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
 }

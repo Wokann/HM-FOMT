@@ -6,14 +6,14 @@
 
 void EventScript_1105_FestivalEvent_CookingFestival_ThemeAnnouncement(void)
 {
-    if (HasMetNpc(CHARACTER_GOURMET) == FALSE)
+    if (HasMetNpc(ENTITY_GOURMET) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_GOURMET);
+        MarkNpcSpokenTo(ENTITY_GOURMET);
     }
     SetEntityFacing(ENTITY_GOURMET, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     switch (VarGet(VAR_COOKING_FESTIVAL_DISH_CATEGORY))
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
@@ -33,10 +33,10 @@ void EventScript_1105_FestivalEvent_CookingFestival_ThemeAnnouncement(void)
             break;
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_GOURMET) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_GOURMET, 5);
+        AddNpcFriendship(ENTITY_GOURMET, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_GOURMET);
+    MarkNpcSpokenTo(ENTITY_GOURMET);
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
 }

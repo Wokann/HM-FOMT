@@ -17,8 +17,8 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
     VarSet(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_AsksForFarmTour);
     TalkClose();
     TalkOpen();
@@ -26,12 +26,12 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_POPURI, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_HurtByRefusal);
             TalkClose();
             SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
@@ -47,11 +47,11 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             HideEntity(ENTITY_POPURI);
             PanCameraTo(X(228), Y(120), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
             WaitForCameraMovement();
-            MarkNpcSpokenTo(CHARACTER_POPURI);
+            MarkNpcSpokenTo(ENTITY_POPURI);
             VarSet(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_POPURI, 3000);
+            AddCharacterLove(ENTITY_POPURI, 3000);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
@@ -60,8 +60,8 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_ThanksForAcceptance);
             TalkClose();
             WaitFrames(60);
@@ -79,8 +79,8 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_VisitsLivestockArea);
             TalkClose();
             WaitFrames(60);
@@ -98,8 +98,8 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_AdmiresChicken);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -128,8 +128,8 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             SetEntityFacing(ENTITY_POPURI, FACING_LEFT);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_ThanksForFarmTour);
             TalkClose();
             SetEntityFacing(ENTITY_POPURI, FACING_RIGHT);
@@ -145,7 +145,7 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
             HideEntity(ENTITY_POPURI);
             PanCameraTo(X(220), Y(130), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
             WaitForCameraMovement();
-            MarkNpcSpokenTo(CHARACTER_POPURI);
+            MarkNpcSpokenTo(ENTITY_POPURI);
             VarSet(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
     }

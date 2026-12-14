@@ -49,8 +49,8 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
             TalkClose();
             return;
@@ -61,8 +61,8 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_ANN);
-                ShowTalkHeartIndicator(CHARACTER_ANN);
+                SetTalkNameplateCharacter(ENTITY_ANN);
+                ShowTalkHeartIndicator(ENTITY_ANN);
                 TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
                 TalkClose();
                 return;
@@ -73,8 +73,8 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_ELLI);
-                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                    SetTalkNameplateCharacter(ENTITY_ELLI);
+                    ShowTalkHeartIndicator(ENTITY_ELLI);
                     TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
                     TalkClose();
                     return;
@@ -85,8 +85,8 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                     {
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
                         TalkClose();
                         return;
@@ -97,8 +97,8 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                         {
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_MARY);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            SetTalkNameplateCharacter(ENTITY_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
                             TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing);
                             TalkClose();
                             return;
@@ -109,7 +109,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                             {
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                                SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                 TalkMessage(gText_LocationTransition_EnterFarmWithDailyEventDispatch_PlayerWhereAreYouGoing);
                                 TalkClose();
                                 return;
@@ -335,13 +335,13 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                 }
                                                 else
                                                 {
-                                                    if (var_6 >= 2 && VarGet(VAR_KAI_RETURN_GREETING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_2 == DAY_01 && HasMetNpc(CHARACTER_KAI) == TRUE && (var_4 >= 6 && var_4 < 12))
+                                                    if (var_6 >= 2 && VarGet(VAR_KAI_RETURN_GREETING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_2 == DAY_01 && HasMetNpc(ENTITY_KAI) == TRUE && (var_4 >= 6 && var_4 < 12))
                                                     {
                                                         CallScript(EventScript_0797_NPCEvent_Kai_ReturnGreeting);
                                                     }
                                                     else
                                                     {
-                                                        if (var_6 >= 2 && VarGet(VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_FALL && var_2 == DAY_01 && HasMetNpc(CHARACTER_KAI) == TRUE && (var_4 >= 6 && var_4 < 12))
+                                                        if (var_6 >= 2 && VarGet(VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_FALL && var_2 == DAY_01 && HasMetNpc(ENTITY_KAI) == TRUE && (var_4 >= 6 && var_4 < 12))
                                                         {
                                                             CallScript(EventScript_0798_NPCEvent_Kai_LeavesAfterSummer);
                                                         }
@@ -362,7 +362,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (VarGet(VAR_POPURI_BLACK_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && (var_4 >= 6 && var_4 < 12) && var_5 == WEATHER_SUNNY && !(var_3 == DAY_OF_WEEK_SUNDAY) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_PURPLE_MIN && IsPlayerHoldingNothing() == TRUE)
+                                                                    if (VarGet(VAR_POPURI_BLACK_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && (var_4 >= 6 && var_4 < 12) && var_5 == WEATHER_SUNNY && !(var_3 == DAY_OF_WEEK_SUNDAY) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_PURPLE_MIN && IsPlayerHoldingNothing() == TRUE)
                                                                     {
                                                                         VarSet(VAR_POPURI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                         CallScript(EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm);
@@ -452,7 +452,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                                     }
                                                                                     else
                                                                                     {
-                                                                                        if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && var_5 == WEATHER_SUNNY && HasMetNpc(CHARACTER_HARRIS) == TRUE && GetEntityLocation(ENTITY_THOMAS) != MAP_FARM && GetNpcFriendship(CHARACTER_HARRIS) >= 200 && (var_4 >= 19 && var_4 < 21))
+                                                                                        if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && var_5 == WEATHER_SUNNY && HasMetNpc(ENTITY_HARRIS) == TRUE && GetEntityLocation(ENTITY_THOMAS) != MAP_FARM && GetNpcFriendship(ENTITY_HARRIS) >= 200 && (var_4 >= 19 && var_4 < 21))
                                                                                         {
                                                                                             CallScript(EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice);
                                                                                         }
@@ -464,13 +464,13 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                                             }
                                                                                             else
                                                                                             {
-                                                                                                if (VarGet(VAR_WON_APPLE_CHALLENGE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_2 == DAY_04 && (var_4 >= 6 && var_4 < 12) && WasNpcSpokenToToday(CHARACTER_WON) == FALSE && IsPlayerHoldingNothing() == TRUE && GetMoney() >= 500)
+                                                                                                if (VarGet(VAR_WON_APPLE_CHALLENGE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_2 == DAY_04 && (var_4 >= 6 && var_4 < 12) && WasNpcSpokenToToday(ENTITY_WON) == FALSE && IsPlayerHoldingNothing() == TRUE && GetMoney() >= 500)
                                                                                                 {
                                                                                                     CallScript(EventScript_0811_NPCEvent_Won_AppleChallenge);
                                                                                                 }
                                                                                                 else
                                                                                                 {
-                                                                                                    if (VarGet(VAR_WON_VASE_PURCHASE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_2 == DAY_11 && (var_4 >= 6 && var_4 < 12) && WasNpcSpokenToToday(CHARACTER_WON) == FALSE && VarGet(VAR_HAS_VASE) == FALSE && GetMoney() >= 5000)
+                                                                                                    if (VarGet(VAR_WON_VASE_PURCHASE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_2 == DAY_11 && (var_4 >= 6 && var_4 < 12) && WasNpcSpokenToToday(ENTITY_WON) == FALSE && VarGet(VAR_HAS_VASE) == FALSE && GetMoney() >= 5000)
                                                                                                     {
                                                                                                         CallScript(EventScript_0812_NPCEvent_Won_VasePurchase);
                                                                                                     }
@@ -478,7 +478,7 @@ void EventScript_0358_LocationTransition_EnterFarmWithDailyEventDispatch(void)
                                                                                                     {
                                                                                                         if (VarGet(VAR_ENTERED_FARMHOUSE_TODAY) == FALSE)
                                                                                                         {
-                                                                                                            if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && HasMetNpc(CHARACTER_BARLEY) == TRUE && var_1 == SEASON_SPRING && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
+                                                                                                            if (!(var_1 == SEASON_SPRING && var_2 == DAY_01 || var_1 == SEASON_SPRING && var_2 == DAY_14 || var_1 == SEASON_SPRING && var_2 == DAY_18 || var_1 == SEASON_SPRING && var_2 == DAY_22 || var_1 == SEASON_SUMMER && var_2 == DAY_01 || var_1 == SEASON_SUMMER && var_2 == DAY_07 || var_1 == SEASON_SUMMER && var_2 == DAY_24 || var_1 == SEASON_SUMMER && var_2 == DAY_20 || var_1 == SEASON_FALL && var_2 == DAY_03 || var_1 == SEASON_FALL && var_2 == DAY_09 || var_1 == SEASON_FALL && var_2 == DAY_13 || var_1 == SEASON_FALL && var_2 == DAY_18 || var_1 == SEASON_FALL && var_2 == DAY_21 || var_1 == SEASON_FALL && var_2 == DAY_30 || var_1 == SEASON_WINTER && var_2 == DAY_14 || var_1 == SEASON_WINTER && var_2 == DAY_24 || var_1 == SEASON_WINTER && var_2 == DAY_30) && VarGet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && HasMetNpc(ENTITY_BARLEY) == TRUE && var_1 == SEASON_SPRING && var_5 == WEATHER_SUNNY && (var_4 >= 6 && var_4 < 12))
                                                                                                             {
                                                                                                                 CallScript(EventScript_0005_FarmEvent_Foal_OfferToPlayer);
                                                                                                             }

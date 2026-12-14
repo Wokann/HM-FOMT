@@ -23,10 +23,10 @@ void EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_WeddingAnnouncement);
     SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_WeddingInvitationAndCoupleDetails);
     TalkClose();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -75,7 +75,7 @@ void EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_WEDDING);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_CarterPronouncesCoupleMarried);
     TalkClose();
     SetEntityFacing(ENTITY_RICK, FACING_RIGHT);
@@ -118,7 +118,7 @@ void EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony(void)
     TalkOpen();
     TalkMessage(gText_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony_GuestsCongratulateNewlyweds);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_RICK);
+    MarkNpcSpokenTo(ENTITY_RICK);
     VarSet(VAR_RICK_KAREN_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

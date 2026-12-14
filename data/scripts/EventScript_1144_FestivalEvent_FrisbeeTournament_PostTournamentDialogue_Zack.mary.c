@@ -6,9 +6,9 @@
 
 void EventScript_1144_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Zack(void)
 {
-    if (HasMetNpc(CHARACTER_ZACK) == FALSE)
+    if (HasMetNpc(ENTITY_ZACK) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_ZACK);
+        MarkNpcSpokenTo(ENTITY_ZACK);
     }
     SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
@@ -17,27 +17,27 @@ void EventScript_1144_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Zac
         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_NOT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ZACK);
+            SetTalkNameplateCharacter(ENTITY_ZACK);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Zack_DontGetTooUpsetTheresAlways);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ZACK);
+            SetTalkNameplateCharacter(ENTITY_ZACK);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Zack_GreatJobYouMustHavePracticed);
         }
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Zack_TheTournamentIsAlwaysSoFun);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_ZACK) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_ZACK) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_ZACK, 5);
+        AddNpcFriendship(ENTITY_ZACK, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
 }

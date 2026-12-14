@@ -24,9 +24,9 @@ void EventScript_0682_FamilyEvent_Karen_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_IN_BED_AWAKE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_FamilyEvent_Karen_SpouseCollapseRecovery_KarenFeelsAshamedByUnexpectedCollapse);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -41,15 +41,15 @@ void EventScript_0682_FamilyEvent_Karen_SpouseCollapseRecovery(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_FamilyEvent_Karen_SpouseCollapseRecovery_KarenPlansToRestForNight);
     TalkClose();
     SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_SETTLE_IN_BED);
     WaitFrames(60);
-    MarkNpcSpokenTo(CHARACTER_KAREN);
-    AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
+    MarkNpcSpokenTo(ENTITY_KAREN);
+    AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
     VarSet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

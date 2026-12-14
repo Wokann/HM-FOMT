@@ -22,10 +22,10 @@ void EventScript_0583_TV_Shopping_DeliveryRollingPin(void)
     VarSet(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE, TV_SHOPPING_DELIVERY_IN_PROGRESS);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_TV_Shopping_DeliveryRollingPin_TheRollingPinYouOrderedIs);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_TV_Shopping_DeliveryRollingPin_DeliveredSafeAndSound);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -50,7 +50,7 @@ void EventScript_0583_TV_Shopping_DeliveryRollingPin(void)
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     HideEntity(ENTITY_ZACK);
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
     VarSet(VAR_HAS_KITCHEN_ROLLING_PIN, TRUE);
     VarSet(VAR_TV_SHOPPING_ROLLING_PIN_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);

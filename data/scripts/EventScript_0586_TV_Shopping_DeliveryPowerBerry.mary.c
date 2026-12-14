@@ -22,10 +22,10 @@ void EventScript_0586_TV_Shopping_DeliveryPowerBerry(void)
     VarSet(VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE, TV_SHOPPING_DELIVERY_IN_PROGRESS);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_TV_Shopping_DeliveryPowerBerry_ThePowerBerryYouOrderedIs);
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_TV_Shopping_DeliveryPowerBerry_DeliveredSafeAndSound);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -51,7 +51,7 @@ void EventScript_0586_TV_Shopping_DeliveryPowerBerry(void)
     WaitForEntityMovement(ENTITY_ZACK);
     SetEntityAnim(ENTITY_ZACK, ANIMATION_ZACK_IDLE);
     HideEntity(ENTITY_ZACK);
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_ZACK);
     CompleteTVShoppingDelivery();
     VarSet(VAR_TV_SHOPPING_POWER_BERRY_DELIVERY_STATE, TV_SHOPPING_DELIVERY_COMPLETED);
     return;

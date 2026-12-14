@@ -8,11 +8,11 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_ELLI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLI);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_AreYouDoneWithWork);
     TalkClose();
     TalkOpen();
@@ -22,9 +22,9 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_IDontUsuallyBakeCakesBut);
             TalkClose();
             TalkOpen();
@@ -32,13 +32,13 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_ELLI);
+                    SetTalkNameplateCharacter(ENTITY_ELLI);
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
-                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                    ShowTalkHeartIndicator(ENTITY_ELLI);
                     TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_AreYouBecomingSenileAlreadyI);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -54,13 +54,13 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
-                    AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_ELLI);
+                    SetTalkNameplateCharacter(ENTITY_ELLI);
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                    ShowTalkHeartIndicator(ENTITY_ELLI);
                     TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_ImFlatteredYoureThinkingOfMe);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -76,13 +76,13 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
-                    AddCharacterLove(CHARACTER_ELLI, 3000);
-                    AddNpcFriendship(CHARACTER_CHILD, 20);
+                    AddCharacterLove(ENTITY_ELLI, 3000);
+                    AddNpcFriendship(ENTITY_CHILD, 20);
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_ELLI);
+                    SetTalkNameplateCharacter(ENTITY_ELLI);
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                    ShowTalkHeartIndicator(ENTITY_ELLI);
                     TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_OfCourseYouRememberBabyS);
                     TalkClose();
                     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -97,9 +97,9 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
                     }
                     WaitFrames(60);
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_ELLI);
+                    SetTalkNameplateCharacter(ENTITY_ELLI);
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                    ShowTalkHeartIndicator(ENTITY_ELLI);
                     TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_IEnjoyWatchingHimGrowUp);
                     TalkClose();
                     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -129,9 +129,9 @@ void EventScript_0617_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_HurryUpAndFinishTodayIs);
             TalkClose();
             break;

@@ -6,22 +6,22 @@
 
 void EventScript_1322_FestivalEvent_NewYearSunrise_FestivalDialogue_Basil(void)
 {
-    if (HasMetNpc(CHARACTER_BASIL) == FALSE)
+    if (HasMetNpc(ENTITY_BASIL) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_BASIL);
+        MarkNpcSpokenTo(ENTITY_BASIL);
     }
     SetEntityFacing(ENTITY_BASIL, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_BASIL);
+    SetTalkNameplateCharacter(ENTITY_BASIL);
     TalkMessage(gText_FestivalEvent_NewYearSunrise_FestivalDialogue_Basil);
     TalkClose();
-    if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_BASIL, 5);
+        AddNpcFriendship(ENTITY_BASIL, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_BASIL);
-    if ((VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(CHARACTER_CLIFF)) && WasNpcSpokenToJustNow(CHARACTER_DOUG) && WasNpcSpokenToJustNow(CHARACTER_ANNA) && WasNpcSpokenToJustNow(CHARACTER_BASIL) && WasNpcSpokenToJustNow(CHARACTER_MARY) && WasNpcSpokenToJustNow(CHARACTER_SAIBARA) && WasNpcSpokenToJustNow(CHARACTER_GRAY))
+    MarkNpcSpokenTo(ENTITY_BASIL);
+    if ((VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(ENTITY_CLIFF)) && WasNpcSpokenToJustNow(ENTITY_DOUG) && WasNpcSpokenToJustNow(ENTITY_ANNA) && WasNpcSpokenToJustNow(ENTITY_BASIL) && WasNpcSpokenToJustNow(ENTITY_MARY) && WasNpcSpokenToJustNow(ENTITY_SAIBARA) && WasNpcSpokenToJustNow(ENTITY_GRAY))
     {
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         CallScript(EventScript_1319_FestivalEvent_NewYearSunrise_FestivalOpening_Doug);

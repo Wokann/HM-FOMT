@@ -9,7 +9,7 @@ void EventScript_0782_NPCEvent_Cliff_CollapsesInSnow_CliffPhoto_FollowupCliffDia
     SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_REACT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CLIFF_COLLAPSED);
-    SetTalkNameplateCharacter(CHARACTER_CLIFF);
+    SetTalkNameplateCharacter(ENTITY_CLIFF);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_CliffPhoto_Followup_CliffAsksWherePlayerFoundPhoto);
     SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_CliffPhoto_Followup_CliffLearnsAnnAndDougSawPhoto);
@@ -22,6 +22,6 @@ void EventScript_0782_NPCEvent_Cliff_CollapsesInSnow_CliffPhoto_FollowupCliffDia
     WaitFrames(60);
     SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_IDLE);
     VarSet(VAR_CLIFF_COLLAPSE_FOLLOWUP_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    AddNpcFriendship(CHARACTER_CLIFF, 20);
-    MarkNpcSpokenTo(CHARACTER_CLIFF);
+    AddNpcFriendship(ENTITY_CLIFF, 20);
+    MarkNpcSpokenTo(ENTITY_CLIFF);
 }

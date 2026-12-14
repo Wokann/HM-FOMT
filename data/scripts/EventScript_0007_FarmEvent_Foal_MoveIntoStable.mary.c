@@ -23,7 +23,7 @@ void EventScript_0007_FarmEvent_Foal_MoveIntoStable(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FarmEvent_Foal_MoveIntoStable_Barley_ReprimandsHorseName);
     TalkClose();
     SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
@@ -31,7 +31,7 @@ void EventScript_0007_FarmEvent_Foal_MoveIntoStable(void)
     SetEntityFacing(ENTITY_BARLEY, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FarmEvent_Foal_MoveIntoStable_Barley_ExplainsFoalNeedsHome);
     TalkClose();
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -39,7 +39,7 @@ void EventScript_0007_FarmEvent_Foal_MoveIntoStable(void)
     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FarmEvent_Foal_MoveIntoStable_Barley_MovesFoalToStable);
     TalkClose();
     SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);
@@ -61,7 +61,7 @@ void EventScript_0007_FarmEvent_Foal_MoveIntoStable(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FarmEvent_Foal_MoveIntoStable_Barley_HorseCareReminder);
     TalkClose();
     SetEntityFacing(ENTITY_BARLEY, FACING_UP);

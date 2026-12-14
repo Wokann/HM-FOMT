@@ -8,11 +8,11 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking);
     TalkClose();
     TalkOpen();
@@ -22,9 +22,9 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_DoesThisRemindYouOfSomething);
             TalkClose();
             TalkOpen();
@@ -34,12 +34,12 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
+                        AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_OurAnniversaryHuhInThatCase);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -54,12 +54,12 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
+                        AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -74,12 +74,12 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(CHARACTER_MARY, 3000);
+                        AddCharacterLove(ENTITY_MARY, 3000);
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ThatsRightTodayImAYear);
                         TalkClose();
                         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -94,9 +94,9 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                         }
                         WaitFrames(60);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -118,13 +118,13 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
-                        AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                        AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -144,13 +144,13 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(CHARACTER_MARY, 3000);
-                        AddNpcFriendship(CHARACTER_CHILD, 20);
+                        AddCharacterLove(ENTITY_MARY, 3000);
+                        AddNpcFriendship(ENTITY_CHILD, 20);
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ThatsRightTodayImAYear);
                         TalkClose();
                         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -165,9 +165,9 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                         }
                         WaitFrames(60);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -183,13 +183,13 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
-                        AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                        AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
+                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherDoesn);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -209,9 +209,9 @@ void EventScript_0638_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs);
             TalkClose();
             break;

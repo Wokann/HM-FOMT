@@ -23,10 +23,10 @@ void EventScript_1216_FestivalEvent_HarvestFestival_Invitation(void)
     VarSet(VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_IN_PROGRESS);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_HarvestFestival_Invitation_ThomasDialogue);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     VarSet(VAR_HARVEST_FESTIVAL_INVITATION_EVENT_STATE, FESTIVAL_INVITATION_COMPLETED);
     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
     SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);

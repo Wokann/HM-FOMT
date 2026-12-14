@@ -13,11 +13,11 @@ void EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice(void)
     {
         if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
         {
-            MarkNpcSpokenTo(CHARACTER_ZACK);
+            MarkNpcSpokenTo(ENTITY_ZACK);
             SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ZACK);
+            SetTalkNameplateCharacter(ENTITY_ZACK);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackAsksIfPlayerIsReady);
             TalkClose();
             TalkOpen();
@@ -28,7 +28,7 @@ void EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice(void)
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_ZACK);
+                    SetTalkNameplateCharacter(ENTITY_ZACK);
                     TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackStartsTournament);
                     TalkClose();
                     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
@@ -47,7 +47,7 @@ void EventScript_0104_FestivalEvent_FrisbeeTournament_StartChoice(void)
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_ZACK);
+                    SetTalkNameplateCharacter(ENTITY_ZACK);
                     TalkMessage(gText_FestivalEvent_FrisbeeTournament_StartChoice_ZackInvitesPlayerToReturnWhenReady);
                     TalkClose();
                     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);

@@ -6,30 +6,30 @@
 
 void EventScript_1088_FestivalEvent_SpringHorseRace_SpectatorDialogue_Sasha(void)
 {
-    if (HasMetNpc(CHARACTER_SASHA) == FALSE)
+    if (HasMetNpc(ENTITY_SASHA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
     }
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Sasha_WhatGreatWeatherForAHorse);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_SASHA);
+        SetTalkNameplateCharacter(ENTITY_SASHA);
         TalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Sasha_GoodLuck);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_SASHA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_SASHA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_SASHA, 5);
+        AddNpcFriendship(ENTITY_SASHA, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_SASHA);
+    MarkNpcSpokenTo(ENTITY_SASHA);
     SetEntityFacing(ENTITY_SASHA, FACING_LEFT);
 }

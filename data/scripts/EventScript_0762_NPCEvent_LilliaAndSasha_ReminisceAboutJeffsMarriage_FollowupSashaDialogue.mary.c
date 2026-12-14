@@ -10,20 +10,20 @@ void EventScript_0762_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage_Follow
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
-        if (WasNpcSpokenToJustNow(CHARACTER_SASHA) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_SASHA) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_SASHA);
+            SetTalkNameplateCharacter(ENTITY_SASHA);
             TalkMessage(gText_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage_FollowupSashaDialogue_SashaIsEmbarrassedPlayerOverheard);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_SASHA);
+            SetTalkNameplateCharacter(ENTITY_SASHA);
             TalkMessage(gText_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage_FollowupSashaDialogue_SashaSaysSheCouldNeverLeaveJeffAlone);
         }
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_SASHA);
+        MarkNpcSpokenTo(ENTITY_SASHA);
         SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
     }
 }

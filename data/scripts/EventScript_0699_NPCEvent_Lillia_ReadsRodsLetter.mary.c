@@ -35,20 +35,20 @@ void EventScript_0699_NPCEvent_Lillia_ReadsRodsLetter(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaGreetsPlayer);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_RickGreetsPlayer);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
     }
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_PopuriGreetsPlayer);
     TalkClose();
@@ -67,14 +67,14 @@ void EventScript_0699_NPCEvent_Lillia_ReadsRodsLetter(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaExplainsGoodMood);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaRevealsFirstLetterFromRod);
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaOffersToReadLetter);
@@ -92,27 +92,27 @@ void EventScript_0699_NPCEvent_Lillia_ReadsRodsLetter(void)
     TalkOpen();
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_RodsLetterFromDesertSearchForCure);
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaPraisesRod);
     TalkClose();
     StartEntityEffect(ENTITY_RICK, ENTITY_EMOTE_ANGRY, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_RickResentsRodsStoreRequest);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_PopuriAsksRickToShareLilliasHappiness);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_NPCEvent_Lillia_ReadsRodsLetter_LilliaCelebratesRodsSafety);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_LILLIA);
+    MarkNpcSpokenTo(ENTITY_LILLIA);
     EnableScriptedNpcControl();
     VarSet(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     SetEntityEventScript(ENTITY_POPURI, EventScript_0701_NPCEvent_Lillia_ReadsRodsLetter_FollowupPopuriDialogue);

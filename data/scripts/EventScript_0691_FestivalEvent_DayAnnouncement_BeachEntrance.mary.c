@@ -28,7 +28,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
     if (VarGet(VAR_NEW_YEAR_RICE_CAKE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_0 == SEASON_SPRING && var_1 == DAY_01)
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
         TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_NewYearsFestivalAnnouncement);
         TalkClose();
@@ -44,7 +44,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
         if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_18)
         {
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
             TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_SpringHorseRaceAnnouncement);
             TalkClose();
@@ -60,7 +60,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
             if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SPRING && var_1 == DAY_22)
             {
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                 TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_CookingFestivalThemeAnnouncement);
                 TalkClose();
@@ -76,7 +76,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                 if (VarGet(VAR_CHICKEN_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_07)
                 {
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                     TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_ChickenFestivalAnnouncement);
                     TalkClose();
@@ -92,7 +92,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                     if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_SUMMER && var_1 == DAY_20)
                     {
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                         TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_CowFestivalAnnouncement);
                         TalkClose();
@@ -108,7 +108,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                         if (VarGet(VAR_HARVEST_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_09)
                         {
                             TalkOpen();
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                             TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_HarvestFestivalAnnouncement);
                             TalkClose();
@@ -124,7 +124,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                             if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_18)
                             {
                                 TalkOpen();
-                                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                SetTalkNameplateCharacter(ENTITY_THOMAS);
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                 TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_FallHorseRaceAnnouncement);
                                 TalkClose();
@@ -140,7 +140,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                                 if (VarGet(VAR_SHEEP_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INACTIVE && var_0 == SEASON_FALL && var_1 == DAY_21)
                                 {
                                     TalkOpen();
-                                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                     TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_SheepFestivalAnnouncement);
                                     TalkClose();
@@ -156,7 +156,7 @@ void EventScript_0691_FestivalEvent_DayAnnouncement_BeachEntrance(void)
                                     if (VarGet(VAR_NEW_YEARS_EVE_NOODLE_FESTIVAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_0 == SEASON_WINTER && var_1 == DAY_30)
                                     {
                                         TalkOpen();
-                                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                                         TalkMessage(gText_FestivalEvent_DayAnnouncement_BeachEntrance_YearEndFestivalAnnouncement);
                                         TalkClose();

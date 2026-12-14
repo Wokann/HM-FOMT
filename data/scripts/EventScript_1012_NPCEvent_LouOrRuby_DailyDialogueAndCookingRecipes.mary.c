@@ -11,7 +11,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
     var_3 = GetEntityFacing(ENTITY_LOU_OR_RUBY);
     SetEntityFacing(ENTITY_LOU_OR_RUBY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_LOU_OR_RUBY);
+    SetTalkNameplateCharacter(ENTITY_LOU_OR_RUBY);
     if (IsPlayerHoldingNothing() || (VarGet(VAR_ANN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS))
     {
         var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
@@ -328,7 +328,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
     }
     if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
     {
-        if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_LOU_OR_RUBY))
+        if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_LOU_OR_RUBY))
         {
             SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
             TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_BirthdayGiftAcknowledgement);
@@ -379,7 +379,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                     break;
             }
         }
-        if (WasNpcGiftedToday(CHARACTER_LOU_OR_RUBY) == FALSE)
+        if (WasNpcGiftedToday(ENTITY_LOU_OR_RUBY) == FALSE)
         {
             switch (var_0)
             {
@@ -451,7 +451,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                     break;
             }
         }
-        if (IsCharacterBirthdayToday(CHARACTER_LOU_OR_RUBY))
+        if (IsCharacterBirthdayToday(ENTITY_LOU_OR_RUBY))
         {
             var_2 *= 5;
         }
@@ -459,13 +459,13 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
         {
             var_2 = var_2 + var_2 / 4;
         }
-        AddNpcFriendship(CHARACTER_LOU_OR_RUBY, var_2);
+        AddNpcFriendship(ENTITY_LOU_OR_RUBY, var_2);
         TalkClose();
         if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
         {
             UsePlayerHeldItem();
         }
-        MarkNpcGifted(CHARACTER_LOU_OR_RUBY);
+        MarkNpcGifted(ENTITY_LOU_OR_RUBY);
     }
     else
     {
@@ -563,9 +563,9 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                     switch (GetEntityLocation(ENTITY_LOU_OR_RUBY))
                     {
                         case MAP_INN_2F:
-                            if (GetNpcFriendship(CHARACTER_LOU_OR_RUBY) <= 100)
+                            if (GetNpcFriendship(ENTITY_LOU_OR_RUBY) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_LOU_OR_RUBY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_LOU_OR_RUBY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
                                     TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFriendshipFirstConversation);
@@ -578,9 +578,9 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_LOU_OR_RUBY) > 100 && GetNpcFriendship(CHARACTER_LOU_OR_RUBY) <= 200)
+                                if (GetNpcFriendship(ENTITY_LOU_OR_RUBY) > 100 && GetNpcFriendship(ENTITY_LOU_OR_RUBY) <= 200)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_LOU_OR_RUBY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_LOU_OR_RUBY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
                                         TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipFirstConversation);
@@ -593,7 +593,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_LOU_OR_RUBY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_LOU_OR_RUBY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_NORMAL);
                                         TalkMessage(gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipFirstConversation);
@@ -619,7 +619,7 @@ void EventScript_1012_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_LOU_OR_RUBY);
+                    MarkNpcSpokenTo(ENTITY_LOU_OR_RUBY);
                 }
             }
         }

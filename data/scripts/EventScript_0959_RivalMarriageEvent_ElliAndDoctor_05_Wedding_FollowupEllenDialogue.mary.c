@@ -6,30 +6,30 @@
 
 void EventScript_0959_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupEllenDialogue(void)
 {
-    if (HasMetNpc(CHARACTER_ELLEN) == FALSE)
+    if (HasMetNpc(ENTITY_ELLEN) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_ELLEN);
+        MarkNpcSpokenTo(ENTITY_ELLEN);
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
     {
         SetEntityFacing(ENTITY_ELLEN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_ELLEN);
+        SetTalkNameplateCharacter(ENTITY_ELLEN);
         TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupEllenDialogue_EllenPraisesElliAndUrgesHerToPrioritizeHerNewFamily);
         TalkClose();
         SetEntityFacing(ENTITY_ELLEN, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_ELLEN);
+        MarkNpcSpokenTo(ENTITY_ELLEN);
     }
     else
     {
         SetEntityFacing(ENTITY_ELLEN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ELLEN);
+        SetTalkNameplateCharacter(ENTITY_ELLEN);
         TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupEllenDialogue_EllenWantsToLiveToSeeStuMarry);
         TalkClose();
         SetEntityFacing(ENTITY_ELLEN, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_ELLEN);
+        MarkNpcSpokenTo(ENTITY_ELLEN);
     }
 }

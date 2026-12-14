@@ -35,17 +35,17 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
     MoveEntityYTo(ENTITY_PLAYER, Y(272), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnPleadsWithDougAndDukeToStop);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_DOUG);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
     TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsAnnToStayOut);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_DUKE);
+    SetTalkNameplateCharacter(ENTITY_DUKE);
     TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeTellsAnnNotToIntervene);
     TalkClose();
     if (IsPlayerHoldingNothing() == TRUE)
@@ -95,10 +95,10 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
     }
     TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnAsksPlayerToStopFight);
     TalkClose();
@@ -109,10 +109,10 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerForIntervening);
             TalkClose();
@@ -145,12 +145,12 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_DOUG);
+            SetTalkNameplateCharacter(ENTITY_DOUG);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougTellsPlayerFightIsNoneOfTheirBusiness);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeOrdersPlayerOutOfWay);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -165,7 +165,7 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_DOUG);
+            SetTalkNameplateCharacter(ENTITY_DOUG);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougAsksWhatFightWasAbout);
             StopEntityEffect(ENTITY_DOUG);
             StopEntityEffect(ENTITY_DUKE);
@@ -176,38 +176,38 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DOUG);
+            SetTalkNameplateCharacter(ENTITY_DOUG);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougCannotRememberCause);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeCannotRememberWhyHeWasAngry);
             TalkClose();
             StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnScoldsDougAndDukeForForgettingCause);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_DOUG);
+            SetTalkNameplateCharacter(ENTITY_DOUG);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DougApologizesAndPromisesToStopFighting);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_DukeConfirmsFightEnded);
             TalkClose();
             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnThanksPlayerAndPromisesToWatchDoug);
             TalkClose();
@@ -221,37 +221,37 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             {
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            AddCharacterLove(CHARACTER_ANN, 3000);
-            AddNpcFriendship(CHARACTER_THOMAS, 20);
-            AddNpcFriendship(CHARACTER_HARRIS, 20);
-            AddNpcFriendship(CHARACTER_DOUG, 20);
-            AddNpcFriendship(CHARACTER_DUKE, 20);
+            AddCharacterLove(ENTITY_ANN, 3000);
+            AddNpcFriendship(ENTITY_THOMAS, 20);
+            AddNpcFriendship(ENTITY_HARRIS, 20);
+            AddNpcFriendship(ENTITY_DOUG, 20);
+            AddNpcFriendship(ENTITY_DUKE, 20);
             VarSet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE, DOUG_DUKE_ARGUMENT_STOP_FIGHT);
             break;
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             TalkMessage(gText_NPCEvent_DougAndDuke_ArgumentChoice_AnnRebukesPlayerForRefusingHelp);
             TalkClose();
             SetEntityFacing(ENTITY_ANN, FACING_DOWN);
             StopEntityEffect(ENTITY_DOUG);
             StopEntityEffect(ENTITY_DUKE);
-            AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
-            AddNpcFriendship(CHARACTER_THOMAS, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_HARRIS, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_DOUG, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_DUKE, mary_negated_int(-10));
+            AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
             VarSet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE, DOUG_DUKE_ARGUMENT_DO_NOT_INTERVENE);
             break;
     }
-    MarkNpcSpokenTo(CHARACTER_ANN);
-    MarkNpcSpokenTo(CHARACTER_DOUG);
-    MarkNpcSpokenTo(CHARACTER_DUKE);
+    MarkNpcSpokenTo(ENTITY_ANN);
+    MarkNpcSpokenTo(ENTITY_DOUG);
+    MarkNpcSpokenTo(ENTITY_DUKE);
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
         PanCameraTo(X(184), Y(128), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);

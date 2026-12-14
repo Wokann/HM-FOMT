@@ -38,7 +38,7 @@ void EventScript_0799_NPCEvent_Gotz_LosesMotivation(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_NPCEvent_Gotz_LosesMotivation_GotzLamentsLossOfMotivation);
     TalkClose();
     MoveEntityYTo(ENTITY_PLAYER, Y(100), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -47,7 +47,7 @@ void EventScript_0799_NPCEvent_Gotz_LosesMotivation(void)
     SetEntityFacing(ENTITY_GOTZ, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_NPCEvent_Gotz_LosesMotivation_GotzApologizesForStartlingPlayer);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -62,19 +62,19 @@ void EventScript_0799_NPCEvent_Gotz_LosesMotivation(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_NPCEvent_Gotz_LosesMotivation_GotzRefusesExpansionWork);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_NPCEvent_Gotz_LosesMotivation_GotzExplainsHeIsInSlump);
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
     TalkMessage(gText_NPCEvent_Gotz_LosesMotivation_GotzSuspendsWorkUntilHeRecovers);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_GOTZ);
+    MarkNpcSpokenTo(ENTITY_GOTZ);
     VarSet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_GOTZ_WORK_SUSPENDED, TRUE);
     return;

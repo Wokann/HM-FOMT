@@ -12,7 +12,7 @@ void EventScript_0416_LocationTransition_EnterWineryBasement(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DUKE);
+            SetTalkNameplateCharacter(ENTITY_DUKE);
             TalkMessage(gText_LocationTransition_EnterWineryBasement);
             TalkClose();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) - 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);

@@ -13,22 +13,22 @@ void EventScript_0042_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
             SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_LILLIA);
+            SetTalkNameplateCharacter(ENTITY_LILLIA);
             TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_ArgumentResolved);
             TalkClose();
             SetEntityFacing(ENTITY_LILLIA, FACING_DOWN);
-            MarkNpcSpokenTo(CHARACTER_LILLIA);
+            MarkNpcSpokenTo(ENTITY_LILLIA);
         }
         else
         {
             SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_LILLIA);
+            SetTalkNameplateCharacter(ENTITY_LILLIA);
             TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_SupportRickConcern);
             TalkClose();
             SetEntityFacing(ENTITY_LILLIA, FACING_DOWN);
-            MarkNpcSpokenTo(CHARACTER_LILLIA);
+            MarkNpcSpokenTo(ENTITY_LILLIA);
         }
     }
 }

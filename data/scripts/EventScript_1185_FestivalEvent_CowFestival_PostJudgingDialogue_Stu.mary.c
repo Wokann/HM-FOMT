@@ -6,16 +6,16 @@
 
 void EventScript_1185_FestivalEvent_CowFestival_PostJudgingDialogue_Stu(void)
 {
-    if (HasMetNpc(CHARACTER_STU) == FALSE)
+    if (HasMetNpc(ENTITY_STU) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_STU);
+        MarkNpcSpokenTo(ENTITY_STU);
     }
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_STU);
+        SetTalkNameplateCharacter(ENTITY_STU);
         TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Stu_NoPlayerEntryComment);
     }
     else
@@ -24,22 +24,22 @@ void EventScript_1185_FestivalEvent_CowFestival_PostJudgingDialogue_Stu(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Stu_CongratulatesPlayerVictory);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Stu_RespondsToPlayerLoss);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_STU) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_STU) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_STU, 5);
+        AddNpcFriendship(ENTITY_STU, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_STU);
+    MarkNpcSpokenTo(ENTITY_STU);
     SetEntityFacing(ENTITY_STU, FACING_UP);
 }

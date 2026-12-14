@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/weather.h"
 #include "npc_schedule_mary.hh"
 #include "game_state.hh"
@@ -16,7 +17,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
     u8 weekday = date.weekday;
     NpcCollection const & characters = save.npcs;
     u32 spouse = characters.GetSpouseCharacterId();
-    if (spouse == CHARACTER_MARY) {
+    if (spouse == ENTITY_MARY) {
         if (season == SEASON_FALL) {
             if (day == DAY_09)
                 return 16;
@@ -52,7 +53,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
         }
         return 4;
     }
-    Bachelorette const * mary = characters.GetBachelorette(CHARACTER_MARY);
+    Bachelorette const * mary = characters.GetBachelorette(ENTITY_MARY);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && mary != nullptr && mary->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_mary_visit_event_state != 2)

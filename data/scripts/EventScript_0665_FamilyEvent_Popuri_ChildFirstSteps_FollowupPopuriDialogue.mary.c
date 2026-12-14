@@ -8,11 +8,11 @@ void EventScript_0665_FamilyEvent_Popuri_ChildFirstSteps_FollowupPopuriDialogue(
 {
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_FollowupPopuriDialogue_PopuriPlansFamilyPicnic);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, FACING_LEFT);
 }

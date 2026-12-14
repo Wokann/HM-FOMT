@@ -11,7 +11,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
     var_3 = GetEntityFacing(ENTITY_VAN);
     SetEntityFacing(ENTITY_VAN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_VAN);
+    SetTalkNameplateCharacter(ENTITY_VAN);
     if (IsPlayerHoldingNothing() || (VarGet(VAR_ANN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_IN_PROGRESS))
     {
         var_0 = NPC_INTERACTION_NO_APPLICABLE_GIFT;
@@ -330,7 +330,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
     }
     if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
     {
-        if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_VAN))
+        if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_VAN))
         {
             SetTalkPortrait(TALK_PORTRAIT_VAN_HAPPY);
             TalkMessage(gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_BirthdayGiftAcknowledgement);
@@ -381,7 +381,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                     break;
             }
         }
-        if (WasNpcGiftedToday(CHARACTER_VAN) == FALSE)
+        if (WasNpcGiftedToday(ENTITY_VAN) == FALSE)
         {
             switch (var_0)
             {
@@ -453,7 +453,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                     break;
             }
         }
-        if (IsCharacterBirthdayToday(CHARACTER_VAN))
+        if (IsCharacterBirthdayToday(ENTITY_VAN))
         {
             var_2 *= 5;
         }
@@ -461,13 +461,13 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
         {
             var_2 = var_2 + var_2 / 4;
         }
-        AddNpcFriendship(CHARACTER_VAN, var_2);
+        AddNpcFriendship(ENTITY_VAN, var_2);
         TalkClose();
         if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
         {
             UsePlayerHeldItem();
         }
-        MarkNpcGifted(CHARACTER_VAN);
+        MarkNpcGifted(ENTITY_VAN);
     }
     else
     {
@@ -524,9 +524,9 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                     switch (GetEntityLocation(ENTITY_VAN))
                     {
                         case MAP_INN_2F:
-                            if (GetNpcFriendship(CHARACTER_VAN) <= 100)
+                            if (GetNpcFriendship(ENTITY_VAN) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_VAN) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_VAN) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_VAN_NORMAL);
                                     TalkMessage(gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FLowFriendshipFirstConversation);
@@ -539,9 +539,9 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_VAN) > 100 && GetNpcFriendship(CHARACTER_VAN) <= 200)
+                                if (GetNpcFriendship(ENTITY_VAN) > 100 && GetNpcFriendship(ENTITY_VAN) <= 200)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_VAN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_VAN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_VAN_NORMAL);
                                         TalkMessage(gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FMediumFriendshipFirstConversation);
@@ -554,7 +554,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_VAN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_VAN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_VAN_NORMAL);
                                         TalkMessage(gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FHighFriendshipFirstConversation);
@@ -568,7 +568,7 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_VAN);
+                    MarkNpcSpokenTo(ENTITY_VAN);
                     if (AreAllVanAlbumsAvailable())
                     {
                         SetLocalLinkMilestone(LOCAL_LINK_MILESTONE_VAN_ALBUM_PROGRESS);

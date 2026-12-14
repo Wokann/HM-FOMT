@@ -7,39 +7,39 @@
 void EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary(void)
 {
     int var_0, var_1, var_2, var_3, var_4;
-    if (HasMetNpc(CHARACTER_MARY) == FALSE)
+    if (HasMetNpc(ENTITY_MARY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MARY);
+        MarkNpcSpokenTo(ENTITY_MARY);
     }
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MARY, 5);
+        AddNpcFriendship(ENTITY_MARY, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     TalkOpen();
     var_1 = VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED;
     var_2 = VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED;
     var_3 = VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE;
     var_4 = VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED;
-    if (var_1 && var_3 && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_GREEN_MIN || var_4 || var_2)
+    if (var_1 && var_3 && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN || var_4 || var_2)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_MARY);
+        SetTalkNameplateCharacter(ENTITY_MARY);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
         }
         TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Mary_GoodEveningIThinkTheyreAbout);
         TalkClose();
     }
     else
     {
-        if (var_1 && var_3 && GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_GREEN_MIN)
+        if (var_1 && var_3 && GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Mary_GoodEveningIThinkTheyreAbout);
             TalkClose();
             TalkOpen();
@@ -51,8 +51,8 @@ void EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary(void)
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                    SetTalkNameplateCharacter(CHARACTER_MARY);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    SetTalkNameplateCharacter(ENTITY_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Mary_ThatsAGoodIdeaLetsWatch);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -69,8 +69,8 @@ void EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary(void)
             {
                 VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_MARY);
                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_MARY);
-                ShowTalkHeartIndicator(CHARACTER_MARY);
+                SetTalkNameplateCharacter(ENTITY_MARY);
+                ShowTalkHeartIndicator(ENTITY_MARY);
                 TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Mary_SoYoureHereTooLetsWatch);
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -78,7 +78,7 @@ void EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary(void)
             }
         }
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_RICK) && WasNpcSpokenToJustNow(CHARACTER_GRAY) && WasNpcSpokenToJustNow(CHARACTER_DOCTOR) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(CHARACTER_CLIFF)) && WasNpcSpokenToJustNow(CHARACTER_KAI) && WasNpcSpokenToJustNow(CHARACTER_KAREN) && WasNpcSpokenToJustNow(CHARACTER_ELLI) && WasNpcSpokenToJustNow(CHARACTER_ANN) && WasNpcSpokenToJustNow(CHARACTER_POPURI) && WasNpcSpokenToJustNow(CHARACTER_MARY))
+    if (WasNpcSpokenToJustNow(ENTITY_RICK) && WasNpcSpokenToJustNow(ENTITY_GRAY) && WasNpcSpokenToJustNow(ENTITY_DOCTOR) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(ENTITY_CLIFF)) && WasNpcSpokenToJustNow(ENTITY_KAI) && WasNpcSpokenToJustNow(ENTITY_KAREN) && WasNpcSpokenToJustNow(ENTITY_ELLI) && WasNpcSpokenToJustNow(ENTITY_ANN) && WasNpcSpokenToJustNow(ENTITY_POPURI) && WasNpcSpokenToJustNow(ENTITY_MARY))
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

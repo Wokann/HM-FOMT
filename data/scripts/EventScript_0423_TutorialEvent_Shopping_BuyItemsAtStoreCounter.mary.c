@@ -46,7 +46,7 @@ void EventScript_0423_TutorialEvent_Shopping_BuyItemsAtStoreCounter(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_JEFF);
+    SetTalkNameplateCharacter(ENTITY_JEFF);
     TalkMessage(gText_TutorialEvent_Shopping_BuyItemsAtStoreCounter_WelcomeCurryPowderIs50GEach);
     TalkClose();
     WaitFrames(30);
@@ -77,7 +77,7 @@ void EventScript_0423_TutorialEvent_Shopping_BuyItemsAtStoreCounter(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_TutorialEvent_Shopping_BuyItemsAtStoreCounter_ShopkeeperOffersAssistance);
     TalkClose();
     WaitFrames(30);

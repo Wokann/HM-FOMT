@@ -11,12 +11,12 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
     var_4 = GetEntityFacing(ENTITY_BASIL);
     SetEntityFacing(ENTITY_BASIL, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_BASIL);
-    if (HasMetNpc(CHARACTER_BASIL) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_BASIL);
+    if (HasMetNpc(ENTITY_BASIL) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
         TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_BASIL);
+        MarkNpcSpokenTo(ENTITY_BASIL);
     }
     else
     {
@@ -342,7 +342,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_BASIL))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_BASIL))
             {
                 SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                 TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
@@ -393,7 +393,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_BASIL) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_BASIL) == FALSE)
             {
                 switch (var_0)
                 {
@@ -465,7 +465,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_BASIL))
+            if (IsCharacterBirthdayToday(ENTITY_BASIL))
             {
                 var_1 *= 5;
             }
@@ -473,8 +473,8 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_BASIL, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_BASIL) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_BASIL) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_BASIL, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_BASIL) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_BASIL) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
                 TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_RecipeTeachingFruitLatte);
@@ -485,7 +485,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_BASIL);
+            MarkNpcGifted(ENTITY_BASIL);
         }
         else
         {
@@ -524,7 +524,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                         case MAP_BASIL_HOUSE_2F:
                             if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation);
@@ -543,7 +543,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyFirstConversation);
@@ -568,7 +568,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                         case MAP_BASIL_HOUSE_1F:
                             if (VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FFirstConversation);
@@ -581,9 +581,9 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_BASIL) <= 100)
+                                if (GetNpcFriendship(ENTITY_BASIL) <= 100)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
                                         TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation);
@@ -596,7 +596,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
                                         TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation);
@@ -622,9 +622,9 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_MOTHERS_HILL_MIDDLE:
-                            if (GetNpcFriendship(CHARACTER_BASIL) <= 100)
+                            if (GetNpcFriendship(ENTITY_BASIL) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_MothersHillLowFriendshipFirstConversation);
@@ -637,7 +637,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_MothersHillHighFriendshipFirstConversation);
@@ -650,9 +650,9 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_INN_1F:
-                            if (GetNpcFriendship(CHARACTER_BASIL) <= 100)
+                            if (GetNpcFriendship(ENTITY_BASIL) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_Inn1FLowFriendshipFirstConversation);
@@ -665,7 +665,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_BASIL) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_BASIL) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
                                     TalkMessage(gText_NPCEvent_Basil_DialogueAndGiftResponses_Inn1FHighFriendshipFirstConversation);
@@ -678,7 +678,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_BASIL);
+                    MarkNpcSpokenTo(ENTITY_BASIL);
                 }
             }
         }

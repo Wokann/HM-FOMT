@@ -41,7 +41,7 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowLivestockNeglectDeathSummary();
             TalkClose();
             if (var_6)
@@ -50,7 +50,7 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
                 SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_RICK);
+                SetTalkNameplateCharacter(ENTITY_RICK);
                 TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayer);
                 TalkClose();
                 SetEntityFacing(ENTITY_RICK, FACING_UP);
@@ -63,79 +63,79 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
                 SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_RickWarnsAnimalsDependOnPlayer);
                 TalkClose();
                 SetEntityFacing(ENTITY_BARLEY, FACING_UP);
                 SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             }
             RemoveLivestockDeadFromNeglect();
-            AddNpcFriendship(CHARACTER_LILLIA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_RICK, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_POPURI, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_BARLEY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_MAY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_SAIBARA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_GRAY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_DUKE, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_MANNA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_BASIL, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_ANNA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_MARY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_THOMAS, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_HARRIS, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_ELLEN, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_STU, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_JEFF, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_SASHA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_KAREN, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_DOCTOR, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_ELLI, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_CARTER, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_CLIFF, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_DOUG, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_ANN, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_KAI, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_GOTZ, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_ZACK, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_WON, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_GOURMET, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_HARVEST_GODDESS, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_RICK, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_POPURI, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_MAY, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_SAIBARA, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_GRAY, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_MARY, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_STU, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_DOCTOR, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_CLIFF, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_ANN, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_KAI, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_GOTZ, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_ZACK, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_WON, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_GOURMET, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_HARVEST_GODDESS, mary_negated_int(-3) * var_7);
             if (VarGet(VAR_VAN_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
             {
-                AddNpcFriendship(CHARACTER_VAN, mary_negated_int(-3) * var_7);
+                AddNpcFriendship(ENTITY_VAN, mary_negated_int(-3) * var_7);
             }
             if (VarGet(VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
             {
-                AddNpcFriendship(CHARACTER_LOU_OR_RUBY, mary_negated_int(-3) * var_7);
+                AddNpcFriendship(ENTITY_LOU_OR_RUBY, mary_negated_int(-3) * var_7);
             }
-            AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_STAID, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_NAPPY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_BOLD, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_CHEF, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_AQUA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_HOGGY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(CHARACTER_TIMID, mary_negated_int(-3) * var_7);
-            AddCharacterLove(CHARACTER_POPURI, mary_negated_int(-300) * var_7);
-            AddCharacterLove(CHARACTER_MARY, mary_negated_int(-300) * var_7);
-            AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-300) * var_7);
-            AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-300) * var_7);
-            AddCharacterLove(CHARACTER_ANN, mary_negated_int(-300) * var_7);
-            AddCharacterLove(CHARACTER_HARVEST_GODDESS, mary_negated_int(-300) * var_7);
+            AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_STAID, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_NAPPY, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_BOLD, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_CHEF, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_AQUA, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_HOGGY, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_TIMID, mary_negated_int(-3) * var_7);
+            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-300) * var_7);
+            AddCharacterLove(ENTITY_MARY, mary_negated_int(-300) * var_7);
+            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-300) * var_7);
+            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-300) * var_7);
+            AddCharacterLove(ENTITY_ANN, mary_negated_int(-300) * var_7);
+            AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-300) * var_7);
         }
         if (var_3)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             ShowNaturalLivestockDeathSummary();
             TalkClose();
             if (var_2)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_RICK);
+                SetTalkNameplateCharacter(ENTITY_RICK);
                 TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_CarterExplainsDeathIsInevitable);
                 TalkClose();
             }
@@ -144,7 +144,7 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FarmEvent_Livestock_DeathConsequences_CarterEncouragesPlayer);
                 TalkClose();
             }

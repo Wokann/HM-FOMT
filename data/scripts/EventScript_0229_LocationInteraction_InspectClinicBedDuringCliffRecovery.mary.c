@@ -13,7 +13,7 @@ void EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery(vo
         WaitFrames(60);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_COLLAPSED);
-        SetTalkNameplateCharacter(CHARACTER_CLIFF);
+        SetTalkNameplateCharacter(ENTITY_CLIFF);
         TalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffRecognizesFamilyPhoto);
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
         TalkMessage(gText_LocationInteraction_InspectClinicBedDuringCliffRecovery_CliffLearnsPlayerReturnedPhotoThroughAnn);
@@ -26,8 +26,8 @@ void EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery(vo
         WaitFrames(60);
         SetEntityAnim(ENTITY_CLIFF, ANIMATION_CLIFF_HOSPITAL_BED_IDLE);
         WaitFrames(60);
-        AddNpcFriendship(CHARACTER_CLIFF, 20);
-        MarkNpcSpokenTo(CHARACTER_CLIFF);
+        AddNpcFriendship(ENTITY_CLIFF, 20);
+        MarkNpcSpokenTo(ENTITY_CLIFF);
     }
     else
     {

@@ -48,7 +48,7 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                     {
                         if (GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F)
                         {
-                            if (GetNpcFriendship(CHARACTER_LILLIA) <= 100)
+                            if (GetNpcFriendship(ENTITY_LILLIA) <= 100)
                             {
                                 if (var_4 >= 11 && var_4 < 19)
                                 {
@@ -57,13 +57,13 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_LILLIA) > 100)
+                                if (GetNpcFriendship(ENTITY_LILLIA) > 100)
                                 {
                                     if (var_4 >= 8 && var_4 < 20)
                                     {
                                         var_0 = TRUE;
                                     }
-                                    if (GetNpcFriendship(CHARACTER_LILLIA) > 200)
+                                    if (GetNpcFriendship(ENTITY_LILLIA) > 200)
                                     {
                                         if (var_4 >= 6 && var_4 < 22)
                                         {
@@ -86,7 +86,7 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                             {
                                 if (GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F)
                                 {
-                                    if (GetNpcFriendship(CHARACTER_RICK) <= 100)
+                                    if (GetNpcFriendship(ENTITY_RICK) <= 100)
                                     {
                                         if (var_4 >= 11 && var_4 < 19)
                                         {
@@ -95,13 +95,13 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_RICK) > 100)
+                                        if (GetNpcFriendship(ENTITY_RICK) > 100)
                                         {
                                             if (var_4 >= 8 && var_4 < 20)
                                             {
                                                 var_0 = TRUE;
                                             }
-                                            if (GetNpcFriendship(CHARACTER_RICK) > 200)
+                                            if (GetNpcFriendship(ENTITY_RICK) > 200)
                                             {
                                                 if (var_4 >= 6 && var_4 < 22)
                                                 {
@@ -116,7 +116,7 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                             {
                                 if (GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)
                                 {
-                                    if (GetNpcFriendship(CHARACTER_POPURI) <= 100)
+                                    if (GetNpcFriendship(ENTITY_POPURI) <= 100)
                                     {
                                         if (var_4 >= 11 && var_4 < 19)
                                         {
@@ -125,13 +125,13 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_POPURI) > 100)
+                                        if (GetNpcFriendship(ENTITY_POPURI) > 100)
                                         {
                                             if (var_4 >= 8 && var_4 < 20)
                                             {
                                                 var_0 = TRUE;
                                             }
-                                            if (GetNpcFriendship(CHARACTER_POPURI) > 200)
+                                            if (GetNpcFriendship(ENTITY_POPURI) > 200)
                                             {
                                                 if (var_4 >= 6 && var_4 < 22)
                                                 {
@@ -162,28 +162,28 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
             }
             else
             {
-                if (VarGet(VAR_POPURI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_SUMMER) && !(var_3 == DAY_OF_WEEK_SUNDAY || var_3 == DAY_OF_WEEK_TUESDAY) && var_5 == WEATHER_SUNNY && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_YELLOW_MIN && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F && IsPlayerHoldingNothing() == TRUE)
+                if (VarGet(VAR_POPURI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_1 == SEASON_SUMMER) && !(var_3 == DAY_OF_WEEK_SUNDAY || var_3 == DAY_OF_WEEK_TUESDAY) && var_5 == WEATHER_SUNNY && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F && IsPlayerHoldingNothing() == TRUE)
                 {
                     VarSet(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                     CallScript(EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument);
                 }
                 else
                 {
-                    if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 4 && var_1 == SEASON_SUMMER && (var_3 == DAY_OF_WEEK_TUESDAY || var_3 == DAY_OF_WEEK_THURSDAY || var_3 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_4 >= 9 && var_4 < 19) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_RED_MIN && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)
+                    if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 4 && var_1 == SEASON_SUMMER && (var_3 == DAY_OF_WEEK_TUESDAY || var_3 == DAY_OF_WEEK_THURSDAY || var_3 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_4 >= 9 && var_4 < 19) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F)
                     {
                         VarSet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                         CallScript(EventScript_0894_RivalEvent_PopuriAndKai_04_OrangeHeart_LilliasApproval);
                     }
                     else
                     {
-                        if (VarGet(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetNpcFriendship(CHARACTER_LILLIA) >= 100 && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F && HasMetNpc(CHARACTER_LILLIA) == TRUE)
+                        if (VarGet(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetNpcFriendship(ENTITY_LILLIA) >= 100 && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F && HasMetNpc(ENTITY_LILLIA) == TRUE)
                         {
                             VarSet(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                             CallScript(EventScript_0695_NPCEvent_RickAndPopuri_RushToSickLillia);
                         }
                         else
                         {
-                            if (VarGet(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 3 && var_1 == SEASON_SUMMER && !(var_3 == DAY_OF_WEEK_SUNDAY || var_3 == DAY_OF_WEEK_TUESDAY) && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetNpcFriendship(CHARACTER_LILLIA) >= 200 && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F && HasMetNpc(CHARACTER_LILLIA) == TRUE)
+                            if (VarGet(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 3 && var_1 == SEASON_SUMMER && !(var_3 == DAY_OF_WEEK_SUNDAY || var_3 == DAY_OF_WEEK_TUESDAY) && (var_4 >= 10 && var_4 < 13) && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetNpcFriendship(ENTITY_LILLIA) >= 200 && GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_RICK) == MAP_POULTRY_FARM_HOUSE_1F && GetEntityLocation(ENTITY_POPURI) == MAP_POULTRY_FARM_HOUSE_1F && HasMetNpc(ENTITY_LILLIA) == TRUE)
                             {
                                 VarSet(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                 CallScript(EventScript_0699_NPCEvent_Lillia_ReadsRodsLetter);
@@ -197,14 +197,14 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 4 && var_5 == WEATHER_SUNNY && var_1 == SEASON_SUMMER && var_3 == DAY_OF_WEEK_SUNDAY && (var_4 >= 11 && var_4 < 13) && HasMetNpc(CHARACTER_ZACK) == TRUE)
+                                    if (VarGet(VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 4 && var_5 == WEATHER_SUNNY && var_1 == SEASON_SUMMER && var_3 == DAY_OF_WEEK_SUNDAY && (var_4 >= 11 && var_4 < 13) && HasMetNpc(ENTITY_ZACK) == TRUE)
                                     {
                                         VarSet(VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                         CallScript(EventScript_0804_NPCEvent_Zack_VisitsSickLillia);
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 == DAY_OF_WEEK_TUESDAY && (var_4 >= 10 && var_4 < 13) && GetNpcFriendship(CHARACTER_SASHA) >= 170 && GetEntityLocation(ENTITY_SASHA) == MAP_POULTRY_FARM_HOUSE_1F && HasMetNpc(CHARACTER_LILLIA) == TRUE && HasMetNpc(CHARACTER_SASHA) == TRUE)
+                                        if (VarGet(VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 == DAY_OF_WEEK_TUESDAY && (var_4 >= 10 && var_4 < 13) && GetNpcFriendship(ENTITY_SASHA) >= 170 && GetEntityLocation(ENTITY_SASHA) == MAP_POULTRY_FARM_HOUSE_1F && HasMetNpc(ENTITY_LILLIA) == TRUE && HasMetNpc(ENTITY_SASHA) == TRUE)
                                         {
                                             VarSet(VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                             CallScript(EventScript_0760_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage);

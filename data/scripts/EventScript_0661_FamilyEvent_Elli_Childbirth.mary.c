@@ -81,23 +81,23 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_EllenSaysBirthIsNear);
     TalkClose();
     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_ElliBeginsLabor);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_DoctorEncouragesElliDuringLabor);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_EllenReassuresElliDuringLabor);
     TalkClose();
@@ -133,7 +133,7 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_ElliFirstLaborCry);
     TalkClose();
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
@@ -157,7 +157,7 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_ElliCallsForPlayerDuringLabor);
     TalkClose();
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
@@ -209,13 +209,13 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
     SetEntityAnim(ENTITY_DOCTOR, ANIMATION_DOCTOR_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_EllenWishesEllisMotherCouldSeeBirth);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_DoctorAnnouncesHealthyBabyBoy);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -249,26 +249,26 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_ElliReflectsOnExperiencingHerOwnChildbirth);
     TalkClose();
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     OpenNameEntry(NAME_ENTRY_CHILD, NAME_ENTRY_SINGLETON_SLOT);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_Childbirth_ElliApprovesBabyName);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_ELLI);
-    MarkNpcSpokenTo(CHARACTER_ELLEN);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
-    AddCharacterLove(CHARACTER_ELLI, 3000);
-    AddNpcFriendship(CHARACTER_ELLEN, 20);
-    AddNpcFriendship(CHARACTER_DOCTOR, 20);
+    MarkNpcSpokenTo(ENTITY_ELLI);
+    MarkNpcSpokenTo(ENTITY_ELLEN);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
+    AddCharacterLove(ENTITY_ELLI, 3000);
+    AddNpcFriendship(ENTITY_ELLEN, 20);
+    AddNpcFriendship(ENTITY_DOCTOR, 20);
     VarSet(VAR_ELLI_CHILDBIRTH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();

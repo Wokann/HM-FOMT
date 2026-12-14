@@ -38,16 +38,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
         }
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    if (HasMetNpc(CHARACTER_POPURI) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    if (HasMetNpc(ENTITY_POPURI) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
         }
         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriIntroducesHerselfToPlayer);
-        MarkNpcSpokenTo(CHARACTER_POPURI);
+        MarkNpcSpokenTo(ENTITY_POPURI);
     }
     else
     {
@@ -391,12 +391,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_POPURI))
+            if ((var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_POPURI))
             {
                 if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse);
                 }
                 else
@@ -404,19 +404,19 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                        ShowTalkHeartIndicator(ENTITY_POPURI);
                     }
                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
                 }
             }
             else
             {
-                if ((var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC) && IsCharacterBirthdayToday(CHARACTER_POPURI))
+                if ((var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC) && IsCharacterBirthdayToday(ENTITY_POPURI))
                 {
                     if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                        ShowTalkHeartIndicator(ENTITY_POPURI);
                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                     }
                     else
@@ -431,7 +431,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                             {
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                             }
                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
                         }
@@ -445,7 +445,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             else
@@ -453,7 +453,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
                             }
@@ -462,7 +462,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
                             }
                             else
@@ -470,7 +470,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                             }
@@ -479,7 +479,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
                             }
                             else
@@ -487,7 +487,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                             }
@@ -496,7 +496,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
                             }
                             else
@@ -504,7 +504,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
                             }
@@ -513,7 +513,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
                             }
                             else
@@ -521,7 +521,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                             }
@@ -530,7 +530,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
                             }
                             else
@@ -538,7 +538,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                             }
@@ -547,7 +547,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
                             }
                             else
@@ -555,7 +555,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
                             }
@@ -564,7 +564,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
                             }
                             else
@@ -572,7 +572,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                             }
@@ -581,7 +581,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
                             }
                             else
@@ -596,7 +596,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
                                 }
@@ -606,7 +606,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
                             }
                             else
@@ -625,7 +625,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
                                 }
@@ -635,7 +635,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
                             }
                             else
@@ -650,7 +650,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
                                 }
@@ -668,7 +668,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
                                     VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, TRUE);
                                 }
@@ -679,7 +679,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                         }
                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
                                         VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, TRUE);
@@ -691,7 +691,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                             }
                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
                                             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, FALSE);
@@ -704,7 +704,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_POPURI) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_POPURI) == FALSE)
             {
                 switch (var_0)
                 {
@@ -840,7 +840,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_POPURI))
+            if (IsCharacterBirthdayToday(ENTITY_POPURI))
             {
                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                 {
@@ -856,14 +856,14 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                 }
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_POPURI, var_1);
-            AddCharacterLove(CHARACTER_POPURI, var_2);
+            AddNpcFriendship(ENTITY_POPURI, var_1);
+            AddCharacterLove(ENTITY_POPURI, var_2);
             TalkClose();
             if (var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_THANKSGIVING_GIFT)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_POPURI);
+            MarkNpcGifted(ENTITY_POPURI);
         }
         else
         {
@@ -872,10 +872,10 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                 switch (GetPlayerHeldToolId())
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
-                        if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_RED_MIN)
+                        if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                            ShowTalkHeartIndicator(ENTITY_POPURI);
                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriAcceptsBlueFeatherProposalAndAsksToGoToFarmhouse);
                             TalkClose();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -894,7 +894,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherProposal);
                             }
@@ -904,24 +904,24 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriInvitesPlayerToStarryNightFestival);
                     var_3 = TalkChoice2(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceAcceptStarryNightInvitation, gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceDeclineStarryNightInvitation);
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                            ShowTalkHeartIndicator(ENTITY_POPURI);
                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriConfirmsAcceptedStarryNightInvitation);
                             VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_POPURI_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                            ShowTalkHeartIndicator(ENTITY_POPURI);
                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRespondsToDeclinedStarryNightInvitation);
                             VarSet(VAR_STARRY_NIGHT_POPURI_INVITATION_HANDLED, TRUE);
                             break;
@@ -935,7 +935,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FarmhouseStarryNightSpousePartyInvitation);
                             }
                             else
@@ -944,16 +944,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage01FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage01RepeatConversation);
                                         }
                                     }
@@ -961,16 +961,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_LATE_STAGE_START)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage02FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage02RepeatConversation);
                                             }
                                         }
@@ -978,16 +978,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_LATE_STAGE_START && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_BIRTH_IMMINENT_START)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage03FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage03RepeatConversation);
                                                 }
                                             }
@@ -995,16 +995,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_BIRTH_IMMINENT_START)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentRepeatConversation);
                                                     }
                                                 }
@@ -1018,10 +1018,10 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(REGION_DE)
 #ifndef BUGFIX
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageFirstConversationUntranslatedEnglishLeadIn);
@@ -1032,7 +1032,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageRepeatConversation);
                                             }
                                         }
@@ -1040,16 +1040,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 110)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageRepeatConversation);
                                                 }
                                             }
@@ -1057,16 +1057,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_CHILD_AGE_DAYS) >= 110 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageRepeatConversation);
                                                     }
                                                 }
@@ -1074,16 +1074,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageRepeatConversation);
                                                         }
                                                     }
@@ -1091,16 +1091,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageRepeatConversation);
                                                             }
                                                         }
@@ -1111,37 +1111,37 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_GREEN_MIN)
+                                        if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                                             {
                                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
                                                     }
                                                 }
@@ -1149,16 +1149,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
                                                         }
                                                     }
@@ -1166,20 +1166,20 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_ORANGE_MIN)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
                                                         }
                                                     }
@@ -1187,16 +1187,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
                                                             }
                                                         }
@@ -1204,20 +1204,20 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_RED_MIN)
+                                                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
                                                             }
                                                         }
@@ -1225,16 +1225,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
                                                                 }
                                                             }
@@ -1242,20 +1242,20 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_RED_MIN)
+                                                        if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
                                                                 }
                                                             }
@@ -1263,16 +1263,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             {
                                                                 if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
                                                                     }
                                                                 }
@@ -1293,16 +1293,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < 61)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyRepeatConversation);
                                         }
                                     }
@@ -1313,28 +1313,28 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CHILD_AGE_DAYS) > 0)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthRepeatConversation);
                                             }
                                         }
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_GREEN_MIN)
+                                        if (GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -1344,75 +1344,75 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartRepeatConversation);
                                                 }
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_ORANGE_MIN)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_RED_MIN)
+                                                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_RED_MIN)
+                                                        if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartRepeatConversation);
                                                             }
                                                         }
@@ -1429,7 +1429,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SUNDAY)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayFirstConversation);
@@ -1444,7 +1444,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_RAIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmRainyDayFirstConversation);
@@ -1457,9 +1457,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_POPURI) >= 0 && GetNpcFriendship(CHARACTER_POPURI) < 25)
+                                            if (GetNpcFriendship(ENTITY_POPURI) >= 0 && GetNpcFriendship(ENTITY_POPURI) < 25)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
@@ -1476,9 +1476,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_POPURI) >= 25 && GetNpcFriendship(CHARACTER_POPURI) < 50)
+                                                if (GetNpcFriendship(ENTITY_POPURI) >= 25 && GetNpcFriendship(ENTITY_POPURI) < 50)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049FirstConversation);
@@ -1491,9 +1491,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetNpcFriendship(CHARACTER_POPURI) >= 50 && GetNpcFriendship(CHARACTER_POPURI) < 75)
+                                                    if (GetNpcFriendship(ENTITY_POPURI) >= 50 && GetNpcFriendship(ENTITY_POPURI) < 75)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074FirstConversation);
@@ -1506,9 +1506,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetNpcFriendship(CHARACTER_POPURI) >= 75 && GetNpcFriendship(CHARACTER_POPURI) < 100)
+                                                        if (GetNpcFriendship(ENTITY_POPURI) >= 75 && GetNpcFriendship(ENTITY_POPURI) < 100)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
@@ -1525,9 +1525,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                         }
                                                         else
                                                         {
-                                                            if (GetNpcFriendship(CHARACTER_POPURI) >= 100 && GetNpcFriendship(CHARACTER_POPURI) < 150)
+                                                            if (GetNpcFriendship(ENTITY_POPURI) >= 100 && GetNpcFriendship(ENTITY_POPURI) < 150)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149FirstConversation);
@@ -1540,9 +1540,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                             }
                                                             else
                                                             {
-                                                                if (GetNpcFriendship(CHARACTER_POPURI) >= 150 && GetNpcFriendship(CHARACTER_POPURI) < 200)
+                                                                if (GetNpcFriendship(ENTITY_POPURI) >= 150 && GetNpcFriendship(ENTITY_POPURI) < 200)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
@@ -1556,9 +1556,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (GetNpcFriendship(CHARACTER_POPURI) >= 200)
+                                                                    if (GetNpcFriendship(ENTITY_POPURI) >= 200)
                                                                     {
-                                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusFirstConversation);
@@ -1582,9 +1582,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                     {
-                                        if (GetNpcFriendship(CHARACTER_POPURI) >= 0 && GetNpcFriendship(CHARACTER_POPURI) < 100)
+                                        if (GetNpcFriendship(ENTITY_POPURI) >= 0 && GetNpcFriendship(ENTITY_POPURI) < 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -1601,9 +1601,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_POPURI) >= 100 && GetNpcFriendship(CHARACTER_POPURI) < 200)
+                                            if (GetNpcFriendship(ENTITY_POPURI) >= 100 && GetNpcFriendship(ENTITY_POPURI) < 200)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation);
@@ -1616,9 +1616,9 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_POPURI) >= 200)
+                                                if (GetNpcFriendship(ENTITY_POPURI) >= 200)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -1640,16 +1640,16 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeFirstConversationBeforeWedding);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWishesFatherCouldAttendWedding);
                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWondersWhatFatherWouldThinkOfPlayer);
@@ -1657,120 +1657,120 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_PURPLE_MIN)
+                                            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_PURPLE_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartRepeatConversation);
                                                 }
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_BLUE_MIN)
+                                                if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_BLUE_MIN)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_GREEN_MIN)
+                                                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_YELLOW_MIN)
+                                                        if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRepeatConversation);
                                                             }
                                                         }
                                                         else
                                                         {
-                                                            if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_ORANGE_MIN)
+                                                            if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_ORANGE_MIN)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartRepeatConversation);
                                                                 }
                                                             }
                                                             else
                                                             {
-                                                                if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_RED_MIN)
+                                                                if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_RED_MIN)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                         TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartRepeatConversation);
                                                                     }
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_RED_MIN)
+                                                                    if (GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_RED_MIN)
                                                                     {
-                                                                        if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                                                        if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
-                                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation);
                                                                         }
                                                                         else
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-                                                                            ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                                                            ShowTalkHeartIndicator(ENTITY_POPURI);
                                                                             TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartRepeatConversation);
                                                                         }
                                                                     }
@@ -1786,12 +1786,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_POULTRY_FARM_HOUSE_2F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomFirstConversation);
                             }
@@ -1800,18 +1800,18 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomRepeatConversation);
                             }
                             break;
                         case MAP_CHURCH:
-                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChurchFirstConversation);
                             }
@@ -1820,7 +1820,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChurchRepeatConversation);
                             }
@@ -1829,12 +1829,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                         case MAP_NORTH_SIDE_TOWN:
                         case MAP_ROSE_SQUARE:
                         case MAP_SOUTH_SIDE_TOWN:
-                            if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_TownOutdoorRouteFirstConversation);
                             }
@@ -1843,7 +1843,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
                                 TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_TownOutdoorRouteRepeatConversation);
                             }
@@ -1851,7 +1851,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                         case MAP_MINERAL_BEACH:
                             if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseMineralBeachFirstConversation);
@@ -1864,12 +1864,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedMineralBeachFirstConversation);
                                 }
@@ -1878,7 +1878,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                        ShowTalkHeartIndicator(ENTITY_POPURI);
                                     }
                                     TalkMessage(gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedMineralBeachRepeatConversation);
                                 }
@@ -1887,12 +1887,12 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                     }
                     if (var_5 == FALSE)
                     {
-                        MarkNpcSpokenTo(CHARACTER_POPURI);
-                        MarkNpcSpokenTo(CHARACTER_CHILD);
+                        MarkNpcSpokenTo(ENTITY_POPURI);
+                        MarkNpcSpokenTo(ENTITY_CHILD);
                     }
                     else
                     {
-                        MarkNpcSpokenTo(CHARACTER_POPURI);
+                        MarkNpcSpokenTo(ENTITY_POPURI);
                     }
                 }
             }

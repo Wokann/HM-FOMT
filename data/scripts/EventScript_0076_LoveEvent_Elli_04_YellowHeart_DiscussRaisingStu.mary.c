@@ -30,8 +30,8 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
     SetEntityFacing(ENTITY_ELLI, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliGreetsPlayerAtBeach);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -39,8 +39,8 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliAsksIfVisitIsSurprising);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -48,20 +48,20 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliExplainsSheVisitsWhenWorried);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliIntroducesConcernAboutStu);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliDescribesStusMisbehavior);
     TalkClose();
     TalkOpen();
@@ -69,12 +69,12 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliAcceptsNeedForMoreDiscipline);
             TalkClose();
             SetEntityFacing(ENTITY_ELLI, FACING_LEFT);
@@ -84,16 +84,16 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
             WaitForEntityMovement(ENTITY_ELLI);
             SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
             HideEntity(ENTITY_ELLI);
-            MarkNpcSpokenTo(CHARACTER_ELLI);
+            MarkNpcSpokenTo(ENTITY_ELLI);
             VarSet(VAR_ELLI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_ELLI, 3000);
+            AddCharacterLove(ENTITY_ELLI, 3000);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-            SetTalkNameplateCharacter(CHARACTER_ELLI);
-            ShowTalkHeartIndicator(CHARACTER_ELLI);
+            SetTalkNameplateCharacter(ENTITY_ELLI);
+            ShowTalkHeartIndicator(ENTITY_ELLI);
             TalkMessage(gText_LoveEvent_Elli_04_YellowHeart_ElliThanksPlayerForReassurance);
             TalkClose();
             SetEntityFacing(ENTITY_ELLI, FACING_LEFT);
@@ -103,7 +103,7 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
             WaitForEntityMovement(ENTITY_ELLI);
             SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IDLE);
             HideEntity(ENTITY_ELLI);
-            MarkNpcSpokenTo(CHARACTER_ELLI);
+            MarkNpcSpokenTo(ENTITY_ELLI);
             VarSet(VAR_ELLI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
     }

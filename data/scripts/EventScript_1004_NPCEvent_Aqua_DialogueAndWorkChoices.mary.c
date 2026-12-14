@@ -12,12 +12,12 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
     var_5 = GetEntityFacing(ENTITY_AQUA);
     SetEntityFacing(ENTITY_AQUA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_AQUA);
-    if (HasMetNpc(CHARACTER_AQUA) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_AQUA);
+    if (HasMetNpc(ENTITY_AQUA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_Introduction);
-        MarkNpcSpokenTo(CHARACTER_AQUA);
+        MarkNpcSpokenTo(ENTITY_AQUA);
     }
     else
     {
@@ -403,7 +403,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
             }
             else
             {
-                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_AQUA))
+                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_AQUA))
                 {
                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_BirthdayGiftResponse);
@@ -455,7 +455,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_AQUA) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_AQUA) == FALSE)
             {
                 switch (var_0)
                 {
@@ -527,7 +527,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_AQUA))
+            if (IsCharacterBirthdayToday(ENTITY_AQUA))
             {
                 var_1 *= 5;
             }
@@ -535,13 +535,13 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_AQUA, var_1);
+            AddNpcFriendship(ENTITY_AQUA, var_1);
             TalkClose();
             if (var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_HATED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_ACCESSORY || var_0 == HARVEST_SPRITE_INTERACTION_COSMETIC || var_0 == HARVEST_SPRITE_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_AQUA);
+            MarkNpcGifted(ENTITY_AQUA);
         }
         else
         {
@@ -567,23 +567,23 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                     }
                     if (VarGet(VAR_SEASON) == SEASON_SPRING)
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_AQUA) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_AQUA) == FALSE)
                         {
-                            if (GetNpcFriendship(CHARACTER_AQUA) <= 50)
+                            if (GetNpcFriendship(ENTITY_AQUA) <= 50)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship000To050FirstConversationDescribesTeaPartySeason);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_AQUA) <= 100)
+                                if (GetNpcFriendship(ENTITY_AQUA) <= 100)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship051To100FirstConversationExplainsTeaPartyWithFriends);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_AQUA) <= 150)
+                                    if (GetNpcFriendship(ENTITY_AQUA) <= 150)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea);
@@ -598,21 +598,21 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         }
                         else
                         {
-                            if (GetNpcFriendship(CHARACTER_AQUA) <= 50)
+                            if (GetNpcFriendship(ENTITY_AQUA) <= 50)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLikesSpringForTeaParties);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_AQUA) <= 100)
+                                if (GetNpcFriendship(ENTITY_AQUA) <= 100)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship051To100RepeatConversationOnlyInvitesCloseFriends);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_AQUA) <= 150)
+                                    if (GetNpcFriendship(ENTITY_AQUA) <= 150)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_SpringFriendship101To150RepeatConversationSeeksTeaPartyDecoration);
@@ -628,23 +628,23 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                     }
                     else
                     {
-                        if (WasNpcSpokenToJustNow(CHARACTER_AQUA) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_AQUA) == FALSE)
                         {
-                            if (GetNpcFriendship(CHARACTER_AQUA) <= 50)
+                            if (GetNpcFriendship(ENTITY_AQUA) <= 50)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationWelcomesPlayerAndProtectsCleanliness);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_AQUA) <= 100)
+                                if (GetNpcFriendship(ENTITY_AQUA) <= 100)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationWelcomesPlayer);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_AQUA) <= 150)
+                                    if (GetNpcFriendship(ENTITY_AQUA) <= 150)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited);
@@ -659,21 +659,21 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         }
                         else
                         {
-                            if (GetNpcFriendship(CHARACTER_AQUA) <= 50)
+                            if (GetNpcFriendship(ENTITY_AQUA) <= 50)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLikesTidiness);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_AQUA) <= 100)
+                                if (GetNpcFriendship(ENTITY_AQUA) <= 100)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationDislikesGettingDirtyAtWork);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_AQUA) <= 150)
+                                    if (GetNpcFriendship(ENTITY_AQUA) <= 150)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationLikesSkyBlue);
@@ -694,22 +694,22 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
-                            if (GetHarvestSpriteWorkDaysLeft(CHARACTER_AQUA) != 0)
+                            if (GetHarvestSpriteWorkDaysLeft(ENTITY_AQUA) != 0)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                SetTalkNameplateCharacter(ENTITY_AQUA);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptTaskStartsTomorrow);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_AQUA) <= 74)
+                                if (GetNpcFriendship(ENTITY_AQUA) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_Friendship0To74InsufficientForTask);
                                 }
                                 else
@@ -717,7 +717,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskSelectionPrompt);
                                     TalkClose();
                                     TalkOpen();
@@ -734,21 +734,21 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptWateringFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptWateringFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptWateringFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -762,21 +762,21 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -790,27 +790,27 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_AQUA, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_AQUA, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
                                         case CHOICE_OPTION_4:
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_DeclineTaskResponse);
                                             break;
                                     }
@@ -818,22 +818,22 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                             }
                             break;
                         case CHOICE_OPTION_2:
-                            if (HasHarvestSpritePlayedMinigameToday(CHARACTER_AQUA) == TRUE)
+                            if (HasHarvestSpritePlayedMinigameToday(ENTITY_AQUA) == TRUE)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                SetTalkNameplateCharacter(ENTITY_AQUA);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_MinigameAlreadyPlayedToday);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_AQUA) <= 74)
+                                if (GetNpcFriendship(ENTITY_AQUA) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_Friendship0To74InsufficientForMinigame);
                                 }
                                 else
@@ -851,15 +851,15 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_WateringMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteWateringMinigame(CHARACTER_AQUA);
+                                            var_4 = RunHarvestSpriteWateringMinigame(ENTITY_AQUA);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
@@ -884,15 +884,15 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_HarvestingMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteHarvestingMinigame(CHARACTER_AQUA);
+                                            var_4 = RunHarvestSpriteHarvestingMinigame(ENTITY_AQUA);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
@@ -917,15 +917,15 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AnimalCareMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteAnimalCareMinigame(CHARACTER_AQUA);
+                                            var_4 = RunHarvestSpriteAnimalCareMinigame(ENTITY_AQUA);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
@@ -946,7 +946,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_DeclineMinigame);
                                             break;
                                     }
@@ -957,126 +957,126 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
-                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                            SetTalkNameplateCharacter(ENTITY_AQUA);
                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_NoRequestResponse);
                             break;
                     }
                 }
                 else
                 {
-                    if (IsHarvestSpriteDailyWorkComplete(CHARACTER_AQUA) == TRUE)
+                    if (IsHarvestSpriteDailyWorkComplete(ENTITY_AQUA) == TRUE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_AQUA);
+                        SetTalkNameplateCharacter(ENTITY_AQUA);
                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_DailyWorkAlreadyCompleted);
                     }
                     else
                     {
-                        switch (GetHarvestSpriteCurrentTask(CHARACTER_AQUA))
+                        switch (GetHarvestSpriteCurrentTask(ENTITY_AQUA))
                         {
                             case HARVEST_SPRITE_TASK_HARVEST:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                        SetTalkNameplateCharacter(ENTITY_AQUA);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_HarvestingExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_WATER:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                        SetTalkNameplateCharacter(ENTITY_AQUA);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_WateringExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_WateringExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_ANIMALS:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                    SetTalkNameplateCharacter(ENTITY_AQUA);
                                     TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                        SetTalkNameplateCharacter(ENTITY_AQUA);
                                         TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_AQUA, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_AQUA, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AnimalCareExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                            SetTalkNameplateCharacter(ENTITY_AQUA);
                                             TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_AnimalCareExperience151PlusExpert);
                                         }
                                     }
@@ -1084,7 +1084,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                 break;
                         }
                     }
-                    if (GetHarvestSpriteWorkDaysLeft(CHARACTER_AQUA) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
+                    if (GetHarvestSpriteWorkDaysLeft(ENTITY_AQUA) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
                     {
                         TalkClose();
                         TalkOpen();
@@ -1095,21 +1095,21 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                SetTalkNameplateCharacter(ENTITY_AQUA);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_ConfirmContinueWork);
                                 break;
                             case CHOICE_OPTION_2:
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_AQUA_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_AQUA);
+                                SetTalkNameplateCharacter(ENTITY_AQUA);
                                 TalkMessage(gText_NPCEvent_Aqua_DialogueAndWorkChoices_ConfirmEndWorkAfterToday);
-                                ScheduleHarvestSpriteTaskToEndAfterToday(CHARACTER_AQUA);
+                                ScheduleHarvestSpriteTaskToEndAfterToday(ENTITY_AQUA);
                                 break;
                         }
                     }
                 }
-                MarkNpcSpokenTo(CHARACTER_AQUA);
+                MarkNpcSpokenTo(ENTITY_AQUA);
             }
         }
     }

@@ -18,10 +18,10 @@ void EventScript_0483_ShopEvent_Clinic_ExaminationChoice(void)
     {
         if (GetEntityLocation(ENTITY_DOCTOR) == MAP_MINERAL_CLINIC_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_WEDNESDAY)
         {
-            MarkNpcSpokenTo(CHARACTER_DOCTOR);
+            MarkNpcSpokenTo(ENTITY_DOCTOR);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+            SetTalkNameplateCharacter(ENTITY_DOCTOR);
             var_0 = TalkPromptChoice2(gText_ShopEvent_Clinic_ExaminationChoice_ExaminationPrice, gText_ShopEvent_Clinic_ExaminationChoice_PleaseExamineMe, gText_ShopEvent_Clinic_ExaminationChoice_NoThanks);
             switch (var_0)
             {
@@ -39,7 +39,7 @@ void EventScript_0483_ShopEvent_Clinic_ExaminationChoice(void)
                         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_SLOW);
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+                        SetTalkNameplateCharacter(ENTITY_DOCTOR);
                         TalkMessage(gText_ShopEvent_Clinic_ExaminationChoice_OKTheExamIsOverHeres);
                         if (VarGet(VAR_PLAYER_STAMINA) >= VarGet(VAR_PLAYER_MAX_STAMINA) * 70 / 100)
                         {

@@ -8,14 +8,14 @@ void EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley(void
 {
     int unused_0, var_1, var_2;
     var_2 = GetContestAnimalIndex(ANIMAL_KIND_SHEEP);
-    if (HasMetNpc(CHARACTER_BARLEY) == FALSE)
+    if (HasMetNpc(ENTITY_BARLEY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_BARLEY);
+        MarkNpcSpokenTo(ENTITY_BARLEY);
     }
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_ItsTimeForTheJudgingTo);
     TalkClose();
     TalkOpen();
@@ -26,15 +26,15 @@ void EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley(void
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_LetsStartThen);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+            if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
             {
-                AddNpcFriendship(CHARACTER_BARLEY, 5);
+                AddNpcFriendship(ENTITY_BARLEY, 5);
             }
-            MarkNpcSpokenTo(CHARACTER_BARLEY);
+            MarkNpcSpokenTo(ENTITY_BARLEY);
             SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
             if (GetAnimalAffection(ANIMAL_KIND_SHEEP, var_2) >= 200)
             {
@@ -53,14 +53,14 @@ void EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley(void
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_FestivalEvent_SheepFestival_StartJudgingChoice_Barley_JustLetMeKnowWhenYoure);
             TalkClose();
-            if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+            if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
             {
-                AddNpcFriendship(CHARACTER_BARLEY, 5);
+                AddNpcFriendship(ENTITY_BARLEY, 5);
             }
-            MarkNpcSpokenTo(CHARACTER_BARLEY);
+            MarkNpcSpokenTo(ENTITY_BARLEY);
             SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
             break;
     }

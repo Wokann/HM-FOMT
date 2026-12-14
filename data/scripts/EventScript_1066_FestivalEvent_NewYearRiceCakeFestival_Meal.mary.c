@@ -19,7 +19,7 @@ void EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal(void)
         SetPlayerHeldFood(ITEM_FOOD_RICE_CAKE);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasStartsMeal);
         TalkClose();
         ClearPlayerHeldItem();
@@ -32,7 +32,7 @@ void EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasStartsMeal);
         TalkClose();
     }
@@ -40,7 +40,7 @@ void EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasOffersLeftoverRiceCakes);
     TalkClose();
     if (IsPlayerHoldingNothing() == FALSE && GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
@@ -50,7 +50,7 @@ void EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasNotesNoInventorySpace);
         TalkClose();
         WaitFrames(20);

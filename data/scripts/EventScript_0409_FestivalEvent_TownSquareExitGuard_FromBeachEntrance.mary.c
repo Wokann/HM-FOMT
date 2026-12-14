@@ -17,11 +17,11 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
     {
         if (VarGet(VAR_COOKING_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
         {
-            if (WasNpcSpokenToToday(CHARACTER_GOURMET) == FALSE)
+            if (WasNpcSpokenToToday(ENTITY_GOURMET) == FALSE)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalCompetitionNotStartedExitWarning);
                 TalkClose();
                 var_7 = 0;
@@ -59,7 +59,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CookingFestivalJudgingNotStartedExitWarning);
                 TalkClose();
                 var_7 = 0;
@@ -114,7 +114,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                     {
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearRiceCakeFestivalNotStartedExitWarning);
                         TalkClose();
                         var_7 = 0;
@@ -125,7 +125,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                         {
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
                             TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_NewYearsEveNoodleFestivalNotFinishedExitWarning);
                             TalkClose();
                             var_7 = 0;
@@ -138,7 +138,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                                     TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning);
                                     TalkClose();
                                     var_7 = 0;
@@ -182,7 +182,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                                        SetTalkNameplateCharacter(CHARACTER_RICK);
+                                        SetTalkNameplateCharacter(ENTITY_RICK);
                                         TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_ChickenFestivalStillInProgressExitWarning);
                                         TalkClose();
                                         var_7 = 0;
@@ -218,7 +218,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                                            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                                            SetTalkNameplateCharacter(ENTITY_BARLEY);
                                             TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_CowFestivalStillInProgressExitWarning);
                                             TalkClose();
                                             var_7 = 0;
@@ -264,7 +264,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                             {
                                                 TalkOpen();
                                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
-                                                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                                SetTalkNameplateCharacter(ENTITY_THOMAS);
                                                 TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_HorseRaceStillInProgressExitWarning);
                                                 TalkClose();
                                                 var_7 = 0;
@@ -308,7 +308,7 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                                                 {
                                                     TalkOpen();
                                                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                                                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                                                     TalkMessage(gText_FestivalEvent_TownSquareExitGuard_FromBeachEntrance_SheepFestivalStillInProgressExitWarning);
                                                     TalkClose();
                                                     var_7 = 0;
@@ -400,35 +400,35 @@ void EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 18) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetEntityLocation(ENTITY_POPURI) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_KAI) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_YELLOW_MIN && IsPlayerHoldingNothing() == TRUE)
+                    if (VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 18) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetEntityLocation(ENTITY_POPURI) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_KAI) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_YELLOW_MIN && IsPlayerHoldingNothing() == TRUE)
                     {
                         VarSet(VAR_ELLI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                         CallScript(EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu);
                     }
                     else
                     {
-                        if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_PURPLE_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_KAI) == MAP_MINERAL_BEACH && HasMetNpc(CHARACTER_POPURI) == TRUE && HasMetNpc(CHARACTER_KAI) == TRUE)
+                        if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_PURPLE_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_KAI) == MAP_MINERAL_BEACH && HasMetNpc(ENTITY_POPURI) == TRUE && HasMetNpc(ENTITY_KAI) == TRUE)
                         {
                             VarSet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                             CallScript(EventScript_0886_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia);
                         }
                         else
                         {
-                            if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && (var_4 == DAY_OF_WEEK_TUESDAY || var_4 == DAY_OF_WEEK_THURSDAY || var_4 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 19) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_GREEN_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                            if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_0 == SEASON_SUMMER && (var_4 == DAY_OF_WEEK_TUESDAY || var_4 == DAY_OF_WEEK_THURSDAY || var_4 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_2 >= 9 && var_2 < 19) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                             {
                                 VarSet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                 CallScript(EventScript_0889_RivalEvent_PopuriAndKai_02_BlueHeart_RicksConfrontation);
                             }
                             else
                             {
-                                if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 2 && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_YELLOW_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_KAI) == MAP_MINERAL_BEACH)
+                                if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 2 && var_0 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_SUNDAY && var_5 == WEATHER_SUNNY && (var_2 >= 13 && var_2 < 16) && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_YELLOW_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_POPURI) == MAP_MINERAL_BEACH && GetEntityLocation(ENTITY_KAI) == MAP_MINERAL_BEACH)
                                 {
                                     VarSet(VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                     CallScript(EventScript_0891_RivalEvent_PopuriAndKai_03_GreenHeart_FamilyDepartureConflict);
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 4 && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 19 && var_2 < 22) && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_ELLI) < LOVE_HEART_RED_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH)
+                                    if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && !(var_0 == SEASON_SPRING && var_1 == DAY_01 || var_0 == SEASON_SPRING && var_1 == DAY_18 || var_0 == SEASON_SPRING && var_1 == DAY_22 || var_0 == SEASON_SUMMER && var_1 == DAY_01 || var_0 == SEASON_SUMMER && var_1 == DAY_07 || var_0 == SEASON_SUMMER && var_1 == DAY_24 || var_0 == SEASON_SUMMER && var_1 == DAY_20 || var_0 == SEASON_FALL && var_1 == DAY_03 || var_0 == SEASON_FALL && var_1 == DAY_09 || var_0 == SEASON_FALL && var_1 == DAY_13 || var_0 == SEASON_FALL && var_1 == DAY_18 || var_0 == SEASON_FALL && var_1 == DAY_21 || var_0 == SEASON_WINTER && var_1 == DAY_24 || var_0 == SEASON_WINTER && var_1 == DAY_30) && var_6 >= 4 && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_2 >= 19 && var_2 < 22) && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_RED_MIN && GetEntityLocation(ENTITY_ZACK) != MAP_MINERAL_BEACH)
                                     {
                                         VarSet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                         CallScript(EventScript_0953_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession);

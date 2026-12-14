@@ -17,10 +17,10 @@ void EventScript_0485_ShopEvent_Winery_Counter(void)
     {
         if (GetEntityLocation(ENTITY_MANNA) == MAP_AJA_WINERY_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SATURDAY && (VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 12))
         {
-            MarkNpcSpokenTo(CHARACTER_MANNA);
+            MarkNpcSpokenTo(ENTITY_MANNA);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_ShopEvent_Winery_Counter_WelcomeShoppingTodayWhatWouldYou);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

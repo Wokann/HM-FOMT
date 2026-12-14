@@ -6,17 +6,17 @@
 
 void EventScript_1229_FestivalEvent_HarvestFestival_Dialogue_Gotz(void)
 {
-    if (HasMetNpc(CHARACTER_GOTZ) == FALSE)
+    if (HasMetNpc(ENTITY_GOTZ) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_GOTZ);
+        MarkNpcSpokenTo(ENTITY_GOTZ);
     }
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (WasNpcSpokenToToday(CHARACTER_GOTZ) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_GOTZ) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_GOTZ, 5);
+        AddNpcFriendship(ENTITY_GOTZ, 5);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
@@ -29,6 +29,6 @@ void EventScript_1229_FestivalEvent_HarvestFestival_Dialogue_Gotz(void)
         TalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Gotz_NowThatImStuffedIveGot);
         TalkClose();
     }
-    MarkNpcSpokenTo(CHARACTER_GOTZ);
+    MarkNpcSpokenTo(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_LEFT);
 }

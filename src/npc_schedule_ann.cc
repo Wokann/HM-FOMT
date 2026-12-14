@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/weather.h"
 #include "npc_schedule_ann.hh"
 #include "game_state.hh"
@@ -14,9 +15,9 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
     u8 season = date.season;
     u8 day = date.day;
     u32 spouse = save.npcs.GetSpouseCharacterId();
-    if (season == SEASON_FALL && day == DAY_05 && spouse != CHARACTER_ANN)
+    if (season == SEASON_FALL && day == DAY_05 && spouse != ENTITY_ANN)
         return 5;
-    if (spouse == CHARACTER_ANN) {
+    if (spouse == ENTITY_ANN) {
         if (season == SEASON_FALL) {
             if (day == DAY_09)
                 return 16;
@@ -55,7 +56,7 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
             return 3;
         return 4;
     }
-    Bachelorette const * ann = save.npcs.GetBachelorette(CHARACTER_ANN);
+    Bachelorette const * ann = save.npcs.GetBachelorette(ENTITY_ANN);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && ann != nullptr && ann->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_ann_visit_event_state != 2)

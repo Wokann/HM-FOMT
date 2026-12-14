@@ -8,8 +8,8 @@ void EventScript_0708_NPCEvent_Kai_ReflectsOnPopuri(void)
 {
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAI);
-    if (WasNpcSpokenToJustNow(CHARACTER_KAI) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_KAI);
+    if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
         TalkMessage(gText_NPCEvent_Kai_ReflectsOnPopuri_KaiStrugglesWithPopurisSensitivity);
@@ -20,7 +20,7 @@ void EventScript_0708_NPCEvent_Kai_ReflectsOnPopuri(void)
         TalkMessage(gText_NPCEvent_Kai_ReflectsOnPopuri_KaiValuesPopurisUnderstanding);
     }
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
     SetEntityFacing(ENTITY_KAI, FACING_UP);
     return;
 }

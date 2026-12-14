@@ -11,14 +11,14 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_CLIFF);
     SetEntityFacing(ENTITY_CLIFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_CLIFF);
-    if (HasMetNpc(CHARACTER_CLIFF) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_CLIFF);
+    if (HasMetNpc(ENTITY_CLIFF) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
         TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_IntroductionPart1);
         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
         TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_IntroductionPart2);
-        MarkNpcSpokenTo(CHARACTER_CLIFF);
+        MarkNpcSpokenTo(ENTITY_CLIFF);
     }
     else
     {
@@ -344,7 +344,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_CLIFF))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CLIFF))
             {
                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                 TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -405,7 +405,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_CLIFF) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_CLIFF) == FALSE)
             {
                 switch (var_0)
                 {
@@ -477,7 +477,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_CLIFF))
+            if (IsCharacterBirthdayToday(ENTITY_CLIFF))
             {
                 var_1 *= 5;
             }
@@ -485,13 +485,13 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_CLIFF, var_1);
+            AddNpcFriendship(ENTITY_CLIFF, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_CHARACTER_EVENT_ITEM)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_CLIFF);
+            MarkNpcGifted(ENTITY_CLIFF);
         }
         else
         {
@@ -535,7 +535,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                                         TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnWineryWorkFirstConversation_ViewsDukeAndMannaAsParents);
@@ -550,7 +550,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                                             TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkFirstConversation_EnjoysAnnsDeliveries);
@@ -563,7 +563,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                                             TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobSingleFirstConversation_EnjoysWork);
@@ -580,7 +580,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                                         TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralFirstConversation_GreetsPlayer);
@@ -595,7 +595,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
                                             TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_BeforeRivalEvent01FirstConversation_ConsidersFutureInTown);
@@ -610,7 +610,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_AfterRivalEvent01FirstConversation_PraisesAnn);
@@ -625,7 +625,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
                                                     TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_AfterRivalEvent02FirstConversation_WondersWhyAnnIsKind);
@@ -640,7 +640,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                                                         TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_AfterRivalEvent03FirstConversation_TeasesAboutStayingForever);
@@ -655,7 +655,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                                                             TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_AfterRivalEvent04FirstConversation_GratefulForAnnsKindness);
@@ -668,7 +668,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                                                             TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseGeneralFirstConversation_JokesAboutStayingAtInn);
@@ -689,7 +689,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                         case MAP_CHURCH:
                             if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                                     TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseChurchFirstConversation);
@@ -704,7 +704,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_YEAR) == 1 && VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) >= DAY_01 && VarGet(VAR_DAY) < DAY_14)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
                                         TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationFirstConversationSilentPause);
@@ -719,7 +719,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
                                             TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpFirstConversation);
@@ -734,7 +734,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -751,7 +751,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_AFRAID);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -771,7 +771,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_AJA_WINERY_STORAGE_B1F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
                                 TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_WineryCellarFirstConversation);
@@ -783,7 +783,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_INN_1F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_CLIFF) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
                                 TalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_InnFirstConversation);
@@ -795,7 +795,7 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_CLIFF);
+                    MarkNpcSpokenTo(ENTITY_CLIFF);
                 }
             }
         }

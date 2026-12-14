@@ -33,7 +33,7 @@ void EventScript_1098_FestivalEvent_SpringHorseRace_PlayerVictory(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_SpringHorseRace_PlayerVictory);
     TalkClose();
     if (IsPlayerHoldingNothing() == TRUE && VarGet(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED) == FALSE)
@@ -44,21 +44,21 @@ void EventScript_1098_FestivalEvent_SpringHorseRace_PlayerVictory(void)
     PlaySong(AUDIO_START, AUDIO_SFX_VICTORY);
     WaitFrames(60 * 4);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    AddNpcFriendship(CHARACTER_RICK, 20);
-    AddNpcFriendship(CHARACTER_POPURI, 20);
-    AddNpcFriendship(CHARACTER_BARLEY, 20);
-    AddNpcFriendship(CHARACTER_MAY, 20);
-    AddNpcFriendship(CHARACTER_SAIBARA, 20);
-    AddNpcFriendship(CHARACTER_DUKE, 20);
-    AddNpcFriendship(CHARACTER_MANNA, 20);
-    AddNpcFriendship(CHARACTER_THOMAS, 20);
-    AddNpcFriendship(CHARACTER_HARRIS, 20);
-    AddNpcFriendship(CHARACTER_JEFF, 20);
-    AddNpcFriendship(CHARACTER_SASHA, 20);
-    AddNpcFriendship(CHARACTER_KAREN, 20);
-    AddNpcFriendship(CHARACTER_DOUG, 20);
-    AddNpcFriendship(CHARACTER_ANN, 20);
-    AddNpcFriendship(CHARACTER_ZACK, 20);
+    AddNpcFriendship(ENTITY_RICK, 20);
+    AddNpcFriendship(ENTITY_POPURI, 20);
+    AddNpcFriendship(ENTITY_BARLEY, 20);
+    AddNpcFriendship(ENTITY_MAY, 20);
+    AddNpcFriendship(ENTITY_SAIBARA, 20);
+    AddNpcFriendship(ENTITY_DUKE, 20);
+    AddNpcFriendship(ENTITY_MANNA, 20);
+    AddNpcFriendship(ENTITY_THOMAS, 20);
+    AddNpcFriendship(ENTITY_HARRIS, 20);
+    AddNpcFriendship(ENTITY_JEFF, 20);
+    AddNpcFriendship(ENTITY_SASHA, 20);
+    AddNpcFriendship(ENTITY_KAREN, 20);
+    AddNpcFriendship(ENTITY_DOUG, 20);
+    AddNpcFriendship(ENTITY_ANN, 20);
+    AddNpcFriendship(ENTITY_ZACK, 20);
     HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
     CallScript(EventScript_1081_FestivalEvent_SpringHorseRace_Competition);
 }

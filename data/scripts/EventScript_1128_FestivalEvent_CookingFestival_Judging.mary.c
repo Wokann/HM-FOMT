@@ -94,10 +94,10 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_CookingFestival_Judging_WeWillNowStartTheTasting);
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_CookingFestival_Judging_FirstContestantDoug);
     TalkClose();
     SetEntityAnim(ENTITY_DOUG, ANIMATION_DOUG_WALK);
@@ -117,7 +117,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_GOOD, FALSE);
     WaitFrames(60 * 4);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     switch (var_1)
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
@@ -157,7 +157,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_CookingFestival_Judging_NextContestantAnn);
     TalkClose();
     SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_WALK);
@@ -171,7 +171,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_GOOD, FALSE);
     WaitFrames(60 * 4);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     switch (var_1)
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
@@ -211,7 +211,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_CookingFestival_Judging_NextContestantLillia);
     TalkClose();
     SetEntityAnim(ENTITY_LILLIA, ANIMATION_LILLIA_WALK);
@@ -225,7 +225,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_GOOD, FALSE);
     WaitFrames(60 * 4);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     switch (var_1)
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
@@ -265,7 +265,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     TalkMessage(gText_FestivalEvent_CookingFestival_Judging_NextContestantManna);
     TalkClose();
     SetEntityAnim(ENTITY_MANNA, ANIMATION_MANNA_WALK);
@@ -279,7 +279,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_GOOD, FALSE);
     WaitFrames(60 * 4);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     switch (var_1)
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
@@ -319,7 +319,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (VarGet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED) == FALSE)
     {
         TalkMessage(gText_FestivalEvent_CookingFestival_Judging_FinalContestantKaren);
@@ -355,7 +355,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
             break;
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GOURMET);
+    SetTalkNameplateCharacter(ENTITY_GOURMET);
     switch (var_1)
     {
         case FESTIVAL_COOKING_DISH_CATEGORY_JUICE:
@@ -391,7 +391,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_CookingFestival_Judging_MrGourmetHasTastedEverythingNow);
         TalkClose();
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -413,7 +413,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
         SetEntityFacing(ENTITY_GOURMET, FACING_DOWN);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_CookingFestival_Judging_FinallyPlayer);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -427,7 +427,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
         StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_THINKING, FALSE);
         WaitFrames(60);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_GOURMET);
+        SetTalkNameplateCharacter(ENTITY_GOURMET);
         SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
         TalkMessage(gText_FestivalEvent_CookingFestival_Judging_GourmetBeginsPlayerEvaluation);
         TalkClose();
@@ -444,7 +444,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
                 StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_GOOD, FALSE);
                 WaitFrames(60 * 4);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_GOURMET);
+                SetTalkNameplateCharacter(ENTITY_GOURMET);
                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
                 TalkMessage(gText_FestivalEvent_CookingFestival_Judging_ThisIsAmazinglyFabulousYouCan);
                 TalkClose();
@@ -461,7 +461,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
                 StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_GOOD, FALSE);
                 WaitFrames(60 * 4);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_GOURMET);
+                SetTalkNameplateCharacter(ENTITY_GOURMET);
                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_HAPPY);
                 TalkMessage(gText_FestivalEvent_CookingFestival_Judging_DeliciousYouCouldBecomeAProfessional);
                 TalkClose();
@@ -474,7 +474,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
                 WaitFrames(60);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_GOURMET);
+                SetTalkNameplateCharacter(ENTITY_GOURMET);
                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
                 TalkMessage(gText_FestivalEvent_CookingFestival_Judging_ThisIsTrulyHomemadeVeryGood);
                 TalkClose();
@@ -490,7 +490,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
                 StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_THINKING, TRUE);
                 WaitFrames(60);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_GOURMET);
+                SetTalkNameplateCharacter(ENTITY_GOURMET);
                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_NORMAL);
                 TalkMessage(gText_FestivalEvent_CookingFestival_Judging_MmmmSomethingIsMissingWhatCould);
                 TalkClose();
@@ -507,7 +507,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
                 StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_BAD, FALSE);
                 WaitFrames(60 * 4);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_GOURMET);
+                SetTalkNameplateCharacter(ENTITY_GOURMET);
                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_AFRAID);
                 TalkMessage(gText_FestivalEvent_CookingFestival_Judging_AhIHaveNothingToSay);
                 TalkClose();
@@ -522,7 +522,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
                 StartEntityEffect(ENTITY_GOURMET, ENTITY_EMOTE_ANGRY, TRUE);
                 WaitFrames(60);
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_GOURMET);
+                SetTalkNameplateCharacter(ENTITY_GOURMET);
                 SetTalkPortrait(TALK_PORTRAIT_GOURMET_ANGRY);
                 TalkMessage(gText_FestivalEvent_CookingFestival_Judging_ThisIsAWrongThemeYoure);
                 TalkClose();
@@ -548,7 +548,7 @@ void EventScript_1128_FestivalEvent_CookingFestival_Judging(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_CookingFestival_Judging_MrGourmetHasTastedEverythingNow);
         TalkClose();
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

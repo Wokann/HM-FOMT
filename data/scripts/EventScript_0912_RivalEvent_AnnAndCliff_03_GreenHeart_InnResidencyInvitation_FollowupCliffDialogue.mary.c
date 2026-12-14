@@ -9,9 +9,9 @@ void EventScript_0912_RivalEvent_AnnAndCliff_03_GreenHeart_InnResidencyInvitatio
     SetEntityFacing(ENTITY_CLIFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_CLIFF);
+    SetTalkNameplateCharacter(ENTITY_CLIFF);
     TalkMessage(gText_RivalEvent_AnnAndCliff_03_GreenHeart_InnResidencyInvitation_FollowupCliffDialogue_CliffExplainsHeNowLivesInAnInnGuestRoom);
     TalkClose();
     SetEntityFacing(ENTITY_CLIFF, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_CLIFF);
+    MarkNpcSpokenTo(ENTITY_CLIFF);
 }

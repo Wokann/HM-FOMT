@@ -6,21 +6,21 @@
 
 void EventScript_1315_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Manna(void)
 {
-    if (HasMetNpc(CHARACTER_MANNA) == FALSE)
+    if (HasMetNpc(ENTITY_MANNA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     TalkMessageSlow(gText_FestivalEvent_NewYearsEve_NoodleFestivalDialogue_Manna);
     ClearTalkPortrait();
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_MANNA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_MANNA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MANNA, 5);
+        AddNpcFriendship(ENTITY_MANNA, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_MANNA);
+    MarkNpcSpokenTo(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
 }

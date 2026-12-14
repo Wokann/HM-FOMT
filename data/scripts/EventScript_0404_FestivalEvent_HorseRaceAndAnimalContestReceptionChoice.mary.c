@@ -15,11 +15,11 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
         {
             if (!(var_1 == 18 && var_2 == 1))
             {
-                MarkNpcSpokenTo(CHARACTER_THOMAS);
+                MarkNpcSpokenTo(ENTITY_THOMAS);
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_AreYouReadyToRaceOr);
                 TalkClose();
                 TalkOpen();
@@ -30,7 +30,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                         TalkClose();
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureReadyToBegin);
                         TalkClose();
                         TalkOpen();
@@ -41,7 +41,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                SetTalkNameplateCharacter(ENTITY_THOMAS);
                                 TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_GreatLetsStartThen);
                                 TalkClose();
                                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -85,7 +85,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                                SetTalkNameplateCharacter(ENTITY_THOMAS);
                                 TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureNotReadyAfterAll);
                                 TalkClose();
                                 break;
@@ -95,7 +95,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                         TalkClose();
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_BettingScreenSelectButtonInstructions);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -141,7 +141,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
                             TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeConfirmation);
                             TalkClose();
                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -153,7 +153,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
                             TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_ExchangeBlockedWhileHoldingItem);
                             TalkClose();
                         }
@@ -162,7 +162,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                         TalkClose();
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureNotReadyAfterAll);
                         TalkClose();
                         break;
@@ -170,11 +170,11 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
             }
             else
             {
-                MarkNpcSpokenTo(CHARACTER_THOMAS);
+                MarkNpcSpokenTo(ENTITY_THOMAS);
                 SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                 TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeInquiry);
 #elif defined(REGION_DE)
@@ -191,7 +191,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                             TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_MedalExchangeConfirmation);
 #elif defined(REGION_DE)
@@ -207,7 +207,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                            SetTalkNameplateCharacter(ENTITY_THOMAS);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                             TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_ExchangeBlockedWhileHoldingItem);
 #elif defined(REGION_DE)
@@ -220,7 +220,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                         TalkClose();
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SoYoureNotReadyAfterAll);
                         TalkClose();
                         break;
@@ -234,14 +234,14 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                 if (!(var_1 == 18 && var_2 == 1))
                 {
                     var_4 = GetContestAnimalIndex(ANIMAL_KIND_COW);
-                    if (HasMetNpc(CHARACTER_BARLEY) == FALSE)
+                    if (HasMetNpc(ENTITY_BARLEY) == FALSE)
                     {
-                        MarkNpcSpokenTo(CHARACTER_BARLEY);
+                        MarkNpcSpokenTo(ENTITY_BARLEY);
                     }
                     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                     TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_CowContestJudgingStartPrompt);
                     TalkClose();
                     TalkOpen();
@@ -252,15 +252,15 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                            SetTalkNameplateCharacter(ENTITY_BARLEY);
                             TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_GreatLetsGetStartedThen);
                             TalkClose();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                            if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+                            if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
                             {
-                                AddNpcFriendship(CHARACTER_BARLEY, 5);
+                                AddNpcFriendship(ENTITY_BARLEY, 5);
                             }
-                            MarkNpcSpokenTo(CHARACTER_BARLEY);
+                            MarkNpcSpokenTo(ENTITY_BARLEY);
                             SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
                             if (GetAnimalAffection(ANIMAL_KIND_COW, var_4) >= 200)
                             {
@@ -279,14 +279,14 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                            SetTalkNameplateCharacter(ENTITY_BARLEY);
                             TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_LetMeKnowWhenYoureReady);
                             TalkClose();
-                            if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+                            if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
                             {
-                                AddNpcFriendship(CHARACTER_BARLEY, 5);
+                                AddNpcFriendship(ENTITY_BARLEY, 5);
                             }
-                            MarkNpcSpokenTo(CHARACTER_BARLEY);
+                            MarkNpcSpokenTo(ENTITY_BARLEY);
                             SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
                             break;
                     }
@@ -305,14 +305,14 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                     if (!(var_1 == 18 && var_2 == 1))
                     {
                         var_5 = GetContestAnimalIndex(ANIMAL_KIND_SHEEP);
-                        if (HasMetNpc(CHARACTER_BARLEY) == FALSE)
+                        if (HasMetNpc(ENTITY_BARLEY) == FALSE)
                         {
-                            MarkNpcSpokenTo(CHARACTER_BARLEY);
+                            MarkNpcSpokenTo(ENTITY_BARLEY);
                         }
                         SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                        SetTalkNameplateCharacter(ENTITY_BARLEY);
 #if defined(BUGFIX) || defined(REGION_JP)
                         // The shared overseas prompt names cows even at the sheep reception.
                         TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_SheepContestJudgingStartPrompt);
@@ -328,15 +328,15 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                                SetTalkNameplateCharacter(ENTITY_BARLEY);
                                 TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_GreatLetsGetStartedThen);
                                 TalkClose();
                                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+                                if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
                                 {
-                                    AddNpcFriendship(CHARACTER_BARLEY, 5);
+                                    AddNpcFriendship(ENTITY_BARLEY, 5);
                                 }
-                                MarkNpcSpokenTo(CHARACTER_BARLEY);
+                                MarkNpcSpokenTo(ENTITY_BARLEY);
                                 SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
                                 if (GetAnimalAffection(ANIMAL_KIND_SHEEP, var_5) >= 200)
                                 {
@@ -355,14 +355,14 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                                SetTalkNameplateCharacter(ENTITY_BARLEY);
                                 TalkMessage(gText_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice_LetMeKnowWhenYoureReady);
                                 TalkClose();
-                                if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+                                if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
                                 {
-                                    AddNpcFriendship(CHARACTER_BARLEY, 5);
+                                    AddNpcFriendship(ENTITY_BARLEY, 5);
                                 }
-                                MarkNpcSpokenTo(CHARACTER_BARLEY);
+                                MarkNpcSpokenTo(ENTITY_BARLEY);
                                 SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
                                 break;
                         }

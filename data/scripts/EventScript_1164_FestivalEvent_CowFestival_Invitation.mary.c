@@ -23,7 +23,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FestivalEvent_CowFestival_Invitation_NoCows);
         TalkClose();
     }
@@ -54,7 +54,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_FestivalEvent_CowFestival_Invitation_OnlyCalves);
             TalkClose();
         }
@@ -64,7 +64,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FestivalEvent_CowFestival_Invitation_EligibleCowAvailable);
                 TalkClose();
                 TalkOpen();
@@ -74,7 +74,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                     TalkMessage(gText_FestivalEvent_CowFestival_Invitation_WillYouSelectACowThen);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -98,7 +98,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                     TalkMessage(gText_FestivalEvent_CowFestival_Invitation_ThatsTooBadIThoughtYou);
                     TalkClose();
                 }
@@ -107,7 +107,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FestivalEvent_CowFestival_Invitation_NoEligibleAdultCow);
                 TalkClose();
             }
@@ -131,7 +131,7 @@ void EventScript_1164_FestivalEvent_CowFestival_Invitation(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FestivalEvent_CowFestival_Invitation_IllBringThisCowWithMe);
         TalkClose();
         SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);

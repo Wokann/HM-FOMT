@@ -3792,108 +3792,6 @@ typedef enum MaryTalkPortraitId
     TALK_PORTRAIT_BARLEY_AFRAID = 183,
 } MaryTalkPortraitId;
 
-/* One-based character-name IDs. All four targets use the same physical order.
- * ID 34 is the same Inner Inn cook linked from A Wonderful Life in every
- * target. Mary-C uses `LOU_OR_RUBY` as the neutral cross-title identity:
- * FoMT-US and the current English remakes use `Lou`; AWL-US introduced `Ruby`,
- * which MFoMT-US and the DS-era English releases continued to use. Both
- * Japanese ROMs use `ルウ`.
- * No Latin-script spelling is inferred from the Japanese text. Van remains ID 33.
- *
- * 从 1 开始的人物名 ID。四个目标使用相同的物理顺序；编号 34 在四版中均为
- * 《A Wonderful Life》联动而来的同一位 Inner Inn 厨师。Mary-C 采用中立的
- * `LOU_OR_RUBY` 作为跨作品统一标识：FoMT-US 最初使用 `Lou`；AWL-US 改用
- * `Ruby`，MFoMT-US 及 DS 时代英文作品继续沿用 `Ruby`；近年的英文重制版则
- * 重新统一为 `Lou`。两个日版 ROM 均写作 `ルウ`，本项目不从日文自行推导
- * 拉丁字母拼法。Van 在四版中均为编号 33。 */
-typedef enum MaryCharacterId
-{
-    CHARACTER_LILLIA = 1,
-    CHARACTER_RICK = 2,
-    CHARACTER_POPURI = 3,
-    CHARACTER_BARLEY = 4,
-    CHARACTER_MAY = 5,
-    CHARACTER_SAIBARA = 6,
-    CHARACTER_GRAY = 7,
-    CHARACTER_DUKE = 8,
-    CHARACTER_MANNA = 9,
-    CHARACTER_BASIL = 10,
-    CHARACTER_ANNA = 11,
-    CHARACTER_MARY = 12,
-    CHARACTER_THOMAS = 13,
-    CHARACTER_HARRIS = 14,
-    CHARACTER_ELLEN = 15,
-    CHARACTER_STU = 16,
-    CHARACTER_JEFF = 17,
-    CHARACTER_SASHA = 18,
-    CHARACTER_KAREN = 19,
-    CHARACTER_DOCTOR = 20,
-    CHARACTER_ELLI = 21,
-    CHARACTER_CARTER = 22,
-    CHARACTER_CLIFF = 23,
-    CHARACTER_DOUG = 24,
-    CHARACTER_ANN = 25,
-    CHARACTER_KAI = 26,
-    CHARACTER_GOTZ = 27,
-    CHARACTER_ZACK = 28,
-    CHARACTER_WON = 29,
-    CHARACTER_GOURMET = 30,
-    CHARACTER_HARVEST_GODDESS = 31,
-    CHARACTER_KAPPA = 32,
-
-    CHARACTER_VAN = 33,
-    CHARACTER_LOU_OR_RUBY = 34,
-
-    CHARACTER_CHILD = 35,
-    CHARACTER_STAID = 36,
-    CHARACTER_NAPPY = 37,
-    CHARACTER_BOLD = 38,
-    CHARACTER_CHEF = 39,
-    CHARACTER_AQUA = 40,
-    CHARACTER_HOGGY = 41,
-    CHARACTER_TIMID = 42,
-} MaryCharacterId;
-
-/* Static runtime entity IDs shared by all four targets. Entity 0 is the
- * player actor; IDs 1-42 are the scene-entity counterparts of the complete
- * MaryCharacterId domain. Their order is confirmed by the FoMT-US native name
- * table and by matching entity/character calls throughout all four vanilla
- * script sets. The native lookup implementations at FoMT-US 0x0801FD00,
- * FoMT-JP 0x0801FA94, MFoMT-US 0x0801FE88, and MFoMT-JP 0x0801FCFC directly
- * read `entity_pointer_table[entity_id]` without checking an enum maximum.
- * Runtime IDs above 42 therefore select layout-dependent farm-animal,
- * contest, or temporary-event slots rather than members of one finite stable
- * enum. Four stable farm-object assignments are independently confirmed by
- * the native horse and HeldItem implementations and by all four script sets:
- * 43 is the dog, 44 is the horse, 45 is the thrown Frisbee tracked by the
- * adult-dog AI, 46-53 are coop chicken slots 1-8, 54-69 are shared barn
- * cow/sheep slots 1-16, and 74 is the basket. The barn range is
- * independently confirmed by all four script sets: they consistently address
- * the entity as `54 + MaryAnimalSlotIndex` in cow/sheep interaction, birth,
- * pregnancy, and festival flows. Other observed upper IDs use stable
- * `ENTITY_<id>` placeholders until each slot or range is independently
- * established. No shipped script passes 45 to an entity callable because
- * native Frisbee-play code constructs and manages that actor directly. IDs 70-75 are reused by
- * unrelated Harvest Goddess family scenes, livestock births, several animal
- * festivals, and cooking-festival scenes; 94-97 are tutorial-layout actors.
- * Those layout-local IDs must not acquire one global semantic name.
- *
- * 四个目标版本共用的固定运行时实体 ID。实体 0 是玩家角色；1-42 是完整
- * MaryCharacterId 域在场景实体系统中的对应编号。其顺序由 FoMT-US 原生姓名表
- * 以及四套原版脚本中相互对应的实体／人物调用共同确认。FoMT-US
- * 0x0801FD00、FoMT-JP 0x0801FA94、MFoMT-US 0x0801FE88 与 MFoMT-JP
- * 0x0801FCFC 的原生查询实现都会直接读取
- * `entity_pointer_table[entity_id]`，并不检查某个枚举上限。因此 42 以上的
- * 运行时 ID 是随布局变化的农场动物、比赛或临时事件槽，而不是一个有限且稳定
- * 的枚举。原生马匹与 HeldItem 实现以及四套脚本已独立确认四组稳定农场对象：
- * 43 是狗、44 是马、45 是成年狗 AI 追踪的飞盘投掷实体，46-53 是鸡舍的第
- * 1-8 个鸡槽、54-69 是牛羊共用的牛羊舍第 1-16 个槽、74 是篮子。四套脚本
- * 均在牛羊互动、生产、怀孕与比赛流程中
- * 一致使用 `54 + MaryAnimalSlotIndex`，由此独立确认牛羊舍范围。其他高位 ID
- * 在各槽或范围得到独立确认前，使用稳定的 `ENTITY_<编号>` 占位常量。四套原版脚本
- * 均未把 45 传给实体 callable，是因为原生飞盘游戏代码会直接创建并管理该实体；70-75 会在女神家庭事件、家畜生产、多个动物节
- * 与料理节场景之间复用，94-97 则是教程布局角色。这些布局局部 ID 不能获得
- * 一个虚假的全局语义名称。 */
 typedef enum MaryEntityId
 {
     ENTITY_PLAYER = 0,
@@ -3941,7 +3839,7 @@ typedef enum MaryEntityId
     ENTITY_TIMID = 42,
     ENTITY_FARM_DOG = 43,
     ENTITY_FARM_HORSE = 44,
-    ENTITY_FRISBEE = 45,
+    ENTITY_WILD_DOG = 45,
     ENTITY_ANIMAL_CHICKEN_SLOT_1 = 46,
     ENTITY_ANIMAL_CHICKEN_SLOT_2 = 47,
     ENTITY_ANIMAL_CHICKEN_SLOT_3 = 48,
@@ -3978,19 +3876,7 @@ typedef enum MaryEntityId
     ENTITY_TUTORIAL_YOUNG_ANIMAL = 97,
 } MaryEntityId;
 
-/* Entity 45 is allocated by the native object-construction path at FoMT-US
- * 0x08013DC8 with runtime ID 45. The adult-dog update routine at 0x080204CC
- * exclusively looks up that ID as its moving pursuit/contact target, while
- * the same gameplay subsystem supplies the player's Frisbee charge and
- * release animations. No other entity role uses ID 45. The replaced ENTITY_45
- * spelling is not retained; a raw integer can still request that physical ID.
- *
- * FoMT-US 0x08013DC8 的原生对象构造路径会以运行时 ID 45 分配此实体；成年狗
- * 更新函数 0x080204CC 只把该 ID 作为移动追逐／接触目标查询，同一玩法子系统
- * 同时提供主角的飞盘蓄力与释放动画。没有其他实体角色使用 ID 45。旧的
- * ENTITY_45 名称不再保留；需要时仍可直接写物理整数。 */
-
-/* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
+ /* Entity slots 70-73 form a reusable four-slot visual-effect group. MFoMT
  * uses all four for the farmhouse mirror transformation, the opening-event
  * transformation and a New Year's nightmare; FoMT also reuses slot 70 for
  * Harvest Goddess appearance effects. Their stable meaning is therefore the
@@ -4019,16 +3905,6 @@ typedef enum MaryEntityId
  * 运行时实体 75 是持久化的球实体。四个目标中它都能位于任意地图；被带进矿层
  * 时会向随机矿层生成器提供占用矩形；节日复用当前地图时又会被移到篮子和农场狗
  * 旁边。该行为在完整物品域中唯一对应可移动的 ITEM_ARTICLE_BALL。 */
-
-/* Character IDs 1-42 are the corresponding stable subset of runtime entity
- * IDs. This compiler-only relation lets a local used by both character and
- * scene-entity callables keep the narrower character symbols. It emits no
- * bytecode and does not claim that temporary entity slots are characters.
- *
- * 人物 ID 1-42 是运行时实体 ID 中一一对应的稳定子域。该编译器元数据使同时传给
- * 人物与场景实体 callable 的局部值仍能保留较窄的人物符号。它不生成字节码，也
- * 不会把临时事件实体槽误认成人物。 */
-mary_type_subset(MaryCharacterId, MaryEntityId);
 
 /* Harvest Sprite task values are shared by all four targets. The order is
  * confirmed by the engine Task enum and by each ROM's hiring dialogue.

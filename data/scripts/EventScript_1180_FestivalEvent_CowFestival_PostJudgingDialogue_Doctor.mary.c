@@ -9,16 +9,16 @@ void EventScript_1180_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor(void)
     int var_0;
     var_0 = GetContestAnimalIndex(ANIMAL_KIND_COW);
     GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_COW, var_0);
-    if (HasMetNpc(CHARACTER_DOCTOR) == FALSE)
+    if (HasMetNpc(ENTITY_DOCTOR) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_DOCTOR);
+        MarkNpcSpokenTo(ENTITY_DOCTOR);
     }
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+        SetTalkNameplateCharacter(ENTITY_DOCTOR);
         TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor_IfACowEverStepsOn);
     }
     else
@@ -27,22 +27,22 @@ void EventScript_1180_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+            SetTalkNameplateCharacter(ENTITY_DOCTOR);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor_PraisesSelectedCowsMilk);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+            SetTalkNameplateCharacter(ENTITY_DOCTOR);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor_ExpectedSelectedCowToWin);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_DOCTOR) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_DOCTOR) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_DOCTOR, 5);
+        AddNpcFriendship(ENTITY_DOCTOR, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
     SetEntityFacing(ENTITY_DOCTOR, FACING_DOWN);
 }

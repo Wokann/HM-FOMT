@@ -9,9 +9,9 @@ void EventScript_0951_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_Foll
     SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_FollowupDoctorDialogue_DoctorAdmitsHeHasACold);
     TalkClose();
     SetEntityFacing(ENTITY_DOCTOR, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
 }

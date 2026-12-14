@@ -8,7 +8,7 @@ void EventScript_0239_LocationInteraction_ClinicDoctorRoomLocked(void)
 {
     int var_0;
     var_0 = FALSE;
-    if (GetNpcFriendship(CHARACTER_DOCTOR) <= 100)
+    if (GetNpcFriendship(ENTITY_DOCTOR) <= 100)
     {
         var_0 = FALSE;
     }

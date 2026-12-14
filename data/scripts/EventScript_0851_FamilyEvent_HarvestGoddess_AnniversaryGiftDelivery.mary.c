@@ -8,7 +8,7 @@ void EventScript_0851_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_HARVEST_GODDESS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
@@ -52,6 +52,6 @@ void EventScript_0851_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery(void)
         TalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery_HandsOccupiedReminder);
         TalkClose();
     }
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     SetEntityFacing(ENTITY_HARVEST_GODDESS, FACING_DOWN);
 }

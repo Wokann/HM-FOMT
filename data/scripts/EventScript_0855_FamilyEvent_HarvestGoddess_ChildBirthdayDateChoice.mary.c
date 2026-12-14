@@ -8,9 +8,9 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_HARVEST_GODDESS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
     TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_WorkCompletionPrompt);
     TalkClose();
@@ -21,7 +21,7 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
             TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_DateQuestion);
             TalkClose();
@@ -30,11 +30,11 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    AddCharacterLove(CHARACTER_HARVEST_GODDESS, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
                     TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectPlayerBirthdayResponse);
                     TalkClose();
@@ -64,11 +64,11 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
-                    AddCharacterLove(CHARACTER_HARVEST_GODDESS, mary_negated_int(-2000));
-                    AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                    AddCharacterLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-2000));
+                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
                     TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectHarvestGoddessBirthdayResponse);
                     TalkClose();
@@ -98,11 +98,11 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
                     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_3:
-                    AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
-                    AddNpcFriendship(CHARACTER_CHILD, 20);
+                    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
+                    AddNpcFriendship(ENTITY_CHILD, 20);
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                     TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_CorrectChildBirthdayResponseAndMeal);
                     TalkClose();
@@ -118,7 +118,7 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
                     }
                     WaitFrames(60);
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                     TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_HarvestGoddessWondersIfChildWillFly);
                     TalkClose();
@@ -149,7 +149,7 @@ void EventScript_0855_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
             TalkMessage(gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_StillWorkingResponse);
             TalkClose();

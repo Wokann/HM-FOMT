@@ -17,7 +17,7 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_RickBlocksExitBeforeFireworksFestival);
             TalkClose();
             return;
@@ -67,7 +67,7 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_ZACK);
+                SetTalkNameplateCharacter(ENTITY_ZACK);
                 TalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_ZackBlocksExitBeforeBeachDayFestival);
                 TalkClose();
                 SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
@@ -79,12 +79,12 @@ void EventScript_0107_LocationTransition_EnterBeachCottageWithFestivalExitGuardA
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
                 {
-                    AddNpcFriendship(CHARACTER_THOMAS, 20);
-                    AddNpcFriendship(CHARACTER_JEFF, 20);
-                    AddNpcFriendship(CHARACTER_SASHA, 20);
-                    AddNpcFriendship(CHARACTER_KAI, 20);
-                    AddNpcFriendship(CHARACTER_POPURI, 20);
-                    AddNpcFriendship(CHARACTER_ZACK, 20);
+                    AddNpcFriendship(ENTITY_THOMAS, 20);
+                    AddNpcFriendship(ENTITY_JEFF, 20);
+                    AddNpcFriendship(ENTITY_SASHA, 20);
+                    AddNpcFriendship(ENTITY_KAI, 20);
+                    AddNpcFriendship(ENTITY_POPURI, 20);
+                    AddNpcFriendship(ENTITY_ZACK, 20);
                 }
                 TalkOpen();
                 TalkMessage(gText_LocationTransition_EnterBeachCottageWithFestivalExitGuardAndEventStateCleanup_BeachDayFestivalConcludesAndReturnsPlayerToWork);

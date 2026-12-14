@@ -35,7 +35,7 @@ void EventScript_0816_AchievementEvent_Collection_HarvestGoddessJewelsExchange(v
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     TalkMessage(gText_AchievementEvent_Collection_HarvestGoddessJewelsExchange_GoddessExchangesJewelsForGoddessGem);
     TalkClose();

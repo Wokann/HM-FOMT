@@ -8,11 +8,11 @@ void EventScript_0675_FamilyEvent_Karen_ChildFirstSteps_FollowupKarenDialogue(vo
 {
     SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_FamilyEvent_Karen_ChildFirstSteps_FollowupKarenDialogue_KarenSaysBabiesGrowQuickly);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_KAREN);
+    MarkNpcSpokenTo(ENTITY_KAREN);
     SetEntityFacing(ENTITY_KAREN, FACING_LEFT);
 }

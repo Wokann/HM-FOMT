@@ -77,9 +77,9 @@ void EventScript_1307_FestivalEvent_StockingGift_ThomasDelivery(void)
     VarSet(VAR_THOMAS_STOCKING_DELIVERY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     WaitFrames(60 * 2);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (VarGet(VAR_HAS_STOCKING) == FALSE)
     {
         TalkMessage(gText_FestivalEvent_StockingGift_ThomasDelivery_NoStockingInstalled);
@@ -114,7 +114,7 @@ void EventScript_1307_FestivalEvent_StockingGift_ThomasDelivery(void)
                     break;
             }
             VarSet(VAR_THOMAS_STOCKING_GIFT_SELECTION, THOMAS_STOCKING_GIFT_NONE);
-            AddNpcFriendship(CHARACTER_THOMAS, 20);
+            AddNpcFriendship(ENTITY_THOMAS, 20);
             CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
         }
         else

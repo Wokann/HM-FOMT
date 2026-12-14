@@ -9,9 +9,9 @@ void EventScript_0949_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_Foll
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall_FollowupStuDialogue_StuRespectsDoctorForHisKindness);
     TalkClose();
     SetEntityFacing(ENTITY_STU, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_STU);
+    MarkNpcSpokenTo(ENTITY_STU);
 }

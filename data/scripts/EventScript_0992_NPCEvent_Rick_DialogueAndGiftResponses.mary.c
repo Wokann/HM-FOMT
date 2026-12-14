@@ -11,12 +11,12 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
     var_2 = GetEntityFacing(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_RICK);
-    if (HasMetNpc(CHARACTER_RICK) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_RICK);
+    if (HasMetNpc(ENTITY_RICK) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
         TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAndFamilyToNewFarmer);
-        MarkNpcSpokenTo(CHARACTER_RICK);
+        MarkNpcSpokenTo(ENTITY_RICK);
     }
     else
     {
@@ -340,7 +340,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_RICK))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_RICK))
             {
                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
@@ -391,7 +391,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_RICK) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_RICK) == FALSE)
             {
                 switch (var_0)
                 {
@@ -463,7 +463,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_RICK))
+            if (IsCharacterBirthdayToday(ENTITY_RICK))
             {
                 var_1 *= 5;
             }
@@ -471,13 +471,13 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_RICK, var_1);
+            AddNpcFriendship(ENTITY_RICK, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_RICK);
+            MarkNpcGifted(ENTITY_RICK);
         }
         else
         {
@@ -506,7 +506,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         case MAP_SOUTH_SIDE_TOWN:
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                     TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksHowKarenIsAfterHerMarriageToPlayer);
@@ -521,7 +521,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                         TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInvitesPlayerToPoultryFarmStore);
@@ -536,7 +536,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                             TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickComplainsAboutDailyChickenFeedingWork);
@@ -551,7 +551,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickSaysKarenHasBeenHisBestFriendSinceChildhood);
@@ -566,7 +566,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_3_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
                                                     TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRealizesKarenIsImportantToHim);
@@ -581,7 +581,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_RICK_SURPRISED);
                                                         TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWorriesKarenHasBeenQuiet);
@@ -596,7 +596,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
                                                             TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageFirstConversation);
@@ -617,7 +617,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         case MAP_NORTH_SIDE_TOWN:
                             if ((VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED) && VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SUNDAY)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                     TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAndKarenRivalMarriageNorthSideTownSundayFirstConversation);
@@ -637,7 +637,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                         TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation);
@@ -653,7 +653,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         case MAP_POULTRY_FARM_HOUSE_1F:
                             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                     TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriFirstConversation);
@@ -668,7 +668,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                                         TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickOpposesKaiAfterPopuriAndKaiRivalEvent02FirstConversation);
@@ -685,7 +685,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_SEASON) == SEASON_SUMMER)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickWelcomesMarriedPopurisSummerVisitFirstConversation);
@@ -698,7 +698,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDiscussesMarriedPopurisLettersOutsideSummerFirstConversation);
@@ -712,7 +712,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
                                             TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickDislikesKaiBeforePopurisMarriageFirstConversation);
@@ -729,7 +729,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                         case MAP_POULTRY_FARM_HOUSE_2F:
                             if (VarGet(VAR_WEATHER_TODAY) == WEATHER_RAIN || VarGet(VAR_WEATHER_TODAY) == WEATHER_SNOW)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                     TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FBadWeatherFirstConversation);
@@ -744,7 +744,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_TUESDAY)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                         TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickPoultryFarmHouse2FClearWeatherFirstConversation);
@@ -758,7 +758,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_ROSE_SQUARE:
-                            if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickRoseSquareFirstConversation);
@@ -770,7 +770,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_INN_1F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInn1FFirstConversation);
@@ -782,7 +782,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_BLACKSMITH:
-                            if (WasNpcSpokenToJustNow(CHARACTER_RICK) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_RICK) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
                                 TalkMessage(gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithFirstConversation);
@@ -794,7 +794,7 @@ void EventScript_0992_NPCEvent_Rick_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_RICK);
+                    MarkNpcSpokenTo(ENTITY_RICK);
                 }
             }
         }

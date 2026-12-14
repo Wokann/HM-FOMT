@@ -16,12 +16,12 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
         CallScript(EventScript_1204_FestivalEvent_MusicFestival_EntryCheck_Carter);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
-    if (HasMetNpc(CHARACTER_CARTER) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_CARTER);
+    if (HasMetNpc(ENTITY_CARTER) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
         TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_CARTER);
+        MarkNpcSpokenTo(ENTITY_CARTER);
     }
     else
     {
@@ -348,7 +348,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_CARTER))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_CARTER))
             {
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -399,7 +399,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_CARTER) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_CARTER) == FALSE)
             {
                 switch (var_0)
                 {
@@ -471,7 +471,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_CARTER))
+            if (IsCharacterBirthdayToday(ENTITY_CARTER))
             {
                 var_1 *= 5;
             }
@@ -479,8 +479,8 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_CARTER, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_CARTER) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_CARTER) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_CARTER, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_CARTER) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_CARTER) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_RecipeTeachingStrawberryMilk);
@@ -491,7 +491,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_CARTER);
+            MarkNpcGifted(ENTITY_CARTER);
         }
         else
         {
@@ -538,9 +538,9 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                             case MAP_NORTH_SIDE_TOWN:
                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 10)
                                 {
-                                    if (GetNpcFriendship(CHARACTER_CARTER) <= 100)
+                                    if (GetNpcFriendship(ENTITY_CARTER) <= 100)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                             TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendship0To100FirstConversation);
@@ -553,9 +553,9 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_CARTER) > 100)
+                                        if (GetNpcFriendship(ENTITY_CARTER) > 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFriendshipAbove100FirstConversation);
@@ -574,7 +574,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation);
@@ -587,7 +587,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyFirstConversation);
@@ -610,7 +610,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                     switch (var_3)
                                     {
                                         case CHOICE_OPTION_1:
-                                            if (GetNpcFriendship(CHARACTER_CARTER) <= 100)
+                                            if (GetNpcFriendship(ENTITY_CARTER) <= 100)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingIntroduction);
@@ -631,7 +631,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_CARTER) > 100 && GetNpcFriendship(CHARACTER_CARTER) <= 200)
+                                                if (GetNpcFriendship(ENTITY_CARTER) > 100 && GetNpcFriendship(ENTITY_CARTER) <= 200)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -681,7 +681,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CLIFF_LEAVES_MINERAL_TOWN_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
                                                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffLeavesFirstConversation);
@@ -696,7 +696,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                                                     TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAfterCliffPermanentEmploymentFirstConversation);
@@ -709,7 +709,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                                     TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentFirstConversation);
@@ -728,7 +728,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_TUESDAY)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);
                                                     TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningTuesdayFirstConversation);
@@ -743,7 +743,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_WEDNESDAY)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                                         TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningWednesdayFirstConversationPart1);
@@ -758,9 +758,9 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetNpcFriendship(CHARACTER_CARTER) <= 100)
+                                                    if (GetNpcFriendship(ENTITY_CARTER) <= 100)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                                             TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendship0To100FirstConversation);
@@ -775,9 +775,9 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetNpcFriendship(CHARACTER_CARTER) > 100)
+                                                        if (GetNpcFriendship(ENTITY_CARTER) > 100)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_CARTER) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                                                                 TalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchEveningOtherDayFriendshipAbove100FirstConversationPart1);
@@ -798,7 +798,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                 }
                                 break;
                         }
-                        MarkNpcSpokenTo(CHARACTER_CARTER);
+                        MarkNpcSpokenTo(ENTITY_CARTER);
                     }
                 }
             }

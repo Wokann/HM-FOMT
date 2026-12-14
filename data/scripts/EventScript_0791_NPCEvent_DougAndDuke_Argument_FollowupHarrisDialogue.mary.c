@@ -8,10 +8,10 @@ void EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue(void)
 {
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+    SetTalkNameplateCharacter(ENTITY_HARRIS);
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
-        if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
             TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue_StoppedFight_FirstTalk_HarrisRelievedFightEnded);
@@ -24,7 +24,7 @@ void EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue(void)
     }
     else
     {
-        if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_ANGRY);
             TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue_NotIntervened_FirstTalk_HarrisDecidesToIntervene);
@@ -36,7 +36,7 @@ void EventScript_0791_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue(void)
         }
     }
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_HARRIS);
+    MarkNpcSpokenTo(ENTITY_HARRIS);
     SetEntityFacing(ENTITY_HARRIS, FACING_RIGHT);
     return;
 }

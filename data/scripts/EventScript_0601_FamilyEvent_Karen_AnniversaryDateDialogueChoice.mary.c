@@ -42,9 +42,9 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_OpeningQuestion);
     TalkClose();
     TalkOpen();
@@ -52,12 +52,12 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_IncorrectSpouseBirthdayResponse);
             TalkClose();
             VarSet(VAR_KAREN_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
@@ -67,17 +67,17 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_KAREN, 3000);
+            AddCharacterLove(ENTITY_KAREN, 3000);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse);
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             if (IsPlayerHoldingNothing())
             {
                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
@@ -112,12 +112,12 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
             }
             break;
         case CHOICE_OPTION_3:
-            AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse);
             TalkClose();
             VarSet(VAR_KAREN_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
@@ -127,5 +127,5 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
     }
-    MarkNpcSpokenTo(CHARACTER_KAREN);
+    MarkNpcSpokenTo(ENTITY_KAREN);
 }

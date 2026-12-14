@@ -8,11 +8,11 @@ void EventScript_0723_NPCEvent_Manna_FlattersJeff_FollowupMannaDialogue(void)
 {
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
     TalkMessage(gText_NPCEvent_Manna_FlattersJeff_MannaRevealsJeffWasEasyToManipulate);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_MANNA);
+    MarkNpcSpokenTo(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
     return;
 }

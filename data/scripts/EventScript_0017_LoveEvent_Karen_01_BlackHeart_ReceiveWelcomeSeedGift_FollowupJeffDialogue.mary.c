@@ -12,9 +12,9 @@ void EventScript_0017_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_Follo
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_JEFF);
+    SetTalkNameplateCharacter(ENTITY_JEFF);
     TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupJeffDialogue);
     TalkClose();
     SetEntityFacing(ENTITY_JEFF, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_JEFF);
+    MarkNpcSpokenTo(ENTITY_JEFF);
 }

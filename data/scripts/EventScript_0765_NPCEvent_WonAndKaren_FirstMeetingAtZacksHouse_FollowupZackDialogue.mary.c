@@ -11,10 +11,10 @@ void EventScript_0765_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_FollowupZack
         SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ZACK_AFRAID);
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
         TalkMessage(gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_Zack_Followup_ZackLamentsMissingFreeOffer);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_ZACK);
+        MarkNpcSpokenTo(ENTITY_ZACK);
         SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
     }
 }

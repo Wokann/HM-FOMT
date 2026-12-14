@@ -62,7 +62,7 @@ void EventScript_0694_NPCEvent_Doctor_PlayerCollapseRecovery(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Doctor_PlayerCollapseRecovery_DoctorExplainsPlayerCollapsedFromFatigue);
     if (GetEntityLocation(ENTITY_CLIFF) == MAP_MINERAL_CLINIC_1F)
     {
@@ -89,7 +89,7 @@ void EventScript_0694_NPCEvent_Doctor_PlayerCollapseRecovery(void)
         TalkOpen();
     }
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Doctor_PlayerCollapseRecovery_DoctorAdvisesPacingWorkAndOrdersRest);
     TalkClose();
     WaitFrames(30);

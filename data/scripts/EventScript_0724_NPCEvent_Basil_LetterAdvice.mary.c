@@ -52,7 +52,7 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
     SetEntityFacing(ENTITY_BASIL, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_BASIL);
+    SetTalkNameplateCharacter(ENTITY_BASIL);
     TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilPacesWhileWorried);
     TalkClose();
     if (IsPlayerHoldingNothing() == TRUE)
@@ -84,14 +84,14 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
     WaitFrames(50);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_BASIL);
+    SetTalkNameplateCharacter(ENTITY_BASIL);
     TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilGreetsPlayerAndIntroducesDilemma);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_BASIL);
+    SetTalkNameplateCharacter(ENTITY_BASIL);
     TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilExplainsPoisonMushroomMisreading);
     SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
     TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilExplainsReadersComplaintLetter);
@@ -103,7 +103,7 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_BASIL);
+            SetTalkNameplateCharacter(ENTITY_BASIL);
             TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilAgreesToExplainReadersError);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -118,24 +118,24 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_BASIL);
+            SetTalkNameplateCharacter(ENTITY_BASIL);
             TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilThanksPlayerAndPreparesReply);
             TalkClose();
-            AddNpcFriendship(CHARACTER_BASIL, 20);
+            AddNpcFriendship(ENTITY_BASIL, 20);
             VarSet(VAR_BASIL_LETTER_ADVICE_CHOICE, BASIL_LETTER_ADVICE_EXPLAIN_ERROR);
             break;
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_BASIL);
+            SetTalkNameplateCharacter(ENTITY_BASIL);
             TalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilLosesConfidenceAfterApologyAdvice);
             TalkClose();
-            AddNpcFriendship(CHARACTER_BASIL, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
             VarSet(VAR_BASIL_LETTER_ADVICE_CHOICE, BASIL_LETTER_ADVICE_APOLOGIZE);
             break;
     }
     SetEntityFacing(ENTITY_BASIL, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_BASIL);
+    MarkNpcSpokenTo(ENTITY_BASIL);
     EnableScriptedNpcControl();
     VarSet(VAR_BASIL_LETTER_ADVICE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     SetEntityEventScript(ENTITY_BASIL, EventScript_0725_NPCEvent_Basil_LetterAdvice_FollowupBasilDialogue);

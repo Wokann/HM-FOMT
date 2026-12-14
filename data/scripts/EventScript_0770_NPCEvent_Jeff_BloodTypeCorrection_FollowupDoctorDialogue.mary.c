@@ -11,10 +11,10 @@ void EventScript_0770_NPCEvent_Jeff_BloodTypeCorrection_FollowupDoctorDialogue(v
         SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_SURPRISED);
-        SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+        SetTalkNameplateCharacter(ENTITY_DOCTOR);
         TalkMessage(gText_NPCEvent_Jeff_BloodTypeCorrection_Doctor_Followup_DoctorIsDisturbedByMedicalError);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_DOCTOR);
+        MarkNpcSpokenTo(ENTITY_DOCTOR);
         SetEntityFacing(ENTITY_DOCTOR, FACING_DOWN);
     }
 }

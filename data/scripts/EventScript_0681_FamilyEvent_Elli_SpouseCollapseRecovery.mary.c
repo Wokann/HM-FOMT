@@ -24,9 +24,9 @@ void EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_IN_BED_AWAKE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_SpouseCollapseRecovery_ElliBlamesPoorHealthManagement);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -41,15 +41,15 @@ void EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLI);
+    SetTalkNameplateCharacter(ENTITY_ELLI);
     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_ELLI);
+    ShowTalkHeartIndicator(ENTITY_ELLI);
     TalkMessage(gText_FamilyEvent_Elli_SpouseCollapseRecovery_ElliPlansToRestForDay);
     TalkClose();
     SetEntityAnim(ENTITY_ELLI, ANIMATION_ELLI_SETTLE_IN_BED);
     WaitFrames(60);
-    MarkNpcSpokenTo(CHARACTER_ELLI);
-    AddCharacterLove(CHARACTER_ELLI, mary_negated_int(-2000));
+    MarkNpcSpokenTo(ENTITY_ELLI);
+    AddCharacterLove(ENTITY_ELLI, mary_negated_int(-2000));
     VarSet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

@@ -14,7 +14,7 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
             SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_RiceCakeFestivalStartPrompt);
             if (IsPlayerHoldingNothing() == FALSE)
             {
@@ -33,10 +33,10 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasStartsRiceCakeFestival);
                     TalkClose();
-                    MarkNpcSpokenTo(CHARACTER_THOMAS);
+                    MarkNpcSpokenTo(ENTITY_THOMAS);
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     CallScript(EventScript_1066_FestivalEvent_NewYearRiceCakeFestival_Meal);
                     break;
@@ -44,10 +44,10 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartRiceCakeFestival);
                     TalkClose();
-                    MarkNpcSpokenTo(CHARACTER_THOMAS);
+                    MarkNpcSpokenTo(ENTITY_THOMAS);
                     SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                     break;
             }
@@ -59,7 +59,7 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
                 SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                SetTalkNameplateCharacter(ENTITY_THOMAS);
                 TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_NewYearsEveNoodleFestivalStartPrompt);
                 if (IsPlayerHoldingNothing() == FALSE)
                 {
@@ -78,10 +78,10 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
                         TalkClose();
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasStartsNoodleFestivalMeal);
                         TalkClose();
-                        MarkNpcSpokenTo(CHARACTER_THOMAS);
+                        MarkNpcSpokenTo(ENTITY_THOMAS);
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                         CallScript(EventScript_1309_FestivalEvent_NewYearsEve_NoodleFestivalMeal);
                         break;
@@ -89,10 +89,10 @@ void EventScript_0406_FestivalEvent_NewYearCelebration_StartChoice(void)
                         TalkClose();
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                        SetTalkNameplateCharacter(ENTITY_THOMAS);
                         TalkMessage(gText_FestivalEvent_NewYearCelebration_StartChoice_ThomasWaitsToStartNoodleFestivalMeal);
                         TalkClose();
-                        MarkNpcSpokenTo(CHARACTER_THOMAS);
+                        MarkNpcSpokenTo(ENTITY_THOMAS);
                         SetEntityFacing(ENTITY_THOMAS, FACING_DOWN);
                         break;
                 }

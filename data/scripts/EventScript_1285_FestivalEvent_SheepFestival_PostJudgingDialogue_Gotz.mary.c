@@ -6,16 +6,16 @@
 
 void EventScript_1285_FestivalEvent_SheepFestival_PostJudgingDialogue_Gotz(void)
 {
-    if (HasMetNpc(CHARACTER_GOTZ) == FALSE)
+    if (HasMetNpc(ENTITY_GOTZ) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_GOTZ);
+        MarkNpcSpokenTo(ENTITY_GOTZ);
     }
     SetEntityFacing(ENTITY_GOTZ, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_GOTZ);
+        SetTalkNameplateCharacter(ENTITY_GOTZ);
         TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gotz_IFeltWarmJustLookingAt);
     }
     else
@@ -24,22 +24,22 @@ void EventScript_1285_FestivalEvent_SheepFestival_PostJudgingDialogue_Gotz(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_GOTZ);
+            SetTalkNameplateCharacter(ENTITY_GOTZ);
             TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gotz_DidYouWinWouldYouSave);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_GOTZ);
+            SetTalkNameplateCharacter(ENTITY_GOTZ);
             TalkMessage(gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gotz_YourSheepLostTryNotTo);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_GOTZ) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_GOTZ) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_GOTZ, 5);
+        AddNpcFriendship(ENTITY_GOTZ, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_GOTZ);
+    MarkNpcSpokenTo(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_DOWN);
 }

@@ -10,11 +10,11 @@ void EventScript_0746_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupE
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ELLEN);
+        SetTalkNameplateCharacter(ENTITY_ELLEN);
         TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupEllenDialogue_EllenSaysHidingLetterWasLikeHim);
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
         TalkMessage(gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_FollowupEllenDialogue_EllenRemembersHusbandsShyness);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_ELLEN);
+        MarkNpcSpokenTo(ENTITY_ELLEN);
     }
 }

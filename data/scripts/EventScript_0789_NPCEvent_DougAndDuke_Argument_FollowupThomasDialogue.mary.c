@@ -8,10 +8,10 @@ void EventScript_0789_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue(void)
 {
     SetEntityFacing(ENTITY_THOMAS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
-        if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
             TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_FirstTalk_ThomasRelievedMealCanResume);
@@ -24,7 +24,7 @@ void EventScript_0789_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue(void)
     }
     else
     {
-        if (WasNpcSpokenToJustNow(CHARACTER_THOMAS) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_THOMAS) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_AFRAID);
             TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_FirstTalk_ThomasWondersWhatCausedFight);
@@ -36,7 +36,7 @@ void EventScript_0789_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue(void)
         }
     }
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_THOMAS);
+    MarkNpcSpokenTo(ENTITY_THOMAS);
     SetEntityFacing(ENTITY_THOMAS, FACING_RIGHT);
     return;
 }

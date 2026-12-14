@@ -1,5 +1,5 @@
 #include "constants/calendar.h"
-#include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/weather.h"
 #include "npc_schedule_child.hh"
 #include "game_state.hh"
@@ -12,7 +12,7 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
     if (child != nullptr) {
         if (child->GetAgeDays() <= 59) {
             u32 spouse = characters.GetSpouseCharacterId();
-            if (spouse == CHARACTER_HARVEST_GODDESS)
+            if (spouse == ENTITY_HARVEST_GODDESS)
                 return 3;
 
             GameDayDate date(save.clock.calendar);
@@ -28,28 +28,28 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
 
             u8 family_state = save.npcs.spouse_continues_family_work;
             switch (spouse) {
-            case CHARACTER_MARY:
+            case ENTITY_MARY:
                 if (weekday == DAY_OF_WEEK_MONDAY)
                     return 2;
                 break;
-            case CHARACTER_POPURI:
+            case ENTITY_POPURI:
                 if (family_state == 0 || weekday == DAY_OF_WEEK_SUNDAY)
                     return 2;
                 break;
-            case CHARACTER_KAREN:
+            case ENTITY_KAREN:
                 if (family_state == 0 || weekday == DAY_OF_WEEK_TUESDAY
                     || weekday == DAY_OF_WEEK_SUNDAY)
                     return 2;
                 break;
-            case CHARACTER_ELLI:
+            case ENTITY_ELLI:
                 if (weekday == DAY_OF_WEEK_WEDNESDAY)
                     return 2;
                 break;
-            case CHARACTER_ANN:
+            case ENTITY_ANN:
                 if (family_state == 0)
                     return 2;
                 break;
-            case CHARACTER_HARVEST_GODDESS:
+            case ENTITY_HARVEST_GODDESS:
                 break;
             }
             return 1;

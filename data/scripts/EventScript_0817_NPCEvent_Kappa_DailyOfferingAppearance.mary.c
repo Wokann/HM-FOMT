@@ -35,7 +35,7 @@ void EventScript_0817_NPCEvent_Kappa_DailyOfferingAppearance(void)
     SetEntityAnim(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAPPA);
+    SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
     TalkMessage(gText_NPCEvent_Kappa_DailyOfferingAppearance_KappaSilentlyAcceptsOffering);
     TalkClose();

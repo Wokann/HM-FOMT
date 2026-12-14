@@ -1,5 +1,5 @@
 #include "constants/calendar.h"
-#include "constants/characters.h"
+#include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/tools.h"
 #include "farm_status_screen.hh"
@@ -285,27 +285,27 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
         u32 character = save_image->npcs.GetSpouseCharacterId();
         Bachelorette const * spouse = save_image->npcs.GetBachelorette(character);
         switch (character) {
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             icon.tiles = gFarmStatusPopuriPortraitTiles;
             icon.palette = gFarmStatusPopuriPortraitPalette;
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             icon.tiles = gFarmStatusMaryPortraitTiles;
             icon.palette = gFarmStatusMaryPortraitPalette;
             break;
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             icon.tiles = gFarmStatusKarenPortraitTiles;
             icon.palette = gFarmStatusKarenPortraitPalette;
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             icon.tiles = gFarmStatusAnnPortraitTiles;
             icon.palette = gFarmStatusAnnPortraitPalette;
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             icon.tiles = gFarmStatusElliPortraitTiles;
             icon.palette = gFarmStatusElliPortraitPalette;
             break;
-        case CHARACTER_HARVEST_GODDESS:
+        case ENTITY_HARVEST_GODDESS:
             icon.tiles = gFarmStatusHarvestGoddessPortraitTiles;
             icon.palette = gFarmStatusHarvestGoddessPortraitPalette;
             break;
@@ -839,37 +839,37 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
         default:
             icon.tiles = gRecordsMinigameTask04Tiles;
             icon.palette = gRecordsMinigameTask04Palette;
-            character = CHARACTER_CHEF;
+            character = ENTITY_CHEF;
             break;
         case 1:
             icon.tiles = gRecordsMinigameTask02Tiles;
             icon.palette = gRecordsMinigameTask02Palette;
-            character = CHARACTER_NAPPY;
+            character = ENTITY_NAPPY;
             break;
         case 6:
             icon.tiles = gRecordsMinigameTask01Tiles;
             icon.palette = gRecordsMinigameTask01Palette;
-            character = CHARACTER_TIMID;
+            character = ENTITY_TIMID;
             break;
         case 5:
             icon.tiles = gRecordsMinigameTask06Tiles;
             icon.palette = gRecordsMinigameTask06Palette;
-            character = CHARACTER_HOGGY;
+            character = ENTITY_HOGGY;
             break;
         case 0:
             icon.tiles = gRecordsMinigameTask00Tiles;
             icon.palette = gRecordsMinigameTask00Palette;
-            character = CHARACTER_STAID;
+            character = ENTITY_STAID;
             break;
         case 2:
             icon.tiles = gRecordsMinigameTask03Tiles;
             icon.palette = gRecordsMinigameTask03Palette;
-            character = CHARACTER_BOLD;
+            character = ENTITY_BOLD;
             break;
         case 4:
             icon.tiles = gRecordsMinigameTask05Tiles;
             icon.palette = gRecordsMinigameTask05Palette;
-            character = CHARACTER_AQUA;
+            character = ENTITY_AQUA;
             break;
         }
         sprites.PushBack(icon);

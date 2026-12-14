@@ -24,10 +24,10 @@ void EventScript_0466_NPCEvent_Lillia_ShopCounter(void)
         }
         if (GetEntityLocation(ENTITY_LILLIA) == MAP_POULTRY_FARM_HOUSE_1F && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SUNDAY && (VarGet(VAR_HOUR) >= 11 && VarGet(VAR_HOUR) < 16))
         {
-            MarkNpcSpokenTo(CHARACTER_LILLIA);
+            MarkNpcSpokenTo(ENTITY_LILLIA);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_LILLIA);
+            SetTalkNameplateCharacter(ENTITY_LILLIA);
             TalkMessage(gText_NPCEvent_Lillia_ShopCounter_OhHelloIsThereSomethingI);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

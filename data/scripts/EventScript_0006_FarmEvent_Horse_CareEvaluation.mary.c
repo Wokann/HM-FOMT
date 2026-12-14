@@ -23,7 +23,7 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
     GetAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_HORSE, ANIMAL_PET_INDEX_ARGUMENT_IGNORED_ZERO);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FarmEvent_Horse_CareEvaluation_Barley_ArrivesToInspectHorse);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -58,7 +58,7 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Horse_CareEvaluation_Barley_Hesitates);
         ClearTalkPortrait();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
@@ -80,7 +80,7 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Horse_CareEvaluation_Barley_AwardsHorseOwnership);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -100,14 +100,14 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
         WaitForEntityMovement(ENTITY_BARLEY);
         HideEntity(ENTITY_BARLEY);
         SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
-        AddNpcFriendship(CHARACTER_BARLEY, 10);
+        AddNpcFriendship(ENTITY_BARLEY, 10);
         VarSet(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Horse_CareEvaluation_Barley_Hesitates);
         ClearTalkPortrait();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_ANGRY);
@@ -131,7 +131,7 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
         FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_ANGRY);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Horse_CareEvaluation_Barley_TakesHorseHome);
         TalkClose();
         SetEntityFacing(ENTITY_BARLEY, FACING_UP);
@@ -144,7 +144,7 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
         WaitForEntityMovement(ENTITY_FARM_HORSE);
         HideEntity(ENTITY_BARLEY);
         HideEntity(ENTITY_FARM_HORSE);
-        AddNpcFriendship(CHARACTER_BARLEY, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-10));
         RemoveFarmHorse(FALSE, 0);
         VarSet(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }

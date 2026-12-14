@@ -8,11 +8,11 @@ void EventScript_0720_NPCEvent_DukeAndManna_MissingJuiceArgument_FollowupMannaDi
 {
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
     TalkMessage(gText_NPCEvent_DukeAndManna_MissingJuiceArgument_MannaApologizesForArgumentBeforePlayer);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_MANNA);
+    MarkNpcSpokenTo(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
     return;
 }

@@ -11,10 +11,10 @@ void EventScript_0774_NPCEvent_Elli_StudiesMedicineForEllensLegs_FollowupDoctorD
         SetEntityFacing(ENTITY_DOCTOR, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+        SetTalkNameplateCharacter(ENTITY_DOCTOR);
         TalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_Doctor_Followup_DoctorBelievesElliWillSucceed);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_DOCTOR);
+        MarkNpcSpokenTo(ENTITY_DOCTOR);
         SetEntityFacing(ENTITY_DOCTOR, FACING_LEFT);
     }
 }

@@ -6,22 +6,22 @@
 
 void EventScript_1202_FestivalEvent_FireworksFestival_Dialogue_Gray(void)
 {
-    if (HasMetNpc(CHARACTER_GRAY) == FALSE)
+    if (HasMetNpc(ENTITY_GRAY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_GRAY);
+        MarkNpcSpokenTo(ENTITY_GRAY);
     }
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     TalkMessage(gText_FestivalEvent_FireworksFestival_Dialogue_Gray);
     TalkClose();
-    if (WasNpcSpokenToJustNow(CHARACTER_GRAY) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_GRAY, 5);
+        AddNpcFriendship(ENTITY_GRAY, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_GRAY);
-    if (WasNpcSpokenToJustNow(CHARACTER_RICK) && WasNpcSpokenToJustNow(CHARACTER_GRAY) && WasNpcSpokenToJustNow(CHARACTER_DOCTOR) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(CHARACTER_CLIFF)) && WasNpcSpokenToJustNow(CHARACTER_KAI) && WasNpcSpokenToJustNow(CHARACTER_KAREN) && WasNpcSpokenToJustNow(CHARACTER_ELLI) && WasNpcSpokenToJustNow(CHARACTER_ANN) && WasNpcSpokenToJustNow(CHARACTER_POPURI) && WasNpcSpokenToJustNow(CHARACTER_MARY))
+    MarkNpcSpokenTo(ENTITY_GRAY);
+    if (WasNpcSpokenToJustNow(ENTITY_RICK) && WasNpcSpokenToJustNow(ENTITY_GRAY) && WasNpcSpokenToJustNow(ENTITY_DOCTOR) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(ENTITY_CLIFF)) && WasNpcSpokenToJustNow(ENTITY_KAI) && WasNpcSpokenToJustNow(ENTITY_KAREN) && WasNpcSpokenToJustNow(ENTITY_ELLI) && WasNpcSpokenToJustNow(ENTITY_ANN) && WasNpcSpokenToJustNow(ENTITY_POPURI) && WasNpcSpokenToJustNow(ENTITY_MARY))
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

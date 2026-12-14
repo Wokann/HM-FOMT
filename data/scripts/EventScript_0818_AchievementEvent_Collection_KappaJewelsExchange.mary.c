@@ -32,7 +32,7 @@ void EventScript_0818_AchievementEvent_Collection_KappaJewelsExchange(void)
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAPPA);
+    SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
     TalkMessage(gText_AchievementEvent_Collection_KappaJewelsExchange_KappaExchangesJewelsForKappaGem);
     TalkClose();

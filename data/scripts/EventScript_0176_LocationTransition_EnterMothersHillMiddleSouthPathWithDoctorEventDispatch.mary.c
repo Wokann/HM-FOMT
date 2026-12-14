@@ -15,7 +15,7 @@ void EventScript_0176_LocationTransition_EnterMothersHillMiddleSouthPathWithDoct
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         ChangeMap(MAP_MOTHERS_HILL_MIDDLE, X(1175), Y(752));
         SetEntityPosition(ENTITY_PLAYER, X(1175), Y(752), FACING_LEFT);
-        if (VarGet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 == DAY_OF_WEEK_WEDNESDAY && (var_2 >= 8 && var_2 < 10) && GetNpcFriendship(CHARACTER_DOCTOR) >= 100 && HasMetNpc(CHARACTER_DOCTOR) == TRUE && GetEntityLocation(ENTITY_DOCTOR) == MAP_MOTHERS_HILL_MIDDLE)
+        if (VarGet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 == DAY_OF_WEEK_WEDNESDAY && (var_2 >= 8 && var_2 < 10) && GetNpcFriendship(ENTITY_DOCTOR) >= 100 && HasMetNpc(ENTITY_DOCTOR) == TRUE && GetEntityLocation(ENTITY_DOCTOR) == MAP_MOTHERS_HILL_MIDDLE)
         {
             VarSet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             CallScript(EventScript_0767_NPCEvent_Doctor_ReflectsOnParentsAndMedicalCalling);

@@ -18,7 +18,7 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_AnnHummingWhileCleaning);
     TalkClose();
     PlaySong(AUDIO_START, AUDIO_SFX_OPEN_DOOR);
@@ -34,8 +34,8 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
     SetEntityFacing(ENTITY_ANN, FACING_RIGHT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_AnnStartledByPlayer);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -43,12 +43,12 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_AnnReassuresPlayer);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_AnnAsksOpinionAboutCleaning);
     TalkClose();
     TalkOpen();
@@ -56,7 +56,7 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_ANN, 3000);
+            AddCharacterLove(ENTITY_ANN, 3000);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
@@ -65,30 +65,30 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_AnnApprovesSharedInterest);
             TalkClose();
             EnableScriptedNpcControl();
-            MarkNpcSpokenTo(CHARACTER_ANN);
+            MarkNpcSpokenTo(ENTITY_ANN);
             SetEntityEventScript(ENTITY_ANN, EventScript_0050_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning_FollowupAnnDialogue);
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_CHOICE, ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING);
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
             WaitFrames(60);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_LoveEvent_Ann_02_PurpleHeart_AnnEncouragesCleaning);
             TalkClose();
             EnableScriptedNpcControl();
-            MarkNpcSpokenTo(CHARACTER_ANN);
+            MarkNpcSpokenTo(ENTITY_ANN);
             SetEntityEventScript(ENTITY_ANN, EventScript_0050_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning_FollowupAnnDialogue);
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_CHOICE, ANN_PURPLE_HEART_RESPONSE_HATE_CLEANING);
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);

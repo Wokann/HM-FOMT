@@ -58,7 +58,7 @@ void EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoi
         SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_CARTER);
+        SetTalkNameplateCharacter(ENTITY_CARTER);
         TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice_CarterInvitesPlayerToWeddingCelebration);
         TalkClose();
         TalkOpen();
@@ -66,23 +66,23 @@ void EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoi
         switch (var_0)
         {
             case CHOICE_OPTION_1:
-                AddNpcFriendship(CHARACTER_CARTER, 20);
-                AddNpcFriendship(CHARACTER_ELLEN, 20);
-                AddNpcFriendship(CHARACTER_STU, 20);
-                AddNpcFriendship(CHARACTER_HARRIS, 20);
-                SetNpcFriendship(CHARACTER_ELLI, 200);
-                SetNpcFriendship(CHARACTER_DOCTOR, 200);
+                AddNpcFriendship(ENTITY_CARTER, 20);
+                AddNpcFriendship(ENTITY_ELLEN, 20);
+                AddNpcFriendship(ENTITY_STU, 20);
+                AddNpcFriendship(ENTITY_HARRIS, 20);
+                SetNpcFriendship(ENTITY_ELLI, 200);
+                SetNpcFriendship(ENTITY_DOCTOR, 200);
                 TalkClose();
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_CARTER);
+                SetTalkNameplateCharacter(ENTITY_CARTER);
                 TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice_CarterWelcomesPlayerToCelebration);
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 TalkOpen();
                 TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice_CarterToastsElliAndDoctor);
                 TalkClose();
-                MarkNpcSpokenTo(CHARACTER_CARTER);
+                MarkNpcSpokenTo(ENTITY_CARTER);
                 VarSet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                 VarSet(VAR_ELLI_DOCTOR_WEDDING_MISSED, FALSE);
                 VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, FALSE);
@@ -93,14 +93,14 @@ void EventScript_0957_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoi
                 TalkClose();
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_CARTER);
+                SetTalkNameplateCharacter(ENTITY_CARTER);
                 TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_AttendanceChoice_CarterInvitesPlayerToComeLater);
                 TalkClose();
                 SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
                 PanCameraTo(X(184), Y(320), CAMERA_MOVE_SPEED_NOMINAL_1_PIXEL_PER_UPDATE);
                 WaitForCameraMovement();
                 EnableScriptedNpcControl();
-                MarkNpcSpokenTo(CHARACTER_CARTER);
+                MarkNpcSpokenTo(ENTITY_CARTER);
                 SetEntityEventScript(ENTITY_DOCTOR, EventScript_0958_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupDoctorDialogue);
                 SetEntityEventScript(ENTITY_ELLEN, EventScript_0959_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupEllenDialogue);
                 SetEntityEventScript(ENTITY_ELLI, EventScript_0960_RivalMarriageEvent_ElliAndDoctor_05_Wedding_FollowupElliDialogue);

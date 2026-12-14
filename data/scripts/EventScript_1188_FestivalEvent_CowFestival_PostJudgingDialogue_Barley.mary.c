@@ -6,16 +6,16 @@
 
 void EventScript_1188_FestivalEvent_CowFestival_PostJudgingDialogue_Barley(void)
 {
-    if (HasMetNpc(CHARACTER_BARLEY) == FALSE)
+    if (HasMetNpc(ENTITY_BARLEY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_BARLEY);
+        MarkNpcSpokenTo(ENTITY_BARLEY);
     }
     SetEntityFacing(ENTITY_BARLEY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Barley_ThereAreLotsOfGoodCows);
     }
     else
@@ -24,22 +24,22 @@ void EventScript_1188_FestivalEvent_CowFestival_PostJudgingDialogue_Barley(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Barley_YouGottaTakeGoodCareOf);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_Barley_BarleyConsolesPlayer);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_BARLEY) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_BARLEY) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_BARLEY, 5);
+        AddNpcFriendship(ENTITY_BARLEY, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_BARLEY);
+    MarkNpcSpokenTo(ENTITY_BARLEY);
     SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
 }

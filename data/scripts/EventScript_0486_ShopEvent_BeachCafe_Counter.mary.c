@@ -24,12 +24,12 @@ void EventScript_0486_ShopEvent_BeachCafe_Counter(void)
                 TalkClose();
                 return;
             }
-            MarkNpcSpokenTo(CHARACTER_KAI);
+            MarkNpcSpokenTo(ENTITY_KAI);
             if (IsPlayerHoldingNothing() == TRUE)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_KAI);
+                SetTalkNameplateCharacter(ENTITY_KAI);
                 TalkMessage(gText_ShopEvent_BeachCafe_Counter_HeyThereNeedAnythingToEat);
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -40,7 +40,7 @@ void EventScript_0486_ShopEvent_BeachCafe_Counter(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_KAI);
+                SetTalkNameplateCharacter(ENTITY_KAI);
                 TalkMessage(gText_ShopEvent_BeachCafe_Counter_HeyThereYoureHoldingTooMuch);
                 TalkClose();
             }

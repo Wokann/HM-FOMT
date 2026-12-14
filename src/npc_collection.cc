@@ -1,5 +1,4 @@
 #include "constants/calendar.h"
-#include "constants/characters.h"
 #include "constants/entities.h"
 #include "constants/maps.h"
 #include "npc_collection.hh"
@@ -11,48 +10,48 @@
 
 CharacterNameEntry const gCharacterNameEntries[] = {
     { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ID 0
-    { gText_CharacterName_Lillia        ,  { BIRTHDAY_LILLIA           }, { 0                                  } }, // CHARACTER_LILLIA
-    { gText_CharacterName_Rick          ,  { BIRTHDAY_RICK             }, { 0                                  } }, // CHARACTER_RICK
-    { gText_CharacterName_Popuri        ,  { BIRTHDAY_POPURI           }, { BIRTHDAY_POPURI_ALTERNATE          } }, // CHARACTER_POPURI
-    { gText_CharacterName_Barley        ,  { BIRTHDAY_BARLEY           }, { 0                                  } }, // CHARACTER_BARLEY
-    { gText_CharacterName_May           ,  { BIRTHDAY_MAY              }, { 0                                  } }, // CHARACTER_MAY
-    { gText_CharacterName_Saibara       ,  { BIRTHDAY_SAIBARA          }, { 0                                  } }, // CHARACTER_SAIBARA
-    { gText_CharacterName_Gray          ,  { BIRTHDAY_GRAY             }, { 0                                  } }, // CHARACTER_GRAY
-    { gText_CharacterName_Duke          ,  { BIRTHDAY_DUKE             }, { 0                                  } }, // CHARACTER_DUKE
-    { gText_CharacterName_Manna         ,  { BIRTHDAY_MANNA            }, { 0                                  } }, // CHARACTER_MANNA
-    { gText_CharacterName_Basil         ,  { BIRTHDAY_BASIL            }, { 0                                  } }, // CHARACTER_BASIL
-    { gText_CharacterName_Anna          ,  { BIRTHDAY_ANNA             }, { 0                                  } }, // CHARACTER_ANNA
-    { gText_CharacterName_Mary          ,  { BIRTHDAY_MARY             }, { BIRTHDAY_MARY_ALTERNATE            } }, // CHARACTER_MARY
-    { gText_CharacterName_Thomas        ,  { BIRTHDAY_THOMAS           }, { 0                                  } }, // CHARACTER_THOMAS
-    { gText_CharacterName_Harris        ,  { BIRTHDAY_HARRIS           }, { 0                                  } }, // CHARACTER_HARRIS
-    { gText_CharacterName_Ellen         ,  { BIRTHDAY_ELLEN            }, { 0                                  } }, // CHARACTER_ELLEN
-    { gText_CharacterName_Stu           ,  { BIRTHDAY_STU              }, { 0                                  } }, // CHARACTER_STU
-    { gText_CharacterName_Jeff          ,  { BIRTHDAY_JEFF             }, { 0                                  } }, // CHARACTER_JEFF
-    { gText_CharacterName_Sasha         ,  { BIRTHDAY_SASHA            }, { 0                                  } }, // CHARACTER_SASHA
-    { gText_CharacterName_Karen         ,  { BIRTHDAY_KAREN            }, { BIRTHDAY_KAREN_ALTERNATE           } }, // CHARACTER_KAREN
-    { gText_CharacterName_Doctor        ,  { BIRTHDAY_DOCTOR           }, { 0                                  } }, // CHARACTER_DOCTOR
-    { gText_CharacterName_Elli          ,  { BIRTHDAY_ELLI             }, { BIRTHDAY_ELLI_ALTERNATE            } }, // CHARACTER_ELLI
-    { gText_CharacterName_Carter        ,  { BIRTHDAY_CARTER           }, { 0                                  } }, // CHARACTER_CARTER
-    { gText_CharacterName_Cliff         ,  { BIRTHDAY_CLIFF            }, { 0                                  } }, // CHARACTER_CLIFF
-    { gText_CharacterName_Doug          ,  { BIRTHDAY_DOUG             }, { 0                                  } }, // CHARACTER_DOUG
-    { gText_CharacterName_Ann           ,  { BIRTHDAY_ANN              }, { BIRTHDAY_ANN_ALTERNATE             } }, // CHARACTER_ANN
-    { gText_CharacterName_Kai           ,  { BIRTHDAY_KAI              }, { 0                                  } }, // CHARACTER_KAI
-    { gText_CharacterName_Gotz          ,  { BIRTHDAY_GOTZ             }, { 0                                  } }, // CHARACTER_GOTZ
-    { gText_CharacterName_Zack          ,  { BIRTHDAY_ZACK             }, { 0                                  } }, // CHARACTER_ZACK
-    { gText_CharacterName_Won           ,  { BIRTHDAY_WON              }, { 0                                  } }, // CHARACTER_WON
-    { gText_CharacterName_Gourmet       ,  { SPECIALDAY_GOURMET        }, { 0                                  } }, // CHARACTER_GOURMET
-    { gText_CharacterName_HarvestGoddess,  { BIRTHDAY_HARVEST_GODDESS  }, { BIRTHDAY_HARVEST_GODDESS_ALTERNATE } }, // CHARACTER_HARVEST_GODDESS
-    { gText_CharacterName_Kappa         ,  { SPECIALDAY_KAPPA          }, { 0                                  } }, // CHARACTER_KAPPA
-    { gText_CharacterName_Van           ,  { SPECIALDAY_VAN            }, { 0                                  } }, // CHARACTER_VAN
-    { gText_CharacterName_LouOrRuby     ,  { SPECIALDAY_LOU_OR_RUBY    }, { 0                                  } }, // CHARACTER_LOU_OR_RUBY
-    { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // CHARACTER_CHILD
-    { gText_CharacterName_Staid         ,  { BIRTHDAY_STAID            }, { 0                                  } }, // CHARACTER_STAID
-    { gText_CharacterName_Nappy         ,  { BIRTHDAY_NAPPY            }, { 0                                  } }, // CHARACTER_NAPPY
-    { gText_CharacterName_Bold          ,  { BIRTHDAY_BOLD             }, { 0                                  } }, // CHARACTER_BOLD
-    { gText_CharacterName_Chef          ,  { BIRTHDAY_CHEF             }, { 0                                  } }, // CHARACTER_CHEF
-    { gText_CharacterName_Aqua          ,  { BIRTHDAY_AQUA             }, { 0                                  } }, // CHARACTER_AQUA
-    { gText_CharacterName_Hoggy         ,  { BIRTHDAY_HOGGY            }, { 0                                  } }, // CHARACTER_HOGGY
-    { gText_CharacterName_Timid         ,  { BIRTHDAY_TIMID            }, { 0                                  } }, // CHARACTER_TIMID
+    { gText_CharacterName_Lillia        ,  { BIRTHDAY_LILLIA           }, { 0                                  } }, // ENTITY_LILLIA
+    { gText_CharacterName_Rick          ,  { BIRTHDAY_RICK             }, { 0                                  } }, // ENTITY_RICK
+    { gText_CharacterName_Popuri        ,  { BIRTHDAY_POPURI           }, { BIRTHDAY_POPURI_ALTERNATE          } }, // ENTITY_POPURI
+    { gText_CharacterName_Barley        ,  { BIRTHDAY_BARLEY           }, { 0                                  } }, // ENTITY_BARLEY
+    { gText_CharacterName_May           ,  { BIRTHDAY_MAY              }, { 0                                  } }, // ENTITY_MAY
+    { gText_CharacterName_Saibara       ,  { BIRTHDAY_SAIBARA          }, { 0                                  } }, // ENTITY_SAIBARA
+    { gText_CharacterName_Gray          ,  { BIRTHDAY_GRAY             }, { 0                                  } }, // ENTITY_GRAY
+    { gText_CharacterName_Duke          ,  { BIRTHDAY_DUKE             }, { 0                                  } }, // ENTITY_DUKE
+    { gText_CharacterName_Manna         ,  { BIRTHDAY_MANNA            }, { 0                                  } }, // ENTITY_MANNA
+    { gText_CharacterName_Basil         ,  { BIRTHDAY_BASIL            }, { 0                                  } }, // ENTITY_BASIL
+    { gText_CharacterName_Anna          ,  { BIRTHDAY_ANNA             }, { 0                                  } }, // ENTITY_ANNA
+    { gText_CharacterName_Mary          ,  { BIRTHDAY_MARY             }, { BIRTHDAY_MARY_ALTERNATE            } }, // ENTITY_MARY
+    { gText_CharacterName_Thomas        ,  { BIRTHDAY_THOMAS           }, { 0                                  } }, // ENTITY_THOMAS
+    { gText_CharacterName_Harris        ,  { BIRTHDAY_HARRIS           }, { 0                                  } }, // ENTITY_HARRIS
+    { gText_CharacterName_Ellen         ,  { BIRTHDAY_ELLEN            }, { 0                                  } }, // ENTITY_ELLEN
+    { gText_CharacterName_Stu           ,  { BIRTHDAY_STU              }, { 0                                  } }, // ENTITY_STU
+    { gText_CharacterName_Jeff          ,  { BIRTHDAY_JEFF             }, { 0                                  } }, // ENTITY_JEFF
+    { gText_CharacterName_Sasha         ,  { BIRTHDAY_SASHA            }, { 0                                  } }, // ENTITY_SASHA
+    { gText_CharacterName_Karen         ,  { BIRTHDAY_KAREN            }, { BIRTHDAY_KAREN_ALTERNATE           } }, // ENTITY_KAREN
+    { gText_CharacterName_Doctor        ,  { BIRTHDAY_DOCTOR           }, { 0                                  } }, // ENTITY_DOCTOR
+    { gText_CharacterName_Elli          ,  { BIRTHDAY_ELLI             }, { BIRTHDAY_ELLI_ALTERNATE            } }, // ENTITY_ELLI
+    { gText_CharacterName_Carter        ,  { BIRTHDAY_CARTER           }, { 0                                  } }, // ENTITY_CARTER
+    { gText_CharacterName_Cliff         ,  { BIRTHDAY_CLIFF            }, { 0                                  } }, // ENTITY_CLIFF
+    { gText_CharacterName_Doug          ,  { BIRTHDAY_DOUG             }, { 0                                  } }, // ENTITY_DOUG
+    { gText_CharacterName_Ann           ,  { BIRTHDAY_ANN              }, { BIRTHDAY_ANN_ALTERNATE             } }, // ENTITY_ANN
+    { gText_CharacterName_Kai           ,  { BIRTHDAY_KAI              }, { 0                                  } }, // ENTITY_KAI
+    { gText_CharacterName_Gotz          ,  { BIRTHDAY_GOTZ             }, { 0                                  } }, // ENTITY_GOTZ
+    { gText_CharacterName_Zack          ,  { BIRTHDAY_ZACK             }, { 0                                  } }, // ENTITY_ZACK
+    { gText_CharacterName_Won           ,  { BIRTHDAY_WON              }, { 0                                  } }, // ENTITY_WON
+    { gText_CharacterName_Gourmet       ,  { SPECIALDAY_GOURMET        }, { 0                                  } }, // ENTITY_GOURMET
+    { gText_CharacterName_HarvestGoddess,  { BIRTHDAY_HARVEST_GODDESS  }, { BIRTHDAY_HARVEST_GODDESS_ALTERNATE } }, // ENTITY_HARVEST_GODDESS
+    { gText_CharacterName_Kappa         ,  { SPECIALDAY_KAPPA          }, { 0                                  } }, // ENTITY_KAPPA
+    { gText_CharacterName_Van           ,  { SPECIALDAY_VAN            }, { 0                                  } }, // ENTITY_VAN
+    { gText_CharacterName_LouOrRuby     ,  { SPECIALDAY_LOU_OR_RUBY    }, { 0                                  } }, // ENTITY_LOU_OR_RUBY
+    { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ENTITY_CHILD
+    { gText_CharacterName_Staid         ,  { BIRTHDAY_STAID            }, { 0                                  } }, // ENTITY_STAID
+    { gText_CharacterName_Nappy         ,  { BIRTHDAY_NAPPY            }, { 0                                  } }, // ENTITY_NAPPY
+    { gText_CharacterName_Bold          ,  { BIRTHDAY_BOLD             }, { 0                                  } }, // ENTITY_BOLD
+    { gText_CharacterName_Chef          ,  { BIRTHDAY_CHEF             }, { 0                                  } }, // ENTITY_CHEF
+    { gText_CharacterName_Aqua          ,  { BIRTHDAY_AQUA             }, { 0                                  } }, // ENTITY_AQUA
+    { gText_CharacterName_Hoggy         ,  { BIRTHDAY_HOGGY            }, { 0                                  } }, // ENTITY_HOGGY
+    { gText_CharacterName_Timid         ,  { BIRTHDAY_TIMID            }, { 0                                  } }, // ENTITY_TIMID
 };
 
 #include "game_state.hh"
@@ -154,19 +153,19 @@ char const * NpcCollection::GetCharacterName(u32 character_id) const
 GameDate NpcCollection::GetCharacterBirthday(u32 character_id,
     GameDate const & player_birthday) const
 {
-    bool valid = character_id <= CHARACTER_TIMID;
+    bool valid = character_id <= ENTITY_TIMID;
     if (!valid) {
         GameDate date;
         SetBirthdayDate(date, SEASON_SPRING, DAY_16 - 1);
         return date;
     }
     switch (character_id) {
-    case CHARACTER_POPURI:
-    case CHARACTER_MARY:
-    case CHARACTER_KAREN:
-    case CHARACTER_ELLI:
-    case CHARACTER_ANN:
-    case CHARACTER_HARVEST_GODDESS: {
+    case ENTITY_POPURI:
+    case ENTITY_MARY:
+    case ENTITY_KAREN:
+    case ENTITY_ELLI:
+    case ENTITY_ANN:
+    case ENTITY_HARVEST_GODDESS: {
         CharacterNameEntry const & entry = gCharacterNameEntries[character_id];
         GameDate birthday;
         SetBirthdayDate(birthday, entry.birthday_code.fields.season, entry.birthday_code.fields.day - 1);
@@ -175,7 +174,7 @@ GameDate NpcCollection::GetCharacterBirthday(u32 character_id,
             birthday = BirthdayDateFromDisplayedDay(entry.alternate_birthday_code.fields.season, entry.alternate_birthday_code.fields.day);
         return birthday;
     }
-    case CHARACTER_CHILD:
+    case ENTITY_CHILD:
         return child.GetBirthday();
     case 0:
     default: {
@@ -189,48 +188,48 @@ Npc const * NpcCollection::GetNpc(u32 character_id) const
 {
     switch (character_id) {
     default: return nullptr;
-    case CHARACTER_CHILD: return GetChild();
-    case CHARACTER_LILLIA: return &lillia;
-    case CHARACTER_RICK: return &rick;
-    case CHARACTER_POPURI: return &popuri;
-    case CHARACTER_BARLEY: return &barley;
-    case CHARACTER_MAY: return &may;
-    case CHARACTER_SAIBARA: return &saibara;
-    case CHARACTER_GRAY: return &gray;
-    case CHARACTER_DUKE: return &duke;
-    case CHARACTER_MANNA: return &manna;
-    case CHARACTER_BASIL: return &basil;
-    case CHARACTER_ANNA: return &anna;
-    case CHARACTER_MARY: return &mary;
-    case CHARACTER_THOMAS: return &thomas;
-    case CHARACTER_HARRIS: return &harris;
-    case CHARACTER_ELLEN: return &ellen;
-    case CHARACTER_STU: return &stu;
-    case CHARACTER_JEFF: return &jeff;
-    case CHARACTER_SASHA: return &sasha;
-    case CHARACTER_KAREN: return &karen;
-    case CHARACTER_DOCTOR: return &doctor;
-    case CHARACTER_ELLI: return &elli;
-    case CHARACTER_CARTER: return &carter;
-    case CHARACTER_CLIFF: return &cliff;
-    case CHARACTER_DOUG: return &doug;
-    case CHARACTER_ANN: return &ann;
-    case CHARACTER_KAI: return &kai;
-    case CHARACTER_GOTZ: return &gotz;
-    case CHARACTER_ZACK: return &zack;
-    case CHARACTER_WON: return &won;
-    case CHARACTER_GOURMET: return &gourmet;
-    case CHARACTER_HARVEST_GODDESS: return &harvest_goddess;
-    case CHARACTER_KAPPA: return &kappa;
-    case CHARACTER_VAN: return &van;
-    case CHARACTER_LOU_OR_RUBY: return &lou;
-    case CHARACTER_STAID: return &staid;
-    case CHARACTER_NAPPY: return &nappy;
-    case CHARACTER_BOLD: return &bold;
-    case CHARACTER_CHEF: return &chef;
-    case CHARACTER_AQUA: return &aqua;
-    case CHARACTER_HOGGY: return &hoggy;
-    case CHARACTER_TIMID: return &timid;
+    case ENTITY_CHILD: return GetChild();
+    case ENTITY_LILLIA: return &lillia;
+    case ENTITY_RICK: return &rick;
+    case ENTITY_POPURI: return &popuri;
+    case ENTITY_BARLEY: return &barley;
+    case ENTITY_MAY: return &may;
+    case ENTITY_SAIBARA: return &saibara;
+    case ENTITY_GRAY: return &gray;
+    case ENTITY_DUKE: return &duke;
+    case ENTITY_MANNA: return &manna;
+    case ENTITY_BASIL: return &basil;
+    case ENTITY_ANNA: return &anna;
+    case ENTITY_MARY: return &mary;
+    case ENTITY_THOMAS: return &thomas;
+    case ENTITY_HARRIS: return &harris;
+    case ENTITY_ELLEN: return &ellen;
+    case ENTITY_STU: return &stu;
+    case ENTITY_JEFF: return &jeff;
+    case ENTITY_SASHA: return &sasha;
+    case ENTITY_KAREN: return &karen;
+    case ENTITY_DOCTOR: return &doctor;
+    case ENTITY_ELLI: return &elli;
+    case ENTITY_CARTER: return &carter;
+    case ENTITY_CLIFF: return &cliff;
+    case ENTITY_DOUG: return &doug;
+    case ENTITY_ANN: return &ann;
+    case ENTITY_KAI: return &kai;
+    case ENTITY_GOTZ: return &gotz;
+    case ENTITY_ZACK: return &zack;
+    case ENTITY_WON: return &won;
+    case ENTITY_GOURMET: return &gourmet;
+    case ENTITY_HARVEST_GODDESS: return &harvest_goddess;
+    case ENTITY_KAPPA: return &kappa;
+    case ENTITY_VAN: return &van;
+    case ENTITY_LOU_OR_RUBY: return &lou;
+    case ENTITY_STAID: return &staid;
+    case ENTITY_NAPPY: return &nappy;
+    case ENTITY_BOLD: return &bold;
+    case ENTITY_CHEF: return &chef;
+    case ENTITY_AQUA: return &aqua;
+    case ENTITY_HOGGY: return &hoggy;
+    case ENTITY_TIMID: return &timid;
     }
 }
 
@@ -238,12 +237,12 @@ Bachelorette const * NpcCollection::GetBachelorette(u32 character_id) const
 {
     switch (character_id) {
     default: return nullptr;
-    case CHARACTER_POPURI: return &popuri;
-    case CHARACTER_MARY: return &mary;
-    case CHARACTER_KAREN: return &karen;
-    case CHARACTER_ELLI: return &elli;
-    case CHARACTER_ANN: return &ann;
-    case CHARACTER_HARVEST_GODDESS: return &harvest_goddess;
+    case ENTITY_POPURI: return &popuri;
+    case ENTITY_MARY: return &mary;
+    case ENTITY_KAREN: return &karen;
+    case ENTITY_ELLI: return &elli;
+    case ENTITY_ANN: return &ann;
+    case ENTITY_HARVEST_GODDESS: return &harvest_goddess;
     }
 }
 
@@ -251,13 +250,13 @@ HarvestSprite const * NpcCollection::GetHarvestSpriteByCharacterId(u32 character
 {
     switch (character_id) {
     default: return nullptr;
-    case CHARACTER_STAID: return &staid;
-    case CHARACTER_NAPPY: return &nappy;
-    case CHARACTER_BOLD: return &bold;
-    case CHARACTER_CHEF: return &chef;
-    case CHARACTER_AQUA: return &aqua;
-    case CHARACTER_HOGGY: return &hoggy;
-    case CHARACTER_TIMID: return &timid;
+    case ENTITY_STAID: return &staid;
+    case ENTITY_NAPPY: return &nappy;
+    case ENTITY_BOLD: return &bold;
+    case ENTITY_CHEF: return &chef;
+    case ENTITY_AQUA: return &aqua;
+    case ENTITY_HOGGY: return &hoggy;
+    case ENTITY_TIMID: return &timid;
     }
 }
 
@@ -328,23 +327,23 @@ ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
 
 u32 NpcCollection::GetPartnerCharacterId() const
 {
-    if (popuri.GetPlayerEventCount() > 4) return CHARACTER_POPURI;
-    if (mary.GetPlayerEventCount() > 4) return CHARACTER_MARY;
-    if (karen.GetPlayerEventCount() > 4) return CHARACTER_KAREN;
-    if (elli.GetPlayerEventCount() > 4) return CHARACTER_ELLI;
-    if (ann.GetPlayerEventCount() > 4) return CHARACTER_ANN;
-    if (harvest_goddess.GetPlayerEventCount() > 4) return CHARACTER_HARVEST_GODDESS;
+    if (popuri.GetPlayerEventCount() > 4) return ENTITY_POPURI;
+    if (mary.GetPlayerEventCount() > 4) return ENTITY_MARY;
+    if (karen.GetPlayerEventCount() > 4) return ENTITY_KAREN;
+    if (elli.GetPlayerEventCount() > 4) return ENTITY_ELLI;
+    if (ann.GetPlayerEventCount() > 4) return ENTITY_ANN;
+    if (harvest_goddess.GetPlayerEventCount() > 4) return ENTITY_HARVEST_GODDESS;
     return 0;
 }
 
 u32 NpcCollection::GetSpouseCharacterId() const
 {
-    if (popuri.GetPlayerEventCount() > 5) return CHARACTER_POPURI;
-    if (mary.GetPlayerEventCount() > 5) return CHARACTER_MARY;
-    if (karen.GetPlayerEventCount() > 5) return CHARACTER_KAREN;
-    if (elli.GetPlayerEventCount() > 5) return CHARACTER_ELLI;
-    if (ann.GetPlayerEventCount() > 5) return CHARACTER_ANN;
-    if (harvest_goddess.GetPlayerEventCount() > 5) return CHARACTER_HARVEST_GODDESS;
+    if (popuri.GetPlayerEventCount() > 5) return ENTITY_POPURI;
+    if (mary.GetPlayerEventCount() > 5) return ENTITY_MARY;
+    if (karen.GetPlayerEventCount() > 5) return ENTITY_KAREN;
+    if (elli.GetPlayerEventCount() > 5) return ENTITY_ELLI;
+    if (ann.GetPlayerEventCount() > 5) return ENTITY_ANN;
+    if (harvest_goddess.GetPlayerEventCount() > 5) return ENTITY_HARVEST_GODDESS;
     return 0;
 }
 
@@ -521,48 +520,48 @@ Npc * NpcCollection::GetNpc(u32 character_id)
 {
     switch (character_id) {
     default: return nullptr;
-    case CHARACTER_CHILD: return GetChild();
-    case CHARACTER_LILLIA: return &lillia;
-    case CHARACTER_RICK: return &rick;
-    case CHARACTER_POPURI: return &popuri;
-    case CHARACTER_BARLEY: return &barley;
-    case CHARACTER_MAY: return &may;
-    case CHARACTER_SAIBARA: return &saibara;
-    case CHARACTER_GRAY: return &gray;
-    case CHARACTER_DUKE: return &duke;
-    case CHARACTER_MANNA: return &manna;
-    case CHARACTER_BASIL: return &basil;
-    case CHARACTER_ANNA: return &anna;
-    case CHARACTER_MARY: return &mary;
-    case CHARACTER_THOMAS: return &thomas;
-    case CHARACTER_HARRIS: return &harris;
-    case CHARACTER_ELLEN: return &ellen;
-    case CHARACTER_STU: return &stu;
-    case CHARACTER_JEFF: return &jeff;
-    case CHARACTER_SASHA: return &sasha;
-    case CHARACTER_KAREN: return &karen;
-    case CHARACTER_DOCTOR: return &doctor;
-    case CHARACTER_ELLI: return &elli;
-    case CHARACTER_CARTER: return &carter;
-    case CHARACTER_CLIFF: return &cliff;
-    case CHARACTER_DOUG: return &doug;
-    case CHARACTER_ANN: return &ann;
-    case CHARACTER_KAI: return &kai;
-    case CHARACTER_GOTZ: return &gotz;
-    case CHARACTER_ZACK: return &zack;
-    case CHARACTER_WON: return &won;
-    case CHARACTER_GOURMET: return &gourmet;
-    case CHARACTER_HARVEST_GODDESS: return &harvest_goddess;
-    case CHARACTER_KAPPA: return &kappa;
-    case CHARACTER_VAN: return &van;
-    case CHARACTER_LOU_OR_RUBY: return &lou;
-    case CHARACTER_STAID: return &staid;
-    case CHARACTER_NAPPY: return &nappy;
-    case CHARACTER_BOLD: return &bold;
-    case CHARACTER_CHEF: return &chef;
-    case CHARACTER_AQUA: return &aqua;
-    case CHARACTER_HOGGY: return &hoggy;
-    case CHARACTER_TIMID: return &timid;
+    case ENTITY_CHILD: return GetChild();
+    case ENTITY_LILLIA: return &lillia;
+    case ENTITY_RICK: return &rick;
+    case ENTITY_POPURI: return &popuri;
+    case ENTITY_BARLEY: return &barley;
+    case ENTITY_MAY: return &may;
+    case ENTITY_SAIBARA: return &saibara;
+    case ENTITY_GRAY: return &gray;
+    case ENTITY_DUKE: return &duke;
+    case ENTITY_MANNA: return &manna;
+    case ENTITY_BASIL: return &basil;
+    case ENTITY_ANNA: return &anna;
+    case ENTITY_MARY: return &mary;
+    case ENTITY_THOMAS: return &thomas;
+    case ENTITY_HARRIS: return &harris;
+    case ENTITY_ELLEN: return &ellen;
+    case ENTITY_STU: return &stu;
+    case ENTITY_JEFF: return &jeff;
+    case ENTITY_SASHA: return &sasha;
+    case ENTITY_KAREN: return &karen;
+    case ENTITY_DOCTOR: return &doctor;
+    case ENTITY_ELLI: return &elli;
+    case ENTITY_CARTER: return &carter;
+    case ENTITY_CLIFF: return &cliff;
+    case ENTITY_DOUG: return &doug;
+    case ENTITY_ANN: return &ann;
+    case ENTITY_KAI: return &kai;
+    case ENTITY_GOTZ: return &gotz;
+    case ENTITY_ZACK: return &zack;
+    case ENTITY_WON: return &won;
+    case ENTITY_GOURMET: return &gourmet;
+    case ENTITY_HARVEST_GODDESS: return &harvest_goddess;
+    case ENTITY_KAPPA: return &kappa;
+    case ENTITY_VAN: return &van;
+    case ENTITY_LOU_OR_RUBY: return &lou;
+    case ENTITY_STAID: return &staid;
+    case ENTITY_NAPPY: return &nappy;
+    case ENTITY_BOLD: return &bold;
+    case ENTITY_CHEF: return &chef;
+    case ENTITY_AQUA: return &aqua;
+    case ENTITY_HOGGY: return &hoggy;
+    case ENTITY_TIMID: return &timid;
     }
 }
 
@@ -570,12 +569,12 @@ Bachelorette * NpcCollection::GetBachelorette(u32 character_id)
 {
     switch (character_id) {
     default: return nullptr;
-    case CHARACTER_POPURI: return &popuri;
-    case CHARACTER_MARY: return &mary;
-    case CHARACTER_KAREN: return &karen;
-    case CHARACTER_ELLI: return &elli;
-    case CHARACTER_ANN: return &ann;
-    case CHARACTER_HARVEST_GODDESS: return &harvest_goddess;
+    case ENTITY_POPURI: return &popuri;
+    case ENTITY_MARY: return &mary;
+    case ENTITY_KAREN: return &karen;
+    case ENTITY_ELLI: return &elli;
+    case ENTITY_ANN: return &ann;
+    case ENTITY_HARVEST_GODDESS: return &harvest_goddess;
     }
 }
 
@@ -583,13 +582,13 @@ HarvestSprite * NpcCollection::GetHarvestSpriteByCharacterId(u32 character_id)
 {
     switch (character_id) {
     default: return nullptr;
-    case CHARACTER_STAID: return &staid;
-    case CHARACTER_NAPPY: return &nappy;
-    case CHARACTER_BOLD: return &bold;
-    case CHARACTER_CHEF: return &chef;
-    case CHARACTER_AQUA: return &aqua;
-    case CHARACTER_HOGGY: return &hoggy;
-    case CHARACTER_TIMID: return &timid;
+    case ENTITY_STAID: return &staid;
+    case ENTITY_NAPPY: return &nappy;
+    case ENTITY_BOLD: return &bold;
+    case ENTITY_CHEF: return &chef;
+    case ENTITY_AQUA: return &aqua;
+    case ENTITY_HOGGY: return &hoggy;
+    case ENTITY_TIMID: return &timid;
     }
 }
 
@@ -746,7 +745,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             ++days_since_pregnancy_event;
     }
 
-    if (popuri.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_POPURI)) {
+    if (popuri.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_POPURI)) {
         if (farm.coop.CountChickens() == 8) {
             u32 affection = 0;
             for (u32 slot = 0; slot < 8; ++slot) {
@@ -762,7 +761,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             }
         }
     }
-    if (mary.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_MARY)) {
+    if (mary.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_MARY)) {
         u32 value = library_second_floor_visit_count;
         while (mary.method_0809E4BC() <= 4
             && value >= gUnk_BacheloretteLoveThresholds01[mary.method_0809E4BC()]) {
@@ -770,7 +769,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             mary.method_0809E550();
         }
     }
-    if (karen.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_KAREN)) {
+    if (karen.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_KAREN)) {
         u32 value = unk_00_6;
         while (karen.method_0809E4BC() <= 4
             && value >= gUnk_BacheloretteLoveThresholds02[karen.method_0809E4BC()]) {
@@ -778,7 +777,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             karen.method_0809E550();
         }
     }
-    if (elli.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_ELLI)) {
+    if (elli.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_ELLI)) {
         u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
         while (elli.method_0809E4BC() <= 4
             && value >= gUnk_BacheloretteLoveThresholds03[elli.method_0809E4BC()]) {
@@ -786,7 +785,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             elli.method_0809E550();
         }
     }
-    if (ann.method_0809E4BC() <= 4 && (!married || spouse == CHARACTER_ANN)) {
+    if (ann.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_ANN)) {
         u32 value = paid_inn_order_count;
         while (ann.method_0809E4BC() <= 4
             && value >= gAnnInnOrderLoveThresholds[ann.method_0809E4BC()]) {
@@ -798,14 +797,14 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     if (unk_02_6 <= 4) {
         u32 friendship = 0;
         u32 count = 0;
-        for (u32 id = 0; id <= CHARACTER_TIMID; ++id) {
+        for (u32 id = 0; id <= ENTITY_TIMID; ++id) {
             switch (id) {
-            case CHARACTER_CLIFF:
-            case CHARACTER_KAI:
-            case CHARACTER_GOURMET:
-            case CHARACTER_VAN:
-            case CHARACTER_LOU_OR_RUBY:
-            case CHARACTER_CHILD:
+            case ENTITY_CLIFF:
+            case ENTITY_KAI:
+            case ENTITY_GOURMET:
+            case ENTITY_VAN:
+            case ENTITY_LOU_OR_RUBY:
+            case ENTITY_CHILD:
                 break;
             default:
                 Npc * npc = GetNpc(id);
@@ -818,12 +817,12 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
         u32 average = friendship / count;
         while (unk_02_6 <= 4 && average >= gUnk_BacheloretteLoveThresholds05[unk_02_6]) {
-            if (!married || spouse == CHARACTER_POPURI) popuri.AddLove(2500);
-            if (!married || spouse == CHARACTER_MARY) mary.AddLove(2500);
-            if (!married || spouse == CHARACTER_KAREN) karen.AddLove(2500);
-            if (!married || spouse == CHARACTER_ELLI) elli.AddLove(2500);
-            if (!married || spouse == CHARACTER_ANN) ann.AddLove(2500);
-            if (!married || spouse == CHARACTER_HARVEST_GODDESS) harvest_goddess.AddLove(2500);
+            if (!married || spouse == ENTITY_POPURI) popuri.AddLove(2500);
+            if (!married || spouse == ENTITY_MARY) mary.AddLove(2500);
+            if (!married || spouse == ENTITY_KAREN) karen.AddLove(2500);
+            if (!married || spouse == ENTITY_ELLI) elli.AddLove(2500);
+            if (!married || spouse == ENTITY_ANN) ann.AddLove(2500);
+            if (!married || spouse == ENTITY_HARVEST_GODDESS) harvest_goddess.AddLove(2500);
             ++unk_02_6;
         }
     }
@@ -867,18 +866,18 @@ void NpcCollection::ApplyDroppedItemFriendshipPenalty(Location const & location,
     case MAP_ROSE_SQUARE:
     case MAP_SOUTH_SIDE_TOWN:
     case MAP_MOTHERS_HILL_SUMMIT:
-        for (u32 id = CHARACTER_LILLIA; id <= CHARACTER_TIMID; ++id) {
+        for (u32 id = ENTITY_LILLIA; id <= ENTITY_TIMID; ++id) {
             bool present = true;
             switch (id) {
-            case CHARACTER_LOU_OR_RUBY:
+            case ENTITY_LOU_OR_RUBY:
                 if (events.lou_or_ruby_introduction_event_state != 2)
                     present = false;
                 break;
-            case CHARACTER_VAN:
+            case ENTITY_VAN:
                 if (events.van_introduction_event_state != 2)
                     present = false;
                 break;
-            case CHARACTER_KAPPA:
+            case ENTITY_KAPPA:
                 present = false;
                 break;
             }
@@ -888,12 +887,12 @@ void NpcCollection::ApplyDroppedItemFriendshipPenalty(Location const & location,
                     npc->SubtractFriendship(1);
             }
             switch (id) {
-            case CHARACTER_POPURI:
-            case CHARACTER_MARY:
-            case CHARACTER_KAREN:
-            case CHARACTER_ELLI:
-            case CHARACTER_ANN:
-            case CHARACTER_HARVEST_GODDESS:
+            case ENTITY_POPURI:
+            case ENTITY_MARY:
+            case ENTITY_KAREN:
+            case ENTITY_ELLI:
+            case ENTITY_ANN:
+            case ENTITY_HARVEST_GODDESS:
                 GetBachelorette(id)->SubtractLove(200);
                 break;
             }

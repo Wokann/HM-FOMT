@@ -6,30 +6,30 @@
 
 void EventScript_0943_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupSaibaraDialogue(void)
 {
-    if (HasMetNpc(CHARACTER_SAIBARA) == FALSE)
+    if (HasMetNpc(ENTITY_SAIBARA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_SAIBARA);
+        MarkNpcSpokenTo(ENTITY_SAIBARA);
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_SAIBARA) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_SAIBARA) == FALSE)
     {
         SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+        SetTalkNameplateCharacter(ENTITY_SAIBARA);
         TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupSaibaraDialogue_SaibaraSaysMenOnceNeededIndependenceBeforeMarriage);
         TalkClose();
         SetEntityFacing(ENTITY_SAIBARA, FACING_RIGHT);
-        MarkNpcSpokenTo(CHARACTER_SAIBARA);
+        MarkNpcSpokenTo(ENTITY_SAIBARA);
     }
     else
     {
         SetEntityFacing(ENTITY_SAIBARA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+        SetTalkNameplateCharacter(ENTITY_SAIBARA);
         TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_FollowupSaibaraDialogue_SaibaraTrustsMaryToSupportGray);
         TalkClose();
         SetEntityFacing(ENTITY_SAIBARA, FACING_RIGHT);
-        MarkNpcSpokenTo(CHARACTER_SAIBARA);
+        MarkNpcSpokenTo(ENTITY_SAIBARA);
     }
 }

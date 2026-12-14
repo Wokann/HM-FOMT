@@ -46,7 +46,7 @@ void EventScript_0371_LocationTransition_EnterEllenHouseWithEventDispatch(void)
                 {
                     if (GetEntityLocation(ENTITY_ELLEN) == MAP_ELLEN_HOUSE)
                     {
-                        if (GetNpcFriendship(CHARACTER_ELLEN) <= 100)
+                        if (GetNpcFriendship(ENTITY_ELLEN) <= 100)
                         {
                             if (var_3 >= 10 && var_3 < 19)
                             {
@@ -55,13 +55,13 @@ void EventScript_0371_LocationTransition_EnterEllenHouseWithEventDispatch(void)
                         }
                         else
                         {
-                            if (GetNpcFriendship(CHARACTER_ELLEN) > 100)
+                            if (GetNpcFriendship(ENTITY_ELLEN) > 100)
                             {
                                 if (var_3 >= 8 && var_3 < 20)
                                 {
                                     var_0 = TRUE;
                                 }
-                                if (GetNpcFriendship(CHARACTER_ELLEN) > 200)
+                                if (GetNpcFriendship(ENTITY_ELLEN) > 200)
                                 {
                                     if (var_3 >= 6 && var_3 < 22)
                                     {
@@ -89,56 +89,56 @@ void EventScript_0371_LocationTransition_EnterEllenHouseWithEventDispatch(void)
             }
             else
             {
-                if (VarGet(VAR_ELLI_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_3 >= 9 && var_3 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_ELLI) >= LOVE_HEART_BLUE_MIN && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE && GetEntityLocation(ENTITY_STU) == MAP_ELLEN_HOUSE && IsPlayerHoldingNothing() == TRUE && (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_LARGE || VarGet(VAR_HAS_SHELF) == TRUE))
+                if (VarGet(VAR_ELLI_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_BLUE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_3 >= 9 && var_3 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ELLI) >= LOVE_HEART_BLUE_MIN && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE && GetEntityLocation(ENTITY_STU) == MAP_ELLEN_HOUSE && IsPlayerHoldingNothing() == TRUE && (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_LARGE || VarGet(VAR_HAS_SHELF) == TRUE))
                 {
                     VarSet(VAR_ELLI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                     CallScript(EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers);
                 }
                 else
                 {
-                    if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_MONDAY && var_5 == WEATHER_SUNNY && (var_3 >= 9 && var_3 < 19) && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_ELLI) < LOVE_HEART_GREEN_MIN)
+                    if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_MONDAY && var_5 == WEATHER_SUNNY && (var_3 >= 9 && var_3 < 19) && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ELLI) < LOVE_HEART_GREEN_MIN)
                     {
                         VarSet(VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                         CallScript(EventScript_0947_RivalEvent_ElliAndDoctor_02_BlueHeart_EllensHouseCall);
                     }
                     else
                     {
-                        if (VarGet(VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_WEDNESDAY && (var_3 >= 9 && var_3 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(CHARACTER_STU) == TRUE && HasMetNpc(CHARACTER_ELLI) == TRUE && HasMetNpc(CHARACTER_ELLEN) == TRUE && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE)
+                        if (VarGet(VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_WEDNESDAY && (var_3 >= 9 && var_3 < 13) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_STU) == TRUE && HasMetNpc(ENTITY_ELLI) == TRUE && HasMetNpc(ENTITY_ELLEN) == TRUE && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE)
                         {
                             VarSet(VAR_ELLI_TREATS_STUS_COLD_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                             CallScript(EventScript_0776_NPCEvent_ElliAndStu_StuColdClinicVisit);
                         }
                         else
                         {
-                            if (VarGet(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_3 >= 9 && var_3 < 13) && GetNpcFriendship(CHARACTER_ELLEN) >= 100 && HasMetNpc(CHARACTER_STU) == TRUE && HasMetNpc(CHARACTER_ELLI) == TRUE && HasMetNpc(CHARACTER_ELLEN) == TRUE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE)
+                            if (VarGet(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 == SEASON_SUMMER && var_4 == DAY_OF_WEEK_WEDNESDAY && var_5 == WEATHER_SUNNY && (var_3 >= 9 && var_3 < 13) && GetNpcFriendship(ENTITY_ELLEN) >= 100 && HasMetNpc(ENTITY_STU) == TRUE && HasMetNpc(ENTITY_ELLI) == TRUE && HasMetNpc(ENTITY_ELLEN) == TRUE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE)
                             {
                                 VarSet(VAR_ELLEN_GRANDFATHERS_HIDDEN_LETTER_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                 CallScript(EventScript_0745_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery);
                             }
                             else
                             {
-                                if (VarGet(VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_WEDNESDAY && (var_3 >= 10 && var_3 < 17) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(CHARACTER_STU) == TRUE && HasMetNpc(CHARACTER_ELLI) == TRUE && HasMetNpc(CHARACTER_ELLEN) == TRUE && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE)
+                                if (VarGet(VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_WEDNESDAY && (var_3 >= 10 && var_3 < 17) && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_STU) == TRUE && HasMetNpc(ENTITY_ELLI) == TRUE && HasMetNpc(ENTITY_ELLEN) == TRUE && GetEntityLocation(ENTITY_ELLI) == MAP_ELLEN_HOUSE)
                                 {
                                     VarSet(VAR_ELLI_AND_STU_PLAY_TOGETHER_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                     CallScript(EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice);
                                 }
                                 else
                                 {
-                                    if (VarGet(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 2 && var_1 != SEASON_WINTER && var_5 == WEATHER_RAIN && var_4 == DAY_OF_WEEK_FRIDAY && (var_3 >= 8 && var_3 < 17) && GetNpcFriendship(CHARACTER_ELLEN) >= 100 && GetNpcFriendship(CHARACTER_SAIBARA) >= 100 && HasMetNpc(CHARACTER_STU) == TRUE && HasMetNpc(CHARACTER_SAIBARA) == TRUE && HasMetNpc(CHARACTER_ELLEN) == TRUE && GetEntityLocation(ENTITY_STU) == MAP_ELLEN_HOUSE)
+                                    if (VarGet(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 2 && var_1 != SEASON_WINTER && var_5 == WEATHER_RAIN && var_4 == DAY_OF_WEEK_FRIDAY && (var_3 >= 8 && var_3 < 17) && GetNpcFriendship(ENTITY_ELLEN) >= 100 && GetNpcFriendship(ENTITY_SAIBARA) >= 100 && HasMetNpc(ENTITY_STU) == TRUE && HasMetNpc(ENTITY_SAIBARA) == TRUE && HasMetNpc(ENTITY_ELLEN) == TRUE && GetEntityLocation(ENTITY_STU) == MAP_ELLEN_HOUSE)
                                     {
                                         VarSet(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                         CallScript(EventScript_0712_NPCEvent_Saibara_VisitsEllenFirstVisit);
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 4 && var_4 == DAY_OF_WEEK_MONDAY && (var_3 >= 8 && var_3 < 17) && GetNpcFriendship(CHARACTER_ELLEN) >= 200 && GetNpcFriendship(CHARACTER_SAIBARA) >= 200 && GetEntityLocation(ENTITY_STU) == MAP_ELLEN_HOUSE)
+                                        if (VarGet(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 4 && var_4 == DAY_OF_WEEK_MONDAY && (var_3 >= 8 && var_3 < 17) && GetNpcFriendship(ENTITY_ELLEN) >= 200 && GetNpcFriendship(ENTITY_SAIBARA) >= 200 && GetEntityLocation(ENTITY_STU) == MAP_ELLEN_HOUSE)
                                         {
                                             VarSet(VAR_SAIBARA_VISITS_ELLEN_EVENT_2_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                             CallScript(EventScript_0713_NPCEvent_Saibara_VisitsEllenSecondVisit);
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 5 && var_1 == SEASON_SUMMER && (var_4 == DAY_OF_WEEK_THURSDAY || var_4 == DAY_OF_WEEK_FRIDAY || var_4 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_3 >= 13 && var_3 < 16) && GetEntityLocation(ENTITY_THOMAS) != MAP_ELLEN_HOUSE && HasMetNpc(CHARACTER_BASIL) == TRUE && HasMetNpc(CHARACTER_ELLEN) == TRUE)
+                                            if (VarGet(VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 5 && var_1 == SEASON_SUMMER && (var_4 == DAY_OF_WEEK_THURSDAY || var_4 == DAY_OF_WEEK_FRIDAY || var_4 == DAY_OF_WEEK_SATURDAY) && var_5 == WEATHER_SUNNY && (var_3 >= 13 && var_3 < 16) && GetEntityLocation(ENTITY_THOMAS) != MAP_ELLEN_HOUSE && HasMetNpc(ENTITY_BASIL) == TRUE && HasMetNpc(ENTITY_ELLEN) == TRUE)
                                             {
                                                 VarSet(VAR_ELLEN_WHITE_FLOWER_LEGEND_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                 CallScript(EventScript_0742_NPCEvent_Ellen_WhiteFlowerLegend);

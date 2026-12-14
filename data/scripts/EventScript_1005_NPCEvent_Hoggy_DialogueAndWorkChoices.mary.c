@@ -12,12 +12,12 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
     var_5 = GetEntityFacing(ENTITY_HOGGY);
     SetEntityFacing(ENTITY_HOGGY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HOGGY);
-    if (HasMetNpc(CHARACTER_HOGGY) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_HOGGY);
+    if (HasMetNpc(ENTITY_HOGGY) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Introduction);
-        MarkNpcSpokenTo(CHARACTER_HOGGY);
+        MarkNpcSpokenTo(ENTITY_HOGGY);
     }
     else
     {
@@ -399,7 +399,7 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
             }
             else
             {
-                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_HOGGY))
+                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_HOGGY))
                 {
                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_BirthdayGiftResponse);
@@ -451,7 +451,7 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_HOGGY) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_HOGGY) == FALSE)
             {
                 switch (var_0)
                 {
@@ -523,7 +523,7 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_HOGGY))
+            if (IsCharacterBirthdayToday(ENTITY_HOGGY))
             {
                 var_1 *= 5;
             }
@@ -531,13 +531,13 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_HOGGY, var_1);
+            AddNpcFriendship(ENTITY_HOGGY, var_1);
             TalkClose();
             if (var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_HATED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_ACCESSORY || var_0 == HARVEST_SPRITE_INTERACTION_COSMETIC || var_0 == HARVEST_SPRITE_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_HOGGY);
+            MarkNpcGifted(ENTITY_HOGGY);
         }
         else
         {
@@ -565,23 +565,23 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                     {
                         if (VarGet(VAR_SEASON) == SEASON_SPRING)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_HOGGY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_HOGGY) == FALSE)
                             {
-                                if (GetNpcFriendship(CHARACTER_HOGGY) <= 50)
+                                if (GetNpcFriendship(ENTITY_HOGGY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship000To050FirstConversationDescribesTeaPartySeason);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_HOGGY) <= 100)
+                                    if (GetNpcFriendship(ENTITY_HOGGY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship051To100FirstConversationExplainsTeaPartyWithFriends);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_HOGGY) <= 150)
+                                        if (GetNpcFriendship(ENTITY_HOGGY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTeaPartyTreats);
@@ -596,21 +596,21 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_HOGGY) <= 50)
+                                if (GetNpcFriendship(ENTITY_HOGGY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLovesTeaPartySweets);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_HOGGY) <= 100)
+                                    if (GetNpcFriendship(ENTITY_HOGGY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship051To100RepeatConversationPraisesChefsTreats);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_HOGGY) <= 150)
+                                        if (GetNpcFriendship(ENTITY_HOGGY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship101To150RepeatConversationOnlyInvitesCloseFriends);
@@ -626,23 +626,23 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_HOGGY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_HOGGY) == FALSE)
                             {
-                                if (GetNpcFriendship(CHARACTER_HOGGY) <= 50)
+                                if (GetNpcFriendship(ENTITY_HOGGY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationFeelsHungry);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_HOGGY) <= 100)
+                                    if (GetNpcFriendship(ENTITY_HOGGY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationAsksIfPlayerBroughtFood);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_HOGGY) <= 150)
+                                        if (GetNpcFriendship(ENTITY_HOGGY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksWhatPlayerBrought);
@@ -657,21 +657,21 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_HOGGY) <= 50)
+                                if (GetNpcFriendship(ENTITY_HOGGY) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLovesEating);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_HOGGY) <= 100)
+                                    if (GetNpcFriendship(ENTITY_HOGGY) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationNeedsFoodForEnergy);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_HOGGY) <= 150)
+                                        if (GetNpcFriendship(ENTITY_HOGGY) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationSaysPlayerKnowsHisTaste);
@@ -693,22 +693,22 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
-                            if (GetHarvestSpriteWorkDaysLeft(CHARACTER_HOGGY) != 0)
+                            if (GetHarvestSpriteWorkDaysLeft(ENTITY_HOGGY) != 0)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                SetTalkNameplateCharacter(ENTITY_HOGGY);
                                 TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptTaskStartsTomorrow);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_HOGGY) <= 74)
+                                if (GetNpcFriendship(ENTITY_HOGGY) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Friendship0To74InsufficientForTask);
                                 }
                                 else
@@ -716,7 +716,7 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskSelectionPrompt);
                                     TalkClose();
                                     TalkOpen();
@@ -733,21 +733,21 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptWateringFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptWateringFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptWateringFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -761,21 +761,21 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -789,27 +789,27 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_HOGGY, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
                                         case CHOICE_OPTION_4:
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_DeclineTaskResponse);
                                             break;
                                     }
@@ -817,22 +817,22 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                             }
                             break;
                         case CHOICE_OPTION_2:
-                            if (HasHarvestSpritePlayedMinigameToday(CHARACTER_HOGGY) == TRUE)
+                            if (HasHarvestSpritePlayedMinigameToday(ENTITY_HOGGY) == TRUE)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                SetTalkNameplateCharacter(ENTITY_HOGGY);
                                 TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_MinigameAlreadyPlayedToday);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_HOGGY) <= 74)
+                                if (GetNpcFriendship(ENTITY_HOGGY) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Friendship0To74InsufficientForMinigame);
                                 }
                                 else
@@ -850,15 +850,15 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteWateringMinigame(CHARACTER_HOGGY);
+                                            var_4 = RunHarvestSpriteWateringMinigame(ENTITY_HOGGY);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
@@ -883,15 +883,15 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteHarvestingMinigame(CHARACTER_HOGGY);
+                                            var_4 = RunHarvestSpriteHarvestingMinigame(ENTITY_HOGGY);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
@@ -916,15 +916,15 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteAnimalCareMinigame(CHARACTER_HOGGY);
+                                            var_4 = RunHarvestSpriteAnimalCareMinigame(ENTITY_HOGGY);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
@@ -949,7 +949,7 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_DeclineMinigame);
                                             break;
                                     }
@@ -960,126 +960,126 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NoRequestResponse);
                             break;
                     }
                 }
                 else
                 {
-                    if (IsHarvestSpriteDailyWorkComplete(CHARACTER_HOGGY) == TRUE)
+                    if (IsHarvestSpriteDailyWorkComplete(ENTITY_HOGGY) == TRUE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                        SetTalkNameplateCharacter(ENTITY_HOGGY);
                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_DailyWorkAlreadyCompleted);
                     }
                     else
                     {
-                        switch (GetHarvestSpriteCurrentTask(CHARACTER_HOGGY))
+                        switch (GetHarvestSpriteCurrentTask(ENTITY_HOGGY))
                         {
                             case HARVEST_SPRITE_TASK_HARVEST:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                        SetTalkNameplateCharacter(ENTITY_HOGGY);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_HarvestingExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_WATER:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                        SetTalkNameplateCharacter(ENTITY_HOGGY);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_WateringExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_ANIMALS:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                    SetTalkNameplateCharacter(ENTITY_HOGGY);
                                     TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                        SetTalkNameplateCharacter(ENTITY_HOGGY);
                                         TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_HOGGY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_HOGGY, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                            SetTalkNameplateCharacter(ENTITY_HOGGY);
                                             TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_AnimalCareExperience151PlusExpert);
                                         }
                                     }
@@ -1087,7 +1087,7 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                 break;
                         }
                     }
-                    if (GetHarvestSpriteWorkDaysLeft(CHARACTER_HOGGY) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
+                    if (GetHarvestSpriteWorkDaysLeft(ENTITY_HOGGY) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
                     {
                         TalkClose();
                         TalkOpen();
@@ -1098,21 +1098,21 @@ void EventScript_1005_NPCEvent_Hoggy_DialogueAndWorkChoices(void)
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                SetTalkNameplateCharacter(ENTITY_HOGGY);
                                 TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_ConfirmContinueWork);
                                 break;
                             case CHOICE_OPTION_2:
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_HOGGY_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_HOGGY);
+                                SetTalkNameplateCharacter(ENTITY_HOGGY);
                                 TalkMessage(gText_NPCEvent_Hoggy_DialogueAndWorkChoices_ConfirmEndWorkAfterToday);
-                                ScheduleHarvestSpriteTaskToEndAfterToday(CHARACTER_HOGGY);
+                                ScheduleHarvestSpriteTaskToEndAfterToday(ENTITY_HOGGY);
                                 break;
                         }
                     }
                 }
-                MarkNpcSpokenTo(CHARACTER_HOGGY);
+                MarkNpcSpokenTo(ENTITY_HOGGY);
             }
         }
     }

@@ -11,13 +11,13 @@ void EventScript_1295_FestivalEvent_WinterThanksgiving_GiftVisit_Ann(void)
     var_0 = GetEntityFacing(ENTITY_ANN);
     SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     if (IsPlayerHoldingNothing())
     {
         if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Ann_ThisIsFromMeIHope);
             TalkClose();
             SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_GESTURE);
@@ -25,19 +25,19 @@ void EventScript_1295_FestivalEvent_WinterThanksgiving_GiftVisit_Ann(void)
             SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_ANN) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ANN, TRUE);
-            AddCharacterLove(CHARACTER_ANN, 1000);
+            AddCharacterLove(ENTITY_ANN, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ANN)) != X(340))
             {
@@ -59,7 +59,7 @@ void EventScript_1295_FestivalEvent_WinterThanksgiving_GiftVisit_Ann(void)
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Ann_ThisIsForTheCookiesYou);
             TalkClose();
             SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_GESTURE);
@@ -67,20 +67,20 @@ void EventScript_1295_FestivalEvent_WinterThanksgiving_GiftVisit_Ann(void)
             SetEntityAnim(ENTITY_ANN, ANIMATION_ANN_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(CHARACTER_ANN) >= LOVE_HEART_YELLOW_MIN)
+            if (GetCharacterLove(ENTITY_ANN) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_ANN) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_ANN) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ANN, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ANN, FALSE);
-            AddCharacterLove(CHARACTER_ANN, 1000);
+            AddCharacterLove(ENTITY_ANN, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ANN)) != X(340))
             {
@@ -103,11 +103,11 @@ void EventScript_1295_FestivalEvent_WinterThanksgiving_GiftVisit_Ann(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-        ShowTalkHeartIndicator(CHARACTER_ANN);
+        ShowTalkHeartIndicator(ENTITY_ANN);
         TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Ann_ICameToGiveYouSomething);
         TalkClose();
         VarSet(VAR_WINTER_THANKSGIVING_ANN_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_ANN, var_0);
-    MarkNpcSpokenTo(CHARACTER_ANN);
+    MarkNpcSpokenTo(ENTITY_ANN);
 }

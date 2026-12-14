@@ -11,12 +11,12 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_MANNA);
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
-    if (HasMetNpc(CHARACTER_MANNA) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_MANNA);
+    if (HasMetNpc(ENTITY_MANNA) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
         TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     else
     {
@@ -343,7 +343,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_MANNA))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_MANNA))
             {
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -418,7 +418,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_MANNA) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_MANNA) == FALSE)
             {
                 switch (var_0)
                 {
@@ -490,7 +490,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_MANNA))
+            if (IsCharacterBirthdayToday(ENTITY_MANNA))
             {
                 var_1 *= 5;
             }
@@ -498,8 +498,8 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_MANNA, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_MANNA) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_MANNA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_MANNA, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_MANNA) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_MANNA) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RecipeTeachingIntroduction);
@@ -510,7 +510,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_MANNA);
+            MarkNpcGifted(ENTITY_MANNA);
         }
         else
         {
@@ -526,7 +526,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_MANNA) > 250 && VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_MANNA_AJA_UPDATE_DIALOGUE) == FALSE)
+                if (GetNpcFriendship(ENTITY_MANNA) > 250 && VarGet(VAR_MANNA_AJAS_DEPARTURE_ADVICE_FROM_FRIENDS_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_MANNA_AJA_UPDATE_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                     TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue);
@@ -584,7 +584,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_AJA_WINERY_2F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
                                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation);
@@ -598,9 +598,9 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                         case MAP_AJA_WINERY_1F:
                             if (VarGet(VAR_HOUR) >= 7 && VarGet(VAR_HOUR) < 13)
                             {
-                                if (GetNpcFriendship(CHARACTER_MANNA) <= 100)
+                                if (GetNpcFriendship(ENTITY_MANNA) <= 100)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
                                         TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation);
@@ -613,7 +613,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                         TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation);
@@ -629,9 +629,9 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_HOUR) >= 16 && VarGet(VAR_HOUR) < 22)
                                 {
-                                    if (GetNpcFriendship(CHARACTER_MANNA) <= 100)
+                                    if (GetNpcFriendship(ENTITY_MANNA) <= 100)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
                                             TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory);
@@ -644,7 +644,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                             TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory);
@@ -661,7 +661,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_BASIL_HOUSE_1F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation);
@@ -673,7 +673,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_ROSE_SQUARE:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstConversationPart1);
@@ -697,7 +697,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_SUPERMARKET:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
                                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGossipFirstConversation);
@@ -709,7 +709,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_INN_1F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation);
@@ -721,7 +721,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_CHURCH:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MANNA) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MANNA) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
                                 TalkMessageSlow(gText_NPCEvent_Manna_DialogueAndGiftResponses_ChurchCliffConversation);
@@ -733,7 +733,7 @@ void EventScript_1021_NPCEvent_Manna_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_MANNA);
+                    MarkNpcSpokenTo(ENTITY_MANNA);
                 }
             }
         }

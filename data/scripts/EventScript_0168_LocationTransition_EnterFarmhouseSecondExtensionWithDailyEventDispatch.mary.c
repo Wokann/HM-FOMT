@@ -77,7 +77,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                     }
                     else
                     {
-                        if (IsCharacterBirthdayToday(CHARACTER_POPURI) == TRUE && (VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
+                        if (IsCharacterBirthdayToday(ENTITY_POPURI) == TRUE && (VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                         {
                             VarSet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                             CallScript(EventScript_0624_FamilyEvent_Popuri_SpouseBirthdayDinner);
@@ -116,7 +116,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                         }
                         else
                         {
-                            if (IsCharacterBirthdayToday(CHARACTER_ANN) == TRUE && (VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
+                            if (IsCharacterBirthdayToday(ENTITY_ANN) == TRUE && (VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                             {
                                 VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                 CallScript(EventScript_0627_FamilyEvent_Ann_SpouseBirthdayDinner);
@@ -155,7 +155,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                             }
                             else
                             {
-                                if (IsCharacterBirthdayToday(CHARACTER_ELLI) == TRUE && (VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
+                                if (IsCharacterBirthdayToday(ENTITY_ELLI) == TRUE && (VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                 {
                                     VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                     CallScript(EventScript_0630_FamilyEvent_Elli_SpouseBirthdayDinner);
@@ -194,7 +194,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                                 }
                                 else
                                 {
-                                    if (IsCharacterBirthdayToday(CHARACTER_KAREN) == TRUE && (VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
+                                    if (IsCharacterBirthdayToday(ENTITY_KAREN) == TRUE && (VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                     {
                                         VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                         CallScript(EventScript_0633_FamilyEvent_Karen_SpouseBirthdayDinner);
@@ -233,7 +233,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                                     }
                                     else
                                     {
-                                        if (IsCharacterBirthdayToday(CHARACTER_MARY) == TRUE && (VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
+                                        if (IsCharacterBirthdayToday(ENTITY_MARY) == TRUE && (VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                         {
                                             VarSet(VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                             CallScript(EventScript_0636_FamilyEvent_Mary_SpouseBirthdayDinner);
@@ -269,7 +269,7 @@ void EventScript_0168_LocationTransition_EnterFarmhouseSecondExtensionWithDailyE
                                         }
                                         else
                                         {
-                                            if (IsCharacterBirthdayToday(CHARACTER_HARVEST_GODDESS) == TRUE && (VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
+                                            if (IsCharacterBirthdayToday(ENTITY_HARVEST_GODDESS) == TRUE && (VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED || VarGet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (var_2 >= 18 && var_2 <= 23))
                                             {
                                                 VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                 CallScript(EventScript_0856_FamilyEvent_HarvestGoddess_Evening);

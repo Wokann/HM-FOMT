@@ -8,7 +8,7 @@ void EventScript_0790_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue(void)
 {
     SetEntityFacing(ENTITY_DUKE, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_DUKE);
+    SetTalkNameplateCharacter(ENTITY_DUKE);
     if (VarGet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE) == DOUG_DUKE_ARGUMENT_STOP_FIGHT)
     {
         SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
@@ -22,7 +22,7 @@ void EventScript_0790_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue(void)
         TalkMessage(gText_NPCEvent_DougAndDuke_Argument_FollowupDukeDialogue_NotIntervened_DukeChallengesDougToSettleFight);
     }
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_DUKE);
+    MarkNpcSpokenTo(ENTITY_DUKE);
     SetEntityFacing(ENTITY_DUKE, FACING_LEFT);
     return;
 }

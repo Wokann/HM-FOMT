@@ -31,12 +31,12 @@ void EventScript_0712_NPCEvent_Saibara_VisitsEllenFirstVisit(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraApologizesForRainyDayVisit);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_EllenWelcomesVisit);
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_EllenExpressesGladness);
@@ -45,7 +45,7 @@ void EventScript_0712_NPCEvent_Saibara_VisitsEllenFirstVisit(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraEmbarrassedlyExplainsVisit);
     TalkClose();
     WaitFrames(60);
@@ -54,12 +54,12 @@ void EventScript_0712_NPCEvent_Saibara_VisitsEllenFirstVisit(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraNoticesPlayerListening);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_STU);
+    SetTalkNameplateCharacter(ENTITY_STU);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_StuRevealsPlayerWasPresent);
     TalkClose();
     StartEntityEffect(ENTITY_SAIBARA, ENTITY_EMOTE_AFRAID, FALSE);
@@ -68,7 +68,7 @@ void EventScript_0712_NPCEvent_Saibara_VisitsEllenFirstVisit(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SAIBARA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_SAIBARA);
+    SetTalkNameplateCharacter(ENTITY_SAIBARA);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraAwkwardlyLeaves);
     TalkClose();
     SetEntityAnim(ENTITY_SAIBARA, ANIMATION_SAIBARA_WALK);
@@ -80,13 +80,13 @@ void EventScript_0712_NPCEvent_Saibara_VisitsEllenFirstVisit(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
     TalkMessage(gText_NPCEvent_Saibara_VisitsEllenFirstVisit_EllenNoticesSaibarasBlushing);
     TalkClose();
     WaitFrames(30);
     VarSet(VAR_SAIBARA_VISITS_ELLEN_EVENT_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-    MarkNpcSpokenTo(CHARACTER_SAIBARA);
-    AddNpcFriendship(CHARACTER_ELLEN, 20);
-    AddNpcFriendship(CHARACTER_SAIBARA, 20);
-    AddNpcFriendship(CHARACTER_STU, 20);
+    MarkNpcSpokenTo(ENTITY_SAIBARA);
+    AddNpcFriendship(ENTITY_ELLEN, 20);
+    AddNpcFriendship(ENTITY_SAIBARA, 20);
+    AddNpcFriendship(ENTITY_STU, 20);
 }

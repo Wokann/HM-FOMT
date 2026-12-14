@@ -12,11 +12,11 @@ void EventScript_0591_FamilyEvent_Popuri_AnniversaryChildReaction(void)
         {
             SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_CHILD);
+            SetTalkNameplateCharacter(ENTITY_CHILD);
             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
             TalkMessage(gText_FamilyEvent_Popuri_AnniversaryChildReaction);
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_CHILD);
+            MarkNpcSpokenTo(ENTITY_CHILD);
             SetEntityFacing(ENTITY_CHILD, FACING_DOWN);
         }
         else

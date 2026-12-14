@@ -14,12 +14,12 @@ void EventScript_0830_AchievementEvent_Shipping_1000000Items(void)
     FadeOutScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     PlaySong(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     TalkMessage(gText_AchievementEvent_Shipping_1000000Items);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-    AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_ACHIEVEMENT_SHIPPED_1000000_ITEMS_STATE, ACHIEVEMENT_EVENT_COMPLETED);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
     SetPlayerActorUpdateSuspended(FALSE);

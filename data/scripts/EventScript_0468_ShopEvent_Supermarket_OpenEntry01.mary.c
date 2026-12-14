@@ -12,10 +12,10 @@ void EventScript_0468_ShopEvent_Supermarket_OpenEntry01(void)
     }
     if (GetEntityLocation(ENTITY_JEFF) == MAP_SUPERMARKET)
     {
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_ShopEvent_Supermarket_OpenEntry01_Welcome);
         TalkClose();
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

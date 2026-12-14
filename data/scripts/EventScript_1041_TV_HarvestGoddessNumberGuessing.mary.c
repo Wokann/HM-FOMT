@@ -11,7 +11,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
     var_2 = HARVEST_GODDESS_GAME_ROUND_WIN;
     var_3 = 0;
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     if (VarGet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS) >= 5)
     {
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -64,7 +64,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             else
             {
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 var_4 = var_1;
                 SetTextVariableNumber(TEXT_VARIABLE_2, var_4);
@@ -91,7 +91,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             if (var_5 == TRUE)
             {
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 TalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectHigherResult);
                 switch (var_1)
@@ -307,7 +307,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
             else
             {
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 TalkMessage(gText_TV_HarvestGoddessNumberGuessing_CorrectLowerResult);
                 switch (var_1)
@@ -738,7 +738,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                     TalkMessage(gText_TV_HarvestGoddessNumberGuessing_RewardPostponedInventoryFull);
                 }
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                 TalkMessage(gText_TV_HarvestGoddessNumberGuessing_SessionEndedAfterReward);

@@ -20,7 +20,7 @@ void EventScript_0811_NPCEvent_Won_AppleChallenge(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_WON);
+    SetTalkNameplateCharacter(ENTITY_WON);
     TalkMessage(gText_NPCEvent_Won_AppleChallenge_WonOffersThreeRareApples);
     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
     TalkMessage(gText_NPCEvent_Won_AppleChallenge_WonExplainsApplesAreSpecial);
@@ -77,7 +77,7 @@ void EventScript_0811_NPCEvent_Won_AppleChallenge(void)
             break;
         case PROMPT_CHOICE_OPTION_4:
             SetTalkPortrait(TALK_PORTRAIT_WON_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_WON);
+            SetTalkNameplateCharacter(ENTITY_WON);
             TalkMessage(gText_NPCEvent_Won_AppleChallenge_WonMocksPlayerForLacking500G);
             TalkClose();
             break;
@@ -90,7 +90,7 @@ void EventScript_0811_NPCEvent_Won_AppleChallenge(void)
     MoveEntityYTo(ENTITY_WON, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_WON);
     HideEntity(ENTITY_WON);
-    MarkNpcSpokenTo(CHARACTER_WON);
+    MarkNpcSpokenTo(ENTITY_WON);
     VarSet(VAR_WON_APPLE_CHALLENGE_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

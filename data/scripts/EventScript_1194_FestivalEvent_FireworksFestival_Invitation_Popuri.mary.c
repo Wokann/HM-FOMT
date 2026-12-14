@@ -7,39 +7,39 @@
 void EventScript_1194_FestivalEvent_FireworksFestival_Invitation_Popuri(void)
 {
     int var_0, var_1, var_2, var_3, var_4;
-    if (HasMetNpc(CHARACTER_POPURI) == FALSE)
+    if (HasMetNpc(ENTITY_POPURI) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_POPURI);
+        MarkNpcSpokenTo(ENTITY_POPURI);
     }
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_POPURI, 5);
+        AddNpcFriendship(ENTITY_POPURI, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
     TalkOpen();
     var_1 = VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE;
     var_2 = VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED;
     var_3 = VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE;
     var_4 = VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED;
-    if (var_1 && var_3 && GetCharacterLove(CHARACTER_POPURI) < LOVE_HEART_GREEN_MIN || var_4 || var_2)
+    if (var_1 && var_3 && GetCharacterLove(ENTITY_POPURI) < LOVE_HEART_GREEN_MIN || var_4 || var_2)
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
         if (var_1 && var_3)
         {
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
         }
         TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerICantWaitFor);
         TalkClose();
     }
     else
     {
-        if (var_1 && var_3 && GetCharacterLove(CHARACTER_POPURI) >= LOVE_HEART_GREEN_MIN)
+        if (var_1 && var_3 && GetCharacterLove(ENTITY_POPURI) >= LOVE_HEART_GREEN_MIN)
         {
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerICantWaitFor);
             TalkClose();
             TalkOpen();
@@ -51,8 +51,8 @@ void EventScript_1194_FestivalEvent_FireworksFestival_Invitation_Popuri(void)
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Popuri_OKThanksForAskingLookTheyre);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -69,8 +69,8 @@ void EventScript_1194_FestivalEvent_FireworksFestival_Invitation_Popuri(void)
             {
                 VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_POPURI);
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_POPURI);
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                SetTalkNameplateCharacter(ENTITY_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
                 TalkMessage(gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerTheFireworksAreStarting);
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -78,7 +78,7 @@ void EventScript_1194_FestivalEvent_FireworksFestival_Invitation_Popuri(void)
             }
         }
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_RICK) && WasNpcSpokenToJustNow(CHARACTER_GRAY) && WasNpcSpokenToJustNow(CHARACTER_DOCTOR) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(CHARACTER_CLIFF)) && WasNpcSpokenToJustNow(CHARACTER_KAI) && WasNpcSpokenToJustNow(CHARACTER_KAREN) && WasNpcSpokenToJustNow(CHARACTER_ELLI) && WasNpcSpokenToJustNow(CHARACTER_ANN) && WasNpcSpokenToJustNow(CHARACTER_POPURI) && WasNpcSpokenToJustNow(CHARACTER_MARY))
+    if (WasNpcSpokenToJustNow(ENTITY_RICK) && WasNpcSpokenToJustNow(ENTITY_GRAY) && WasNpcSpokenToJustNow(ENTITY_DOCTOR) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE || WasNpcSpokenToJustNow(ENTITY_CLIFF)) && WasNpcSpokenToJustNow(ENTITY_KAI) && WasNpcSpokenToJustNow(ENTITY_KAREN) && WasNpcSpokenToJustNow(ENTITY_ELLI) && WasNpcSpokenToJustNow(ENTITY_ANN) && WasNpcSpokenToJustNow(ENTITY_POPURI) && WasNpcSpokenToJustNow(ENTITY_MARY))
     {
         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_NONE);
         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

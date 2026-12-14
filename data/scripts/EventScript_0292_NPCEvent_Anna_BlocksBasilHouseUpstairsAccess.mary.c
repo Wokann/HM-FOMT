@@ -14,7 +14,7 @@ void EventScript_0292_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess(void)
         var_2 = VarGet(VAR_DAY);
         var_4 = VarGet(VAR_HOUR);
         var_3 = VarGet(VAR_DAY_OF_WEEK);
-        if (GetNpcFriendship(CHARACTER_BASIL) <= 200)
+        if (GetNpcFriendship(ENTITY_BASIL) <= 200)
         {
             var_0 = FALSE;
         }
@@ -28,7 +28,7 @@ void EventScript_0292_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_ANNA_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_ANNA);
+                SetTalkNameplateCharacter(ENTITY_ANNA);
                 TalkMessage(gText_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess_AnnaSaysUpstairsIsNotCleaned);
                 TalkClose();
                 MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -39,7 +39,7 @@ void EventScript_0292_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_BASIL_HOUSE_2F, X(216), Y(88));
             SetEntityPosition(ENTITY_PLAYER, X(216), Y(88), FACING_UP);
-            if (VarGet(VAR_BASIL_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 != DAY_OF_WEEK_MONDAY && (var_4 >= 13 && var_4 < 16) && var_1 == SEASON_SPRING && GetNpcFriendship(CHARACTER_BASIL) > 200 && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(CHARACTER_BASIL) == TRUE && GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_2F)
+            if (VarGet(VAR_BASIL_LETTER_ADVICE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_3 != DAY_OF_WEEK_MONDAY && (var_4 >= 13 && var_4 < 16) && var_1 == SEASON_SPRING && GetNpcFriendship(ENTITY_BASIL) > 200 && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_BASIL) == TRUE && GetEntityLocation(ENTITY_BASIL) == MAP_BASIL_HOUSE_2F)
             {
                 VarSet(VAR_BASIL_LETTER_ADVICE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 CallScript(EventScript_0724_NPCEvent_Basil_LetterAdvice);
@@ -50,7 +50,7 @@ void EventScript_0292_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess_AnnaSaysDoNotGoUpstairs);
             TalkClose();
             MoveEntityYTo(ENTITY_PLAYER, Y(GetEntityY(ENTITY_PLAYER) + 2), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);

@@ -9,9 +9,9 @@ void EventScript_0910_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipReques
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest_FollowupCarterDialogue_CarterTrustsAnnToHelpCliff);
     TalkClose();
     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_CARTER);
+    MarkNpcSpokenTo(ENTITY_CARTER);
 }

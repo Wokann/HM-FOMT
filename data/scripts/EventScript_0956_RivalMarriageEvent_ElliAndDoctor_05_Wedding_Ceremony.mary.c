@@ -23,10 +23,10 @@ void EventScript_0956_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony_WeddingAnnouncement);
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony_WeddingInvitationAndCoupleDetails);
     TalkClose();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -75,7 +75,7 @@ void EventScript_0956_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony(void)
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_WEDDING);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony_CarterConductsWeddingKiss);
     TalkClose();
     SetEntityFacing(ENTITY_DOCTOR, FACING_RIGHT);
@@ -117,7 +117,7 @@ void EventScript_0956_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony(void)
     TalkOpen();
     TalkMessage(gText_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony_CarterToastsElliAndDoctor);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
     VarSet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

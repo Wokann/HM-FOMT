@@ -11,12 +11,12 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
     var_2 = GetEntityFacing(ENTITY_DUKE);
     SetEntityFacing(ENTITY_DUKE, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_DUKE);
-    if (HasMetNpc(CHARACTER_DUKE) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_DUKE);
+    if (HasMetNpc(ENTITY_DUKE) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
         TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_DUKE);
+        MarkNpcSpokenTo(ENTITY_DUKE);
     }
     else
     {
@@ -338,7 +338,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_DUKE))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_DUKE))
             {
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -389,7 +389,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_DUKE) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_DUKE) == FALSE)
             {
                 switch (var_0)
                 {
@@ -461,7 +461,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_DUKE))
+            if (IsCharacterBirthdayToday(ENTITY_DUKE))
             {
                 var_1 *= 5;
             }
@@ -469,13 +469,13 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_DUKE, var_1);
+            AddNpcFriendship(ENTITY_DUKE, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_DUKE);
+            MarkNpcGifted(ENTITY_DUKE);
         }
         else
         {
@@ -496,7 +496,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                     case MAP_NORTH_SIDE_TOWN:
                         if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 10 && VarGet(VAR_HOUR) < 14 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 13 && VarGet(VAR_HOUR) < 15 || VarGet(VAR_HOUR) >= 17 && VarGet(VAR_HOUR) < 19))
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownDaytimeFirstConversation);
@@ -532,7 +532,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                                     {
                                         if (!(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && !(VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 14 && VarGet(VAR_HOUR) < 17) || !(VarGet(VAR_DAY_OF_WEEK) == DAY_OF_WEEK_SATURDAY) && (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED) && (VarGet(VAR_HOUR) >= 15 && VarGet(VAR_HOUR) < 17))
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursFirstConversation);
@@ -565,7 +565,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_AJA_WINERY_2F:
-                        if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
                             TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery2FFirstConversation);
@@ -577,9 +577,9 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_AJA_WINERY_1F:
-                        if (GetNpcFriendship(CHARACTER_DUKE) <= 100)
+                        if (GetNpcFriendship(ENTITY_DUKE) <= 100)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
                                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery1FFriendship0To100FirstConversation);
@@ -592,7 +592,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
                                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery1FFriendshipAbove100FirstConversation);
@@ -609,7 +609,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         {
                             if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                     TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayAfterCliffJobOfferFirstConversation);
@@ -622,7 +622,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                     TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferFirstConversation);
@@ -638,7 +638,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         {
                             if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                     TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayAfterCliffJobOfferFirstConversation);
@@ -651,7 +651,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                     TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferFirstConversation);
@@ -667,7 +667,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                     case MAP_AJA_WINERY_STORAGE_B1F:
                         if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE && VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPermanentEmploymentFirstConversation);
@@ -680,7 +680,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                                 TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarBeforeCliffPermanentEmploymentFirstConversation);
@@ -693,7 +693,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_CHURCH:
-                        if (WasNpcSpokenToJustNow(CHARACTER_DUKE) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_DUKE) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                             TalkMessage(gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchGeneralFirstConversation);
@@ -705,7 +705,7 @@ void EventScript_1020_NPCEvent_Duke_DialogueAndGiftResponses(void)
                         }
                         break;
                 }
-                MarkNpcSpokenTo(CHARACTER_DUKE);
+                MarkNpcSpokenTo(ENTITY_DUKE);
             }
         }
     }

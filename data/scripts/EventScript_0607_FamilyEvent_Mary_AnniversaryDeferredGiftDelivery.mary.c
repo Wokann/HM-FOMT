@@ -8,8 +8,8 @@ void EventScript_0607_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    ShowTalkHeartIndicator(CHARACTER_MARY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
@@ -41,6 +41,6 @@ void EventScript_0607_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery(void)
         TalkMessage(gText_FamilyEvent_Mary_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
         TalkClose();
     }
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, FACING_DOWN);
 }

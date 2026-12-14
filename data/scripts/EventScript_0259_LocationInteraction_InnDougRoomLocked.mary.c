@@ -16,16 +16,16 @@ void EventScript_0259_LocationInteraction_InnDougRoomLocked(void)
         }
         else
         {
-            if (GetNpcFriendship(CHARACTER_DOUG) <= 100)
+            if (GetNpcFriendship(ENTITY_DOUG) <= 100)
             {
                 var_0 = FALSE;
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_DOUG) > 100)
+                if (GetNpcFriendship(ENTITY_DOUG) > 100)
                 {
                     var_0 = FALSE;
-                    if (GetNpcFriendship(CHARACTER_DOUG) > 200)
+                    if (GetNpcFriendship(ENTITY_DOUG) > 200)
                     {
                         var_0 = TRUE;
                     }

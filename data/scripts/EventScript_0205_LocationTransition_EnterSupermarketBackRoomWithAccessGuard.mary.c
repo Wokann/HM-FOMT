@@ -27,13 +27,13 @@ void EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard
             {
                 if (GetEntityLocation(ENTITY_SASHA) == MAP_SUPERMARKET_BACK_ROOM)
                 {
-                    if (GetNpcFriendship(CHARACTER_SASHA) <= 100)
+                    if (GetNpcFriendship(ENTITY_SASHA) <= 100)
                     {
                         var_0 = FALSE;
                     }
                     else
                     {
-                        if (GetNpcFriendship(CHARACTER_SASHA) > 100)
+                        if (GetNpcFriendship(ENTITY_SASHA) > 100)
                         {
                             var_0 = TRUE;
                         }

@@ -12,9 +12,9 @@ void EventScript_0032_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupSa
     SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_SASHA_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_SASHA);
+    SetTalkNameplateCharacter(ENTITY_SASHA);
     TalkMessage(gText_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking_FollowupSashaDialogue);
     TalkClose();
     SetEntityFacing(ENTITY_SASHA, FACING_UP);
-    MarkNpcSpokenTo(CHARACTER_SASHA);
+    MarkNpcSpokenTo(ENTITY_SASHA);
 }

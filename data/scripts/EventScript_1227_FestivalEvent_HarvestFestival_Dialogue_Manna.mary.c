@@ -6,30 +6,30 @@
 
 void EventScript_1227_FestivalEvent_HarvestFestival_Dialogue_Manna(void)
 {
-    if (HasMetNpc(CHARACTER_MANNA) == FALSE)
+    if (HasMetNpc(ENTITY_MANNA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (WasNpcSpokenToToday(CHARACTER_MANNA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_MANNA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MANNA, 5);
+        AddNpcFriendship(ENTITY_MANNA, 5);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
         TalkMessageSlow(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_PlayerDoYouHaveAnyWater);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
         TalkMessageSlow(gText_FestivalEvent_HarvestFestival_Dialogue_Manna_ItWasAnnaWhoPutIn);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_MANNA);
+        MarkNpcSpokenTo(ENTITY_MANNA);
     }
     SetEntityFacing(ENTITY_MANNA, FACING_RIGHT);
 }

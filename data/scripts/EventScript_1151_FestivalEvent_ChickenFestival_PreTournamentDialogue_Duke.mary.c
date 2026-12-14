@@ -6,30 +6,30 @@
 
 void EventScript_1151_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke(void)
 {
-    if (HasMetNpc(CHARACTER_DUKE) == FALSE)
+    if (HasMetNpc(ENTITY_DUKE) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_DUKE);
+        MarkNpcSpokenTo(ENTITY_DUKE);
     }
     SetEntityFacing(ENTITY_DUKE, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_DUKE);
+        SetTalkNameplateCharacter(ENTITY_DUKE);
         TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_HiTherePlayerItsAnElimination);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_DUKE);
+        SetTalkNameplateCharacter(ENTITY_DUKE);
         TalkMessage(gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_GoodLuck);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_DUKE) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_DUKE) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_DUKE, 5);
+        AddNpcFriendship(ENTITY_DUKE, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_DUKE);
+    MarkNpcSpokenTo(ENTITY_DUKE);
     SetEntityFacing(ENTITY_DUKE, FACING_LEFT);
 }

@@ -56,20 +56,20 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                             {
                                 if (VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_KAREN_FINAL_RIVAL_EVENT) >= 7)
                                 {
-                                    if (GetNpcFriendship(CHARACTER_RICK) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                    if (GetNpcFriendship(ENTITY_RICK) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                     {
                                         VarSet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_RICK) >= 200 && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
+                                        if (GetNpcFriendship(ENTITY_RICK) >= 200 && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                         {
                                             VarSet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                             CallScript(EventScript_0878_RivalMarriageEvent_RickAndKaren_05_Wedding_CeremonyWithPopuriIntroduction);
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_RICK) >= 200)
+                                            if (GetNpcFriendship(ENTITY_RICK) >= 200)
                                             {
                                                 VarSet(VAR_RICK_KAREN_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                 CallScript(EventScript_0877_RivalMarriageEvent_RickAndKaren_05_Wedding_Ceremony);
@@ -81,13 +81,13 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                 {
                                     if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_POPURI_FINAL_RIVAL_EVENT) >= 7)
                                     {
-                                        if (GetNpcFriendship(CHARACTER_KAI) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                        if (GetNpcFriendship(ENTITY_KAI) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                         {
                                             VarSet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_KAI) >= 200)
+                                            if (GetNpcFriendship(ENTITY_KAI) >= 200)
                                             {
                                                 VarSet(VAR_POPURI_KAI_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                 CallScript(EventScript_0898_RivalMarriageEvent_PopuriAndKai_05_Wedding_Ceremony);
@@ -98,13 +98,13 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                     {
                                         if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_ANN_FINAL_RIVAL_EVENT) >= 7)
                                         {
-                                            if (GetNpcFriendship(CHARACTER_CLIFF) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                            if (GetNpcFriendship(ENTITY_CLIFF) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                             {
                                                 VarSet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_CLIFF) >= 200)
+                                                if (GetNpcFriendship(ENTITY_CLIFF) >= 200)
                                                 {
                                                     VarSet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                     CallScript(EventScript_0918_RivalMarriageEvent_AnnAndCliff_05_Wedding_Ceremony);
@@ -115,13 +115,13 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                         {
                                             if (VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_MARY_FINAL_RIVAL_EVENT) >= 7)
                                             {
-                                                if (GetNpcFriendship(CHARACTER_GRAY) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                                if (GetNpcFriendship(ENTITY_GRAY) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                 {
                                                     VarSet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                                 }
                                                 else
                                                 {
-                                                    if (GetNpcFriendship(CHARACTER_GRAY) >= 200)
+                                                    if (GetNpcFriendship(ENTITY_GRAY) >= 200)
                                                     {
                                                         VarSet(VAR_MARY_GRAY_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                         CallScript(EventScript_0936_RivalMarriageEvent_MaryAndGray_05_Wedding_Ceremony);
@@ -132,13 +132,13 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                             {
                                                 if (VarGet(VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_DAYS_SINCE_ELLI_FINAL_RIVAL_EVENT) >= 7)
                                                 {
-                                                    if (GetNpcFriendship(CHARACTER_DOCTOR) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
+                                                    if (GetNpcFriendship(ENTITY_DOCTOR) < 200 || (GetEntityLocation(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityLocation(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityLocation(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                     {
                                                         VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, TRUE);
                                                     }
                                                     else
                                                     {
-                                                        if (GetNpcFriendship(CHARACTER_DOCTOR) >= 200)
+                                                        if (GetNpcFriendship(ENTITY_DOCTOR) >= 200)
                                                         {
                                                             VarSet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                             CallScript(EventScript_0956_RivalMarriageEvent_ElliAndDoctor_05_Wedding_Ceremony);
@@ -169,7 +169,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                             }
                                                             else
                                                             {
-                                                                if (VarGet(VAR_KAREN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_KAREN) >= 65000 && var_5 >= var_6 + 30)
+                                                                if (VarGet(VAR_KAREN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_KAREN) >= 65000 && var_5 >= var_6 + 30)
                                                                 {
                                                                     VarSet(VAR_KAREN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                     CallScript(EventScript_0657_FamilyEvent_Karen_PregnancyDiscovery);
@@ -197,7 +197,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                             }
                                                                             else
                                                                             {
-                                                                                if (VarGet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(CHARACTER_KAREN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                if (VarGet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_KAREN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                 {
                                                                                     VarSet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                     CallScript(EventScript_0682_FamilyEvent_Karen_SpouseCollapseRecovery);
@@ -233,7 +233,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (VarGet(VAR_POPURI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_POPURI) >= 65000 && var_5 >= var_6 + 30)
+                                                                    if (VarGet(VAR_POPURI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_POPURI) >= 65000 && var_5 >= var_6 + 30)
                                                                     {
                                                                         VarSet(VAR_POPURI_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                         CallScript(EventScript_0654_FamilyEvent_Popuri_PregnancyDiscovery);
@@ -261,7 +261,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                 }
                                                                                 else
                                                                                 {
-                                                                                    if (VarGet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(CHARACTER_POPURI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                    if (VarGet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_POPURI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                     {
                                                                                         VarSet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                         CallScript(EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery);
@@ -297,7 +297,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                     }
                                                                     else
                                                                     {
-                                                                        if (VarGet(VAR_ANN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_ANN) >= 65000 && var_5 >= var_6 + 30)
+                                                                        if (VarGet(VAR_ANN_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ANN) >= 65000 && var_5 >= var_6 + 30)
                                                                         {
                                                                             VarSet(VAR_ANN_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                             CallScript(EventScript_0655_FamilyEvent_Ann_PregnancyDiscovery);
@@ -325,7 +325,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                     }
                                                                                     else
                                                                                     {
-                                                                                        if (VarGet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(CHARACTER_ANN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                        if (VarGet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_ANN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                         {
                                                                                             VarSet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                             CallScript(EventScript_0680_FamilyEvent_Ann_SpouseCollapseRecovery);
@@ -361,7 +361,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                         }
                                                                         else
                                                                         {
-                                                                            if (VarGet(VAR_MARY_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_MARY) >= 65000 && var_5 >= var_6 + 30)
+                                                                            if (VarGet(VAR_MARY_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_MARY) >= 65000 && var_5 >= var_6 + 30)
                                                                             {
                                                                                 VarSet(VAR_MARY_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                 CallScript(EventScript_0658_FamilyEvent_Mary_PregnancyDiscovery);
@@ -389,7 +389,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                         }
                                                                                         else
                                                                                         {
-                                                                                            if (VarGet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(CHARACTER_MARY) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                            if (VarGet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_MARY) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                             {
                                                                                                 VarSet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                 CallScript(EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery);
@@ -425,7 +425,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                             }
                                                                             else
                                                                             {
-                                                                                if (VarGet(VAR_ELLI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_ELLI) >= 65000 && var_5 >= var_6 + 30)
+                                                                                if (VarGet(VAR_ELLI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_ELLI) >= 65000 && var_5 >= var_6 + 30)
                                                                                 {
                                                                                     VarSet(VAR_ELLI_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                     CallScript(EventScript_0656_FamilyEvent_Elli_PregnancyDiscovery);
@@ -453,7 +453,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                             }
                                                                                             else
                                                                                             {
-                                                                                                if (VarGet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(CHARACTER_ELLI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                                if (VarGet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_ELLI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                                 {
                                                                                                     VarSet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                     CallScript(EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery);
@@ -489,7 +489,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                 }
                                                                                 else
                                                                                 {
-                                                                                    if (VarGet(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(CHARACTER_HARVEST_GODDESS) >= 65000 && var_5 >= var_6 + 30)
+                                                                                    if (VarGet(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetCharacterLove(ENTITY_HARVEST_GODDESS) >= 65000 && var_5 >= var_6 + 30)
                                                                                     {
                                                                                         VarSet(VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                         CallScript(EventScript_0862_FamilyEvent_HarvestGoddess_PregnancyAnnouncement);

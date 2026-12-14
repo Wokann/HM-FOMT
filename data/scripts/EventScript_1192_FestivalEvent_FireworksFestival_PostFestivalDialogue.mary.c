@@ -63,8 +63,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_IJustLoveFireworksTheyreSo);
         TalkClose();
         PlaySong(AUDIO_START, AUDIO_SFX_FIREWORK_LAUNCH);
@@ -85,8 +85,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_WasntTheFinaleGrandNobodyCould);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -133,8 +133,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_IWonderHowTheyMakeAll);
             TalkClose();
             PlaySong(AUDIO_START, AUDIO_SFX_FIREWORK_LAUNCH);
@@ -155,8 +155,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                 SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_POPURI);
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                SetTalkNameplateCharacter(ENTITY_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
                 TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_RegretsFireworksEnded);
                 TalkClose();
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -202,8 +202,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_MARY);
-                ShowTalkHeartIndicator(CHARACTER_MARY);
+                SetTalkNameplateCharacter(ENTITY_MARY);
+                ShowTalkHeartIndicator(ENTITY_MARY);
                 TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_InTheTownIUsedTo);
                 TalkClose();
                 PlaySong(AUDIO_START, AUDIO_SFX_FIREWORK_LAUNCH);
@@ -224,8 +224,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                    SetTalkNameplateCharacter(CHARACTER_MARY);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    SetTalkNameplateCharacter(ENTITY_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_ICantWaitUntilNextYear);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -271,8 +271,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
-                    SetTalkNameplateCharacter(CHARACTER_ELLI);
-                    ShowTalkHeartIndicator(CHARACTER_ELLI);
+                    SetTalkNameplateCharacter(ENTITY_ELLI);
+                    ShowTalkHeartIndicator(ENTITY_ELLI);
                     TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_IUsedToBeAfraidOf);
                     TalkClose();
                     PlaySong(AUDIO_START, AUDIO_SFX_FIREWORK_LAUNCH);
@@ -293,8 +293,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                         SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_ELLI);
-                        ShowTalkHeartIndicator(CHARACTER_ELLI);
+                        SetTalkNameplateCharacter(ENTITY_ELLI);
+                        ShowTalkHeartIndicator(ENTITY_ELLI);
                         TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_ThatWasFunNowICan);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -341,8 +341,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                         TalkOpen();
                         VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_JustOnceAYearTheSky);
                         TalkClose();
                         PlaySong(AUDIO_START, AUDIO_SFX_FIREWORK_LAUNCH);
@@ -363,8 +363,8 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                             SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-                            SetTalkNameplateCharacter(CHARACTER_ANN);
-                            ShowTalkHeartIndicator(CHARACTER_ANN);
+                            SetTalkNameplateCharacter(ENTITY_ANN);
+                            ShowTalkHeartIndicator(ENTITY_ANN);
                             TalkMessage(gText_FestivalEvent_FireworksFestival_PostFestivalDialogue_MyNeckHurtsFromLookingUp);
                             TalkClose();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

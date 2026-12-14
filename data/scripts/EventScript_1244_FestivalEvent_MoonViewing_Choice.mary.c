@@ -10,24 +10,24 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
     switch (VarGet(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX))
     {
         case FESTIVAL_MOON_VIEWING_PARTNER_KAREN:
-            var_1 = CHARACTER_KAREN;
+            var_1 = ENTITY_KAREN;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_ANN:
-            var_1 = CHARACTER_ANN;
+            var_1 = ENTITY_ANN;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_POPURI:
-            var_1 = CHARACTER_POPURI;
+            var_1 = ENTITY_POPURI;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_MARY:
-            var_1 = CHARACTER_MARY;
+            var_1 = ENTITY_MARY;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_ELLI:
-            var_1 = CHARACTER_ELLI;
+            var_1 = ENTITY_ELLI;
             break;
     }
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             var_3 = TALK_PORTRAIT_KAREN_HAPPY;
             var_4 = 74;
             var_5 = 75;
@@ -36,7 +36,7 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
             var_8 = 78;
             var_9 = 72;
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             var_3 = TALK_PORTRAIT_POPURI_HAPPY;
             var_4 = 9;
             var_5 = 10;
@@ -45,7 +45,7 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
             var_8 = 13;
             var_9 = 7;
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             var_3 = TALK_PORTRAIT_MARY_HAPPY;
             var_4 = 105;
             var_5 = 106;
@@ -54,7 +54,7 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
             var_8 = 109;
             var_9 = 103;
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             var_3 = TALK_PORTRAIT_ANN_HAPPY;
             var_4 = 89;
             var_5 = 90;
@@ -63,7 +63,7 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
             var_8 = 93;
             var_9 = 87;
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             var_3 = TALK_PORTRAIT_ELLI_HAPPY;
             var_4 = 123;
             var_5 = 124;
@@ -75,19 +75,19 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
     }
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             var_2 = 1681;
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             var_2 = 559;
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             var_2 = 2067;
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             var_2 = 1982;
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             var_2 = 2180;
             break;
     }
@@ -96,42 +96,42 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
     SetTalkNameplateCharacter(var_1);
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                ShowTalkHeartIndicator(ENTITY_KAREN);
             }
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
             TalkMessage(gText_FestivalEvent_MoonViewing_Choice_IHeardThatThisWasThe);
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             TalkMessage(gText_FestivalEvent_MoonViewing_Choice_TodayIsMoonViewingYouKnow);
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ANN);
+                ShowTalkHeartIndicator(ENTITY_ANN);
             }
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
             TalkMessage(gText_FestivalEvent_MoonViewing_Choice_ImagineMeetingHereShallWeWatch);
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_MARY);
+                ShowTalkHeartIndicator(ENTITY_MARY);
             }
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             TalkMessage(gText_FestivalEvent_MoonViewing_Choice_TodayIsMoonViewingDayWhen);
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
             }
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             TalkMessage(gText_FestivalEvent_MoonViewing_Choice_TonightTheMoonWillBeFull);
@@ -150,10 +150,10 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
             SetTalkNameplateCharacter(var_1);
             switch (var_1)
             {
-                case CHARACTER_KAREN:
+                case ENTITY_KAREN:
                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                     }
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_KarenAgreesToWatchTogether);
@@ -161,10 +161,10 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_Shared_KarenAndPopuriAgreeToWatchTogether);
 #endif
                     break;
-                case CHARACTER_POPURI:
+                case ENTITY_POPURI:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                        ShowTalkHeartIndicator(ENTITY_POPURI);
                     }
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_PopuriAgreesToWatchTogether);
@@ -172,17 +172,17 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_Shared_KarenAndPopuriAgreeToWatchTogether);
 #endif
                     break;
-                case CHARACTER_ANN:
+                case ENTITY_ANN:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                     }
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_AnnOrMaryAgreesToWatchTogether);
                     break;
-                case CHARACTER_MARY:
+                case ENTITY_MARY:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                     }
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_MaryAgreesToWatchTogether);
@@ -190,10 +190,10 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_AnnOrMaryAgreesToWatchTogether);
 #endif
                     break;
-                case CHARACTER_ELLI:
+                case ENTITY_ELLI:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_ELLI);
+                        ShowTalkHeartIndicator(ENTITY_ELLI);
                     }
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_ElliAgreesToWatchTogether);
                     break;
@@ -209,42 +209,42 @@ void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
             SetTalkNameplateCharacter(var_1);
             switch (var_1)
             {
-                case CHARACTER_KAREN:
+                case ENTITY_KAREN:
                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                     }
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_HeeHeeYouCanStayUp);
                     break;
-                case CHARACTER_POPURI:
+                case ENTITY_POPURI:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_POPURI);
+                        ShowTalkHeartIndicator(ENTITY_POPURI);
                     }
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_EvenThoughTonightsMoonWillBe);
                     break;
-                case CHARACTER_ANN:
+                case ENTITY_ANN:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                     }
                     SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_YouDidntComeToWatchThe);
                     break;
-                case CHARACTER_MARY:
+                case ENTITY_MARY:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                     }
                     SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_WhatAWasteItsOnlyOnce);
                     break;
-                case CHARACTER_ELLI:
+                case ENTITY_ELLI:
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_ELLI);
+                        ShowTalkHeartIndicator(ENTITY_ELLI);
                     }
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_SURPRISED);
                     TalkMessage(gText_FestivalEvent_MoonViewing_Choice_ThatsTooBadAreYouTired);

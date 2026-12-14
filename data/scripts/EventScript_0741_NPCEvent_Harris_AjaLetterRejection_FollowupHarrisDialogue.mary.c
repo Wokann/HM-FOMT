@@ -19,14 +19,14 @@ void EventScript_0741_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue(
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+    SetTalkNameplateCharacter(ENTITY_HARRIS);
     TalkMessage(gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_HarrisReturnsLateAtNight);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+    SetTalkNameplateCharacter(ENTITY_HARRIS);
     TalkMessage(gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_HarrisExplainsConfessionLetterAndReply);
     SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
     TalkMessage(gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_HarrisRevealsAjaHasBoyfriend);
@@ -35,10 +35,10 @@ void EventScript_0741_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue(
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+    SetTalkNameplateCharacter(ENTITY_HARRIS);
     TalkMessage(gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_HarrisThanksPlayerForHelpingHimMoveOn);
     TalkClose();
-    AddNpcFriendship(CHARACTER_HARRIS, 20);
+    AddNpcFriendship(ENTITY_HARRIS, 20);
     SetEntityAnim(ENTITY_HARRIS, ANIMATION_HARRIS_WALK);
     SetEntityFacing(ENTITY_HARRIS, FACING_RIGHT);
     MoveEntityXTo(ENTITY_HARRIS, X(319), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
@@ -48,5 +48,5 @@ void EventScript_0741_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue(
     WaitForEntityMovement(ENTITY_HARRIS);
     HideEntity(ENTITY_HARRIS);
     VarSet(VAR_HARRIS_AJA_LETTER_REJECTION_FOLLOWUP_STATE, EVENT_LIFECYCLE_COMPLETED);
-    MarkNpcSpokenTo(CHARACTER_HARRIS);
+    MarkNpcSpokenTo(ENTITY_HARRIS);
 }

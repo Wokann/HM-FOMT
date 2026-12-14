@@ -1,5 +1,5 @@
 #pragma implementation "scene_minigames.cc"
-#include "constants/characters.h"
+#include "constants/entities.h"
 #include "prelude.h"
 #include "scene_minigames.hh"
 #include "game_scene.hh"
@@ -40,13 +40,13 @@ SceneTransitionOwner HarvestSpriteAnimalCareScene::Run()
     HarvestSpriteAnimalCareSetup setup;
     switch (sprite_id)
     {
-    case CHARACTER_STAID: setup.sprite_variant = 0; break;
-    case CHARACTER_NAPPY: setup.sprite_variant = 2; break;
-    case CHARACTER_BOLD: setup.sprite_variant = 3; break;
-    case CHARACTER_CHEF: setup.sprite_variant = 4; break;
-    case CHARACTER_AQUA: setup.sprite_variant = 5; break;
-    case CHARACTER_HOGGY: setup.sprite_variant = 6; break;
-    case CHARACTER_TIMID: setup.sprite_variant = 1; break;
+    case ENTITY_STAID: setup.sprite_variant = 0; break;
+    case ENTITY_NAPPY: setup.sprite_variant = 2; break;
+    case ENTITY_BOLD: setup.sprite_variant = 3; break;
+    case ENTITY_CHEF: setup.sprite_variant = 4; break;
+    case ENTITY_AQUA: setup.sprite_variant = 5; break;
+    case ENTITY_HOGGY: setup.sprite_variant = 6; break;
+    case ENTITY_TIMID: setup.sprite_variant = 1; break;
     }
     HarvestSprite * sprite = save->npcs.GetHarvestSpriteByCharacterId(sprite_id);
     setup.experience = sprite->GetMinigameExp(HarvestSprite::TASK_ANIMALS);
@@ -64,13 +64,13 @@ SceneTransitionOwner HarvestSpriteHarvestingScene::Run()
     HarvestSpriteHarvestingSetup setup;
     switch (sprite_id)
     {
-    case CHARACTER_STAID: setup.sprite_variant = 0; break;
-    case CHARACTER_NAPPY: setup.sprite_variant = 2; break;
-    case CHARACTER_BOLD: setup.sprite_variant = 3; break;
-    case CHARACTER_CHEF: setup.sprite_variant = 4; break;
-    case CHARACTER_AQUA: setup.sprite_variant = 5; break;
-    case CHARACTER_HOGGY: setup.sprite_variant = 6; break;
-    case CHARACTER_TIMID: setup.sprite_variant = 1; break;
+    case ENTITY_STAID: setup.sprite_variant = 0; break;
+    case ENTITY_NAPPY: setup.sprite_variant = 2; break;
+    case ENTITY_BOLD: setup.sprite_variant = 3; break;
+    case ENTITY_CHEF: setup.sprite_variant = 4; break;
+    case ENTITY_AQUA: setup.sprite_variant = 5; break;
+    case ENTITY_HOGGY: setup.sprite_variant = 6; break;
+    case ENTITY_TIMID: setup.sprite_variant = 1; break;
     }
     HarvestSprite * sprite = save->npcs.GetHarvestSpriteByCharacterId(sprite_id);
     setup.experience = sprite->GetMinigameExp(HarvestSprite::TASK_HARVEST);
@@ -88,13 +88,13 @@ SceneTransitionOwner HarvestSpriteWateringScene::Run()
     HarvestSpriteWateringSetup setup;
     switch (sprite_id)
     {
-    case CHARACTER_STAID: setup.sprite_variant = 0; break;
-    case CHARACTER_NAPPY: setup.sprite_variant = 2; break;
-    case CHARACTER_BOLD: setup.sprite_variant = 3; break;
-    case CHARACTER_CHEF: setup.sprite_variant = 4; break;
-    case CHARACTER_AQUA: setup.sprite_variant = 5; break;
-    case CHARACTER_HOGGY: setup.sprite_variant = 6; break;
-    case CHARACTER_TIMID: setup.sprite_variant = 1; break;
+    case ENTITY_STAID: setup.sprite_variant = 0; break;
+    case ENTITY_NAPPY: setup.sprite_variant = 2; break;
+    case ENTITY_BOLD: setup.sprite_variant = 3; break;
+    case ENTITY_CHEF: setup.sprite_variant = 4; break;
+    case ENTITY_AQUA: setup.sprite_variant = 5; break;
+    case ENTITY_HOGGY: setup.sprite_variant = 6; break;
+    case ENTITY_TIMID: setup.sprite_variant = 1; break;
     }
     HarvestSprite * sprite = save->npcs.GetHarvestSpriteByCharacterId(sprite_id);
     setup.experience = sprite->GetMinigameExp(HarvestSprite::TASK_WATER);

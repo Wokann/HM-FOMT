@@ -8,17 +8,17 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
 {
     int var_0;
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (HasMetNpc(CHARACTER_CARTER) == FALSE)
+    if (HasMetNpc(ENTITY_CARTER) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_CARTER);
+        MarkNpcSpokenTo(ENTITY_CARTER);
     }
-    if (WasNpcSpokenToToday(CHARACTER_CARTER) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_CARTER) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_CARTER, 5);
+        AddNpcFriendship(ENTITY_CARTER, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_CARTER);
+    MarkNpcSpokenTo(ENTITY_CARTER);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     if (VarGet(VAR_MUSIC_FESTIVAL_PLAYER_PERFORMANCE_ACCEPTED) == TRUE)
     {
         if (IsPlayerHoldingNothing())
@@ -33,7 +33,7 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
                 case CHOICE_OPTION_1:
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_CARTER);
+                    SetTalkNameplateCharacter(ENTITY_CARTER);
                     SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                     TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_CarterStartsPerformance);
                     TalkClose();
@@ -43,7 +43,7 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
                 case CHOICE_OPTION_2:
                     TalkClose();
                     TalkOpen();
-                    SetTalkNameplateCharacter(CHARACTER_CARTER);
+                    SetTalkNameplateCharacter(ENTITY_CARTER);
                     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                     TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WhatsWrongWhenYouDoGet);
                     TalkClose();
@@ -53,7 +53,7 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_YouCantPlayTheOcarinaIf);
             TalkClose();
         }
@@ -61,7 +61,7 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_CARTER);
+        SetTalkNameplateCharacter(ENTITY_CARTER);
         TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_YouArentPerformingWithUsThis);
         TalkClose();
         TalkOpen();
@@ -71,7 +71,7 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
             case CHOICE_OPTION_1:
                 TalkClose();
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_CARTER);
+                SetTalkNameplateCharacter(ENTITY_CARTER);
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                 TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_CarterStartsPerformance);
                 TalkClose();
@@ -81,7 +81,7 @@ void EventScript_1213_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter(
             case CHOICE_OPTION_2:
                 TalkClose();
                 TalkOpen();
-                SetTalkNameplateCharacter(CHARACTER_CARTER);
+                SetTalkNameplateCharacter(ENTITY_CARTER);
                 SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                 TalkMessage(gText_FestivalEvent_MusicFestival_StartPerformanceChoice_Carter_WhatsWrongWhenYouDoGet);
                 TalkClose();

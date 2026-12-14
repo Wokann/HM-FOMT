@@ -6,20 +6,20 @@
 
 void EventScript_1102_FestivalEvent_CookingFestival_PreJudgingDialogue_Lillia(void)
 {
-    if (HasMetNpc(CHARACTER_LILLIA) == FALSE)
+    if (HasMetNpc(ENTITY_LILLIA) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_LILLIA);
+        MarkNpcSpokenTo(ENTITY_LILLIA);
     }
     SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LILLIA_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+    SetTalkNameplateCharacter(ENTITY_LILLIA);
     TalkMessage(gText_FestivalEvent_CookingFestival_PreJudgingDialogue_Lillia);
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_LILLIA) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_LILLIA) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_LILLIA, 5);
+        AddNpcFriendship(ENTITY_LILLIA, 5);
     }
     SetEntityFacing(ENTITY_LILLIA, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_LILLIA);
+    MarkNpcSpokenTo(ENTITY_LILLIA);
 }

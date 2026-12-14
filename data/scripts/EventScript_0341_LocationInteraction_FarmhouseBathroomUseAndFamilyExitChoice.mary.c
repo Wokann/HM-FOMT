@@ -11,8 +11,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
         TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
         TalkClose();
         return;
@@ -23,8 +23,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANN);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
             TalkClose();
             return;
@@ -35,8 +35,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_ELLI);
-                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                SetTalkNameplateCharacter(ENTITY_ELLI);
+                ShowTalkHeartIndicator(ENTITY_ELLI);
                 TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
                 TalkClose();
                 return;
@@ -47,8 +47,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_KAREN);
-                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                    SetTalkNameplateCharacter(ENTITY_KAREN);
+                    ShowTalkHeartIndicator(ENTITY_KAREN);
                     TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
                     TalkClose();
                     return;
@@ -59,8 +59,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                     {
                         TalkOpen();
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
                         TalkClose();
                         return;
@@ -71,7 +71,7 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                         {
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                            SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                            SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                             TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
                             TalkClose();
                             return;
@@ -82,8 +82,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                             {
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_POPURI);
-                                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                SetTalkNameplateCharacter(ENTITY_POPURI);
+                                ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -100,8 +100,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_ANN);
-                                    ShowTalkHeartIndicator(CHARACTER_ANN);
+                                    SetTalkNameplateCharacter(ENTITY_ANN);
+                                    ShowTalkHeartIndicator(ENTITY_ANN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                     TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -118,8 +118,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_ELLI);
-                                        ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                        SetTalkNameplateCharacter(ENTITY_ELLI);
+                                        ShowTalkHeartIndicator(ENTITY_ELLI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                         TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -136,8 +136,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_KAREN);
-                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                            SetTalkNameplateCharacter(ENTITY_KAREN);
+                                            ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                             TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -154,8 +154,8 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                             {
                                                 TalkOpen();
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                SetTalkNameplateCharacter(CHARACTER_MARY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                SetTalkNameplateCharacter(ENTITY_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -172,7 +172,7 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                                 {
                                                     TalkOpen();
                                                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+                                                    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                                     TalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing);
                                                     TalkClose();
                                                     return;

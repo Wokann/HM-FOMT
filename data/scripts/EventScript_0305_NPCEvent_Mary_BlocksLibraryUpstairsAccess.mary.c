@@ -12,10 +12,10 @@ void EventScript_0305_NPCEvent_Mary_BlocksLibraryUpstairsAccess(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_MARY);
+                ShowTalkHeartIndicator(ENTITY_MARY);
             }
             TalkMessage(gText_NPCEvent_Mary_BlocksLibraryUpstairsAccess);
             TalkClose();

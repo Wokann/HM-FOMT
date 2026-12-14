@@ -38,18 +38,18 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
     }
     var_1 = GetEntityFacing(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (HasMetNpc(CHARACTER_POPURI) == FALSE)
+    if (HasMetNpc(ENTITY_POPURI) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_POPURI);
+        MarkNpcSpokenTo(ENTITY_POPURI);
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_POPURI) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
         }
         TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_IThinkItsUnfairThatOnly);
         TalkClose();
@@ -60,11 +60,11 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
         TalkOpen();
         if (IsPlayerHoldingNothing())
         {
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriAsksForCandy);
             TalkClose();
@@ -74,12 +74,12 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
         {
             if (var_0 == 16)
             {
-                AddCharacterLove(CHARACTER_POPURI, 1000);
-                SetTalkNameplateCharacter(CHARACTER_POPURI);
+                AddCharacterLove(ENTITY_POPURI, 1000);
+                SetTalkNameplateCharacter(ENTITY_POPURI);
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                 {
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                 }
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriThanksPlayerForCandy);
                 TalkClose();
@@ -103,11 +103,11 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
             }
             else
             {
-                SetTalkNameplateCharacter(CHARACTER_POPURI);
+                SetTalkNameplateCharacter(ENTITY_POPURI);
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                 {
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                 }
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_AreYouTryingToTrickMe);
                 TalkClose();
@@ -116,5 +116,5 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
         }
     }
     SetEntityFacing(ENTITY_POPURI, var_1);
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
 }

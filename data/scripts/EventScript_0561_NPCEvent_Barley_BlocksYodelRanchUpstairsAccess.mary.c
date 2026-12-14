@@ -15,13 +15,13 @@ void EventScript_0561_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess(void)
         {
             var_0 = FALSE;
         }
-        if (GetNpcFriendship(CHARACTER_BARLEY) <= 100)
+        if (GetNpcFriendship(ENTITY_BARLEY) <= 100)
         {
             var_0 = FALSE;
         }
         else
         {
-            if (GetNpcFriendship(CHARACTER_BARLEY) > 100)
+            if (GetNpcFriendship(ENTITY_BARLEY) > 100)
             {
                 var_0 = TRUE;
             }
@@ -42,14 +42,14 @@ void EventScript_0561_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess(void)
             }
             else
             {
-                if (GetEntityLocation(ENTITY_BARLEY) != MAP_YODEL_RANCH_HOUSE_1F && GetNpcFriendship(CHARACTER_BARLEY) <= 100)
+                if (GetEntityLocation(ENTITY_BARLEY) != MAP_YODEL_RANCH_HOUSE_1F && GetNpcFriendship(ENTITY_BARLEY) <= 100)
                 {
                     TalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_HannahBlocksTheStairs);
                 }
                 else
                 {
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                     TalkMessage(gText_NPCEvent_Barley_BlocksYodelRanchUpstairsAccess_BarleySaysDoNotGoUpstairs);
                 }
             }

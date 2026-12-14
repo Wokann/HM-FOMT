@@ -10,11 +10,11 @@ void EventScript_0743_NPCEvent_Ellen_WhiteFlowerLegend_FollowupEllenDialogue(voi
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_ELLEN);
+        SetTalkNameplateCharacter(ENTITY_ELLEN);
         TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_FollowupEllenDialogue_EllenWantsToSeeFlowerBeforeSheDies);
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
         TalkMessage(gText_NPCEvent_Ellen_WhiteFlowerLegend_FollowupEllenDialogue_EllenAcceptsHerWishMayNotComeTrue);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_ELLEN);
+        MarkNpcSpokenTo(ENTITY_ELLEN);
     }
 }

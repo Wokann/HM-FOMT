@@ -20,12 +20,12 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
         }
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MAY);
-    if (HasMetNpc(CHARACTER_MAY) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_MAY);
+    if (HasMetNpc(ENTITY_MAY) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
         TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_MAY);
+        MarkNpcSpokenTo(ENTITY_MAY);
     }
     else
     {
@@ -349,7 +349,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_MAY))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_MAY))
             {
                 SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
                 TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BirthdayGiftInitialReaction);
@@ -402,7 +402,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_MAY) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_MAY) == FALSE)
             {
                 switch (var_0)
                 {
@@ -474,7 +474,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_MAY))
+            if (IsCharacterBirthdayToday(ENTITY_MAY))
             {
                 var_1 *= 5;
             }
@@ -482,13 +482,13 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_MAY, var_1);
+            AddNpcFriendship(ENTITY_MAY, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_MAY);
+            MarkNpcGifted(ENTITY_MAY);
         }
         else
         {
@@ -504,7 +504,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_MAY) > 250 && VarGet(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_MAY_JOANNA_PHONE_UPDATE_DIALOGUE) == FALSE)
+                if (GetNpcFriendship(ENTITY_MAY) > 250 && VarGet(VAR_MAY_PHONE_CALL_WITH_JOANNA_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_MAY_JOANNA_PHONE_UPDATE_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_GameCubeLinkJoannaPhoneUpdate);
@@ -518,9 +518,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                         case MAP_YODEL_RANCH_HOUSE_1F:
                             if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                             {
-                                if (GetNpcFriendship(CHARACTER_MAY) <= 100)
+                                if (GetNpcFriendship(ENTITY_MAY) <= 100)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
@@ -537,7 +537,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
                                         TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_SunnySouthTownOrYodelHouseHighFriendshipFirstConversationBarleyMissesJoanna);
@@ -551,7 +551,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_ANGRY);
                                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_BadWeatherSouthTownOrYodelHouseFirstConversationCannotPlayOutside);
@@ -564,9 +564,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_YODEL_RANCH_HOUSE_2F:
-                            if (GetNpcFriendship(CHARACTER_MAY) <= 100)
+                            if (GetNpcFriendship(ENTITY_MAY) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
                                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsLowFriendshipFirstConversationHopesForSunnyWeather);
@@ -579,7 +579,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
                                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_YodelHouseUpstairsHighFriendshipFirstConversationDreamsOfSleepingOnHay);
@@ -592,9 +592,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_MOTHERS_HILL_MIDDLE:
-                            if (GetNpcFriendship(CHARACTER_MAY) <= 100)
+                            if (GetNpcFriendship(ENTITY_MAY) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
                                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversationExplainsBarleysHotSpringDay);
@@ -607,7 +607,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
@@ -624,9 +624,9 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_NORTH_SIDE_TOWN:
-                            if (GetNpcFriendship(CHARACTER_MAY) <= 100)
+                            if (GetNpcFriendship(ENTITY_MAY) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
                                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownLowFriendshipFirstConversationComparesCarterAndStu);
@@ -639,7 +639,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_MAY) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_MAY) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
                                     TalkMessage(gText_NPCEvent_May_DialogueAndGiftResponses_NorthTownHighFriendshipFirstConversationInvitesPlayerToPlay);
@@ -654,7 +654,7 @@ void EventScript_1029_NPCEvent_May_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_MAY);
+                    MarkNpcSpokenTo(ENTITY_MAY);
                 }
             }
         }

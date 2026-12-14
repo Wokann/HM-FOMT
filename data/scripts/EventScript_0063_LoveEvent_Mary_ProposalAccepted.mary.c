@@ -15,8 +15,8 @@ void EventScript_0063_LoveEvent_Mary_ProposalAccepted(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_Proposal_MarySuggestsTalkingPrivately);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -31,16 +31,16 @@ void EventScript_0063_LoveEvent_Mary_ProposalAccepted(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_Proposal_MaryAcceptsProposal);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_HEART, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_Proposal_MaryLeavesToTellParents);
     TalkClose();
     ClearPlayerHeldTool();
@@ -51,7 +51,7 @@ void EventScript_0063_LoveEvent_Mary_ProposalAccepted(void)
     WaitForEntityMovement(ENTITY_MARY);
     SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
     HideEntity(ENTITY_MARY);
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     VarSet(VAR_MARY_PROPOSAL_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

@@ -11,14 +11,14 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_JEFF);
     SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_JEFF);
-    if (HasMetNpc(CHARACTER_JEFF) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_JEFF);
+    if (HasMetNpc(ENTITY_JEFF) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
         TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_IntroductionNervousGreeting);
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
     }
     else
     {
@@ -342,7 +342,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_JEFF))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_JEFF))
             {
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_HAPPY);
                 TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
@@ -393,7 +393,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_JEFF) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_JEFF) == FALSE)
             {
                 switch (var_0)
                 {
@@ -465,7 +465,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_JEFF))
+            if (IsCharacterBirthdayToday(ENTITY_JEFF))
             {
                 var_1 *= 5;
             }
@@ -473,13 +473,13 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_JEFF, var_1);
+            AddNpcFriendship(ENTITY_JEFF, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_JEFF);
+            MarkNpcGifted(ENTITY_JEFF);
         }
         else
         {
@@ -526,7 +526,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                             case MAP_SUPERMARKET_BACK_ROOM:
                                 if (VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
                                         TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornFirstConversation);
@@ -546,9 +546,9 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_JEFF) <= 100)
+                                        if (GetNpcFriendship(ENTITY_JEFF) <= 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                                                 TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomLowFriendshipFirstConversation);
@@ -561,9 +561,9 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_JEFF) > 100 && GetNpcFriendship(CHARACTER_JEFF) <= 200)
+                                            if (GetNpcFriendship(ENTITY_JEFF) > 100 && GetNpcFriendship(ENTITY_JEFF) <= 200)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
                                                     TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomMediumFriendshipFirstConversation);
@@ -576,7 +576,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
                                                     TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipFirstConversation);
@@ -592,9 +592,9 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                 }
                                 break;
                             case MAP_SUPERMARKET:
-                                if (GetNpcFriendship(CHARACTER_JEFF) <= 100)
+                                if (GetNpcFriendship(ENTITY_JEFF) <= 100)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                                         TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation);
@@ -607,9 +607,9 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_JEFF) > 100 && GetNpcFriendship(CHARACTER_JEFF) <= 200)
+                                    if (GetNpcFriendship(ENTITY_JEFF) > 100 && GetNpcFriendship(ENTITY_JEFF) <= 200)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                                             TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketMediumFriendshipFirstConversation);
@@ -622,7 +622,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
                                             TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation);
@@ -668,7 +668,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                 }
                                 break;
                             case MAP_CHURCH:
-                                if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
                                     TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_ChurchFirstConversation);
@@ -680,7 +680,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                 }
                                 break;
                             case MAP_MINERAL_CLINIC_1F:
-                                if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                                     TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_ClinicFirstConversation);
@@ -692,7 +692,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                 }
                                 break;
                             case MAP_INN_1F:
-                                if (WasNpcSpokenToJustNow(CHARACTER_JEFF) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_JEFF) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                                     TalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_InnFirstConversation);
@@ -704,7 +704,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                                 }
                                 break;
                         }
-                        MarkNpcSpokenTo(CHARACTER_JEFF);
+                        MarkNpcSpokenTo(ENTITY_JEFF);
                     }
                 }
             }

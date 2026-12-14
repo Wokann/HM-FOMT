@@ -43,7 +43,7 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackGreetsPlayer);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -70,17 +70,17 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackGreetsPopuri);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriGreetsZack);
     SetEntityFacing(ENTITY_POPURI, FACING_LEFT);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
     }
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriGreetsPlayer);
     TalkClose();
@@ -97,39 +97,39 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
     SetEntityFacing(ENTITY_POPURI, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriAsksAboutPackageArrival);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackPresentsPackage);
     TalkClose();
     StartEntityEffect(ENTITY_POPURI, ENTITY_EMOTE_HAPPY, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriConfirmsPackage);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackReassuresPackageWasRemembered);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriThanksZackAndRequestsSecrecy);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackAgreesToKeepBirthdayGiftSecret);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriAnticipatesSurprise);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
@@ -137,10 +137,10 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
     SetEntityFacing(ENTITY_POPURI, FACING_LEFT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
     }
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriExplainsMailOrderBirthdayGiftToPlayer);
     TalkClose();
@@ -148,10 +148,10 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
     }
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriAsksPlayerToKeepSecret);
     TalkClose();
@@ -162,15 +162,15 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriRequiresPromiseOfSecrecy);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriExplainsLilliasUpcomingBirthday);
@@ -178,7 +178,7 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
             SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ZACK);
+            SetTalkNameplateCharacter(ENTITY_ZACK);
             TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackRemindsPlayerNotToTellLillia);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -191,43 +191,43 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
             {
                 SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            AddNpcFriendship(CHARACTER_POPURI, 20);
-            AddNpcFriendship(CHARACTER_ZACK, 20);
+            AddNpcFriendship(ENTITY_POPURI, 20);
+            AddNpcFriendship(ENTITY_ZACK, 20);
             break;
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
             {
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
             }
             TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriRefusesToExplainAfterPlayerDeclines);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_ZACK);
+            SetTalkNameplateCharacter(ENTITY_ZACK);
             TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackCriticizesPlayerForNotKeepingSecrets);
             TalkClose();
-            AddNpcFriendship(CHARACTER_POPURI, mary_negated_int(-10));
-            AddNpcFriendship(CHARACTER_ZACK, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_POPURI, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_ZACK, mary_negated_int(-10));
             break;
     }
     SetEntityFacing(ENTITY_POPURI, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriThanksZackAndLeaves);
     TalkClose();
     SetEntityFacing(ENTITY_ZACK, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackInvitesPopuriBack);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriSaysGoodbye);
     TalkClose();
     SetEntityFacing(ENTITY_POPURI, FACING_LEFT);
@@ -244,8 +244,8 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
     MoveEntityYTo(ENTITY_POPURI, Y(224), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_POPURI);
     HideEntity(ENTITY_POPURI);
-    MarkNpcSpokenTo(CHARACTER_POPURI);
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_POPURI);
+    MarkNpcSpokenTo(ENTITY_ZACK);
     VarSet(VAR_POPURI_PLANS_LILLIA_BIRTHDAY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     PanCameraTo(X(120), Y(88), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
     WaitForCameraMovement();

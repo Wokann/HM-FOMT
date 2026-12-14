@@ -20,18 +20,18 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_Greeting);
     TalkClose();
     StartEntityEffect(ENTITY_KAREN, ENTITY_EMOTE_EXCLAMATION, FALSE);
     WaitFrames(60);
-    if (HasMetNpc(CHARACTER_KAREN) == FALSE)
+    if (HasMetNpc(ENTITY_KAREN) == FALSE)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_AsksIfPlayerIsTourist);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -39,8 +39,8 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_IntroducesHerself);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -51,8 +51,8 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_GreetsReturningPlayer);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -60,8 +60,8 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAREN);
-        ShowTalkHeartIndicator(CHARACTER_KAREN);
+        SetTalkNameplateCharacter(ENTITY_KAREN);
+        ShowTalkHeartIndicator(ENTITY_KAREN);
         TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_InvitesPlayerToShop);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -70,8 +70,8 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_OffersHelp);
     TalkClose();
     TalkOpen();
@@ -79,16 +79,16 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_KAREN, 3000);
-            AddNpcFriendship(CHARACTER_JEFF, 20);
+            AddCharacterLove(ENTITY_KAREN, 3000);
+            AddNpcFriendship(ENTITY_JEFF, 20);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
             WaitFrames(60);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_AsksPlayerToWait);
             TalkClose();
             SetEntityFacing(ENTITY_KAREN, FACING_RIGHT);
@@ -105,44 +105,44 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
             WaitForCameraMovement();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_AsksJeffForGrassSeeds);
             TalkClose();
             StartEntityEffect(ENTITY_JEFF, ENTITY_EMOTE_EXCLAMATION, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_JEFF);
+            SetTalkNameplateCharacter(ENTITY_JEFF);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Jeff_ObjectsToFreeSeeds);
             TalkClose();
             StartEntityEffect(ENTITY_KAREN, ENTITY_EMOTE_ANGRY, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_AppealsForKindness);
             TalkClose();
             SetEntityFacing(ENTITY_SASHA, FACING_RIGHT);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_SASHA);
+            SetTalkNameplateCharacter(ENTITY_SASHA);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Sasha_EncouragesJeff);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_JEFF);
+            SetTalkNameplateCharacter(ENTITY_JEFF);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Jeff_Agrees);
             TalkClose();
             StartEntityEffect(ENTITY_KAREN, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_ThanksJeff);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_SASHA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_SASHA);
+            SetTalkNameplateCharacter(ENTITY_SASHA);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Sasha_PraisesJeff);
             TalkClose();
             PanCameraTo(X(145), Y(274), CAMERA_MOVE_SPEED_NOMINAL_2_PIXELS_PER_UPDATE);
@@ -160,8 +160,8 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
             WaitForCameraMovement();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_GivesGrassSeeds);
             TalkClose();
             SetEntityAnim(ENTITY_KAREN, ANIMATION_KAREN_GESTURE);
@@ -181,8 +181,8 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
             }
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_EncouragesFarmWork);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -190,34 +190,34 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             SetEntityFacing(ENTITY_SASHA, FACING_DOWN);
             EnableScriptedNpcControl();
-            MarkNpcSpokenTo(CHARACTER_KAREN);
-            MarkNpcSpokenTo(CHARACTER_JEFF);
-            MarkNpcSpokenTo(CHARACTER_SASHA);
+            MarkNpcSpokenTo(ENTITY_KAREN);
+            MarkNpcSpokenTo(ENTITY_JEFF);
+            MarkNpcSpokenTo(ENTITY_SASHA);
             SetEntityEventScript(ENTITY_KAREN, EventScript_0018_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupKarenDialogue);
             SetEntityEventScript(ENTITY_SASHA, EventScript_0019_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupSashaDialogue);
             SetEntityEventScript(ENTITY_JEFF, EventScript_0017_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupJeffDialogue);
             VarSet(VAR_KAREN_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddNpcFriendship(CHARACTER_JEFF, 20);
-            AddNpcFriendship(CHARACTER_SASHA, 20);
+            AddNpcFriendship(ENTITY_JEFF, 20);
+            AddNpcFriendship(ENTITY_SASHA, 20);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_LoveEvent_Karen_01_BlackHeart_Karen_OffersFutureHelp);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
             WaitFrames(60);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             EnableScriptedNpcControl();
-            MarkNpcSpokenTo(CHARACTER_KAREN);
-            MarkNpcSpokenTo(CHARACTER_JEFF);
-            MarkNpcSpokenTo(CHARACTER_SASHA);
+            MarkNpcSpokenTo(ENTITY_KAREN);
+            MarkNpcSpokenTo(ENTITY_JEFF);
+            MarkNpcSpokenTo(ENTITY_SASHA);
             SetEntityEventScript(ENTITY_KAREN, EventScript_0018_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupKarenDialogue);
             SetEntityEventScript(ENTITY_SASHA, EventScript_0019_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupSashaDialogue);
             SetEntityEventScript(ENTITY_JEFF, EventScript_0017_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift_FollowupJeffDialogue);

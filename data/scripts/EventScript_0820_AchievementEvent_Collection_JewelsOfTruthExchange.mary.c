@@ -19,7 +19,7 @@ void EventScript_0820_AchievementEvent_Collection_JewelsOfTruthExchange(void)
     if (VarGet(VAR_JEWELS_OF_TRUTH_EXCHANGE_RETRY_STATE) != EVENT_LIFECYCLE_COMPLETED)
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
         TalkMessage(gText_AchievementEvent_Collection_JewelsOfTruthExchange_ThomasRecognizesFinalJewelAndLeadsPlayer);
         TalkClose();
@@ -34,7 +34,7 @@ void EventScript_0820_AchievementEvent_Collection_JewelsOfTruthExchange(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+    SetTalkNameplateCharacter(ENTITY_THOMAS);
     SetTalkPortrait(TALK_PORTRAIT_THOMAS_HAPPY);
     TalkMessage(gText_AchievementEvent_Collection_JewelsOfTruthExchange_ThomasOffersGemOfTruthExchange);
     if (GetPlayerHeldToolStackCount() != mary_negated_int(ITEM_TOOL_STACK_NOT_PRESENT) && GetFirstFreeRucksackToolSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))

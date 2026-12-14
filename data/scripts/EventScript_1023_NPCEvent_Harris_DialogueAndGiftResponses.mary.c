@@ -11,12 +11,12 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_HARRIS);
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARRIS);
-    if (HasMetNpc(CHARACTER_HARRIS) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_HARRIS);
+    if (HasMetNpc(ENTITY_HARRIS) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
         TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_HARRIS);
+        MarkNpcSpokenTo(ENTITY_HARRIS);
     }
     else
     {
@@ -343,7 +343,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_HARRIS))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_HARRIS))
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
                 TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -394,7 +394,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_HARRIS) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_HARRIS) == FALSE)
             {
                 switch (var_0)
                 {
@@ -466,7 +466,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_HARRIS))
+            if (IsCharacterBirthdayToday(ENTITY_HARRIS))
             {
                 var_1 *= 5;
             }
@@ -474,8 +474,8 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_HARRIS, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_HARRIS) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_HARRIS) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_HARRIS, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_HARRIS) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_HARRIS) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                 TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRice);
@@ -486,7 +486,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_HARRIS);
+            MarkNpcGifted(ENTITY_HARRIS);
         }
         else
         {
@@ -510,7 +510,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                     case MAP_MAYOR_HOUSE:
                         if (VarGet(VAR_HOUR) >= 18)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                                 TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstConversation);
@@ -525,7 +525,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         {
                             if (VarGet(VAR_WEATHER_TODAY) != WEATHER_SUNNY)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                                     TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation);
@@ -538,9 +538,9 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_HARRIS) <= 100)
+                                if (GetNpcFriendship(ENTITY_HARRIS) <= 100)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                                         TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation);
@@ -553,7 +553,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
 #if defined(REGION_JP)
@@ -572,7 +572,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_YODEL_RANCH_HOUSE_1F:
-                        if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                             TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseFirstConversation);
@@ -584,7 +584,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_INN_1F:
-                        if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                        if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                             TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation);
@@ -596,9 +596,9 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         }
                         break;
                     case MAP_GOTZ_HOUSE:
-                        if (GetNpcFriendship(CHARACTER_HARRIS) <= 100)
+                        if (GetNpcFriendship(ENTITY_HARRIS) <= 100)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
                                 TalkMessage(gText_NPCEvent_Harris_DialogueAndGiftResponses_GotzHouseFriendship0To100FirstConversation);
@@ -611,7 +611,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_HARRIS) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_HARRIS) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -632,7 +632,7 @@ void EventScript_1023_NPCEvent_Harris_DialogueAndGiftResponses(void)
                         }
                         break;
                 }
-                MarkNpcSpokenTo(CHARACTER_HARRIS);
+                MarkNpcSpokenTo(ENTITY_HARRIS);
             }
         }
     }

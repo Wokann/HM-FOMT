@@ -6,16 +6,16 @@
 
 void EventScript_1187_FestivalEvent_CowFestival_PostJudgingDialogue_May(void)
 {
-    if (HasMetNpc(CHARACTER_MAY) == FALSE)
+    if (HasMetNpc(ENTITY_MAY) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_MAY);
+        MarkNpcSpokenTo(ENTITY_MAY);
     }
     SetEntityFacing(ENTITY_MAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_COW_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_MAY);
+        SetTalkNameplateCharacter(ENTITY_MAY);
         TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_May_ILikeCowsBecauseTheyreSo);
     }
     else
@@ -24,22 +24,22 @@ void EventScript_1187_FestivalEvent_CowFestival_PostJudgingDialogue_May(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MAY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MAY);
+            SetTalkNameplateCharacter(ENTITY_MAY);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_May_ImSoHappyForYou);
         }
         else
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MAY_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_MAY);
+            SetTalkNameplateCharacter(ENTITY_MAY);
             TalkMessage(gText_FestivalEvent_CowFestival_PostJudgingDialogue_May_ImSorryIThoughtYourCow);
         }
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_MAY) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_MAY) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_MAY, 5);
+        AddNpcFriendship(ENTITY_MAY, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_MAY);
+    MarkNpcSpokenTo(ENTITY_MAY);
     SetEntityFacing(ENTITY_MAY, FACING_LEFT);
 }

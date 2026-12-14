@@ -48,7 +48,7 @@ void EventScript_0781_NPCEvent_Cliff_CollapsesInSnow(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CLIFF_COLLAPSED);
-    SetTalkNameplateCharacter(CHARACTER_CLIFF);
+    SetTalkNameplateCharacter(ENTITY_CLIFF);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_CliffMurmursAboutDayHeLeftHometown);
     TalkClose();
     WaitFrames(30);
@@ -69,10 +69,10 @@ void EventScript_0781_NPCEvent_Cliff_CollapsesInSnow(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ANN);
+        ShowTalkHeartIndicator(ENTITY_ANN);
     }
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_AnnGreetsPlayerOnSnowyDay);
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
@@ -81,7 +81,7 @@ void EventScript_0781_NPCEvent_Cliff_CollapsesInSnow(void)
     SetEntityFacing(ENTITY_ANN, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_AnnCallsDougForHelp);
     TalkClose();
     StartEntityEffect(ENTITY_DOUG, ENTITY_EMOTE_EXCLAMATION, FALSE);
@@ -104,22 +104,22 @@ void EventScript_0781_NPCEvent_Cliff_CollapsesInSnow(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_DoctorThanksPlayerForFindingCliffBeforeTooLate);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_CarterRelievedCliffIsSafeAndAsksCause);
     TalkClose();
     SetEntityFacing(ENTITY_ANN, FACING_LEFT);
     SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANN_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
     {
-        ShowTalkHeartIndicator(CHARACTER_ANN);
+        ShowTalkHeartIndicator(ENTITY_ANN);
     }
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_AnnThanksPlayerForSavingCliff);
     TalkClose();
@@ -128,22 +128,22 @@ void EventScript_0781_NPCEvent_Cliff_CollapsesInSnow(void)
     SetEntityFacing(ENTITY_PLAYER, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_DOCTOR);
+    SetTalkNameplateCharacter(ENTITY_DOCTOR);
     TalkMessage(gText_NPCEvent_Cliff_CollapsesInSnow_DoctorSaysCliffNeedsRest);
     TalkClose();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    AddNpcFriendship(CHARACTER_DOCTOR, 20);
-    AddNpcFriendship(CHARACTER_DOUG, 20);
-    AddNpcFriendship(CHARACTER_CARTER, 20);
-    AddCharacterLove(CHARACTER_ANN, 3000);
+    AddNpcFriendship(ENTITY_DOCTOR, 20);
+    AddNpcFriendship(ENTITY_DOUG, 20);
+    AddNpcFriendship(ENTITY_CARTER, 20);
+    AddCharacterLove(ENTITY_ANN, 3000);
     HideEntity(ENTITY_DOCTOR);
     HideEntity(ENTITY_DOUG);
     HideEntity(ENTITY_CARTER);
     HideEntity(ENTITY_ANN);
-    MarkNpcSpokenTo(CHARACTER_DOCTOR);
-    MarkNpcSpokenTo(CHARACTER_DOUG);
-    MarkNpcSpokenTo(CHARACTER_CARTER);
-    MarkNpcSpokenTo(CHARACTER_ANN);
+    MarkNpcSpokenTo(ENTITY_DOCTOR);
+    MarkNpcSpokenTo(ENTITY_DOUG);
+    MarkNpcSpokenTo(ENTITY_CARTER);
+    MarkNpcSpokenTo(ENTITY_ANN);
     ChangeMap(MAP_NORTH_SIDE_TOWN, X(856), Y(168));
     SetEntityPosition(ENTITY_PLAYER, X(856), Y(168), FACING_DOWN);
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);

@@ -17,9 +17,9 @@ void EventScript_0488_ShopEvent_Carpenter_Counter(void)
     {
         if (GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SATURDAY && VarGet(VAR_HOUR) >= 11 && VarGet(VAR_HOUR) < 16)
         {
-            MarkNpcSpokenTo(CHARACTER_GOTZ);
+            MarkNpcSpokenTo(ENTITY_GOTZ);
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_GOTZ);
+            SetTalkNameplateCharacter(ENTITY_GOTZ);
             if (VarGet(VAR_GOTZ_WORK_SUSPENDED) == TRUE)
             {
                 SetTalkPortrait(TALK_PORTRAIT_GOTZ_ANGRY);

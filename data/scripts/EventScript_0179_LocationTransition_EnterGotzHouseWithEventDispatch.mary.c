@@ -18,7 +18,7 @@ void EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch(void)
         var_6 = VarGet(VAR_YEAR);
         if (GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
         {
-            if (GetNpcFriendship(CHARACTER_GOTZ) <= 100)
+            if (GetNpcFriendship(ENTITY_GOTZ) <= 100)
             {
                 if (var_3 >= 10 && var_3 < 19)
                 {
@@ -27,13 +27,13 @@ void EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch(void)
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_GOTZ) > 100)
+                if (GetNpcFriendship(ENTITY_GOTZ) > 100)
                 {
                     if (var_3 >= 8 && var_3 < 20)
                     {
                         var_0 = TRUE;
                     }
-                    if (GetNpcFriendship(CHARACTER_GOTZ) > 200)
+                    if (GetNpcFriendship(ENTITY_GOTZ) > 200)
                     {
                         if (var_3 >= 6 && var_3 < 22)
                         {
@@ -49,21 +49,21 @@ void EventScript_0179_LocationTransition_EnterGotzHouseWithEventDispatch(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_GOTZ_HOUSE, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-            if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 3 && var_5 == WEATHER_SUNNY && var_1 == SEASON_SUMMER && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(CHARACTER_GOTZ) < 100 && HasMetNpc(CHARACTER_GOTZ) == TRUE && GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
+            if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_6 >= 3 && var_5 == WEATHER_SUNNY && var_1 == SEASON_SUMMER && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(ENTITY_GOTZ) < 100 && HasMetNpc(ENTITY_GOTZ) == TRUE && GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
             {
                 VarSet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 CallScript(EventScript_0799_NPCEvent_Gotz_LosesMotivation);
             }
             else
             {
-                if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GOTZ_WORK_SUSPENDED) == TRUE && VarGet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 != SEASON_SUMMER && var_5 == WEATHER_SUNNY && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(CHARACTER_GOTZ) >= 150 && GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
+                if (VarGet(VAR_GOTZ_LOSES_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GOTZ_WORK_SUSPENDED) == TRUE && VarGet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_1 != SEASON_SUMMER && var_5 == WEATHER_SUNNY && (var_3 >= 13 && var_3 < 22) && GetNpcFriendship(ENTITY_GOTZ) >= 150 && GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE)
                 {
                     VarSet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                     CallScript(EventScript_0800_NPCEvent_Gotz_RegainsMotivation);
                 }
                 else
                 {
-                    if (VarGet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_SUNDAY && (var_3 >= 10 && var_3 < 13) && GetNpcFriendship(CHARACTER_GOTZ) >= 200 && HasMetNpc(CHARACTER_GOTZ) == TRUE && HasMetNpc(CHARACTER_HARRIS) == TRUE && GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && GetEntityLocation(ENTITY_HARRIS) == MAP_GOTZ_HOUSE)
+                    if (VarGet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_4 == DAY_OF_WEEK_SUNDAY && (var_3 >= 10 && var_3 < 13) && GetNpcFriendship(ENTITY_GOTZ) >= 200 && HasMetNpc(ENTITY_GOTZ) == TRUE && HasMetNpc(ENTITY_HARRIS) == TRUE && GetEntityLocation(ENTITY_GOTZ) == MAP_GOTZ_HOUSE && GetEntityLocation(ENTITY_HARRIS) == MAP_GOTZ_HOUSE)
                     {
                         VarSet(VAR_GOTZ_AND_HARRIS_PATROL_DISCUSSION_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                         CallScript(EventScript_0801_NPCEvent_GotzAndHarris_PatrolDiscussion);

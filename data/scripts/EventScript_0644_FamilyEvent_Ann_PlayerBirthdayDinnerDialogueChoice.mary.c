@@ -8,11 +8,11 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_ANN);
+    MarkNpcSpokenTo(ENTITY_ANN);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ANN);
+    SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_ANN);
+    ShowTalkHeartIndicator(ENTITY_ANN);
     TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_WorkCompletionPrompt);
     TalkClose();
     TalkOpen();
@@ -22,9 +22,9 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_YouKnowWhatDayItIs);
             TalkClose();
             TalkOpen();
@@ -34,12 +34,12 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
+                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_SorryTryAgainItsYourOwn);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -54,12 +54,12 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(CHARACTER_ANN, 3000);
+                        AddCharacterLove(ENTITY_ANN, 3000);
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_ThatsRightYoureGettingOlderNow);
                         TalkClose();
                         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -74,9 +74,9 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         }
                         WaitFrames(60);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_SorryAllMyFoodIsThe);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -91,12 +91,12 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
+                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_MyBirthdayGetAGripIts);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -118,13 +118,13 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(CHARACTER_ANN, 3000);
-                        AddNpcFriendship(CHARACTER_CHILD, 20);
+                        AddCharacterLove(ENTITY_ANN, 3000);
+                        AddNpcFriendship(ENTITY_CHILD, 20);
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_ThatsRightYoureGettingOlderNow);
 #elif defined(REGION_DE)
@@ -143,9 +143,9 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         }
                         WaitFrames(60);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_SURPRISED);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_SorryAllMyFoodIsThe);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -161,13 +161,13 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
-                        AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_MyBirthdayGetAGripIts);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -183,13 +183,13 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(CHARACTER_ANN, mary_negated_int(-2000));
-                        AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                        AddCharacterLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_StopFoolingMeIKnowYou);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -209,9 +209,9 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_ANN);
+            SetTalkNameplateCharacter(ENTITY_ANN);
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_ANN);
+            ShowTalkHeartIndicator(ENTITY_ANN);
             TalkMessage(gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs);
             TalkClose();
             break;

@@ -3,7 +3,7 @@
 
 #include "prelude.h"
 
-// Native marriage-condition code traverses these CharacterId values in
+// Native marriage-condition code traverses these EntityId values in
 // this fixed order.
 extern u32 const gMarriageCandidateCharacterIds[];
 

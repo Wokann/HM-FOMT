@@ -8,11 +8,11 @@ void EventScript_0735_RivalMarriageEvent_MaryAndGray_06_BookSuccessAndHealthConc
 {
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     SetTalkPortrait(TALK_PORTRAIT_GRAY_BLUSHING);
     TalkMessage(gText_RivalMarriageEvent_MaryAndGray_06_BookSuccessAndHealthConcern_FollowupGrayDialogue_GrayHidesEmbarrassment);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_GRAY);
+    MarkNpcSpokenTo(ENTITY_GRAY);
     SetEntityFacing(ENTITY_GRAY, FACING_LEFT);
     return;
 }

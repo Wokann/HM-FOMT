@@ -6,30 +6,30 @@
 
 void EventScript_0922_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupAnnDialogue(void)
 {
-    if (HasMetNpc(CHARACTER_ANN) == FALSE)
+    if (HasMetNpc(ENTITY_ANN) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_ANN);
+        MarkNpcSpokenTo(ENTITY_ANN);
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_ANN) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_ANN) == FALSE)
     {
         SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ANN_WEDDING);
-        SetTalkNameplateCharacter(CHARACTER_ANN);
+        SetTalkNameplateCharacter(ENTITY_ANN);
         TalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupAnnDialogue_AnnFeelsEmbarrassedInWeddingDress);
         TalkClose();
         SetEntityFacing(ENTITY_ANN, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_ANN);
+        MarkNpcSpokenTo(ENTITY_ANN);
     }
     else
     {
         SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_ANN_WEDDING);
-        SetTalkNameplateCharacter(CHARACTER_ANN);
+        SetTalkNameplateCharacter(ENTITY_ANN);
         TalkMessage(gText_RivalMarriageEvent_AnnAndCliff_05_Wedding_FollowupAnnDialogue_AnnHopesDougIsHappyForHer);
         TalkClose();
         SetEntityFacing(ENTITY_ANN, FACING_DOWN);
-        MarkNpcSpokenTo(CHARACTER_ANN);
+        MarkNpcSpokenTo(ENTITY_ANN);
     }
 }

@@ -20,7 +20,7 @@ void EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+    SetTalkNameplateCharacter(ENTITY_HARRIS);
     TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAsksToTalkLateAtNight);
     TalkClose();
     TalkOpen();
@@ -31,14 +31,14 @@ void EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_HARRIS);
+            SetTalkNameplateCharacter(ENTITY_HARRIS);
             TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisRevealsSecretCrushOnAja);
             TalkClose();
             StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_EXCLAMATION, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_HARRIS);
+            SetTalkNameplateCharacter(ENTITY_HARRIS);
             TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisExplainsDifficultyWritingLetter);
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
             TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAsksWhatToWriteToAja);
@@ -49,23 +49,23 @@ void EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice(void)
             {
                 case CHOICE_OPTION_1:
                     VarSet(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE, HARRIS_AJA_LETTER_ADVICE_TELL_HER_FEELINGS);
-                    AddNpcFriendship(CHARACTER_HARRIS, 20);
+                    AddNpcFriendship(ENTITY_HARRIS, 20);
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+                    SetTalkNameplateCharacter(ENTITY_HARRIS);
                     TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAgreesSimpleHonestyIsBest);
                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
                     TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisThanksPlayerAndDecidesToConfess);
                     TalkClose();
                     break;
                 case CHOICE_OPTION_2:
-                    AddNpcFriendship(CHARACTER_HARRIS, mary_negated_int(-20));
+                    AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-20));
                     VarSet(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE, HARRIS_AJA_LETTER_ADVICE_THINK_FOR_YOURSELF);
                     TalkClose();
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-                    SetTalkNameplateCharacter(CHARACTER_HARRIS);
+                    SetTalkNameplateCharacter(ENTITY_HARRIS);
                     TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisApologizesAndLeavesAfterAdviceRefusal);
                     TalkClose();
                     break;
@@ -76,7 +76,7 @@ void EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_HARRIS);
+            SetTalkNameplateCharacter(ENTITY_HARRIS);
             TalkMessage(gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisApologizesAndRemindsPlayerToLockDoors);
             TalkClose();
             break;
@@ -90,5 +90,5 @@ void EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice(void)
     WaitForEntityMovement(ENTITY_HARRIS);
     HideEntity(ENTITY_HARRIS);
     VarSet(VAR_HARRIS_AJA_LETTER_ADVICE_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    MarkNpcSpokenTo(CHARACTER_HARRIS);
+    MarkNpcSpokenTo(ENTITY_HARRIS);
 }

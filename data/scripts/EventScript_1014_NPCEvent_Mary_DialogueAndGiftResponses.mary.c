@@ -29,16 +29,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
         }
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    if (HasMetNpc(CHARACTER_MARY) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    if (HasMetNpc(ENTITY_MARY) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
         }
         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_MARY);
+        MarkNpcSpokenTo(ENTITY_MARY);
     }
     else
     {
@@ -382,12 +382,12 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_MARY))
+            if ((var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_MARY))
             {
                 if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseStandardBirthdayGiftAcknowledgement);
                 }
                 else
@@ -395,19 +395,19 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                     SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                     }
                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseStandardBirthdayGiftAcknowledgement);
                 }
             }
             else
             {
-                if ((var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC) && IsCharacterBirthdayToday(CHARACTER_MARY))
+                if ((var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC) && IsCharacterBirthdayToday(ENTITY_MARY))
                 {
                     if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftAcknowledgement);
                     }
                     else
@@ -422,7 +422,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                             {
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                             }
                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftAcknowledgement);
                         }
@@ -436,7 +436,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             else
@@ -444,7 +444,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
                             }
@@ -453,7 +453,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
                             }
                             else
@@ -461,7 +461,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                             }
@@ -470,7 +470,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
 #elif defined(REGION_DE)
@@ -482,7 +482,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                             }
@@ -491,7 +491,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse);
                             }
                             else
@@ -499,7 +499,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse);
@@ -512,7 +512,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
                             }
                             else
@@ -520,7 +520,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                             }
@@ -529,7 +529,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
                             }
                             else
@@ -537,7 +537,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                             }
@@ -546,7 +546,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
                             }
                             else
@@ -554,7 +554,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
                             }
@@ -563,7 +563,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
                             }
                             else
@@ -571,7 +571,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                             }
@@ -580,7 +580,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
                             }
                             else
@@ -595,7 +595,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                     }
                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
                                 }
@@ -605,7 +605,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
                             }
                             else
@@ -620,7 +620,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                     }
                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
                                 }
@@ -630,7 +630,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
                             }
                             else
@@ -645,7 +645,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                     if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                     }
                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
                                 }
@@ -663,7 +663,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
                                     VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, TRUE);
                                 }
@@ -674,7 +674,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
                                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                         }
                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
                                         VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, TRUE);
@@ -686,7 +686,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                             }
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
                                             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, FALSE);
@@ -699,7 +699,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_MARY) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_MARY) == FALSE)
             {
                 switch (var_0)
                 {
@@ -835,7 +835,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_MARY))
+            if (IsCharacterBirthdayToday(ENTITY_MARY))
             {
                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                 {
@@ -851,14 +851,14 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                 }
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_MARY, var_1);
-            AddCharacterLove(CHARACTER_MARY, var_2);
+            AddNpcFriendship(ENTITY_MARY, var_1);
+            AddCharacterLove(ENTITY_MARY, var_2);
             TalkClose();
             if (var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_THANKSGIVING_GIFT)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_MARY);
+            MarkNpcGifted(ENTITY_MARY);
         }
         else
         {
@@ -867,10 +867,10 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                 switch (GetPlayerHeldToolId())
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
-                        if (VarGet(VAR_MARY_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_RED_MIN)
+                        if (VarGet(VAR_MARY_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_BlueFeatherProposalAccepted);
                             TalkClose();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -889,7 +889,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedBlueFeatherResponse);
                             }
@@ -899,24 +899,24 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                    ShowTalkHeartIndicator(ENTITY_MARY);
                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_StarryNightInvitationPrompt);
                     var_3 = TalkChoice2(gText_NPCEvent_Mary_DialogueAndGiftResponses_StarryNightInvitationChoiceAccept, gText_NPCEvent_Mary_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline);
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_StarryNightInvitationAccepted);
                             VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_MARY_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_StarryNightInvitationDeclined);
                             VarSet(VAR_STARRY_NIGHT_MARY_INVITATION_HANDLED, TRUE);
                             break;
@@ -930,7 +930,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                ShowTalkHeartIndicator(ENTITY_MARY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder);
                             }
                             else
@@ -939,16 +939,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage1FirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage1RepeatConversation);
                                         }
                                     }
@@ -956,16 +956,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_LATE_STAGE_START)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage2FirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage2RepeatConversation);
                                             }
                                         }
@@ -973,16 +973,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_LATE_STAGE_START && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_BIRTH_IMMINENT_START)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage3FirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage3RepeatConversation);
                                                 }
                                             }
@@ -990,16 +990,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_BIRTH_IMMINENT_START)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpousePregnancyStage4BirthImminentRepeatConversation);
                                                     }
                                                 }
@@ -1013,16 +1013,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildNewbornFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildNewbornRepeatConversation);
                                             }
                                         }
@@ -1030,16 +1030,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 110)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildGrowingFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildGrowingRepeatConversation);
                                                 }
                                             }
@@ -1047,16 +1047,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_CHILD_AGE_DAYS) >= 110 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildBeforeFirstStepsRepeatConversation);
                                                     }
                                                 }
@@ -1064,16 +1064,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildWalkingEarlyRepeatConversation);
                                                         }
                                                     }
@@ -1081,16 +1081,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                     {
                                                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterRepeatConversation);
                                                             }
                                                         }
@@ -1101,37 +1101,37 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_GREEN_MIN)
+                                        if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                                             {
                                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseSharedGreenOrYellowHeartMorningFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
                                                     }
                                                 }
@@ -1139,16 +1139,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
                                                         }
                                                     }
@@ -1156,20 +1156,20 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_ORANGE_MIN)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseSharedGreenOrYellowHeartMorningFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
                                                         }
                                                     }
@@ -1177,16 +1177,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
                                                             }
                                                         }
@@ -1194,20 +1194,20 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_RED_MIN)
+                                                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_RED_MIN)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
                                                             }
                                                         }
@@ -1215,16 +1215,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
                                                                 }
                                                             }
@@ -1232,20 +1232,20 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_RED_MIN)
+                                                        if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
                                                                 }
                                                             }
@@ -1253,16 +1253,16 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                             {
                                                                 if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
                                                                     }
                                                                 }
@@ -1283,10 +1283,10 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < 61)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation);
 #elif defined(REGION_DE)
@@ -1296,7 +1296,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyRepeatConversation);
                                         }
                                     }
@@ -1307,10 +1307,10 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CHILD_AGE_DAYS) > 0)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryPregnancyOrAfterChildbirthFirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -1322,93 +1322,93 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryAfterChildbirthRepeatConversation);
                                             }
                                         }
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_GREEN_MIN)
+                                        if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryBelowGreenHeartFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryGreenHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryGreenHeartRepeatConversation);
                                                 }
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_ORANGE_MIN)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryYellowHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryYellowHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_RED_MIN)
+                                                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_RED_MIN)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryOrangeHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryOrangeHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_RED_MIN)
+                                                        if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryRedHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerSpouseLibraryRedHeartRepeatConversation);
                                                             }
                                                         }
@@ -1423,9 +1423,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
-                                    if (GetNpcFriendship(CHARACTER_MARY) >= 0 && GetNpcFriendship(CHARACTER_MARY) < 25)
+                                    if (GetNpcFriendship(ENTITY_MARY) >= 0 && GetNpcFriendship(ENTITY_MARY) < 25)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship000To024FirstConversation);
@@ -1438,9 +1438,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_MARY) >= 25 && GetNpcFriendship(CHARACTER_MARY) < 50)
+                                        if (GetNpcFriendship(ENTITY_MARY) >= 25 && GetNpcFriendship(ENTITY_MARY) < 50)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship025To049FirstConversation);
@@ -1453,9 +1453,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_MARY) >= 50 && GetNpcFriendship(CHARACTER_MARY) < 75)
+                                            if (GetNpcFriendship(ENTITY_MARY) >= 50 && GetNpcFriendship(ENTITY_MARY) < 75)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship050To074FirstConversation);
@@ -1468,9 +1468,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_MARY) >= 75 && GetNpcFriendship(CHARACTER_MARY) < 100)
+                                                if (GetNpcFriendship(ENTITY_MARY) >= 75 && GetNpcFriendship(ENTITY_MARY) < 100)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship075To099FirstConversation);
@@ -1483,9 +1483,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetNpcFriendship(CHARACTER_MARY) >= 100 && GetNpcFriendship(CHARACTER_MARY) < 150)
+                                                    if (GetNpcFriendship(ENTITY_MARY) >= 100 && GetNpcFriendship(ENTITY_MARY) < 150)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseSharedFriendship100To199FirstConversation);
@@ -1498,9 +1498,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetNpcFriendship(CHARACTER_MARY) >= 150 && GetNpcFriendship(CHARACTER_MARY) < 200)
+                                                        if (GetNpcFriendship(ENTITY_MARY) >= 150 && GetNpcFriendship(ENTITY_MARY) < 200)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
@@ -1514,9 +1514,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                                         }
                                                         else
                                                         {
-                                                            if (GetNpcFriendship(CHARACTER_MARY) >= 200)
+                                                            if (GetNpcFriendship(ENTITY_MARY) >= 200)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseFriendship200PlusFirstConversation);
@@ -1538,9 +1538,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                     {
-                                        if (GetNpcFriendship(CHARACTER_MARY) >= 0 && GetNpcFriendship(CHARACTER_MARY) < 100)
+                                        if (GetNpcFriendship(ENTITY_MARY) >= 0 && GetNpcFriendship(ENTITY_MARY) < 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship000To099FirstConversation);
@@ -1553,9 +1553,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_MARY) >= 100 && GetNpcFriendship(CHARACTER_MARY) < 200)
+                                            if (GetNpcFriendship(ENTITY_MARY) >= 100 && GetNpcFriendship(ENTITY_MARY) < 200)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation);
@@ -1568,9 +1568,9 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_MARY) >= 200)
+                                                if (GetNpcFriendship(ENTITY_MARY) >= 200)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_PlayerMarriedOtherFriendship200PlusFirstConversation);
@@ -1588,135 +1588,135 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_FianceeFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_FianceeRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_PURPLE_MIN)
+                                            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_PURPLE_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryBlackHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryBlackHeartRepeatConversation);
                                                 }
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_BLUE_MIN)
+                                                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_BLUE_MIN)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryPurpleHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryPurpleHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_GREEN_MIN)
+                                                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_GREEN_MIN)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryBlueHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryBlueHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_YELLOW_MIN)
+                                                        if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryGreenHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-                                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryGreenHeartRepeatConversation);
                                                             }
                                                         }
                                                         else
                                                         {
-                                                            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_ORANGE_MIN)
+                                                            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_ORANGE_MIN)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryYellowHeartFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-                                                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                                                     TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryYellowHeartRepeatConversation);
                                                                 }
                                                             }
                                                             else
                                                             {
-                                                                if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_RED_MIN)
+                                                                if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_MARY) < LOVE_HEART_RED_MIN)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryOrangeHeartFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                                                                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                        ShowTalkHeartIndicator(ENTITY_MARY);
                                                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryOrangeHeartRepeatConversation);
                                                                     }
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_RED_MIN)
+                                                                    if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_RED_MIN)
                                                                     {
-                                                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_BLUSHING);
-                                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryRedHeartFirstConversation);
                                                                         }
                                                                         else
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-                                                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_UnmarriedLibraryRedHeartRepeatConversation);
                                                                         }
                                                                     }
@@ -1738,7 +1738,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FThursdaySharedSunnyOrRainyFirstConversation);
@@ -1751,7 +1751,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FThursdaySharedSunnyOrRainyFirstConversation);
@@ -1765,7 +1765,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_RivalSpouseBasilHouse1FOtherDayFirstConversation);
@@ -1783,12 +1783,12 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SUNNY)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                             }
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FMondaySunnyFirstConversation);
                                         }
@@ -1797,19 +1797,19 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                             }
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FMondaySunnyRepeatConversation);
                                         }
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                             }
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FMondayRainyFirstConversation);
                                         }
@@ -1818,7 +1818,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_MARY_ANGRY);
                                             if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_MARY);
+                                                ShowTalkHeartIndicator(ENTITY_MARY);
                                             }
                                             TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FMondayRainyRepeatConversation);
                                         }
@@ -1826,12 +1826,12 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                         }
                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FOtherDayFirstConversation);
                                     }
@@ -1840,7 +1840,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                         }
                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseBasilHouse1FOtherDayRepeatConversation);
                                     }
@@ -1848,12 +1848,12 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_BASIL_HOUSE_2F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_BasilHouse2FFirstConversation);
                             }
@@ -1862,7 +1862,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_BasilHouse2FRepeatConversation);
                             }
@@ -1874,7 +1874,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_SharedNorthOrSouthTownMorningOrEveningConversation);
                             }
@@ -1900,7 +1900,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                         }
                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseTownMorningConversationPart1);
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
@@ -1911,7 +1911,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                                            ShowTalkHeartIndicator(ENTITY_MARY);
                                         }
                                         TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_NonRivalSpouseTownAfternoonConversation);
                                     }
@@ -1919,12 +1919,12 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_SUPERMARKET:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_SupermarketFirstConversation);
                             }
@@ -1933,18 +1933,18 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_SupermarketRepeatConversation);
                             }
                             break;
                         case MAP_MOTHERS_HILL_MIDDLE:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_MothersHillMiddleFirstConversation);
                             }
@@ -1953,13 +1953,13 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_MARY);
+                                    ShowTalkHeartIndicator(ENTITY_MARY);
                                 }
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_MothersHillMiddleRepeatConversation);
                             }
                             break;
                         case MAP_MOTHERS_HILL_SUMMIT:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_MothersHillSummitFirstConversation);
@@ -1971,7 +1971,7 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_BLACKSMITH:
-                            if (WasNpcSpokenToJustNow(CHARACTER_MARY) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_MARY) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
                                 TalkMessage(gText_NPCEvent_Mary_DialogueAndGiftResponses_BlacksmithFirstConversation);
@@ -1985,12 +1985,12 @@ void EventScript_1014_NPCEvent_Mary_DialogueAndGiftResponses(void)
                     }
                     if (var_5 == FALSE)
                     {
-                        MarkNpcSpokenTo(CHARACTER_MARY);
-                        MarkNpcSpokenTo(CHARACTER_CHILD);
+                        MarkNpcSpokenTo(ENTITY_MARY);
+                        MarkNpcSpokenTo(ENTITY_CHILD);
                     }
                     else
                     {
-                        MarkNpcSpokenTo(CHARACTER_MARY);
+                        MarkNpcSpokenTo(ENTITY_MARY);
                     }
                 }
             }

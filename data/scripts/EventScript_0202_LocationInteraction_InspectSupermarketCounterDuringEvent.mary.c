@@ -18,10 +18,10 @@ void EventScript_0202_LocationInteraction_InspectSupermarketCounterDuringEvent(v
         {
             if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
             {
-                MarkNpcSpokenTo(CHARACTER_JEFF);
+                MarkNpcSpokenTo(ENTITY_JEFF);
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_JEFF);
+                SetTalkNameplateCharacter(ENTITY_JEFF);
                 TalkMessage(gText_LocationInteraction_InspectSupermarketCounterDuringEvent_YouWontBeAbleToShop);
                 TalkClose();
             }

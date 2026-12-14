@@ -6,21 +6,21 @@
 
 void EventScript_1067_FestivalEvent_NewYearsDayFestivalDialogue_Zack(void)
 {
-    if (HasMetNpc(CHARACTER_ZACK) == FALSE)
+    if (HasMetNpc(ENTITY_ZACK) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_ZACK);
+        MarkNpcSpokenTo(ENTITY_ZACK);
     }
     SetEntityFacing(ENTITY_ZACK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ZACK);
+    SetTalkNameplateCharacter(ENTITY_ZACK);
     TalkMessage(gText_FestivalEvent_NewYearsDayFestivalDialogue_Zack);
     ClearTalkPortrait();
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_ZACK) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_ZACK) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_ZACK, 5);
+        AddNpcFriendship(ENTITY_ZACK, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_ZACK);
+    MarkNpcSpokenTo(ENTITY_ZACK);
     SetEntityFacing(ENTITY_ZACK, FACING_LEFT);
 }

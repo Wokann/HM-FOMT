@@ -7,14 +7,14 @@
 void EventScript_1147_FestivalEvent_ChickenFestival_Opening(void)
 {
     int unused_0, var_1;
-    if (HasMetNpc(CHARACTER_RICK) == FALSE)
+    if (HasMetNpc(ENTITY_RICK) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_RICK);
+        MarkNpcSpokenTo(ENTITY_RICK);
     }
     SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_RICK);
+    SetTalkNameplateCharacter(ENTITY_RICK);
     TalkMessage(gText_FestivalEvent_ChickenFestival_Opening_MayWeBeginTheChickenFestival);
     TalkClose();
     TalkOpen();
@@ -25,15 +25,15 @@ void EventScript_1147_FestivalEvent_ChickenFestival_Opening(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_FestivalEvent_ChickenFestival_Opening_LetsStartThen);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            if (WasNpcSpokenToToday(CHARACTER_POPURI) == FALSE)
+            if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)
             {
-                AddNpcFriendship(CHARACTER_RICK, 5);
+                AddNpcFriendship(ENTITY_RICK, 5);
             }
-            MarkNpcSpokenTo(CHARACTER_RICK);
+            MarkNpcSpokenTo(ENTITY_RICK);
             SetEntityFacing(ENTITY_RICK, FACING_LEFT);
             if (VarGet(VAR_CHICKEN_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
             {
@@ -56,15 +56,15 @@ void EventScript_1147_FestivalEvent_ChickenFestival_Opening(void)
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_FestivalEvent_ChickenFestival_Opening_LetMeKnowWhenYoureReady);
             TalkClose();
             break;
     }
-    if (WasNpcSpokenToToday(CHARACTER_POPURI) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_POPURI) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_RICK, 5);
+        AddNpcFriendship(ENTITY_RICK, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_RICK);
+    MarkNpcSpokenTo(ENTITY_RICK);
     SetEntityFacing(ENTITY_RICK, FACING_LEFT);
 }

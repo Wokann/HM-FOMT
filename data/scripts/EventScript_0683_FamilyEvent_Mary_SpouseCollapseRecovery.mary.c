@@ -24,9 +24,9 @@ void EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery(void)
     SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IN_BED_AWAKE);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_FamilyEvent_Mary_SpouseCollapseRecovery_MaryAttributesCollapseToFarmLifeInexperience);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -41,15 +41,15 @@ void EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery(void)
     }
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_FamilyEvent_Mary_SpouseCollapseRecovery_MaryPlansToRecoverWithMedicineAndRest);
     TalkClose();
     SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_SETTLE_IN_BED);
     WaitFrames(60);
-    MarkNpcSpokenTo(CHARACTER_MARY);
-    AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
+    MarkNpcSpokenTo(ENTITY_MARY);
+    AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
     VarSet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

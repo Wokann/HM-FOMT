@@ -9,9 +9,9 @@ void EventScript_0888_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia_Fol
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_KAI);
+    SetTalkNameplateCharacter(ENTITY_KAI);
     TalkMessage(gText_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia_FollowupKaiDialogue_KaiConsidersWhatToCookForLillia);
     TalkClose();
     SetEntityFacing(ENTITY_KAI, FACING_LEFT);
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
 }

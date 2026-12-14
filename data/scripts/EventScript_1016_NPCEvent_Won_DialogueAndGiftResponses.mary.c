@@ -11,12 +11,12 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
     var_2 = GetEntityFacing(ENTITY_WON);
     SetEntityFacing(ENTITY_WON, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_WON);
-    if (HasMetNpc(CHARACTER_WON) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_WON);
+    if (HasMetNpc(ENTITY_WON) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
         TalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_WON);
+        MarkNpcSpokenTo(ENTITY_WON);
     }
     else
     {
@@ -340,7 +340,7 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_WON))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_WON))
             {
                 SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
                 TalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
@@ -391,7 +391,7 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_WON) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_WON) == FALSE)
             {
                 switch (var_0)
                 {
@@ -463,7 +463,7 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_WON))
+            if (IsCharacterBirthdayToday(ENTITY_WON))
             {
                 var_1 *= 5;
             }
@@ -471,13 +471,13 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_WON, var_1);
+            AddNpcFriendship(ENTITY_WON, var_1);
             TalkClose();
             if (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_WON);
+            MarkNpcGifted(ENTITY_WON);
         }
         else
         {
@@ -496,9 +496,9 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
                 switch (GetEntityLocation(ENTITY_WON))
                 {
                     case MAP_ZACK_HOUSE:
-                        if (GetNpcFriendship(CHARACTER_WON) <= 100)
+                        if (GetNpcFriendship(ENTITY_WON) <= 100)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_WON) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_WON) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
                                 TalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipUpTo100FirstConversation);
@@ -511,9 +511,9 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
                         }
                         else
                         {
-                            if (GetNpcFriendship(CHARACTER_WON) > 100 && GetNpcFriendship(CHARACTER_WON) <= 200)
+                            if (GetNpcFriendship(ENTITY_WON) > 100 && GetNpcFriendship(ENTITY_WON) <= 200)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_WON) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_WON) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
                                     TalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To200FirstConversation);
@@ -526,7 +526,7 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_WON) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_WON) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_WON_HAPPY);
                                     TalkMessage(gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200FirstConversation);
@@ -540,7 +540,7 @@ void EventScript_1016_NPCEvent_Won_DialogueAndGiftResponses(void)
                         }
                         break;
                 }
-                MarkNpcSpokenTo(CHARACTER_WON);
+                MarkNpcSpokenTo(ENTITY_WON);
             }
         }
     }

@@ -29,16 +29,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
         }
     }
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
-    if (HasMetNpc(CHARACTER_KAREN) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_KAREN);
+    if (HasMetNpc(ENTITY_KAREN) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
         if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
         {
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
         }
         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_KAREN);
+        MarkNpcSpokenTo(ENTITY_KAREN);
     }
     else
     {
@@ -375,12 +375,12 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_KAREN))
+            if ((var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_KAREN))
             {
                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                    ShowTalkHeartIndicator(ENTITY_KAREN);
                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse);
                 }
                 else
@@ -388,19 +388,19 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                     {
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                     }
                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse);
                 }
             }
             else
             {
-                if ((var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC) && IsCharacterBirthdayToday(CHARACTER_KAREN))
+                if ((var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC) && IsCharacterBirthdayToday(ENTITY_KAREN))
                 {
                     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseAccessoryOrCosmeticBirthdayGiftResponse);
                     }
                     else
@@ -415,7 +415,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                             {
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                             }
                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse);
                         }
@@ -429,7 +429,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse);
                             }
                             else
@@ -437,7 +437,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse);
                             }
@@ -446,7 +446,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse);
                             }
                             else
@@ -454,7 +454,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse);
                             }
@@ -463,7 +463,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse);
                             }
                             else
@@ -471,7 +471,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse);
                             }
@@ -480,7 +480,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NeutralGiftThanks);
                             }
                             else
@@ -488,7 +488,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
 #if defined(REGION_JP) || defined(UNIFY_REGIONS)
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NeutralGiftThanks);
@@ -501,7 +501,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse);
                             }
                             else
@@ -509,7 +509,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse);
                             }
@@ -518,7 +518,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse);
                             }
                             else
@@ -526,7 +526,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse);
                             }
@@ -535,7 +535,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFavorableAnimalResponse);
                             }
                             else
@@ -543,7 +543,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse);
                             }
@@ -552,7 +552,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse);
                             }
                             else
@@ -560,7 +560,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseUnfavorableAnimalResponse);
                             }
@@ -569,7 +569,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse);
                             }
                             else
@@ -584,7 +584,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                     }
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse);
                                 }
@@ -594,7 +594,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse);
                             }
                             else
@@ -609,7 +609,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                     }
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse);
                                 }
@@ -619,7 +619,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpousePerfumeGiftResponse);
                             }
                             else
@@ -634,7 +634,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                     }
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse);
                                 }
@@ -652,7 +652,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
                                     VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, TRUE);
                                 }
@@ -663,7 +663,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                                         if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                         {
-                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                         }
                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
                                         VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, TRUE);
@@ -675,7 +675,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                                             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                             }
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
                                             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, FALSE);
@@ -688,7 +688,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_KAREN) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_KAREN) == FALSE)
             {
                 switch (var_0)
                 {
@@ -824,7 +824,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_KAREN))
+            if (IsCharacterBirthdayToday(ENTITY_KAREN))
             {
                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                 {
@@ -840,14 +840,14 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                 }
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_KAREN, var_1);
-            AddCharacterLove(CHARACTER_KAREN, var_2);
+            AddNpcFriendship(ENTITY_KAREN, var_1);
+            AddCharacterLove(ENTITY_KAREN, var_2);
             TalkClose();
             if (var_0 == NPC_INTERACTION_SPECIAL_FAVORITE_GIFT || var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT || var_0 == NPC_INTERACTION_DISLIKED_GIFT || var_0 == NPC_INTERACTION_HATED_GIFT || var_0 == NPC_INTERACTION_ACCESSORY || var_0 == NPC_INTERACTION_COSMETIC || var_0 == NPC_INTERACTION_PERFUME || var_0 == NPC_INTERACTION_THANKSGIVING_GIFT)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_KAREN);
+            MarkNpcGifted(ENTITY_KAREN);
         }
         else
         {
@@ -856,10 +856,10 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                 switch (GetPlayerHeldToolId())
                 {
                     case ITEM_TOOL_BLUE_FEATHER:
-                        if (VarGet(VAR_KAREN_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_RED_MIN)
+                        if (VarGet(VAR_KAREN_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_POPURI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_MARY_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_HAS_LARGE_BED) == TRUE && GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                            ShowTalkHeartIndicator(ENTITY_KAREN);
                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_ProposalAcceptedResponse);
                             TalkClose();
                             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -878,7 +878,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_IneligibleBlueFeatherResponse);
                             }
@@ -888,24 +888,24 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                    ShowTalkHeartIndicator(ENTITY_KAREN);
                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationPrompt);
                     var_3 = TalkChoice2(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationChoiceAccept, gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationChoiceDecline);
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                            ShowTalkHeartIndicator(ENTITY_KAREN);
                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationAccepted);
                             VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_KAREN_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                            ShowTalkHeartIndicator(ENTITY_KAREN);
                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationDeclined);
                             VarSet(VAR_STARRY_NIGHT_KAREN_INVITATION_HANDLED, TRUE);
                             break;
@@ -919,7 +919,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder);
                             }
                             else
@@ -928,16 +928,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyEarlyFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyEarlyRepeatConversation);
                                         }
                                     }
@@ -945,16 +945,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_SPOUSE_DIALOGUE_SECOND_STAGE_START && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_LATE_STAGE_START)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyMiddleFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyMiddleRepeatConversation);
                                             }
                                         }
@@ -962,16 +962,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_LATE_STAGE_START && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_BIRTH_IMMINENT_START)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyLateFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyLateRepeatConversation);
                                                 }
                                             }
@@ -979,16 +979,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= PREGNANCY_DAYS_BIRTH_IMMINENT_START)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyBirthImminentFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyBirthImminentRepeatConversation);
                                                     }
                                                 }
@@ -1002,16 +1002,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildNewbornFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildNewbornRepeatConversation);
                                             }
                                         }
@@ -1019,16 +1019,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         {
                                             if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 110)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildGrowingFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildGrowingRepeatConversation);
                                                 }
                                             }
@@ -1036,16 +1036,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             {
                                                 if (VarGet(VAR_CHILD_AGE_DAYS) >= 110 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildBeforeFirstStepsFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildBeforeFirstStepsRepeatConversation);
                                                     }
                                                 }
@@ -1053,16 +1053,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingEarlyFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingEarlyRepeatConversation);
                                                         }
                                                     }
@@ -1070,16 +1070,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                     {
                                                         if (VarGet(VAR_CHILD_AGE_DAYS) >= 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingLaterFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingLaterRepeatConversation);
                                                             }
                                                         }
@@ -1090,37 +1090,37 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_GREEN_MIN)
+                                        if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_GREEN_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                                             {
                                                 if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation);
                                                     }
                                                 }
@@ -1128,16 +1128,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation);
                                                         }
                                                     }
@@ -1145,20 +1145,20 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_ORANGE_MIN)
                                                 {
                                                     if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningRepeatConversation);
                                                         }
                                                     }
@@ -1166,16 +1166,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation);
                                                             }
                                                         }
@@ -1183,20 +1183,20 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_RED_MIN)
+                                                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_RED_MIN)
                                                     {
                                                         if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation);
                                                             }
                                                         }
@@ -1204,16 +1204,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartAfternoonRepeatConversation);
                                                                 }
                                                             }
@@ -1221,20 +1221,20 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_RED_MIN)
+                                                        if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
                                                         {
                                                             if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation);
                                                                 }
                                                             }
@@ -1242,16 +1242,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                             {
                                                                 if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 20)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation);
                                                                     }
                                                                 }
@@ -1273,16 +1273,16 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < 61)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketPregnancyFirstConversation);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketPregnancyRepeatConversation);
                                         }
                                     }
@@ -1293,102 +1293,102 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_CHILD_AGE_DAYS) > 0)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketAfterChildbirthFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketAfterChildbirthRepeatConversation);
                                             }
                                         }
                                     }
                                     else
                                     {
-                                        if (GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_GREEN_MIN)
+                                        if (GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_GREEN_MIN)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketBelowGreenHeartFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketBelowGreenHeartRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_YELLOW_MIN)
+                                            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketGreenHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketGreenHeartRepeatConversation);
                                                 }
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_ORANGE_MIN)
+                                                if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_ORANGE_MIN)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketYellowHeartFirstConversation);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketYellowHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_RED_MIN)
+                                                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_RED_MIN)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketOrangeHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketOrangeHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_RED_MIN)
+                                                        if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketRedHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketRedHeartRepeatConversation);
                                                             }
                                                         }
@@ -1407,7 +1407,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation);
@@ -1430,7 +1430,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation);
@@ -1453,7 +1453,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation);
@@ -1469,9 +1469,9 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                     {
-                                        if (GetNpcFriendship(CHARACTER_KAREN) >= 0 && GetNpcFriendship(CHARACTER_KAREN) < 100)
+                                        if (GetNpcFriendship(ENTITY_KAREN) >= 0 && GetNpcFriendship(ENTITY_KAREN) < 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
 #if defined(REGION_JP) || defined(UNIFY_REGIONS)
@@ -1488,9 +1488,9 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_KAREN) >= 100 && GetNpcFriendship(CHARACTER_KAREN) < 200)
+                                            if (GetNpcFriendship(ENTITY_KAREN) >= 100 && GetNpcFriendship(ENTITY_KAREN) < 200)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
 #if defined(REGION_JP) || defined(UNIFY_REGIONS)
@@ -1507,9 +1507,9 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (GetNpcFriendship(CHARACTER_KAREN) >= 200)
+                                                if (GetNpcFriendship(ENTITY_KAREN) >= 200)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherHighFriendshipFirstConversation);
@@ -1527,44 +1527,44 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     {
                                         if (VarGet(VAR_KAREN_PROPOSAL_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerFianceSupermarketFirstConversation);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerFianceSupermarketRepeatConversation);
                                             }
                                         }
                                         else
                                         {
-                                            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_PURPLE_MIN)
+                                            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_BLACK_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_PURPLE_MIN)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketBlackHeartFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketBlackHeartRepeatConversation);
                                                 }
                                             }
                                             else
                                             {
-                                                if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_BLUE_MIN)
+                                                if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_PURPLE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_BLUE_MIN)
                                                 {
-                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(REGION_JP) || defined(UNIFY_REGIONS)
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketPurpleHeartFirstConversation);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -1574,92 +1574,92 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketPurpleHeartRepeatConversation);
                                                     }
                                                 }
                                                 else
                                                 {
-                                                    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_GREEN_MIN)
+                                                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_BLUE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_GREEN_MIN)
                                                     {
-                                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketBlueHeartFirstConversation);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketBlueHeartRepeatConversation);
                                                         }
                                                     }
                                                     else
                                                     {
-                                                        if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_YELLOW_MIN)
+                                                        if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_GREEN_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_YELLOW_MIN)
                                                         {
-                                                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketGreenHeartFirstConversation);
                                                             }
                                                             else
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_SURPRISED);
-                                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketGreenHeartRepeatConversation);
                                                             }
                                                         }
                                                         else
                                                         {
-                                                            if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_ORANGE_MIN)
+                                                            if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_YELLOW_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_ORANGE_MIN)
                                                             {
-                                                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketYellowHeartFirstConversation);
                                                                 }
                                                                 else
                                                                 {
                                                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketYellowHeartRepeatConversation);
                                                                 }
                                                             }
                                                             else
                                                             {
-                                                                if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(CHARACTER_KAREN) < LOVE_HEART_RED_MIN)
+                                                                if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_ORANGE_MIN && GetCharacterLove(ENTITY_KAREN) < LOVE_HEART_RED_MIN)
                                                                 {
-                                                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketOrangeHeartFirstConversation);
                                                                     }
                                                                     else
                                                                     {
                                                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketOrangeHeartRepeatConversation);
                                                                     }
                                                                 }
                                                                 else
                                                                 {
-                                                                    if (GetCharacterLove(CHARACTER_KAREN) >= LOVE_HEART_RED_MIN)
+                                                                    if (GetCharacterLove(ENTITY_KAREN) >= LOVE_HEART_RED_MIN)
                                                                     {
-                                                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketRedHeartFirstConversation);
                                                                         }
                                                                         else
                                                                         {
                                                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
-                                                                            ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                                            ShowTalkHeartIndicator(ENTITY_KAREN);
                                                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketRedHeartRepeatConversation);
                                                                         }
                                                                     }
@@ -1681,7 +1681,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation);
@@ -1708,7 +1708,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation);
@@ -1727,7 +1727,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation);
@@ -1750,7 +1750,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                     if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                     {
-                                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                        ShowTalkHeartIndicator(ENTITY_KAREN);
                                     }
 #if defined(REGION_JP) || defined(UNIFY_REGIONS)
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownMorningConversation);
@@ -1767,7 +1767,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
                                             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                             }
 #if defined(REGION_JP) || defined(UNIFY_REGIONS)
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownRainyAfternoonOrForestConversation);
@@ -1781,7 +1781,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                             }
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownSunnyAfternoonConversation);
                                         }
@@ -1793,7 +1793,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                             {
-                                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                                ShowTalkHeartIndicator(ENTITY_KAREN);
                                             }
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownEveningConversation);
                                         }
@@ -1802,12 +1802,12 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_MINERAL_BEACH:
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedMineralBeachFirstConversation);
                             }
@@ -1816,18 +1816,18 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedMineralBeachRepeatConversation);
                             }
                             break;
                         case MAP_MOTHERS_HILL_MIDDLE:
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedMothersHillFirstConversation);
                             }
@@ -1836,18 +1836,18 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedMothersHillRepeatConversation);
                             }
                             break;
                         case MAP_INN_1F:
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedInnFirstConversation);
                             }
@@ -1856,7 +1856,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedInnRepeatConversation);
                             }
@@ -1865,17 +1865,17 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             SetTalkPortrait(TALK_PORTRAIT_KAREN_AFRAID);
                             if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                             {
-                                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                ShowTalkHeartIndicator(ENTITY_KAREN);
                             }
                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownRainyAfternoonOrForestConversation);
                             break;
                         case MAP_GOTZ_HOUSE:
-                            if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedGotzHouseFirstConversation);
                             }
@@ -1884,15 +1884,15 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                 if (!(VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_KAREN);
+                                    ShowTalkHeartIndicator(ENTITY_KAREN);
                                 }
                                 TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedGotzHouseRepeatConversation);
                             }
                             break;
                         case MAP_SOUTH_SIDE_TOWN:
-                            if (GetNpcFriendship(CHARACTER_KAREN) >= 0 && GetNpcFriendship(CHARACTER_KAREN) < 100)
+                            if (GetNpcFriendship(ENTITY_KAREN) >= 0 && GetNpcFriendship(ENTITY_KAREN) < 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownLowFriendshipFirstConversation);
@@ -1905,9 +1905,9 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_KAREN) >= 100 && GetNpcFriendship(CHARACTER_KAREN) < 200)
+                                if (GetNpcFriendship(ENTITY_KAREN) >= 100 && GetNpcFriendship(ENTITY_KAREN) < 200)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownMediumFriendshipFirstConversation);
@@ -1920,9 +1920,9 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_KAREN) >= 200)
+                                    if (GetNpcFriendship(ENTITY_KAREN) >= 200)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownHighFriendshipFirstConversation);
@@ -1939,7 +1939,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                         case MAP_POULTRY_FARM_HOUSE_1F:
                             if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                     TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseMorningFirstConversation);
@@ -1954,7 +1954,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_HOUR) >= 12 && VarGet(VAR_HOUR) < 17)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                                         TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseAfternoonFirstConversation);
@@ -1969,7 +1969,7 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_HOUR) >= 17)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_KAREN) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_KAREN) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
                                             TalkMessage(gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseEveningFirstConversation);
@@ -1990,12 +1990,12 @@ void EventScript_1008_NPCEvent_Karen_DialogueAndGiftResponses(void)
                     }
                     if (var_5 == FALSE)
                     {
-                        MarkNpcSpokenTo(CHARACTER_KAREN);
-                        MarkNpcSpokenTo(CHARACTER_CHILD);
+                        MarkNpcSpokenTo(ENTITY_KAREN);
+                        MarkNpcSpokenTo(ENTITY_CHILD);
                     }
                     else
                     {
-                        MarkNpcSpokenTo(CHARACTER_KAREN);
+                        MarkNpcSpokenTo(ENTITY_KAREN);
                     }
                 }
             }

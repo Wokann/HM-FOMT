@@ -11,10 +11,10 @@ void EventScript_0771_NPCEvent_Jeff_BloodTypeCorrection_FollowupJeffDialogue(voi
         SetEntityFacing(ENTITY_JEFF, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
-        SetTalkNameplateCharacter(CHARACTER_JEFF);
+        SetTalkNameplateCharacter(ENTITY_JEFF);
         TalkMessage(gText_NPCEvent_Jeff_BloodTypeCorrection_Jeff_Followup_JeffPlansToTellSashaAboutCorrection);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_JEFF);
+        MarkNpcSpokenTo(ENTITY_JEFF);
         SetEntityFacing(ENTITY_JEFF, FACING_DOWN);
     }
 }

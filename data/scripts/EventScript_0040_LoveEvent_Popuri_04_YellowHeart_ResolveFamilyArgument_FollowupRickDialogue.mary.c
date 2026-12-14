@@ -13,11 +13,11 @@ void EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
             SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_RICK);
+            SetTalkNameplateCharacter(ENTITY_RICK);
             TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SupportPopuri);
             TalkClose();
             SetEntityFacing(ENTITY_RICK, FACING_LEFT);
-            MarkNpcSpokenTo(CHARACTER_RICK);
+            MarkNpcSpokenTo(ENTITY_RICK);
         }
         else
         {
@@ -26,22 +26,22 @@ void EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
                 SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_HAPPY);
-                SetTalkNameplateCharacter(CHARACTER_RICK);
+                SetTalkNameplateCharacter(ENTITY_RICK);
                 TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SupportRick);
                 TalkClose();
                 SetEntityFacing(ENTITY_RICK, FACING_LEFT);
-                MarkNpcSpokenTo(CHARACTER_RICK);
+                MarkNpcSpokenTo(ENTITY_RICK);
             }
             else
             {
                 SetEntityFacing(ENTITY_RICK, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_RICK);
+                SetTalkNameplateCharacter(ENTITY_RICK);
                 TalkMessage(gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRick_SympathizeWithLillia);
                 TalkClose();
                 SetEntityFacing(ENTITY_RICK, FACING_UP);
-                MarkNpcSpokenTo(CHARACTER_RICK);
+                MarkNpcSpokenTo(ENTITY_RICK);
             }
         }
     }

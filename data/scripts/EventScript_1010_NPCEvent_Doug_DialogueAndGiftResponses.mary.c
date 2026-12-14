@@ -11,12 +11,12 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
     var_3 = GetEntityFacing(ENTITY_DOUG);
     SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_DOUG);
-    if (HasMetNpc(CHARACTER_DOUG) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_DOUG);
+    if (HasMetNpc(ENTITY_DOUG) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
         TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_Introduction);
-        MarkNpcSpokenTo(CHARACTER_DOUG);
+        MarkNpcSpokenTo(ENTITY_DOUG);
     }
     else
     {
@@ -341,7 +341,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_DOUG))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_DOUG))
             {
                 SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
                 TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_BirthdayGiftAcknowledgement);
@@ -392,7 +392,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_DOUG) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_DOUG) == FALSE)
             {
                 switch (var_0)
                 {
@@ -464,7 +464,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_DOUG))
+            if (IsCharacterBirthdayToday(ENTITY_DOUG))
             {
                 var_1 *= 5;
             }
@@ -472,8 +472,8 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_DOUG, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_DOUG) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_DOUG) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_DOUG, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_DOUG) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_DOUG) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
                 TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_RecipeTeachingCheeseFondue);
@@ -484,7 +484,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_DOUG);
+            MarkNpcGifted(ENTITY_DOUG);
         }
         else
         {
@@ -500,7 +500,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_DOUG) > 250 && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_DOUG_GOURMET_DIALOGUE) == FALSE)
+                if (GetNpcFriendship(ENTITY_DOUG) > 250 && HasLocalLinkMilestone(LOCAL_LINK_MILESTONE_DOUG_GOURMET_DIALOGUE) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_LinkMilestoneGourmetIntroduction);
@@ -515,7 +515,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_ANN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                         TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornFirstConversation);
@@ -528,7 +528,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                                 }
                                 else
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                         TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseBeforeChildbirthFirstConversation);
@@ -544,7 +544,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
                                         TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnRivalSpouseFirstConversation);
@@ -559,7 +559,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_HOUR) >= 22)
                                     {
-                                        if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                        if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                             TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightFirstConversation);
@@ -572,9 +572,9 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_DOUG) <= 100)
+                                        if (GetNpcFriendship(ENTITY_DOUG) <= 100)
                                         {
-                                            if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenLowFriendshipFirstConversation);
@@ -587,9 +587,9 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (GetNpcFriendship(CHARACTER_DOUG) > 100 && GetNpcFriendship(CHARACTER_DOUG) <= 200)
+                                            if (GetNpcFriendship(ENTITY_DOUG) > 100 && GetNpcFriendship(ENTITY_DOUG) <= 200)
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipFirstConversation);
@@ -602,7 +602,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                                if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_DOUG_HAPPY);
                                                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipFirstConversation);
@@ -621,7 +621,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                         case MAP_INN_BACK_ROOM:
                             if (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 8)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_InnBackRoomEarlyMorningFirstConversation);
@@ -634,7 +634,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
                                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_InnBackRoomCookingFirstConversation);
@@ -647,9 +647,9 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                             }
                             break;
                         case MAP_MOTHERS_HILL_SUMMIT:
-                            if (GetNpcFriendship(CHARACTER_DOUG) <= 100)
+                            if (GetNpcFriendship(ENTITY_DOUG) <= 100)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
                                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitLowFriendshipFirstConversation);
@@ -662,7 +662,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                             }
                             else
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_DOUG) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_DOUG) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
                                     TalkMessage(gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipFirstConversation);
@@ -675,7 +675,7 @@ void EventScript_1010_NPCEvent_Doug_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_DOUG);
+                    MarkNpcSpokenTo(ENTITY_DOUG);
                 }
             }
         }

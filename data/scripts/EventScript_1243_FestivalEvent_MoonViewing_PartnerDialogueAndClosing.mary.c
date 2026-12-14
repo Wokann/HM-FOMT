@@ -10,24 +10,24 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
     switch (VarGet(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX))
     {
         case FESTIVAL_MOON_VIEWING_PARTNER_KAREN:
-            var_1 = CHARACTER_KAREN;
+            var_1 = ENTITY_KAREN;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_ANN:
-            var_1 = CHARACTER_ANN;
+            var_1 = ENTITY_ANN;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_POPURI:
-            var_1 = CHARACTER_POPURI;
+            var_1 = ENTITY_POPURI;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_MARY:
-            var_1 = CHARACTER_MARY;
+            var_1 = ENTITY_MARY;
             break;
         case FESTIVAL_MOON_VIEWING_PARTNER_ELLI:
-            var_1 = CHARACTER_ELLI;
+            var_1 = ENTITY_ELLI;
             break;
     }
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             var_3 = 73;
             var_4 = 74;
             var_5 = 75;
@@ -36,7 +36,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             var_8 = 78;
             var_9 = TALK_PORTRAIT_KAREN_NORMAL;
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             var_3 = 8;
             var_4 = 9;
             var_5 = 10;
@@ -45,7 +45,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             var_8 = 13;
             var_9 = TALK_PORTRAIT_POPURI_NORMAL;
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             var_3 = 104;
             var_4 = 105;
             var_5 = 106;
@@ -54,7 +54,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             var_8 = 109;
             var_9 = TALK_PORTRAIT_MARY_NORMAL;
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             var_3 = 88;
             var_4 = 89;
             var_5 = 90;
@@ -63,7 +63,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             var_8 = 93;
             var_9 = TALK_PORTRAIT_ANN_NORMAL;
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             var_3 = 122;
             var_4 = 123;
             var_5 = 124;
@@ -75,19 +75,19 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
     }
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             var_2 = ANIMATION_KAREN_IDLE;
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             var_2 = ANIMATION_POPURI_IDLE;
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             var_2 = ANIMATION_MARY_IDLE;
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             var_2 = ANIMATION_ANN_IDLE;
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             var_2 = ANIMATION_ELLI_IDLE;
             break;
     }
@@ -115,19 +115,19 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
     SetTalkPortrait(var_9);
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenOpeningRemark);
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriOpeningRemark);
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnOpeningRemark);
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryOpeningRemark);
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliOpeningRemark);
             break;
     }
@@ -154,23 +154,23 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
     ShowTalkHeartIndicator(var_1);
     switch (var_1)
     {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenMoonReflection);
             break;
-        case CHARACTER_POPURI:
+        case ENTITY_POPURI:
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriMoonReflection);
             break;
-        case CHARACTER_ANN:
+        case ENTITY_ANN:
             SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnMoonReflection);
             break;
-        case CHARACTER_MARY:
+        case ENTITY_MARY:
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryMoonReflection);
             break;
-        case CHARACTER_ELLI:
+        case ENTITY_ELLI:
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliMoonReflection);
             break;
@@ -191,23 +191,23 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             ShowTalkHeartIndicator(var_1);
             switch (var_1)
             {
-                case CHARACTER_KAREN:
+                case ENTITY_KAREN:
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
                     break;
-                case CHARACTER_POPURI:
+                case ENTITY_POPURI:
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection);
                     break;
-                case CHARACTER_ANN:
+                case ENTITY_ANN:
                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnClosingReflection);
                     break;
-                case CHARACTER_MARY:
+                case ENTITY_MARY:
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
                     break;
-                case CHARACTER_ELLI:
+                case ENTITY_ELLI:
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);
                     break;
@@ -252,23 +252,23 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             ShowTalkHeartIndicator(var_1);
             switch (var_1)
             {
-                case CHARACTER_KAREN:
+                case ENTITY_KAREN:
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenReceivesMoonDumplings);
                     break;
-                case CHARACTER_POPURI:
+                case ENTITY_POPURI:
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriReceivesMoonDumplings);
                     break;
-                case CHARACTER_ANN:
+                case ENTITY_ANN:
                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnReceivesMoonDumplings);
                     break;
-                case CHARACTER_MARY:
+                case ENTITY_MARY:
                     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryReceivesMoonDumplings);
                     break;
-                case CHARACTER_ELLI:
+                case ENTITY_ELLI:
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplings);
                     break;
@@ -282,7 +282,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             ShowTalkHeartIndicator(var_1);
             switch (var_1)
             {
-                case CHARACTER_KAREN:
+                case ENTITY_KAREN:
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
@@ -290,7 +290,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenAdditionalReflection);
 #endif
                     break;
-                case CHARACTER_POPURI:
+                case ENTITY_POPURI:
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection);
@@ -298,11 +298,11 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriAdditionalReflection);
 #endif
                     break;
-                case CHARACTER_ANN:
+                case ENTITY_ANN:
                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnClosingReflection);
                     break;
-                case CHARACTER_MARY:
+                case ENTITY_MARY:
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
@@ -310,7 +310,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection);
 #endif
                     break;
-                case CHARACTER_ELLI:
+                case ENTITY_ELLI:
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);
                     break;
@@ -350,11 +350,11 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                 ShowTalkHeartIndicator(var_1);
                 switch (var_1)
                 {
-                    case CHARACTER_KAREN:
+                    case ENTITY_KAREN:
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_BLUSHING);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenReceivesMoonDumplings);
                         break;
-                    case CHARACTER_POPURI:
+                    case ENTITY_POPURI:
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriReceivesMoonDumplings);
@@ -362,15 +362,15 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriReceivesMoonDumplingsAlternative);
 #endif
                         break;
-                    case CHARACTER_ANN:
+                    case ENTITY_ANN:
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnReceivesMoonDumplings);
                         break;
-                    case CHARACTER_MARY:
+                    case ENTITY_MARY:
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryReceivesMoonDumplings);
                         break;
-                    case CHARACTER_ELLI:
+                    case ENTITY_ELLI:
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliReceivesMoonDumplings);
@@ -388,7 +388,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                 ShowTalkHeartIndicator(var_1);
                 switch (var_1)
                 {
-                    case CHARACTER_KAREN:
+                    case ENTITY_KAREN:
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
@@ -396,15 +396,15 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenQuestionAboutMoon);
 #endif
                         break;
-                    case CHARACTER_POPURI:
+                    case ENTITY_POPURI:
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection);
                         break;
-                    case CHARACTER_ANN:
+                    case ENTITY_ANN:
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnClosingReflection);
                         break;
-                    case CHARACTER_MARY:
+                    case ENTITY_MARY:
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
@@ -414,7 +414,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParentsReflectionAfterMoonDumplings);
 #endif
                         break;
-                    case CHARACTER_ELLI:
+                    case ENTITY_ELLI:
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);
                         break;
@@ -443,7 +443,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                 ShowTalkHeartIndicator(var_1);
                 switch (var_1)
                 {
-                    case CHARACTER_KAREN:
+                    case ENTITY_KAREN:
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
@@ -451,15 +451,15 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflectionWithoutMoonDumplings);
 #endif
                         break;
-                    case CHARACTER_POPURI:
+                    case ENTITY_POPURI:
                         SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection);
                         break;
-                    case CHARACTER_ANN:
+                    case ENTITY_ANN:
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnClosingReflection);
                         break;
-                    case CHARACTER_MARY:
+                    case ENTITY_MARY:
                         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
@@ -469,7 +469,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryParentsReflectionWithoutMoonDumplings);
 #endif
                         break;
-                    case CHARACTER_ELLI:
+                    case ENTITY_ELLI:
                         SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                         TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);
@@ -503,7 +503,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             ShowTalkHeartIndicator(var_1);
             switch (var_1)
             {
-                case CHARACTER_KAREN:
+                case ENTITY_KAREN:
                     SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenClosingReflection);
@@ -511,15 +511,15 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_KarenLateNightReflection);
 #endif
                     break;
-                case CHARACTER_POPURI:
+                case ENTITY_POPURI:
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_BLUSHING);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_PopuriClosingReflection);
                     break;
-                case CHARACTER_ANN:
+                case ENTITY_ANN:
                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_AnnClosingReflection);
                     break;
-                case CHARACTER_MARY:
+                case ENTITY_MARY:
                     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryClosingReflection);
@@ -527,7 +527,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_MaryAdditionalReflection);
 #endif
                     break;
-                case CHARACTER_ELLI:
+                case ENTITY_ELLI:
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                     TalkMessage(gText_FestivalEvent_MoonViewing_PartnerDialogueAndClosing_ElliClosingReflection);

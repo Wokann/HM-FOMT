@@ -38,14 +38,14 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
     }
     var_1 = GetEntityFacing(ENTITY_STU);
     SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    if (HasMetNpc(CHARACTER_STU) == FALSE)
+    if (HasMetNpc(ENTITY_STU) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_STU);
+        MarkNpcSpokenTo(ENTITY_STU);
     }
-    if (WasNpcSpokenToJustNow(CHARACTER_STU) == FALSE)
+    if (WasNpcSpokenToJustNow(ENTITY_STU) == FALSE)
     {
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_STU);
+        SetTalkNameplateCharacter(ENTITY_STU);
         SetTalkPortrait(TALK_PORTRAIT_STU_HAPPY);
         TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_TodayIsThePumpkinFestivalYou);
         TalkClose();
@@ -56,7 +56,7 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
         TalkOpen();
         if (IsPlayerHoldingNothing())
         {
-            SetTalkNameplateCharacter(CHARACTER_STU);
+            SetTalkNameplateCharacter(ENTITY_STU);
             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
             TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_HurryUpAndGiveMeSome);
             TalkClose();
@@ -66,8 +66,8 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
         {
             if (var_0 == 16)
             {
-                AddNpcFriendship(CHARACTER_STU, 20);
-                SetTalkNameplateCharacter(CHARACTER_STU);
+                AddNpcFriendship(ENTITY_STU, 20);
+                SetTalkNameplateCharacter(ENTITY_STU);
                 SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_StuThanksPlayerAndLeaves);
                 TalkClose();
@@ -91,7 +91,7 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
             }
             else
             {
-                SetTalkNameplateCharacter(CHARACTER_STU);
+                SetTalkNameplateCharacter(ENTITY_STU);
                 SetTalkPortrait(TALK_PORTRAIT_STU_ANGRY);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Stu_YouCantFoolMeThisIsnt);
                 TalkClose();
@@ -100,5 +100,5 @@ void EventScript_1291_FestivalEvent_PumpkinFestival_TreatVisit_Stu(void)
         }
     }
     SetEntityFacing(ENTITY_STU, var_1);
-    MarkNpcSpokenTo(CHARACTER_STU);
+    MarkNpcSpokenTo(ENTITY_STU);
 }

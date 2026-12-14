@@ -6,30 +6,30 @@
 
 void EventScript_1272_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris(void)
 {
-    if (HasMetNpc(CHARACTER_HARRIS) == FALSE)
+    if (HasMetNpc(ENTITY_HARRIS) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_HARRIS);
+        MarkNpcSpokenTo(ENTITY_HARRIS);
     }
     SetEntityFacing(ENTITY_HARRIS, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SHEEP_FESTIVAL_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_HARRIS);
+        SetTalkNameplateCharacter(ENTITY_HARRIS);
         TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris_LookingAtTheseSheepJustPuts);
     }
     else
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_HARRIS_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_HARRIS);
+        SetTalkNameplateCharacter(ENTITY_HARRIS);
         TalkMessage(gText_FestivalEvent_SheepFestival_PreJudgingDialogue_Harris_IllBePrayingForYourSheep);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_HARRIS) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_HARRIS) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_HARRIS, 5);
+        AddNpcFriendship(ENTITY_HARRIS, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_HARRIS);
+    MarkNpcSpokenTo(ENTITY_HARRIS);
     SetEntityFacing(ENTITY_HARRIS, FACING_DOWN);
 }

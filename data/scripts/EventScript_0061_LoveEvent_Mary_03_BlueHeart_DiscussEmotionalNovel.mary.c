@@ -28,7 +28,7 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
     WaitFrames(90);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryMovedToTearsByNovel);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_WALK_EMPTY_HANDED);
@@ -47,24 +47,24 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
     SetEntityFacing(ENTITY_MARY, FACING_RIGHT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryGreetsPlayer);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryEmbarrassedPlayerSawHerCry);
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryExplainsFindingNovel);
     SetTalkPortrait(TALK_PORTRAIT_MARY_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryExplainsReadingOutdoors);
     TalkClose();
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -72,8 +72,8 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
-    ShowTalkHeartIndicator(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
+    ShowTalkHeartIndicator(ENTITY_MARY);
     TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryAsksIfPlayerEverCries);
     TalkClose();
     TalkOpen();
@@ -81,14 +81,14 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_MARY, 3000);
+            AddCharacterLove(ENTITY_MARY, 3000);
             TalkClose();
             StartEntityEffect(ENTITY_MARY, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryAppreciatesEmotionalReaders);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -96,14 +96,14 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryFinishedReadingNovel);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryOffersNovelToPlayer);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -111,8 +111,8 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryHandsNovelToPlayer);
             TalkClose();
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_GESTURE);
@@ -124,8 +124,8 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryReturnsToLibraryAfterGift);
             TalkClose();
             SetEntityFacing(ENTITY_MARY, FACING_DOWN);
@@ -145,16 +145,16 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             WaitForEntityMovement(ENTITY_MARY);
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
             HideEntity(ENTITY_MARY);
-            MarkNpcSpokenTo(CHARACTER_MARY);
+            MarkNpcSpokenTo(ENTITY_MARY);
             VarSet(VAR_MARY_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_MARY, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_MARY, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryExplainsPlayersResponseToNovel);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -162,8 +162,8 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_LoveEvent_Mary_03_BlueHeart_MaryReturnsToLibraryWithoutGift);
             TalkClose();
             SetEntityFacing(ENTITY_MARY, FACING_DOWN);
@@ -183,7 +183,7 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             WaitForEntityMovement(ENTITY_MARY);
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
             HideEntity(ENTITY_MARY);
-            MarkNpcSpokenTo(CHARACTER_MARY);
+            MarkNpcSpokenTo(ENTITY_MARY);
             VarSet(VAR_MARY_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
     }

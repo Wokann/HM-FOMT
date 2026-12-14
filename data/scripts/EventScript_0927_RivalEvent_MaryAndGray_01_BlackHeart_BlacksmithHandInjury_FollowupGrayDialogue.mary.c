@@ -9,9 +9,9 @@ void EventScript_0927_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_
     SetEntityFacing(ENTITY_GRAY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GRAY);
+    SetTalkNameplateCharacter(ENTITY_GRAY);
     TalkMessage(gText_RivalEvent_MaryAndGray_01_BlackHeart_BlacksmithHandInjury_FollowupGrayDialogue_GrayThinksFondlyOfMary);
     TalkClose();
     SetEntityFacing(ENTITY_GRAY, FACING_DOWN);
-    MarkNpcSpokenTo(CHARACTER_GRAY);
+    MarkNpcSpokenTo(ENTITY_GRAY);
 }

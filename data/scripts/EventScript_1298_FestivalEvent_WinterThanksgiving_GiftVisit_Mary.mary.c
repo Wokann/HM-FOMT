@@ -10,15 +10,15 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
     VarSet(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     var_0 = GetEntityFacing(ENTITY_MARY);
     SetEntityFacing(ENTITY_MARY, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     if (IsPlayerHoldingNothing())
     {
         if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ThisIsFromMeIHope);
             TalkClose();
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_GESTURE);
@@ -26,19 +26,19 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN)
+            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, TRUE);
-            AddCharacterLove(CHARACTER_MARY, 1000);
+            AddCharacterLove(ENTITY_MARY, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_MARY)) != X(340))
             {
@@ -60,7 +60,7 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            ShowTalkHeartIndicator(CHARACTER_MARY);
+            ShowTalkHeartIndicator(ENTITY_MARY);
             TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ThisIsForTheCookiesYou);
             TalkClose();
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_GESTURE);
@@ -68,20 +68,20 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
             SetEntityAnim(ENTITY_MARY, ANIMATION_MARY_IDLE);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
             PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
-            if (GetCharacterLove(CHARACTER_MARY) >= LOVE_HEART_YELLOW_MIN)
+            if (GetCharacterLove(ENTITY_MARY) >= LOVE_HEART_YELLOW_MIN)
             {
                 SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE_CAKE);
             }
             else
             {
-                if (GetCharacterLove(CHARACTER_MARY) < LOVE_HEART_YELLOW_MIN)
+                if (GetCharacterLove(ENTITY_MARY) < LOVE_HEART_YELLOW_MIN)
                 {
                     SetPlayerHeldWrappedFood(ITEM_FOOD_CHOCOLATE);
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, TRUE);
             VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, FALSE);
-            AddCharacterLove(CHARACTER_MARY, 1000);
+            AddCharacterLove(ENTITY_MARY, 1000);
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_MARY)) != X(340))
             {
@@ -104,11 +104,11 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-        ShowTalkHeartIndicator(CHARACTER_MARY);
+        ShowTalkHeartIndicator(ENTITY_MARY);
         TalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Mary_ICameToGiveYouSomething);
         TalkClose();
         VarSet(VAR_WINTER_THANKSGIVING_MARY_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     SetEntityFacing(ENTITY_MARY, var_0);
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
 }

@@ -8,14 +8,14 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2;
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_ELLEN);
-    if (HasMetNpc(CHARACTER_ELLEN) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_ELLEN);
+    if (HasMetNpc(ENTITY_ELLEN) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
         TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_Introduction);
         SetTalkPortrait(TALK_PORTRAIT_ELLEN_AFRAID);
         TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_IntroductionExplainsImpairedLegs);
-        MarkNpcSpokenTo(CHARACTER_ELLEN);
+        MarkNpcSpokenTo(ENTITY_ELLEN);
     }
     else
     {
@@ -314,7 +314,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         case ITEM_ARTICLE_YARN_G:
                         case ITEM_ARTICLE_YARN_P:
                         case ITEM_ARTICLE_YARN_X:
-                            if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) >= DAY_01 && VarGet(VAR_DAY) <= DAY_23 && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_WEDNESDAY && VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 11 && GetNpcFriendship(CHARACTER_ELLEN) >= 200 && VarGet(VAR_ELLEN_KNITS_STOCKING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED) == FALSE)
+                            if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) >= DAY_01 && VarGet(VAR_DAY) <= DAY_23 && VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_WEDNESDAY && VarGet(VAR_HOUR) >= 9 && VarGet(VAR_HOUR) < 11 && GetNpcFriendship(ENTITY_ELLEN) >= 200 && VarGet(VAR_ELLEN_KNITS_STOCKING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLEN_STOCKING_YARN_SPECIAL_RESPONSE_BLOCKED) == FALSE)
                             {
                                 var_0 = NPC_INTERACTION_CHARACTER_EVENT_ITEM;
                             }
@@ -353,7 +353,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
         }
         if (var_0 != NPC_INTERACTION_NO_APPLICABLE_GIFT)
         {
-            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_ELLEN))
+            if ((var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_ELLEN))
             {
                 SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
                 TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_BirthdayGiftResponse);
@@ -407,7 +407,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_ELLEN) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_ELLEN) == FALSE)
             {
                 switch (var_0)
                 {
@@ -479,7 +479,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_ELLEN))
+            if (IsCharacterBirthdayToday(ENTITY_ELLEN))
             {
                 var_1 *= 5;
             }
@@ -487,8 +487,8 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_ELLEN, var_1);
-            if (VarGet(VAR_RECIPE_LEARNED_FROM_ELLEN) == FALSE && var_2 == 0 && GetNpcFriendship(CHARACTER_ELLEN) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
+            AddNpcFriendship(ENTITY_ELLEN, var_1);
+            if (VarGet(VAR_RECIPE_LEARNED_FROM_ELLEN) == FALSE && var_2 == 0 && GetNpcFriendship(ENTITY_ELLEN) > 100 && (var_0 == NPC_INTERACTION_FAVORITE_GIFT || var_0 == NPC_INTERACTION_LIKED_GIFT || var_0 == NPC_INTERACTION_NEUTRAL_GIFT))
             {
                 SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
                 TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_RecipeTeachingSandwiches);
@@ -499,7 +499,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_ELLEN);
+            MarkNpcGifted(ENTITY_ELLEN);
         }
         else
         {
@@ -528,7 +528,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         case MAP_ELLEN_HOUSE:
                             if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+                                if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
                                     TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_ElliDoctorRivalSpouseFirstConversation);
@@ -543,7 +543,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
                                 {
-                                    if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+                                    if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
                                         TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornFirstConversation);
@@ -559,7 +559,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                                     switch (VarGet(VAR_SEASON))
                                     {
                                         case SEASON_SPRING:
-                                            if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_SpringFirstConversation);
@@ -571,7 +571,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                                             }
                                             break;
                                         case SEASON_SUMMER:
-                                            if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_SummerFirstConversation);
@@ -583,7 +583,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                                             }
                                             break;
                                         case SEASON_FALL:
-                                            if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLEN_HAPPY);
                                                 TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_FallFirstConversation);
@@ -595,7 +595,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                                             }
                                             break;
                                         case SEASON_WINTER:
-                                            if (WasNpcSpokenToJustNow(CHARACTER_ELLEN) == FALSE)
+                                            if (WasNpcSpokenToJustNow(ENTITY_ELLEN) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
                                                 TalkMessage(gText_NPCEvent_Ellen_DialogueAndGiftResponses_WinterFirstConversation);
@@ -611,7 +611,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                             }
                             break;
                     }
-                    MarkNpcSpokenTo(CHARACTER_ELLEN);
+                    MarkNpcSpokenTo(ENTITY_ELLEN);
                 }
             }
         }

@@ -21,7 +21,7 @@ void EventScript_0530_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard(v
         {
             if (GetEntityLocation(ENTITY_BARLEY) == MAP_YODEL_RANCH_HOUSE_1F)
             {
-                if (GetNpcFriendship(CHARACTER_BARLEY) <= 100)
+                if (GetNpcFriendship(ENTITY_BARLEY) <= 100)
                 {
                     if (var_3 >= 10 && var_3 < 19)
                     {
@@ -30,13 +30,13 @@ void EventScript_0530_LocationTransition_EnterYodelRanchHouse1FWithAccessGuard(v
                 }
                 else
                 {
-                    if (GetNpcFriendship(CHARACTER_BARLEY) > 100)
+                    if (GetNpcFriendship(ENTITY_BARLEY) > 100)
                     {
                         if (var_3 >= 8 && var_3 < 20)
                         {
                             var_0 = TRUE;
                         }
-                        if (GetNpcFriendship(CHARACTER_BARLEY) > 200)
+                        if (GetNpcFriendship(ENTITY_BARLEY) > 200)
                         {
                             if (var_3 >= 6 && var_3 < 22)
                             {

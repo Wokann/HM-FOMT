@@ -10,20 +10,20 @@ void EventScript_0761_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage_Follow
     {
         SetEntityFacing(ENTITY_LILLIA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
-        if (WasNpcSpokenToJustNow(CHARACTER_LILLIA) == FALSE)
+        if (WasNpcSpokenToJustNow(ENTITY_LILLIA) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_LILLIA);
+            SetTalkNameplateCharacter(ENTITY_LILLIA);
             TalkMessage(gText_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage_FollowupLilliaDialogue_LilliaValuesHavingHusbandByHerSide);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_LILLIA);
+            SetTalkNameplateCharacter(ENTITY_LILLIA);
             TalkMessage(gText_NPCEvent_LilliaAndSasha_ReminisceAboutJeffsMarriage_FollowupLilliaDialogue_LilliaSaysSashaAndJeffMakeAGoodCouple);
         }
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_LILLIA);
+        MarkNpcSpokenTo(ENTITY_LILLIA);
         SetEntityFacing(ENTITY_LILLIA, FACING_LEFT);
     }
 }

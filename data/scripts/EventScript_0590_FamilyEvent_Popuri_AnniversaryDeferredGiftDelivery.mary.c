@@ -8,8 +8,8 @@ void EventScript_0590_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery(void)
 {
     SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     if (IsPlayerHoldingNothing())
     {
         SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
@@ -41,6 +41,6 @@ void EventScript_0590_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery(void)
         TalkMessage(gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder);
         TalkClose();
     }
-    MarkNpcSpokenTo(CHARACTER_POPURI);
+    MarkNpcSpokenTo(ENTITY_POPURI);
     SetEntityFacing(ENTITY_POPURI, FACING_DOWN);
 }

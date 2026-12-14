@@ -8,11 +8,11 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
 {
     int var_0;
     SetEntityFacing(ENTITY_KAREN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
-    MarkNpcSpokenTo(CHARACTER_KAREN);
+    MarkNpcSpokenTo(ENTITY_KAREN);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_KAREN);
+    SetTalkNameplateCharacter(ENTITY_KAREN);
     SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-    ShowTalkHeartIndicator(CHARACTER_KAREN);
+    ShowTalkHeartIndicator(ENTITY_KAREN);
     TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_AreYouDoneWorking);
     TalkClose();
     TalkOpen();
@@ -22,9 +22,9 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
         case CHOICE_OPTION_1:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_LooksGoodDoesntItItsA);
             TalkClose();
             TalkOpen();
@@ -34,12 +34,12 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
+                        AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WrongItsMyBirthdayICant);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -54,12 +54,12 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
+                        AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_HaHaHaICantBelieve);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -74,12 +74,12 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(CHARACTER_KAREN, 3000);
+                        AddCharacterLove(ENTITY_KAREN, 3000);
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe);
                         TalkClose();
                         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -94,9 +94,9 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                         }
                         WaitFrames(60);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WellWeWillCelebrateOurAnniversaries);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -122,13 +122,13 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
-                        AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                        AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_DE)
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaughsAtWrongBirthdayAnswer);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -148,13 +148,13 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddCharacterLove(CHARACTER_KAREN, 3000);
-                        AddNpcFriendship(CHARACTER_CHILD, 20);
+                        AddCharacterLove(ENTITY_KAREN, 3000);
+                        AddNpcFriendship(ENTITY_CHILD, 20);
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -173,9 +173,9 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                         }
                         WaitFrames(60);
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WellWeWillCelebrateOurFamily);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -195,13 +195,13 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
                         CallScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddCharacterLove(CHARACTER_KAREN, mary_negated_int(-2000));
-                        AddNpcFriendship(CHARACTER_CHILD, mary_negated_int(-10));
+                        AddCharacterLove(ENTITY_KAREN, mary_negated_int(-2000));
+                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
                         TalkClose();
                         TalkOpen();
-                        SetTalkNameplateCharacter(CHARACTER_KAREN);
+                        SetTalkNameplateCharacter(ENTITY_KAREN);
                         SetTalkPortrait(TALK_PORTRAIT_KAREN_ANGRY);
-                        ShowTalkHeartIndicator(CHARACTER_KAREN);
+                        ShowTalkHeartIndicator(ENTITY_KAREN);
                         TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IKnowYouLoveBabyBut);
                         TalkClose();
                         FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -221,9 +221,9 @@ void EventScript_0635_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice(void)
         case CHOICE_OPTION_2:
             TalkClose();
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs);
             TalkClose();
             break;

@@ -26,13 +26,13 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
     WaitForCameraMovement();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ANNA);
+    SetTalkNameplateCharacter(ENTITY_ANNA);
     TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaWelcomesStudents);
     TalkClose();
     SetEntityFacing(ENTITY_MANNA, FACING_DOWN);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaGreetsPlayer);
     TalkClose();
     if (IsPlayerHoldingNothing() == TRUE)
@@ -65,18 +65,18 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_ANNA);
+    SetTalkNameplateCharacter(ENTITY_ANNA);
     TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaOpensClass);
     TalkClose();
     SetEntityFacing(ENTITY_MANNA, FACING_UP);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_MANNA);
+    SetTalkNameplateCharacter(ENTITY_MANNA);
     TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaAsksAnnaToBeginClass);
     TalkClose();
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_ANNA);
+    SetTalkNameplateCharacter(ENTITY_ANNA);
     TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaBeginsLesson);
     TalkClose();
     switch (VarGet(VAR_ANNA_COOKING_LESSONS_COMPLETED_COUNT))
@@ -84,34 +84,34 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
         case 0:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaTeachesCookies);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaThanksAnnaForLesson);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime);
             TalkClose();
             break;
         case 1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaTeachesPudding);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaThanksAnnaForLesson);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime);
 #elif defined(REGION_DE)
@@ -122,17 +122,17 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
         case 2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaTeachesCheesecake);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaThanksAnnaForLesson);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaClosesLessonUntilNextTime);
 #elif defined(REGION_DE)
@@ -143,60 +143,60 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
         case 3:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaTeachesApplePie);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaThanksAnnaForLesson);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaAnnouncesFinalLessonNextTime);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaAsksWhyClassWillEnd);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaExplainsBasilsNewBook);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_AFRAID);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaAcceptsClassEnding);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaApologizesToPlayer);
             TalkClose();
             break;
         case 4:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaTeachesIceCream);
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaConcludesDessertClass);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MANNA);
+            SetTalkNameplateCharacter(ENTITY_MANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_MannaThanksAnnaForLesson);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_ANNA);
+            SetTalkNameplateCharacter(ENTITY_ANNA);
             TalkMessage(gText_NPCEvent_Anna_CookingClass_AnnaThanksStudentsAtFinalLesson);
             TalkClose();
-            AddNpcFriendship(CHARACTER_ANNA, 20);
-            AddNpcFriendship(CHARACTER_MANNA, 20);
+            AddNpcFriendship(ENTITY_ANNA, 20);
+            AddNpcFriendship(ENTITY_MANNA, 20);
             break;
     }
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -209,8 +209,8 @@ void EventScript_0732_NPCEvent_Anna_CookingClass(void)
     {
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    MarkNpcSpokenTo(CHARACTER_ANNA);
-    MarkNpcSpokenTo(CHARACTER_MANNA);
+    MarkNpcSpokenTo(ENTITY_ANNA);
+    MarkNpcSpokenTo(ENTITY_MANNA);
     DisableScriptedNpcControl();
     VarSet(VAR_ANNA_COOKING_LESSON_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_ANNA_COOKING_LESSONS_COMPLETED_COUNT, VarGet(VAR_ANNA_COOKING_LESSONS_COMPLETED_COUNT) + 1);

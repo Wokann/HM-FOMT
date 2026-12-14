@@ -25,7 +25,7 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MarySearchesForResearchGrass);
     TalkClose();
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
@@ -56,7 +56,7 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryGreetsPlayer);
     SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
     TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryAsksAboutPlayersMarriedLife);
@@ -75,7 +75,7 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_MARY);
+    SetTalkNameplateCharacter(ENTITY_MARY);
     TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsResearchGrassErrand);
     TalkClose();
     TalkOpen();
@@ -85,22 +85,22 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
         case CHOICE_OPTION_1:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsSheEnjoysHelpingBasil);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
             TalkClose();
-            AddNpcFriendship(CHARACTER_MARY, 20);
+            AddNpcFriendship(ENTITY_MARY, 20);
             break;
         case CHOICE_OPTION_2:
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_MARY_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_MARY);
+            SetTalkNameplateCharacter(ENTITY_MARY);
             TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryDefendsHelpingBasilsResearch);
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             TalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
             TalkClose();
-            AddNpcFriendship(CHARACTER_MARY, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_MARY, mary_negated_int(-10));
             break;
     }
     SetEntityFacing(ENTITY_MARY, FACING_LEFT);
@@ -108,7 +108,7 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
     MoveEntityXTo(ENTITY_MARY, X(464), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_MARY);
     HideEntity(ENTITY_MARY);
-    MarkNpcSpokenTo(CHARACTER_MARY);
+    MarkNpcSpokenTo(ENTITY_MARY);
     DisableScriptedNpcControl();
     VarSet(VAR_MARY_MARRIED_LIFE_AND_WRITING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;

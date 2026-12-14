@@ -21,12 +21,12 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
     var_1 = mary_negated_int(ANIMAL_SLOT_NOT_SELECTED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     if (CountAnimalsByLifeState(ANIMAL_KIND_SHEEP, LIVESTOCK_LIFE_STATE_ALIVE) == 0)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_NoSheepAvailable);
         TalkClose();
     }
@@ -57,7 +57,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_BARLEY);
+            SetTalkNameplateCharacter(ENTITY_BARLEY);
             TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_OnlyLambsAvailable);
             TalkClose();
         }
@@ -67,7 +67,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_EligibleSheepInvitation);
                 TalkClose();
                 TalkOpen();
@@ -77,7 +77,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                     TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_PromptSelectEligibleSheep);
                     TalkClose();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -101,7 +101,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
                 {
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                    SetTalkNameplateCharacter(ENTITY_BARLEY);
                     TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_ThomasRespondsToDeclinedEntry);
                     TalkClose();
                 }
@@ -110,7 +110,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
             {
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_NoEligibleAdultSheep);
                 TalkClose();
             }
@@ -134,7 +134,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FestivalEvent_SheepFestival_Invitation_ThomasTakesSelectedSheepForEntry);
         TalkClose();
         SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);

@@ -23,7 +23,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
             }
             else
             {
-                if (GetNpcFriendship(CHARACTER_LILLIA) <= 200)
+                if (GetNpcFriendship(ENTITY_LILLIA) <= 200)
                 {
                     var_0 = FALSE;
                 }
@@ -46,7 +46,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
             if (VarGet(VAR_POPURI_KAI_RIVAL_EVENT_4_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
             {
                 SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_RICK);
+                SetTalkNameplateCharacter(ENTITY_RICK);
                 TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickAsksWhereYouAreGoing);
             }
             else
@@ -54,7 +54,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                 if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_RICK_AND_POPURI_RUSH_TO_SICK_LILLIA_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_LILLIA_READS_RODS_LETTER_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_ZACK_VISITS_SICK_LILLIA_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS || VarGet(VAR_LILLIA_AND_SASHA_REMINISCE_ABOUT_JEFFS_MARRIAGE_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_LILLIA);
+                    SetTalkNameplateCharacter(ENTITY_LILLIA);
                     TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysUpstairsIsNotCleaned);
                 }
                 else
@@ -62,7 +62,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                     if (VarGet(VAR_KAREN_COMFORTS_LONELY_RICK_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_RICK);
+                        SetTalkNameplateCharacter(ENTITY_RICK);
                         TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysUpstairsIsNotTidied);
                     }
                     else
@@ -70,7 +70,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                         if (var_1 == DAY_OF_WEEK_SUNDAY)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_RICK_ANGRY);
-                            SetTalkNameplateCharacter(CHARACTER_RICK);
+                            SetTalkNameplateCharacter(ENTITY_RICK);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_RickSaysDoNotGoUpstairs);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -82,7 +82,7 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_LILLIA);
+                                SetTalkNameplateCharacter(ENTITY_LILLIA);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_LilliaSaysDoNotGoUpstairs);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -92,10 +92,10 @@ void EventScript_0123_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess(void)
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_POPURI);
+                                SetTalkNameplateCharacter(ENTITY_POPURI);
                                 if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                                 {
-                                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                                    ShowTalkHeartIndicator(ENTITY_POPURI);
                                 }
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 TalkMessage(gText_NPCEvent_PoultryFarmFamily_BlocksUpstairsAccess_PopuriSaysDoNotGoUpstairs);

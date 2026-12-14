@@ -19,7 +19,7 @@ void EventScript_0814_NPCEvent_LouOrRuby_Introduction(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_LOU_OR_RUBY_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_LOU_OR_RUBY);
+    SetTalkNameplateCharacter(ENTITY_LOU_OR_RUBY);
     TalkMessage(gText_NPCEvent_LouOrRuby_Introduction_LouOrRubyIntroducesWeeklyFoodBuyingVisitAtInn);
     TalkClose();
     SetEntityFacing(ENTITY_LOU_OR_RUBY, FACING_RIGHT);
@@ -30,7 +30,7 @@ void EventScript_0814_NPCEvent_LouOrRuby_Introduction(void)
     MoveEntityYTo(ENTITY_LOU_OR_RUBY, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_LOU_OR_RUBY);
     HideEntity(ENTITY_LOU_OR_RUBY);
-    MarkNpcSpokenTo(CHARACTER_LOU_OR_RUBY);
+    MarkNpcSpokenTo(ENTITY_LOU_OR_RUBY);
     VarSet(VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

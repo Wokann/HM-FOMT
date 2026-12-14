@@ -24,7 +24,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_BARLEY);
+    SetTalkNameplateCharacter(ENTITY_BARLEY);
     TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_RequestIntroduction);
     TalkClose();
     SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
@@ -37,21 +37,21 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
             case 0:
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_ExplainsFoalNeedsHome);
                 TalkClose();
                 break;
             case 1:
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclineRetry);
                 TalkClose();
                 break;
             case 2:
                 TalkOpen();
                 SetTalkPortrait(TALK_PORTRAIT_BARLEY_AFRAID);
-                SetTalkNameplateCharacter(CHARACTER_BARLEY);
+                SetTalkNameplateCharacter(ENTITY_BARLEY);
                 TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_FinalConfirmation);
                 TalkClose();
                 break;
@@ -75,10 +75,10 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_ANGRY);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclinedResponse);
         TalkClose();
-        AddNpcFriendship(CHARACTER_BARLEY, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-10));
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
         SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);
         SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
@@ -108,7 +108,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_HAPPY);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_AcceptedThanks);
         TalkClose();
         FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
@@ -116,7 +116,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
         FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_HorseCareInstructions);
         TalkClose();
         SetEntityFacing(ENTITY_BARLEY, FACING_LEFT);
@@ -124,7 +124,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
         SetEntityFacing(ENTITY_BARLEY, FACING_UP);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_MovesFoalToStable);
         TalkClose();
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
@@ -145,7 +145,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
         SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_BARLEY);
+        SetTalkNameplateCharacter(ENTITY_BARLEY);
         TalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_PromisesToCheckOnFoal);
         TalkClose();
         SetEntityFacing(ENTITY_BARLEY, FACING_UP);
@@ -154,7 +154,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
         WaitForEntityMovement(ENTITY_BARLEY);
         SetEntityAnim(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
         HideEntity(ENTITY_BARLEY);
-        AddNpcFriendship(CHARACTER_BARLEY, 10);
+        AddNpcFriendship(ENTITY_BARLEY, 10);
     }
     VarSet(VAR_BARLEY_FOAL_OFFER_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);

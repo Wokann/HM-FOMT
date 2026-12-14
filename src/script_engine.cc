@@ -2,7 +2,6 @@
 #include "constants/articles.h"
 #include "constants/blacksmith.h"
 #include "constants/calendar.h"
-#include "constants/characters.h"
 #include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/festivals.h"
@@ -1713,30 +1712,30 @@ int ScriptEngine::OnCall(int id)
                 }
             }
             switch (best) {
-            case 0: partner = CHARACTER_POPURI; break;
-            case 1: partner = CHARACTER_MARY; break;
-            case 2: partner = CHARACTER_KAREN; break;
-            case 3: partner = CHARACTER_ELLI; break;
-            case 4: partner = CHARACTER_ANN; break;
+            case 0: partner = ENTITY_POPURI; break;
+            case 1: partner = ENTITY_MARY; break;
+            case 2: partner = ENTITY_KAREN; break;
+            case 3: partner = ENTITY_ELLI; break;
+            case 4: partner = ENTITY_ANN; break;
             }
         } else {
             switch (engine->save->npcs.GetSpouseCharacterId()) {
-            case CHARACTER_POPURI: partner = CHARACTER_POPURI; break;
-            case CHARACTER_MARY: partner = CHARACTER_MARY; break;
-            case CHARACTER_KAREN: partner = CHARACTER_KAREN; break;
-            case CHARACTER_ELLI: partner = CHARACTER_ELLI; break;
-            case CHARACTER_ANN: partner = CHARACTER_ANN; break;
+            case ENTITY_POPURI: partner = ENTITY_POPURI; break;
+            case ENTITY_MARY: partner = ENTITY_MARY; break;
+            case ENTITY_KAREN: partner = ENTITY_KAREN; break;
+            case ENTITY_ELLI: partner = ENTITY_ELLI; break;
+            case ENTITY_ANN: partner = ENTITY_ANN; break;
             }
         }
         if (partner == NO_PARTNER)
-            partner = CHARACTER_POPURI;
+            partner = ENTITY_POPURI;
         switch (partner) {
-        case CHARACTER_KAREN:
+        case ENTITY_KAREN:
         default: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_KAREN); break;
-        case CHARACTER_ANN: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_ANN); break;
-        case CHARACTER_POPURI: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_POPURI); break;
-        case CHARACTER_MARY: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_MARY); break;
-        case CHARACTER_ELLI: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_ELLI); break;
+        case ENTITY_ANN: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_ANN); break;
+        case ENTITY_POPURI: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_POPURI); break;
+        case ENTITY_MARY: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_MARY); break;
+        case ENTITY_ELLI: engine->stack.Push(FESTIVAL_MOON_VIEWING_PARTNER_ELLI); break;
         }
         break;
     }
@@ -3364,27 +3363,27 @@ int ScriptEngine::VarGet(u32 variable_id)
         return child->GetBirthday().GetDay() + 1;
     }
     case VAR_BUGGED_KAREN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_KAREN, false);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_KAREN, false);
     case VAR_BUGGED_POPURI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_POPURI, false);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_POPURI, false);
     case VAR_BUGGED_MARY_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_MARY, false);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_MARY, false);
     case VAR_BUGGED_ELLI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_ELLI, false);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ELLI, false);
     case VAR_BUGGED_ANN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_ANN, false);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ANN, false);
     case VAR_BUGGED_HARVEST_GODDESS_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_HARVEST_GODDESS, false);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_HARVEST_GODDESS, false);
     case VAR_DAYS_SINCE_KAREN_FINAL_RIVAL_EVENT:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_KAREN, true);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_KAREN, true);
     case VAR_DAYS_SINCE_POPURI_FINAL_RIVAL_EVENT:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_POPURI, true);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_POPURI, true);
     case VAR_DAYS_SINCE_MARY_FINAL_RIVAL_EVENT:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_MARY, true);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_MARY, true);
     case VAR_DAYS_SINCE_ELLI_FINAL_RIVAL_EVENT:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_ELLI, true);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ELLI, true);
     case VAR_DAYS_SINCE_ANN_FINAL_RIVAL_EVENT:
-        return GetScriptDaysSinceFinalRomanceEvent(engine, CHARACTER_ANN, true);
+        return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ANN, true);
     case VAR_DAYS_SINCE_PREGNANCY_EVENT: {
         GameEventState const & event = engine->save->event_state;
         if (event.popuri_pregnancy_event_state == 2
@@ -3418,131 +3417,131 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_COOKING_FESTIVAL_PLAYER_DISH_FOOD_ID:
         return gCurrentGameSceneScriptController->cooking_festival_player_dish_id;
     case VAR_KAREN_BLACK_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_KAREN_BLACK_HEART_EVENT_STATE, CHARACTER_KAREN, 1, false);
+        return GetScriptRomanceEventProgress(engine, VAR_KAREN_BLACK_HEART_EVENT_STATE, ENTITY_KAREN, 1, false);
     case VAR_KAREN_PURPLE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_KAREN_PURPLE_HEART_EVENT_STATE, CHARACTER_KAREN, 2, false);
+        return GetScriptRomanceEventProgress(engine, VAR_KAREN_PURPLE_HEART_EVENT_STATE, ENTITY_KAREN, 2, false);
     case VAR_KAREN_BLUE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_KAREN_BLUE_HEART_EVENT_STATE, CHARACTER_KAREN, 3, false);
+        return GetScriptRomanceEventProgress(engine, VAR_KAREN_BLUE_HEART_EVENT_STATE, ENTITY_KAREN, 3, false);
     case VAR_KAREN_YELLOW_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_KAREN_YELLOW_HEART_EVENT_STATE, CHARACTER_KAREN, 4, false);
+        return GetScriptRomanceEventProgress(engine, VAR_KAREN_YELLOW_HEART_EVENT_STATE, ENTITY_KAREN, 4, false);
     case VAR_KAREN_PROPOSAL_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_KAREN_PROPOSAL_EVENT_STATE, CHARACTER_KAREN, 5, false);
+        return GetScriptRomanceEventProgress(engine, VAR_KAREN_PROPOSAL_EVENT_STATE, ENTITY_KAREN, 5, false);
     case VAR_KAREN_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_KAREN_MARRIAGE_STATE, CHARACTER_KAREN, 6, false);
+        return GetScriptRomanceEventProgress(engine, VAR_KAREN_MARRIAGE_STATE, ENTITY_KAREN, 6, false);
     case VAR_POPURI_BLACK_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_BLACK_HEART_EVENT_STATE, CHARACTER_POPURI, 1, false);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_BLACK_HEART_EVENT_STATE, ENTITY_POPURI, 1, false);
     case VAR_POPURI_PURPLE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_PURPLE_HEART_EVENT_STATE, CHARACTER_POPURI, 2, false);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_PURPLE_HEART_EVENT_STATE, ENTITY_POPURI, 2, false);
     case VAR_POPURI_BLUE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_BLUE_HEART_EVENT_STATE, CHARACTER_POPURI, 3, false);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_BLUE_HEART_EVENT_STATE, ENTITY_POPURI, 3, false);
     case VAR_POPURI_YELLOW_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_YELLOW_HEART_EVENT_STATE, CHARACTER_POPURI, 4, false);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_YELLOW_HEART_EVENT_STATE, ENTITY_POPURI, 4, false);
     case VAR_POPURI_PROPOSAL_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_PROPOSAL_EVENT_STATE, CHARACTER_POPURI, 5, false);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_PROPOSAL_EVENT_STATE, ENTITY_POPURI, 5, false);
     case VAR_POPURI_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_MARRIAGE_STATE, CHARACTER_POPURI, 6, false);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_MARRIAGE_STATE, ENTITY_POPURI, 6, false);
     case VAR_ANN_BLACK_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_BLACK_HEART_EVENT_STATE, CHARACTER_ANN, 1, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_BLACK_HEART_EVENT_STATE, ENTITY_ANN, 1, false);
     case VAR_ANN_PURPLE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_PURPLE_HEART_EVENT_STATE, CHARACTER_ANN, 2, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_PURPLE_HEART_EVENT_STATE, ENTITY_ANN, 2, false);
     case VAR_ANN_BLUE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_BLUE_HEART_EVENT_STATE, CHARACTER_ANN, 3, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_BLUE_HEART_EVENT_STATE, ENTITY_ANN, 3, false);
     case VAR_ANN_YELLOW_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_YELLOW_HEART_EVENT_STATE, CHARACTER_ANN, 4, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_YELLOW_HEART_EVENT_STATE, ENTITY_ANN, 4, false);
     case VAR_ANN_PROPOSAL_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_PROPOSAL_EVENT_STATE, CHARACTER_ANN, 5, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_PROPOSAL_EVENT_STATE, ENTITY_ANN, 5, false);
     case VAR_ANN_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_MARRIAGE_STATE, CHARACTER_ANN, 6, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_MARRIAGE_STATE, ENTITY_ANN, 6, false);
     case VAR_MARY_BLACK_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_BLACK_HEART_EVENT_STATE, CHARACTER_MARY, 1, false);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_BLACK_HEART_EVENT_STATE, ENTITY_MARY, 1, false);
     case VAR_MARY_PURPLE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_PURPLE_HEART_EVENT_STATE, CHARACTER_MARY, 2, false);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_PURPLE_HEART_EVENT_STATE, ENTITY_MARY, 2, false);
     case VAR_MARY_BLUE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_BLUE_HEART_EVENT_STATE, CHARACTER_MARY, 3, false);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_BLUE_HEART_EVENT_STATE, ENTITY_MARY, 3, false);
     case VAR_MARY_YELLOW_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_YELLOW_HEART_EVENT_STATE, CHARACTER_MARY, 4, false);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_YELLOW_HEART_EVENT_STATE, ENTITY_MARY, 4, false);
     case VAR_MARY_PROPOSAL_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_PROPOSAL_EVENT_STATE, CHARACTER_MARY, 5, false);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_PROPOSAL_EVENT_STATE, ENTITY_MARY, 5, false);
     case VAR_MARY_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_MARRIAGE_STATE, CHARACTER_MARY, 6, false);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_MARRIAGE_STATE, ENTITY_MARY, 6, false);
     case VAR_ELLI_BLACK_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_BLACK_HEART_EVENT_STATE, CHARACTER_ELLI, 1, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_BLACK_HEART_EVENT_STATE, ENTITY_ELLI, 1, false);
     case VAR_ELLI_PURPLE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_PURPLE_HEART_EVENT_STATE, CHARACTER_ELLI, 2, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_PURPLE_HEART_EVENT_STATE, ENTITY_ELLI, 2, false);
     case VAR_ELLI_BLUE_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_BLUE_HEART_EVENT_STATE, CHARACTER_ELLI, 3, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_BLUE_HEART_EVENT_STATE, ENTITY_ELLI, 3, false);
     case VAR_ELLI_YELLOW_HEART_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_YELLOW_HEART_EVENT_STATE, CHARACTER_ELLI, 4, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_YELLOW_HEART_EVENT_STATE, ENTITY_ELLI, 4, false);
     case VAR_ELLI_PROPOSAL_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_PROPOSAL_EVENT_STATE, CHARACTER_ELLI, 5, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_PROPOSAL_EVENT_STATE, ENTITY_ELLI, 5, false);
     case VAR_ELLI_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_MARRIAGE_STATE, CHARACTER_ELLI, 6, false);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_MARRIAGE_STATE, ENTITY_ELLI, 6, false);
     case VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE, CHARACTER_HARVEST_GODDESS, 5, false);
+        return GetScriptRomanceEventProgress(engine, VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE, ENTITY_HARVEST_GODDESS, 5, false);
     case VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE, CHARACTER_HARVEST_GODDESS, 6, false);
+        return GetScriptRomanceEventProgress(engine, VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE, ENTITY_HARVEST_GODDESS, 6, false);
     case VAR_RICK_KAREN_RIVAL_EVENT_1_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_1_STATE, CHARACTER_KAREN, 1, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_1_STATE, ENTITY_KAREN, 1, true);
     case VAR_RICK_KAREN_RIVAL_EVENT_2_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_2_STATE, CHARACTER_KAREN, 2, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_2_STATE, ENTITY_KAREN, 2, true);
     case VAR_RICK_KAREN_RIVAL_EVENT_3_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_3_STATE, CHARACTER_KAREN, 3, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_3_STATE, ENTITY_KAREN, 3, true);
     case VAR_RICK_KAREN_RIVAL_EVENT_4_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_4_STATE, CHARACTER_KAREN, 4, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_EVENT_4_STATE, ENTITY_KAREN, 4, true);
     case VAR_RICK_KAREN_WEDDING_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_WEDDING_EVENT_STATE, CHARACTER_KAREN, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_WEDDING_EVENT_STATE, ENTITY_KAREN, 5, true);
     case VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, CHARACTER_KAREN, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, ENTITY_KAREN, 5, true);
     case VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, CHARACTER_KAREN, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, ENTITY_KAREN, 5, true);
     case VAR_POPURI_KAI_RIVAL_EVENT_1_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, CHARACTER_POPURI, 1, true);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, ENTITY_POPURI, 1, true);
     case VAR_POPURI_KAI_RIVAL_EVENT_2_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, CHARACTER_POPURI, 2, true);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, ENTITY_POPURI, 2, true);
     case VAR_POPURI_KAI_RIVAL_EVENT_3_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, CHARACTER_POPURI, 3, true);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, ENTITY_POPURI, 3, true);
     case VAR_POPURI_KAI_RIVAL_EVENT_4_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, CHARACTER_POPURI, 4, true);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, ENTITY_POPURI, 4, true);
     case VAR_POPURI_KAI_WEDDING_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_WEDDING_EVENT_STATE, CHARACTER_POPURI, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_WEDDING_EVENT_STATE, ENTITY_POPURI, 5, true);
     case VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, CHARACTER_POPURI, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, ENTITY_POPURI, 5, true);
     case VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE, CHARACTER_ANN, 1, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE, ENTITY_ANN, 1, true);
     case VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, CHARACTER_ANN, 2, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, ENTITY_ANN, 2, true);
     case VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE, CHARACTER_ANN, 3, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE, ENTITY_ANN, 3, true);
     case VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE, CHARACTER_ANN, 4, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE, ENTITY_ANN, 4, true);
     case VAR_ANN_CLIFF_WEDDING_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_WEDDING_EVENT_STATE, CHARACTER_ANN, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_WEDDING_EVENT_STATE, ENTITY_ANN, 5, true);
     case VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, CHARACTER_ANN, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, ENTITY_ANN, 5, true);
     case VAR_MARY_GRAY_RIVAL_EVENT_1_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, CHARACTER_MARY, 1, true);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, ENTITY_MARY, 1, true);
     case VAR_MARY_GRAY_RIVAL_EVENT_2_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_2_STATE, CHARACTER_MARY, 2, true);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_2_STATE, ENTITY_MARY, 2, true);
     case VAR_MARY_GRAY_RIVAL_EVENT_3_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_3_STATE, CHARACTER_MARY, 3, true);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_3_STATE, ENTITY_MARY, 3, true);
     case VAR_MARY_GRAY_RIVAL_EVENT_4_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_4_STATE, CHARACTER_MARY, 4, true);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_EVENT_4_STATE, ENTITY_MARY, 4, true);
     case VAR_MARY_GRAY_WEDDING_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_WEDDING_EVENT_STATE, CHARACTER_MARY, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_WEDDING_EVENT_STATE, ENTITY_MARY, 5, true);
     case VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, CHARACTER_MARY, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, ENTITY_MARY, 5, true);
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE, CHARACTER_ELLI, 1, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE, ENTITY_ELLI, 1, true);
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, CHARACTER_ELLI, 2, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, ENTITY_ELLI, 2, true);
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE, CHARACTER_ELLI, 3, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE, ENTITY_ELLI, 3, true);
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, CHARACTER_ELLI, 4, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, ENTITY_ELLI, 4, true);
     case VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, CHARACTER_ELLI, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, ENTITY_ELLI, 5, true);
     case VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE:
-        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, CHARACTER_ELLI, 5, true);
+        return GetScriptRomanceEventProgress(engine, VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, ENTITY_ELLI, 5, true);
     case VAR_KAREN_NICKNAME_EVENT_STATE:
         return engine->save->event_state.karen_nickname_event_state;
     case VAR_POPURI_NICKNAME_EVENT_STATE:
@@ -4604,193 +4603,193 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         }
         break;
     case VAR_KAREN_BLACK_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_KAREN_BLACK_HEART_EVENT_STATE, CHARACTER_KAREN, value, 1, false);
+        UpdateScriptRomanceEvent(this, VAR_KAREN_BLACK_HEART_EVENT_STATE, ENTITY_KAREN, value, 1, false);
         break;
     case VAR_KAREN_PURPLE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_KAREN_PURPLE_HEART_EVENT_STATE, CHARACTER_KAREN, value, 2, false);
+        UpdateScriptRomanceEvent(this, VAR_KAREN_PURPLE_HEART_EVENT_STATE, ENTITY_KAREN, value, 2, false);
         break;
     case VAR_KAREN_BLUE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_KAREN_BLUE_HEART_EVENT_STATE, CHARACTER_KAREN, value, 3, false);
+        UpdateScriptRomanceEvent(this, VAR_KAREN_BLUE_HEART_EVENT_STATE, ENTITY_KAREN, value, 3, false);
         break;
     case VAR_KAREN_YELLOW_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_KAREN_YELLOW_HEART_EVENT_STATE, CHARACTER_KAREN, value, 4, false);
+        UpdateScriptRomanceEvent(this, VAR_KAREN_YELLOW_HEART_EVENT_STATE, ENTITY_KAREN, value, 4, false);
         break;
     case VAR_KAREN_PROPOSAL_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_KAREN_PROPOSAL_EVENT_STATE, CHARACTER_KAREN, value, 5, false);
+        UpdateScriptRomanceEvent(this, VAR_KAREN_PROPOSAL_EVENT_STATE, ENTITY_KAREN, value, 5, false);
         break;
     case VAR_KAREN_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_KAREN_MARRIAGE_STATE, CHARACTER_KAREN, value, 6, false);
+        UpdateScriptRomanceEvent(this, VAR_KAREN_MARRIAGE_STATE, ENTITY_KAREN, value, 6, false);
         break;
     case VAR_POPURI_BLACK_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_BLACK_HEART_EVENT_STATE, CHARACTER_POPURI, value, 1, false);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_BLACK_HEART_EVENT_STATE, ENTITY_POPURI, value, 1, false);
         break;
     case VAR_POPURI_PURPLE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_PURPLE_HEART_EVENT_STATE, CHARACTER_POPURI, value, 2, false);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_PURPLE_HEART_EVENT_STATE, ENTITY_POPURI, value, 2, false);
         break;
     case VAR_POPURI_BLUE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_BLUE_HEART_EVENT_STATE, CHARACTER_POPURI, value, 3, false);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_BLUE_HEART_EVENT_STATE, ENTITY_POPURI, value, 3, false);
         break;
     case VAR_POPURI_YELLOW_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_YELLOW_HEART_EVENT_STATE, CHARACTER_POPURI, value, 4, false);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_YELLOW_HEART_EVENT_STATE, ENTITY_POPURI, value, 4, false);
         break;
     case VAR_POPURI_PROPOSAL_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_PROPOSAL_EVENT_STATE, CHARACTER_POPURI, value, 5, false);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_PROPOSAL_EVENT_STATE, ENTITY_POPURI, value, 5, false);
         break;
     case VAR_POPURI_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_MARRIAGE_STATE, CHARACTER_POPURI, value, 6, false);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_MARRIAGE_STATE, ENTITY_POPURI, value, 6, false);
         break;
     case VAR_ANN_BLACK_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_BLACK_HEART_EVENT_STATE, CHARACTER_ANN, value, 1, false);
+        UpdateScriptRomanceEvent(this, VAR_ANN_BLACK_HEART_EVENT_STATE, ENTITY_ANN, value, 1, false);
         break;
     case VAR_ANN_PURPLE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_PURPLE_HEART_EVENT_STATE, CHARACTER_ANN, value, 2, false);
+        UpdateScriptRomanceEvent(this, VAR_ANN_PURPLE_HEART_EVENT_STATE, ENTITY_ANN, value, 2, false);
         break;
     case VAR_ANN_BLUE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_BLUE_HEART_EVENT_STATE, CHARACTER_ANN, value, 3, false);
+        UpdateScriptRomanceEvent(this, VAR_ANN_BLUE_HEART_EVENT_STATE, ENTITY_ANN, value, 3, false);
         break;
     case VAR_ANN_YELLOW_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_YELLOW_HEART_EVENT_STATE, CHARACTER_ANN, value, 4, false);
+        UpdateScriptRomanceEvent(this, VAR_ANN_YELLOW_HEART_EVENT_STATE, ENTITY_ANN, value, 4, false);
         break;
     case VAR_ANN_PROPOSAL_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_PROPOSAL_EVENT_STATE, CHARACTER_ANN, value, 5, false);
+        UpdateScriptRomanceEvent(this, VAR_ANN_PROPOSAL_EVENT_STATE, ENTITY_ANN, value, 5, false);
         break;
     case VAR_ANN_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_MARRIAGE_STATE, CHARACTER_ANN, value, 6, false);
+        UpdateScriptRomanceEvent(this, VAR_ANN_MARRIAGE_STATE, ENTITY_ANN, value, 6, false);
         break;
     case VAR_MARY_BLACK_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_BLACK_HEART_EVENT_STATE, CHARACTER_MARY, value, 1, false);
+        UpdateScriptRomanceEvent(this, VAR_MARY_BLACK_HEART_EVENT_STATE, ENTITY_MARY, value, 1, false);
         break;
     case VAR_MARY_PURPLE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_PURPLE_HEART_EVENT_STATE, CHARACTER_MARY, value, 2, false);
+        UpdateScriptRomanceEvent(this, VAR_MARY_PURPLE_HEART_EVENT_STATE, ENTITY_MARY, value, 2, false);
         break;
     case VAR_MARY_BLUE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_BLUE_HEART_EVENT_STATE, CHARACTER_MARY, value, 3, false);
+        UpdateScriptRomanceEvent(this, VAR_MARY_BLUE_HEART_EVENT_STATE, ENTITY_MARY, value, 3, false);
         break;
     case VAR_MARY_YELLOW_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_YELLOW_HEART_EVENT_STATE, CHARACTER_MARY, value, 4, false);
+        UpdateScriptRomanceEvent(this, VAR_MARY_YELLOW_HEART_EVENT_STATE, ENTITY_MARY, value, 4, false);
         break;
     case VAR_MARY_PROPOSAL_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_PROPOSAL_EVENT_STATE, CHARACTER_MARY, value, 5, false);
+        UpdateScriptRomanceEvent(this, VAR_MARY_PROPOSAL_EVENT_STATE, ENTITY_MARY, value, 5, false);
         break;
     case VAR_MARY_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_MARRIAGE_STATE, CHARACTER_MARY, value, 6, false);
+        UpdateScriptRomanceEvent(this, VAR_MARY_MARRIAGE_STATE, ENTITY_MARY, value, 6, false);
         break;
     case VAR_ELLI_BLACK_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_BLACK_HEART_EVENT_STATE, CHARACTER_ELLI, value, 1, false);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_BLACK_HEART_EVENT_STATE, ENTITY_ELLI, value, 1, false);
         break;
     case VAR_ELLI_PURPLE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_PURPLE_HEART_EVENT_STATE, CHARACTER_ELLI, value, 2, false);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_PURPLE_HEART_EVENT_STATE, ENTITY_ELLI, value, 2, false);
         break;
     case VAR_ELLI_BLUE_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_BLUE_HEART_EVENT_STATE, CHARACTER_ELLI, value, 3, false);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_BLUE_HEART_EVENT_STATE, ENTITY_ELLI, value, 3, false);
         break;
     case VAR_ELLI_YELLOW_HEART_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_YELLOW_HEART_EVENT_STATE, CHARACTER_ELLI, value, 4, false);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_YELLOW_HEART_EVENT_STATE, ENTITY_ELLI, value, 4, false);
         break;
     case VAR_ELLI_PROPOSAL_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_PROPOSAL_EVENT_STATE, CHARACTER_ELLI, value, 5, false);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_PROPOSAL_EVENT_STATE, ENTITY_ELLI, value, 5, false);
         break;
     case VAR_ELLI_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_MARRIAGE_STATE, CHARACTER_ELLI, value, 6, false);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_MARRIAGE_STATE, ENTITY_ELLI, value, 6, false);
         break;
     case VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE, CHARACTER_HARVEST_GODDESS, value, 5, false);
+        UpdateScriptRomanceEvent(this, VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE, ENTITY_HARVEST_GODDESS, value, 5, false);
         break;
     case VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE, CHARACTER_HARVEST_GODDESS, value, 6, false);
+        UpdateScriptRomanceEvent(this, VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE, ENTITY_HARVEST_GODDESS, value, 6, false);
         break;
     case VAR_RICK_KAREN_RIVAL_EVENT_1_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_1_STATE, CHARACTER_KAREN, value, 1, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_1_STATE, ENTITY_KAREN, value, 1, true);
         break;
     case VAR_RICK_KAREN_RIVAL_EVENT_2_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_2_STATE, CHARACTER_KAREN, value, 2, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_2_STATE, ENTITY_KAREN, value, 2, true);
         break;
     case VAR_RICK_KAREN_RIVAL_EVENT_3_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_3_STATE, CHARACTER_KAREN, value, 3, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_3_STATE, ENTITY_KAREN, value, 3, true);
         break;
     case VAR_RICK_KAREN_RIVAL_EVENT_4_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_4_STATE, CHARACTER_KAREN, value, 4, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_EVENT_4_STATE, ENTITY_KAREN, value, 4, true);
         break;
     case VAR_RICK_KAREN_WEDDING_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_WEDDING_EVENT_STATE, CHARACTER_KAREN, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_WEDDING_EVENT_STATE, ENTITY_KAREN, value, 5, true);
         break;
     case VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, CHARACTER_KAREN, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE, ENTITY_KAREN, value, 5, true);
         break;
     case VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, CHARACTER_KAREN, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, ENTITY_KAREN, value, 5, true);
         break;
     case VAR_POPURI_KAI_RIVAL_EVENT_1_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, CHARACTER_POPURI, value, 1, true);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_1_STATE, ENTITY_POPURI, value, 1, true);
         break;
     case VAR_POPURI_KAI_RIVAL_EVENT_2_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, CHARACTER_POPURI, value, 2, true);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_2_STATE, ENTITY_POPURI, value, 2, true);
         break;
     case VAR_POPURI_KAI_RIVAL_EVENT_3_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, CHARACTER_POPURI, value, 3, true);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_3_STATE, ENTITY_POPURI, value, 3, true);
         break;
     case VAR_POPURI_KAI_RIVAL_EVENT_4_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, CHARACTER_POPURI, value, 4, true);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_EVENT_4_STATE, ENTITY_POPURI, value, 4, true);
         break;
     case VAR_POPURI_KAI_WEDDING_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_WEDDING_EVENT_STATE, CHARACTER_POPURI, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_WEDDING_EVENT_STATE, ENTITY_POPURI, value, 5, true);
         break;
     case VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, CHARACTER_POPURI, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, ENTITY_POPURI, value, 5, true);
         break;
     case VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE, CHARACTER_ANN, value, 1, true);
+        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_1_STATE, ENTITY_ANN, value, 1, true);
         break;
     case VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, CHARACTER_ANN, value, 2, true);
+        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE, ENTITY_ANN, value, 2, true);
         break;
     case VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE, CHARACTER_ANN, value, 3, true);
+        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_3_STATE, ENTITY_ANN, value, 3, true);
         break;
     case VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE, CHARACTER_ANN, value, 4, true);
+        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_EVENT_4_STATE, ENTITY_ANN, value, 4, true);
         break;
     case VAR_ANN_CLIFF_WEDDING_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_WEDDING_EVENT_STATE, CHARACTER_ANN, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_WEDDING_EVENT_STATE, ENTITY_ANN, value, 5, true);
         break;
     case VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, CHARACTER_ANN, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, ENTITY_ANN, value, 5, true);
         break;
     case VAR_MARY_GRAY_RIVAL_EVENT_1_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, CHARACTER_MARY, value, 1, true);
+        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_1_STATE, ENTITY_MARY, value, 1, true);
         break;
     case VAR_MARY_GRAY_RIVAL_EVENT_2_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_2_STATE, CHARACTER_MARY, value, 2, true);
+        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_2_STATE, ENTITY_MARY, value, 2, true);
         break;
     case VAR_MARY_GRAY_RIVAL_EVENT_3_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_3_STATE, CHARACTER_MARY, value, 3, true);
+        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_3_STATE, ENTITY_MARY, value, 3, true);
         break;
     case VAR_MARY_GRAY_RIVAL_EVENT_4_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_4_STATE, CHARACTER_MARY, value, 4, true);
+        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_EVENT_4_STATE, ENTITY_MARY, value, 4, true);
         break;
     case VAR_MARY_GRAY_WEDDING_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_WEDDING_EVENT_STATE, CHARACTER_MARY, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_WEDDING_EVENT_STATE, ENTITY_MARY, value, 5, true);
         break;
     case VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, CHARACTER_MARY, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, ENTITY_MARY, value, 5, true);
         break;
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE, CHARACTER_ELLI, value, 1, true);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_1_STATE, ENTITY_ELLI, value, 1, true);
         break;
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, CHARACTER_ELLI, value, 2, true);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_2_STATE, ENTITY_ELLI, value, 2, true);
         break;
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE, CHARACTER_ELLI, value, 3, true);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_3_STATE, ENTITY_ELLI, value, 3, true);
         break;
     case VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, CHARACTER_ELLI, value, 4, true);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_EVENT_4_STATE, ENTITY_ELLI, value, 4, true);
         break;
     case VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, CHARACTER_ELLI, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE, ENTITY_ELLI, value, 5, true);
         break;
     case VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE:
-        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, CHARACTER_ELLI, value, 5, true);
+        UpdateScriptRomanceEvent(this, VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, ENTITY_ELLI, value, 5, true);
         break;
     case VAR_KAREN_NICKNAME_EVENT_STATE:
         save->event_state.karen_nickname_event_state = value;

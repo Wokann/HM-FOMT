@@ -22,7 +22,7 @@ void EventScript_1245_FestivalEvent_FallHorseRace_Invitation(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_THOMAS);
+        SetTalkNameplateCharacter(ENTITY_THOMAS);
         TalkMessage(gText_FestivalEvent_FallHorseRace_Invitation_NoHorseAvailable);
         TalkClose();
         PrepareHorseRaceEntries(FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY);
@@ -33,7 +33,7 @@ void EventScript_1245_FestivalEvent_FallHorseRace_Invitation(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_FestivalEvent_FallHorseRace_Invitation_HorseTooYoung);
             TalkClose();
             PrepareHorseRaceEntries(FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY);
@@ -42,7 +42,7 @@ void EventScript_1245_FestivalEvent_FallHorseRace_Invitation(void)
         {
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_THOMAS);
+            SetTalkNameplateCharacter(ENTITY_THOMAS);
             TalkMessage(gText_FestivalEvent_FallHorseRace_Invitation_EligibleAdultHorseInvitation);
             TalkClose();
             TalkOpen();
@@ -61,7 +61,7 @@ void EventScript_1245_FestivalEvent_FallHorseRace_Invitation(void)
                     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     TalkMessage(gText_FestivalEvent_FallHorseRace_Invitation_ThomasTakesHorseForEntry);
                     TalkClose();
                     SetEntityAnim(ENTITY_THOMAS, ANIMATION_THOMAS_WALK);
@@ -94,7 +94,7 @@ void EventScript_1245_FestivalEvent_FallHorseRace_Invitation(void)
                     PrepareHorseRaceEntries(FESTIVAL_HORSE_RACE_ENTRIES_NPC_ONLY);
                     TalkOpen();
                     SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
-                    SetTalkNameplateCharacter(CHARACTER_THOMAS);
+                    SetTalkNameplateCharacter(ENTITY_THOMAS);
                     TalkMessage(gText_FestivalEvent_FallHorseRace_Invitation_ThomasEncouragesAttendanceAfterDecline);
                     TalkClose();
                     break;

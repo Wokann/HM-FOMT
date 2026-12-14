@@ -52,16 +52,16 @@ void EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_DOUG) <= 100)
+                                if (GetNpcFriendship(ENTITY_DOUG) <= 100)
                                 {
                                     var_6 = FALSE;
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_DOUG) > 100)
+                                    if (GetNpcFriendship(ENTITY_DOUG) > 100)
                                     {
                                         var_6 = FALSE;
-                                        if (GetNpcFriendship(CHARACTER_DOUG) > 200)
+                                        if (GetNpcFriendship(ENTITY_DOUG) > 200)
                                         {
                                             var_6 = TRUE;
                                         }
@@ -80,7 +80,7 @@ void EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch(void)
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_INN_BACK_ROOM, X(92), Y(320));
             SetEntityPosition(ENTITY_PLAYER, X(92), Y(320), FACING_UP);
-            if (VarGet(VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_0 == SEASON_WINTER && var_1 == DAY_11 && (var_3 >= 19 && var_3 < 21) && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(CHARACTER_ANN) == TRUE && HasMetNpc(CHARACTER_DOUG) == TRUE && GetEntityLocation(ENTITY_ANN) == MAP_INN_1F && GetEntityLocation(ENTITY_DOUG) == MAP_INN_BACK_ROOM)
+            if (VarGet(VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && var_0 == SEASON_WINTER && var_1 == DAY_11 && (var_3 >= 19 && var_3 < 21) && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_CLIFF_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && HasMetNpc(ENTITY_ANN) == TRUE && HasMetNpc(ENTITY_DOUG) == TRUE && GetEntityLocation(ENTITY_ANN) == MAP_INN_1F && GetEntityLocation(ENTITY_DOUG) == MAP_INN_BACK_ROOM)
             {
                 VarSet(VAR_ANN_GIVES_DOUG_BIRTHDAY_PRESENT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 CallScript(EventScript_0792_FamilyEvent_Doug_BirthdayGiftFromAnn);
@@ -97,7 +97,7 @@ void EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch(void)
             else
             {
                 SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
-                SetTalkNameplateCharacter(CHARACTER_DOUG);
+                SetTalkNameplateCharacter(ENTITY_DOUG);
                 TalkMessage(gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DougBlocksUnauthorizedEntry);
             }
             TalkClose();

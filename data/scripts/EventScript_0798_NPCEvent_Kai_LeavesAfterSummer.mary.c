@@ -19,7 +19,7 @@ void EventScript_0798_NPCEvent_Kai_LeavesAfterSummer(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_KAI);
+    SetTalkNameplateCharacter(ENTITY_KAI);
     if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
         TalkMessage(gText_NPCEvent_Kai_LeavesAfterSummer_KaiSaysHeAndPopuriAreLeavingForCity);
@@ -37,7 +37,7 @@ void EventScript_0798_NPCEvent_Kai_LeavesAfterSummer(void)
     SetEntityFacing(ENTITY_KAI, FACING_LEFT);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_KAI);
+    SetTalkNameplateCharacter(ENTITY_KAI);
     TalkMessage(gText_NPCEvent_Kai_LeavesAfterSummer_KaiSaysGoodbyeUntilNextYear);
     TalkClose();
     SetEntityFacing(ENTITY_KAI, FACING_UP);
@@ -45,7 +45,7 @@ void EventScript_0798_NPCEvent_Kai_LeavesAfterSummer(void)
     MoveEntityYTo(ENTITY_KAI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_KAI);
     HideEntity(ENTITY_KAI);
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
     VarSet(VAR_KAI_LEAVES_AFTER_SUMMER_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }

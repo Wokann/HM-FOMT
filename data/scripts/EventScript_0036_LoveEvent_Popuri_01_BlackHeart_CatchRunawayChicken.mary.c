@@ -22,7 +22,7 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
     SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ChasesRunawayChicken);
     TalkClose();
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_QUESTION, FALSE);
@@ -36,7 +36,7 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
     WaitFrames(60);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_CallsChickenBack);
     TalkClose();
     PlaySong(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);
@@ -53,17 +53,17 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
     MoveEntityYTo(ENTITY_POPURI, Y(GetEntityY(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_POPURI);
     SetEntityAnim(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-    if (HasMetNpc(CHARACTER_POPURI) == FALSE)
+    if (HasMetNpc(ENTITY_POPURI) == FALSE)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
         TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ScoldsChicken);
         TalkClose();
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
         TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ThanksPlayerForCatch);
         TalkClose();
         SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
@@ -76,8 +76,8 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
         SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
         TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_AsksIfPlayerIsNew);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -85,8 +85,8 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
         TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_RecognizesNewFarmer);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -97,8 +97,8 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
     {
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
         TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ExplainsChickenEscaped);
         TalkClose();
         SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);
@@ -110,8 +110,8 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
         SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_POPURI);
-        ShowTalkHeartIndicator(CHARACTER_POPURI);
+        SetTalkNameplateCharacter(ENTITY_POPURI);
+        ShowTalkHeartIndicator(ENTITY_POPURI);
         TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ThanksPlayerAgain);
         TalkClose();
         SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -120,8 +120,8 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_POPURI);
-    ShowTalkHeartIndicator(CHARACTER_POPURI);
+    SetTalkNameplateCharacter(ENTITY_POPURI);
+    ShowTalkHeartIndicator(ENTITY_POPURI);
     TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_AsksIfPlayerLikesChickens);
     TalkClose();
     TalkOpen();
@@ -129,20 +129,20 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddCharacterLove(CHARACTER_POPURI, 3000);
+            AddCharacterLove(ENTITY_POPURI, 3000);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_HappyPlayerLikesChickens);
             TalkClose();
             StartEntityEffect(ENTITY_POPURI, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_PreparesToReturnChicken);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_LOWER_HEAD);
@@ -150,7 +150,7 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_InvitesRunawayChickenHome);
             TalkClose();
             SetEntityFacing(ENTITY_POPURI, FACING_DOWN);
@@ -206,22 +206,22 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
             SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_CHICKEN_IDLE);
             HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
             PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-            MarkNpcSpokenTo(CHARACTER_POPURI);
+            MarkNpcSpokenTo(ENTITY_POPURI);
             VarSet(VAR_POPURI_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddCharacterLove(CHARACTER_POPURI, mary_negated_int(-2000));
+            AddCharacterLove(ENTITY_POPURI, mary_negated_int(-2000));
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_QuestionsChickenDislike);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
-            ShowTalkHeartIndicator(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
+            ShowTalkHeartIndicator(ENTITY_POPURI);
             TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_QuestionsFarmVisit);
             TalkClose();
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
@@ -229,7 +229,7 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
             SetEntityAnim(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_SURPRISED);
-            SetTalkNameplateCharacter(CHARACTER_POPURI);
+            SetTalkNameplateCharacter(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
             TalkMessage(gText_LoveEvent_Popuri_01_BlackHeart_Popuri_InvitesRunawayChickenHome);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -289,7 +289,7 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
             SetEntityAnim(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, ANIMATION_CHICKEN_IDLE);
             HideEntity(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0);
             PlaySong(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-            MarkNpcSpokenTo(CHARACTER_POPURI);
+            MarkNpcSpokenTo(ENTITY_POPURI);
             VarSet(VAR_POPURI_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
     }

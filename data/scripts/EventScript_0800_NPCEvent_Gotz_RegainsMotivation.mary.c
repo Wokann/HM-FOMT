@@ -38,7 +38,7 @@ void EventScript_0800_NPCEvent_Gotz_RegainsMotivation(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzGreetsPlayer);
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
     TalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzAnnouncesReturnToWork);
@@ -55,7 +55,7 @@ void EventScript_0800_NPCEvent_Gotz_RegainsMotivation(void)
     }
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_GOTZ_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_GOTZ);
+    SetTalkNameplateCharacter(ENTITY_GOTZ);
     TalkMessage(gText_NPCEvent_Gotz_RegainsMotivation_GotzOffersToHandleExpansion);
     TalkClose();
     SetEntityFacing(ENTITY_GOTZ, FACING_RIGHT);
@@ -70,7 +70,7 @@ void EventScript_0800_NPCEvent_Gotz_RegainsMotivation(void)
     WaitForEntityMovement(ENTITY_GOTZ);
     SetEntityFacing(ENTITY_GOTZ, FACING_DOWN);
     SetEntityAnim(ENTITY_GOTZ, ANIMATION_GOTZ_IDLE);
-    MarkNpcSpokenTo(CHARACTER_GOTZ);
+    MarkNpcSpokenTo(ENTITY_GOTZ);
     VarSet(VAR_GOTZ_REGAINS_MOTIVATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     VarSet(VAR_GOTZ_WORK_SUSPENDED, FALSE);
     return;

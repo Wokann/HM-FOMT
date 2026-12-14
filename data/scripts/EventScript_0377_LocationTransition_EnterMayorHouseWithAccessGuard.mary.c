@@ -21,7 +21,7 @@ void EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard(void)
         {
             if (GetEntityLocation(ENTITY_THOMAS) == MAP_MAYOR_HOUSE)
             {
-                if (GetNpcFriendship(CHARACTER_THOMAS) <= 100)
+                if (GetNpcFriendship(ENTITY_THOMAS) <= 100)
                 {
                     if (var_1 >= 10 && var_1 < 19)
                     {
@@ -30,13 +30,13 @@ void EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard(void)
                 }
                 else
                 {
-                    if (GetNpcFriendship(CHARACTER_THOMAS) > 100)
+                    if (GetNpcFriendship(ENTITY_THOMAS) > 100)
                     {
                         if (var_1 >= 8 && var_1 < 20)
                         {
                             var_0 = TRUE;
                         }
-                        if (GetNpcFriendship(CHARACTER_THOMAS) > 200)
+                        if (GetNpcFriendship(ENTITY_THOMAS) > 200)
                         {
                             if (var_1 >= 6 && var_1 < 22)
                             {

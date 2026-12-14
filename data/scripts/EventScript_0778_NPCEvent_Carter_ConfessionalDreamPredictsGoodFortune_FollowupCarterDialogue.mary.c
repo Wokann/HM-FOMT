@@ -11,10 +11,10 @@ void EventScript_0778_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_Follo
         SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         TalkOpen();
         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_CARTER);
+        SetTalkNameplateCharacter(ENTITY_CARTER);
         TalkMessage(gText_NPCEvent_Carter_ConfessionalDreamPredictsGoodFortune_Followup_CarterKeepsWantedItemSecret);
         TalkClose();
-        MarkNpcSpokenTo(CHARACTER_CARTER);
+        MarkNpcSpokenTo(ENTITY_CARTER);
         SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
     }
 }

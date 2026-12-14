@@ -11,7 +11,7 @@ void EventScript_0090_LocationTransition_ExitMountainCottage(void)
         {
             DisableScriptedNpcControl();
             ClearEntityEventScript(ENTITY_DOCTOR);
-            AddNpcFriendship(CHARACTER_DOCTOR, 20);
+            AddNpcFriendship(ENTITY_DOCTOR, 20);
             VarSet(VAR_DOCTOR_REFLECTS_ON_PARENTS_AND_MEDICAL_CALLING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         }
         ChangeMap(MAP_FOREST, X(24), Y(448));

@@ -11,7 +11,7 @@ void EventScript_0987_FarmEvent_Zack_DailyShippingPickup(void)
     {
         SetPlayerActorUpdateSuspended(TRUE);
         TalkOpen();
-        SetTalkNameplateCharacter(CHARACTER_ZACK);
+        SetTalkNameplateCharacter(ENTITY_ZACK);
         var_0 = GetEventContextValue();
         if (var_0)
         {

@@ -12,12 +12,12 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
     var_5 = GetEntityFacing(ENTITY_TIMID);
     SetEntityFacing(ENTITY_TIMID, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_TIMID);
-    if (HasMetNpc(CHARACTER_TIMID) == FALSE)
+    SetTalkNameplateCharacter(ENTITY_TIMID);
+    if (HasMetNpc(ENTITY_TIMID) == FALSE)
     {
         SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_Introduction);
-        MarkNpcSpokenTo(CHARACTER_TIMID);
+        MarkNpcSpokenTo(ENTITY_TIMID);
     }
     else
     {
@@ -401,7 +401,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
             }
             else
             {
-                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(CHARACTER_TIMID))
+                if ((var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT) && IsCharacterBirthdayToday(ENTITY_TIMID))
                 {
                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_BirthdayGiftResponse);
@@ -453,7 +453,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                     }
                 }
             }
-            if (WasNpcGiftedToday(CHARACTER_TIMID) == FALSE)
+            if (WasNpcGiftedToday(ENTITY_TIMID) == FALSE)
             {
                 switch (var_0)
                 {
@@ -525,7 +525,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                         break;
                 }
             }
-            if (IsCharacterBirthdayToday(CHARACTER_TIMID))
+            if (IsCharacterBirthdayToday(ENTITY_TIMID))
             {
                 var_1 *= 5;
             }
@@ -533,13 +533,13 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
             {
                 var_1 = var_1 + var_1 / 4;
             }
-            AddNpcFriendship(CHARACTER_TIMID, var_1);
+            AddNpcFriendship(ENTITY_TIMID, var_1);
             TalkClose();
             if (var_0 == HARVEST_SPRITE_INTERACTION_FAVORITE_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_LIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_HATED_GIFT || var_0 == HARVEST_SPRITE_INTERACTION_ACCESSORY || var_0 == HARVEST_SPRITE_INTERACTION_COSMETIC || var_0 == HARVEST_SPRITE_INTERACTION_PERFUME)
             {
                 UsePlayerHeldItem();
             }
-            MarkNpcGifted(CHARACTER_TIMID);
+            MarkNpcGifted(ENTITY_TIMID);
         }
         else
         {
@@ -567,23 +567,23 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                     {
                         if (VarGet(VAR_SEASON) == SEASON_SPRING)
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_TIMID) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_TIMID) == FALSE)
                             {
-                                if (GetNpcFriendship(CHARACTER_TIMID) <= 50)
+                                if (GetNpcFriendship(ENTITY_TIMID) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship000To050FirstConversationAnticipatesTeaParty);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_TIMID) <= 100)
+                                    if (GetNpcFriendship(ENTITY_TIMID) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship051To100FirstConversationExplainsTeaPartyWithFriends);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_TIMID) <= 150)
+                                        if (GetNpcFriendship(ENTITY_TIMID) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty);
@@ -598,21 +598,21 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_TIMID) <= 50)
+                                if (GetNpcFriendship(ENTITY_TIMID) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_TIMID) <= 100)
+                                    if (GetNpcFriendship(ENTITY_TIMID) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship051To100RepeatConversationLikesSpringAndTeaParty);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_TIMID) <= 150)
+                                        if (GetNpcFriendship(ENTITY_TIMID) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship101To150RepeatConversationEnjoysTalkingWithFriendsAtTeaParty);
@@ -628,23 +628,23 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                         }
                         else
                         {
-                            if (WasNpcSpokenToJustNow(CHARACTER_TIMID) == FALSE)
+                            if (WasNpcSpokenToJustNow(ENTITY_TIMID) == FALSE)
                             {
-                                if (GetNpcFriendship(CHARACTER_TIMID) <= 50)
+                                if (GetNpcFriendship(ENTITY_TIMID) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationExplainsShyness);
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_TIMID) <= 100)
+                                    if (GetNpcFriendship(ENTITY_TIMID) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100FirstConversationWelcomesPlayer);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_TIMID) <= 150)
+                                        if (GetNpcFriendship(ENTITY_TIMID) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksPlayerNotToBullyHim);
@@ -659,7 +659,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_TIMID) <= 50)
+                                if (GetNpcFriendship(ENTITY_TIMID) <= 50)
                                 {
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
@@ -670,14 +670,14 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                 }
                                 else
                                 {
-                                    if (GetNpcFriendship(CHARACTER_TIMID) <= 100)
+                                    if (GetNpcFriendship(ENTITY_TIMID) <= 100)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationTiredFromWork);
                                     }
                                     else
                                     {
-                                        if (GetNpcFriendship(CHARACTER_TIMID) <= 150)
+                                        if (GetNpcFriendship(ENTITY_TIMID) <= 150)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationTrustsPlayer);
@@ -699,22 +699,22 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                     switch (var_3)
                     {
                         case CHOICE_OPTION_1:
-                            if (GetHarvestSpriteWorkDaysLeft(CHARACTER_TIMID) != 0)
+                            if (GetHarvestSpriteWorkDaysLeft(ENTITY_TIMID) != 0)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                SetTalkNameplateCharacter(ENTITY_TIMID);
                                 TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptTaskStartsTomorrow);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_TIMID) <= 74)
+                                if (GetNpcFriendship(ENTITY_TIMID) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_Friendship0To74InsufficientForTask);
                                 }
                                 else
@@ -722,7 +722,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskSelectionPrompt);
                                     TalkClose();
                                     TalkOpen();
@@ -739,21 +739,21 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptWateringFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptWateringFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptWateringFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_WATER, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -767,21 +767,21 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptHarvestingFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_HARVEST, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
@@ -795,27 +795,27 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             {
                                                 case CHOICE_OPTION_1:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptAnimalCareFor1Day);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_DAY);
                                                     break;
                                                 case CHOICE_OPTION_2:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptAnimalCareFor3Days);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_THREE_DAYS);
                                                     break;
                                                 case CHOICE_OPTION_3:
                                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AcceptAnimalCareFor1Week);
-                                                    StartHarvestSpriteTask(CHARACTER_TIMID, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
+                                                    StartHarvestSpriteTask(ENTITY_TIMID, HARVEST_SPRITE_TASK_ANIMALS, HARVEST_SPRITE_WORK_DAYS_ONE_WEEK);
                                                     break;
                                             }
                                             break;
                                         case CHOICE_OPTION_4:
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_DeclineTaskOrNoRequestResponse);
                                             break;
                                     }
@@ -823,22 +823,22 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                             }
                             break;
                         case CHOICE_OPTION_2:
-                            if (HasHarvestSpritePlayedMinigameToday(CHARACTER_TIMID) == TRUE)
+                            if (HasHarvestSpritePlayedMinigameToday(ENTITY_TIMID) == TRUE)
                             {
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                SetTalkNameplateCharacter(ENTITY_TIMID);
                                 TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_MinigameAlreadyPlayedToday);
                             }
                             else
                             {
-                                if (GetNpcFriendship(CHARACTER_TIMID) <= 74)
+                                if (GetNpcFriendship(ENTITY_TIMID) <= 74)
                                 {
                                     TalkClose();
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_Friendship0To74InsufficientForMinigame);
                                 }
                                 else
@@ -856,14 +856,14 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteWateringMinigame(CHARACTER_TIMID);
+                                            var_4 = RunHarvestSpriteWateringMinigame(ENTITY_TIMID);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
@@ -888,14 +888,14 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteHarvestingMinigame(CHARACTER_TIMID);
+                                            var_4 = RunHarvestSpriteHarvestingMinigame(ENTITY_TIMID);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
@@ -920,14 +920,14 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareMinigameIntroduction);
                                             TalkClose();
                                             FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                                            var_4 = RunHarvestSpriteAnimalCareMinigame(CHARACTER_TIMID);
+                                            var_4 = RunHarvestSpriteAnimalCareMinigame(ENTITY_TIMID);
                                             FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                                             TalkOpen();
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             if (var_4)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
@@ -952,7 +952,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                             TalkClose();
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_DeclineMinigame);
                                             break;
                                     }
@@ -963,126 +963,126 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                             TalkClose();
                             TalkOpen();
                             SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                            SetTalkNameplateCharacter(ENTITY_TIMID);
                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_DeclineTaskOrNoRequestResponse);
                             break;
                     }
                 }
                 else
                 {
-                    if (IsHarvestSpriteDailyWorkComplete(CHARACTER_TIMID) == TRUE)
+                    if (IsHarvestSpriteDailyWorkComplete(ENTITY_TIMID) == TRUE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                        SetTalkNameplateCharacter(CHARACTER_TIMID);
+                        SetTalkNameplateCharacter(ENTITY_TIMID);
                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_DailyWorkAlreadyCompleted);
                     }
                     else
                     {
-                        switch (GetHarvestSpriteCurrentTask(CHARACTER_TIMID))
+                        switch (GetHarvestSpriteCurrentTask(ENTITY_TIMID))
                         {
                             case HARVEST_SPRITE_TASK_HARVEST:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
-                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                        SetTalkNameplateCharacter(ENTITY_TIMID);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_HARVEST) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_HarvestingExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_WATER:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                        SetTalkNameplateCharacter(ENTITY_TIMID);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_WATER) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_WateringExperience151PlusExpert);
                                         }
                                     }
                                 }
                                 break;
                             case HARVEST_SPRITE_TASK_ANIMALS:
-                                if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
+                                if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_BEGINNER_MAX)
                                 {
                                     TalkOpen();
                                     SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                    SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                    SetTalkNameplateCharacter(ENTITY_TIMID);
                                     TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskExperience0To50Beginner);
                                 }
                                 else
                                 {
-                                    if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
+                                    if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_IMPROVING_MAX)
                                     {
                                         TalkOpen();
                                         SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                        SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                        SetTalkNameplateCharacter(ENTITY_TIMID);
                                         TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_TaskExperience51To100Improving);
                                     }
                                     else
                                     {
-                                        if (GetHarvestSpriteTaskExperience(CHARACTER_TIMID, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
+                                        if (GetHarvestSpriteTaskExperience(ENTITY_TIMID, HARVEST_SPRITE_TASK_ANIMALS) <= HARVEST_SPRITE_TASK_EXPERIENCE_ENJOYING_MAX)
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareExperience101To150Enjoying);
                                         }
                                         else
                                         {
                                             TalkOpen();
                                             SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                            SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                            SetTalkNameplateCharacter(ENTITY_TIMID);
                                             TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_AnimalCareExperience151PlusExpert);
                                         }
                                     }
@@ -1090,7 +1090,7 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                 break;
                         }
                     }
-                    if (GetHarvestSpriteWorkDaysLeft(CHARACTER_TIMID) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
+                    if (GetHarvestSpriteWorkDaysLeft(ENTITY_TIMID) > HARVEST_SPRITE_WORK_DAYS_ONE_DAY)
                     {
                         TalkClose();
                         TalkOpen();
@@ -1101,21 +1101,21 @@ void EventScript_1000_NPCEvent_Timid_DialogueAndWorkChoices(void)
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                SetTalkNameplateCharacter(ENTITY_TIMID);
                                 TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_ConfirmContinueWork);
                                 break;
                             case CHOICE_OPTION_2:
                                 TalkClose();
                                 TalkOpen();
                                 SetTalkPortrait(TALK_PORTRAIT_TIMID_NORMAL);
-                                SetTalkNameplateCharacter(CHARACTER_TIMID);
+                                SetTalkNameplateCharacter(ENTITY_TIMID);
                                 TalkMessage(gText_NPCEvent_Timid_DialogueAndWorkChoices_ConfirmEndWorkAfterToday);
-                                ScheduleHarvestSpriteTaskToEndAfterToday(CHARACTER_TIMID);
+                                ScheduleHarvestSpriteTaskToEndAfterToday(ENTITY_TIMID);
                                 break;
                         }
                     }
                 }
-                MarkNpcSpokenTo(CHARACTER_TIMID);
+                MarkNpcSpokenTo(ENTITY_TIMID);
             }
         }
     }

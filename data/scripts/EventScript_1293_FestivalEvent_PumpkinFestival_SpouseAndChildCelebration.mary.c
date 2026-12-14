@@ -114,14 +114,14 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
     TalkOpen();
     if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ANN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_KAREN_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
-        AddNpcFriendship(CHARACTER_CHILD, 20);
+        AddNpcFriendship(ENTITY_CHILD, 20);
         if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
         {
             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                SetTalkNameplateCharacter(CHARACTER_KAREN);
+                SetTalkNameplateCharacter(ENTITY_KAREN);
                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                ShowTalkHeartIndicator(ENTITY_KAREN);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithWalkingChild);
                 TalkClose();
             }
@@ -129,9 +129,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             {
                 if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithWalkingChild);
                     TalkClose();
                 }
@@ -139,9 +139,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 {
                     if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithWalkingChild);
                         TalkClose();
                     }
@@ -149,9 +149,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                     {
                         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            SetTalkNameplateCharacter(CHARACTER_MARY);
+                            SetTalkNameplateCharacter(ENTITY_MARY);
                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroductionWithWalkingChild);
                             TalkClose();
                         }
@@ -159,9 +159,9 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                         {
                             if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                SetTalkNameplateCharacter(CHARACTER_ELLI);
+                                SetTalkNameplateCharacter(ENTITY_ELLI);
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                ShowTalkHeartIndicator(ENTITY_ELLI);
                                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliIntroductionWithWalkingChild);
                                 TalkClose();
                             }
@@ -170,28 +170,28 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                 }
             }
             TalkOpen();
-            SetTalkNameplateCharacter(CHARACTER_CHILD);
+            SetTalkNameplateCharacter(ENTITY_CHILD);
             SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_CHILD);
+            MarkNpcSpokenTo(ENTITY_CHILD);
             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                SetTalkNameplateCharacter(CHARACTER_KAREN);
+                SetTalkNameplateCharacter(ENTITY_KAREN);
                 SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
-                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                ShowTalkHeartIndicator(ENTITY_KAREN);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenInvitesFamilyToEatSweets);
                 TalkClose();
-                MarkNpcSpokenTo(CHARACTER_KAREN);
-                AddCharacterLove(CHARACTER_KAREN, 1000);
+                MarkNpcSpokenTo(ENTITY_KAREN);
+                AddCharacterLove(ENTITY_KAREN, 1000);
             }
             else
             {
                 if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriInvitesFamilyToEatSweets);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -200,16 +200,16 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets);
 #endif
                     TalkClose();
-                    MarkNpcSpokenTo(CHARACTER_POPURI);
-                    AddCharacterLove(CHARACTER_POPURI, 1000);
+                    MarkNpcSpokenTo(ENTITY_POPURI);
+                    AddCharacterLove(ENTITY_POPURI, 1000);
                 }
                 else
                 {
                     if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnInvitesFamilyToEatSweets);
 #elif defined(REGION_US) || defined(REGION_EU)
@@ -218,36 +218,36 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets);
 #endif
                         TalkClose();
-                        MarkNpcSpokenTo(CHARACTER_ANN);
-                        AddCharacterLove(CHARACTER_ANN, 1000);
+                        MarkNpcSpokenTo(ENTITY_ANN);
+                        AddCharacterLove(ENTITY_ANN, 1000);
                     }
                     else
                     {
                         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            SetTalkNameplateCharacter(CHARACTER_MARY);
+                            SetTalkNameplateCharacter(ENTITY_MARY);
                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryInvitesFamilyToEatSweets);
 #elif defined(REGION_DE)
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_Shared_PopuriAnnAndMaryInviteFamilyToEatSweets);
 #endif
                             TalkClose();
-                            MarkNpcSpokenTo(CHARACTER_MARY);
-                            AddCharacterLove(CHARACTER_MARY, 1000);
+                            MarkNpcSpokenTo(ENTITY_MARY);
+                            AddCharacterLove(ENTITY_MARY, 1000);
                         }
                         else
                         {
                             if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                SetTalkNameplateCharacter(CHARACTER_ELLI);
+                                SetTalkNameplateCharacter(ENTITY_ELLI);
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                ShowTalkHeartIndicator(ENTITY_ELLI);
                                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInvitesFamilyToEatSweets);
                                 TalkClose();
-                                MarkNpcSpokenTo(CHARACTER_ELLI);
-                                AddCharacterLove(CHARACTER_ELLI, 1000);
+                                MarkNpcSpokenTo(ENTITY_ELLI);
+                                AddCharacterLove(ENTITY_ELLI, 1000);
                             }
                         }
                     }
@@ -281,61 +281,61 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
         {
             if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                SetTalkNameplateCharacter(CHARACTER_KAREN);
+                SetTalkNameplateCharacter(ENTITY_KAREN);
                 SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-                ShowTalkHeartIndicator(CHARACTER_KAREN);
+                ShowTalkHeartIndicator(ENTITY_KAREN);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithoutWalkingChild);
                 TalkClose();
-                MarkNpcSpokenTo(CHARACTER_KAREN);
-                AddCharacterLove(CHARACTER_KAREN, 1000);
+                MarkNpcSpokenTo(ENTITY_KAREN);
+                AddCharacterLove(ENTITY_KAREN, 1000);
             }
             else
             {
                 if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    SetTalkNameplateCharacter(CHARACTER_POPURI);
+                    SetTalkNameplateCharacter(ENTITY_POPURI);
                     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_POPURI);
+                    ShowTalkHeartIndicator(ENTITY_POPURI);
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithoutWalkingChild);
                     TalkClose();
-                    MarkNpcSpokenTo(CHARACTER_POPURI);
-                    AddCharacterLove(CHARACTER_POPURI, 1000);
+                    MarkNpcSpokenTo(ENTITY_POPURI);
+                    AddCharacterLove(ENTITY_POPURI, 1000);
                 }
                 else
                 {
                     if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        SetTalkNameplateCharacter(CHARACTER_ANN);
+                        SetTalkNameplateCharacter(ENTITY_ANN);
                         SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_ANN);
+                        ShowTalkHeartIndicator(ENTITY_ANN);
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithoutWalkingChild);
                         TalkClose();
-                        MarkNpcSpokenTo(CHARACTER_ANN);
-                        AddCharacterLove(CHARACTER_ANN, 1000);
+                        MarkNpcSpokenTo(ENTITY_ANN);
+                        AddCharacterLove(ENTITY_ANN, 1000);
                     }
                     else
                     {
                         if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            SetTalkNameplateCharacter(CHARACTER_MARY);
+                            SetTalkNameplateCharacter(ENTITY_MARY);
                             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                            ShowTalkHeartIndicator(CHARACTER_MARY);
+                            ShowTalkHeartIndicator(ENTITY_MARY);
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction);
                             TalkClose();
-                            MarkNpcSpokenTo(CHARACTER_MARY);
-                            AddCharacterLove(CHARACTER_MARY, 1000);
+                            MarkNpcSpokenTo(ENTITY_MARY);
+                            AddCharacterLove(ENTITY_MARY, 1000);
                         }
                         else
                         {
                             if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                             {
-                                SetTalkNameplateCharacter(CHARACTER_ELLI);
+                                SetTalkNameplateCharacter(ENTITY_ELLI);
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                                ShowTalkHeartIndicator(CHARACTER_ELLI);
+                                ShowTalkHeartIndicator(ENTITY_ELLI);
                                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliIntroductionWithoutWalkingChild);
                                 TalkClose();
-                                MarkNpcSpokenTo(CHARACTER_ELLI);
-                                AddCharacterLove(CHARACTER_ELLI, 1000);
+                                MarkNpcSpokenTo(ENTITY_ELLI);
+                                AddCharacterLove(ENTITY_ELLI, 1000);
                             }
                         }
                     }
@@ -370,65 +370,65 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
     {
         if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetTalkNameplateCharacter(CHARACTER_KAREN);
+            SetTalkNameplateCharacter(ENTITY_KAREN);
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
-            ShowTalkHeartIndicator(CHARACTER_KAREN);
+            ShowTalkHeartIndicator(ENTITY_KAREN);
             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithoutWalkingChild);
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_KAREN);
-            AddCharacterLove(CHARACTER_KAREN, 1000);
+            MarkNpcSpokenTo(ENTITY_KAREN);
+            AddCharacterLove(ENTITY_KAREN, 1000);
         }
         else
         {
             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                SetTalkNameplateCharacter(CHARACTER_POPURI);
+                SetTalkNameplateCharacter(ENTITY_POPURI);
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
-                ShowTalkHeartIndicator(CHARACTER_POPURI);
+                ShowTalkHeartIndicator(ENTITY_POPURI);
                 TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithoutWalkingChild);
                 TalkClose();
-                MarkNpcSpokenTo(CHARACTER_POPURI);
-                AddCharacterLove(CHARACTER_POPURI, 1000);
+                MarkNpcSpokenTo(ENTITY_POPURI);
+                AddCharacterLove(ENTITY_POPURI, 1000);
             }
             else
             {
                 if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    SetTalkNameplateCharacter(CHARACTER_ANN);
+                    SetTalkNameplateCharacter(ENTITY_ANN);
                     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
-                    ShowTalkHeartIndicator(CHARACTER_ANN);
+                    ShowTalkHeartIndicator(ENTITY_ANN);
                     TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithoutWalkingChild);
                     TalkClose();
-                    MarkNpcSpokenTo(CHARACTER_ANN);
-                    AddCharacterLove(CHARACTER_ANN, 1000);
+                    MarkNpcSpokenTo(ENTITY_ANN);
+                    AddCharacterLove(ENTITY_ANN, 1000);
                 }
                 else
                 {
                     if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        SetTalkNameplateCharacter(CHARACTER_MARY);
+                        SetTalkNameplateCharacter(ENTITY_MARY);
                         SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
-                        ShowTalkHeartIndicator(CHARACTER_MARY);
+                        ShowTalkHeartIndicator(ENTITY_MARY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                         TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryIntroduction_2);
 #endif
                         TalkClose();
-                        MarkNpcSpokenTo(CHARACTER_MARY);
-                        AddCharacterLove(CHARACTER_MARY, 1000);
+                        MarkNpcSpokenTo(ENTITY_MARY);
+                        AddCharacterLove(ENTITY_MARY, 1000);
                     }
                     else
                     {
                         if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                         {
-                            SetTalkNameplateCharacter(CHARACTER_ELLI);
+                            SetTalkNameplateCharacter(ENTITY_ELLI);
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
-                            ShowTalkHeartIndicator(CHARACTER_ELLI);
+                            ShowTalkHeartIndicator(ENTITY_ELLI);
                             TalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliIntroductionWithoutWalkingChild);
                             TalkClose();
-                            MarkNpcSpokenTo(CHARACTER_ELLI);
-                            AddCharacterLove(CHARACTER_ELLI, 1000);
+                            MarkNpcSpokenTo(ENTITY_ELLI);
+                            AddCharacterLove(ENTITY_ELLI, 1000);
                         }
                     }
                 }

@@ -10,7 +10,7 @@ void EventScript_0941_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterW
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-    SetTalkNameplateCharacter(CHARACTER_CARTER);
+    SetTalkNameplateCharacter(ENTITY_CARTER);
     TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterWorkChoice_CarterAsksWhetherPlayerFinishedWork);
     TalkClose();
     TalkOpen();
@@ -18,23 +18,23 @@ void EventScript_0941_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterW
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddNpcFriendship(CHARACTER_CARTER, 20);
-            AddNpcFriendship(CHARACTER_SAIBARA, 20);
-            AddNpcFriendship(CHARACTER_ANNA, 20);
-            AddNpcFriendship(CHARACTER_BASIL, 20);
-            SetNpcFriendship(CHARACTER_MARY, 200);
-            SetNpcFriendship(CHARACTER_GRAY, 200);
+            AddNpcFriendship(ENTITY_CARTER, 20);
+            AddNpcFriendship(ENTITY_SAIBARA, 20);
+            AddNpcFriendship(ENTITY_ANNA, 20);
+            AddNpcFriendship(ENTITY_BASIL, 20);
+            SetNpcFriendship(ENTITY_MARY, 200);
+            SetNpcFriendship(ENTITY_GRAY, 200);
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterWorkChoice_CarterWelcomesPlayerToCelebration);
             TalkClose();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             TalkOpen();
             TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterWorkChoice_GuestsToastNewlyweds);
             TalkClose();
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             DisableScriptedNpcControl();
             ClearEntityEventScript(ENTITY_BASIL);
             ClearEntityEventScript(ENTITY_MARY);
@@ -52,11 +52,11 @@ void EventScript_0941_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterW
             TalkClose();
             TalkOpen();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_CARTER);
+            SetTalkNameplateCharacter(ENTITY_CARTER);
             TalkMessage(gText_RivalMarriageEvent_MaryAndGray_05_Wedding_AttendanceAfterWorkChoice_CarterInvitesPlayerToJoinWhenFree);
             TalkClose();
             SetEntityFacing(ENTITY_CARTER, FACING_RIGHT);
-            MarkNpcSpokenTo(CHARACTER_CARTER);
+            MarkNpcSpokenTo(ENTITY_CARTER);
             VarSet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_WEDDING_IN_PROGRESS);
             break;
     }

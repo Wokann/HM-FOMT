@@ -40,10 +40,10 @@ void EventScript_0784_FamilyEvent_Ann_MothersDeathAnniversary(void)
     WaitFrames(30);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_DOUG_AFRAID);
-    SetTalkNameplateCharacter(CHARACTER_DOUG);
+    SetTalkNameplateCharacter(ENTITY_DOUG);
     TalkMessage(gText_FamilyEvent_Ann_MothersDeathAnniversary_DougExplainsAnnMothersDeathAnniversary);
     TalkClose();
-    MarkNpcSpokenTo(CHARACTER_DOUG);
+    MarkNpcSpokenTo(ENTITY_DOUG);
     EnableScriptedNpcControl();
     VarSet(VAR_ANN_MOTHERS_DEATH_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     SetEntityEventScript(ENTITY_DOUG, EventScript_0785_FamilyEvent_Ann_MothersDeathAnniversary_FollowupDougDialogue);

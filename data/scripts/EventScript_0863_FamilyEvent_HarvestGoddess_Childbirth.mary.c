@@ -91,7 +91,7 @@ void EventScript_0863_FamilyEvent_HarvestGoddess_Childbirth(void)
     SetEntityFacing(ENTITY_PLAYER, FACING_DOWN);
     WaitFrames(60);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     TalkMessage(gText_FamilyEvent_HarvestGoddess_Childbirth_HarvestGoddessAnnouncesChildbirthAndRequestsName);
     TalkClose();
@@ -99,7 +99,7 @@ void EventScript_0863_FamilyEvent_HarvestGoddess_Childbirth(void)
     OpenNameEntry(NAME_ENTRY_CHILD, NAME_ENTRY_SINGLETON_SLOT);
     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
-    SetTalkNameplateCharacter(CHARACTER_HARVEST_GODDESS);
+    SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
     TalkMessage(gText_FamilyEvent_HarvestGoddess_Childbirth_HarvestGoddessAcceptsChildNameAndReturnsToDuties);
     TalkClose();
@@ -118,8 +118,8 @@ void EventScript_0863_FamilyEvent_HarvestGoddess_Childbirth(void)
     WaitFrames(60);
     StartEntityEffect(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
     WaitFrames(60);
-    MarkNpcSpokenTo(CHARACTER_HARVEST_GODDESS);
-    AddCharacterLove(CHARACTER_HARVEST_GODDESS, 3000);
+    MarkNpcSpokenTo(ENTITY_HARVEST_GODDESS);
+    AddCharacterLove(ENTITY_HARVEST_GODDESS, 3000);
     VarSet(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     WaitFrames(60);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

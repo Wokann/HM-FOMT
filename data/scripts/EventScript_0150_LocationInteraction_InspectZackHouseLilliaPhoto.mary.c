@@ -7,7 +7,7 @@
 void EventScript_0150_LocationInteraction_InspectZackHouseLilliaPhoto(void)
 {
     TalkOpen();
-    if (HasMetNpc(CHARACTER_LILLIA) == FALSE)
+    if (HasMetNpc(ENTITY_LILLIA) == FALSE)
     {
         TalkAppendMessage(gText_LocationInteraction_InspectZackHouseLilliaPhoto_UnidentifiedBeforeMeetingLillia);
     }

@@ -6,9 +6,9 @@
 
 void EventScript_1143_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Kai(void)
 {
-    if (HasMetNpc(CHARACTER_KAI) == FALSE)
+    if (HasMetNpc(ENTITY_KAI) == FALSE)
     {
-        MarkNpcSpokenTo(CHARACTER_KAI);
+        MarkNpcSpokenTo(ENTITY_KAI);
     }
     SetEntityFacing(ENTITY_KAI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     TalkOpen();
@@ -17,27 +17,27 @@ void EventScript_1143_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Kai
         if (VarGet(VAR_FRISBEE_TOURNAMENT_RESULT) == FESTIVAL_CONTEST_RESULT_NOT_WON)
         {
             SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-            SetTalkNameplateCharacter(CHARACTER_KAI);
+            SetTalkNameplateCharacter(ENTITY_KAI);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Kai_GoodTryButNoLuckThis);
         }
         else
         {
             SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-            SetTalkNameplateCharacter(CHARACTER_KAI);
+            SetTalkNameplateCharacter(ENTITY_KAI);
             TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Kai_IWasWatchingAndYouWere);
         }
     }
     else
     {
         SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
-        SetTalkNameplateCharacter(CHARACTER_KAI);
+        SetTalkNameplateCharacter(ENTITY_KAI);
         TalkMessage(gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Kai_ICantBelieveThatDogsCan);
     }
     TalkClose();
-    if (WasNpcSpokenToToday(CHARACTER_KAI) == FALSE)
+    if (WasNpcSpokenToToday(ENTITY_KAI) == FALSE)
     {
-        AddNpcFriendship(CHARACTER_KAI, 5);
+        AddNpcFriendship(ENTITY_KAI, 5);
     }
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
     SetEntityFacing(ENTITY_KAI, FACING_RIGHT);
 }

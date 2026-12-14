@@ -19,7 +19,7 @@ void EventScript_0797_NPCEvent_Kai_ReturnGreeting(void)
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     TalkOpen();
     SetTalkPortrait(TALK_PORTRAIT_KAI_HAPPY);
-    SetTalkNameplateCharacter(CHARACTER_KAI);
+    SetTalkNameplateCharacter(ENTITY_KAI);
     TalkMessage(gText_NPCEvent_Kai_ReturnGreeting_KaiGreetsPlayerForNewSummer);
     TalkClose();
     SetEntityFacing(ENTITY_KAI, FACING_RIGHT);
@@ -30,7 +30,7 @@ void EventScript_0797_NPCEvent_Kai_ReturnGreeting(void)
     MoveEntityYTo(ENTITY_KAI, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_KAI);
     HideEntity(ENTITY_KAI);
-    MarkNpcSpokenTo(CHARACTER_KAI);
+    MarkNpcSpokenTo(ENTITY_KAI);
     VarSet(VAR_KAI_RETURN_GREETING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     return;
 }
