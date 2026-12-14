@@ -1,7 +1,7 @@
 #include "field_item_records.h"
 #include "constants/maps.h"
 
-// Use the same pixel-axis notation as Mary scripts in this table.
+// Use the same pixel-axis notation as event scripts in this table.
 #define X(value) (value)
 #define Y(value) (value)
 

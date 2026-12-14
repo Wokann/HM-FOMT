@@ -371,7 +371,7 @@ public:
                 throw std::runtime_error(LineError(line_number, "invalid hexadecimal byte sequence '" + hex + "'"));
             }
 
-            // Mary-style tables use an empty right-hand side for unassigned slots.
+            // Character maps use an empty right-hand side for unassigned slots.
             if (text.empty())
                 continue;
 

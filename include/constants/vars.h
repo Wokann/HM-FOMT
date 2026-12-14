@@ -81,7 +81,7 @@
  * VarGet dispatchers store an indirect pointer to the first table entry; using
  * that real base and following the shared accessors proves a one-bit field
  * in all four targets: FoMT save byte 0x217C bit 7, MFoMT byte 0x2195 bit 5.
- * The Mary-C boolean binding and behavioral name do not imply a producer or
+ * The FoMTScript C boolean binding and behavioral name do not imply a producer or
  * broader event identity.
  * A complete scan of all four vanilla script sets finds no other semantic
  * event producer for a still-unknown event-range slot. Their apparent repeated
@@ -317,7 +317,7 @@
  * `Flag_0x113`；其中同编号的动画表和脚本表属于不同 ID 域，不能提供变量语义。
  * 原生 VarGet 分派器保存的是指向首个表项的间接指针；按该真实表首对齐后可证明：
  * 跟踪共享读写辅助函数后，四版均为一位字段：FoMT 为存档字节 0x217C 的位 7，
- * MFoMT 为字节 0x2195 的位 5。Mary-C 的布尔绑定不代表已证实具体事件归属。
+ * MFoMT 为字节 0x2195 的位 5。FoMTScript C 的布尔绑定不代表已证实具体事件归属。
  * 对四套原版脚本的完整扫描没有发现其他尚未命名事件区间槽的明确事件生产者。
  * 它们看似大量出现的读取全部来自各商店柜台共用的保护条件：该条件把所有候选
  * 事件字段与数值 1 逐项 OR，用来在任一事件活动时禁止购物。FoMT 的 449 在两个

@@ -20,7 +20,7 @@ struct FarmingTutorialScene : FarmingTutorialSceneBase, HardwareContext, AScript
     void Push(i32 value);
 
     SceneTransitionOwner continuation;
-    // Run indexes gFarmingTutorialScriptIds before the Mary script table.
+    // Run indexes gFarmingTutorialScriptIds before the event script table.
     i32 kind;
     // Run initializes this state before it is consumed.
     u32 script_state;

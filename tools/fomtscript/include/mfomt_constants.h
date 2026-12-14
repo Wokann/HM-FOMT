@@ -4562,15 +4562,14 @@ enum BlacksmithCollectionResult
  * upgrade routine proves an eight-slot physical maximum. -1 means that no
  * matching item or free slot exists. FoMT source returns unsigned -1 from all
  * four lookup helpers, and the MFoMT-US/JP native loops independently use the
- * same sentinel. FoMTScript C emits a named negative constant using the same
- * push-positive followed by integer-negation shape as a source-level `-1`, so
- * decompilation can expose this symbol without changing the original bytes.
+ * same sentinel. Use NEG(-RUCKSACK_SLOT_NOT_FOUND) when the script pushes
+ * 1 and then negates it. A literal -1 uses a single push instruction.
  *
  * 四个目标版本共用的完整背包槽／查找结果域。成功时返回当前已解锁背包范围内
  * 从零开始的槽位编号；原生升级函数确认物理上限为八槽。-1 表示没有匹配物品
  * 或空闲槽。FoMT 源码的四个查找函数均返回无符号 -1，MFoMT-US/JP 的原生循环
- * 也分别确认使用相同哨兵值。FoMTScript C 会把具名负常量编译成与源码字面量 `-1`
- * 相同的“压入正数后取负”结构，因此反编译可以显示该符号而不改变原始字节。 */
+ * 也分别确认使用相同哨兵值。原脚本先压入 1 再取负时，写作
+ * NEG(-RUCKSACK_SLOT_NOT_FOUND)。直接写 -1 只生成一条压栈指令。 */
 enum RucksackSlotIndex
 {
     RUCKSACK_SLOT_NOT_FOUND = -1,
@@ -4586,13 +4585,12 @@ enum RucksackSlotIndex
 
 /* Result domain for the held tool-stack count. Positive values are ordinary
  * quantities (1-99) and intentionally remain numeric; -1 is the distinct
- * state in which no valid held tool stack exists. Named negative constants
- * preserve the VM's push-one followed by negation instruction shape, allowing
- * this state to be printed symbolically without weakening byte-exact rebuilds.
+ * state in which no valid held tool stack exists. Use
+ * NEG(-ITEM_TOOL_STACK_NOT_PRESENT) to preserve a push of 1 followed by Neg.
  *
  * 手持农具堆数量的返回域。正数 1-99 是普通数量，故意保留数字形式；-1 是
- * 当前不存在有效手持农具堆的独立状态。具名负常量会保留虚拟机“压入 1 后
- * 取负”的指令结构，因此可以在不削弱逐字节重建的前提下输出该状态符号。 */
+ * 当前不存在有效手持农具堆的独立状态。使用 NEG(-ITEM_TOOL_STACK_NOT_PRESENT)
+ * 保留“压入 1 后取负”的指令结构。 */
 enum ItemToolStackCount
 {
     ITEM_TOOL_STACK_NOT_PRESENT = -1,

@@ -35,7 +35,7 @@
  * documents that the remake staff deliberately reconsidered legacy character
  * names; the modern choice must therefore not be described as simply forgetting
  * `Ruby`. `Lou` is an attested English localization name, not a spelling inferred
- * here from `ルウ`. Mary-C deliberately uses the neutral combined symbol
+ * here from `ルウ`. FoMTScript C deliberately uses the neutral combined symbol
  * `LOU_OR_RUBY` so generated source preserves both attested English names without
  * declaring either localization universally canonical.
  * Sources checked 2026-09-02:
@@ -68,7 +68,7 @@
  * Seasons: A Wonderful Life》（2023）两部重制版均重新采用并统一为 `Lou`。
  * XSEED 的本地化
  * 文章说明团队会有意识地重新讨论旧人物名，故不能把现代选择简单描述成“忘记了
- * Ruby”。`Lou` 是游戏实际采用过的英文名，并非本项目从 `ルウ` 自行音译。Mary-C
+ * Ruby”。`Lou` 是游戏实际采用过的英文名，并非本项目从 `ルウ` 自行音译。FoMTScript C
  * 特意采用中立组合符号 `LOU_OR_RUBY`，同时保留两套已有英文名，不宣布其中任一套
  * 在所有历史版本中绝对规范。来源链接见上。 */
 enum TalkPortraitId
