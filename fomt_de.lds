@@ -567,7 +567,7 @@ SECTIONS
         src/npc_schedule_gotz.o(.rodata);
         src/npc_schedule_may.o(.rodata);
         src/npc_schedule_barley.o(.rodata);
-        data/scripts/script_table.o(.rodata.mary_script_table);
+        data/scripts/script_table.o(.rodata);
         src/script_vm.o(.rodata);
         src/script_jump_table_search.o(.rodata);
         src/script_engine.o(.rodata);
@@ -830,7 +830,7 @@ SECTIONS
     script_data :
     ALIGN(4)
     {
-        data/scripts/scripts.o(.rodata.mary_scripts);
+        data/scripts/scripts.o(.rodata);
     } > ROM = 0x00
 
     font_data :

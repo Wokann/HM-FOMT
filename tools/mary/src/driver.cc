@@ -329,7 +329,7 @@ void bundle(const SourceRequest &request, const fs::path &output, bool split)
     auto compiled = compile_sources(request);
     fs::create_directories(output);
     std::ostringstream assembly;
-    assembly << ".section .rodata.mary_scripts, \"a\", %progbits\n.balign 4\n\n";
+    assembly << ".section .rodata, \"a\", %progbits\n.balign 4\n\n";
     Bytes packed;
     auto riff_dir = output / "riff";
     if (split)
@@ -386,7 +386,7 @@ void bundle(const SourceRequest &request, const fs::path &output, bool split)
         write_binary(output / "scripts.bin", packed);
     write_text(output / "scripts.s", assembly.str());
     std::string table =
-        ".section .rodata.mary_script_table, \"a\", %progbits\n.balign 4\n\n.global "
+        ".section .rodata, \"a\", %progbits\n.balign 4\n\n.global "
         "gMaryScriptTable\n.type gMaryScriptTable, %object\ngMaryScriptTable:\n";
     for (auto &slot : compiled.table.slots)
         table += "    .word " + (slot ? *slot : "0") + "\n";
