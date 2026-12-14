@@ -4,7 +4,7 @@ Vendored from Wokann/mary, branch `c++`, commit
 `a7fccf142b5c6d02cd83a612a1ceea591168cdfc`.
 FoMT builds FoMTScript from source. The host tool reads the game's three tables
 from [include/](../../include/) and tracks headers included by those tables.
-The optional `include/` snapshots belong to the original-game decompiler.
+The optional [standalone tables](include/) belong to the original-game decompiler.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -29,11 +29,8 @@ make CXX=clang++ CXXFLAGS="-O2 -Wall -Wextra"
 make clean
 ```
 
-The Makefile follows the small host-tool model: `src/*.cc` and `src/*.hh` produce
-one executable. `make check` additionally builds a portable C++ regression
-program. No ROM is needed to build or run that check. All source changes for
-this port are developed on branch `c++`; the former Rust implementation remains
-available in the history of `Enhanced`.
+The default build uses `src/main.cc`. Only `make check` builds
+`src/check.cc` as `fomtscript-check` and runs it without a ROM.
 
 ## Compile source
 
@@ -45,8 +42,8 @@ compiler. The original DSL is also supported.
 ./fomtscript compile decompiled_text/fomt_us/script/EventScript_0001.script.c --script-c \
   --charmap charmap.txt --binary -o script.riff
 
-./fomtscript compile script.script --binary -o script.riff
-./fomtscript compile script.script --print-ir -o script_arrays.c
+./fomtscript compile example.script --binary -o script.riff
+./fomtscript compile example.script --print-ir -o script_arrays.c
 ```
 
 Without `--binary`, compile emits C arrays. Binary mode requires exactly one
@@ -69,7 +66,7 @@ If `include/ready.h` contains `#define READY 1`, use it in
 ```c
 #include "ready.h"
 
-mary_script(1) void Example(void)
+script(1) void Example(void)
 {
 #if READY
     return;
@@ -78,7 +75,7 @@ mary_script(1) void Example(void)
 ```
 
 ```sh
-./fomtscript compile src/example.script.c --script-c --binary -D MARY_FOMT_US \
+./fomtscript compile src/example.script.c --script-c --binary -D GAME_FOMT -D REGION_US \
   -I include --source-map example.tsv --source-map-version 2 -o example.riff
 ```
 
@@ -94,6 +91,18 @@ target defines. Runtime VM arithmetic is preserved rather than folded away.
 Bitwise operations in script source require constant operands. Stringification,
 token pasting and variadic macros are not supported.
 
+The compiler defines `FOMTSCRIPT`. Select a game (`GAME_FOMT` or `GAME_MFOMT`)
+and a region (`REGION_JP`, `REGION_US`, `REGION_EU` or `REGION_DE`). MFoMT
+supports JP and US. ROM export writes the selected pair to each script.
+
+File-level `const char` arrays define STR slots in declaration order. An
+included header may have any name. Keep separate declarations for identical
+strings that occupy different slots.
+
+`NEG(10)` emits a push of 10 followed by `Neg()`. A plain `-10` pushes the
+negative literal directly. If a named constant already has the value -1,
+`NEG(-RUCKSACK_SLOT_NOT_FOUND)` pushes 1 and then negates it.
+
 FoMTScript C uses GNU C-style `goto *target;` or `goto *(expr);` for `JmpIndirect()`
 (`0x1F`). The target is a byte offset from the first instruction in `CODE`.
 The VM pops it from the stack. Legacy scripts use `jump indirect expr`.
@@ -108,7 +117,7 @@ FoMTScript does not relocate them as labels.
 ```
 
 The default does **not** load original-game naming or constant tables. It writes
-neutral `EventScript_NNNN` names and explicit numbered instructions in a `mary_ir`
+neutral `EventScript_NNNN` names and explicit numbered instructions in a `script_ir`
 block. Text remains editable through the selected character map. This form can
 be compiled without assuming that a modified game's callable IDs, constants or
 script names still mean what they meant in the original game.
@@ -116,7 +125,7 @@ script names still mean what they meant in the original game.
 ```c
 void EventScript_0001(void)
 {
-    mary_ir
+    script_ir
     {
         String("Example text")
         PushInt(0)
@@ -172,10 +181,10 @@ other IDs numeric. Choose a library matching the target game's callable IDs.
 
 Text stays in each script by default. `--split-text` writes each nonempty
 text table to `text/*.h` and adds its `#include` to the script. It requires
-`-o` and a callable library. Raw `mary_ir` retains its strings
+`-o` and a callable library. Raw `script_ir` retains its strings
 in the instruction stream. For a single output file, FoMTScript keeps the chosen
 filename and places `include/` and the optional `text/` beside it. Standard
-output uses `mary_script(ID)` to record the script number.
+output uses `script(ID)` to record the script number.
 
 A full export uses relative paths such as `#include "../include/fomt_callables.h"`
 and `#include "../text/EventScript_0001.h"`. After moving files, adjust the
@@ -194,7 +203,7 @@ relative paths or use bare filenames and compile with
 
 Select the tables that still match the input game. For MFoMT, supply the three
 `mfomt_*` files instead. Exporting a standalone RIFF as FoMTScript C requires a
-target such as `-D MARY_FOMT_US` because it has no ROM header.
+target such as `-D GAME_FOMT -D REGION_US` because it has no ROM header.
 
 Use `--script-id N` to export one ROM table entry, or `--offset 0xADDRESS` for a
 RIFF at an explicit file offset / GBA ROM address. These selectors are mutually
@@ -210,7 +219,7 @@ tools/fomtscript/fomtscript bundle data/scripts -o build/us/data/scripts --layou
   --script-table include/fomt_scripts.h \
   --constants include/fomt_constants.h \
   -I include -I text/us/script \
-  --charmap charmap.txt -D MARY_FOMT_US
+  --charmap charmap.txt -D GAME_FOMT -D REGION_US
 ```
 
 Packed mode writes `scripts.bin`, `scripts.s`, `script_table.s` and `scripts.d`.
@@ -238,7 +247,7 @@ The three headers under `include/` serve different purposes.
   script slots, including slot zero, and exposes the same IDs to C and C++.
 
 `scripts.d` records the nested headers and selected text files. Building the
-game does not read or install the original-game tables from `include/`.
+game does not read or install the standalone tables in `tools/fomtscript/include/`.
 
 ## Import into a ROM copy
 
@@ -280,7 +289,7 @@ The former helper executables are retained as commands in the same program:
 
 ```sh
 ./fomtscript analyse-callable-shapes rom/fomt_us.gba
-./fomtscript generate-script-table include/fomt_scripts_text.sym MARY_FOMT_US scripts.h
+./fomtscript generate-script-table include/fomt_scripts_text.sym FOMT_US scripts.h
 ./fomtscript generate-symbols rom/fomt_jp.gba rom/fomt_us.gba rom/fomt_eu.gba rom/fomt_de.gba \
   rom/mfomt_jp.gba rom/mfomt_us.gba generated_symbols
 ```

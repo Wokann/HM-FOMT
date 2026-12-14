@@ -1,6 +1,3 @@
-mary_text_table
-{
-    const char gText_FarmEvent_Livestock_PregnancyNotice[] =
-        "{Var1}is \r\n"
-        "prengant!{Press}";
-};
+const char gText_FarmEvent_Livestock_PregnancyNotice[] =
+    "{Var1}is \r\n"
+    "prengant!{Press}";

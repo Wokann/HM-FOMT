@@ -20,19 +20,19 @@ void EventScript_0986_SystemEvent_SleepRecoveryAndCursedHammerSickleBlessing(voi
             if (var_1 < 70)
             {
                 SetGameTime(8, 0);
-                ChangePlayerStaminaAndFatigue(14, mary_negated_int(-4));
+                ChangePlayerStaminaAndFatigue(14, NEG(4));
             }
             else
             {
                 if (var_1 < 80)
                 {
                     SetGameTime(10, 0);
-                    ChangePlayerStaminaAndFatigue(28, mary_negated_int(-6));
+                    ChangePlayerStaminaAndFatigue(28, NEG(6));
                 }
                 else
                 {
                     SetGameTime(12, 0);
-                    ChangePlayerStaminaAndFatigue(42, mary_negated_int(-12));
+                    ChangePlayerStaminaAndFatigue(42, NEG(12));
                 }
             }
         }

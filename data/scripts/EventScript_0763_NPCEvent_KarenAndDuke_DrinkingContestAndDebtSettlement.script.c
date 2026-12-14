@@ -134,7 +134,7 @@ void EventScript_0763_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement(voi
             ShowTalkMessage(gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDukeAcceptsContestAfterEitherChoice);
 #endif
             CloseTalkWindow();
-            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
             break;
         case CHOICE_OPTION_2:
             CloseTalkWindow();

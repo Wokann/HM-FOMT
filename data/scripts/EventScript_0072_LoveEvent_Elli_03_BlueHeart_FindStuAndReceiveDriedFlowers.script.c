@@ -69,8 +69,8 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
-            AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
+            AddMarriageCandidateLove(ENTITY_ELLI, NEG(2000));
+            AddNpcFriendship(ENTITY_ELLEN, NEG(10));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);

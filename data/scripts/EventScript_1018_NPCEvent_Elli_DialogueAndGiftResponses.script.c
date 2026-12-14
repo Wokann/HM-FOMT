@@ -721,16 +721,16 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                     case NPC_INTERACTION_DISLIKED_GIFT:
                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                         {
-                            var_2 = mary_negated_int(-500);
+                            var_2 = NEG(500);
                         }
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                         {
-                            var_2 = mary_negated_int(-800);
+                            var_2 = NEG(800);
                         }
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
@@ -742,9 +742,9 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
                         {
-                            var_2 = mary_negated_int(-500);
+                            var_2 = NEG(500);
                         }
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         if (!(VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED))
@@ -793,16 +793,16 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                         var_1 = 0;
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         var_1 = 0;
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         var_1 = 3;

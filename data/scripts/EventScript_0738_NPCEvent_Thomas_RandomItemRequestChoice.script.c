@@ -97,7 +97,7 @@ void EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice(void)
             {
                 SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             }
-            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_THOMAS, NEG(10));
             VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE, THOMAS_RANDOM_ITEM_REQUEST_ACCEPTED);
             break;
         case CHOICE_OPTION_2:
@@ -106,7 +106,7 @@ void EventScript_0738_NPCEvent_Thomas_RandomItemRequestChoice(void)
             SetTalkNameplateCharacter(ENTITY_THOMAS);
             ShowTalkMessage(gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasExpressesDisappointmentAndHandlesRequestHimself);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_THOMAS, NEG(10));
             VarSet(VAR_THOMAS_RANDOM_ITEM_REQUEST_CHOICE, THOMAS_RANDOM_ITEM_REQUEST_DECLINED);
             break;
     }

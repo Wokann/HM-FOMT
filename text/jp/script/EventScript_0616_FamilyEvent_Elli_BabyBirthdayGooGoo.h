@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_FamilyEvent_Elli_BabyBirthdayGooGoo[] =
-        "だあ？{Press}";
-};
+const char gText_FamilyEvent_Elli_BabyBirthdayGooGoo[] =
+    "だあ？{Press}";

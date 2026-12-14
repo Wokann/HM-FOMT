@@ -182,7 +182,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
     if (IsPlayerHoldingNothing())
     {
         WaitFrames(30);
-        if (FindFoodInRucksack(ITEM_FOOD_MOON_DUMPLINGS) == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+        if (FindFoodInRucksack(ITEM_FOOD_MOON_DUMPLINGS) == NEG(-RUCKSACK_SLOT_NOT_FOUND))
         {
             SetEntityFacing(var_1, FACING_UP);
             WaitFrames(60);
@@ -242,7 +242,7 @@ void EventScript_1243_FestivalEvent_MoonViewing_PartnerDialogueAndClosing(void)
             UsePlayerHeldItem();
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             var_10 = FindFoodInRucksack(ITEM_FOOD_MOON_DUMPLINGS);
-            if (var_10 != mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+            if (var_10 != NEG(-RUCKSACK_SLOT_NOT_FOUND))
             {
                 ClearRucksackItemSlot(var_10);
             }

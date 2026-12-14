@@ -36,7 +36,7 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
                 case CHOICE_OPTION_3:
                     CloseTalkWindow();
                     return;
-                mary_dead_jump:
+                script_dead_jump:
             }
         }
         else
@@ -74,7 +74,7 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
                     case CHOICE_OPTION_4:
                         CloseTalkWindow();
                         return;
-                    mary_dead_jump:
+                    script_dead_jump:
                 }
             }
             else
@@ -118,7 +118,7 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
                         case CHOICE_OPTION_5:
                             CloseTalkWindow();
                             return;
-                        mary_dead_jump:
+                        script_dead_jump:
                     }
                 }
                 else
@@ -164,7 +164,7 @@ void EventScript_0318_SystemMenu_RecipeBook(void)
                         case CHOICE_OPTION_6:
                             CloseTalkWindow();
                             return;
-                        mary_dead_jump:
+                        script_dead_jump:
                     }
                 }
             }

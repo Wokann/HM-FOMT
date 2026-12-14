@@ -68,7 +68,7 @@ std::string render(const std::string &family, const std::vector<Region> &regions
                    [](unsigned char c) { return char(std::toupper(c)); });
     std::string out =
         "// " + upper +
-        "-only decompiler symbols. Post-preprocess positions are IDs.\nmary_script_symbols\n{\n";
+        "-only decompiler symbols. Post-preprocess positions are IDs.\nscript_symbols\n{\n";
     std::size_t count = 0;
     for (auto &region : regions)
         count = std::max(count, region.second.size());

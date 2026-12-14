@@ -220,7 +220,7 @@ void EventScript_0069_LoveEvent_Elli_02_PurpleHeart_MedicineMixup(void)
             VarSet(VAR_ELLI_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ELLI, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);

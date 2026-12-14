@@ -35,7 +35,7 @@ void EventScript_0592_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift(
         }
         else
         {
-            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }

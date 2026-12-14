@@ -219,7 +219,7 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                 case HELD_ITEM_KIND_ARTICLE:
                     switch (GetPlayerHeldArticleId())
                     {
-                        mary_implicit_default:
+                        script_implicit_default:
                             var_0 = NPC_INTERACTION_FAVORITE_GIFT;
                         case ITEM_ARTICLE_FLOWER_MOON_DROP:
                         case ITEM_ARTICLE_FLOWER_PINK_CAT:
@@ -407,16 +407,16 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                         var_1 = 1;
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         var_1 = 1;
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         var_1 = 1;
@@ -443,16 +443,16 @@ void EventScript_1013_NPCEvent_Basil_DialogueAndGiftResponses(void)
                         var_1 = 0;
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         var_1 = 0;
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
                         var_1 = 0;

@@ -126,6 +126,6 @@ void EventScript_1034_TV_MyDearPrincess(void)
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:
             break;
-        mary_dead_jump:
+        script_dead_jump:
     }
 }

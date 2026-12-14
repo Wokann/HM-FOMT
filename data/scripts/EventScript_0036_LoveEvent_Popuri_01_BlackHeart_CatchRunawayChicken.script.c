@@ -210,7 +210,7 @@ void EventScript_0036_LoveEvent_Popuri_01_BlackHeart_CatchRunawayChicken(void)
             VarSet(VAR_POPURI_BLACK_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_POPURI, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_ANGRY);

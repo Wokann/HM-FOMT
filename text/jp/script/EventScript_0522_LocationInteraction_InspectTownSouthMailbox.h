@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectTownSouthMailbox[] =
-        "ポスト{Press}";
-};
+const char gText_LocationInteraction_InspectTownSouthMailbox[] =
+    "ポスト{Press}";

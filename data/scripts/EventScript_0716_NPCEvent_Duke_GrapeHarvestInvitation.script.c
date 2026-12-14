@@ -69,7 +69,7 @@ void EventScript_0716_NPCEvent_Duke_GrapeHarvestInvitation(void)
             MoveEntityYTo(ENTITY_DUKE, Y(0), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_DUKE);
             MoveEntityOffMap(ENTITY_DUKE);
-            AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_DUKE, NEG(10));
             break;
     }
     VarSet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);

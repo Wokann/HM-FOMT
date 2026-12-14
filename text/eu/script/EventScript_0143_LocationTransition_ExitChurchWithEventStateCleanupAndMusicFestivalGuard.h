@@ -1,6 +1,3 @@
-mary_text_table
-{
-    const char gText_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard_CarterBlocksExitDuringMusicFestival[] =
-        "{Player},\r\n"
-        "You can't go outside now.{Press}";
-};
+const char gText_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard_CarterBlocksExitDuringMusicFestival[] =
+    "{Player},\r\n"
+    "You can't go outside now.{Press}";

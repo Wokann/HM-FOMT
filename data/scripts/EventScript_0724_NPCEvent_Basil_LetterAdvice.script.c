@@ -130,7 +130,7 @@ void EventScript_0724_NPCEvent_Basil_LetterAdvice(void)
             SetTalkNameplateCharacter(ENTITY_BASIL);
             ShowTalkMessage(gText_NPCEvent_Basil_LetterAdvice_BasilLosesConfidenceAfterApologyAdvice);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_BASIL, NEG(10));
             VarSet(VAR_BASIL_LETTER_ADVICE_CHOICE, BASIL_LETTER_ADVICE_APOLOGIZE);
             break;
     }

@@ -213,9 +213,9 @@ void EventScript_0062_LoveEvent_Mary_04_YellowHeart_SuggestNovelSubject(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
-            AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-10));
+            AddMarriageCandidateLove(ENTITY_MARY, NEG(2000));
+            AddNpcFriendship(ENTITY_BASIL, NEG(10));
+            AddNpcFriendship(ENTITY_ANNA, NEG(10));
             CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
             WaitFrames(60);

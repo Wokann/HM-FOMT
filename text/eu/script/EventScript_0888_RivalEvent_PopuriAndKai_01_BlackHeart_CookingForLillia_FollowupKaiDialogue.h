@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia_FollowupKaiDialogue_KaiConsidersWhatToCookForLillia[] =
-        "What should I make...?{Press}";
-};
+const char gText_RivalEvent_PopuriAndKai_01_BlackHeart_CookingForLillia_FollowupKaiDialogue_KaiConsidersWhatToCookForLillia[] =
+    "What should I make...?{Press}";

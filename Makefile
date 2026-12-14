@@ -202,7 +202,7 @@ $(SCRIPT_BUNDLE_STAMP): Makefile include/config.h $(FOMTSCRIPT) $(SCRIPT_SOURCES
 	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
 		--library $(SCRIPT_LIBRARY) --script-table $(SCRIPT_TABLE) --constants $(SCRIPT_CONSTANTS) \
 		--charmap $(TEXT_CHARMAP) -I include -I $(SCRIPT_TEXT_DIR) \
-		--dep-target $(SCRIPT_BUNDLE_STAMP) -D MARY_FOMT_$(GAME_REGION) $(CONFIG_DEFINES)
+		--dep-target $(SCRIPT_BUNDLE_STAMP) -D GAME_FOMT -D REGION_$(GAME_REGION) $(CONFIG_DEFINES)
 	@touch $@
 
 $(SCRIPT_BUNDLE_OUTPUTS): $(SCRIPT_BUNDLE_STAMP)

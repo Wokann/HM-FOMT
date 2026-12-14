@@ -7,7 +7,7 @@
 void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
-    mary_nodisc(var_5 = 1);
+    script_nodisc(var_5 = 1);
     var_0 = VarGet(VAR_SEASON);
     var_1 = VarGet(VAR_DAY);
     var_2 = VarGet(VAR_HOUR);

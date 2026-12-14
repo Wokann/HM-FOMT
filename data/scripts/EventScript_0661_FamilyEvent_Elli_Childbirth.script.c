@@ -198,10 +198,10 @@ void EventScript_0661_FamilyEvent_Elli_Childbirth(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_ELLI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_ELLI, X(440), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IN_BED);
     CreatePlayerChildEntity();
-    SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_NEWBORN);
     SetEntityPosition(ENTITY_ELLEN, X(408), Y(100), FACING_RIGHT);
     SetEntityAnimation(ENTITY_ELLEN, ANIMATION_ELLEN_IDLE);

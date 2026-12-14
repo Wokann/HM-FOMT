@@ -94,7 +94,7 @@ void EventScript_0356_TV_ChannelDispatcher(void)
             }
             else
             {
-                mary_switch_compact (VarGet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT))
+                script_switch_compact (VarGet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT))
                 {
                     case 0:
                         JumpToScript(EventScript_1057_TV_WeatherChannelForecast);
@@ -189,6 +189,6 @@ void EventScript_0356_TV_ChannelDispatcher(void)
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:
             break;
-        mary_dead_jump:
+        script_dead_jump:
     }
 }

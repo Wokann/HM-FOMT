@@ -102,7 +102,7 @@ void EventScript_0020_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds(void)
     {
         case CHOICE_OPTION_1:
             AddMarriageCandidateLove(ENTITY_KAREN, 3000);
-            AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_SASHA, NEG(10));
             AddNpcFriendship(ENTITY_JEFF, 20);
             CloseTalkWindow();
             OpenTalkWindow();
@@ -135,7 +135,7 @@ void EventScript_0020_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds(void)
             VarSet(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE, KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
             AddNpcFriendship(ENTITY_SASHA, 20);
             AddNpcFriendship(ENTITY_JEFF, 20);
             CloseTalkWindow();

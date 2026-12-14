@@ -17,7 +17,7 @@ void EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_ELLI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_ELLI, X(440), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
@@ -49,7 +49,7 @@ void EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery(void)
     SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_ELLI);
-    AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
+    AddMarriageCandidateLove(ENTITY_ELLI, NEG(2000));
     VarSet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

@@ -65,19 +65,19 @@ void EventScript_0342_LocationInteraction_FarmhouseBedSleepForDayChoice(void)
                 switch (VarGet(VAR_FARMHOUSE_UPGRADE_LEVEL))
                 {
                     case FARMHOUSE_UPGRADE_ORIGINAL:
-                        SetEntityPosition(ENTITY_PLAYER, X(200), Y(mary_negated_int(-46)), FACING_DOWN);
+                        SetEntityPosition(ENTITY_PLAYER, X(200), Y(NEG(46)), FACING_DOWN);
                         break;
                     case FARMHOUSE_UPGRADE_FIRST_EXTENSION:
-                        SetEntityPosition(ENTITY_PLAYER, X(320), Y(mary_negated_int(-46)), FACING_DOWN);
+                        SetEntityPosition(ENTITY_PLAYER, X(320), Y(NEG(46)), FACING_DOWN);
                         break;
                     case FARMHOUSE_UPGRADE_SECOND_EXTENSION:
-                        SetEntityPosition(ENTITY_PLAYER, X(384), Y(mary_negated_int(-46)), FACING_DOWN);
+                        SetEntityPosition(ENTITY_PLAYER, X(384), Y(NEG(46)), FACING_DOWN);
                         break;
                 }
                 SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
                 WaitFrames(30);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                ChangePlayerStaminaAndFatigue(50, mary_negated_int(-5));
+                ChangePlayerStaminaAndFatigue(50, NEG(5));
                 if (var_0 == SEASON_WINTER && (var_1 == DAY_14 && (var_2 >= 18 && var_2 <= 23) || var_1 == DAY_15 && (var_2 >= 0 && var_2 <= 5)) && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED))
                 {
                     JumpToScript(EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull);

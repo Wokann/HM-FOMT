@@ -7,7 +7,7 @@
 void EventScript_0143_LocationTransition_ExitChurchWithEventStateCleanupAndMusicFestivalGuard(void)
 {
     int var_0;
-    mary_nodisc(var_0 = 1);
+    script_nodisc(var_0 = 1);
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_DOWN)
     {
         if (VarGet(VAR_ANN_CLIFF_RIVAL_EVENT_2_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)

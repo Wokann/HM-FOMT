@@ -240,8 +240,8 @@ void EventScript_0046_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal(void)
             SetEntityEventScript(ENTITY_DOUG, EventScript_0047_LoveEvent_Ann_01_BlackHeart_ReceiveWelcomeMeal_FollowupDougDialogue);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
-            AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
+            AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
+            AddNpcFriendship(ENTITY_DOUG, NEG(10));
             CloseTalkWindow();
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
             WaitFrames(60);

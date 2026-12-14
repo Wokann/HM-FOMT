@@ -27,21 +27,30 @@ make CXX=clang++ CXXFLAGS="-O2 -Wall -Wextra"
 make clean
 ```
 
-Makefile 采用普通宿主工具的组织：`src/*.cc` 与 `src/*.hh` 编译成一个程序。
-`make check` 另外构建 C++ 回归检查程序，不需要 ROM。
-迁移在 `c++` 分支开发；旧 Rust 实现可从 `Enhanced` 的历史追溯。
+常规构建使用 `src/main.cc`。只有 `make check` 会将 `src/check.cc` 编译成
+`fomtscript-check` 并运行，无需提供 ROM。
 
 ## 编译文本源码
 
 FoMTScript C 是主要维护格式。`.script.c`／`.h` 后缀用于 C 语法高亮，实际必须交给 FoMTScript
 编译，不能交给普通 C 编译器。旧 DSL 的编译功能也保留。
 
+编译器预定义 `FOMTSCRIPT`。游戏用 `GAME_FOMT` 或 `GAME_MFOMT` 选择，地区用
+`REGION_JP`、`REGION_US`、`REGION_EU` 或 `REGION_DE` 选择。女孩版支持日、美两区。
+从 ROM 导出时，工具自动把对应的两个定义写入脚本。
+
+文件顶层的 `const char` 数组按声明顺序占用 STR 槽位。引用的文本头可以任意命名。
+即使字符串相同，占用不同槽位时也应分别声明。
+
+`NEG(10)` 先压入 10 再执行 `Neg()`，直接写 `-10` 则压入负数字面量。
+当具名常量本身为 -1 时，`NEG(-RUCKSACK_SLOT_NOT_FOUND)` 先压入 1 再取负。
+
 ```sh
 ./fomtscript compile decompiled_text/fomt_us/script/EventScript_0001.script.c --script-c \
   --charmap charmap.txt --binary -o script.riff
 
-./fomtscript compile script.script --binary -o script.riff
-./fomtscript compile script.script --print-ir -o script_arrays.c
+./fomtscript compile example.script --binary -o script.riff
+./fomtscript compile example.script --print-ir -o script_arrays.c
 ```
 
 不加 `--binary` 时输出 C 数组；二进制模式要求输入恰好包含一个脚本。
@@ -49,7 +58,7 @@ FoMTScript C 是主要维护格式。`.script.c`／`.h` 后缀用于 C 语法高
 可以指定表头。FoMTScript C 的引号 include 先相对于发出引用的文件查找，再按命令行
 `-I` 的顺序搜索。相对命令行路径以当前工作目录为准。
 
-`--script-c --binary --source-map script.tsv` 可同时导出调试映射，RIFF 字节保持一致。`--source-map -` 将映射写到标准错误，标准输出仍可用来传输二进制。映射记录实际 CODE 偏移、预处理前的源码行、条件计算起点和跳转真值，以及本次编译使用的 callable 原型、变量号和区域字符表解出的 STR 文本。`mary_ir` 原始指令块没有 FoMTScript C 语句行映射。
+`--script-c --binary --source-map script.tsv` 可同时导出调试映射，RIFF 字节保持一致。`--source-map -` 将映射写到标准错误，标准输出仍可用来传输二进制。映射记录实际 CODE 偏移、预处理前的源码行、条件计算起点和跳转真值，以及本次编译使用的 callable 原型、变量号和区域字符表解出的 STR 文本。`script_ir` 原始指令块没有 FoMTScript C 语句行映射。
 
 共享常量头支持有溢出检查的 64 位整数表达式、对象宏、函数宏、续行、嵌套条件和区域宏。
 脚本运行期的 VM 算术不会被擅自常量折叠；脚本中的位运算要求操作数为常量。
@@ -66,14 +75,14 @@ FoMTScript C 用 GNU C 风格的 `goto *target;` 或 `goto *(表达式);` 表示
   -o decompiled_text/fomt_us
 ```
 
-默认不加载原版命名或常量适配表，使用 `EventScript_NNNN` 等通用名称，并通过 `mary_ir`
+默认不加载原版命名或常量适配表，使用 `EventScript_NNNN` 等通用名称，并通过 `script_ir`
 显式列出编号指令。文本仍由选定码表转为可编辑内容。
 这样不会假设改版的调用编号、常量和脚本顺序仍具有原版含义。
 
 ```c
 void EventScript_0001(void)
 {
-    mary_ir
+    script_ir
     {
         String("Example text")
         PushInt(0)
@@ -99,7 +108,7 @@ void EventScript_0001(void)
 | `--library --constants --symbols` | 上述全部内容及局部变量类型提示 |
 
 反编译时，常量表和符号表都需要调用表，两者可以分别选用。符号表中的
-`mary_local_type` 依赖常量表提供的类型，两表同时传入时才生效。
+`script_local_type` 依赖常量表提供的类型，两表同时传入时才生效。
 `--text-names` 是 `--symbols` 的别名。若只有普通脚本编号头，可用
 `--script-table` 指定脚本名。它优先于符号表中的脚本名，槽位数和空位需与 ROM 一致。
 
@@ -122,8 +131,8 @@ void EventScript_0001(void)
 
 默认将文本写在脚本中。`--split-text` 将存在的文本表写到 `text/*.h`，
 并在脚本中产生对应的 `#include`。此选项需要 `-o` 和调用表。
-原始 `mary_ir` 中的字符串随指令保存。指定单个输出文件时保留文件名，
-`include/` 和可选的 `text/` 建在该文件旁。标准输出仍用 `mary_script(ID)`
+原始 `script_ir` 中的字符串随指令保存。指定单个输出文件时保留文件名，
+`include/` 和可选的 `text/` 建在该文件旁。标准输出仍用 `script(ID)`
 标明编号。
 
 整套导出使用 `#include "../include/fomt_callables.h"` 和
@@ -143,7 +152,7 @@ void EventScript_0001(void)
 ```
 
 请按实际游戏选择仍然适用的表。女孩版改用三个 `mfomt_*` 文件。
-独立 RIFF 缺少 ROM 头，导出 FoMTScript C 时需指定 `-D MARY_FOMT_US` 等目标。
+独立 RIFF 缺少 ROM 头，导出 FoMTScript C 时需指定 `-D GAME_FOMT -D REGION_US` 等目标。
 
 `--script-id N` 选择一个 ROM 表项，`--offset 0xADDRESS` 从明确的文件偏移／GBA 地址
 读取 RIFF；它们不能与 `--all` 混用。改版可通过
@@ -158,7 +167,7 @@ tools/fomtscript/fomtscript bundle data/scripts -o build/us/data/scripts --layou
   --script-table include/fomt_scripts.h \
   --constants include/fomt_constants.h \
   -I include -I text/us/script \
-  --charmap charmap.txt -D MARY_FOMT_US
+  --charmap charmap.txt -D GAME_FOMT -D REGION_US
 ```
 
 packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.d`。
@@ -175,7 +184,7 @@ packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.
 - [fomt_scripts.h](../../include/fomt_scripts.h) 定义有序脚本槽位，保留第零项空位，
   同一份清单也为 C/C++ 提供脚本编号。
 
-`scripts.d` 记录实际引用的子表和区域文本。主工程构建不读取也不安装 `include/` 的表。
+`scripts.d` 记录实际引用的子表和区域文本。主工程构建不读取也不安装 `tools/fomtscript/include/` 下的独立反编译表。
 
 ## 导入 ROM 副本
 
@@ -214,7 +223,7 @@ packed 模式生成 `scripts.bin`、`scripts.s`、`script_table.s` 和 `scripts.
 
 ```sh
 ./fomtscript analyse-callable-shapes rom/fomt_us.gba
-./fomtscript generate-script-table include/fomt_scripts_text.sym MARY_FOMT_US scripts.h
+./fomtscript generate-script-table include/fomt_scripts_text.sym FOMT_US scripts.h
 ./fomtscript generate-symbols rom/fomt_jp.gba rom/fomt_us.gba rom/fomt_eu.gba rom/fomt_de.gba \
   rom/mfomt_jp.gba rom/mfomt_us.gba generated_symbols
 ```

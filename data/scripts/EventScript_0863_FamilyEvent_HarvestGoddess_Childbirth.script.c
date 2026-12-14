@@ -18,7 +18,7 @@ void EventScript_0863_FamilyEvent_HarvestGoddess_Childbirth(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_NEWBORN);
     VarSet(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     OpenTalkWindow();

@@ -159,8 +159,8 @@ void EventScript_0773_NPCEvent_Elli_StudiesMedicineForEllensLegs(void)
             SetTalkNameplateCharacter(ENTITY_ELLI);
             ShowTalkMessage(gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliThanksForSupport);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_DOCTOR, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_ELLI, NEG(10));
+            AddNpcFriendship(ENTITY_DOCTOR, NEG(10));
             break;
     }
     MarkNpcSpokenTo(ENTITY_DOCTOR);

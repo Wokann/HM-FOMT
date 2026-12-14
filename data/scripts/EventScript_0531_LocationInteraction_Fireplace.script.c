@@ -54,7 +54,7 @@ void EventScript_0531_LocationInteraction_Fireplace(void)
         {
             if (var_1 == SEASON_WINTER)
             {
-                ChangePlayerStaminaAndFatigue(0, mary_negated_int(-2));
+                ChangePlayerStaminaAndFatigue(0, NEG(2));
             }
             else
             {
@@ -69,7 +69,7 @@ void EventScript_0531_LocationInteraction_Fireplace(void)
         {
             if (var_1 == SEASON_WINTER)
             {
-                ChangePlayerStaminaAndFatigue(0, mary_negated_int(-5));
+                ChangePlayerStaminaAndFatigue(0, NEG(5));
             }
             else
             {

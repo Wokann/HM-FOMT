@@ -24,7 +24,7 @@ void EventScript_0529_LocationTransition_EnterTownCottage(void)
                     ChangePlayerStaminaAndFatigue(0, 1);
                     break;
                 case SEASON_WINTER:
-                    ChangePlayerStaminaAndFatigue(0, mary_negated_int(-1));
+                    ChangePlayerStaminaAndFatigue(0, NEG(1));
                     break;
             }
         }

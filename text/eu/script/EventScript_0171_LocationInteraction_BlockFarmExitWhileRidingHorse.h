@@ -1,6 +1,3 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_BlockFarmExitWhileRidingHorse[] =
-        "You can't go outside\r\n"
-        "while riding a horse!{Press}";
-};
+const char gText_LocationInteraction_BlockFarmExitWhileRidingHorse[] =
+    "You can't go outside\r\n"
+    "while riding a horse!{Press}";

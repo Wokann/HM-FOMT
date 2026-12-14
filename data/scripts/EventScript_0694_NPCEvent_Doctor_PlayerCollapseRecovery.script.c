@@ -94,7 +94,7 @@ void EventScript_0694_NPCEvent_Doctor_PlayerCollapseRecovery(void)
     CloseTalkWindow();
     WaitFrames(30);
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    ChangePlayerStaminaAndFatigue(200, mary_negated_int(-100));
+    ChangePlayerStaminaAndFatigue(200, NEG(100));
     RelocateEntityToMap(ENTITY_PLAYER, MAP_FARMHOUSE, X(0), Y(0));
     if (VarGet(VAR_HOUR) < 6)
     {

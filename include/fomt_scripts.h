@@ -1,14 +1,14 @@
-#ifndef FOMT_SCRIPTS_MARY_H
-#define FOMT_SCRIPTS_MARY_H
+#ifndef FOMT_SCRIPTS_H
+#define FOMT_SCRIPTS_H
 
-/* One ordered list supplies the Mary script table and C/C++ script IDs.
- * Mary keeps its null table entry; C/C++ gives that index a valid name.
+/* One ordered list supplies the FoMTScript script table and C/C++ script IDs.
+ * FoMTScript keeps its null table entry; C/C++ gives that index a valid name.
  *
- * 同一有序清单同时提供 Mary 脚本表和 C/C++ 脚本编号。
- * Mary 保留空指针首项，C/C++ 为该编号提供合法名称。
+ * 同一有序清单同时提供 FoMTScript 脚本表和 C/C++ 脚本编号。
+ * FoMTScript 保留空指针首项，C/C++ 为该编号提供合法名称。
  */
-#if defined(MARY_C)
-mary_script_table
+#if defined(FOMTSCRIPT)
+script_table
 {
     /* 0x0000 */ NULL,
 #else

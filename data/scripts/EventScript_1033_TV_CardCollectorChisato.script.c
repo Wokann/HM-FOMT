@@ -60,6 +60,6 @@ void EventScript_1033_TV_CardCollectorChisato(void)
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:
             break;
-        mary_dead_jump:
+        script_dead_jump:
     }
 }

@@ -183,7 +183,7 @@ void EventScript_0059_LoveEvent_Mary_02_PurpleHeart_FindMissingBook(void)
             VarSet(VAR_MARY_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_MARY, NEG(2000));
             CloseTalkWindow();
             ShowEntityEmote(ENTITY_MARY, ENTITY_EMOTE_THINKING, FALSE);
             WaitFrames(60);

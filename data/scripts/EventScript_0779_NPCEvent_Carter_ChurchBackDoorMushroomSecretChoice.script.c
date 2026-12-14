@@ -207,7 +207,7 @@ void EventScript_0779_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
             ShowTalkMessage(gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_SharedChoiceOutcomeBackDoorReminder);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_CARTER, NEG(10));
             SetEntityAnimation(ENTITY_CARTER, ANIMATION_CARTER_WALK);
             SetEntityFacing(ENTITY_CARTER, FACING_LEFT);
             MoveEntityXTo(ENTITY_CARTER, X(103), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);

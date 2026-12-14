@@ -426,25 +426,25 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         var_1 = 1;
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         var_1 = 1;
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_COSMETIC:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_PERFUME:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                 }
             }
@@ -462,25 +462,25 @@ void EventScript_1019_NPCEvent_Stu_DialogueAndGiftResponses(void)
                         var_1 = 0;
                         break;
                     case NPC_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                         var_1 = 0;
                         break;
                     case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_ACCESSORY:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_COSMETIC:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case NPC_INTERACTION_PERFUME:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                 }
             }

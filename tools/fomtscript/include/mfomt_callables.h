@@ -1,14 +1,14 @@
-/* MFoMT ordered callable IDs. Select MARY_MFOMT_US or MARY_MFOMT_JP.
+/* MFoMT ordered callable IDs. Select REGION_US or REGION_JP.
  *
  * MFoMT semantics are verified from its ROM handlers and scripts; US/JP
  * localization differences are selected inside this MFoMT-only table.
  *
- * MFoMT 有序 callable ID。请选择 MARY_MFOMT_US 或 MARY_MFOMT_JP。
+ * MFoMT 有序 callable ID。请选择 REGION_US 或 REGION_JP。
  *
  * MFoMT 语义由其 ROM 原生处理函数和脚本核验；US/JP 本地化差异仅在本表
  * 内部选择。 */
-#if defined(MARY_C)
-mary_callable_table
+#if defined(FOMTSCRIPT)
+script_callable_table
 {
     /* VM-internal stack/control slots, not source-level calls. */
     /* 0x000 */ NULL,
@@ -961,22 +961,22 @@ void CloseTalkWindow(void);
 /*
  * Submits a message segment to the open dialogue window using the native
  * text-rate value 0x0100, then requests dialogue state 0x10.
- * Parameter: message is a text symbol from the current script's mary_text_table.
+ * Parameter: message is a text symbol from the current script's text declarations.
  *
  * 以原生文本速率值 0x0100 向已打开的对话框提交一个文本段，随后请求对话状态
  * 0x10。
- * 参数：message 为当前脚本 mary_text_table 中的文本符号。
+ * 参数：message 为当前脚本文本声明中的文本符号。
  */
 void ShowTalkMessage(const char *message);
 
 /*
  * Submits a message segment using the engine's slower native text-rate value
  * 0x0040, then requests the same dialogue state 0x10 as ShowTalkMessage.
- * Parameter: message is a text symbol from the current script's mary_text_table.
+ * Parameter: message is a text symbol from the current script's text declarations.
  *
  * 以引擎较慢的原生文本速率值 0x0040 提交文本段，随后请求与 ShowTalkMessage 相同的
  * 对话状态 0x10。
- * 参数：message 为当前脚本 mary_text_table 中的文本符号。
+ * 参数：message 为当前脚本文本声明中的文本符号。
  */
 void ShowSlowTalkMessage(const char *message);
 
@@ -2857,7 +2857,7 @@ AnimalSlotIndex SelectFestivalAnimal(FestivalAnimalKind festival_kind);
  * and Thomas's final GameCube cooking-record joke, so the operation is a
  * reusable credits sequence rather than a wedding-only transition. The
  * regional selector difference belongs to the native state enum and is not
- * exposed by Mary.
+ * exposed by FoMTScript.
  * Parameters: none.
  *
  * 运行职员表序列并等待其结束。该无参数处理器安装原生状态选择值（US 为 0x2E、
@@ -2866,7 +2866,7 @@ AnimalSlotIndex SelectFestivalAnimal(FestivalAnimalKind festival_kind);
  * 直接绑定 gStaffCreditsLines，更新状态机逐行绘制职员名单并执行调色板过渡。原版
  * 全部调用都位于 FadeOutScreen 之后，调用场景包括婚礼、MFoMT 开场拒绝继承牧场的
  * 结局，以及 Thomas 最后一段 GameCube 料理记录彩蛋，因此它是可复用的职员表序列，
- * 而非婚礼专用转换。地区 selector 差异属于原生状态枚举内部，Mary 不对外暴露。
+ * 而非婚礼专用转换。地区 selector 差异属于原生状态枚举内部，FoMTScript 不对外暴露。
  * 参数：无。
  */
 void RunStaffCredits(void);
@@ -4127,7 +4127,7 @@ int GetReadLetterCount(void);
  * Displays one television-program text through the television viewer and waits
  * for its navigation action. Unlike ShowTalkMessage, this operation returns the
  * viewer action used by the caller to change channels or leave the program.
- * Parameters: message is a string from the current script's mary_text_table.
+ * Parameters: message is a string from the current script's text declarations.
  * Return value: a TelevisionInput value. Directional results select a
  * channel; TELEVISION_INPUT_ADVANCE_TEXT continues the current text and
  * TELEVISION_INPUT_TURN_OFF leaves the television.
@@ -4138,7 +4138,7 @@ int GetReadLetterCount(void);
  *
  * 通过电视观看界面显示一段节目文本，并等待导航操作。它与 ShowTalkMessage 不同，
  * 会返回供调用脚本切换频道或退出节目使用的观看界面操作值。
- * 参数：message 为当前脚本 mary_text_table 中的字符串。
+ * 参数：message 为当前脚本文本声明中的字符串。
  * 返回值：TelevisionInput。方向键结果用于选择频道；
  * TELEVISION_INPUT_ADVANCE_TEXT 继续当前文本，TELEVISION_INPUT_TURN_OFF
  * 离开电视界面。

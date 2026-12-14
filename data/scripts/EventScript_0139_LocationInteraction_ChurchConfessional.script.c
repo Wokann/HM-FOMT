@@ -166,7 +166,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                                 break;
                                         }
                                         break;
-                                    mary_dead_jump:
+                                    script_dead_jump:
                                     case CHOICE_OPTION_3:
                                         var_1 = RandomIntInclusive(0, 9);
                                         switch (var_1)
@@ -301,7 +301,7 @@ void EventScript_0139_LocationInteraction_ChurchConfessional(void)
                                         {
                                             case 0:
                                                 ShowTalkMessage(gText_LocationInteraction_ChurchConfessional_ForgivesSleepingLateAndReducesFatigue);
-                                                ChangePlayerStaminaAndFatigue(0, mary_negated_int(-2));
+                                                ChangePlayerStaminaAndFatigue(0, NEG(2));
                                                 break;
                                             case 1:
                                             case 2:

@@ -51,7 +51,7 @@ void EventScript_0816_AchievementEvent_Collection_HarvestGoddessJewelsExchange(v
     ShowPlayerHoldingTool(ITEM_TOOL_GEM_GODDESS);
     WaitFrames(50);
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    if (GetPlayerHeldToolStackCount() == mary_negated_int(ITEM_TOOL_STACK_NOT_PRESENT))
+    if (GetPlayerHeldToolStackCount() == NEG(-ITEM_TOOL_STACK_NOT_PRESENT))
     {
         SetPlayerHeldTool(ITEM_TOOL_GEM_GODDESS, 1);
     }

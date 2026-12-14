@@ -17,7 +17,7 @@ void EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_MARY, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_MARY, X(440), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
@@ -49,7 +49,7 @@ void EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery(void)
     SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_MARY);
-    AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
+    AddMarriageCandidateLove(ENTITY_MARY, NEG(2000));
     VarSet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

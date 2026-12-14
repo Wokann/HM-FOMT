@@ -26,7 +26,7 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                 switch (var_0)
                 {
                     case PROMPT_CHOICE_OPTION_1:
-                        if (GetPlayerHeldToolStackCount() == mary_negated_int(ITEM_TOOL_STACK_NOT_PRESENT))
+                        if (GetPlayerHeldToolStackCount() == NEG(-ITEM_TOOL_STACK_NOT_PRESENT))
                         {
                             SetPlayerHeldTool(ITEM_TOOL_BLUE_FEATHER, 1);
                             ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ThankYouVeryMuch);
@@ -39,7 +39,7 @@ void EventScript_0470_ShopEvent_Supermarket_BlueFeatherPurchase(void)
                         }
                         else
                         {
-                            if (GetFirstFreeRucksackToolSlot() != mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+                            if (GetFirstFreeRucksackToolSlot() != NEG(-RUCKSACK_SLOT_NOT_FOUND))
                             {
                                 AddToolToRucksack(ITEM_TOOL_BLUE_FEATHER, 1);
                                 ShowTalkMessage(gText_ShopEvent_Supermarket_BlueFeatherPurchase_ThankYouVeryMuch);

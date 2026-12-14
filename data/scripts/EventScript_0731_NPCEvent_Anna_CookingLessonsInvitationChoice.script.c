@@ -172,8 +172,8 @@ void EventScript_0731_NPCEvent_Anna_CookingLessonsInvitationChoice(void)
             SetTalkNameplateCharacter(ENTITY_ANNA);
             ShowTalkMessage(gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaBeginsCakeRecipeDiscussion);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_ANNA, NEG(10));
+            AddNpcFriendship(ENTITY_MANNA, NEG(10));
             break;
     }
     MarkNpcSpokenTo(ENTITY_ANNA);

@@ -33,7 +33,7 @@ void EventScript_0645_FamilyEvent_Elli_PlayerBirthdayDinner(void)
         }
         else
         {
-            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }

@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectInn2FWestTable[] =
-        "Tisch{Press}";
-};
+const char gText_LocationInteraction_InspectInn2FWestTable[] =
+    "Tisch{Press}";

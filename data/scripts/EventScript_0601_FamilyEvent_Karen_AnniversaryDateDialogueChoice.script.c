@@ -36,7 +36,7 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
         }
         else
         {
-            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }
@@ -52,7 +52,7 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_KAREN);
@@ -112,7 +112,7 @@ void EventScript_0601_FamilyEvent_Karen_AnniversaryDateDialogueChoice(void)
             }
             break;
         case CHOICE_OPTION_3:
-            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_KAREN);

@@ -170,7 +170,7 @@ void help()
            "fomtscript decompile input [library] [-o output] [--all | --script-id ID | --offset N]\n"
            "fomtscript import input-rom source -o output-rom [--script-id ID] [--address N]\n"
            "fomtscript analyse-callable-shapes input-rom [-o output]\n"
-           "fomtscript generate-script-table symbols MARY_TARGET output\n"
+           "fomtscript generate-script-table symbols GAME_REGION output\n"
            "fomtscript generate-symbols fomt-jp fomt-us fomt-eu fomt-de mfomt-jp mfomt-us output-dir\n\n"
            "Common: --charmap path, -D NAME[=VALUE], --constants path, --script-table path.\n"
            "FoMTScript C: repeat -I DIR to add a quoted include search directory.\n"
@@ -572,7 +572,7 @@ std::string callable_header(const ConstScope &scope)
     std::map<std::uint32_t, std::pair<std::string, Callable>> calls;
     for (auto &entry : scope.callables)
         calls[entry.second.id] = entry;
-    std::string out = "mary_callable_table\n{\n";
+    std::string out = "script_callable_table\n{\n";
     if (!calls.empty())
         for (std::uint64_t id = 0; id <= calls.rbegin()->first; ++id)
         {
@@ -631,15 +631,11 @@ void decompile(const Arguments &args)
     auto native = identify_rom(bytes);
     auto opts = options(args.defines);
     if (native)
-    {
-        if (auto selected = selected_target(opts); selected && *selected != native->target)
-            throw std::runtime_error("selected target differs from ROM header");
-        opts.define(native->target);
-    }
+        define_target(opts, native->target);
     auto target = selected_target(opts);
     if (args.flag("script-c") && !target)
         throw std::runtime_error(
-            "FoMTScript C export requires one MARY_* target or a recognized ROM header");
+            "FoMTScript C export requires a game and region or a recognized ROM header");
     auto names = header_names(target ? *target : "");
     auto map = charmap(args, opts);
     auto library = args.path("library"), constants = args.path("constants");
@@ -664,7 +660,7 @@ void decompile(const Arguments &args)
     if (library)
     {
         library_source = read_text(*library);
-        if (library_source.find("mary_callable_table") != std::string::npos ||
+        if (library_source.find("script_callable_table") != std::string::npos ||
             library_source.find("#include") != std::string::npos)
         {
             callable_headers = preprocess_file(library_source, *library, opts, { args.include_dirs, {} });
@@ -779,7 +775,9 @@ void decompile(const Arguments &args)
     std::string includes;
     if (args.flag("script-c"))
     {
-        includes = "#define " + *target + "\n";
+        auto split = target->find('_');
+        includes = "#define GAME_" + target->substr(0, split) + "\n#define REGION_" +
+                   target->substr(split + 1) + "\n";
         if (destination)
         {
             auto headers = root / "include";
@@ -829,8 +827,8 @@ void decompile(const Arguments &args)
             if (args.flag("script-c"))
             {
                 if (!destination)
-                    text += "mary_script(" + std::to_string(entry.id) + ") ";
-                text += "void " + name + "(void)\n{\n    mary_ir\n    {\n";
+                    text += "script(" + std::to_string(entry.id) + ") ";
+                text += "void " + name + "(void)\n{\n    script_ir\n    {\n";
             }
             else
                 text += "script " + std::to_string(entry.id) + " " + name + "\n{\n    ir\n    {\n";
@@ -901,9 +899,9 @@ int run(const std::vector<std::string> &input)
     if (args.command == "generate-script-table")
     {
         if (args.positional.size() != 3)
-            throw std::runtime_error("generate-script-table requires SYMBOLS MARY_TARGET OUTPUT");
+            throw std::runtime_error("generate-script-table requires SYMBOLS GAME_REGION OUTPUT");
         Options opts;
-        opts.define(args.positional[1]);
+        define_target(opts, args.positional[1]);
         auto symbols = parse_text_name_table(read_text(fs::u8path(args.positional[0])), opts);
         write_text(fs::u8path(args.positional[2]),
                    render_script_table(symbols.script_table(), false));

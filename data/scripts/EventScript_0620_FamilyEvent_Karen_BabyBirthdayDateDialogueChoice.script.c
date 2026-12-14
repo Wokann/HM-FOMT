@@ -32,8 +32,8 @@ void EventScript_0620_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice(void)
             switch (var_0)
             {
                 case CHOICE_OPTION_1:
-                    AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
-                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
+                    AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
+                    AddNpcFriendship(ENTITY_CHILD, NEG(10));
                     CloseTalkWindow();
                     OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_KAREN);
@@ -54,8 +54,8 @@ void EventScript_0620_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice(void)
                     JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                     break;
                 case CHOICE_OPTION_2:
-                    AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-2000));
-                    AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
+                    AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
+                    AddNpcFriendship(ENTITY_CHILD, NEG(10));
                     CloseTalkWindow();
                     OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_KAREN);

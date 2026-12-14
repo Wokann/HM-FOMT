@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectTrashBasket[] =
-        "クズ入れ{Press}";
-};
+const char gText_LocationInteraction_InspectTrashBasket[] =
+    "クズ入れ{Press}";

@@ -229,7 +229,7 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
     }
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_CLOSE_DOOR);
-    ChangePlayerStaminaAndFatigue(20, mary_negated_int(-20));
+    ChangePlayerStaminaAndFatigue(20, NEG(20));
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);
     WaitFrames(10);
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_WATERING_CAN_POUR);

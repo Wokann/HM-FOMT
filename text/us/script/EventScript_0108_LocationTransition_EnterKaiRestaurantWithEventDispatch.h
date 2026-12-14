@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationTransition_EnterKaiRestaurantWithEventDispatch_DoorIsLocked[] =
-        "It's locked...{Press}";
-};
+const char gText_LocationTransition_EnterKaiRestaurantWithEventDispatch_DoorIsLocked[] =
+    "It's locked...{Press}";

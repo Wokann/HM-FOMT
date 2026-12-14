@@ -151,7 +151,7 @@ void EventScript_0403_SystemMenu_FestivalCalendar(void)
                 }
                 break;
             case SEASON_WINTER:
-                mary_switch_compact (VarGet(VAR_DAY))
+                script_switch_compact (VarGet(VAR_DAY))
                 {
                     case DAY_01:
                     case DAY_02:

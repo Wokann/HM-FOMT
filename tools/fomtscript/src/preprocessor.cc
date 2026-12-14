@@ -152,17 +152,6 @@ std::string render(const Tokens &tokens)
     return result;
 }
 
-std::vector<std::string> target_aliases(std::string_view name)
-{
-    for (auto game : { "FOMT", "MFOMT" })
-        for (auto region : { "JP", "US", "EU", "DE" })
-            if (!(std::string_view(game) == "MFOMT" &&
-                  (std::string_view(region) == "EU" || std::string_view(region) == "DE")) &&
-                name == "MARY_" + std::string(game) + "_" + region)
-                return { "MARY_" + std::string(game), "REGION_" + std::string(region) };
-    return {};
-}
-
 void define_macro(std::string_view text, std::size_t line, Macros &macros)
 {
     auto tokens = tokenize(text, line);
@@ -215,14 +204,7 @@ void define_macro(std::string_view text, std::size_t line, Macros &macros)
     for (auto &t : macro.replacement)
         if (t.text == "#")
             fail(line, "macro stringification and token pasting are unsupported");
-    const auto aliases = target_aliases(name);
-    if (!aliases.empty())
-        for (const auto &entry : macros)
-            if (entry.first != name && !target_aliases(entry.first).empty())
-                fail(line, "FoMTScript C target " + name + " conflicts with " + entry.first);
     macros[name] = std::move(macro);
-    for (const auto &alias : aliases)
-        macros.try_emplace(alias, Macro{ std::nullopt, { token("1") } });
 }
 
 Tokens expand(Tokens tokens, const Macros &macros, std::size_t line, unsigned depth = 0)
@@ -687,8 +669,6 @@ void Options::define(std::string_view definition)
     validate_name(name, 0);
     defines[std::string(name)] =
         eq == std::string_view::npos ? "1" : std::string(definition.substr(eq + 1));
-    for (const auto &alias : target_aliases(name))
-        defines[alias] = "1";
 }
 
 Preprocessed preprocess(std::string_view source, const Options &options, const Macros &inherited)

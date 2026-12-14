@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectEllenHouseTable[] =
-        "Table{Press}";
-};
+const char gText_LocationInteraction_InspectEllenHouseTable[] =
+    "Table{Press}";

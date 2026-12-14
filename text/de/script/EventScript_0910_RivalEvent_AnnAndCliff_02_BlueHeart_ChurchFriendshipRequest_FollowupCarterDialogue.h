@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest_FollowupCarterDialogue_CarterTrustsAnnToHelpCliff[] =
-        "Auf Ann ist Verlass.{Press}";
-};
+const char gText_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest_FollowupCarterDialogue_CarterTrustsAnnToHelpCliff[] =
+    "Auf Ann ist Verlass.{Press}";

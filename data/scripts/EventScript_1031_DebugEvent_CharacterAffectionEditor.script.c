@@ -36,7 +36,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_POPURI, NEG(1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -73,7 +73,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_ANN, NEG(1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -114,7 +114,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_ELLI, NEG(1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -155,7 +155,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_MARY, NEG(1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -196,7 +196,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_KAREN, NEG(1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -237,7 +237,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_2:
-                                        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-1000));
+                                        AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, NEG(1000));
                                         var_2 = 0;
                                         break;
                                     case PROMPT_CHOICE_OPTION_3:
@@ -293,7 +293,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_LILLIA, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -323,7 +323,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_RICK, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_RICK, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -357,7 +357,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_POPURI, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_POPURI, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -387,7 +387,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_KAI, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_KAI, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -428,7 +428,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_DOCTOR, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_DOCTOR, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -458,7 +458,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_ELLI, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -492,7 +492,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_STU, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -522,7 +522,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_ELLEN, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -563,7 +563,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_KAREN, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -593,7 +593,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_JEFF, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -627,7 +627,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_SASHA, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -672,7 +672,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_BARLEY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -702,7 +702,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_MAY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_MAY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -736,7 +736,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_SAIBARA, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_SAIBARA, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -766,7 +766,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_GRAY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_GRAY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -807,7 +807,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_DUKE, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -837,7 +837,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_MANNA, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -871,7 +871,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_THOMAS, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -901,7 +901,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_HARRIS, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -942,7 +942,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_BASIL, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -972,7 +972,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_ANNA, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1006,7 +1006,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_MARY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_MARY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1036,7 +1036,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_CARTER, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1077,7 +1077,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_DOUG, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1107,7 +1107,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_ANN, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_ANN, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1141,7 +1141,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_CLIFF, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_CLIFF, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1186,7 +1186,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_WON, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_WON, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1216,7 +1216,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_GOURMET, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_GOURMET, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1250,7 +1250,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_GOTZ, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_GOTZ, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1280,7 +1280,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_ZACK, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_ZACK, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1321,7 +1321,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_HARVEST_GODDESS, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_HARVEST_GODDESS, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1351,7 +1351,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_STAID, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_STAID, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1385,7 +1385,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_NAPPY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_NAPPY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1415,7 +1415,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_BOLD, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_BOLD, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1456,7 +1456,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_CHEF, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_CHEF, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1486,7 +1486,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_AQUA, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_AQUA, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1520,7 +1520,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_HOGGY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_HOGGY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1550,7 +1550,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_TIMID, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_TIMID, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1591,7 +1591,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_VAN, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_VAN, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1621,7 +1621,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_LOU_OR_RUBY, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_LOU_OR_RUBY, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:
@@ -1655,7 +1655,7 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_2:
-                                                AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
+                                                AddNpcFriendship(ENTITY_CHILD, NEG(10));
                                                 var_2 = 0;
                                                 break;
                                             case PROMPT_CHOICE_OPTION_3:

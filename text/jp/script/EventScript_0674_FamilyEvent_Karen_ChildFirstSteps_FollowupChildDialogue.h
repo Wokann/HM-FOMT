@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_FamilyEvent_Karen_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerDaDa[] =
-        "だぁ。{Press}";
-};
+const char gText_FamilyEvent_Karen_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerDaDa[] =
+    "だぁ。{Press}";

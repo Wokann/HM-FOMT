@@ -241,11 +241,11 @@ void EventScript_0786_NPCEvent_DougAndDuke_ArgumentChoice(void)
             SetEntityFacing(ENTITY_ANN, FACING_DOWN);
             HideEntityEmote(ENTITY_DOUG);
             HideEntityEmote(ENTITY_DUKE);
-            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
-            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
+            AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
+            AddNpcFriendship(ENTITY_THOMAS, NEG(10));
+            AddNpcFriendship(ENTITY_HARRIS, NEG(10));
+            AddNpcFriendship(ENTITY_DOUG, NEG(10));
+            AddNpcFriendship(ENTITY_DUKE, NEG(10));
             VarSet(VAR_DOUG_AND_DUKE_ARGUMENT_CHOICE, DOUG_DUKE_ARGUMENT_DO_NOT_INTERVENE);
             break;
     }

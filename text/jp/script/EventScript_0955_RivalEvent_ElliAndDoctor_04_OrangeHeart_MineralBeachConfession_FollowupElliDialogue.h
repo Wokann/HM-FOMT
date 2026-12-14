@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_FollowupElliDialogue_ElliRemainsSpeechlessAndBlushing[] =
-        "……………{Press}";
-};
+const char gText_RivalEvent_ElliAndDoctor_04_OrangeHeart_MineralBeachConfession_FollowupElliDialogue_ElliRemainsSpeechlessAndBlushing[] =
+    "……………{Press}";

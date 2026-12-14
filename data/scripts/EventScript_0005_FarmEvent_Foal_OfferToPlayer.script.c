@@ -78,7 +78,7 @@ void EventScript_0005_FarmEvent_Foal_OfferToPlayer(void)
         SetTalkNameplateCharacter(ENTITY_BARLEY);
         ShowTalkMessage(gText_FarmEvent_Foal_OfferToPlayer_Barley_DeclinedResponse);
         CloseTalkWindow();
-        AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_BARLEY, NEG(10));
         SetEntityFacing(ENTITY_PLAYER, FACING_RIGHT);
         SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);
         SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);

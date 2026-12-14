@@ -65,7 +65,7 @@ void EventScript_0806_NPCEvent_Zack_GivesFishingRod(void)
     ShowTalkMessage(gText_NPCEvent_Zack_GivesFishingRod_ZackOffersFriendsFishingRod);
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ZACK);
-    if (GetPlayerHeldToolId() == mary_negated_int(ITEM_TOOL_NOT_PRESENT))
+    if (GetPlayerHeldToolId() == NEG(-ITEM_TOOL_NOT_PRESENT))
     {
         SetPlayerHeldTool(ITEM_TOOL_FISHING_ROD_IRON, 1);
     }

@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest_FollowupCarterDialogue_CarterTrustsAnnToHelpCliff[] =
-        "We can count on Ann.{Press}";
-};
+const char gText_RivalEvent_AnnAndCliff_02_BlueHeart_ChurchFriendshipRequest_FollowupCarterDialogue_CarterTrustsAnnToHelpCliff[] =
+    "We can count on Ann.{Press}";

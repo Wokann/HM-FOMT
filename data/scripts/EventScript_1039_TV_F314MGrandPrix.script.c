@@ -506,6 +506,6 @@ void EventScript_1039_TV_F314MGrandPrix(void)
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:
             break;
-        mary_dead_jump:
+        script_dead_jump:
     }
 }

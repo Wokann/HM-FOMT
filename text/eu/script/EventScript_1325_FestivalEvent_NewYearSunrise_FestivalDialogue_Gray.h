@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_FestivalEvent_NewYearSunrise_FestivalDialogue_Gray[] =
-        ".....I'm so tired...{Press}";
-};
+const char gText_FestivalEvent_NewYearSunrise_FestivalDialogue_Gray[] =
+    ".....I'm so tired...{Press}";

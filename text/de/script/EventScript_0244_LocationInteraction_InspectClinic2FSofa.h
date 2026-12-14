@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectClinic2FSofa[] =
-        "Sofa{Press}";
-};
+const char gText_LocationInteraction_InspectClinic2FSofa[] =
+    "Sofa{Press}";

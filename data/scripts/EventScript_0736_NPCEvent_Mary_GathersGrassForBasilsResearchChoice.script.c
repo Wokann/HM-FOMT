@@ -100,7 +100,7 @@ void EventScript_0736_NPCEvent_Mary_GathersGrassForBasilsResearchChoice(void)
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
             ShowTalkMessage(gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_MARY, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_MARY, NEG(10));
             break;
     }
     SetEntityFacing(ENTITY_MARY, FACING_LEFT);

@@ -198,10 +198,10 @@ void EventScript_0660_FamilyEvent_Ann_Childbirth(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_ANN, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_ANN, X(440), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IN_BED);
     CreatePlayerChildEntity();
-    SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_NEWBORN);
     SetEntityPosition(ENTITY_DOUG, X(408), Y(124), FACING_RIGHT);
     SetEntityAnimation(ENTITY_DOUG, ANIMATION_DOUG_IDLE);

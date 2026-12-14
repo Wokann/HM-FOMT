@@ -50,7 +50,7 @@ void EventScript_0285_TV_Shopping_PhoneOrder(void)
                     case PROMPT_CHOICE_OPTION_2:
                         CloseTalkWindow();
                         return;
-                    mary_dead_jump:
+                    script_dead_jump:
                 }
                 ShowTalkMessage(gText_TV_Shopping_PhoneOrder_TVShoppingNetworkGreeting);
                 switch (GetTVShoppingSelection())
@@ -395,7 +395,7 @@ void EventScript_0285_TV_Shopping_PhoneOrder(void)
                         ShowTalkMessage(gText_TV_Shopping_PhoneOrder_NoItemAvailableForSale);
                         CloseTalkWindow();
                         return;
-                    mary_dead_jump:
+                    script_dead_jump:
                 }
             }
         }

@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InnAnnRoomLocked[] =
-        "カギがかかっている…{Press}";
-};
+const char gText_LocationInteraction_InnAnnRoomLocked[] =
+    "カギがかかっている…{Press}";

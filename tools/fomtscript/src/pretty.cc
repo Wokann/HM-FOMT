@@ -217,7 +217,7 @@ class Formatter
                     << '\n';
                 break;
             case Statement::AssignNoDiscard:
-                out << (c ? "mary_nodisc(" : "nodisc ") << s.name << ' ' << s.operation << ' '
+                out << (c ? "script_nodisc(" : "nodisc ") << s.name << ' ' << s.operation << ' '
                     << expression(s.expression) << (c ? ");" : "") << '\n';
                 break;
             case Statement::Expression:
@@ -256,7 +256,7 @@ class Formatter
                     << (c ? ");" : "") << '\n';
                 break;
             case Statement::Switch:
-                out << (c ? (s.compact ? "mary_switch_compact (" : "switch (")
+                out << (c ? (s.compact ? "script_switch_compact (" : "switch (")
                           : (s.compact ? "switch compact " : "switch "))
                     << expression(s.expression) << (c ? ")" : "") << '\n'
                     << pad(n) << "{\n";
@@ -272,8 +272,8 @@ class Formatter
                             out << pad(n + 1)
                                 << (branch.kind == SwitchCase::Default ? "default:"
                                     : branch.kind == SwitchCase::ImplicitDefault
-                                        ? "mary_implicit_default:"
-                                        : "mary_dead_jump:")
+                                        ? "script_implicit_default:"
+                                        : "script_dead_jump:")
                                 << '\n';
                         statements(branch.body, n + 2);
                         if ((branch.kind == SwitchCase::Values ||
@@ -311,7 +311,7 @@ class Formatter
             case Statement::Break:
                 if (c && controls.empty())
                     throw std::runtime_error("break has no enclosing control construct");
-                out << (c && !controls.back() ? "mary_break_switch" : "break") << semicolon << '\n';
+                out << (c && !controls.back() ? "script_break_switch" : "break") << semicolon << '\n';
                 break;
             case Statement::JumpIndirect:
                 if (c)
@@ -415,21 +415,16 @@ std::string format_script_c(const std::string &name,
             break;
         ++texts;
     }
-    if (texts)
+    for (std::size_t i = 0; i < texts; ++i)
     {
-        out << "mary_text_table\n{\n";
-        for (std::size_t i = 0; i < texts; ++i)
-        {
-            auto &entry = statements[i].declarations[0];
-            out << "    const char " << entry.first << "[] =\n";
-            auto fragments = string_fragments(entry.second->bytes, map);
-            for (std::size_t j = 0; j < fragments.size(); ++j)
-                out << "        \"" << fragments[j] << '"' << (j + 1 == fragments.size() ? ";" : "")
-                    << '\n';
-            if (i + 1 != texts)
-                out << '\n';
-        }
-        out << "};\n";
+        auto &entry = statements[i].declarations[0];
+        out << "const char " << entry.first << "[] =\n";
+        auto fragments = string_fragments(entry.second->bytes, map);
+        for (std::size_t j = 0; j < fragments.size(); ++j)
+            out << "    \"" << fragments[j] << '"' << (j + 1 == fragments.size() ? ";" : "")
+                << '\n';
+        if (i + 1 != texts)
+            out << '\n';
     }
     if (text_table)
     {
@@ -439,7 +434,7 @@ std::string format_script_c(const std::string &name,
     else if (texts)
         out << '\n';
     if (id)
-        out << "mary_script(" << *id << ") ";
+        out << "script(" << *id << ") ";
     out << "void " << name << "(void)\n{\n";
     std::vector<Statement> body(statements.begin() + texts, statements.end());
     out << format_statements(body, true, 1, map) << "}\n";

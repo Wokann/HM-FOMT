@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_RivalEvent_ElliAndDoctor_01_BlackHeart_ClinicMisunderstanding_FollowupElliDialogue_ElliSighsInDisappointment[] =
-        "はぁ………{Press}";
-};
+const char gText_RivalEvent_ElliAndDoctor_01_BlackHeart_ClinicMisunderstanding_FollowupElliDialogue_ElliSighsInDisappointment[] =
+    "はぁ………{Press}";

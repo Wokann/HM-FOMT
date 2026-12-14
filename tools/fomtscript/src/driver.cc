@@ -11,8 +11,10 @@ namespace fomtscript
 {
 namespace
 {
-const std::vector<std::string> targets{ "MARY_FOMT_JP", "MARY_FOMT_US",  "MARY_FOMT_EU",
-                                        "MARY_FOMT_DE", "MARY_MFOMT_JP", "MARY_MFOMT_US" };
+constexpr const char *target_flags[] = {
+    "GAME_FOMT", "GAME_MFOMT", "REGION_JP", "REGION_US", "REGION_EU", "REGION_DE"
+};
+
 std::vector<std::size_t> text_offsets(const Bytes &riff)
 {
     if (riff.size() < 12 || read_u32(riff, 4) != riff.size())
@@ -50,33 +52,54 @@ std::vector<std::size_t> text_offsets(const Bytes &riff)
 
 std::optional<std::string> selected_target(const Options &options)
 {
-    std::optional<std::string> result;
-    for (auto &target : targets)
-        if (options.defines.count(target))
-        {
-            if (result)
-                return std::nullopt;
-            result = target;
-        }
-    return result;
+    std::string game, region;
+    for (std::string_view flag : target_flags)
+    {
+        if (!options.defines.count(std::string(flag)))
+            continue;
+        auto &part = flag.front() == 'G' ? game : region;
+        if (!part.empty())
+            throw std::runtime_error("conflicting game or region definitions");
+        part = flag.substr(flag.find('_') + 1);
+    }
+    if (game.empty() || region.empty())
+        return std::nullopt;
+    if (game == "MFOMT" && region != "JP" && region != "US")
+        throw std::runtime_error("MFoMT only supports JP and US");
+    return game + "_" + region;
 }
+
+void define_target(Options &options, const std::string &target)
+{
+    auto split = target.find('_');
+    if (split == std::string::npos)
+        throw std::runtime_error("expected GAME_REGION, for example FOMT_US");
+    options.define("GAME_" + target.substr(0, split));
+    options.define("REGION_" + target.substr(split + 1));
+    if (selected_target(options) != target)
+        throw std::runtime_error("unsupported script target: " + target);
+}
+
 Options source_options(const std::vector<std::string> &defines, std::string_view source)
 {
     Options options;
     for (auto &define : defines)
         options.define(define);
-    if (std::none_of(targets.begin(), targets.end(), [&](const auto &target)
-        { return options.defines.count(target); }))
-        for (const auto &[name, macro] : scan_source_preamble(source, options).macros)
-            if (std::find(targets.begin(), targets.end(), name) != targets.end())
-                options.define(name);
     if (!selected_target(options))
-        throw std::runtime_error("FoMTScript C source must select exactly one MARY_* ROM target");
+    {
+        const auto preamble = scan_source_preamble(source, options);
+        for (auto flag : target_flags)
+            if (preamble.macros.count(flag))
+                options.define(flag);
+    }
+    if (!selected_target(options))
+        throw std::runtime_error("select one game and region, for example -D GAME_FOMT -D REGION_US");
     return options;
 }
+
 HeaderNames header_names(std::string_view target)
 {
-    std::string prefix = target.substr(0, 11) == "MARY_MFOMT_" ? "mfomt" : "fomt";
+    std::string prefix = target.substr(0, 6) == "MFOMT_" ? "mfomt" : "fomt";
     return { prefix + "_constants.h",
              prefix + "_callables.h",
              prefix + "_scripts.h" };
@@ -153,9 +176,8 @@ std::optional<Charmap> source_charmap(const SourceRequest &request, const Option
 
 void require_target(const Preprocessed &source, const Options &options, const fs::path &path)
 {
-    auto target = selected_target(options);
-    for (const auto &name : targets)
-        if (bool(source.macros.count(name)) != (name == *target))
+    for (auto flag : target_flags)
+        if (source.macros.count(flag) != options.defines.count(flag))
             throw std::runtime_error("input selects a different FoMTScript C target: " + path.u8string());
 }
 
@@ -196,12 +218,12 @@ void capture_metadata(const Options &options, Metadata &metadata, Preprocessed &
                 header.locations.at(tokens.front().line).file != include.file)
                 continue;
             const auto &word = tokens.front().text;
-            if (word == "mary_callable_table")
+            if (word == "script_callable_table")
                 table = Callables;
-            else if (word == "mary_script_table")
+            else if (word == "script_table")
                 table = Scripts;
-            else if (word == "typedef" || word == "enum" || word == "mary_typed_identity" ||
-                     word == "mary_type_subset" || word == "mary_var_type")
+            else if (word == "typedef" || word == "enum" || word == "script_typed_identity" ||
+                     word == "script_type_subset" || word == "script_var_type")
                 table = Constants;
             else
                 continue;
@@ -423,7 +445,7 @@ void bundle(const SourceRequest &request, const fs::path &output, bool split)
 std::string render_script_table(const ScriptTable &table, bool guarded)
 {
     std::string source =
-        guarded ? "#if defined(MARY_C)\nmary_script_table\n{\n" : "mary_script_table\n{\n";
+        guarded ? "#if defined(FOMTSCRIPT)\nscript_table\n{\n" : "script_table\n{\n";
     for (std::size_t id = 0; id < table.slots.size(); ++id)
         source += "    /* 0x" + hex(id, 4) + " */ " +
                   (table.slots[id] ? *table.slots[id] : "NULL") + ",\n";

@@ -76,7 +76,7 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
             CloseTalkWindow();
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
             WaitFrames(60);

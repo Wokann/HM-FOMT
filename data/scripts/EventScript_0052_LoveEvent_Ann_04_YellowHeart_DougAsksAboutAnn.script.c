@@ -158,7 +158,7 @@ void EventScript_0052_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn(void)
             VarSet(VAR_ANN_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
-            AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_DOUG, NEG(10));
             MoveEntityOffMap(ENTITY_ANN);
             CloseTalkWindow();
             ShowEntityEmote(ENTITY_DOUG, ENTITY_EMOTE_THINKING, FALSE);

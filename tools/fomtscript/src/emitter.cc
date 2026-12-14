@@ -214,14 +214,14 @@ struct Emitter
                         fail("typed identity requires one argument");
                     expression(e.args[0], scope);
                 }
-                else if (e.name == "mary_negated_int")
+                else if (e.name == "NEG")
                 {
                     if (e.args.size() != 1)
-                        fail("mary_negated_int requires one argument");
+                        fail("NEG requires one argument");
                     auto value = constant(e.args[0], scope);
                     if (!value || !std::holds_alternative<Integer>(*value))
-                        fail("mary_negated_int requires an integer constant");
-                    ins(Op::PushInt, apply_integer_operator("-", 0, std::get<Integer>(*value)));
+                        fail("NEG requires an integer constant");
+                    ins(Op::PushInt, std::get<Integer>(*value));
                     ins(Op::Neg);
                 }
                 else

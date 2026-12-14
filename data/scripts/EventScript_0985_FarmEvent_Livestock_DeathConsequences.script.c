@@ -70,59 +70,59 @@ void EventScript_0985_FarmEvent_Livestock_DeathConsequences(void)
                 SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             }
             RemoveLivestockDeadFromNeglect();
-            AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_RICK, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_POPURI, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_MAY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_SAIBARA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_GRAY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_MARY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_THOMAS, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_STU, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_DOCTOR, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_CLIFF, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_ANN, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_KAI, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_GOTZ, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_ZACK, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_WON, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_GOURMET, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_HARVEST_GODDESS, mary_negated_int(-3) * var_7);
+            AddNpcFriendship(ENTITY_LILLIA, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_RICK, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_POPURI, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_BARLEY, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_MAY, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_SAIBARA, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_GRAY, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_DUKE, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_MANNA, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_BASIL, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_ANNA, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_MARY, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_THOMAS, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_HARRIS, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_ELLEN, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_STU, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_JEFF, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_SASHA, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_KAREN, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_DOCTOR, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_ELLI, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_CARTER, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_CLIFF, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_DOUG, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_ANN, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_KAI, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_GOTZ, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_ZACK, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_WON, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_GOURMET, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_HARVEST_GODDESS, NEG(3) * var_7);
             if (VarGet(VAR_VAN_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
             {
-                AddNpcFriendship(ENTITY_VAN, mary_negated_int(-3) * var_7);
+                AddNpcFriendship(ENTITY_VAN, NEG(3) * var_7);
             }
             if (VarGet(VAR_LOU_OR_RUBY_INTRODUCTION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
             {
-                AddNpcFriendship(ENTITY_LOU_OR_RUBY, mary_negated_int(-3) * var_7);
+                AddNpcFriendship(ENTITY_LOU_OR_RUBY, NEG(3) * var_7);
             }
-            AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_STAID, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_NAPPY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_BOLD, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_CHEF, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_AQUA, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_HOGGY, mary_negated_int(-3) * var_7);
-            AddNpcFriendship(ENTITY_TIMID, mary_negated_int(-3) * var_7);
-            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-300) * var_7);
-            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-300) * var_7);
-            AddMarriageCandidateLove(ENTITY_KAREN, mary_negated_int(-300) * var_7);
-            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-300) * var_7);
-            AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-300) * var_7);
-            AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, mary_negated_int(-300) * var_7);
+            AddNpcFriendship(ENTITY_CHILD, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_STAID, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_NAPPY, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_BOLD, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_CHEF, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_AQUA, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_HOGGY, NEG(3) * var_7);
+            AddNpcFriendship(ENTITY_TIMID, NEG(3) * var_7);
+            AddMarriageCandidateLove(ENTITY_POPURI, NEG(300) * var_7);
+            AddMarriageCandidateLove(ENTITY_MARY, NEG(300) * var_7);
+            AddMarriageCandidateLove(ENTITY_KAREN, NEG(300) * var_7);
+            AddMarriageCandidateLove(ENTITY_ELLI, NEG(300) * var_7);
+            AddMarriageCandidateLove(ENTITY_ANN, NEG(300) * var_7);
+            AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, NEG(300) * var_7);
         }
         if (var_3)
         {

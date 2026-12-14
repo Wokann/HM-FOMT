@@ -395,16 +395,16 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                     var_2 = 1;
                     break;
                 case NPC_INTERACTION_DISLIKED_GIFT:
-                    var_2 = mary_negated_int(-3);
+                    var_2 = NEG(3);
                     break;
                 case NPC_INTERACTION_HATED_GIFT:
-                    var_2 = mary_negated_int(-9);
+                    var_2 = NEG(9);
                     break;
                 case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                     var_2 = 1;
                     break;
                 case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                    var_2 = mary_negated_int(-3);
+                    var_2 = NEG(3);
                     break;
                 case NPC_INTERACTION_ACCESSORY:
                     var_2 = 3;
@@ -431,16 +431,16 @@ void EventScript_1022_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock(void)
                     var_2 = 0;
                     break;
                 case NPC_INTERACTION_DISLIKED_GIFT:
-                    var_2 = mary_negated_int(-3);
+                    var_2 = NEG(3);
                     break;
                 case NPC_INTERACTION_HATED_GIFT:
-                    var_2 = mary_negated_int(-9);
+                    var_2 = NEG(9);
                     break;
                 case NPC_INTERACTION_FAVORABLE_ANIMAL_RESPONSE:
                     var_2 = 0;
                     break;
                 case NPC_INTERACTION_UNFAVORABLE_ANIMAL_RESPONSE:
-                    var_2 = mary_negated_int(-3);
+                    var_2 = NEG(3);
                     break;
                 case NPC_INTERACTION_ACCESSORY:
                     var_2 = 1;

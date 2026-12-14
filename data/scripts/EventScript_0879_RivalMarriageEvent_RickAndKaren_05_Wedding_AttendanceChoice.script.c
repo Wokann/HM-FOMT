@@ -7,7 +7,7 @@
 void EventScript_0879_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice(void)
 {
     int var_0, var_1;
-    mary_nodisc(var_1 = 1);
+    script_nodisc(var_1 = 1);
     var_1 = 0;
     ChangeMap(MAP_CHURCH, X(184), Y(320));
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_WEDDING);

@@ -119,27 +119,27 @@ std::optional<NativeScriptLayout> identify_rom(const Bytes &rom)
         code(rom.begin() + 0xac, rom.begin() + 0xb0);
     if (title == std::string("BOKUMONOGBA\0", 12) && code == "A4NJ")
         return NativeScriptLayout{
-            "MARY_FOMT_JP", 0x0f8230, 1329, { 0x03f510, 0x0df4d4, 0x0dfce0 }
+            "FOMT_JP", 0x0f8230, 1329, { 0x03f510, 0x0df4d4, 0x0dfce0 }
         };
     if (title == "HARVESTMOGBA" && code == "A4NE")
         return NativeScriptLayout{
-            "MARY_FOMT_US", 0x0f89d4, 1329, { 0x03f89c, 0x0dfd20, 0x0e0534 }
+            "FOMT_US", 0x0f89d4, 1329, { 0x03f89c, 0x0dfd20, 0x0e0534 }
         };
     if (title == "HARVESTMOGBA" && code == "A4NP")
         return NativeScriptLayout{
-            "MARY_FOMT_EU", 0x0f8a20, 1329, { 0x03f8b0, 0x0dfd6c, 0x0e0580 }
+            "FOMT_EU", 0x0f8a20, 1329, { 0x03f8b0, 0x0dfd6c, 0x0e0580 }
         };
     if (title == "HARVESTMOGER" && code == "A4ND")
         return NativeScriptLayout{
-            "MARY_FOMT_DE", 0x0f8ebc, 1329, { 0x03f794, 0x0dfc84, 0x0e0498 }
+            "FOMT_DE", 0x0f8ebc, 1329, { 0x03f794, 0x0dfc84, 0x0e0498 }
         };
     if (title == std::string("BOKUMONOGBA\0", 12) && code == "BFGJ")
         return NativeScriptLayout{
-            "MARY_MFOMT_JP", 0x10145c, 1416, { 0x03f7e4, 0x0e7d64, 0x0e8578 }
+            "MFOMT_JP", 0x10145c, 1416, { 0x03f7e4, 0x0e7d64, 0x0e8578 }
         };
     if (title == std::string("HM MFOM USA\0", 12) && code == "BFGE")
         return NativeScriptLayout{
-            "MARY_MFOMT_US", 0x1014bc, 1416, { 0x03fa88, 0x0e8254, 0x0e8a68 }
+            "MFOMT_US", 0x1014bc, 1416, { 0x03fa88, 0x0e8254, 0x0e8a68 }
         };
     return std::nullopt;
 }

@@ -29,7 +29,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                 break;
             case TELEVISION_INPUT_TURN_OFF:
                 break;
-            mary_dead_jump:
+            script_dead_jump:
         }
     }
     else
@@ -48,7 +48,7 @@ void EventScript_1041_TV_HarvestGoddessNumberGuessing(void)
                 break;
             case TELEVISION_INPUT_TURN_OFF:
                 break;
-            mary_dead_jump:
+            script_dead_jump:
         }
         do
         {

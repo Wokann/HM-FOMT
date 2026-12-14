@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectAjaWinery1FKitchenCabinet[] =
-        "Küchenschrank{Press}";
-};
+const char gText_LocationInteraction_InspectAjaWinery1FKitchenCabinet[] =
+    "Küchenschrank{Press}";

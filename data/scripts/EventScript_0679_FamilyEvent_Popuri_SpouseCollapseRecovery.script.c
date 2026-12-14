@@ -17,7 +17,7 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_POPURI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+    SetEntityPosition(ENTITY_POPURI, X(440), Y(NEG(48)), FACING_DOWN);
     SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
@@ -49,7 +49,7 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_SETTLE_IN_BED);
     WaitFrames(60);
     MarkNpcSpokenTo(ENTITY_POPURI);
-    AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
+    AddMarriageCandidateLove(ENTITY_POPURI, NEG(2000));
     VarSet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     RefreshAllNpcSchedules();
 }

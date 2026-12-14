@@ -33,7 +33,7 @@ void EventScript_0359_LocationInteraction_FarmhouseVaseFlowerDiscardChoice(void)
         }
         else
         {
-            if (GetVaseArticleId() != mary_negated_int(ITEM_ARTICLE_NOT_PRESENT))
+            if (GetVaseArticleId() != NEG(-ITEM_ARTICLE_NOT_PRESENT))
             {
                 OpenTalkWindow();
                 var_0 = ShowTalkPromptWith2Choices(gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_ConfirmDiscardFlowers, gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_Yes, gText_LocationInteraction_FarmhouseVaseFlowerDiscardChoice_No);
@@ -46,7 +46,7 @@ void EventScript_0359_LocationInteraction_FarmhouseVaseFlowerDiscardChoice(void)
                         break;
                     case PROMPT_CHOICE_OPTION_2:
                         return;
-                    mary_dead_jump:
+                    script_dead_jump:
                 }
             }
             else

@@ -29,7 +29,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
@@ -66,7 +66,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_NORMAL);
@@ -118,7 +118,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
@@ -159,7 +159,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CLIFF_NORMAL);
@@ -187,7 +187,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ZACK_NORMAL);
@@ -218,7 +218,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
@@ -249,7 +249,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_STAID_SCARED);
@@ -295,7 +295,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_NAPPY_SCARED);
@@ -341,7 +341,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BOLD_SCARED);
@@ -395,7 +395,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CHEF_SCARED);
@@ -445,7 +445,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_AQUA_SCARED);
@@ -495,7 +495,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_HOGGY_SCARED);
@@ -545,7 +545,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_TIMID_SCARED);
@@ -595,7 +595,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
@@ -630,7 +630,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_GOURMET_AFRAID);
@@ -658,7 +658,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLEN_NORMAL);
@@ -692,7 +692,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
@@ -733,7 +733,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_STU_NORMAL);
@@ -771,7 +771,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
@@ -805,7 +805,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAREN_NORMAL);
@@ -846,7 +846,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_SASHA_NORMAL);
@@ -887,7 +887,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
@@ -921,7 +921,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
@@ -959,7 +959,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
@@ -984,7 +984,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BASIL_NORMAL);
@@ -1018,7 +1018,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
@@ -1059,7 +1059,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ANNA_NORMAL);
@@ -1097,7 +1097,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_WON_NORMAL);
@@ -1128,7 +1128,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
@@ -1159,7 +1159,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_HARRIS_NORMAL);
@@ -1190,7 +1190,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
@@ -1224,7 +1224,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MANNA_NORMAL);
@@ -1262,7 +1262,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
@@ -1290,7 +1290,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_KAI_NORMAL);
@@ -1318,7 +1318,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
@@ -1349,7 +1349,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
@@ -1385,7 +1385,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
@@ -1413,7 +1413,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MAY_NORMAL);
@@ -1447,7 +1447,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
@@ -1485,7 +1485,7 @@ void EventScript_1048_TV_MineralTownFriends_CharacterProfiles(void)
                 case TELEVISION_INPUT_ADVANCE_TEXT:
                 case TELEVISION_INPUT_TURN_OFF:
                     break;
-                mary_dead_jump:
+                script_dead_jump:
             }
             OpenTalkWindow();
             ShowSlowTalkMessage(gText_TV_MineralTownFriends_SeriesLoop_NextCycleTeaser);

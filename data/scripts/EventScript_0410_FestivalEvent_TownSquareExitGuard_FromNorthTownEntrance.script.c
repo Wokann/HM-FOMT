@@ -7,7 +7,7 @@
 void EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance(void)
 {
     int var_0, var_1, var_2, var_3, unused_4, unused_5, unused_6, var_7;
-    mary_nodisc(var_7 = 1);
+    script_nodisc(var_7 = 1);
     var_0 = VarGet(VAR_SEASON);
     var_1 = VarGet(VAR_DAY);
     var_2 = VarGet(VAR_HOUR);

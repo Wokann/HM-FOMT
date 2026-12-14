@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_NPCEvent_Zack_GivesFishingRod_FollowupZackDialogue_ZackEncouragesPlayerToCatchFish[] =
-        "そいつで釣りまくってくれ！{Press}";
-};
+const char gText_NPCEvent_Zack_GivesFishingRod_FollowupZackDialogue_ZackEncouragesPlayerToCatchFish[] =
+    "そいつで釣りまくってくれ！{Press}";

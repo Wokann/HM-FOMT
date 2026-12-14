@@ -34,7 +34,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                 switch (var_0)
                 {
                     case CHOICE_OPTION_1:
-                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
                         CloseTalkWindow();
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_ANN);
@@ -91,7 +91,7 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
+                        AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
                         CloseTalkWindow();
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_ANN);
@@ -161,8 +161,8 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
-                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
-                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
+                        AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
+                        AddNpcFriendship(ENTITY_CHILD, NEG(10));
                         CloseTalkWindow();
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_ANN);
@@ -183,8 +183,8 @@ void EventScript_0644_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice(void)
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
-                        AddMarriageCandidateLove(ENTITY_ANN, mary_negated_int(-2000));
-                        AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
+                        AddMarriageCandidateLove(ENTITY_ANN, NEG(2000));
+                        AddNpcFriendship(ENTITY_CHILD, NEG(10));
                         CloseTalkWindow();
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_ANN);

@@ -23,7 +23,7 @@ void EventScript_1050_TV_HarvestGoddessMathQuiz(void)
             break;
         case TELEVISION_INPUT_TURN_OFF:
             break;
-        mary_dead_jump:
+        script_dead_jump:
     }
     OpenTalkWindow();
     ShowInstantTalkMessage(gText_TV_HarvestGoddessMathQuiz_InputWarning);

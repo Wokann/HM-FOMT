@@ -467,16 +467,16 @@ void EventScript_0999_NPCEvent_Staid_DialogueAndWorkChoices(void)
                         var_1 = 1;
                         break;
                     case HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case HARVEST_SPRITE_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL:
                         var_1 = 1;
                         break;
                     case HARVEST_SPRITE_INTERACTION_ADULT_ANIMAL:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case HARVEST_SPRITE_INTERACTION_ACCESSORY:
                         var_1 = 9;
@@ -503,16 +503,16 @@ void EventScript_0999_NPCEvent_Staid_DialogueAndWorkChoices(void)
                         var_1 = 0;
                         break;
                     case HARVEST_SPRITE_INTERACTION_DISLIKED_GIFT:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case HARVEST_SPRITE_INTERACTION_HATED_GIFT:
-                        var_1 = mary_negated_int(-9);
+                        var_1 = NEG(9);
                         break;
                     case HARVEST_SPRITE_INTERACTION_YOUNG_ANIMAL:
                         var_1 = 0;
                         break;
                     case HARVEST_SPRITE_INTERACTION_ADULT_ANIMAL:
-                        var_1 = mary_negated_int(-3);
+                        var_1 = NEG(3);
                         break;
                     case HARVEST_SPRITE_INTERACTION_ACCESSORY:
                         var_1 = 3;

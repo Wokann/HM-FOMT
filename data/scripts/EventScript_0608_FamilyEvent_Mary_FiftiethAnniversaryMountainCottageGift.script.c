@@ -35,7 +35,7 @@ void EventScript_0608_FamilyEvent_Mary_FiftiethAnniversaryMountainCottageGift(vo
         }
         else
         {
-            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }

@@ -10,7 +10,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
     if (VarGet(VAR_FARMHOUSE_UPGRADE_LEVEL) == FARMHOUSE_UPGRADE_ORIGINAL)
     {
         ChangeMap(MAP_FARMHOUSE, X(200), Y(48));
-        SetEntityPosition(ENTITY_PLAYER, X(200), Y(mary_negated_int(-46)), FACING_DOWN);
+        SetEntityPosition(ENTITY_PLAYER, X(200), Y(NEG(46)), FACING_DOWN);
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
     }
     else
@@ -18,7 +18,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
         if (VarGet(VAR_FARMHOUSE_UPGRADE_LEVEL) == FARMHOUSE_UPGRADE_FIRST_EXTENSION)
         {
             ChangeMap(MAP_FARMHOUSE, X(320), Y(48));
-            SetEntityPosition(ENTITY_PLAYER, X(320), Y(mary_negated_int(-46)), FACING_DOWN);
+            SetEntityPosition(ENTITY_PLAYER, X(320), Y(NEG(46)), FACING_DOWN);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
         }
         else
@@ -26,42 +26,42 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
             if (VarGet(VAR_FARMHOUSE_UPGRADE_LEVEL) == FARMHOUSE_UPGRADE_SECOND_EXTENSION)
             {
                 ChangeMap(MAP_FARMHOUSE, X(384), Y(48));
-                SetEntityPosition(ENTITY_PLAYER, X(384), Y(mary_negated_int(-46)), FACING_DOWN);
+                SetEntityPosition(ENTITY_PLAYER, X(384), Y(NEG(46)), FACING_DOWN);
                 SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
             }
         }
     }
     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
     {
-        SetEntityPosition(ENTITY_KAREN, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+        SetEntityPosition(ENTITY_KAREN, X(440), Y(NEG(48)), FACING_DOWN);
         SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IN_BED);
     }
     else
     {
         if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
         {
-            SetEntityPosition(ENTITY_POPURI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_POPURI, X(440), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED);
         }
         else
         {
             if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                SetEntityPosition(ENTITY_ANN, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+                SetEntityPosition(ENTITY_ANN, X(440), Y(NEG(48)), FACING_DOWN);
                 SetEntityAnimation(ENTITY_ANN, ANIMATION_ANN_IN_BED);
             }
             else
             {
                 if (VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    SetEntityPosition(ENTITY_MARY, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+                    SetEntityPosition(ENTITY_MARY, X(440), Y(NEG(48)), FACING_DOWN);
                     SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IN_BED);
                 }
                 else
                 {
                     if (VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        SetEntityPosition(ENTITY_ELLI, X(440), Y(mary_negated_int(-48)), FACING_DOWN);
+                        SetEntityPosition(ENTITY_ELLI, X(440), Y(NEG(48)), FACING_DOWN);
                         SetEntityAnimation(ENTITY_ELLI, ANIMATION_ELLI_IN_BED);
                     }
                 }
@@ -72,12 +72,12 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
     {
         if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
         {
-            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_SLEEPING);
         }
         else
         {
-            SetEntityPosition(ENTITY_CHILD, X(416), Y(mary_negated_int(-48)), FACING_DOWN);
+            SetEntityPosition(ENTITY_CHILD, X(416), Y(NEG(48)), FACING_DOWN);
             SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_INFANT_SLEEPING);
         }
     }
@@ -92,7 +92,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
         SetTalkNameplateCharacter(ENTITY_KAREN);
         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_KarenSearchesSleepingPlayersRucksack);
         CloseTalkWindow();
-        if (GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+        if (GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
         {
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_KAREN);
@@ -129,7 +129,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
             SetTalkNameplateCharacter(ENTITY_MARY);
             ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_MarySearchesSleepingPlayersRucksack);
             CloseTalkWindow();
-            if (GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+            if (GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
             {
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_MARY);
@@ -170,7 +170,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                 ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack);
 #endif
                 CloseTalkWindow();
-                if (GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+                if (GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
                 {
                     OpenTalkWindow();
                     SetTalkNameplateCharacter(ENTITY_ANN);
@@ -211,7 +211,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                     ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack);
 #endif
                     CloseTalkWindow();
-                    if (GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+                    if (GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
                     {
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_POPURI);
@@ -252,7 +252,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                         ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_Shared_AnnPopuriAndElliSearchSleepingPlayersRucksack);
 #endif
                         CloseTalkWindow();
-                        if (GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+                        if (GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
                         {
                             OpenTalkWindow();
                             SetTalkNameplateCharacter(ENTITY_ELLI);
@@ -289,7 +289,7 @@ void EventScript_1299_FestivalEvent_WinterThanksgiving_RucksackFull(void)
                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                             ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_RucksackFull_HarvestGoddessFindsPlayerAsleep);
                             CloseTalkWindow();
-                            if (GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+                            if (GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
                             {
                                 OpenTalkWindow();
                                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);

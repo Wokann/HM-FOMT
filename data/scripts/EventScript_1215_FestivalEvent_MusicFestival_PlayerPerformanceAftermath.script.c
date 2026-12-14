@@ -10,7 +10,7 @@ void EventScript_1215_FestivalEvent_MusicFestival_PlayerPerformanceAftermath(voi
     PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_MUSIC_FESTIVAL);
     SetEntityPosition(ENTITY_MAY, X(264), Y(195), FACING_UP);
     SetEntityAnimation(ENTITY_MAY, ANIMATION_MAY_IDLE);
-    SetEntityPosition(ENTITY_MARY, X(264), Y(mary_negated_int(-62)), FACING_UP);
+    SetEntityPosition(ENTITY_MARY, X(264), Y(NEG(62)), FACING_UP);
     SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_MUSIC_FESTIVAL_IDLE);
     SetEntityPosition(ENTITY_STU, X(296), Y(195), FACING_UP);
     SetEntityAnimation(ENTITY_STU, ANIMATION_STU_IDLE);

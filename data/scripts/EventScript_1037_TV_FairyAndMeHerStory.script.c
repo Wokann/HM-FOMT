@@ -138,6 +138,6 @@ void EventScript_1037_TV_FairyAndMeHerStory(void)
         case TELEVISION_INPUT_ADVANCE_TEXT:
         case TELEVISION_INPUT_TURN_OFF:
             break;
-        mary_dead_jump:
+        script_dead_jump:
     }
 }

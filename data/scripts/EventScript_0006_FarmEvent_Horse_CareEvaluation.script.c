@@ -144,7 +144,7 @@ void EventScript_0006_FarmEvent_Horse_CareEvaluation(void)
         WaitForEntityMovement(ENTITY_FARM_HORSE);
         MoveEntityOffMap(ENTITY_BARLEY);
         MoveEntityOffMap(ENTITY_FARM_HORSE);
-        AddNpcFriendship(ENTITY_BARLEY, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_BARLEY, NEG(10));
         RemoveFarmHorse(FALSE, 0);
         VarSet(VAR_BARLEY_HORSE_YEAR_EVALUATION_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }

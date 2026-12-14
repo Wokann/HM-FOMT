@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectKappaPainting[] =
-        "かっぱの絵{Press}";
-};
+const char gText_LocationInteraction_InspectKappaPainting[] =
+    "かっぱの絵{Press}";

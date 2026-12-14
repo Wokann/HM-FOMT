@@ -312,8 +312,8 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 PlacePlayerAtFarmhouseBed();
                 SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 SetGameTime(17, 0);
-                AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
-                AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-10));
+                AddNpcFriendship(ENTITY_DUKE, NEG(10));
+                AddNpcFriendship(ENTITY_MANNA, NEG(10));
                 FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             }
             else

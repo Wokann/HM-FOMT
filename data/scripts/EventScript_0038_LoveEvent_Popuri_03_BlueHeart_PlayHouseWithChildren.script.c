@@ -142,7 +142,7 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
         case CHOICE_OPTION_1:
             AddMarriageCandidateLove(ENTITY_POPURI, 3000);
             AddNpcFriendship(ENTITY_MAY, 20);
-            AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_STU, NEG(10));
             AddNpcFriendship(ENTITY_CARTER, 20);
             CloseTalkWindow();
             OpenTalkWindow();
@@ -344,8 +344,8 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
             break;
         case CHOICE_OPTION_2:
             AddNpcFriendship(ENTITY_MAY, 20);
-            AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_STU, NEG(10));
+            AddNpcFriendship(ENTITY_CARTER, NEG(10));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_CARTER_AFRAID);

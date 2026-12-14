@@ -36,11 +36,11 @@ void EventScript_0533_LocationInteraction_MountainCottageBedSleepChoice(void)
                 WaitFrames(12);
                 MoveEntityXToQ16(ENTITY_PLAYER, X(GetEntityX(ENTITY_PLAYER) + 16), ENTITY_MOVE_SPEED_Q16_HALF_PIXEL_PER_FRAME);
                 WaitFrames(32);
-                SetEntityPosition(ENTITY_PLAYER, X(200), Y(mary_negated_int(-46)), FACING_DOWN);
+                SetEntityPosition(ENTITY_PLAYER, X(200), Y(NEG(46)), FACING_DOWN);
                 SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SLEEPING_IN_BED);
                 WaitFrames(30);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-                ChangePlayerStaminaAndFatigue(50, mary_negated_int(-5));
+                ChangePlayerStaminaAndFatigue(50, NEG(5));
                 JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                 break;
             case PROMPT_CHOICE_OPTION_2:

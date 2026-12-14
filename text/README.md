@@ -98,7 +98,7 @@ FoMTScript resolves the quoted path relative to the including file, then searche
 the `-I` directories in order. Make passes `text/<region>/script/` as a search
 directory and tracks the resolved headers as bundle dependencies. A script
 and its text header may have different names. Each header preserves the
-complete `mary_text_table` and its declaration order.
+original STR order through its file-level `const char` declarations.
 
 Do not embed item-text literals in C/C++ info-table initializers.  Every
 name/description pointer field must reference a gText_* symbol defined by the

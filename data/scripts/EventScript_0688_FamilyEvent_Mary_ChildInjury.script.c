@@ -54,8 +54,8 @@ void EventScript_0688_FamilyEvent_Mary_ChildInjury(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
-            AddNpcFriendship(ENTITY_CHILD, mary_negated_int(-10));
+            AddMarriageCandidateLove(ENTITY_MARY, NEG(2000));
+            AddNpcFriendship(ENTITY_CHILD, NEG(10));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_MARY);

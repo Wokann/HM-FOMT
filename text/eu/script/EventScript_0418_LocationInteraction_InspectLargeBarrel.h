@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectLargeBarrel[] =
-        "Large Barrel{Press}";
-};
+const char gText_LocationInteraction_InspectLargeBarrel[] =
+    "Large Barrel{Press}";

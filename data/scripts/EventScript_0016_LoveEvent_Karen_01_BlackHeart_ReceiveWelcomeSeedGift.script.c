@@ -171,7 +171,7 @@ void EventScript_0016_LoveEvent_Karen_01_BlackHeart_ReceiveWelcomeSeedGift(void)
             ShowPlayerHoldingTool(ITEM_TOOL_SEEDS_GRASS);
             WaitFrames(60);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-            if (GetFirstFreeRucksackToolSlot() != mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+            if (GetFirstFreeRucksackToolSlot() != NEG(-RUCKSACK_SLOT_NOT_FOUND))
             {
                 AddToolToRucksack(ITEM_TOOL_SEEDS_GRASS, 1);
             }

@@ -60,7 +60,7 @@ void EventScript_0740_NPCEvent_Harris_AjaLetterAdviceChoice(void)
                     CloseTalkWindow();
                     break;
                 case CHOICE_OPTION_2:
-                    AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-20));
+                    AddNpcFriendship(ENTITY_HARRIS, NEG(20));
                     VarSet(VAR_HARRIS_AJA_LETTER_ADVICE_CHOICE, HARRIS_AJA_LETTER_ADVICE_THINK_FOR_YOURSELF);
                     CloseTalkWindow();
                     OpenTalkWindow();

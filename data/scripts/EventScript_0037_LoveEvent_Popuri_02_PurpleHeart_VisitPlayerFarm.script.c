@@ -26,7 +26,7 @@ void EventScript_0037_LoveEvent_Popuri_02_PurpleHeart_VisitPlayerFarm(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddMarriageCandidateLove(ENTITY_POPURI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_POPURI, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_POPURI_AFRAID);

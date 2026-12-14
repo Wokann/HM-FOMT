@@ -7,7 +7,7 @@
 void EventScript_0532_FestivalEvent_MoonViewingOrNewYearSunrise_ExitGuard(void)
 {
     int var_0, var_1;
-    mary_nodisc(var_1 = 1);
+    script_nodisc(var_1 = 1);
     switch (VarGet(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX))
     {
         case FESTIVAL_MOON_VIEWING_PARTNER_KAREN:

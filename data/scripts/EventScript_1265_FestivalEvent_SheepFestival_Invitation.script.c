@@ -18,7 +18,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
     SetEntityPosition(ENTITY_BARLEY, X(228), Y(145), FACING_UP);
     SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    var_1 = mary_negated_int(ANIMAL_SLOT_NOT_SELECTED);
+    var_1 = NEG(-ANIMAL_SLOT_NOT_SELECTED);
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
     SetTalkNameplateCharacter(ENTITY_BARLEY);
@@ -82,7 +82,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
                     CloseTalkWindow();
                     FadeOutScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     var_1 = SelectFestivalAnimal(FESTIVAL_ANIMAL_SHEEP);
-                    if (var_1 != mary_negated_int(ANIMAL_SLOT_NOT_SELECTED))
+                    if (var_1 != NEG(-ANIMAL_SLOT_NOT_SELECTED))
                     {
                         SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_SHEEP, var_1);
                         SetEntityPosition(ENTITY_BARLEY, X(242), Y(145), FACING_UP);
@@ -95,9 +95,9 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
                 }
                 else
                 {
-                    var_1 = mary_negated_int(ANIMAL_SLOT_NOT_SELECTED);
+                    var_1 = NEG(-ANIMAL_SLOT_NOT_SELECTED);
                 }
-                if (var_1 == mary_negated_int(ANIMAL_SLOT_NOT_SELECTED))
+                if (var_1 == NEG(-ANIMAL_SLOT_NOT_SELECTED))
                 {
                     OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
@@ -116,7 +116,7 @@ void EventScript_1265_FestivalEvent_SheepFestival_Invitation(void)
             }
         }
     }
-    if (var_1 == mary_negated_int(ANIMAL_SLOT_NOT_SELECTED))
+    if (var_1 == NEG(-ANIMAL_SLOT_NOT_SELECTED))
     {
         SetEntityAnimation(ENTITY_BARLEY, ANIMATION_BARLEY_WALK);
         SetEntityFacing(ENTITY_BARLEY, FACING_RIGHT);

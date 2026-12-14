@@ -69,7 +69,7 @@ void EventScript_0076_LoveEvent_Elli_04_YellowHeart_DiscussRaisingStu(void)
     switch (var_0)
     {
         case CHOICE_OPTION_1:
-            AddMarriageCandidateLove(ENTITY_ELLI, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_ELLI, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_ELLI_AFRAID);

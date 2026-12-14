@@ -39,7 +39,7 @@ void rejects(Function function, const char *message)
 void source_roundtrip()
 {
     Options options;
-    options.define("MARY_FOMT_US");
+    define_target(options, "FOMT_US");
     auto scope = parse_constant_header(R"(
 #define PACK(season, day) ((season) | ((day) << 2))
 typedef enum Season { SPRING = 0, SUMMER = 1, } Season;
@@ -47,23 +47,20 @@ typedef enum Date { DATE_TEST = PACK(SUMMER, 19), } Date;
 )", options);
     require(scope.integer_constant("DATE_TEST") == 77, "function macro constant changed");
     auto calls = parse_callable_table(R"(
-mary_callable_table { Print, ReadValue, }
+script_callable_table { Print, ReadValue, }
 void Print(const char *text);
 int ReadValue(int index);
 )", options, scope);
-    auto table = parse_script_table("mary_script_table { NULL, Example, }", options);
-    for (std::string type : { "ScriptId", "MaryScriptId" })
+    auto table = parse_script_table("script_table { NULL, Example, }", options);
     {
-        auto constants = parse_constant_header("typedef int " + type + ";", options);
+        auto constants = parse_constant_header("typedef int ScriptId;", options);
         table.add_constants(constants);
-        require(constants.typed_constants.at({ type, 1 }) == "Example", "script ID type lost");
+        require(constants.typed_constants.at({ "ScriptId", 1 }) == "Example", "script ID type lost");
     }
     auto map = Charmap::parse("41=A\n42=B\n43=C\n0D=\\r\n0A=\\n\n05={Press}\n");
     auto source = R"(
-mary_text_table
-{
-    const char Message[] = "A\r\n" "B{Press}";
-}
+const char Message[] = "A\r\n" "B{Press}";
+
 void Example(void)
 {
     int value;
@@ -103,7 +100,7 @@ void Example(void)
     require(encode_script(again.at(0).script) == expected, "FoMTScript C source round trip changed bytes");
     std::string header;
     auto body = format_script_c("Example", statements, &map, 1, &header);
-    require(header.find("mary_text_table") == 0 && body.find("mary_script(1)") == 0,
+    require(header.find("const char ") == 0 && body.find("script(1)") == 0,
             "separate text table did not leave a plain script body");
     auto split = parse_script_c(header + body, options, calls.scope, nullptr, &map);
     require(encode_script(split.at(0).script) == expected, "separate text table changed bytes");
@@ -111,7 +108,7 @@ void Example(void)
     auto old = parse_legacy(legacy, &map, calls.scope);
     require(encode_script(old.scripts.at(0).script) == expected, "legacy source round trip changed bytes");
 
-    auto raw = "mary_script(1) void Example(void) { mary_ir {" + format_ir(decoded) + "} }";
+    auto raw = "script(1) void Example(void) { script_ir {" + format_ir(decoded) + "} }";
     auto numbered = parse_script_c(raw, options, {}, nullptr, nullptr);
     require(encode_script(numbered.at(0).script) == expected, "numbered IR depends on original tables");
     require(numbered[0].text_names.size() == decoded.strings.size(), "raw IR omitted text symbols");
@@ -120,12 +117,17 @@ void Example(void)
 void indirect_jump()
 {
     Options options;
-    auto calls = parse_callable_table("mary_callable_table { ReadOffset, } int ReadOffset(void);",
+    auto calls = parse_callable_table("script_callable_table { ReadOffset, } int ReadOffset(void);",
                                       options, {});
     auto compile = [&](const std::string &body) {
-        auto source = "mary_script(1) void Example(void) { " + body + " }";
+        auto source = "script(1) void Example(void) { " + body + " }";
         return encode_script(parse_script_c(source, options, calls.scope, nullptr, nullptr).at(0).script);
     };
+    auto negated = compile("goto *NEG(10);");
+    Bytes negate_code{0x23, 10, 0x10, 0x1F, 0x20, 0, 0, 0};
+    require(read_u32(negated, 20) == negate_code.size() &&
+                std::equal(negate_code.begin(), negate_code.end(), negated.begin() + 24),
+            "NEG must keep the pushed operand and a separate negation");
     auto fixed = compile("goto *3;");
     Bytes code{0x23, 3, 0x1F, 0x20};
     require(read_u32(fixed, 20) == code.size() && std::equal(code.begin(), code.end(), fixed.begin() + 24),
@@ -134,7 +136,7 @@ void indirect_jump()
     {
         auto script = decode_script(bytes);
         auto ir = format_ir(script);
-        require(ir.find("JmpIndirect()") != std::string::npos && compile("mary_ir {" + ir + "}") == bytes,
+        require(ir.find("JmpIndirect()") != std::string::npos && compile("script_ir {" + ir + "}") == bytes,
                 "indirect jump changed in IR");
         auto statements = decompile_script(script, calls.scope, "Example");
         auto source = format_script_c("Example", statements, nullptr, 1);
@@ -154,7 +156,7 @@ void indirect_jump()
 void preprocessing_and_encoding()
 {
     Options options;
-    options.define("MARY_FOMT_JP");
+    define_target(options, "FOMT_JP");
     auto source = R"(
 #define SUM(a,b) ((a) + (b))
 #define ALIAS SUM
@@ -188,7 +190,7 @@ invalid
 void source_mapping()
 {
     Options options;
-    options.define("MARY_FOMT_JP");
+    define_target(options, "FOMT_JP");
     auto source = std::string(R"(#if 0
 #include "test.h"
 #endif
@@ -197,7 +199,7 @@ void source_mapping()
 #else
 #define THRESHOLD 24
 #endif
-mary_script(4) void Preview(void)
+script(4) void Preview(void)
 {
     int hour = 15;
     if (hour > THRESHOLD)

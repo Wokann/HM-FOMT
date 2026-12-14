@@ -1,8 +1,5 @@
-mary_text_table
-{
-    const char gText_FamilyEvent_Doug_BirthdayGiftFromAnn_Followup_DougPraisesAnnAndResolvesToWorkForHer[] =
-        "むすめってのはいいもんだ\r\n"
-        "なぁ。{Press}\p"
-        "よし、あいつのために仕事\r\n"
-        "がんばるか！{Press}";
-};
+const char gText_FamilyEvent_Doug_BirthdayGiftFromAnn_Followup_DougPraisesAnnAndResolvesToWorkForHer[] =
+    "むすめってのはいいもんだ\r\n"
+    "なぁ。{Press}\p"
+    "よし、あいつのために仕事\r\n"
+    "がんばるか！{Press}";

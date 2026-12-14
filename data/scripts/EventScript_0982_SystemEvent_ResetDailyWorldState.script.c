@@ -17,16 +17,16 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             ChangePlayerStaminaAndFatigue(10, 0);
             break;
         case ITEM_ARTICLE_FLOWER_PINK_CAT:
-            ChangePlayerStaminaAndFatigue(0, mary_negated_int(-5));
+            ChangePlayerStaminaAndFatigue(0, NEG(5));
             break;
         case ITEM_ARTICLE_FLOWER_MAGIC_BLUE:
             ChangePlayerStaminaAndFatigue(3, 0);
             break;
         case ITEM_ARTICLE_FLOWER_MAGIC_RED:
-            ChangePlayerStaminaAndFatigue(0, mary_negated_int(-10));
+            ChangePlayerStaminaAndFatigue(0, NEG(10));
             break;
         case ITEM_ARTICLE_FLOWER_TOY:
-            ChangePlayerStaminaAndFatigue(0, mary_negated_int(-7));
+            ChangePlayerStaminaAndFatigue(0, NEG(7));
             break;
     }
     VarSet(VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY, FALSE);
@@ -1023,11 +1023,11 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         ClearEntityEventScript(ENTITY_JEFF);
         ClearEntityEventScript(ENTITY_KAREN);
         ClearEntityEventScript(ENTITY_SASHA);
-        AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-10));
-        AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
-        AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-10));
-        AddNpcFriendship(ENTITY_JEFF, mary_negated_int(-10));
-        AddNpcFriendship(ENTITY_SASHA, mary_negated_int(-10));
+        AddNpcFriendship(ENTITY_KAREN, NEG(10));
+        AddNpcFriendship(ENTITY_CARTER, NEG(10));
+        AddNpcFriendship(ENTITY_LILLIA, NEG(10));
+        AddNpcFriendship(ENTITY_JEFF, NEG(10));
+        AddNpcFriendship(ENTITY_SASHA, NEG(10));
         SetNpcFriendship(ENTITY_RICK, 100);
         VarSet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
     }
@@ -1050,10 +1050,10 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 ClearEntityEventScript(ENTITY_KAREN);
                 ClearEntityEventScript(ENTITY_CARTER);
                 ClearEntityEventScript(ENTITY_KAI);
-                AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
-                AddNpcFriendship(ENTITY_LILLIA, mary_negated_int(-10));
-                AddNpcFriendship(ENTITY_RICK, mary_negated_int(-10));
-                AddNpcFriendship(ENTITY_KAREN, mary_negated_int(-10));
+                AddNpcFriendship(ENTITY_CARTER, NEG(10));
+                AddNpcFriendship(ENTITY_LILLIA, NEG(10));
+                AddNpcFriendship(ENTITY_RICK, NEG(10));
+                AddNpcFriendship(ENTITY_KAREN, NEG(10));
                 SetNpcFriendship(ENTITY_POPURI, 100);
                 VarSet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
             }
@@ -1076,10 +1076,10 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                         ClearEntityEventScript(ENTITY_DUKE);
                         ClearEntityEventScript(ENTITY_MANNA);
                         ClearEntityEventScript(ENTITY_CARTER);
-                        AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
-                        AddNpcFriendship(ENTITY_MANNA, mary_negated_int(-10));
-                        AddNpcFriendship(ENTITY_DUKE, mary_negated_int(-10));
-                        AddNpcFriendship(ENTITY_DOUG, mary_negated_int(-10));
+                        AddNpcFriendship(ENTITY_CARTER, NEG(10));
+                        AddNpcFriendship(ENTITY_MANNA, NEG(10));
+                        AddNpcFriendship(ENTITY_DUKE, NEG(10));
+                        AddNpcFriendship(ENTITY_DOUG, NEG(10));
                         SetNpcFriendship(ENTITY_ANN, 100);
                         SetNpcFriendship(ENTITY_CLIFF, 100);
                         VarSet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
@@ -1103,10 +1103,10 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                                 ClearEntityEventScript(ENTITY_CARTER);
                                 ClearEntityEventScript(ENTITY_GRAY);
                                 ClearEntityEventScript(ENTITY_SAIBARA);
-                                AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
-                                AddNpcFriendship(ENTITY_SAIBARA, mary_negated_int(-10));
-                                AddNpcFriendship(ENTITY_ANNA, mary_negated_int(-10));
-                                AddNpcFriendship(ENTITY_BASIL, mary_negated_int(-10));
+                                AddNpcFriendship(ENTITY_CARTER, NEG(10));
+                                AddNpcFriendship(ENTITY_SAIBARA, NEG(10));
+                                AddNpcFriendship(ENTITY_ANNA, NEG(10));
+                                AddNpcFriendship(ENTITY_BASIL, NEG(10));
                                 SetNpcFriendship(ENTITY_MARY, 100);
                                 SetNpcFriendship(ENTITY_GRAY, 100);
                                 VarSet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
@@ -1130,10 +1130,10 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                                         ClearEntityEventScript(ENTITY_STU);
                                         ClearEntityEventScript(ENTITY_HARRIS);
                                         ClearEntityEventScript(ENTITY_CARTER);
-                                        AddNpcFriendship(ENTITY_CARTER, mary_negated_int(-10));
-                                        AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
-                                        AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
-                                        AddNpcFriendship(ENTITY_HARRIS, mary_negated_int(-10));
+                                        AddNpcFriendship(ENTITY_CARTER, NEG(10));
+                                        AddNpcFriendship(ENTITY_ELLEN, NEG(10));
+                                        AddNpcFriendship(ENTITY_STU, NEG(10));
+                                        AddNpcFriendship(ENTITY_HARRIS, NEG(10));
                                         SetNpcFriendship(ENTITY_ELLI, 100);
                                         SetNpcFriendship(ENTITY_DOCTOR, 100);
                                         VarSet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);

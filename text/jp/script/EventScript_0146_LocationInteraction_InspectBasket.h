@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectBasket[] =
-        "かご{Press}";
-};
+const char gText_LocationInteraction_InspectBasket[] =
+    "かご{Press}";

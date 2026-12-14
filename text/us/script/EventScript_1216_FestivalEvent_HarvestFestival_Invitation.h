@@ -1,11 +1,8 @@
-mary_text_table
-{
-    const char gText_FestivalEvent_HarvestFestival_Invitation_ThomasDialogue[] =
-        "Hi, {Player}. \r\n"
-        "Tomorrow at 10AM is the\r\n"
-        "Harvest Festival. {Press}\p"
-        "Everyone brings something \r\n"
-        "to add to the big pot. {Press}\p"
-        "Bring something good, now!\r\n"
-        "See you there. {Press}";
-};
+const char gText_FestivalEvent_HarvestFestival_Invitation_ThomasDialogue[] =
+    "Hi, {Player}. \r\n"
+    "Tomorrow at 10AM is the\r\n"
+    "Harvest Festival. {Press}\p"
+    "Everyone brings something \r\n"
+    "to add to the big pot. {Press}\p"
+    "Bring something good, now!\r\n"
+    "See you there. {Press}";

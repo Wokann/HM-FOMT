@@ -209,8 +209,8 @@ void EventScript_0709_NPCEvent_Popuri_PlansLilliaBirthdayGift(void)
             SetTalkNameplateCharacter(ENTITY_ZACK);
             ShowTalkMessage(gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackCriticizesPlayerForNotKeepingSecrets);
             CloseTalkWindow();
-            AddNpcFriendship(ENTITY_POPURI, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_ZACK, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_POPURI, NEG(10));
+            AddNpcFriendship(ENTITY_ZACK, NEG(10));
             break;
     }
     SetEntityFacing(ENTITY_POPURI, FACING_UP);

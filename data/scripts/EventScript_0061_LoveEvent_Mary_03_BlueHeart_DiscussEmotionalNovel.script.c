@@ -149,7 +149,7 @@ void EventScript_0061_LoveEvent_Mary_03_BlueHeart_DiscussEmotionalNovel(void)
             VarSet(VAR_MARY_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
-            AddMarriageCandidateLove(ENTITY_MARY, mary_negated_int(-2000));
+            AddMarriageCandidateLove(ENTITY_MARY, NEG(2000));
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);

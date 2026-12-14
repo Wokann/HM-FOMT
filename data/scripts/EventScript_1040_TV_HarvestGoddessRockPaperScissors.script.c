@@ -29,7 +29,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
             case TELEVISION_INPUT_ADVANCE_TEXT:
             case TELEVISION_INPUT_TURN_OFF:
                 break;
-            mary_dead_jump:
+            script_dead_jump:
         }
         return;
     }
@@ -48,7 +48,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                 break;
             case TELEVISION_INPUT_TURN_OFF:
                 break;
-            mary_dead_jump:
+            script_dead_jump:
         }
         OpenTalkWindow();
         do

@@ -1,8 +1,5 @@
-mary_text_table
-{
-    const char gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DoorIsLocked[] =
-        "カギがかかっている…{Press}";
+const char gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DoorIsLocked[] =
+    "カギがかかっている…{Press}";
 
-    const char gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DougBlocksUnauthorizedEntry[] =
-        "そこには入らないでくれよ。{Press}";
-};
+const char gText_LocationTransition_EnterInnBackRoomWithEventDispatch_DougBlocksUnauthorizedEntry[] =
+    "そこには入らないでくれよ。{Press}";

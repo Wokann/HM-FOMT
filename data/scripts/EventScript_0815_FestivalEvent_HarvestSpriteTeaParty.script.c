@@ -16,19 +16,19 @@ void EventScript_0815_FestivalEvent_HarvestSpriteTeaParty(void)
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
     }
-    SetEntityPosition(ENTITY_STAID, X(147), Y(mary_negated_int(-8)), FACING_LEFT);
+    SetEntityPosition(ENTITY_STAID, X(147), Y(NEG(8)), FACING_LEFT);
     SetEntityAnimation(ENTITY_STAID, ANIMATION_STAID_TEA_PARTY);
-    SetEntityPosition(ENTITY_NAPPY, X(107), Y(mary_negated_int(-25)), FACING_DOWN);
+    SetEntityPosition(ENTITY_NAPPY, X(107), Y(NEG(25)), FACING_DOWN);
     SetEntityAnimation(ENTITY_NAPPY, ANIMATION_NAPPY_TEA_PARTY);
     SetEntityPosition(ENTITY_BOLD, X(128), Y(6), FACING_UP);
     SetEntityAnimation(ENTITY_BOLD, ANIMATION_BOLD_TEA_PARTY);
-    SetEntityPosition(ENTITY_CHEF, X(93), Y(mary_negated_int(-8)), FACING_RIGHT);
+    SetEntityPosition(ENTITY_CHEF, X(93), Y(NEG(8)), FACING_RIGHT);
     SetEntityAnimation(ENTITY_CHEF, ANIMATION_CHEF_TEA_PARTY);
     SetEntityPosition(ENTITY_AQUA, X(112), Y(6), FACING_UP);
     SetEntityAnimation(ENTITY_AQUA, ANIMATION_AQUA_TEA_PARTY);
-    SetEntityPosition(ENTITY_HOGGY, X(119), Y(mary_negated_int(-25)), FACING_DOWN);
+    SetEntityPosition(ENTITY_HOGGY, X(119), Y(NEG(25)), FACING_DOWN);
     SetEntityAnimation(ENTITY_HOGGY, ANIMATION_HOGGY_TEA_PARTY);
-    SetEntityPosition(ENTITY_TIMID, X(131), Y(mary_negated_int(-25)), FACING_DOWN);
+    SetEntityPosition(ENTITY_TIMID, X(131), Y(NEG(25)), FACING_DOWN);
     SetEntityAnimation(ENTITY_TIMID, ANIMATION_TIMID_TEA_PARTY);
     SetEntitySpritePriority(ENTITY_HOGGY, ENTITY_SPRITE_PRIORITY_HIGH);
     SetEntitySpritePriority(ENTITY_TIMID, ENTITY_SPRITE_PRIORITY_HIGH);

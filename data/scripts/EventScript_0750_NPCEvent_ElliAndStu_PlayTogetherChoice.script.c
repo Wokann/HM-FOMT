@@ -274,9 +274,9 @@ void EventScript_0750_NPCEvent_ElliAndStu_PlayTogetherChoice(void)
             CloseTalkWindow();
             WaitFrames(30);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-            AddNpcFriendship(ENTITY_STU, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_ELLI, mary_negated_int(-10));
-            AddNpcFriendship(ENTITY_ELLEN, mary_negated_int(-10));
+            AddNpcFriendship(ENTITY_STU, NEG(10));
+            AddNpcFriendship(ENTITY_ELLI, NEG(10));
+            AddNpcFriendship(ENTITY_ELLEN, NEG(10));
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(400), Y(168));
             SetEntityPosition(ENTITY_PLAYER, X(400), Y(168), FACING_DOWN);
             if (IsPlayerHoldingNothing() == TRUE)

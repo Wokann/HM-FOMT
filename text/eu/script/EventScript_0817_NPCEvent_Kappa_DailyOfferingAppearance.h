@@ -1,7 +1,4 @@
-mary_text_table
-{
-    const char gText_NPCEvent_Kappa_DailyOfferingAppearance_KappaSilentlyAcceptsOffering[] =
-        ".........{Press}\p"
-        "....{Press}\p"
-        "...{Press}";
-};
+const char gText_NPCEvent_Kappa_DailyOfferingAppearance_KappaSilentlyAcceptsOffering[] =
+    ".........{Press}\p"
+    "....{Press}\p"
+    "...{Press}";

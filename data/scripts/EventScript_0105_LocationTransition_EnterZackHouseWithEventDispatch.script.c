@@ -76,7 +76,7 @@ void EventScript_0105_LocationTransition_EnterZackHouseWithEventDispatch(void)
                 }
                 else
                 {
-                    if (GetFirstFreeRucksackToolSlot() >= RUCKSACK_SLOT_1 || GetPlayerHeldToolId() == mary_negated_int(ITEM_TOOL_NOT_PRESENT))
+                    if (GetFirstFreeRucksackToolSlot() >= RUCKSACK_SLOT_1 || GetPlayerHeldToolId() == NEG(-ITEM_TOOL_NOT_PRESENT))
                     {
                         if (VarGet(VAR_ZACK_GIVES_FISHING_ROD_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && HasMetNpc(ENTITY_ZACK) == TRUE)
                         {

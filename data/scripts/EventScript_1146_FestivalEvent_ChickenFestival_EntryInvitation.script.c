@@ -18,7 +18,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
     SetEntityPosition(ENTITY_RICK, X(228), Y(145), FACING_UP);
     SetEntityAnimation(ENTITY_RICK, ANIMATION_RICK_IDLE);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    var_1 = mary_negated_int(-1);
+    var_1 = NEG(1);
     var_0 = 2;
     var_5 = 0;
     var_2 = 0;
@@ -85,7 +85,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
                     {
                         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
                     }
-                    if (var_1 != mary_negated_int(ANIMAL_CHICKEN_SLOT_NONE))
+                    if (var_1 != NEG(-ANIMAL_CHICKEN_SLOT_NONE))
                     {
                         SetTextVariableToAnimalName(TEXT_VARIABLE_1, ANIMAL_KIND_CHICKEN, var_1);
                         if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_CHICKEN && GetPlayerHeldChickenSlot() == var_1)
@@ -102,7 +102,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
                     }
                     FadeInScreen(SCREEN_FADE_STYLE_WHITE_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 }
-                if (var_1 == mary_negated_int(ANIMAL_CHICKEN_SLOT_NONE))
+                if (var_1 == NEG(-ANIMAL_CHICKEN_SLOT_NONE))
                 {
                     OpenTalkWindow();
                     SetTalkPortrait(TALK_PORTRAIT_RICK_NORMAL);
@@ -118,7 +118,7 @@ void EventScript_1146_FestivalEvent_ChickenFestival_EntryInvitation(void)
             }
         }
     }
-    if (var_1 == mary_negated_int(ANIMAL_CHICKEN_SLOT_NONE))
+    if (var_1 == NEG(-ANIMAL_CHICKEN_SLOT_NONE))
     {
         ShowTalkMessage(gText_FestivalEvent_ChickenFestival_EntryInvitation_ItsFunToRootForOther);
         CloseTalkWindow();

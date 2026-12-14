@@ -36,6 +36,7 @@ struct HeaderNames
 };
 
 Options source_options(const std::vector<std::string> &defines, std::string_view source);
+void define_target(Options &options, const std::string &target);
 std::optional<std::string> selected_target(const Options &options);
 HeaderNames header_names(std::string_view target);
 PreparedSource prepare_source(const SourceRequest &request, std::string_view source);

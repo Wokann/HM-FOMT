@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_LocationTransition_EnterZackHouseWithEventDispatch_DoorIsLocked[] =
-        "カギがかかっている…{Press}";
-};
+const char gText_LocationTransition_EnterZackHouseWithEventDispatch_DoorIsLocked[] =
+    "カギがかかっている…{Press}";

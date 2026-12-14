@@ -37,7 +37,7 @@ void EventScript_1309_FestivalEvent_NewYearsEve_NoodleFestivalMeal(void)
     SetTalkNameplateCharacter(ENTITY_THOMAS);
     ShowTalkMessage(gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasOffersLeftoverBuckwheatFlour);
     CloseTalkWindow();
-    if (IsPlayerHoldingNothing() == FALSE && GetFirstFreeRucksackItemSlot() == mary_negated_int(RUCKSACK_SLOT_NOT_FOUND))
+    if (IsPlayerHoldingNothing() == FALSE && GetFirstFreeRucksackItemSlot() == NEG(-RUCKSACK_SLOT_NOT_FOUND))
     {
         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
         WaitFrames(60);

@@ -1,6 +1,3 @@
-mary_text_table
-{
-    const char gText_ShopEvent_Supermarket_OpenEntry03_Welcome[] =
-        "いらっしゃい。\r\n"
-        "{Press}";
-};
+const char gText_ShopEvent_Supermarket_OpenEntry03_Welcome[] =
+    "いらっしゃい。\r\n"
+    "{Press}";

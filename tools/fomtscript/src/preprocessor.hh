@@ -30,7 +30,7 @@ using Macros = std::map<std::string, Macro>;
 
 struct Options
 {
-    std::map<std::string, std::string> defines{ { "MARY_C", "1" } };
+    std::map<std::string, std::string> defines{ { "FOMTSCRIPT", "1" } };
     void define(std::string_view definition);
 };
 

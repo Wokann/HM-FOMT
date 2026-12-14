@@ -1,5 +1,2 @@
-mary_text_table
-{
-    const char gText_SystemMenu_OpenToolChestWithRareOuchMessage[] =
-        "Ouch!...{Press}";
-};
+const char gText_SystemMenu_OpenToolChestWithRareOuchMessage[] =
+    "Ouch!...{Press}";

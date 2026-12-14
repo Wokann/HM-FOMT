@@ -1,7 +1,4 @@
-mary_text_table
-{
-    const char gText_LocationInteraction_InspectNorthSideOfMineralTownSouth[] =
-        "↑North side of Mineral Town\r\n"
-        "South side of Mineral Town→\r\n"
-        "↓{Place1}farm{Press}";
-};
+const char gText_LocationInteraction_InspectNorthSideOfMineralTownSouth[] =
+    "↑North side of Mineral Town\r\n"
+    "South side of Mineral Town→\r\n"
+    "↓{Place1}farm{Press}";
