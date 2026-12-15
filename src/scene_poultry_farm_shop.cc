@@ -278,19 +278,19 @@ u32 PoultryFarmShopSceneCore::GetChickenSalePrice(u32 chicken_index) const
     Chicken * chicken = save->farm.coop.GetChicken(chicken_index);
     u32 price = 500;
     switch (chicken->GetProductRank()) {
-    case Livestock::PRODUCT_RANK_0:
+    case Livestock::PRODUCT_RANK_S:
         price = 500;
         break;
-    case Livestock::PRODUCT_RANK_1:
+    case Livestock::PRODUCT_RANK_M:
         price = 500;
         break;
-    case Livestock::PRODUCT_RANK_2:
+    case Livestock::PRODUCT_RANK_L:
         price = 500;
         break;
-    case Livestock::PRODUCT_RANK_3:
+    case Livestock::PRODUCT_RANK_G:
         price = 1000;
         break;
-    case Livestock::PRODUCT_RANK_4:
+    case Livestock::PRODUCT_RANK_P:
         price = 2000;
         break;
     }

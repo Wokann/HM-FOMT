@@ -1388,56 +1388,12 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
                 entity->Brush();
             if (entity->CanBeMilked())
             {
-                Livestock::ProductRank rank = entity->Milk();
-                u32 food = ITEM_FOOD_MILK_S;
-                switch (rank)
-                {
-                    case Livestock::PRODUCT_RANK_0:
-                        food = ITEM_FOOD_MILK_S;
-                        break;
-                    case Livestock::PRODUCT_RANK_1:
-                        food = ITEM_FOOD_MILK_M;
-                        break;
-                    case Livestock::PRODUCT_RANK_2:
-                        food = ITEM_FOOD_MILK_L;
-                        break;
-                    case Livestock::PRODUCT_RANK_3:
-                        food = ITEM_FOOD_MILK_G;
-                        break;
-                    case Livestock::PRODUCT_RANK_4:
-                        food = ITEM_FOOD_MILK_P;
-                        break;
-                    case Livestock::PRODUCT_RANK_5:
-                        food = ITEM_FOOD_MILK_X;
-                        break;
-                }
+                u32 food = Livestock::GetMilkFoodId(entity->Milk());
                 world->ShipProduct(Product(Food(food)));
             }
             if (entity->CanBeSheared())
             {
-                Livestock::ProductRank rank = entity->Shear();
-                u32 article = ITEM_ARTICLE_WOOL_S;
-                switch (rank)
-                {
-                    case Livestock::PRODUCT_RANK_0:
-                        article = ITEM_ARTICLE_WOOL_S;
-                        break;
-                    case Livestock::PRODUCT_RANK_1:
-                        article = ITEM_ARTICLE_WOOL_M;
-                        break;
-                    case Livestock::PRODUCT_RANK_2:
-                        article = ITEM_ARTICLE_WOOL_L;
-                        break;
-                    case Livestock::PRODUCT_RANK_3:
-                        article = ITEM_ARTICLE_WOOL_G;
-                        break;
-                    case Livestock::PRODUCT_RANK_4:
-                        article = ITEM_ARTICLE_WOOL_P;
-                        break;
-                    case Livestock::PRODUCT_RANK_5:
-                        article = ITEM_ARTICLE_WOOL_X;
-                        break;
-                }
+                u32 article = Livestock::GetWoolArticleId(entity->Shear());
                 world->ShipProduct(Product(Article(article)));
             }
             entity->PauseMovement(60);
@@ -1460,29 +1416,7 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state)
             Coop::Egg const * egg = static_cast<Coop const &>(state->farm->coop).GetEgg(target.x_or_index);
             if (egg == nullptr)
                 goto failure;
-            u32 rank = egg->quality;
-            u32 food = ITEM_FOOD_REGULAR_QUALITY_EGG;
-            switch (rank)
-            {
-                case Livestock::PRODUCT_RANK_0:
-                    food = ITEM_FOOD_REGULAR_QUALITY_EGG;
-                    break;
-                case Livestock::PRODUCT_RANK_1:
-                    food = ITEM_FOOD_GOOD_QUALITY_EGG;
-                    break;
-                case Livestock::PRODUCT_RANK_2:
-                    food = ITEM_FOOD_HIGH_QUALITY_EGG;
-                    break;
-                case Livestock::PRODUCT_RANK_3:
-                    food = ITEM_FOOD_GOLDEN_EGG;
-                    break;
-                case Livestock::PRODUCT_RANK_4:
-                    food = ITEM_FOOD_P_EGG;
-                    break;
-                case Livestock::PRODUCT_RANK_5:
-                    food = ITEM_FOOD_X_EGG;
-                    break;
-            }
+            u32 food = Livestock::GetEggFoodId(egg->quality);
             GetGameWorld(*state)->RemoveEntity(entity_id);
             state->farm->coop.method_0800C9B8(target.x_or_index);
             world->ShipProduct(Product(Food(food)));

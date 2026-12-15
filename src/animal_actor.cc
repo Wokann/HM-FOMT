@@ -198,12 +198,12 @@ void AnimalActor::Brush()
 
 Livestock::ProductRank AnimalActor::Milk()
 {
-    return (Livestock::ProductRank)5;
+    return Livestock::PRODUCT_RANK_X;
 }
 
 Livestock::ProductRank AnimalActor::Shear()
 {
-    return (Livestock::ProductRank)5;
+    return Livestock::PRODUCT_RANK_X;
 }
 
 void AnimalActor::CureSickness()

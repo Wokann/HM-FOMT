@@ -47,14 +47,14 @@ Livestock::ProductRank Sheep::ConsumeProduct()
 
     ProductRank rank = GetProductRank();
 
-    if (rank == PRODUCT_RANK_4)
+    if (rank == PRODUCT_RANK_P)
     {
         ProductRank temp;
 
         if (rand() % 255 != 0)
-            temp = PRODUCT_RANK_4;
+            temp = PRODUCT_RANK_P;
         else
-            temp = PRODUCT_RANK_5;
+            temp = PRODUCT_RANK_X;
 
         rank = temp;
     }

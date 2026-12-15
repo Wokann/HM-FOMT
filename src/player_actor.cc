@@ -4168,28 +4168,7 @@ extern "C" void UpdatePlayerPrimaryActionInput(PlayerActor * player, HardwareInp
         Coop::Egg const * egg = player->save_image->farm.coop.GetEgg(egg_slot);
         if (egg == nullptr)
             break;
-        u32 quality = egg->quality;
-        u8 food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
-        switch (quality) {
-        case 0:
-            food_id = ITEM_FOOD_REGULAR_QUALITY_EGG;
-            break;
-        case 1:
-            food_id = ITEM_FOOD_GOOD_QUALITY_EGG;
-            break;
-        case 2:
-            food_id = ITEM_FOOD_HIGH_QUALITY_EGG;
-            break;
-        case 3:
-            food_id = ITEM_FOOD_GOLDEN_EGG;
-            break;
-        case 4:
-            food_id = ITEM_FOOD_P_EGG;
-            break;
-        case 5:
-            food_id = ITEM_FOOD_X_EGG;
-            break;
-        }
+        u32 food_id = Livestock::GetEggFoodId(egg->quality);
         GetGameWorld(*player)->RemoveEntity(slot);
         player->save_image->farm.coop.method_0800C9B8(egg_slot);
         RucksackItem item = Food(food_id);
@@ -4745,58 +4724,6 @@ static inline bool HasPlayerCaughtFish(FishingCatchResult const & result)
     if (result.power_berry || !result.item.IsEmpty())
         return true;
     return false;
-}
-
-static inline u32 MilkFoodId(u32 grade)
-{
-    u32 id = 0x1c;
-    switch (grade) {
-    case 0:
-        id = 0x1c;
-        break;
-    case 1:
-        id = 0x1d;
-        break;
-    case 2:
-        id = 0x1e;
-        break;
-    case 3:
-        id = 0x1f;
-        break;
-    case 4:
-        id = 0x20;
-        break;
-    case 5:
-        id = 0x21;
-        break;
-    }
-    return id;
-}
-
-static inline u32 WoolArticleId(u32 grade)
-{
-    u32 id = 5;
-    switch (grade) {
-    case 0:
-        id = 5;
-        break;
-    case 1:
-        id = 6;
-        break;
-    case 2:
-        id = 7;
-        break;
-    case 3:
-        id = 8;
-        break;
-    case 4:
-        id = 9;
-        break;
-    case 5:
-        id = 10;
-        break;
-    }
-    return id;
 }
 }
 
@@ -5534,7 +5461,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         case PLAYER_TOOL_ACTION_MILKER: {
             AnimalActor * animal = GetToolTargetAnimal(*this);
             if (animal && animal->CanBeMilked()) {
-                u32 milk = MilkFoodId(animal->Milk());
+                u32 milk = Livestock::GetMilkFoodId(animal->Milk());
                 this->SetHeldItem(RucksackItem(Food(milk)), 0);
             }
             if (::IsHeldItemEmpty(&this->save_image->farmer.held_item))
@@ -5544,7 +5471,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         case PLAYER_TOOL_ACTION_CLIPPERS: {
             AnimalActor * animal = GetToolTargetAnimal(*this);
             if (animal && animal->CanBeSheared()) {
-                u32 wool = WoolArticleId(animal->Shear());
+                u32 wool = Livestock::GetWoolArticleId(animal->Shear());
                 this->SetHeldItem(RucksackItem(Article(wool)), 0);
             }
             if (::IsHeldItemEmpty(&this->save_image->farmer.held_item))

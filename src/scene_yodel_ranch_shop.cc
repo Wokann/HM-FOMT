@@ -330,16 +330,16 @@ u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 animal_kind) cons
     {
         switch (save->farm.barn.GetCow(index)->GetProductRank())
         {
-        case Livestock::PRODUCT_RANK_0: price = 3000; break;
-        case Livestock::PRODUCT_RANK_1: price = 4000; break;
-        case Livestock::PRODUCT_RANK_2: price = 5000; break;
+        case Livestock::PRODUCT_RANK_S: price = 3000; break;
+        case Livestock::PRODUCT_RANK_M: price = 4000; break;
+        case Livestock::PRODUCT_RANK_L: price = 5000; break;
 #if defined(REGION_JP) && !defined(BUGFIX)
         // JP swaps the gold and platinum sale-price tiers.
-        case Livestock::PRODUCT_RANK_4: price = 6000; break;
-        case Livestock::PRODUCT_RANK_3: price = 7000; break;
+        case Livestock::PRODUCT_RANK_P: price = 6000; break;
+        case Livestock::PRODUCT_RANK_G: price = 7000; break;
 #elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        case Livestock::PRODUCT_RANK_3: price = 6000; break;
-        case Livestock::PRODUCT_RANK_4: price = 7000; break;
+        case Livestock::PRODUCT_RANK_G: price = 6000; break;
+        case Livestock::PRODUCT_RANK_P: price = 7000; break;
 #endif
         }
     }
@@ -347,15 +347,15 @@ u32 YodelRanchShopSceneCore::GetAnimalSalePrice(u32 index, u32 animal_kind) cons
     {
         switch (save->farm.barn.GetSheep(index)->GetProductRank())
         {
-        case Livestock::PRODUCT_RANK_0: price = 2000; break;
-        case Livestock::PRODUCT_RANK_1: price = 2500; break;
-        case Livestock::PRODUCT_RANK_2: price = 3000; break;
+        case Livestock::PRODUCT_RANK_S: price = 2000; break;
+        case Livestock::PRODUCT_RANK_M: price = 2500; break;
+        case Livestock::PRODUCT_RANK_L: price = 3000; break;
 #if defined(REGION_JP) && !defined(BUGFIX)
-        case Livestock::PRODUCT_RANK_4: price = 4000; break;
-        case Livestock::PRODUCT_RANK_3: price = 5000; break;
+        case Livestock::PRODUCT_RANK_P: price = 4000; break;
+        case Livestock::PRODUCT_RANK_G: price = 5000; break;
 #elif defined(BUGFIX) || defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        case Livestock::PRODUCT_RANK_3: price = 4000; break;
-        case Livestock::PRODUCT_RANK_4: price = 5000; break;
+        case Livestock::PRODUCT_RANK_G: price = 4000; break;
+        case Livestock::PRODUCT_RANK_P: price = 5000; break;
 #endif
         }
     }

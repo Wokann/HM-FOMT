@@ -73,24 +73,24 @@ Livestock::ProductRank Livestock::GetProductRank() const
 
     // 0-3 Hearts
     if (affection <= 100)
-        return PRODUCT_RANK_0;
+        return PRODUCT_RANK_S;
 
     // 4-7 Hearts
     if (affection <= 200)
-        return PRODUCT_RANK_1;
+        return PRODUCT_RANK_M;
 
     // Festival winner + 8-10 Hearts
     if (IsFestivalWinner())
     {
         // 600 outdoor hours
         if (GetOutdoorMinutes() >= 600 * 60)
-            return PRODUCT_RANK_4;
+            return PRODUCT_RANK_P;
         else
-            return PRODUCT_RANK_3;
+            return PRODUCT_RANK_G;
     }
 
     // 8-10 Hearts
-    return PRODUCT_RANK_2;
+    return PRODUCT_RANK_L;
 }
 
 void Livestock::AddOutdoorMinutes(u32 minutes)
