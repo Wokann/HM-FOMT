@@ -183,10 +183,11 @@ static inline u8 BarnBirthDate(GameDate * date, u32 total)
 }
 #endif
 
-// Add the row stride before the storage offset to preserve Thumb addressing.
-static inline i16 * FestivalRowY(u8 * record_base, u32 storage_offset)
+// Returning the row coordinate by reference preserves the scroll loop address calculation.
+template<typename T>
+static inline i16 const & FestivalRowY(T const * records, u32 index)
 {
-    return reinterpret_cast<i16 *>(record_base + storage_offset);
+    return records[index].y;
 }
 
 template<bool coop>
@@ -1183,8 +1184,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 u32 object_index;
                 FestivalSelectionRecords<FestivalSelectionPortraitRow, 16> * list;
                 for (row_index = 0;
-                     *FestivalRowY(reinterpret_cast<u8 *>(core) + row_index * sizeof(FestivalSelectionPortraitRow),
-                         offsetof(FestivalAnimalSelectionCore, portrait_rows.storage)) + 48 < core->scroll_position;
+                     FestivalRowY(core->portrait_rows.storage, row_index) + 48 < core->scroll_position;
                      ++row_index) {
                 }
                 object_index = 0;
@@ -1224,8 +1224,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             {
                 FestivalSelectionRecords<FestivalSelectionNameRow, 16> * list;
                 for (row_index = 0;
-                     *FestivalRowY(reinterpret_cast<u8 *>(core) + row_index * sizeof(FestivalSelectionNameRow),
-                         offsetof(FestivalAnimalSelectionCore, name_rows.storage)) + 48 < core->scroll_position;
+                     FestivalRowY(core->name_rows.storage, row_index) + 48 < core->scroll_position;
                      ++row_index) {
                 }
                 if (row_index < core->name_rows.count) {
