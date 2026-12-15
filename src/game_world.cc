@@ -31,6 +31,7 @@
 #include "constants/articles.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
+#include "constants/field.h"
 #include "constants/food.h"
 #include "constants/maps.h"
 #include "constants/songs.h"
@@ -64,47 +65,54 @@
 #include "wild_dog_actor.hh"
 #include "animal_actor.hh"
 
+enum LargeObstacleQuadrant {
+    OBSTACLE_TOP_LEFT,
+    OBSTACLE_TOP_RIGHT,
+    OBSTACLE_BOTTOM_LEFT,
+    OBSTACLE_BOTTOM_RIGHT,
+};
+
 EC i32 GetLargeFieldPlotQuadrant(FieldPlot const & plot)
 {
     switch (plot.GetContentsType()) {
-    case 0x1B:
-    case 0x1F:
-    case 0x23:
+    case FIELD_PLOT_STUMP_TOP_LEFT:
+    case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+    case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
     default:
-        return 0;
-    case 0x1C:
-    case 0x20:
-    case 0x24:
-        return 1;
-    case 0x1D:
-    case 0x21:
-    case 0x25:
-        return 2;
-    case 0x1E:
-    case 0x22:
-    case 0x26:
-        return 3;
+        return OBSTACLE_TOP_LEFT;
+    case FIELD_PLOT_STUMP_TOP_RIGHT:
+    case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+    case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+        return OBSTACLE_TOP_RIGHT;
+    case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+    case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+    case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+        return OBSTACLE_BOTTOM_LEFT;
+    case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
+    case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
+    case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
+        return OBSTACLE_BOTTOM_RIGHT;
     }
 }
 
 EC u32 GetLargeFieldPlotObstacleKind(FieldPlot const & plot)
 {
     switch (plot.GetContentsType()) {
-    case 0x1B:
-    case 0x1C:
-    case 0x1D:
-    case 0x1E:
+    case FIELD_PLOT_STUMP_TOP_LEFT:
+    case FIELD_PLOT_STUMP_TOP_RIGHT:
+    case FIELD_PLOT_STUMP_BOTTOM_LEFT:
+    case FIELD_PLOT_STUMP_BOTTOM_RIGHT:
     default:
         return 0;
-    case 0x1F:
-    case 0x20:
-    case 0x21:
-    case 0x22:
+    case FIELD_PLOT_LARGE_STONE_TOP_LEFT:
+    case FIELD_PLOT_LARGE_STONE_TOP_RIGHT:
+    case FIELD_PLOT_LARGE_STONE_BOTTOM_LEFT:
+    case FIELD_PLOT_LARGE_STONE_BOTTOM_RIGHT:
         return 1;
-    case 0x23:
-    case 0x24:
-    case 0x25:
-    case 0x26:
+    case FIELD_PLOT_HUGE_STONE_TOP_LEFT:
+    case FIELD_PLOT_HUGE_STONE_TOP_RIGHT:
+    case FIELD_PLOT_HUGE_STONE_BOTTOM_LEFT:
+    case FIELD_PLOT_HUGE_STONE_BOTTOM_RIGHT:
         return 2;
     }
 }
@@ -2270,6 +2278,25 @@ EC u32 ApplyHammerToFarmPlot(GameSceneWorld & world, i32 column, i32 row, i32 po
     return result;
 }
 
+static inline void GetLargeObstacleOrigin(FieldPlot const & plot, i32 & left, i32 & top)
+{
+    switch (GetLargeFieldPlotQuadrant(plot)) {
+    case OBSTACLE_TOP_RIGHT:
+        --left;
+        break;
+    case OBSTACLE_BOTTOM_LEFT:
+        --top;
+        break;
+    case OBSTACLE_BOTTOM_RIGHT:
+        --left;
+        --top;
+        break;
+    case OBSTACLE_TOP_LEFT:
+    default:
+        break;
+    }
+}
+
 EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 power)
 {
     FieldPlot const & plot = world.save->farm.field.PlotAt(column, row);
@@ -2277,21 +2304,7 @@ EC bool HitFarmPlotWithHammer(GameSceneWorld & world, i32 column, i32 row, i32 p
     i32 top = row;
     i32 result;
     if (plot.HasLargeObstacle()) {
-        switch (GetLargeFieldPlotQuadrant(plot)) {
-        case 1:
-            --left;
-            break;
-        case 2:
-            --top;
-            break;
-        case 3:
-            --left;
-            --top;
-            break;
-        case 0:
-        default:
-            break;
-        }
+        GetLargeObstacleOrigin(plot, left, top);
         result = ApplyHammerToFarmPlot(world, left, top, power);
         ApplyHammerToFarmPlot(world, left + 1, top, power);
         ApplyHammerToFarmPlot(world, left, top + 1, power);
@@ -2436,21 +2449,7 @@ EC bool HitFarmPlotWithAxe(GameSceneWorld & world, i32 column, i32 row, i32 powe
     i32 top = row;
     i32 result;
     if (plot.HasLargeObstacle()) {
-        switch (GetLargeFieldPlotQuadrant(plot)) {
-        case 1:
-            --left;
-            break;
-        case 2:
-            --top;
-            break;
-        case 3:
-            --left;
-            --top;
-            break;
-        case 0:
-        default:
-            break;
-        }
+        GetLargeObstacleOrigin(plot, left, top);
         result = ApplyAxeToFarmPlot(world, left, top, power);
         ApplyAxeToFarmPlot(world, left + 1, top, power);
         ApplyAxeToFarmPlot(world, left, top + 1, power);
@@ -3030,7 +3029,6 @@ static inline FieldPlotRenderData const * GetGrazingOverlay(Field<Farm::FIELD_WI
 bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
 {
     enum {
-        GRASS_PLOT_CONTENTS = 20,
         MATURE_GRASS_STAGE = 5,
         FIRST_PLOT_X = 280,
         FIRST_PLOT_Y = 184,
@@ -3060,7 +3058,7 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
             row * sizeof(FieldPlot[Farm::FIELD_WIDTH]) + reinterpret_cast<uptr>(plots));
         i32 y = row * PLOT_SIZE + FIRST_PLOT_Y;
         do {
-            if (plot->GetContentsType() == GRASS_PLOT_CONTENTS
+            if (plot->GetContentsType() == FIELD_PLOT_PASTURE_GRASS
                 && plot->GetContentsStage() == MATURE_GRASS_STAGE) {
                 i32 dx = x - position.x;
                 i32 dy = y - position.y;
@@ -3089,11 +3087,7 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
         i32 selected = best_column + Farm::FIELD_WIDTH * best_row;
         field[selected].CutWithSickle();
 
-        // Six empty statements preserve the live ranges across the virtual map query.
-        // Shorter sequences spill the scan coordinates and increase the stack frame.
-        asm volatile("");
-        asm volatile("");
-        asm volatile("");
+        // Keep the scan coordinates in registers across the virtual map query.
         asm volatile("");
         asm volatile("");
         asm volatile("");
@@ -3480,15 +3474,11 @@ EC void RepositionBlockedFarmHouseEntities(GameSceneWorld & world)
 // Remove weeds from plots covered by farm entities, then refresh the terrain.
 extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
 {
-    enum { WEED_PLOT_TYPE = 0x15 };
     bool changed = false;
     for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(world.data.entities)); ++index) {
         AEntity * entity = world.GetEntity(index);
         if (entity && entity->GetMap() == MAP_FARM) {
-            Box entity_bounds = entity->GetBox();
-            Box coverage;
-            coverage = entity_bounds;
-            Box const & bounds = coverage;
+            Box const & bounds = entity->GetBox();
             i32 left = std::max(0, ((bounds.x1 >> 3) - 34) >> 1);
             i32 right = std::min(Farm::FIELD_WIDTH - 1, (((bounds.x2 - 1) >> 3) - 34) >> 1);
             i32 top = std::max(0, ((bounds.y1 >> 3) - 22) >> 1);
@@ -3496,7 +3486,7 @@ extern "C" void ClearWeedsUnderFarmEntities(GameSceneWorld & world)
             for (i32 y = top; y <= bottom; ++y) {
                 for (i32 x = left; x <= right; ++x) {
                     FieldPlot & plot = world.save->farm.field.PlotAt(x, y);
-                    if (plot.GetContentsType() == WEED_PLOT_TYPE) {
+                    if (plot.GetContentsType() == FIELD_PLOT_WEED) {
                         plot.PickUpContents();
                         changed = true;
                     }
