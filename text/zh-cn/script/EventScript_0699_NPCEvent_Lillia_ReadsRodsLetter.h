@@ -33,7 +33,7 @@ const char gText_NPCEvent_Lillia_ReadsRodsLetter_RodsLetterFromDesertSearchForCu
     "致莉莉娅。\r\n"
     "里克和珀布莉还好吗？{Press}\p"
     "我过得很好。\r\n"
-    "我目前正在沙漠中找一种花,\r\n"
+    "我目前正在沙漠中找一种花，\r\n"
     "据说它能治好你的病。{Press}\p"
     "虽然在这个大沙漠中\r\n"
     "找朵花并不容易，\r\n"

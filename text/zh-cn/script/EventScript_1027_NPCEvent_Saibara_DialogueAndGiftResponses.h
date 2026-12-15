@@ -103,11 +103,11 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_BlacksmithHighFriends
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownMorningCommentsOnWeather[] =
     "早上好。\r\n"
-    "今天天气不错，真是太好了。{Press}";
+    "今天天气不错，真是太好了。{Press} ";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownAfternoonGoingShopping[] =
     "哦哦，{Player}吗。\r\n"
-    "老夫正要去买东西呢。{Press}";
+    "老夫正要去买东西呢。{Press} ";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownEveningGoingToInn[] =
     "我正打算去喝一杯。\r\n"

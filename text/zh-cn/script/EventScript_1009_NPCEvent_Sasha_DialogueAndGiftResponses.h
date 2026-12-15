@@ -173,7 +173,7 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshi
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversationPart2[] =
     "……那时候，我就觉得……\r\n"
-    "自己必须要为莉莉娅做她办不到，\r\n"
+    "必须要为莉莉娅做她办不到，\r\n"
     "而自己能做的事。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_PoultryFarmHighFriendshipFirstConversation[] =

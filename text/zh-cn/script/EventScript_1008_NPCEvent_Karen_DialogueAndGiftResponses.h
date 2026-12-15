@@ -9,7 +9,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_Introduction[] =
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
     "哎，生日礼物吗？\r\n"
     "哇，好开心！\r\n"
-    "最喜欢{NickName}了♡ {Press}";
+    "最喜欢{NickName}了♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse[] =
     "呜哇，真的吗？\r\n"
@@ -352,7 +352,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarket
     "啊，{NickName}。\r\n"
     "欢迎。{Press}\p"
     "我知道肚子里有宝宝，\r\n"
-    "所以不会勉强的。{Press} ";
+    "所以不会勉强的。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketPregnancyRepeatConversation[] =
     "谢谢你担心我。\r\n"

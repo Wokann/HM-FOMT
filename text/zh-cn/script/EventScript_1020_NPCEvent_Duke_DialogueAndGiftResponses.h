@@ -86,7 +86,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownEveningAfte
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment[] =
     "哟，{Player}。\r\n"
     "休息日里全家出门玩，\r\n"
-    "可是很棒的哦。{Press} ";
+    "可是很棒的哦。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursFirstConversation[] =
     "哟，{Player}。\r\n"

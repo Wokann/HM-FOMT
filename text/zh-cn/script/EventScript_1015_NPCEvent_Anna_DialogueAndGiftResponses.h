@@ -137,7 +137,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FRainyRepeatC
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownEveningConversation[] =
     "回到家该做什么呢……{Press}\p"
     "反正孩子他爸在家也是工作……\r\n"
-    "好无聊啊。{Press} ";
+    "好无聊啊。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDaytimeConversation[] =
     "一到中午，镇里的主妇们就会\r\n"

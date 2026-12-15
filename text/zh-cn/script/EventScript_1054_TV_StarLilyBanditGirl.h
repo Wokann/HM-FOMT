@@ -114,7 +114,7 @@ const char gText_TV_StarLilyBanditGirl_Episode03[] =
     "　『美少女侦探小樱』……」　\r\n"
     "\r\n"
     "菖蒲老师　　　　　　　　　　\r\n"
-    "「OK～」　　　　　　　　　　\r\n"
+    "「ＯＫ～」　　　　　　　　　\r\n"
     "\r\n"
     "\r\n"
     "　　　　　　　　　　未完待续{Press}";
@@ -319,7 +319,7 @@ const char gText_TV_StarLilyBanditGirl_Episode09[] =
     "怪盗星百合的预告信。　　　\r\n"
     "——————————————\r\n"
     "\r\n"
-    "……　　　　　　　　　　　　　\r\n"
+    "……　　　　　　　　　　　　\r\n"
     "\r\n"
     "美少女侦探小樱　　　　　　　\r\n"
     "「那总之，我来看看我的桌子里\r\n"

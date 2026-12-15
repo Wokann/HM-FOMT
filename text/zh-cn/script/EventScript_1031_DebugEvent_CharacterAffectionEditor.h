@@ -326,7 +326,7 @@ const char gText_DebugEvent_CharacterAffectionEditor_LouOrRuby[] =
     "露";
 
 const char gText_DebugEvent_CharacterAffectionEditor_Child[] =
-    "儿童";
+    "孩子";
 
 const char gText_DebugEvent_CharacterAffectionEditor_VansAffectionValueDisplay[] =
     "班　友好度{Var1}";
@@ -335,4 +335,4 @@ const char gText_DebugEvent_CharacterAffectionEditor_LouOrRubysAffectionValueDis
     "露　友好度{Var1}";
 
 const char gText_DebugEvent_CharacterAffectionEditor_ChildsAffectionValueDisplay[] =
-    "儿童　友好度{Var1}";
+    "孩子　友好度{Var1}";

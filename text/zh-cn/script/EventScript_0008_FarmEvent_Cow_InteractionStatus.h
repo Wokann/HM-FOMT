@@ -16,5 +16,5 @@ const char gText_FarmEvent_Cow_InteractionStatus_Unhappy[] =
     "心情不太好的样子……{Press}";
 
 const char gText_FarmEvent_Cow_InteractionStatus_Happy[] =
-    "嗨，{Var1}。 \r\n"
+    "嗨，{Var1}。\r\n"
     "今天也很有精神呢。{Press}";

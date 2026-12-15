@@ -94,7 +94,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayEveningRefre
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_TownRainyMondayDisappointedHotSpringTripCancelled[] =
     "今天本想去泡温泉的。\r\n"
-    "因为天气不好，真遗憾啊……{Press}";
+    "因为天气不好，真遗憾啊……{Press} ";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_TownSunnyLowFriendshipFirstConversationQuestionsVisit[] =
     "你在这种地方干什么呢？{Press}";

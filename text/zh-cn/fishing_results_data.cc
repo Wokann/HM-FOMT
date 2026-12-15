@@ -34,7 +34,7 @@ char const gText_FishingRecord_Fatminnow[] =
     "拉氏鱥";
 
 char const gText_FishingRecord_CherrySalmon[] =
-    "琵琶鳟";
+    "樱鳟";
 
 char const gText_FishingRecord_Pigfish[] =
     "三线矶";

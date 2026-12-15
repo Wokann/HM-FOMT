@@ -487,7 +487,7 @@ const char gText_TV_Calendar_FallDay08[] =
 
 const char gText_TV_Calendar_FallDay09[] =
     "今天是秋之月９日。\r\n"
-    "从今天早上开始，会在广场举办「\r\n"
+    "从今天早上开始，会在广场举办\r\n"
     "「收获节庆典」。\r\n"
     "大家各自把食物带来，放进广场\r\n"
     "的大锅里吧。{Press}";

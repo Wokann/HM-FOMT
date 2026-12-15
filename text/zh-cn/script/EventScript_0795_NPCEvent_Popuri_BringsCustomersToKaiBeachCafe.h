@@ -62,8 +62,8 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiConcludesFewCu
     "还是像平常一样就好呢。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerForHelping[] =
-    "{Player}，今天帮了大忙啊。\r\n"
-    "谢啦。{Press}";
+    "{Player}，\r\n"
+    "今天帮了大忙啊。谢啦。{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PlayerReturnsHomeExhausted[] =
     "今天很累了……\r\n"

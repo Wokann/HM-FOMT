@@ -206,7 +206,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_ChoiceDeclineStarryNig
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriConfirmsAcceptedStarryNightInvitation[] =
     "太好啦——\r\n"
-    "珀布莉会用拿手好菜来招待你的，\r\n"
+    "珀布莉会用拿手好菜招待你的，\r\n"
     "好好期待吧。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRespondsToDeclinedStarryNightInvitation[] =
@@ -493,8 +493,8 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "感觉他会到处去搭讪女孩子。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation[] =
-    "{Player}先生，牧场怎么样？\r\n"
-    "还是一如既往吗？{Press}";
+    "{Player}先生，牧场那边\r\n"
+    "怎么样？和往常一样吗？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship075To099RepeatConversation[] =
     "真羡慕{Player}先生啊。\r\n"

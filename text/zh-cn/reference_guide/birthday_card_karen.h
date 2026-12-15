@@ -1,9 +1,9 @@
 ReferenceGuide gReferenceGuide_BirthdayCardKaren = {
     "卡莲发来的生日贺卡　　　　　",
     "",
-    "祝你生日",
+    "ＨＡＰＰＹ",
     "",
-    "　　快乐！！！！",
+    "　　ＢＩＲＴＨＤＡＹ！！！！",
     "",
     "　　　　　　　　　　　　卡莲",
     nullptr,

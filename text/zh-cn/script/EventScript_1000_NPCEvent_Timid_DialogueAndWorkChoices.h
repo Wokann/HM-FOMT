@@ -81,7 +81,7 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship101To150F
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春天是茶会的季节耶……\r\n"
-    "{Player}能来参加茶会的话，\r\n"
+    "{Player}能参加茶会的话，\r\n"
     "我会很开心的耶。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause[] =

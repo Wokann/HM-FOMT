@@ -127,7 +127,7 @@ const char gText_TV_FishingHour_Episode05[] =
     "\r\n"
     "海里能经常钓到「鲹鱼」，　　\r\n"
     "下游是「鳗鱼」，　　　　　　\r\n"
-    "上游是「琵琶鳟」。　　　　　\r\n"
+    "上游是「樱鳟」。　　　　　\r\n"
     "请自己去尝试用多少级的钓竿能\r\n"
     "钓到吧。　　　　　　　　　　\r\n"
     "\r\n"

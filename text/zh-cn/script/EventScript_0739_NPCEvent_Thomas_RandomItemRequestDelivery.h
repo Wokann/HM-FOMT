@@ -73,7 +73,7 @@ const char gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsPinkDiam
     "带过来。{Press}";
 
 const char gText_NPCEvent_Thomas_RandomItemRequestDelivery_ThomasRejectsOtherJewelry[] =
-    "虽然这也是赛巴拉先生做的东西，\r\n"
+    "虽然这也是赛巴拉先生做的，\r\n"
     "但要的不是这个。{Press}\p"
     "帮我把「手镯」带过来。{Press}";
 

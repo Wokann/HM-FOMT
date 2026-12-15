@@ -13,7 +13,7 @@ const char gText_NPCEvent_Cliff_CollapsesInSnow_AnnRecognizesCollapsedCliff[] =
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_AnnCallsDougForHelp[] =
     "爸爸！\r\n"
-    "不好了……克里夫他！！ {Press}";
+    "不好了……克里夫他！！{Press}";
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_DoctorThanksPlayerForFindingCliffBeforeTooLate[] =
     "太好了。\r\n"

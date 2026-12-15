@@ -134,7 +134,7 @@ const char gText_TV_NewYearSpecial_SpringSpecialDay03[] =
     "\r\n"
     "「很完美的纳豆呢！」\r\n"
     "\r\n"
-    "「大家都拥有很棒的隐藏才艺呢。\r\n"
+    "「大家都有很棒的隐藏才艺呢。\r\n"
     "　那么，我们明年再会，\r\n"
     "　再见～」{Press}";
 
@@ -154,7 +154,7 @@ const char gText_TV_NewYearSpecial_SpringSpecialDay04[] =
     "　再见～」{Press}";
 
 const char gText_TV_NewYearSpecial_SpringSpecialDay05[] =
-    "新年特别节目　厨艺EX！\r\n"
+    "新年特别节目　厨艺ＥＸ！\r\n"
     "\r\n"
     "\r\n"
     "「新年快乐。\r\n"
