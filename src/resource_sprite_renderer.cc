@@ -3,42 +3,23 @@
 #include "gbaio.h"
 
 #include <new>
-#include <functional>
 
-static inline ResourceSpriteCacheConstIterator FindResourceTileCacheEntry(
-    ResourceSpriteTileCache const & cache, IndexedResourceTileUnit const * const & source)
+template <class Node, class Cache, class Key>
+static inline ResourceSpriteCacheConstIterator FindResourceCacheEntry(
+    Cache const & cache, Key const * const & source)
 {
     RedBlackTreeNode const * candidate = cache.header;
-    ResourceSpriteTileNode const * node = static_cast<ResourceSpriteTileNode const *>(candidate->parent);
-    std::less<IndexedResourceTileUnit const *> less;
+    Node const * node = static_cast<Node const *>(candidate->parent);
     while (node != nullptr) {
-        if (!less(node->entry.source, source)) {
+        if (!RedBlackTreeKeyLess(node->entry.source, source)) {
             candidate = node;
-            node = static_cast<ResourceSpriteTileNode const *>(node->left);
+            node = static_cast<Node const *>(node->left);
         } else {
-            node = static_cast<ResourceSpriteTileNode const *>(node->right);
+            node = static_cast<Node const *>(node->right);
         }
     }
-    if (candidate == cache.header || less(source, static_cast<ResourceSpriteTileNode const *>(candidate)->entry.source))
-        candidate = cache.header;
-    return ResourceSpriteCacheConstIterator(candidate);
-}
-
-static inline ResourceSpriteCacheConstIterator FindResourcePaletteCacheEntry(
-    ResourceSpritePaletteCache const & cache, IndexedResourcePaletteBank const * const & source)
-{
-    RedBlackTreeNode const * candidate = cache.header;
-    ResourceSpritePaletteNode const * node = static_cast<ResourceSpritePaletteNode const *>(candidate->parent);
-    std::less<IndexedResourcePaletteBank const *> less;
-    while (node != nullptr) {
-        if (!less(node->entry.source, source)) {
-            candidate = node;
-            node = static_cast<ResourceSpritePaletteNode const *>(node->left);
-        } else {
-            node = static_cast<ResourceSpritePaletteNode const *>(node->right);
-        }
-    }
-    if (candidate == cache.header || less(source, static_cast<ResourceSpritePaletteNode const *>(candidate)->entry.source))
+    if (candidate == cache.header ||
+        RedBlackTreeKeyLess(source, static_cast<Node const *>(candidate)->entry.source))
         candidate = cache.header;
     return ResourceSpriteCacheConstIterator(candidate);
 }
@@ -52,49 +33,6 @@ ResourceSpriteRenderer::~ResourceSpriteRenderer()
 {
 }
 
-template <class Node, class Cache, class Key>
-static inline void LocateCacheKey(ResourceSpriteCacheIterator * out, Cache * tree,
-    Key const * const * key)
-{
-    RedBlackTreeNode * candidate = tree->header;
-    RedBlackTreeNode * node = candidate->parent;
-    std::less<Key const *> less;
-    while (node) {
-        if (!less(static_cast<Node *>(node)->entry.source, *key)) {
-            candidate = node;
-            node = node->left;
-        } else {
-            node = node->right;
-        }
-    }
-    out->node = candidate;
-}
-
-template <class Node, class Cache, class Key>
-static inline i32 CacheKeyAbsent(ResourceSpriteCacheIterator * entry, ResourceSpriteCacheIterator * end,
-    Cache * tree, Key const * const * key)
-{
-    i32 missing = 0;
-    end->node = tree->header;
-    bool const same = (*entry == *end);
-    if (same || static_cast<Node *>(entry->node)->entry.source != *key)
-        missing = 1;
-    return missing;
-}
-
-static inline void EraseTileEntry(ResourceSpriteTileCache * tree, ResourceSpriteCacheIterator * entry,
-    ResourceSpriteCacheIterator * position, ResourceSpriteCacheIterator * result)
-{
-    // Stage the position in the same workspace used for insertion.
-    *result = *entry;
-    *position = *entry;
-    RedBlackTreeNode * header = tree->header;
-    RedBlackTreeNode * removed = EraseRedBlackTreeNode(entry->node, header->parent, header->left, header->right);
-    if (removed)
-        free(removed);
-    --tree->node_count;
-}
-
 // The tile and palette passes reuse the lookup and insertion slots.
 struct ResourceSpriteLookup {
     ResourceSpriteCacheIterator position;
@@ -105,6 +43,45 @@ struct ResourceSpriteLookup {
         ResourceSpriteTileEntry tile;
         ResourceSpritePaletteEntry palette;
     } request;
+
+    template <class Node, class Cache, class Key>
+    void LocateCacheKey(Cache const & tree, Key const * const & key)
+    {
+        RedBlackTreeNode * candidate = tree.header;
+        RedBlackTreeNode * node = candidate->parent;
+        while (node) {
+            if (!RedBlackTreeKeyLess(static_cast<Node *>(node)->entry.source, key)) {
+                candidate = node;
+                node = node->left;
+            } else {
+                node = node->right;
+            }
+        }
+        position.node = candidate;
+    }
+
+    template <class Node, class Cache, class Key>
+    bool CacheKeyAbsent(Cache const & tree, Key const * const & key)
+    {
+        bool missing = false;
+        end.node = tree.header;
+        if (position == end || static_cast<Node *>(position.node)->entry.source != key)
+            missing = true;
+        return missing;
+    }
+
+    void EraseTileEntry(ResourceSpriteTileCache & tree)
+    {
+        // Stage the position in the same workspace used for insertion.
+        inserted = position;
+        saved_position = position;
+        RedBlackTreeNode * header = tree.header;
+        RedBlackTreeNode * removed = EraseRedBlackTreeNode(position.node,
+            header->parent, header->left, header->right);
+        if (removed)
+            free(removed);
+        --tree.node_count;
+    }
 };
 
 void LoadResourceSprite(ResourceSpriteRenderer * renderer, IndexedResourceGroupResult const * group)
@@ -129,9 +106,8 @@ void LoadResourceSprite(ResourceSpriteRenderer * renderer, IndexedResourceGroupR
             size_shifts = rectangular_shifts;
         u32 size_shift = (size_shifts >> (sprite->size * 4)) & 15;
         tile_source = tiles + sprite->tile_index;
-        LocateCacheKey<ResourceSpriteTileNode>(&work.position, &storage->tile_cache, &tile_source);
-        if (CacheKeyAbsent<ResourceSpriteTileNode>(&work.position, &work.end,
-                &storage->tile_cache, &tile_source))
+        work.LocateCacheKey<ResourceSpriteTileNode>(storage->tile_cache, tile_source);
+        if (work.CacheKeyAbsent<ResourceSpriteTileNode>(storage->tile_cache, tile_source))
         {
             u32 handle = AllocateObjTileHandle(&storage->tiles, size_shift);
             if (handle)
@@ -157,14 +133,13 @@ void LoadResourceSprite(ResourceSpriteRenderer * renderer, IndexedResourceGroupR
             }
             else
             {
-                EraseTileEntry(&storage->tile_cache, &work.position, &work.saved_position, &work.inserted);
+                work.EraseTileEntry(storage->tile_cache);
             }
         }
 
         palette_source = palettes + sprite->palette_bank;
-        LocateCacheKey<ResourceSpritePaletteNode>(&work.position, &storage->palette_cache, &palette_source);
-        if (CacheKeyAbsent<ResourceSpritePaletteNode>(&work.position, &work.end,
-                &storage->palette_cache, &palette_source))
+        work.LocateCacheKey<ResourceSpritePaletteNode>(storage->palette_cache, palette_source);
+        if (work.CacheKeyAbsent<ResourceSpritePaletteNode>(storage->palette_cache, palette_source))
         {
             ObjPalettePoolOwner * palette_pool = &storage->palettes;
             u32 handle = AllocateObjPaletteHandle(palette_pool);
@@ -188,7 +163,7 @@ i32 FindResourceSpriteTileIndex(ResourceSpriteRenderer const * renderer,
 {
     ResourceSpriteRendererStorage * storage = renderer->storage.Get();
     IndexedResourceTileUnit const * const key = source;
-    ResourceSpriteCacheConstIterator entry = FindResourceTileCacheEntry(storage->tile_cache, key);
+    ResourceSpriteCacheConstIterator entry = FindResourceCacheEntry<ResourceSpriteTileNode>(storage->tile_cache, key);
     ResourceSpriteCacheConstIterator end(storage->tile_cache.header);
     return entry != end
         ? static_cast<i32>(GetObjTileIndex(&storage->tiles,
@@ -200,7 +175,7 @@ i32 FindResourceSpritePaletteBank(ResourceSpriteRenderer const * renderer,
 {
     ResourceSpriteRendererStorage * storage = renderer->storage.Get();
     IndexedResourcePaletteBank const * const key = source;
-    ResourceSpriteCacheConstIterator entry = FindResourcePaletteCacheEntry(storage->palette_cache, key);
+    ResourceSpriteCacheConstIterator entry = FindResourceCacheEntry<ResourceSpritePaletteNode>(storage->palette_cache, key);
     ResourceSpriteCacheConstIterator end(storage->palette_cache.header);
     return entry != end
         ? static_cast<i32>(GetObjPaletteBank(&storage->palettes,
