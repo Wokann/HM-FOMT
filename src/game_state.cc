@@ -1,17 +1,18 @@
 #include "constants/blacksmith.h"
 #include "constants/calendar.h"
+#include "constants/field.h"
 #include "constants/maps.h"
 #include "constants/television.h"
 #include "constants/upgrades.h"
 #include "constants/weather.h"
 #include "prelude.h"
-#include "utility/algorithm.hh"
 #include FOMT_TEXT_INCLUDE(game_state.cc)
 #include "game_state.hh"
 #include "game_scene_state.hh"
 #include "unknown_types.hh"
 #include "sram_access.hh"
 #include "sram_image.hh"
+#include <algorithm>
 #include <stdlib.h>
 
 u32 GenerateGameCubeLinkSaveId()
@@ -23,70 +24,76 @@ u32 GenerateGameCubeLinkSaveId()
     return value;
 }
 
-static inline u32 const & BoundDayIndex(u32 const & limit, u32 const & index)
-{
-    return index < limit ? index : limit;
-}
-
 // Startup placement requires all plots to be unoccupied and empty, unlike
 // the weather-update placement path. Try at most 100 random coordinates.
-static inline bool FindInitialSpot(Field<43, 25> const & field, u8 footprint_width, i32 (&pos)[2]) {
-    bool big = footprint_width == 2;
+static inline bool FindInitialSpot(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> const & field,
+    bool large, i32 (&pos)[2])
+{
     for (u32 attempt = 0; attempt < 100; ++attempt) {
-        int x, y;
-        if (big) {
-            x = static_cast<u32>(rand()) % 42;
-            y = static_cast<u32>(rand()) % 24;
+        i32 x, y;
+        if (large) {
+            x = static_cast<u32>(rand()) % (Farm::FIELD_WIDTH - 1);
+            y = static_cast<u32>(rand()) % (Farm::FIELD_HEIGHT - 1);
         } else {
-            x = static_cast<u32>(rand()) % 43;
-            y = static_cast<u32>(rand()) % 25;
+            x = static_cast<u32>(rand()) % Farm::FIELD_WIDTH;
+            y = static_cast<u32>(rand()) % Farm::FIELD_HEIGHT;
         }
-        if (field.PlotAt(x, y).HasLargeObstacle()) continue;
-        if (big) {
-            if (field.PlotAt(x + 1, y).HasLargeObstacle()) continue;
-            if (field.PlotAt(x, y + 1).HasLargeObstacle()) continue;
-            if (field.PlotAt(x + 1, y + 1).HasLargeObstacle()) continue;
-        }
-        if (field.PlotAt(x, y).GetContentsStage() != 0) continue;
-        if (big) {
-            if (field.PlotAt(x + 1, y).GetContentsStage() != 0) continue;
-            if (field.PlotAt(x, y + 1).GetContentsStage() != 0) continue;
-            if (field.PlotAt(x + 1, y + 1).GetContentsStage() != 0) continue;
-        }
+        if (field.PlotAt(x, y).HasLargeObstacle())
+            continue;
+        if (large && (field.PlotAt(x + 1, y).HasLargeObstacle()
+            || field.PlotAt(x, y + 1).HasLargeObstacle()
+            || field.PlotAt(x + 1, y + 1).HasLargeObstacle()))
+            continue;
+        if (field.PlotAt(x, y).GetContentsStage() != FIELD_STAGE_EMPTY)
+            continue;
+        if (large && (field.PlotAt(x + 1, y).GetContentsStage() != FIELD_STAGE_EMPTY
+            || field.PlotAt(x, y + 1).GetContentsStage() != FIELD_STAGE_EMPTY
+            || field.PlotAt(x + 1, y + 1).GetContentsStage() != FIELD_STAGE_EMPTY))
+            continue;
         pos[0] = x;
         pos[1] = y;
         return true;
     }
     return false;
 }
-static inline void PutInitialItem(Field<43, 25> & field, int id) {
+
+static inline void PutInitialItem(Field<Farm::FIELD_WIDTH, Farm::FIELD_HEIGHT> & field, int id)
+{
     i32 pos[2];
-    bool found = FindInitialSpot(field, id > 0x1A ? 2 : 1, pos);
-    if (found) {
-        field.PlotAt(pos[0], pos[1]).SetContents(id, 8);
-        if (id > 0x1A) {
-            field.PlotAt(pos[0] + 1, pos[1]).SetContents(id + 1, 8);
-            field.PlotAt(pos[0], pos[1] + 1).SetContents(id + 2, 8);
-            field.PlotAt(pos[0] + 1, pos[1] + 1).SetContents(id + 3, 8);
-        }
+    bool const found = FindInitialSpot(field, id >= FIELD_PLOT_STUMP_TOP_LEFT, pos);
+    if (!found)
+        return;
+
+    field.PlotAt(pos[0], pos[1]).SetContents(id, FIELD_STAGE_OBJECT);
+    if (id >= FIELD_PLOT_STUMP_TOP_LEFT) {
+        field.PlotAt(pos[0] + 1, pos[1]).SetContents(id + 1, FIELD_STAGE_OBJECT);
+        field.PlotAt(pos[0], pos[1] + 1).SetContents(id + 2, FIELD_STAGE_OBJECT);
+        field.PlotAt(pos[0] + 1, pos[1] + 1).SetContents(id + 3, FIELD_STAGE_OBJECT);
     }
 }
+
 GameStateSaveImage::GameStateSaveImage(char const * farm_name, char const * player_name,
     GameDate birthday, char const * dog_name)
     : owns_mountain_cottage(false), owns_town_cottage(false), owns_seaside_cottage(false), obtained_mythic_tool(false), offered_small_fish_at_beach(false),
       sprite_harvesting_record(0), sprite_animal_care_record(0), sprite_watering_record(0),
       mountain_cottage_fireplace_lit(false), town_cottage_fireplace_lit(false),
-      clock(GameCalendar(1, GameDate(SEASON_SPRING, BoundDayIndex(DAY_30 - 1, DAY_01 - 1) + 1), GameTime(6, 0))),
+      clock(GameCalendar(1, GameDate(SEASON_SPRING, std::min<u32>(DAY_30 - 1, DAY_01 - 1) + 1), GameTime(6, 0))),
       farm(farm_name), farmer(player_name, birthday), dog(dog_name), ball_location(MAP_NONE, 0, 0),
       link_record(GenerateGameCubeLinkSaveId()), scripted_npc_control(0), shooting_star_shipping_bonus(0)
 {
     dog.AddAffection(50);
-    for (u32 i = 0; i < 10; ++i) PutInitialItem(farm.field, 0x1F);
-    for (u32 i = 0; i < 5; ++i) PutInitialItem(farm.field, 0x23);
-    for (u32 i = 0; i < 10; ++i) PutInitialItem(farm.field, 0x1B);
-    for (u32 i = 0; i < 300; ++i) PutInitialItem(farm.field, 0x15);
-    for (u32 i = 0; i < 50; ++i) PutInitialItem(farm.field, 0x16);
-    for (u32 i = 0; i < 50; ++i) PutInitialItem(farm.field, 0x17);
+    for (u32 i = 0; i < 10; ++i)
+        PutInitialItem(farm.field, FIELD_PLOT_LARGE_STONE_TOP_LEFT);
+    for (u32 i = 0; i < 5; ++i)
+        PutInitialItem(farm.field, FIELD_PLOT_HUGE_STONE_TOP_LEFT);
+    for (u32 i = 0; i < 10; ++i)
+        PutInitialItem(farm.field, FIELD_PLOT_STUMP_TOP_LEFT);
+    for (u32 i = 0; i < 300; ++i)
+        PutInitialItem(farm.field, FIELD_PLOT_WEED);
+    for (u32 i = 0; i < 50; ++i)
+        PutInitialItem(farm.field, FIELD_PLOT_STONE);
+    for (u32 i = 0; i < 50; ++i)
+        PutInitialItem(farm.field, FIELD_PLOT_BRANCH);
 }
 
 bool GameStateSaveImage::HasMountainCottage() const { return owns_mountain_cottage; }
@@ -159,12 +166,9 @@ void GameStateSaveImage::DayUpdate()
     if (npcs.GetPartnerCharacterId() == 0) {
         WeddingDate const & wedding = npcs.GetWeddingDate();
         // The original clamps the calendar and wedding years separately.
-        u32 current_year_limit = 200;
-        u32 unbounded_current_year = clock.calendar.GetYear();
-        u32 current_year = BoundDayIndex(current_year_limit, unbounded_current_year);
-        u32 wedding_year_limit = 200;
-        u32 unbounded_wedding_year = wedding.GetYear();
-        u32 wedding_year = BoundDayIndex(wedding_year_limit, unbounded_wedding_year);
+        u32 const year_limit = 200;
+        u32 const current_year = std::min<u32>(year_limit, clock.calendar.GetYear());
+        u32 const wedding_year = std::min<u32>(year_limit, wedding.GetYear());
         if (current_year == wedding_year && forecast.season == wedding.date.GetSeason()
             && forecast_day == static_cast<i32>(wedding.date.GetDay() + 1))
             mandatory_sunny = 1;
