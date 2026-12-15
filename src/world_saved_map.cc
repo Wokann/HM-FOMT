@@ -1517,14 +1517,13 @@ static inline SavedMapTreeIterator FindSavedMapSlot(SavedMapTreeState const & st
     }
     // Keep the sentinel in r3 for the comparison with the lower bound.
     register SavedMapTreeNode * const header asm("r3") = static_cast<SavedMapTreeNode *>(state.header);
-    // Return the sentinel itself on a miss to keep the original branch target.
+    bool missing;
     if (candidate == header)
+        missing = true;
+    else
+        missing = (kind < candidate->entry.key);
+    if (missing)
         candidate = header;
-    else {
-        bool const found_higher_key = (kind < candidate->entry.key);
-        if (found_higher_key)
-            candidate = header;
-    }
     return SavedMapTreeIterator(candidate);
 }
 
