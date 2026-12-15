@@ -54,7 +54,7 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     // Keep the range endpoints separate from the count reload.
     u32 * count_address = &rows.count;
     register ShopScreenRow * first asm("r12") = rows.Begin();
-    ShopScreenRow * const last = &rows[rows.count];
+    ShopScreenRow * const last = rows.End();
     register ShopScreenRow const * finish asm("r2") = last;
     ShopScreenRow * current = first;
     asm ("" : "+r"(first), "+r"(count_address));
@@ -84,10 +84,8 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
                 ResolveIndexedResourceHandle(&article_sprite.handle, icon_id);
 
                 AssignArticleIcon(current_group, article_sprite.handle.GetGroupData());
-                row.tiles = static_cast<IndexedResourceTileUnit const * const volatile &>(
-                    current_group.tiles.data);
-                row.palette = static_cast<IndexedResourcePaletteBank const * const volatile &>(
-                    current_group.palettes.data);
+                row.tiles = current_group.tiles.GetData();
+                row.palette = current_group.palettes.GetData();
                 rows.PushBack(row);
             } else {
                 // Retain the zero used by the record player sprite in a low register.
@@ -96,10 +94,8 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
                     ShopScreenSprite player_sprite(&player_archive);
 
                     current_group = player_sprite.handle.GetGroupData();
-                    row.tiles = static_cast<IndexedResourceTileUnit const * const volatile &>(
-                        current_group.tiles.data);
-                    row.palette = static_cast<IndexedResourcePaletteBank const * const volatile &>(
-                        current_group.palettes.data);
+                    row.tiles = current_group.tiles.GetData();
+                    row.palette = current_group.palettes.GetData();
                     rows.PushBack(row);
                 });
             }

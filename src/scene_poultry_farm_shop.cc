@@ -63,7 +63,7 @@ PoultryFarmShopSceneCore::~PoultryFarmShopSceneCore()
 u32 PoultryFarmShopSceneCore::DrawCatalog()
 {
     u32 tile_row = 4;
-    ClearNativeShopCatalogRows(*this);
+    ClearShopCatalogRows(*this);
 
     u32 index = 0;
     if (index < catalog.Size()) {

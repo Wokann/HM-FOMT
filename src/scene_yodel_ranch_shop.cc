@@ -36,7 +36,7 @@ YodelRanchShopSceneCore::~YodelRanchShopSceneCore()
 u32 YodelRanchShopSceneCore::DrawCatalog()
 {
     u32 tile_row = 4;
-    ClearNativeShopCatalogRows(*this);
+    ClearShopCatalogRows(*this);
 
     u32 index = 0;
     if (index < catalog.Size()) {
@@ -633,8 +633,7 @@ i32 YodelRanchShopSceneCore::Run()
                                 u32 * first = animal_menu.Begin();
                                 // Take the iterator range before reloading the list size.
                                 u32 * last = animal_menu.End();
-                                asm("" : : : "memory");
-                                animal_menu.count -= last - first;
+                                animal_menu.count = static_cast<u32 volatile &>(animal_menu.count) - (last - first);
                                 slot = 0;
                                 for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                     if (contest == -1 || i != contest) {
@@ -677,8 +676,7 @@ i32 YodelRanchShopSceneCore::Run()
                                 u32 * first = animal_menu.Begin();
                                 // Take the iterator range before reloading the list size.
                                 u32 * last = animal_menu.End();
-                                asm("" : : : "memory");
-                                animal_menu.count -= last - first;
+                                animal_menu.count = static_cast<u32 volatile &>(animal_menu.count) - (last - first);
                                 slot = 0;
                                 for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                     if (save->farm.barn.GetContestAnimalIndex() == -1
