@@ -80,10 +80,7 @@ def entries(path, source):
             groups[-1].append(m)
         for i, group in enumerate(groups):
             key = name if len(groups) == 1 else f'{name}[{i}]'
-            sep = '\n' if book or path == 'name_keyboard.h' else ''
-            value = sep.join(m[1] for m in group)
-            if not book:
-                value = value.replace(r'\r\n', '\n')
+            value = '\n'.join(m[0] for m in group)
             yield (path, key), value, group[0].start(), group[-1].end()
 
 
@@ -165,6 +162,65 @@ def worksheet_rows(path):
                     row.clear()
 
 
+def column_name(index):
+    name = ''
+    while index:
+        index, digit = divmod(index - 1, 26)
+        name = chr(65 + digit) + name
+    return name
+
+
+def export_workbook(path, tags):
+    """Refresh the six-sheet layout from the unified source catalogs."""
+    template = ROOT / 'texts.xlsx'
+    rows = export_rows(tags)
+    header = next(rows)
+    values = {row[:2]: row for row in rows}
+    layout = iter(worksheet_rows(template))
+    namespace = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+    ET.register_namespace('x', namespace[1:-1])
+    sheets = {}
+    with zipfile.ZipFile(template) as book:
+        for sheet in book.namelist():
+            if not re.fullmatch(r'xl/worksheets/sheet\d+\.xml', sheet):
+                continue
+            root = ET.fromstring(book.read(sheet))
+            columns = root.find('{*}cols')
+            for col in columns:
+                if col.get('min') == '7':
+                    col.set('max', str(len(header)))
+            for row in root.find('{*}sheetData'):
+                old = next(layout)
+                key = tuple(old[:2])
+                if not any(old):
+                    data = ('',) * len(header)
+                elif tuple(old[:6]) == HEADER:
+                    data = header
+                elif key in values:
+                    data = values.pop(key)
+                else:
+                    raise ValueError(f'Unexpected template row {key}')
+                cells = {c.get('r'): c for c in row.findall('{*}c')}
+                number = row.get('r')
+                for cell in list(cells.values()):
+                    if cell.get('r') not in ('A' + number, 'B' + number):
+                        row.remove(cell)
+                for i, value in enumerate(data[2:], 3):
+                    ref = column_name(i) + number
+                    model = cells.get(ref, cells.get('G' + number))
+                    cell = ET.SubElement(row, namespace + 'c', r=ref, t='inlineStr')
+                    if model is not None and model.get('s'):
+                        cell.set('s', model.get('s'))
+                    string = ET.SubElement(cell, namespace + 'is')
+                    ET.SubElement(string, namespace + 't').text = value
+            sheets[sheet] = ET.tostring(root, encoding='utf-8', xml_declaration=True)
+        if values:
+            raise ValueError(f'Missing template row {next(iter(values))}. Update the layout or export CSV.')
+        with zipfile.ZipFile(path, 'x', zipfile.ZIP_DEFLATED) as output:
+            for name in book.namelist():
+                output.writestr(name, sheets[name] if name in sheets else book.read(name))
+
+
 def translations(path, language):
     languages([language])
     result = {}
@@ -184,22 +240,20 @@ def translations(path, language):
             continue
         if key in result:
             raise ValueError(f'Duplicate {key}')
-        # Empty strings are meaningful for prefixes, suffixes and layout padding.
         result[key] = row[column] if len(row) > column else ''
     if not result:
         raise ValueError('No translations found')
     return result
 
 
-def quote(path, value, indent):
-    if re.search(r'(?<!\\)(?:\\\\)*"|(?:^|[^\\])(?:\\\\)*\\$', value, re.M):
-        raise ValueError(f'Unescaped quote or trailing backslash in {path}')
+def source_literals(key, value, indent):
+    """Keep cell line breaks separate from the game's explicit control codes."""
     lines = value.replace('\r\n', '\n').split('\n')
-    if path.startswith('reference_guide/'):
-        return (',\n' + indent).join(f'"{line}"' for line in lines)
-    if path == 'staff_credits.cc':
-        return ('\n' + indent).join(f'"{line}"' for line in lines)
-    return '"' + ('\\r\\n"\n' + indent + '"').join(lines) + '"'
+    for number, line in enumerate(lines, 1):
+        if not STRING.fullmatch(line):
+            raise ValueError(f'{key} line {number}: expected one double-quoted string')
+    separator = ',\n' if key[0].startswith('reference_guide/') else '\n'
+    return (separator + indent).join(lines)
 
 
 def base_source(path):
@@ -252,10 +306,11 @@ def import_rows(workbook, language, template):
             if key not in values:
                 raise ValueError(f'Missing translation row {key}')
             after = values.pop(key)
-            if after != before:
+            # Blank cells leave the current text intact. Use "" to clear it.
+            if after and after != before:
                 line = source[source.rfind('\n', 0, start) + 1:start]
                 indent = re.match(r'[ \t]*', line)[0]
-                edits.append((start, end, quote(path, after, indent)))
+                edits.append((start, end, source_literals(key, after, indent)))
         if edits or not file.exists():
             for start, end, replacement in reversed(edits):
                 source = source[:start] + replacement + source[end:]
@@ -271,7 +326,7 @@ def import_rows(workbook, language, template):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(required=True, dest='cmd')
-    export = commands.add_parser('export', help='Export a UTF-8 CSV for spreadsheet editing')
+    export = commands.add_parser('export', help='Export XLSX or UTF-8 CSV for spreadsheet editing')
     export.add_argument('file', type=Path)
     export.add_argument('languages', nargs='+')
     load = commands.add_parser('import', help='Read one translation column from XLSX or CSV')
@@ -280,8 +335,11 @@ def main():
     load.add_argument('--template', choices=BASES, default='jp')
     args = parser.parse_args()
     if args.cmd == 'export':
+        if args.file.suffix.lower() == '.xlsx':
+            export_workbook(args.file, args.languages)
+            return
         if args.file.suffix.lower() != '.csv':
-            parser.error('Export to a new .csv file')
+            parser.error('Export to a new .xlsx or .csv file')
         with args.file.open('x', encoding='utf-8-sig', newline='') as f:
             csv.writer(f).writerows(export_rows(args.languages))
     else:

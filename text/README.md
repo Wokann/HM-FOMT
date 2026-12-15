@@ -12,16 +12,33 @@ The build reads the files under `text/<language>/` directly. Python 3.10+
 is only needed to exchange text with a spreadsheet. From the repository root run
 
 ```sh
-python3 text/localize.py export translations.csv fr
-python3 text/localize.py import translations.csv fr --template eu
+python3 text/localize.py export translations.xlsx zh-cn fr
+python3 text/localize.py import translations.xlsx fr --template eu
 make jp LOCALIZATION=fr
 ```
 
+XLSX export reads the sheet layout, row order and formatting from `text/texts.xlsx`.
+It writes a new file with the requested translation columns populated from
+their source directories. Import any edits first. If the source keys change,
+update the template rows or export a UTF-8 CSV instead.
+
 The UTF-8 CSV and XLSX importer uses the source path and symbol as a key.
 Keep the first six columns (path, symbol, jp, us, eu, de) and add one column
-per translation. Use the same headers on every sheet. Enter literal line
-breaks in cells, keep control codes intact and leave intentional blanks empty.
-An empty translation writes an empty string. Rows marked 随基底，不翻译
+per translation. Use the same headers on every sheet. Write one double-quoted source
+literal per line in a cell, including all spaces and control codes. For example:
+
+```c
+"First line\r\n"
+"Second line{Press}\p"
+"Next page{Press}"
+```
+
+Use Alt+Enter in Excel to start the next source line. Only an explicit
+`\r\n` adds a line break to ordinary game text. The importer supplies
+indentation and guide row separators. Leave a translation cell blank to
+keep the existing text (or the template for a new language). Use `""` for
+an empty string, `"   "` for three spaces, and `\"` for an embedded quote.
+Rows marked 随基底，不翻译
 follow the cartridge and are ignored during import.
 
 Import writes only the selected translation directory. A new language starts
