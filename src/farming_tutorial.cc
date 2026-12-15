@@ -13,21 +13,13 @@ static inline u32 IsTutorialFading(HardwareBlendController * blend)
     return blend->GetStep() != 0;
 }
 
-static inline void QueueTutorialBackdrop(HardwareDmaQueue * output, DmaTransferDescriptor * fill,
-    u16 color)
+static inline void QueueTutorialBackdrop(HardwareDmaQueue * output, u16 color)
 {
-    // Hold the queue across SetFill and bind the completed descriptor afterwards.
-    HardwareDmaQueue * queue = output;
-    fill->SetFill(color, BG_PLTT_BANKS[0], sizeof(u16));
-    DmaTransferDescriptor const & value = *fill;
-    queue->PushBack(value);
-}
-
-// Test the repeated keys as a word before filtering Start out of the window input.
-static inline u32 TutorialStartPressed(HardwareCoreState * const * hardware)
-{
-    u32 keys = GetHardwareCoreState(hardware)->input.repeated;
-    return keys & START_BUTTON;
+    DmaTransferDescriptor fill;
+    // Keep the queue address live across SetFill.
+    HardwareDmaQueue & queue = *output;
+    fill.SetFill(color, BG_PLTT_BANKS[0], sizeof(u16));
+    queue.PushBack(fill);
 }
 
 SceneTransitionOwner FarmingTutorialScene::Run()
@@ -39,12 +31,13 @@ SceneTransitionOwner FarmingTutorialScene::Run()
         {
             HardwareDisplayState * display = GetHardwareDisplayState(&state);
             static_cast<volatile u16 &>(control.value) = DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
-            *&display->registers.control.dispcnt = DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
+            u16 & dispcnt = display->registers.control.dispcnt;
+            dispcnt = DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
         }
         {
             HardwareDisplayState * display = GetHardwareDisplayState(&state);
             control.value = BLDCNT_TGT1_ALL;
-            *&display->registers.blend_control = BLDCNT_TGT1_ALL;
+            display->registers.blend_control = control.value;
         }
 
         song_players.Add<false>(music_player_1);
@@ -60,13 +53,13 @@ SceneTransitionOwner FarmingTutorialScene::Run()
 
     for (;;) {
         UpdateHardwareInput(&state);
-        if (
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            script_state != 1 &&
+        if (script_state != 1)
 #endif
-            TutorialStartPressed(&state) && !IsTutorialFading(screen_blend.Get())) {
-            if (!talk_window.Get()
-                || (talk_window->GetState() != 1 && talk_window->GetState() != 2)) {
+        {
+            u32 const keys = GetHardwareCoreState(&state)->input.repeated;
+            if ((keys & START_BUTTON) && !IsTutorialFading(screen_blend.Get())
+                && (!talk_window.Get() || (talk_window->GetState() != 1 && talk_window->GetState() != 2))) {
                 screen_blend->End(0x889, 1, 1);
                 script_state = 1;
             }
@@ -174,13 +167,11 @@ SceneTransitionOwner FarmingTutorialScene::Run()
 
         if (world_hidden) {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&state);
-            // Select the backdrop color before constructing the DMA fill.
             u8 black = fade_to_black;
             u32 color = 0xFFFF;
             if (black)
                 color = 0;
-            DmaTransferDescriptor fill;
-            QueueTutorialBackdrop(queue, &fill, color);
+            QueueTutorialBackdrop(queue, color);
         } else {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&state);
             HardwareDisplayState * display = GetHardwareDisplayState(&state);
