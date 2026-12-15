@@ -1838,14 +1838,6 @@ struct WateringResultScores
     i32 const & operator[](u32 index) const { return values[index]; }
 };
 
-static inline void WriteWateringResultsDisplay(u16 * destination)
-{
-    u16 value;
-    u16 * flags = &value;
-    *flags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-    *destination = *flags;
-}
-
 static inline void DrawWateringResultsNumber(HarvestSpriteWateringCore * const core, u32 row, i32 value, char * text)
 {
     FormatMenuDecimal(value, text, 0);
@@ -1901,7 +1893,8 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     WateringResultScores snapshot(watering_score, core->ordered_watering_count,
         core->mistake_count, core->score);
     target = snapshot;
-    WriteWateringResultsDisplay(&GetHardwareDisplayState(&core->state)->registers.control.dispcnt);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.control.dispcnt,
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     core->ui_state = nullptr;
     {
         void * storage = ::operator new(sizeof(UiStateOwner));

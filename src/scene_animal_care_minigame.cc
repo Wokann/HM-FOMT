@@ -1487,32 +1487,6 @@ extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
     }
 }
 
-static inline void SetResultsDisplay(HarvestSpriteAnimalCareCore * core)
-{
-    // Stage DISPCNT through a halfword before publishing it to the display shadow.
-    u16 * control = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
-    u16 display_flags;
-    u16 * flags = &display_flags;
-    *control = *flags =
-        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-}
-
-// Keep the window tile constructor inline so both resource owners share the score scratch space.
-struct ResultWindowTiles : ObjTileCollection {
-};
-
-struct ResultWindowResources {
-    ResultWindowTiles tiles;
-    ObjPaletteCollection palettes;
-};
-
-static inline void CreateResultsDialog(HarvestSpriteAnimalCareCore * core)
-{
-    void * memory = ::operator new(sizeof(UiStateOwner));
-    ResultWindowResources resources;
-    core->ui_state = new (InPlace, memory) UiStateOwner(0, 24, 0, 0, resources.tiles, resources.palettes);
-}
-
 // Empty barriers around setup and submission preserve the Thumb spill order across the nine DMA copies.
 struct ResultTileTransfer : DmaTransferDescriptor {
     ResultTileTransfer(void const * source, void * destination, u32 bytes)
@@ -1589,7 +1563,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     AnimalCareResults::memcpy(final_scores, snapshot, sizeof(final_scores));
     i32 count_frame = 0;
 
-    SetResultsDisplay(core);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.control.dispcnt,
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     {
         GameSceneTalkWindowOwner & window = core->ui_state;
         UiStateOwner * old = window.Get();
@@ -1601,7 +1576,12 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         }
         window.value = empty;
     }
-    CreateResultsDialog(core);
+    {
+        void * memory = ::operator new(sizeof(UiStateOwner));
+        ObjTileCollection tiles;
+        ObjPaletteCollection palettes;
+        core->ui_state = new (InPlace, memory) UiStateOwner(0, 24, 0, 0, tiles, palettes);
+    }
     {
         UiStateOwner * window = core->ui_state.Get();
         HardwareInputState * input = &GetHardwareCoreState(&core->state)->input;

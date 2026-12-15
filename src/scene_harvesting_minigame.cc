@@ -923,32 +923,6 @@ extern "C" void RunHarvestingMinigameRound(HarvestSpriteHarvestingCore * core)
     }
 }
 
-static inline void SetResultsDisplay(HarvestSpriteHarvestingCore * core)
-{
-    // Stage DISPCNT through a halfword before publishing it to the display shadow.
-    u16 * control = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
-    u16 display_flags;
-    u16 * flags = &display_flags;
-    *control = *flags =
-        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON;
-}
-
-// Keep the window tile constructor inline so both resource owners share the score scratch space.
-struct ResultWindowTiles : ObjTileCollection {
-};
-
-struct ResultWindowResources {
-    ResultWindowTiles tiles;
-    ObjPaletteCollection palettes;
-};
-
-static inline void CreateResultsDialog(HarvestSpriteHarvestingCore * core)
-{
-    void * memory = ::operator new(sizeof(UiStateOwner));
-    ResultWindowResources resources;
-    core->ui_state = new (InPlace, memory) UiStateOwner(0, 24, 0, 0, resources.tiles, resources.palettes);
-}
-
 // Keep the score snapshots as out-of-line copies.
 namespace HarvestResults
 {
@@ -1029,9 +1003,15 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     i32 row;
     i32 increment_frames = 0;
 
-    SetResultsDisplay(core);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.control.dispcnt,
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     core->ui_state = nullptr;
-    CreateResultsDialog(core);
+    {
+        void * memory = ::operator new(sizeof(UiStateOwner));
+        ObjTileCollection tiles;
+        ObjPaletteCollection palettes;
+        core->ui_state = new (InPlace, memory) UiStateOwner(0, 24, 0, 0, tiles, palettes);
+    }
     {
         UiStateOwner * window = core->ui_state.Get();
         HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
