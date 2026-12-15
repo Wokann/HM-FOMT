@@ -971,20 +971,6 @@ static inline u32 UsesLargeEarningsScale(MoneyAccount const & account)
     return account.daily_total_exceeded_five_digits;
 }
 
-static inline void SetPreviousReportDay(GameDate & date)
-{
-    u32 day = date.GetDay();
-    if (day == 0) {
-        GameDate::SeasonValue previous(date.GetSeason());
-        previous -= 1;
-        date.season = previous.value;
-        day = 29;
-    } else {
-        --day;
-    }
-    date.day = day;
-}
-
 static inline void DrawFarmStatusNumber(u32 value, u16 * right_tile)
 {
 #if MENU_DIGIT_WIDTH == 2
@@ -1100,7 +1086,7 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     u32 display_year = save_image->clock.calendar.GetYear(200);
     // The accounting day changes at 06:00, including at the turn of the year.
     if (save_image->clock.calendar.time.clock_hour < 6) {
-        SetPreviousReportDay(date);
+        --date;
         if (date.GetSeason() == SEASON_WINTER && date.GetDay() == 29)
             --display_year;
     }

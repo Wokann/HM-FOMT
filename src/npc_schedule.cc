@@ -39,20 +39,6 @@
 #include "npc_schedule_barley.hh"
 #include "time_of_day.hh"
 
-static inline void PreviousGameDate(GameDate & date)
-{
-    u32 day = date.GetDay();
-    if (day == 0) {
-        GameDate::SeasonValue previous(date.GetSeason());
-        previous -= 1;
-        date.season = previous.value;
-        day = 29;
-    } else {
-        day = day - 1;
-    }
-    date.day = day;
-}
-
 struct PACKED ScheduleWeekday {
     u32 value : 3;
 
@@ -88,7 +74,7 @@ GameDayDate::GameDayDate(GameCalendar const & calendar)
 
     u32 const hour = calendar.time.clock_hour;
     if (hour < 6) {
-        PreviousGameDate(date);
+        --date;
         if (date.GetSeason() == SEASON_WINTER && date.GetDay() == 29)
             --year;
         weekday.value = static_cast<i32>(weekday.value) > 1 ? weekday.value - 1 : 6;

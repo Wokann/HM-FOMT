@@ -105,6 +105,20 @@ struct PACKED GameDate
         day = next_day;
         return *this;
     }
+    GameDate & operator--()
+    {
+        u32 previous_day = GetDay();
+        if (previous_day == 0) {
+            SeasonValue previous(GetSeason());
+            previous -= 1;
+            season = previous.value;
+            previous_day = 29;
+        } else {
+            --previous_day;
+        }
+        day = previous_day;
+        return *this;
+    }
     GameDate & operator+=(u32 days)
     {
         u32 remainder;
