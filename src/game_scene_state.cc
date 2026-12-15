@@ -160,13 +160,7 @@ static inline void InitializeSceneClock(GameSceneState * state, bool immediate)
         else
             state->time_window->Open();
     }
-    MapClockStatusHudWidget * clock = state->time_window.Get();
-    u32 colon_visible = 0;
-    if (state->game_object->IsTimePaused() || (state->save->clock.calendar.time.clock_minute & 1))
-        colon_visible = 1;
-    u8 const show_colon = colon_visible;
-    GameCalendar const & calendar = state->save->clock.calendar;
-    UpdateMapClockStatusHudCalendar(&clock->content, calendar, show_colon);
+    RefreshSceneClock(state);
     MapClockStatusHudWidget * weather = state->time_window.Get();
     u32 const today_weather = state->save->clock.weather_today;
     SetMapClockStatusHudWeather(&weather->content, today_weather);

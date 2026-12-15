@@ -1100,26 +1100,12 @@ void GameScene::DisableScriptedNpcControl()
     state->save->scripted_npc_control = 0;
 }
 
-static inline bool IsSceneClockColonVisible(GameSceneState * current)
-{
-    bool visible = false;
-    if (current->game_object->IsTimePaused()
-        || (current->save->clock.calendar.time.clock_minute & 1) != 0)
-        visible = true;
-    return visible;
-}
-
 void GameScene::SetGameTime(GameTime const & time)
 {
     GameSceneState * current = state;
     current->game_object->AdvanceClockTo(time);
     if (current->time_window.Get() != nullptr)
-    {
-        MapClockStatusHudWidget * clock = current->time_window.Get();
-        bool show_colon = IsSceneClockColonVisible(current);
-        GameCalendar const & calendar = current->save->clock.calendar;
-        UpdateMapClockStatusHudCalendar(&clock->content, calendar, show_colon);
-    }
+        RefreshSceneClock(current);
     RefreshSceneNpcSchedules(current);
 }
 
