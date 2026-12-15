@@ -504,7 +504,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
     if (core->phase > 0)
     {
         UpdateIndexedResourceHandle(&core->cursor.resource);
-        group = HorseRaceSpriteGroup(core->cursor.resource);
+        group = core->cursor.resource.GetGroupData();
         parameters = core->cursor.parameters;
         parameters.x = 12;
         parameters.y = core->selection * HORSE_RACE_PRIZE_ROW_HEIGHT -
@@ -519,7 +519,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
     if (core->scroll_y != 0)
     {
         UpdateIndexedResourceHandle(&core->up_arrow.resource);
-        group = HorseRaceSpriteGroup(core->up_arrow.resource);
+        group = core->up_arrow.resource.GetGroupData();
         parameters = core->up_arrow.parameters;
         parameters.x = 232;
         parameters.y = 26;
@@ -535,7 +535,7 @@ void RenderHorseRacePrizeSprites(HorseRaceMedalExchangeCore * core)
             HORSE_RACE_PRIZE_ROW_HEIGHT - 1)
     {
         UpdateIndexedResourceHandle(&core->down_arrow.resource);
-        group = HorseRaceSpriteGroup(core->down_arrow.resource);
+        group = core->down_arrow.resource.GetGroupData();
         parameters = core->down_arrow.parameters;
         parameters.x = 232;
         parameters.y = 152;

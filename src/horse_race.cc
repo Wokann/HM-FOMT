@@ -1153,7 +1153,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
     if (core->selected_ticket >= 0)
     {
         UpdateIndexedResourceHandle(&core->ticket_cursor.resource);
-        group = HorseRaceSpriteGroup(core->ticket_cursor.resource);
+        group = core->ticket_cursor.resource.GetGroupData();
         parameters = core->ticket_cursor.parameters;
         parameters.x = core->selected_ticket <= 3 ? 12 : 28;
         parameters.y = core->selected_ticket <= 3 ? core->selected_ticket * 16 + 56 : 128;
@@ -1167,7 +1167,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
     for (i32 index = 0; index < 4; ++index)
     {
         ResolveIndexedResourceHandle(&core->ticket_entry_marker.resource, index);
-        group = HorseRaceSpriteGroup(core->ticket_entry_marker.resource);
+        group = core->ticket_entry_marker.resource.GetGroupData();
         parameters.x = 16;
         parameters.y = 48 + index * 16;
         parameters.palette_offset = core->palette_608.GetIndex();
@@ -1477,7 +1477,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         for (index = 0; index < 4; ++index)
         {
             ResolveIndexedResourceHandle(&core->lane_marker.resource, index);
-            group = core->lane_marker.FrameGroup();
+            group = core->lane_marker.resource.GetGroupData();
             parameters.x = 1752 - core->background_x[1];
             parameters.y = 48 + index * 24;
             parameters.palette_offset = core->palette_5C8.GetIndex();
@@ -1539,7 +1539,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             case 3: sprite = &core->runner_effect_4; overlay = &core->boost_overlay_4; break;
             default: break;
             }
-            group = sprite->FrameGroup();
+            group = sprite->resource.GetGroupData();
             parameters = sprite->parameters;
             parameters.x = (core->runners[index].x_fixed >> 16) - core->background_x[1];
             parameters.y = 60 + index * 24;
@@ -1552,7 +1552,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
                 group.sprites.Data(), group.sprites.Count(), &parameters);
             if (core->runners[index].boost_phase > 1)
             {
-                group = overlay->FrameGroup();
+                group = overlay->resource.GetGroupData();
                 parameters = overlay->parameters;
                 parameters.x = (core->runners[index].x_fixed >> 16) - core->background_x[1] + 16;
                 parameters.y = 60 + index * 24;
@@ -1578,7 +1578,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
         case 3: sprite = &core->runner_sprite_4; break;
         default: break;
         }
-        group = sprite->FrameGroup();
+        group = sprite->resource.GetGroupData();
         parameters = sprite->parameters;
         parameters.x = (core->runners[index].x_fixed >> 16) - core->background_x[1];
         parameters.y = 60 + index * 24;
@@ -1608,7 +1608,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
-        group = core->shared_runner_sprite.FrameGroup();
+        group = core->shared_runner_sprite.resource.GetGroupData();
         parameters = core->shared_runner_sprite.parameters;
         parameters.x = (core->runners[index].x_fixed >> 16) - core->background_x[1];
         parameters.y = 60 + index * 24;

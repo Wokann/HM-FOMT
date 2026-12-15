@@ -99,11 +99,6 @@ struct HorseRaceSpriteState {
     HorseRaceSpriteState(IndexedResourceProvider * provider, u32 index)
         : resource(provider, index, 256), parameters(), unk_34(0) {}
 
-    IndexedResourceGroupResult FrameGroup() const
-    {
-        return resource.resource->GetGroupData(resource.CurrentGroupIndex());
-    }
-
     IndexedResourceHandle resource;
     IndexedResourceSpriteParameters parameters;
     IndexedResourceUpdateResult update_result;
