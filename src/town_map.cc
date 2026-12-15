@@ -408,7 +408,9 @@ enum TownMapMarkerIndex {
 };
 
 struct TownMapConstructionState {
-    SceneTransition * continuation;
+    explicit TownMapConstructionState(SceneTransitionOwner & next) : continuation(next) {}
+
+    SceneTransitionOwner continuation;
     u8 window_tiles[sizeof(ObjTileCollection)] ALIGN(4);
     u8 window_palette[sizeof(ObjPaletteCollection)] ALIGN(4);
     // Keep the cursor result after the original container-policy temporary slots.
@@ -427,196 +429,190 @@ struct TownMapConstructionState {
 
 TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner input, u32 can_teleport)
 {
-    TownMapConstructionState state;
     TownMapUiCore * core;
 
     TownMapUiCore * allocated = static_cast<TownMapUiCore *>(::operator new(sizeof(TownMapUiCore)));
-    state.continuation = input.release();
-
-    ObjTileCollection * tile_slot = reinterpret_cast<ObjTileCollection *>(state.window_tiles);
-    core = allocated;
-    new (InPlace, core) HardwareContext();
-    InstallHardwareContextNativeVTable(core, __vt_13TownMapUiCore);
-    core->save = image;
-
-    SceneTransition * continuation = state.continuation;
-    state.continuation = nullptr;
-    new (InPlace, &core->continuation) SceneTransitionOwner(continuation);
-    core->allow_teleport = can_teleport;
-    core->show_alternate_text = false;
-
-    new (InPlace, tile_slot) ObjTileCollection();
-    // Form the palette address in the constructor argument register.
-    new (InPlace, state.window_palette + TOWN_MAP_HALFWORD_DEPENDENCY(tile_slot)) ObjPaletteCollection();
-    ObjPaletteCollection * palette_slot = reinterpret_cast<ObjPaletteCollection *>(state.window_palette);
-    new (InPlace, &core->ui) UiStateOwner(0, 31, 15, 0, *tile_slot, *palette_slot);
-    palette_slot->~ObjPaletteCollection();
-    tile_slot->~ObjTileCollection();
-
-    new (InPlace, &core->clock) MapClockStatusHudContent();
-    new (InPlace, &core->renderer) ResourceSpriteRenderer();
-    IndexedResourceArchive * cursor_archive = &core->cursor_archive;
-    new (InPlace, cursor_archive) IndexedResourceArchive(&gUiHandCursorArchive);
-    new (InPlace, &core->cursor_group) IndexedResourceGroupResult(
-        cursor_archive->IndexedResourceArchive::GetGroupData(0));
-    // The legacy Thumb compiler lays out the provider, entry and rate in order.
-    new (InPlace, &core->cursor) IndexedResourceHandle(
-        cursor_archive + TOWN_MAP_BYTE_DEPENDENCY(core),
-        TOWN_MAP_HALFWORD_DEPENDENCY(cursor_archive), 256);
-
-    core->cursor_x = 0;
-    core->cursor_y = 0;
-    core->current_hotspot = TOWN_MAP_HOTSPOT_COUNT;
-    core->farm_description[0] = 0;
-    core->farm_label[0] = 0;
-    core->description_text = nullptr;
-    IndexedResourceArchive * archive = &core->marker_archive;
-    new (InPlace, archive) IndexedResourceArchive(&gFarmStatusMapIndexedResourceArchive);
     {
-        TownMapMarkers * markers = &core->markers;
-        markers->first = nullptr;
-        markers->last = nullptr;
-        TownMapMarkers::Allocation * allocation = &markers->allocation;
-        allocation->end = nullptr;
-    }
+        TownMapConstructionState state(input);
 
-    TownMapMarkerCounts * tree = &core->marker_counts;
-    tree->header = nullptr;
-    InitializeRedBlackTree<TownMapMarkerNode>(*tree);
+        ObjTileCollection * tile_slot = reinterpret_cast<ObjTileCollection *>(state.window_tiles);
+        core = allocated;
+        new (InPlace, core) HardwareContext();
+        InstallHardwareContextNativeVTable(core, __vt_13TownMapUiCore);
+        core->save = image;
 
-    u32 cursor = 0;
-    u32 cursor_count = cursor_archive->group_descriptor_count;
-    u16 * marker_ids;
-    FixedStr<127> * label;
-    void * returned;
-    IndexedResourceResult * snapshot;
-    IndexedResourceResult * entries;
-    IndexedResourceArchive * marker_archive;
-    FixedStr<127> * description = &core->farm_description;
-    label = &core->farm_label;
-    marker_archive = &core->marker_archive;
-    marker_ids = state.cursor.marker_ids;
-    returned = state.returned_entries;
-    snapshot = reinterpret_cast<IndexedResourceResult *>(state.resolved_entries);
+        new (InPlace, &core->continuation) SceneTransitionOwner(state.continuation);
+        core->allow_teleport = can_teleport;
+        core->show_alternate_text = false;
 
-    // Re-form each address from its stack slot for the original Thumb calls.
-    while (cursor < cursor_count) {
-        u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(cursor);
-        new (InPlace, state.cursor.cursor_group + output) IndexedResourceGroupResult(
-            core->cursor_archive.IndexedResourceArchive::GetGroupData(cursor));
-        u32 group_offset = TOWN_MAP_BYTE_DEPENDENCY(cursor);
-        LoadResourceSprite(&core->renderer + TOWN_MAP_HALFWORD_DEPENDENCY(group_offset),
-            reinterpret_cast<IndexedResourceGroupResult *>(state.cursor.cursor_group + group_offset));
-        ++cursor;
-    }
-    {
-        u16 const * ids = gTownMapResourceIds;
-        memcpy(state.cursor.marker_ids + TOWN_MAP_HALFWORD_DEPENDENCY(cursor_count), ids, sizeof(state.cursor.marker_ids));
-    }
+        new (InPlace, tile_slot) ObjTileCollection();
+        // Form the palette address in the constructor argument register.
+        new (InPlace, state.window_palette + TOWN_MAP_HALFWORD_DEPENDENCY(tile_slot)) ObjPaletteCollection();
+        ObjPaletteCollection * palette_slot = reinterpret_cast<ObjPaletteCollection *>(state.window_palette);
+        new (InPlace, &core->ui) UiStateOwner(0, 31, 15, 0, *tile_slot, *palette_slot);
+        palette_slot->~ObjPaletteCollection();
+        tile_slot->~ObjTileCollection();
 
-    u32 marker = 0;
-    entries = snapshot;
-    do {
-        u16 const * id = marker_ids + marker;
-        new (InPlace, returned) IndexedResourceResult(
-            marker_archive->IndexedResourceArchive::Resolve(*id));
-        IndexedResourceResult * resolved = new (InPlace, state.resolved_entries) IndexedResourceResult(
-            reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
-        u32 entry = 0;
-        u32 count;
+        new (InPlace, &core->clock) MapClockStatusHudContent();
+        new (InPlace, &core->renderer) ResourceSpriteRenderer();
+        IndexedResourceArchive * cursor_archive = &core->cursor_archive;
+        new (InPlace, cursor_archive) IndexedResourceArchive(&gUiHandCursorArchive);
+        new (InPlace, &core->cursor_group) IndexedResourceGroupResult(
+            cursor_archive->IndexedResourceArchive::GetGroupData(0));
+        // The legacy Thumb compiler lays out the provider, entry and rate in order.
+        new (InPlace, &core->cursor) IndexedResourceHandle(
+            cursor_archive + TOWN_MAP_BYTE_DEPENDENCY(core),
+            TOWN_MAP_HALFWORD_DEPENDENCY(cursor_archive), 256);
+
+        core->cursor_x = 0;
+        core->cursor_y = 0;
+        core->current_hotspot = TOWN_MAP_HOTSPOT_COUNT;
+        core->farm_description[0] = 0;
+        core->farm_label[0] = 0;
+        core->description_text = nullptr;
+        IndexedResourceArchive * archive = &core->marker_archive;
+        new (InPlace, archive) IndexedResourceArchive(&gFarmStatusMapIndexedResourceArchive);
         {
-            IndexedResourceEntry const * data = resolved->entries;
-            u32 present = 0;
-            if (data != nullptr)
-                present = snapshot->entry_count;
-            count = present;
+            TownMapMarkers * markers = &core->markers;
+            markers->first = nullptr;
+            markers->last = nullptr;
+            TownMapMarkers::Allocation * allocation = &markers->allocation;
+            allocation->end = nullptr;
         }
-        // Retain the bounds value across the outer counter increment.
-        marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
-        while (entry < count) {
-            // Keep the entry address in r1 for the group index load.
-            register IndexedResourceEntry const * record asm("r1") = &entries->entries[entry];
-            u16 const group_id = record->group_index;
-            u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry);
-            new (InPlace, state.marker_group + output) IndexedResourceGroupResult(
-                marker_archive->IndexedResourceArchive::GetGroupData(group_id));
-            LoadResourceSprite(&core->renderer,
-                reinterpret_cast<IndexedResourceGroupResult *>(state.marker_group));
-            ++entry;
+
+        TownMapMarkerCounts * tree = &core->marker_counts;
+        tree->header = nullptr;
+        InitializeRedBlackTree<TownMapMarkerNode>(*tree);
+
+        u32 cursor = 0;
+        u32 cursor_count = cursor_archive->group_descriptor_count;
+        u16 * marker_ids;
+        FixedStr<127> * label;
+        void * returned;
+        FixedStr<127> * description = &core->farm_description;
+        label = &core->farm_label;
+        IndexedResourceArchive * marker_archive = &core->marker_archive;
+        marker_ids = state.cursor.marker_ids;
+        returned = state.returned_entries;
+        IndexedResourceResult * snapshot = reinterpret_cast<IndexedResourceResult *>(state.resolved_entries);
+
+        // Re-form each address from its stack slot for the original Thumb calls.
+        while (cursor < cursor_count) {
+            u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(cursor);
+            new (InPlace, state.cursor.cursor_group + output) IndexedResourceGroupResult(
+                core->cursor_archive.IndexedResourceArchive::GetGroupData(cursor));
+            u32 group_offset = TOWN_MAP_BYTE_DEPENDENCY(cursor);
+            LoadResourceSprite(&core->renderer + TOWN_MAP_HALFWORD_DEPENDENCY(group_offset),
+                reinterpret_cast<IndexedResourceGroupResult *>(state.cursor.cursor_group + group_offset));
+            ++cursor;
         }
-    } while (marker <= ARRAY_COUNT(state.cursor.marker_ids) - 1);
-
-    {
-        char const * const & name = core->save->farm.GetName();
-        FixedStr<127> & text = *description;
-        text += name;
-        text += gText_TownMap_PlayerFarmNameSuffix;
-        text += gText_TownMap_PlayerFarmDescription;
-    }
-    {
-        char const * const & name = core->save->farm.GetName();
-        FixedStr<127> & text = *label;
-        text += name;
-        text += gText_TownMap_PlayerFarmLabel;
-    }
-
-    // Keep the save pointer in the original register across the actor and basket calls.
-    register GameStateSaveImage * save asm("r4") = core->save;
-    Farmer * farmer = &save->farmer;
-    new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(farmer))
-        ActorLocation(farmer->GetLocation());
-    AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(farmer + 1),
-        reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_BYTE_DEPENDENCY(farmer)),
-        TOWN_MAP_MARKER_PLAYER);
-
-    GameStateSaveImage * dog_save = core->save;
-    u32 const dog_entered = dog_save->event_state.frisbee_tournament_player_dog_entry_selected;
-    if (!dog_entered) {
         {
-            Dog const * dog = &dog_save->dog;
-            new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(dog))
-                ActorLocation(dog->GetLocation());
+            u16 const * ids = gTownMapResourceIds;
+            memcpy(state.cursor.marker_ids + TOWN_MAP_HALFWORD_DEPENDENCY(cursor_count), ids, sizeof(state.cursor.marker_ids));
         }
-        AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(save + 1),
-            reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state)),
-            TOWN_MAP_MARKER_DOG);
-    }
 
-    if (farmer->HasShippingBasket()) {
-        HeldItem const * held = &save->farmer.held_item;
-        if (IsHeldItemEmpty(held) || static_cast<i32>(held->GetKind()) != HELD_ITEM_KIND_BASKET) {
+        u32 marker = 0;
+        IndexedResourceResult * entries = snapshot;
+        do {
+            u16 const * id = marker_ids + marker;
+            new (InPlace, returned) IndexedResourceResult(
+                marker_archive->IndexedResourceArchive::Resolve(*id));
+            IndexedResourceResult * resolved = new (InPlace, state.resolved_entries) IndexedResourceResult(
+                reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
+            u32 entry = 0;
+            u32 count;
             {
-                ShippingBasketContents const * basket = &core->save->shipping_basket;
-                new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(basket))
-                    Location(basket->GetLocation());
+                IndexedResourceEntry const * data = resolved->entries;
+                u32 present = 0;
+                if (data != nullptr)
+                    present = snapshot->entry_count;
+                count = present;
             }
-            AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(held + 1),
-                reinterpret_cast<Location *>(TOWN_MAP_LOCATION_SLOT(state)),
-                TOWN_MAP_MARKER_SHIPPING_BASKET);
-        }
-    }
+            // Retain the bounds value across the outer counter increment.
+            marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
+            while (entry < count) {
+                // Keep the entry address in r1 for the group index load.
+                register IndexedResourceEntry const * record asm("r1") = &entries->entries[entry];
+                u16 const group_id = record->group_index;
+                u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry);
+                new (InPlace, state.marker_group + output) IndexedResourceGroupResult(
+                    marker_archive->IndexedResourceArchive::GetGroupData(group_id));
+                LoadResourceSprite(&core->renderer,
+                    reinterpret_cast<IndexedResourceGroupResult *>(state.marker_group));
+                ++entry;
+            }
+        } while (marker <= ARRAY_COUNT(state.cursor.marker_ids) - 1);
 
-    if (farmer->HasDogBall()) {
-        HeldItem const * held = &farmer->held_item;
-        if (IsHeldItemEmpty(held)
-            || static_cast<i32>(held->GetKind()) != HELD_ITEM_KIND_ARTICLE
-            || held->GetArticle().GetId() != ITEM_ARTICLE_BALL) {
-            if (static_cast<i32>(farmer->rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL)) < 0) {
-                FarmHouse const & house = core->save->farm.farm_house;
-                Shelf const * shelf = house.GetShelf();
-                if (shelf == nullptr
-                    || static_cast<i32>(shelf->GetFirstSlotWith(ITEM_ARTICLE_BALL)) < 0) {
-                    AddTownMapMarker(core, &core->save->ball_location, TOWN_MAP_MARKER_BALL);
-                } else {
-                    Location * location = new (InPlace, TOWN_MAP_LOCATION_SLOT(state))
-                        Location(MAP_FARMHOUSE, 0, 0);
-                    AddTownMapMarker(core, location, TOWN_MAP_MARKER_BALL);
+        {
+            char const * const & name = core->save->farm.GetName();
+            FixedStr<127> & text = *description;
+            text += name;
+            text += gText_TownMap_PlayerFarmNameSuffix;
+            text += gText_TownMap_PlayerFarmDescription;
+        }
+        {
+            char const * const & name = core->save->farm.GetName();
+            FixedStr<127> & text = *label;
+            text += name;
+            text += gText_TownMap_PlayerFarmLabel;
+        }
+
+        // Keep the save pointer in the original register across the actor and basket calls.
+        register GameStateSaveImage * save asm("r4") = core->save;
+        Farmer * farmer = &save->farmer;
+        new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(farmer))
+            ActorLocation(farmer->GetLocation());
+        AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(farmer + 1),
+            reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_BYTE_DEPENDENCY(farmer)),
+            TOWN_MAP_MARKER_PLAYER);
+
+        GameStateSaveImage * dog_save = core->save;
+        u32 const dog_entered = dog_save->event_state.frisbee_tournament_player_dog_entry_selected;
+        if (!dog_entered) {
+            {
+                Dog const * dog = &dog_save->dog;
+                new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(dog))
+                    ActorLocation(dog->GetLocation());
+            }
+            AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(save + 1),
+                reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state)),
+                TOWN_MAP_MARKER_DOG);
+        }
+
+        if (farmer->HasShippingBasket()) {
+            HeldItem const * held = &save->farmer.held_item;
+            if (IsHeldItemEmpty(held) || static_cast<i32>(held->GetKind()) != HELD_ITEM_KIND_BASKET) {
+                {
+                    ShippingBasketContents const * basket = &core->save->shipping_basket;
+                    new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(basket))
+                        Location(basket->GetLocation());
+                }
+                AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(held + 1),
+                    reinterpret_cast<Location *>(TOWN_MAP_LOCATION_SLOT(state)),
+                    TOWN_MAP_MARKER_SHIPPING_BASKET);
+            }
+        }
+
+        if (farmer->HasDogBall()) {
+            HeldItem const * held = &farmer->held_item;
+            if (IsHeldItemEmpty(held)
+                || static_cast<i32>(held->GetKind()) != HELD_ITEM_KIND_ARTICLE
+                || held->GetArticle().GetId() != ITEM_ARTICLE_BALL) {
+                if (static_cast<i32>(farmer->rucksack.GetFirstSlotWithArticle(ITEM_ARTICLE_BALL)) < 0) {
+                    FarmHouse const & house = core->save->farm.farm_house;
+                    Shelf const * shelf = house.GetShelf();
+                    if (shelf == nullptr
+                        || static_cast<i32>(shelf->GetFirstSlotWith(ITEM_ARTICLE_BALL)) < 0) {
+                        AddTownMapMarker(core, &core->save->ball_location, TOWN_MAP_MARKER_BALL);
+                    } else {
+                        Location * location = new (InPlace, TOWN_MAP_LOCATION_SLOT(state))
+                            Location(MAP_FARMHOUSE, 0, 0);
+                        AddTownMapMarker(core, location, TOWN_MAP_MARKER_BALL);
+                    }
                 }
             }
         }
     }
-
-    delete state.continuation;
     this->core = core;
 }
 
