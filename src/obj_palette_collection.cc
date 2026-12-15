@@ -12,31 +12,13 @@ ObjPaletteCollection::ObjPaletteCollection() : storage(0)
 
 ObjPaletteCollection::~ObjPaletteCollection()
 {
-    if (storage != 0)
-        delete storage;
+    delete storage;
 }
 
 ObjPaletteCollectionEntry ObjPaletteCollection::Get() const
 {
-    if (storage != 0) {
-        ObjPaletteCollectionStorage * current = storage;
-        ObjPaletteCollectionEntry * end = current->last;
-        ObjPaletteCollectionEntry * cursor = current->cursor;
-        if (cursor != end) {
-            ObjPaletteCollectionEntry * first = cursor;
-            do {
-                ObjPaletteCollectionEntry * entry = cursor;
-                cursor++;
-                if (cursor == end)
-                    cursor = current->first;
-                if (GetObjPaletteHandleReferenceCount(entry, entry->handle) == 1) {
-                    current->cursor = cursor;
-                    cursor = entry;
-                    break;
-                }
-            } while (cursor != first);
-        }
-        return *cursor;
-    }
+    if (storage != nullptr)
+        return SelectObjCollectionEntry<ObjPaletteCollectionEntry, GetObjPaletteHandleReferenceCount>(
+            *storage);
     return ObjPaletteCollectionEntry();
 }

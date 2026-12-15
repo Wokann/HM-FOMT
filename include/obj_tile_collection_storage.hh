@@ -8,6 +8,7 @@
 #include "obj_tile_pool.hh"
 #ifdef __cplusplus
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include <stdlib.h>
 #endif
 
@@ -90,6 +91,13 @@ struct ObjTileCollectionGroup {
 #ifdef __cplusplus
     ObjTileCollectionGroup()
         : first(0), last(0), allocation(ObjTileCollectionAllocationPrefix()) {}
+    ~ObjTileCollectionGroup()
+    {
+        destroy_ptrs(first, last);
+        if (first != nullptr)
+            free(first);
+    }
+
     void PushBack(ObjTileCollectionEntry const & value);
     void Populate(u8 const & count, u32 group_index);
     // Native initialization reserves before setting cursor; this method does

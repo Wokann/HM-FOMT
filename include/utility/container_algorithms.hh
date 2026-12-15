@@ -159,4 +159,27 @@ inline void SetArrayStorage(Container & container, T * first, T * last, T * capa
     container.allocation.end = capacity_end;
 }
 
+// Advance only when the collection holds the sole reference. A full pass
+// without a match returns the original entry and leaves the cursor in place.
+template<class Entry, u32 (*ReferenceCount)(void *, u32), class Group>
+inline Entry & SelectObjCollectionEntry(Group & group)
+{
+    Entry * end = group.last;
+    Entry * current = group.cursor;
+    if (current != end) {
+        Entry * first = current;
+        do {
+            Entry * candidate = current;
+            ++current;
+            if (current == end)
+                current = group.first;
+            if (ReferenceCount(candidate, candidate->handle) == 1) {
+                group.cursor = current;
+                return *candidate;
+            }
+        } while (current != first);
+    }
+    return *current;
+}
+
 #endif // CONTAINER_ALGORITHMS_HH
