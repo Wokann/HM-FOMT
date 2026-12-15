@@ -264,12 +264,6 @@ static inline ActorBehaviorTiming const & SelectRoamingBehavior(
     return timing;
 }
 
-static inline u32 SelectRoamingBehaviorDuration(ActorBehaviorTiming const & timing, u32 frames_per_unit)
-{
-    return timing.base_duration * frames_per_unit
-        + RandomBelow(timing.random_duration * frames_per_unit);
-}
-
 u32 SouthTownRoamingNpc1::SelectNextBehavior()
 {
     u32 hour = GetGameWorld(*this)->GetClock()->calendar.time.clock_hour;
@@ -279,7 +273,7 @@ u32 SouthTownRoamingNpc1::SelectNextBehavior()
     ActorBehaviorTiming const * table = gSouthTownRoamingNpc1BehaviorTimings + night * 5;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 5, behavior);
-    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(4);
     if (relative != 0 && relative != 3) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
@@ -339,7 +333,7 @@ u32 SouthTownRoamingNpc2::SelectNextBehavior()
     ActorBehaviorTiming const * table = gSouthTownRoamingNpc2BehaviorTimings + night * 7;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 7, behavior);
-    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(4);
     if (relative != 0 && relative != 3) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
@@ -399,7 +393,7 @@ u32 YodelRanchHouseRoamingNpc::SelectNextBehavior()
     ActorBehaviorTiming const * table = gYodelRanchHouseRoamingNpcBehaviorTimings + night * 13;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 13, behavior);
-    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(4);
     if (relative != 0 && relative != 3) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);
@@ -458,7 +452,7 @@ u32 InnSecondFloorRoamingNpc::SelectNextBehavior()
     ActorBehaviorTiming const * table = gInnSecondFloorRoamingNpcBehaviorTimings;
     u32 behavior;
     ActorBehaviorTiming const & timing = SelectRoamingBehavior(table, 3, behavior);
-    u32 duration = SelectRoamingBehaviorDuration(timing, 60);
+    u32 duration = timing.SelectDuration(60);
     u32 relative = RandomBelow(4);
     if (relative != 0 && relative != 3) {
         i32 new_facing = GetRelativeFacing(GetFacing(), relative);

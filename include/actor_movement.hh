@@ -3,18 +3,20 @@
 
 #include "unknown_types.hh"
 #include "map_terrain.hh"
+#include "random.hh"
 
-
-// Native callers select by weight and form the duration as
-// 60 * base_duration + RandomBelow(60 * random_duration).
 struct ActorBehaviorTiming
 {
     u8 weight;
     u8 base_duration;
     u8 random_duration;
     u8 unk_03;
-};
 
+    u32 SelectDuration(u32 frames_per_unit) const
+    {
+        return base_duration * frames_per_unit + RandomBelow(random_duration * frames_per_unit);
+    }
+};
 
 // Return a table index, not an event or behavior ID. The original caller
 // supplies a nonempty table; incomplete cumulative weight falls back to 0.

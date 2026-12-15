@@ -937,11 +937,6 @@ extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state);
 extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const * target,
     Farm const * farm, GameObject const * world);
 
-static inline u32 SelectHarvestSpriteBehaviorDuration(ActorBehaviorTiming const & timing, u32 frames_per_unit)
-{
-    return timing.base_duration * frames_per_unit + RandomBelow(timing.random_duration * frames_per_unit);
-}
-
 static inline i32 AbsoluteValue(i32 value)
 {
     return value < 0 ? -value : value;
@@ -996,7 +991,7 @@ void HarvestSpriteActor::Update(EntityUpdateContext const & context)
             u32 index = SelectActorBehaviorTimingIndex(timings, 5);
             ActorBehaviorTiming const & timing = timings[index];
             work.wander_behavior = index;
-            work.frames_remaining = SelectHarvestSpriteBehaviorDuration(timing, 60);
+            work.frames_remaining = timing.SelectDuration(60);
             i32 map = location_map;
             Vec2 target(0, 0);
             switch (map) {

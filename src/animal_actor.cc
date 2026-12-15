@@ -26,11 +26,6 @@ static inline i32 AnimalActorDistance(i32 a, i32 b)
     return abs(a - b);
 }
 
-static inline u32 SelectAnimalBehaviorDuration(ActorBehaviorTiming const & timing, u32 frames_per_unit)
-{
-    return timing.base_duration * frames_per_unit + RandomBelow(timing.random_duration * frames_per_unit);
-}
-
 static inline u32 GetBarnAnimalBehavior(BarnAnimal const & animal)
 {
     switch (static_cast<i32>(animal.state)) {
@@ -390,7 +385,7 @@ void DogActor::UpdateBehavior()
                 ActorBehaviorTiming const * table = gDogBehaviorTimings[night][stage];
                 u32 behavior = SelectActorBehaviorTimingIndex(table, 13);
                 ActorBehaviorTiming const & timing = table[behavior];
-                remaining = SelectAnimalBehaviorDuration(timing, 60);
+                remaining = timing.SelectDuration(60);
                 u32 direction = facing;
                 u32 relative = RandomBelow(4);
                 if (relative != 0 && relative != 3)
@@ -1021,7 +1016,7 @@ void HorseActor::Update(EntityUpdateContext const & context)
                     ActorBehaviorTiming const * table = gHorseBehaviorTimings[night][stage];
                     u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
                     ActorBehaviorTiming const & timing = table[behavior];
-                    remaining = SelectAnimalBehaviorDuration(timing, 60);
+                    remaining = timing.SelectDuration(60);
                     u32 direction = facing;
                     u32 relative = RandomBelow(4);
                     if (relative != 0 && relative != 3)
@@ -1411,7 +1406,7 @@ void ChickenActor::UpdateBehavior(EntityUpdateContext const & context)
             ActorBehaviorTiming const * table = gChickenBehaviorTimings[night][growth][saved->IsSick()];
             u32 behavior = SelectActorBehaviorTimingIndex(table, 5);
             ActorBehaviorTiming const & timing = table[behavior];
-            remaining = SelectAnimalBehaviorDuration(timing, 60);
+            remaining = timing.SelectDuration(60);
             u32 direction = facing;
             u32 relative = RandomBelow(4);
             if (relative != 0 && relative != 3)
@@ -1682,7 +1677,7 @@ void CowActor::Update(EntityUpdateContext const & context)
             ActorBehaviorTiming const * table = profile[saved->IsPregnant() ? 3 : saved->GetGrowthStage()][sick];
             u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
             ActorBehaviorTiming const & timing = table[behavior];
-            remaining = SelectAnimalBehaviorDuration(timing, 60);
+            remaining = timing.SelectDuration(60);
             u32 direction = facing;
             u32 relative = RandomBelow(4);
             if (relative != 0 && relative != 3)
@@ -2105,7 +2100,7 @@ void SheepActor::Update(EntityUpdateContext const & context)
             ActorBehaviorTiming const * table = profile[saved->IsPregnant() ? 3 : saved->IsSheared() ? 2 : saved->GetGrowthStage()][sick];
             u32 behavior = SelectActorBehaviorTimingIndex(table, 7);
             ActorBehaviorTiming const & timing = table[behavior];
-            remaining = SelectAnimalBehaviorDuration(timing, 60);
+            remaining = timing.SelectDuration(60);
             u32 direction = facing;
             u32 relative = RandomBelow(4);
             if (relative != 0 && relative != 3)
