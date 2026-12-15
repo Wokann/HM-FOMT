@@ -3,34 +3,6 @@
 
 #include <iterator>
 
-static inline void CopyTerrainPatchRows(FieldRenderTileAttributes * destination, u32 width,
-    u8 const * indices, FieldRenderTileAttributes const * attributes,
-    FieldRenderRectDescriptor const & patch, u32 columns, u32 x, u32 y)
-{
-    FieldRenderTileAttributes * first_column = &destination[x];
-    FieldRenderTileAttributes * first_cell = first_column + width * y;
-    u8 * row_bytes = reinterpret_cast<u8 *>(first_cell);
-    u32 height = patch.height;
-    u32 row = 0;
-    if (row < height) {
-        u32 row_stride = width * sizeof(*destination);
-        do {
-            u32 column = 0;
-            u32 next_row = row + 1;
-            if (column < columns) {
-                FieldRenderTileAttributes const * lookup = attributes;
-                FieldRenderTileAttributes * cell = reinterpret_cast<FieldRenderTileAttributes *>(row_bytes);
-                do {
-                    *cell++ = lookup[*indices++];
-                    ++column;
-                } while (column < columns);
-            }
-            std::advance(row_bytes, row_stride);
-            row = next_row;
-        } while (row < height);
-    }
-}
-
 EC void ApplyMapTerrainPatch(FieldRenderTileAttributes * destination, u32 width,
     FieldRenderRectDescriptor const & patch, u32 x, u32 y)
 {
@@ -47,7 +19,26 @@ EC void ApplyMapTerrainPatch(FieldRenderTileAttributes * destination, u32 width,
     if (x + columns > width)
         return;
 
-    CopyTerrainPatchRows(destination, width, indices, attributes, patch, columns, x, y);
+    u8 const * cursor = indices;
+    u8 * row_bytes = reinterpret_cast<u8 *>(destination + x + width * y);
+    u32 height = patch.height;
+    u32 row = 0;
+    if (row < height) {
+        u32 row_stride = width * sizeof(*destination);
+        do {
+            u32 column = 0;
+            if (column < columns) {
+                FieldRenderTileAttributes const * lookup = attributes;
+                FieldRenderTileAttributes * cell = reinterpret_cast<FieldRenderTileAttributes *>(row_bytes);
+                do {
+                    *cell++ = lookup[*cursor++];
+                    ++column;
+                } while (column < columns);
+            }
+            std::advance(row_bytes, row_stride);
+            ++row;
+        } while (row < height);
+    }
 }
 
 
