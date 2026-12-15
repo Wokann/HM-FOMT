@@ -159,7 +159,7 @@ i32 CarpenterShopSceneCore::DrawCatalog()
 
 i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
 {
-    i32 label = 11;
+    i32 label = CARPENTER_WINDOW_WITH_SHUTTERS;
     i32 tile_row = 4;
 
     // Keep the row list in r4 across the count reload and the erase loop.
@@ -167,8 +167,8 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     ShopScreenRow * first = rows.Begin();
     ShopScreenRow * const last = &list->entries[rows.Size()];
     ShopScreenRow * stop = last;
-    // Materialize the loop bound before the cursor, preserving last for the distance.
-    asm ("" : "+l"(list), "+l"(stop));
+    // Keep the loop bound separate from the end used to update the count.
+    asm ("" : "+l"(stop));
     ShopScreenRow * current = first;
     u32 size;
     // The single pass keeps the saved count separate from the first row.
@@ -181,14 +181,14 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     list->count = size - (last - current);
 
     switch (category) {
-    case 8:
-        label = 11;
+    case CARPENTER_REMODEL_WINDOW:
+        label = CARPENTER_WINDOW_WITH_SHUTTERS;
         break;
-    case 9:
-        label = 14;
+    case CARPENTER_REMODEL_DOGHOUSE:
+        label = CARPENTER_RED_DOGHOUSE;
         break;
-    case 10:
-        label = 17;
+    case CARPENTER_REMODEL_MAILBOX:
+        label = CARPENTER_RED_MAILBOX;
         break;
     }
     u32 tile = label * (18 * 2) + 208;
@@ -207,38 +207,38 @@ void CarpenterShopSceneCore::UpdateDescription(u32 selection)
     CarpenterCatalogEntry entry = gCarpenterCatalog[selection];
     char const * detail = entry.detail_text;
     switch (selection) {
-    case 0: {
+    case CARPENTER_BUY_LUMBER: {
         Article lumber(ITEM_ARTICLE_LUMBER);
         detail = lumber.GetDesc();
         SetShopDescriptionText(this, detail);
         break;
     }
-    case 1: {
+    case CARPENTER_BUY_GOLDEN_LUMBER: {
         Article golden_lumber(ITEM_ARTICLE_GOLDEN_LUMBER);
         detail = golden_lumber.GetDesc();
         SetShopDescriptionText(this, detail);
         break;
     }
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 9:
-    case 10:
+    case CARPENTER_FIRST_HOUSE_EXTENSION:
+    case CARPENTER_SECOND_HOUSE_EXTENSION:
+    case CARPENTER_ADD_BATHTUB:
+    case CARPENTER_EXPAND_COOP:
+    case CARPENTER_EXPAND_BARN:
+    case CARPENTER_BUILD_TOWN_COTTAGE:
+    case CARPENTER_REMODEL_WINDOW:
+    case CARPENTER_REMODEL_DOGHOUSE:
+    case CARPENTER_REMODEL_MAILBOX:
         SetShopDescriptionText(this, detail);
         break;
-    case 11:
-    case 12:
-    case 13:
-    case 14:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
-    case 19: {
+    case CARPENTER_WINDOW_WITH_SHUTTERS:
+    case CARPENTER_WINDOW_WITHOUT_SHUTTERS:
+    case CARPENTER_ROUND_WINDOW:
+    case CARPENTER_RED_DOGHOUSE:
+    case CARPENTER_BLUE_DOGHOUSE:
+    case CARPENTER_STRANGE_DOGHOUSE:
+    case CARPENTER_RED_MAILBOX:
+    case CARPENTER_BLUE_MAILBOX:
+    case CARPENTER_STRANGE_MAILBOX: {
         char * const prefix = &remodel_description[0];
         // The byte-sized quotient is zero and keeps the length and copy operands separate in agbcp.
         char const * detail_for_length = detail
@@ -285,16 +285,6 @@ static inline void RepositionCarpenterCatalog(CarpenterShopSceneCore * shop, i32
     shop->cursor.y = 40;
     ResetScrollPosition(shop->scroll.Get(), shop->scroll_y);
     SetScrollBottomLimit(shop->scroll.Get(), (row_count + 8) * 8);
-}
-
-static inline void AddRemodelChoice(u32 choice, ShopScreenList<u32, 3> * list)
-{
-    if (list->count < 3) {
-        u32 * position = list->End();
-        if (position)
-            *position = choice;
-        ++list->count;
-    }
 }
 
 static inline void ResetRemodelRange(ShopScreenList<u32, 3> * list, u32 * first, u32 * last)
@@ -514,9 +504,9 @@ void CarpenterShopSceneCore::Run()
                         RepositionCarpenterCatalog(this, row_count);
                         ResetRemodelRange(&remodel_catalog,
                             remodel_catalog.Begin(), remodel_catalog.End());
-                        AddRemodelChoice(CARPENTER_WINDOW_WITH_SHUTTERS, &remodel_catalog);
-                        AddRemodelChoice(CARPENTER_WINDOW_WITHOUT_SHUTTERS, &remodel_catalog);
-                        AddRemodelChoice(CARPENTER_ROUND_WINDOW, &remodel_catalog);
+                        remodel_catalog.PushBack(CARPENTER_WINDOW_WITH_SHUTTERS);
+                        remodel_catalog.PushBack(CARPENTER_WINDOW_WITHOUT_SHUTTERS);
+                        remodel_catalog.PushBack(CARPENTER_ROUND_WINDOW);
                         selected_row = 0;
                         previous_selected_row = -1;
                         phase = SELECT_REMODEL;
@@ -534,9 +524,9 @@ void CarpenterShopSceneCore::Run()
                         RepositionCarpenterCatalog(this, row_count);
                         ResetRemodelRange(&remodel_catalog,
                             remodel_catalog.Begin(), remodel_catalog.End());
-                        AddRemodelChoice(CARPENTER_RED_DOGHOUSE, &remodel_catalog);
-                        AddRemodelChoice(CARPENTER_BLUE_DOGHOUSE, &remodel_catalog);
-                        AddRemodelChoice(CARPENTER_STRANGE_DOGHOUSE, &remodel_catalog);
+                        remodel_catalog.PushBack(CARPENTER_RED_DOGHOUSE);
+                        remodel_catalog.PushBack(CARPENTER_BLUE_DOGHOUSE);
+                        remodel_catalog.PushBack(CARPENTER_STRANGE_DOGHOUSE);
                         selected_row = 0;
                         previous_selected_row = -1;
                         phase = SELECT_REMODEL;
@@ -554,9 +544,9 @@ void CarpenterShopSceneCore::Run()
                         RepositionCarpenterCatalog(this, row_count);
                         ResetRemodelRange(&remodel_catalog,
                             remodel_catalog.Begin(), remodel_catalog.End());
-                        AddRemodelChoice(CARPENTER_RED_MAILBOX, &remodel_catalog);
-                        AddRemodelChoice(CARPENTER_BLUE_MAILBOX, &remodel_catalog);
-                        AddRemodelChoice(CARPENTER_STRANGE_MAILBOX, &remodel_catalog);
+                        remodel_catalog.PushBack(CARPENTER_RED_MAILBOX);
+                        remodel_catalog.PushBack(CARPENTER_BLUE_MAILBOX);
+                        remodel_catalog.PushBack(CARPENTER_STRANGE_MAILBOX);
                         selected_row = 0;
                         previous_selected_row = -1;
                         phase = SELECT_REMODEL;
