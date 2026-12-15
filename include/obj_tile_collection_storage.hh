@@ -83,13 +83,13 @@ struct ObjTileCollectionAllocation {
 };
 
 struct ObjTileCollectionGroup {
-    struct ObjTileCollectionEntry * start;
-    struct ObjTileCollectionEntry * end;
+    struct ObjTileCollectionEntry * first;
+    struct ObjTileCollectionEntry * last;
     struct ObjTileCollectionAllocation allocation;
     struct ObjTileCollectionEntry * cursor;
 #ifdef __cplusplus
     ObjTileCollectionGroup()
-        : start(0), end(0), allocation(ObjTileCollectionAllocationPrefix()) {}
+        : first(0), last(0), allocation(ObjTileCollectionAllocationPrefix()) {}
     void PushBack(ObjTileCollectionEntry const & value);
     void Populate(u8 const & count, u32 group_index);
     // Native initialization reserves before setting cursor; this method does

@@ -150,4 +150,13 @@ inline T * uninitialized_fill_n_ptrs(T * first, Size count, Value const & value)
     return current;
 }
 
+// Publish the constructed range and capacity after replacing a container's storage.
+template<class Container, class T>
+inline void SetArrayStorage(Container & container, T * first, T * last, T * capacity_end)
+{
+    container.first = first;
+    container.last = last;
+    container.allocation.end = capacity_end;
+}
+
 #endif // CONTAINER_ALGORITHMS_HH

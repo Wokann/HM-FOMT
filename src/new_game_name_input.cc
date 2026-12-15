@@ -126,10 +126,7 @@ static inline void GrowTextDmaQueue(HardwareDmaQueue * queue,
     DestroyDmaDescriptors(old_first, old_last);
     if (old_first != nullptr)
         free(old_first);
-    DmaTransferDescriptor * capacity_end = replacement + new_size;
-    queue->first = replacement;
-    queue->last = end;
-    queue->allocation.end = capacity_end;
+    SetArrayStorage(*queue, replacement, end, replacement + new_size);
 }
 
 static inline void AppendTextDmaTransfer(HardwareDmaQueue * queue,

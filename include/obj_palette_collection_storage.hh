@@ -29,8 +29,8 @@ struct ObjPaletteCollectionStorageBounds {
 struct ObjPaletteCollectionStorage {
     explicit ObjPaletteCollectionStorage(u8 const & count, ObjPaletteCollectionStoragePrefix const & prefix = ObjPaletteCollectionStoragePrefix());
     ~ObjPaletteCollectionStorage();
-    struct ObjPaletteCollectionEntry * start;
-    struct ObjPaletteCollectionEntry * end;
+    struct ObjPaletteCollectionEntry * first;
+    struct ObjPaletteCollectionEntry * last;
     ObjPaletteCollectionStorageBounds allocation;
     struct ObjPaletteCollectionEntry * cursor;
 
@@ -45,51 +45,48 @@ private:
 inline void ObjPaletteCollectionStorage::Grow(ObjPaletteCollectionEntry * old_end,
     u32 count, ObjPaletteCollectionEntry const & value)
 {
-    u32 old_size = old_end - start;
+    u32 old_size = old_end - first;
     u32 new_size = old_size + std::max(old_size, count);
     ObjPaletteCollectionEntry * replacement = AllocateArrayStorage<ObjPaletteCollectionEntry>(new_size);
     ObjPaletteCollectionEntry * current = replacement;
-    current = uninitialized_copy_ptrs(start, old_end, current);
+    current = uninitialized_copy_ptrs(first, old_end, current);
     if (count == 1) {
         std::construct(current, value);
         ++current;
     } else {
         current = uninitialized_fill_n_ptrs(current, count, value);
     }
-    std::destroy(start, end);
-    if (start != nullptr)
-        free(start);
-    ObjPaletteCollectionEntry * new_capacity_end = replacement + new_size;
-    start = replacement;
-    end = current;
-    allocation.end = new_capacity_end;
+    std::destroy(first, last);
+    if (first != nullptr)
+        free(first);
+    SetArrayStorage(*this, replacement, current, replacement + new_size);
 }
 
 inline void ObjPaletteCollectionStorage::PushBack(ObjPaletteCollectionEntry const & value)
 {
-    if (end != allocation.end) {
-        std::construct(end, value);
-        ++end;
+    if (last != allocation.end) {
+        std::construct(last, value);
+        ++last;
     } else {
-        Grow(end, 1, value);
+        Grow(last, 1, value);
     }
 }
 
 inline ObjPaletteCollectionStorage::ObjPaletteCollectionStorage(u8 const & count, ObjPaletteCollectionStoragePrefix const & prefix)
-    : start(0), end(0), allocation(prefix)
+    : first(0), last(0), allocation(prefix)
 {
     u8 remaining = count;
     Reserve(remaining);
     while (remaining-- != 0)
         PushBack(ObjPaletteCollectionEntry());
-    cursor = start;
+    cursor = first;
 }
 
 inline ObjPaletteCollectionStorage::~ObjPaletteCollectionStorage()
 {
-    destroy_ptrs(start, end);
-    if (start != 0)
-        free(start);
+    destroy_ptrs(first, last);
+    if (first != 0)
+        free(first);
 }
 
 #endif // OBJ_PALETTE_COLLECTION_STORAGE_HH

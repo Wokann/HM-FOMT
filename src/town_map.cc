@@ -31,8 +31,7 @@ static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * 
     u32 size = markers->last - markers->first;
     u32 capacity = size + std::max(size, count);
     TownMapMarker * replacement = AllocateArrayStorage<TownMapMarker>(capacity);
-    TownMapMarker * end;
-    end = replacement;
+    TownMapMarker * end = replacement;
     end = uninitialized_copy_ptrs(markers->first, old_end, end);
     if (count == 1) {
         std::construct(end, *value);
@@ -47,13 +46,7 @@ static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * 
     }
     if (markers->first != nullptr)
         free(markers->first);
-    {
-        TownMapMarker * capacity_end = reinterpret_cast<TownMapMarker *>(
-            capacity * sizeof(TownMapMarker) + reinterpret_cast<uptr>(replacement));
-        markers->first = replacement;
-        markers->last = end;
-        markers->allocation.end = capacity_end;
-    }
+    SetArrayStorage(*markers, replacement, end, replacement + capacity);
 }
 
 inline void TownMapMarkers::PushBack(TownMapMarker const & value)

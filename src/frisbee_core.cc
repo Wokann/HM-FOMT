@@ -741,9 +741,7 @@ static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDesc
     do {
         capacity_end = replacement + new_size;
     } while (0);
-    queue->first = replacement;
-    queue->last = replacement_end;
-    queue->allocation.end = capacity_end;
+    SetArrayStorage(*queue, replacement, replacement_end, capacity_end);
 }
 
 static inline void AppendFrisbeeDmaTransfer(HardwareDmaQueue * queue, const DmaTransferDescriptor * transfer)

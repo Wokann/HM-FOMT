@@ -20,7 +20,7 @@ ObjPaletteCollectionEntry ObjPaletteCollection::Get() const
 {
     if (storage != 0) {
         ObjPaletteCollectionStorage * current = storage;
-        ObjPaletteCollectionEntry * end = current->end;
+        ObjPaletteCollectionEntry * end = current->last;
         ObjPaletteCollectionEntry * cursor = current->cursor;
         if (cursor != end) {
             ObjPaletteCollectionEntry * first = cursor;
@@ -28,7 +28,7 @@ ObjPaletteCollectionEntry ObjPaletteCollection::Get() const
                 ObjPaletteCollectionEntry * entry = cursor;
                 cursor++;
                 if (cursor == end)
-                    cursor = current->start;
+                    cursor = current->first;
                 if (GetObjPaletteHandleReferenceCount(entry, entry->handle) == 1) {
                     current->cursor = cursor;
                     cursor = entry;

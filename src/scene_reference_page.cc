@@ -11,6 +11,7 @@
 #include "ui_text_window_border.hh"
 #include "reference_guide.hh"
 #include "allocation_failure.hh"
+#include "utility/container_algorithms.hh"
 #include <algorithm>
 #include <functional>
 #include <memory>
@@ -569,12 +570,7 @@ static inline void AppendReferenceStarredLine(ReferencePageStarredLines & rows, 
             *end++ = value;
         if (rows.first)
             rows.allocation.Deallocate(rows.first, rows.allocation.end - rows.first);
-        // Adding the byte extent first preserves the Thumb operand order.
-        u32 * capacity_end = reinterpret_cast<u32 *>(
-            capacity * sizeof(u32) + reinterpret_cast<uptr>(replacement));
-        rows.first = replacement;
-        rows.last = end;
-        rows.allocation.end = capacity_end;
+        SetArrayStorage(rows, replacement, end, replacement + capacity);
     }
 }
 

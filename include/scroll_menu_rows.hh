@@ -26,10 +26,7 @@ inline void ScrollMenuRows<Row>::Grow(Row * old_end, u32 count,
     std::destroy(first, last);
     if (first != nullptr)
         free(first);
-    Row * new_capacity_end = replacement + new_size;
-    first = replacement;
-    last = current;
-    allocation.end = new_capacity_end;
+    SetArrayStorage(*this, replacement, current, replacement + new_size);
 }
 
 template <class Row>
@@ -66,10 +63,7 @@ static inline void GrowReportTransfers(HardwareDmaQueue * queue, DmaTransferDesc
     std::destroy(queue->first, queue->last);
     if (queue->first != nullptr)
         free(queue->first);
-    DmaTransferDescriptor * capacity_end = replacement + new_size;
-    queue->first = replacement;
-    queue->last = end;
-    queue->allocation.end = capacity_end;
+    SetArrayStorage(*queue, replacement, end, replacement + new_size);
 }
 
 static inline void AppendReportTransfer(HardwareDmaQueue * queue,
@@ -116,9 +110,7 @@ static inline void GrowReportRows(ScrollMenuRows<Row> * queue, Row * position,
         free(queue->first);
     Row * capacity_end = replacement;
     std::advance(capacity_end, new_size);
-    queue->first = replacement;
-    queue->last = end;
-    queue->allocation.end = capacity_end;
+    SetArrayStorage(*queue, replacement, end, capacity_end);
 }
 
 template <class Row>

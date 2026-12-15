@@ -295,14 +295,6 @@ void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)
     scroll_x = x;
 }
 
-static inline void SetFarmMapMarkerStorage(FarmMapScreenMarkers & markers,
-    FarmMapScreenMarker * first, FarmMapScreenMarker * last, FarmMapScreenMarker * capacity_end)
-{
-    markers.first = first;
-    markers.last = last;
-    markers.allocation.end = capacity_end;
-}
-
 template<class T>
 static inline void FreeFarmMarkers(T * first, size_t count)
 {
@@ -328,7 +320,7 @@ static inline void GrowFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScre
     std::destroy(first, markers.last);
     // Keep the allocator capacity argument to preserve the spill order across rows.
     FreeFarmMarkers(markers.first, markers.allocation.end - markers.first);
-    SetFarmMapMarkerStorage(markers, replacement, end, replacement + new_size);
+    SetArrayStorage(markers, replacement, end, replacement + new_size);
 }
 
 template<bool reload_end>
@@ -362,14 +354,6 @@ struct FarmMapMarkerStorage
     }
 };
 
-static inline void SetIndoorMapMarkerStorage(FarmMapScreenIndoorMarkerRow & row,
-    u32 * first, u32 * last, u32 * capacity_end)
-{
-    row.first = first;
-    row.last = last;
-    row.allocation.end = capacity_end;
-}
-
 // Copy the byte range directly so the end pointer needs no conversion to a word count.
 static inline void * CopyIndoorMarkers(void const * first, void const * last, void * output)
 {
@@ -386,7 +370,7 @@ static inline void GrowIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 *
     u32 * end = static_cast<u32 *>(CopyIndoorMarkers(row.first, old_end, replacement));
     end = FillN(end, count, resource_entry);
     FreeFarmMarkers(row.first, row.allocation.end - row.first);
-    SetIndoorMapMarkerStorage(row, replacement, end, replacement + new_size);
+    SetArrayStorage(row, replacement, end, replacement + new_size);
 }
 
 template<bool first_row>

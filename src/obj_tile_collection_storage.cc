@@ -6,30 +6,22 @@
 
 void ObjTileCollectionGroup::Reserve(u32 count)
 {
-    if (static_cast<u32>(allocation.end - start) < count) {
-        u32 old_size = end - start;
+    if (static_cast<u32>(allocation.end - first) < count) {
+        u32 old_size = last - first;
         ObjTileCollectionEntry * replacement;
-        if (start != 0) {
+        if (first != 0) {
             // The allocation retry handler can run before the old range is copied.
-            ObjTileCollectionEntry * first = start;
-            ObjTileCollectionEntry * last = end;
+            ObjTileCollectionEntry * old_first = first;
+            ObjTileCollectionEntry * old_last = last;
             ObjTileCollectionEntry * result = Allocate(count);
-            uninitialized_copy_ptrs(first, last, result);
+            uninitialized_copy_ptrs(old_first, old_last, result);
             replacement = result;
-            std::destroy(start, end);
-            if (start != 0)
-                free(start);
+            std::destroy(first, last);
+            if (first != 0)
+                free(first);
         } else {
             replacement = Allocate(count);
         }
-        // Boundaries are byte counts within this newly allocated heap buffer,
-        // not ROM addresses or regional offsets. Compute both before commit.
-        ObjTileCollectionEntry * new_end = reinterpret_cast<ObjTileCollectionEntry *>(
-            old_size * sizeof(ObjTileCollectionEntry) + reinterpret_cast<u32>(replacement));
-        ObjTileCollectionEntry * new_capacity_end = reinterpret_cast<ObjTileCollectionEntry *>(
-            count * sizeof(ObjTileCollectionEntry) + reinterpret_cast<u32>(replacement));
-        start = replacement;
-        end = new_end;
-        allocation.end = new_capacity_end;
+        SetArrayStorage(*this, replacement, replacement + old_size, replacement + count);
     }
 }

@@ -37,12 +37,7 @@ inline void HardwareDmaQueue::Grow(DmaTransferDescriptor * old_end, u32 count,
     DmaTransferDescriptor * storage = KeepBuffer ? old_first : first;
     if (storage != nullptr)
         free(storage);
-    // The raw allocator supplies a byte extent; retain that same boundary.
-    DmaTransferDescriptor * capacity_end = reinterpret_cast<DmaTransferDescriptor *>(
-        new_size * sizeof(DmaTransferDescriptor) + reinterpret_cast<uptr>(replacement));
-    first = replacement;
-    last = end;
-    allocation.end = capacity_end;
+    SetArrayStorage(*this, replacement, end, replacement + new_size);
 }
 
 template<bool KeepBuffer>
