@@ -1,4 +1,3 @@
-
 #include "constants/animations.h"
 #include "constants/entities.h"
 #include "constants/events.h"
@@ -170,63 +169,6 @@ bool DogBallEntity::IsInFlight() const
 namespace
 {
 
-// Refresh an axis only while its cached distance is outside the probe range.
-static inline i32 GetFlightDownLimit(TerrainMovementBounds * edges)
-{
-    i32 cached = edges->down_limit;
-    if (cached > edges->max_distance)
-    {
-        edges->RefreshDown();
-        return edges->down_limit;
-    }
-    return cached;
-}
-
-static inline i32 GetFlightUpLimit(TerrainMovementBounds * edges)
-{
-    i32 cached = edges->up_limit;
-    if (cached < -edges->max_distance)
-    {
-        edges->RefreshUp();
-        return edges->up_limit;
-    }
-    return cached;
-}
-
-static inline i32 GetFlightLeftLimit(TerrainMovementBounds * edges)
-{
-    i32 cached = edges->left_limit;
-    if (cached < -edges->max_distance)
-    {
-        edges->RefreshLeft();
-        return edges->left_limit;
-    }
-    return cached;
-}
-
-static inline i32 GetFlightRightLimit(TerrainMovementBounds * edges)
-{
-    i32 cached = edges->right_limit;
-    if (cached > edges->max_distance)
-    {
-        edges->RefreshRight();
-        return edges->right_limit;
-    }
-    return cached;
-}
-
-static inline void InitializeFlightBounds(TerrainMovementBounds * edges, MapTerrainView const * map,
-                                          Box const * collision_box, i32 probe_distance)
-{
-    edges->down_limit = probe_distance + 1;
-    edges->up_limit = -probe_distance - 1;
-    edges->left_limit = -probe_distance - 1;
-    edges->right_limit = probe_distance + 1;
-    edges->terrain = *map;
-    edges->box = *collision_box;
-    edges->max_distance = probe_distance;
-}
-
 static inline FieldRenderTileAttributes const * GetDogBallLandingTile(
     MapTerrainView const * terrain, u32 tile_x, u32 tile_y)
 {
@@ -264,20 +206,14 @@ void DogBallEntity::UpdateFlight()
     height_q16 += vertical_velocity_q16;
     if (height_q16 > 0)
     {
-        TerrainMovementBounds flight_storage;
-        // Preserve the returned box before initializing the terrain probe.
-        Box box_result;
-        Box collision_box;
-        box_result = GetBox();
-        collision_box = box_result;
-        InitializeFlightBounds(&flight_storage, &terrain,
-                               &collision_box, DogBallProbeDistance);
+        Box const & collision_box = GetBox();
+        TerrainMovementBounds bounds(terrain, collision_box, DogBallProbeDistance);
         i32 next_x = x_q16;
         i32 next_y = y_q16;
         switch (throw_direction)
         {
             case FACING_UP: {
-                i32 step_q16 = GetFlightUpLimit(&flight_storage) * 0x10000;
+                i32 step_q16 = bounds.GetUp() * 0x10000;
                 if (step_q16 > -DogBallTravelQ16)
                     next_y += step_q16;
                 else
@@ -285,7 +221,7 @@ void DogBallEntity::UpdateFlight()
                 break;
             }
             case FACING_DOWN: {
-                i32 step_q16 = GetFlightDownLimit(&flight_storage) * 0x10000;
+                i32 step_q16 = bounds.GetDown() * 0x10000;
                 if (step_q16 < DogBallTravelQ16)
                     next_y += step_q16;
                 else
@@ -293,7 +229,7 @@ void DogBallEntity::UpdateFlight()
                 break;
             }
             case FACING_RIGHT: {
-                i32 step_q16 = GetFlightRightLimit(&flight_storage) * 0x10000;
+                i32 step_q16 = bounds.GetRight() * 0x10000;
                 if (step_q16 < DogBallTravelQ16)
                     next_x += step_q16;
                 else
@@ -301,7 +237,7 @@ void DogBallEntity::UpdateFlight()
                 break;
             }
             case FACING_LEFT: {
-                i32 step_q16 = GetFlightLeftLimit(&flight_storage) * 0x10000;
+                i32 step_q16 = bounds.GetLeft() * 0x10000;
                 if (step_q16 > -DogBallTravelQ16)
                     next_x += step_q16;
                 else
@@ -556,17 +492,6 @@ EntityEventEffectController::EntityEventEffectController(EntityEventEffectHost *
             == EVENT_LIFECYCLE_IN_PROGRESS);
 }
 
-static inline void UpdateEventScrollingSprites(EventScrollingSprites & effect)
-{
-    for (u32 index = 0; index < effect.count; ++index) {
-        EventScrollingSprite & item = effect.Data()[index];
-        item.sprite.UpdateAnimation();
-        item.x_q16 -= item.speed_q16;
-        if (item.x_q16 < -(item.width << 16))
-            item.x_q16 = 480 << 16;
-    }
-}
-
 static inline bool UpdateEntityStarSparkles(EntityStarSparkles & effect)
 {
     // Count sprites that finished before this update.
@@ -585,8 +510,16 @@ static inline bool UpdateEntityStarSparkles(EntityStarSparkles & effect)
 
 void EntityEventEffectController::Update()
 {
-    if (scrolling_sprites.Get() != nullptr)
-        UpdateEventScrollingSprites(*scrolling_sprites);
+    if (scrolling_sprites.Get() != nullptr) {
+        EventScrollingSprites & effect = *scrolling_sprites;
+        for (u32 index = 0; index < effect.count; ++index) {
+            EventScrollingSprite & item = effect.Data()[index];
+            item.sprite.UpdateAnimation();
+            item.x_q16 -= item.speed_q16;
+            if (item.x_q16 < -(item.width << 16))
+                item.x_q16 = 480 << 16;
+        }
+    }
     if (sunrise.Get() != nullptr && sunrise->active) {
         sunrise->y_q16 -= 0x8000;
         if (sunrise->y_q16 <= (168 << 16)) {
@@ -606,8 +539,10 @@ static inline u32 SubmitEffectGroup(GameSceneSpriteBase * sprite, GameSceneSprit
     ObjTileCollectionEntry * tiles;
 
     // Keep the draw buffer live while the Thumb load advances from world to tiles.
-    THUMB_REGISTER_SCOPE(5, buffer = context->buffer);
-    THUMB_REGISTER_SCOPE(4, {
+    do {
+        buffer = context->buffer;
+    } while (0);
+    THUMB_REGISTER_SCOPE(3, {
         world = sprite->world;
         tiles = &sprite->tiles;
     });
@@ -625,10 +560,8 @@ static inline u32 SubmitIndexedEffect(GameSceneSpriteBase * sprite, GameSceneSpr
 {
     WorldSpriteDrawBuffer * buffer = context->buffer;
     GameObjectBase * world = sprite->world;
-    u32 handle = sprite->tiles.handle;
-
-    // The sign bit of handle | -handle implements the Thumb nonzero test.
-    if (static_cast<i32>(-handle | handle) < 0) {
+    bool const has_handle = (sprite->tiles.handle != 0);
+    if (has_handle) {
         u32 tile = sprite->tile_index;
         GameScenePaletteIndices const & palettes = sprite->palettes;
         return SubmitWorldSpriteRecords(buffer, x, y, 0xFF, sort_key, group->sprites,

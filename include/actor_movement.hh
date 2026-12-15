@@ -126,10 +126,48 @@ struct TerrainMovementBounds
     Box box;
     i32 max_distance;
 
+    TerrainMovementBounds(MapTerrainView const & terrain, Box const & box, i32 max_distance)
+        : down_limit(max_distance + 1), up_limit(-max_distance - 1),
+          left_limit(-max_distance - 1), right_limit(max_distance + 1),
+          terrain(terrain), box(box), max_distance(max_distance) {}
+
     void RefreshDown();
     void RefreshUp();
     void RefreshLeft();
     void RefreshRight();
+
+    i32 GetDown() {
+        i32 cached = down_limit;
+        if (cached > max_distance) {
+            RefreshDown();
+            return down_limit;
+        }
+        return cached;
+    }
+    i32 GetUp() {
+        i32 cached = up_limit;
+        if (cached < -max_distance) {
+            RefreshUp();
+            return up_limit;
+        }
+        return cached;
+    }
+    i32 GetLeft() {
+        i32 cached = left_limit;
+        if (cached < -max_distance) {
+            RefreshLeft();
+            return left_limit;
+        }
+        return cached;
+    }
+    i32 GetRight() {
+        i32 cached = right_limit;
+        if (cached > max_distance) {
+            RefreshRight();
+            return right_limit;
+        }
+        return cached;
+    }
 };
 
 
