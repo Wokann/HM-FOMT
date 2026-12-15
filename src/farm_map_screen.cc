@@ -337,23 +337,6 @@ static inline void AppendFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapSc
     }
 }
 
-struct FarmMapMarkerStorage
-{
-    // Word-aligned storage keeps the marker before its borrowed handle on the stack.
-    u32 entry[sizeof(FarmMapScreenMarker) / sizeof(u32)];
-    u32 handle[sizeof(IndexedResourceHandle) / sizeof(u32)];
-
-    IndexedResourceHandle * Resource()
-    {
-        return reinterpret_cast<IndexedResourceHandle *>(handle);
-    }
-
-    FarmMapScreenMarker * Marker()
-    {
-        return reinterpret_cast<FarmMapScreenMarker *>(entry);
-    }
-};
-
 // Copy the byte range directly so the end pointer needs no conversion to a word count.
 static inline void * CopyIndoorMarkers(void const * first, void const * last, void * output)
 {
@@ -428,10 +411,8 @@ void FarmMapScreenCore::AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_en
         else if (static_cast<u32>(marker_y) > 352)
             marker_y = 352;
 
-        FarmMapMarkerStorage storage;
-        new (storage.Resource()) IndexedResourceHandle(&marker_archive, resource_entry, 256);
-        new (storage.Marker()) FarmMapScreenMarker(marker_x, marker_y, *storage.Resource());
-        AppendFarmMapMarker<false>(markers, *storage.Marker());
+        AppendFarmMapMarker<false>(markers, FarmMapScreenMarker(marker_x, marker_y,
+            IndexedResourceHandle(&marker_archive, resource_entry, 256)));
         break;
     }
     case MAP_FARMHOUSE:
@@ -448,6 +429,23 @@ void FarmMapScreenCore::AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_en
         break;
     }
 }
+
+struct FarmMapMarkerStorage
+{
+    // Indoor rows reuse the same aligned storage for each marker and its resource.
+    u8 entry[sizeof(FarmMapScreenMarker)] ALIGN(__alignof__(FarmMapScreenMarker));
+    u8 handle[sizeof(IndexedResourceHandle)] ALIGN(__alignof__(IndexedResourceHandle));
+
+    IndexedResourceHandle * Resource()
+    {
+        return reinterpret_cast<IndexedResourceHandle *>(handle);
+    }
+
+    FarmMapScreenMarker * Marker()
+    {
+        return reinterpret_cast<FarmMapScreenMarker *>(entry);
+    }
+};
 
 static inline void ConstructIndoorMarker(FarmMapScreenCore & core, FarmMapMarkerStorage & storage,
     i32 x, i32 y, u32 const * current)
