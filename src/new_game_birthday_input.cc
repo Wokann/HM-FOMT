@@ -1,5 +1,6 @@
 #include "decimal_text.hh"
 #include "constants/calendar.h"
+#include "constants/songs.h"
 #include "obj_palette_collection.hh"
 #include "new_game_birthday_input.hh"
 #include "ui_text_rows.hh"
@@ -194,11 +195,11 @@ void UpdateBirthdayInputUi(NewGameBirthdayInputCore * core)
 
 void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 {
-    // Direction buttons occupy the low byte of the repeated-key ABI word.
-    u32 input = GetHardwareRepeatedKeys(&core->state);
-    if (reinterpret_cast<u8 const *>(&input)[0] & 0x40) {
+    HardwareKeySnapshot const input = { GetHardwareRepeatedKeys(&core->state) };
+    u8 const & buttons = input.bytes[0];
+    if (buttons & DPAD_UP) {
         if (core->cursor_row != 0) {
-            core->music_player_2.Start(0xCB);
+            core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
             if (core->cursor_row > 1)
                 core->cursor_row--;
             else if (core->cursor_row == 1) {
@@ -215,9 +216,9 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #endif
             }
         }
-    } else if (reinterpret_cast<u8 const *>(&input)[0] & 0x80) {
+    } else if (buttons & DPAD_DOWN) {
         if (core->cursor_row != 0) {
-            core->music_player_2.Start(0xCB);
+            core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
             core->cursor_row++;
             if (core->cursor_row == 6 || (core->cursor_row == 5 &&
 #if defined(LANGUAGE_JP)
@@ -227,8 +228,8 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 #endif
                 core->cursor_row = 1;
         }
-    } else if (reinterpret_cast<u8 const *>(&input)[0] & 0x20) {
-        core->music_player_2.Start(0xCB);
+    } else if (buttons & DPAD_LEFT) {
+        core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
 #if defined(LANGUAGE_JP)
         core->cursor_column--;
         if (core->cursor_row == 0) {
@@ -259,8 +260,8 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
             }
         }
 #endif
-    } else if (reinterpret_cast<u8 const *>(&input)[0] & 0x10) {
-        core->music_player_2.Start(0xCB);
+    } else if (buttons & DPAD_RIGHT) {
+        core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
 #if defined(LANGUAGE_JP)
         core->cursor_column++;
         if (core->cursor_row == 0) {

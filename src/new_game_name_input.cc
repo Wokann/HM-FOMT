@@ -11,6 +11,7 @@
 #include "hardware_dma_queue_storage.hh"
 #include "hardware_blend.hh"
 #include "hardware_dma.hh"
+#include "hardware_input.hh"
 #include "hardware_sound.hh"
 #include "gbaio.h"
 #include "constants/songs.h"
@@ -655,8 +656,10 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
     if (core->confirmation_active != 0)
         return;
     MoveNameInputKeyboardCursor(core);
-    u32 input = GetHardwareRepeatedKeys(&core->state);
-    if (reinterpret_cast<u8 const *>(&input)[0] & A_BUTTON) {
+    HardwareKeySnapshot const input = { GetHardwareRepeatedKeys(&core->state) };
+    u8 const & buttons = input.bytes[0];
+    u8 const & shoulders = input.bytes[1];
+    if (buttons & A_BUTTON) {
         if (static_cast<i8>(core->sprites[0].row) < NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE) {
             core->music_player_2.Start(AUDIO_SFX_PICK_UP_ITEM);
             InsertNameInputCharacter(core);
@@ -683,7 +686,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
                     core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
             }
         }
-    } else if (reinterpret_cast<u8 const *>(&input)[0] & B_BUTTON) {
+    } else if (buttons & B_BUTTON) {
         if (core->sprites[1].column != 0) {
             core->sprites[1].column--;
             EraseNameInputCharacter(core, core->sprites[1].column);
@@ -711,7 +714,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
             }
         }
 #if defined(REGION_JP)
-    } else if (reinterpret_cast<u8 const *>(&input)[0] & SELECT_BUTTON) {
+    } else if (buttons & SELECT_BUTTON) {
         if (core->keyboard_page == NEW_GAME_NAME_ENTRY_PAGE_COUNT - 1)
             core->keyboard_page = 0;
         else
@@ -719,7 +722,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
         core->keyboard_redraw_pending = 1;
         core->music_player_2.Start(AUDIO_SFX_PAGE_ADVANCE);
 #endif
-    } else if (reinterpret_cast<u8 const *>(&input)[0] & START_BUTTON) {
+    } else if (buttons & START_BUTTON) {
         if (static_cast<i8>(core->sprites[0].row) == NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE
                 && static_cast<i8>(core->sprites[0].column) > 9
                 && static_cast<i8>(core->sprites[0].column) <= 14) {
@@ -731,11 +734,11 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
             core->sprites[0].row = NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE;
             core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
         }
-    } else if (reinterpret_cast<u8 const *>(&input)[1] & (L_BUTTON >> 8)) {
+    } else if (shoulders & (L_BUTTON >> 8)) {
         if (core->sprites[1].column != 0)
             core->sprites[1].column--;
         core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
-    } else if (reinterpret_cast<u8 const *>(&input)[1] & (R_BUTTON >> 8)) {
+    } else if (shoulders & (R_BUTTON >> 8)) {
 #if defined(REGION_JP)
         if (core->sprites[1].column != 5)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
