@@ -727,8 +727,7 @@ extern "C" bool CanPlayerLeapFromFarmField(PlayerActor const *,
     MapTerrainView const & terrain, i32 direction, Box const & bounds)
 {
     Box field(272, 176, Farm::FIELD_WIDTH * 16, Farm::FIELD_HEIGHT * 16, 1);
-    if (((field.x1 - bounds.x2) & (bounds.x1 - field.x2)
-        & (field.y1 - bounds.y2) & (bounds.y1 - field.y2)) < 0) {
+    if (field.Overlaps(bounds)) {
         switch (direction) {
         case FACING_DOWN:
             if (!IsMapTerrainBoxBlocked(terrain, bounds.Moved(0, bounds.y2 - bounds.y1 + 16)))
@@ -751,18 +750,13 @@ extern "C" bool CanPlayerLeapFromFarmField(PlayerActor const *,
     return false;
 }
 
-static inline u32 * ShorterTerrainStep(u32 * left, u32 * right)
-{
-    return *left > *right ? right : left;
-}
-
 static inline void SetTerrainSlideBox(i32 x1, i32 y1, i32 x2, i32 y2,
-    i32 dx, i32 dy, Box * result)
+    i32 dx, i32 dy, Box & result)
 {
-    result->x1 = dx + x1;
-    result->y1 = dy + y1;
-    result->x2 = dx + x2;
-    result->y2 = dy + y2;
+    result.x1 = dx + x1;
+    result.y1 = dy + y1;
+    result.x2 = dx + x2;
+    result.y2 = dy + y2;
 }
 
 extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction, i32 distance)
@@ -855,21 +849,21 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
         switch (slide_direction) {
         case FACING_DOWN:
             probe = &leading_probe;
-            probe->y1 = probe->y1 + 1;
-            probe->y2 = probe->y2 + 1;
+            ++probe->y1;
+            ++probe->y2;
             break;
         case FACING_UP:
             probe = &leading_probe;
-            probe->y1 = probe->y1 - 1;
-            probe->y2 = probe->y2 - 1;
+            --probe->y1;
+            --probe->y2;
             break;
         case FACING_LEFT:
             MoveTerrainProbeBoxX(leading_probe, -1);
             break;
         case FACING_RIGHT:
             probe = &leading_probe;
-            probe->x1 = probe->x1 + 1;
-            probe->x2 = probe->x2 + 1;
+            ++probe->x1;
+            ++probe->x2;
             break;
         }
         // Keep the low-byte collision result test used by the original Thumb code.
@@ -881,10 +875,10 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
             if (across_left <= MaxSlideProbe) {
                 i32 left_offset = -static_cast<i32>(across_left);
                 // Keep the collision-box source and offsets in the original registers.
-                THUMB_REGISTER_SCOPE(5, {
-                    Box const * source = &bounds;
-                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
-                        left_offset, 0, &left_probe);
+                THUMB_REGISTER_SCOPE(2, {
+                    Box const & source = bounds;
+                    SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                        left_offset, 0, left_probe);
                 });
                 if ((IsMapTerrainBoxBlocked(*map, left_probe) ^ 1) << 24) {
                     slide_direction = FACING_LEFT;
@@ -894,12 +888,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
             u32 across_right = player->FindUnblockedTerrainStepX(*map, leading_probe, 1, MaxSlideProbe);
             slide_distance = across_right;
             if (across_right <= MaxSlideProbe) {
-                // Keep the collision-box source and offsets in the original registers.
-                THUMB_REGISTER_SCOPE(5, {
-                    Box const * source = &bounds;
-                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
-                        slide_distance, 0, &right_probe);
-                });
+                Box const & source = bounds;
+                SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                    slide_distance, 0, right_probe);
                 if ((IsMapTerrainBoxBlocked(*map, right_probe) ^ 1) << 24)
                     slide_direction = FACING_RIGHT;
             }
@@ -911,11 +902,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
             slide_distance = across_up;
             if (across_up <= MaxSlideProbe) {
                 i32 up_offset = -static_cast<i32>(across_up);
-                {
-                    Box const * source = &bounds;
-                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
-                        0, up_offset, &upper_probe);
-                }
+                Box const & source = bounds;
+                SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                    0, up_offset, upper_probe);
                 if ((IsMapTerrainBoxBlocked(*map, upper_probe) ^ 1) << 24) {
                     slide_direction = FACING_UP;
                     break;
@@ -924,11 +913,9 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
             u32 across_down = player->FindUnblockedTerrainStepY(*map, leading_probe, 1, MaxSlideProbe);
             slide_distance = across_down;
             if (across_down <= MaxSlideProbe) {
-                {
-                    Box const * source = &bounds;
-                    SetTerrainSlideBox(source->x1, source->y1, source->x2, source->y2,
-                        0, slide_distance, &lower_probe);
-                }
+                Box const & source = bounds;
+                SetTerrainSlideBox(source.x1, source.y1, source.x2, source.y2,
+                    0, slide_distance, lower_probe);
                 if ((IsMapTerrainBoxBlocked(*map, lower_probe) ^ 1) << 24)
                     slide_direction = FACING_DOWN;
             }
@@ -937,7 +924,7 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
         }
         if ((slide_direction == direction || slide_distance > MaxSlideBeforeJump) &&
             map_id == MAP_FARM && player->movement_mode == 2 &&
-            (CanPlayerLeapFromFarmField(player, *map, direction, bounds) << 24)) {
+            CanPlayerLeapFromFarmField(player, *map, direction, bounds)) {
             GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(
                 AUDIO_SFX_ENTER_HOT_SPRING);
             i32 jump_distance = 0;
@@ -971,8 +958,7 @@ extern "C" void ResolvePlayerTerrainMovement(PlayerActor * player, i32 direction
                 player->field_jump_landing_pixel = landing;
             }
         } else if (slide_direction != direction) {
-            u32 * step_address = ShorterTerrainStep(&slide_distance, &remaining);
-            u32 side_step = *step_address;
+            u32 side_step = std::min(slide_distance, remaining);
             switch (slide_direction) {
             case FACING_DOWN:
                 y += side_step;
@@ -2544,9 +2530,7 @@ void PlayerSpriteController::Draw(EntityDrawContext const & context)
         i32 ground_y = player_y + graphic.y_offset;
         i32 y = (ground_y >> 16) - context.camera_y;
         u32 sort_key = 0x8000 - (ground_y >> 16);
-        bool shadow_visible = false;
-        if (graphic.shadow_visible == 1)
-            shadow_visible = true;
+        bool const shadow_visible = (graphic.shadow_visible == 1);
         if (shadow_visible)
             world->GetEntityAuxiliarySprites()->Draw(context.buffer, x, y, 0);
         i32 sprite_y = ((ground_y - graphic.height) >> 16) - context.camera_y;
@@ -2859,9 +2843,7 @@ void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & conte
         i32 held_y_q16 = y_q16 + graphic.y_offset;
         i32 y = (held_y_q16 >> 16) - context.camera_y;
         u32 sort_key = 0x8000 - (held_y_q16 >> 16);
-        bool shadow_visible = false;
-        if (graphic.shadow_visible == 1)
-            shadow_visible = true;
+        bool const shadow_visible = (graphic.shadow_visible == 1);
         if (shadow_visible)
             world->GetEntityAuxiliarySprites()->Draw(context.buffer, x, y, 0);
         i32 graphic_y = ((held_y_q16 - graphic.height) >> 16) - context.camera_y;
