@@ -29,24 +29,6 @@ static inline u32 AmbientSpritePriorities(u32 flags)
     return priority | (priority << 2) | (priority << 4) | (priority << 6);
 }
 
-static inline void DrawAmbientIndexedSprite(GameSceneIndexedSprite & sprite,
-    IndexedResourceGroupResult const & group, GameSceneSpriteDrawContext const & context,
-    i32 x, i32 y, u32 priorities, u32 sort_key)
-{
-    u32 submitted = SubmitGameSceneSprite(&sprite, context.buffer, x, y,
-        priorities, sort_key, group.sprites, sprite.world);
-    if (submitted != 0 && sprite.tiles_pending_upload) {
-        sprite.QueueTileUpload(*context.queue, group.tiles);
-        if (sprite.upload_palettes_each_group)
-            sprite.UploadPalettes(group.palettes, 1);
-        else if (!sprite.palette_uploaded) {
-            sprite.UploadPalettes(group.palettes, 1);
-            sprite.palette_uploaded = 1;
-        }
-        sprite.tiles_pending_upload = 0;
-    }
-}
-
 void DrawWorldAmbientSprite(WorldAmbientSprite * self, GameObject * world,
     WorldSpriteDrawBuffer * buffer, HardwareDmaQueue * queue,
     i32 x, i32 y, i32 vertical_offset, u32 flags)
@@ -61,9 +43,7 @@ void DrawWorldAmbientSprite(WorldAmbientSprite * self, GameObject * world,
     i32 sprite_y = projected_y - vertical_offset;
     GameSceneIndexedSprite & sprite = self->sprite;
     u32 priorities = AmbientSpritePriorities(flags);
-    IndexedResourceGroupResult group = sprite.handle.GetGroupData();
-    DrawAmbientIndexedSprite(sprite, group, context,
-        projected_x, sprite_y, priorities, sort_key);
+    sprite.Draw(context, projected_x, sprite_y, priorities, sort_key);
 
     GameSceneGroupSprite * shadow_sprite = self->shadow.Get();
     if (shadow_sprite != nullptr && signed_height >= 0) {

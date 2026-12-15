@@ -555,11 +555,12 @@ static inline u32 SubmitEffectGroup(GameSceneSpriteBase * sprite, GameSceneSprit
     return 0;
 }
 
-static inline u32 SubmitIndexedEffect(GameSceneSpriteBase * sprite, GameSceneSpriteDrawContext * context,
+static inline u32 SubmitIndexedEffect(GameSceneSpriteBase const * sprite, GameSceneSpriteDrawContext const * context,
     i32 x, i32 y, u32 sort_key, IndexedResourceGroupResult const * group)
 {
     WorldSpriteDrawBuffer * buffer = context->buffer;
     GameObjectBase * world = sprite->world;
+    // Keep the handle test here to preserve the sparkle loop's stack layout.
     bool const has_handle = (sprite->tiles.handle != 0);
     if (has_handle) {
         u32 tile = sprite->tile_index;
@@ -570,28 +571,20 @@ static inline u32 SubmitIndexedEffect(GameSceneSpriteBase * sprite, GameSceneSpr
     return 0;
 }
 
-static inline void UploadIndexedEffect(GameSceneIndexedSprite & sprite,
-    GameSceneSpriteDrawContext * context, IndexedResourceGroupResult const * group)
-{
-    if (sprite.tiles_pending_upload) {
-        sprite.QueueTileUpload(*context->queue, group->tiles);
-        if (sprite.upload_palettes_each_group)
-            sprite.UploadPalettes(group->palettes, 1);
-        else if (!sprite.palette_uploaded) {
-            sprite.UploadPalettes(group->palettes, 1);
-            sprite.palette_uploaded = 1;
-        }
-        sprite.tiles_pending_upload = 0;
-    }
-}
-
 static inline void DrawEventSparkle(GameSceneIndexedSprite * sprite, i32 x, i32 y,
     u32 sort_key, GameSceneSpriteDrawContext * context)
 {
     IndexedResourceGroupResult const & group = sprite->handle.GetGroupData();
-    u32 drawn = SubmitIndexedEffect(sprite, context, x, y, sort_key, &group);
-    if (drawn)
-        UploadIndexedEffect(*sprite, context, &group);
+    if (SubmitIndexedEffect(sprite, context, x, y, sort_key, &group) && sprite->tiles_pending_upload) {
+        sprite->QueueTileUpload(*context->queue, group.tiles);
+        if (sprite->upload_palettes_each_group)
+            sprite->UploadPalettes(group.palettes, 1);
+        else if (!sprite->palette_uploaded) {
+            sprite->UploadPalettes(group.palettes, 1);
+            sprite->palette_uploaded = 1;
+        }
+        sprite->tiles_pending_upload = 0;
+    }
 
     // Keep the sprite receiver separate from the cursor advanced by the loop.
     asm("" : "+l"(sprite));
@@ -633,10 +626,7 @@ void EntityEventEffectController::Draw(EntityDrawContext const & input)
                 i32 x = (item.x_q16 >> 16) - camera_x;
                 i32 y = item.y - camera_y;
                 u32 sort_key = 0x7FFF;
-                GameSceneSpriteDrawContext * draw = &draw_context;
-                IndexedResourceGroupResult const & group = item.sprite.handle.GetGroupData();
-                if (SubmitIndexedEffect(&item.sprite, draw, x, y, sort_key, &group))
-                    UploadIndexedEffect(item.sprite, draw, &group);
+                item.sprite.Draw(draw_context, x, y, 0xFF, sort_key);
                 item.draw_on_next_call = false;
             } else {
                 item.draw_on_next_call = true;
