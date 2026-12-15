@@ -167,17 +167,6 @@ inline UiTextOutputUploadCommand::UiTextOutputUploadCommand(UiTextRowOutput * co
 {
 }
 
-static inline void AppendUiTextRowSprite(HardwareSpriteBufferState * buffer,
-    HardwareSpriteOamSlot attributes, i32 const & x, u32 const & y, u32 palette)
-{
-    attributes.bits.y = y;
-    HardwareSpriteHorizontalAttribute & horizontal = attributes.halfwords.horizontal;
-    horizontal.x = x;
-    attributes.bits.palette_bank = palette;
-    buffer->AppendSprite(attributes.bits);
-}
-
-
 // These inline bodies must be visible to UiStatePayload. The original
 // frontend emits their independent entries in reverse definition order.
 #pragma interface "ui_state.cc"
@@ -249,7 +238,13 @@ EC inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferStat
                     attributes.bits.tile_index = entry.state.GetTileIndex();
                 else
                     attributes.bits.affine_mode = 2;
-                AppendUiTextRowSprite(sprites, attributes, x, y, palette);
+                // Keep the position and palette writes on a separate OAM slot for the original store order.
+                HardwareSpriteOamSlot sprite;
+                sprite = attributes;
+                sprite.bits.y = y;
+                sprite.halfwords.horizontal.x = x;
+                sprite.bits.palette_bank = palette;
+                sprites->AppendSprite(sprite.bits);
             }
         }
     }
@@ -326,7 +321,6 @@ struct UiSpriteWordPair {
 union UiSpriteAttributes {
     UiSpriteWordPair pair;
     HardwareSpriteOamEntry fields;
-    HardwareSpriteOamWords words;
     u64 packed;
 };
 
@@ -352,11 +346,6 @@ static inline void QueueUiCopy(UiDmaTransferQueue & queue, void const * source,
         new (slot) DmaTransferDescriptor(copy);
         ++queue.count;
     }
-}
-
-static inline i32 ReadUiPhase(UiTextStream const & text)
-{
-    return static_cast<i32>(text.phase);
 }
 
 enum UiWindowPhase
@@ -399,7 +388,8 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
         break;
     case UI_WINDOW_OPENING:
         if (window_animation_frame >= UI_WINDOW_ANIMATION_FRAMES) {
-            switch (ReadUiPhase(text)) {
+            i32 const phase = text.phase;
+            switch (phase) {
             case 0:
                 state = UI_WINDOW_READY;
                 break;
@@ -497,6 +487,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             }
 
             UiSpriteAttributes cursor;
+            // Copy the archived OAM record as two words before applying unsigned screen coordinates.
             cursor.packed = *reinterpret_cast<u64 const *>(frame.sprites.data);
             if (state == UI_WINDOW_CHOICES) {
                 UiTextLayoutPosition const position = GetUiChoiceLayoutPosition(choice_layout, choice_index);
@@ -544,22 +535,19 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 i32 palette_bank = text_palette->GetIndex();
                 if (palette_bank >= 0) {
                     UiSpriteAttributes sprite;
-                    i32 next_row, palette_bits;
-                    i32 next_y, sprite_y;
+                    i32 next_row, sprite_y;
                     u32 mosaic;
                     i32 row = 0;
                     i32 screen_y = 107;
                     do {
-                        palette_bits = palette_bank << 4;
+                        i32 const palette_bits = palette_bank << 4;
                         i32 physical_row = row + text_output->top_row;
                         if (physical_row > 2)
                             physical_row -= 3;
                         UiTextRowEntry * entries = text_output->rows[physical_row]->entries;
                         i32 x = 8;
                         next_row = row + 1;
-                        next_y = screen_y + 17;
-                        // The initial Y assignment keeps the row loop spill order.
-                        sprite_y = next_y;
+                        i32 const next_y = screen_y + 17;
                         HardwareSpriteOamEntry * current = &sprite.fields;
                         {
                             // The tile lookup advances the state address separately from the entry handle.
@@ -609,6 +597,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                         do {
                             screen_y = next_y;
                         } while (0);
+                        // Clear the scratch Y value between rows to preserve the stack slots.
                         sprite_y = 0;
                     } while (row <= 2);
                 }
