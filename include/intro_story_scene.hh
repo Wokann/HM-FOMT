@@ -18,7 +18,7 @@ struct IntroStoryScene : AScene
     SmartPtr<IntroStorySceneCore> core;
     SceneTransitionOwner continuation;
 
-    IntroStoryScene(SceneTransition *& next, GameStateSaveImage * saved);
+    IntroStoryScene(SceneTransitionOwner next, GameStateSaveImage * saved);
     virtual ~IntroStoryScene();
     virtual SceneTransitionOwner Run();
 

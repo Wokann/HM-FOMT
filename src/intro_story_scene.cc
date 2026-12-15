@@ -451,15 +451,8 @@ void InitializeIntroStoryGraphics(IntroStorySceneCore * core)
         Unpack(gIntroStoryTilemapSources[i], core->background_tilemaps[i]);
 }
 
-static inline SceneTransition * TakeIntroStoryContinuation(SceneTransition *& next)
-{
-    SceneTransition * result = next;
-    next = nullptr;
-    return result;
-}
-
-IntroStoryScene::IntroStoryScene(SceneTransition *& next, GameStateSaveImage * saved)
-    : core(new IntroStorySceneCore(saved)), continuation(TakeIntroStoryContinuation(next)) {}
+IntroStoryScene::IntroStoryScene(SceneTransitionOwner next, GameStateSaveImage * saved)
+    : core(new IntroStorySceneCore(saved)), continuation(next) {}
 
 IntroStoryScene::~IntroStoryScene() {}
 

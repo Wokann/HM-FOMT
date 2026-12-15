@@ -413,8 +413,7 @@ struct IntroStoryTransition : SceneTransition
     IntroStoryTransition(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual SceneOwner CreateScene()
     {
-        SceneTransition * next = continuation.release();
-        return SceneOwner(new IntroStoryScene(next, saved));
+        return SceneOwner(new IntroStoryScene(SceneTransitionOwner(continuation.release()), saved));
     }
 
     SceneTransitionOwner continuation;

@@ -47,7 +47,7 @@ struct NewGameMenuScene : AScene {
     // Startup opens with a return-to-intro transition; the in-game form
     // consumes the supplied continuation slot, including residual cleanup.
     NewGameMenuScene();
-    NewGameMenuScene(GameStateSaveImage * save, SceneTransition *& continuation);
+    NewGameMenuScene(GameStateSaveImage * save, SceneTransitionOwner continuation);
     virtual ~NewGameMenuScene();
     virtual SceneTransitionOwner Run();
 };

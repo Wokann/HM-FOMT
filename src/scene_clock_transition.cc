@@ -3,6 +3,5 @@
 
 SceneOwner ClockTransition::CreateScene()
 {
-    SceneTransition * next = continuation.release();
-    return SceneOwner(new NewGameMenuScene(save, next));
+    return SceneOwner(new NewGameMenuScene(save, SceneTransitionOwner(continuation.release())));
 }

@@ -697,12 +697,9 @@ NewGameMenuScene::NewGameMenuScene()
     core = new NewGameMenuCore(nullptr, SceneTransitionOwner(new MenuIntroTransition));
 }
 
-NewGameMenuScene::NewGameMenuScene(GameStateSaveImage * save, SceneTransition *& continuation)
+NewGameMenuScene::NewGameMenuScene(GameStateSaveImage * save, SceneTransitionOwner continuation)
 {
-    SceneTransition * next = continuation;
-    continuation = nullptr;
-    core = new NewGameMenuCore(save, SceneTransitionOwner(next));
-    delete continuation;
+    core = new NewGameMenuCore(save, continuation);
 }
 
 NewGameMenuScene::~NewGameMenuScene()
