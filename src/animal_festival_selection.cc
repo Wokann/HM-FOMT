@@ -385,8 +385,7 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
 static inline void ReleaseFestivalSelection(
     SceneTransitionOwner * out, FestivalAnimalSelectionCore * core, FestivalTransitionSlot * handoff)
 {
-    SceneTransition * next = static_cast<SceneTransition *>(core->continuation.value);
-    core->continuation.value = nullptr;
+    SceneTransition * next = core->continuation.release();
     handoff->value = next;
     // Release clears the transferred slot before the final owner check.
     SceneTransitionOwnerTransfer transfer(handoff->value, next);
@@ -704,7 +703,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             HardwareBlendObject * finished;
 #endif
             if (leaving && !busy) {
-                static_cast<ReturnToGameScene *>(core->continuation.value)
+                static_cast<ReturnToGameScene *>(core->continuation.get())
                     ->request.festival_animal_index = core->result.animal_index;
                 ReleaseFestivalSelection(&out, core, &handoff);
 #if defined(REGION_JP)
@@ -720,7 +719,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             case 0: {
                 core->result.kind = core->kind;
                 core->result.animal_index = -1;
-                static_cast<ReturnToGameScene *>(core->continuation.value)
+                static_cast<ReturnToGameScene *>(core->continuation.get())
                     ->request.festival_animal_index = -1;
                 ReleaseFestivalSelection(&out, core, &handoff);
 #if defined(REGION_JP)
@@ -1177,7 +1176,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         {
             // The wider labels change the spill order of the two row iterators.
-            KeepFestivalTemporaries<630>();
+            KeepFestivalTemporaries<620>();
 #endif
             u32 row_index;
             {
