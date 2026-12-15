@@ -6,16 +6,15 @@
 #include <string.h>
 #include "allocation_failure.hh"
 
-static inline void SetScrollBufferTransfers(ScrollBufferUploadCommand * command,
-    void const * first, void * target, u32 bytes,
+inline void ScrollBufferUploadCommand::SetTransfers(void const * first, void * target, u32 bytes,
     void const * second, void * other_target, u32 other_bytes)
 {
-    command->first_source = first;
-    command->first_destination = target;
-    command->first_bytes = bytes;
-    command->second_source = second;
-    command->second_destination = other_target;
-    command->second_bytes = other_bytes;
+    first_source = first;
+    first_destination = target;
+    first_bytes = bytes;
+    second_source = second;
+    second_destination = other_target;
+    second_bytes = other_bytes;
 }
 
 inline ScrollBufferRow * ScrollBufferRowAllocator::Allocate(u32 count) const
@@ -52,15 +51,9 @@ ScrollState::ScrollState(u32 count, HardwareLinkedList * commands,
     this->destination = destination;
 }
 
-
-static inline bool IsScrollBufferUploadQueued(ScrollBufferUploadCommand const & command)
-{
-    return command.previous_slot != nullptr;
-}
-
 extern "C" void UploadScrollBufferRows(ScrollState * state, i32 first, i32 last)
 {
-    if (IsScrollBufferUploadQueued(state->upload) || (first == 0 && last == 0))
+    if (state->upload.IsLinked() || (first == 0 && last == 0))
         return;
     // Preserve the original arithmetic for requests wider than one screen block.
     if (last - first > 32)
@@ -69,14 +62,14 @@ extern "C" void UploadScrollBufferRows(ScrollState * state, i32 first, i32 last)
     i32 count = last - first;
     if (wrapped < static_cast<u32>(count) && wrapped != 0) {
         i32 before_wrap = count - wrapped;
-        SetScrollBufferTransfers(&state->upload,
+        state->upload.SetTransfers(
             &state->rows[first],
             state->destination + (32 - before_wrap) * 32, before_wrap * 64,
             &state->rows[first + before_wrap],
             state->destination, wrapped * 64);
         state->commands->Append(&state->upload);
     } else {
-        SetScrollBufferTransfers(&state->upload,
+        state->upload.SetTransfers(
             &state->rows[first],
             state->destination + (first & 31) * 32, count * 64,
             nullptr, nullptr, 0);
@@ -161,10 +154,4 @@ extern "C" void SetScrollBottomLimit(ScrollState * state, i16 limit)
         state->bottom_limit = state->height;
     if (state->bottom_limit < 160)
         state->bottom_limit = 160;
-}
-
-void ScrollBufferUploadCommand::SetTransfers(void const * first, void * target, u32 bytes,
-    void const * second, void * other_target, u32 other_bytes)
-{
-    SetScrollBufferTransfers(this, first, target, bytes, second, other_target, other_bytes);
 }

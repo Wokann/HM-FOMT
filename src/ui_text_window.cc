@@ -7,11 +7,6 @@
 #include "ui_text_window.hh"
 #include <string.h>
 
-static inline void UploadUiTextWindowPalette(u32 palette)
-{
-    CpuFastSet(gUiSharedPalette, BG_PLTT_BANKS[palette], PLTT_SIZE_4BPP / sizeof(u32));
-}
-
 bool UiTextWindowBorderCommand::Run()
 {
     u16 entry = ((first_tile + 3) & 0x3FF) | (palette << 12);
@@ -19,7 +14,8 @@ bool UiTextWindowBorderCommand::Run()
     FillUiTextWindowTilemap(BG_SCREEN_BLOCKS[screen_block], fill);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[screen_block],
         x, 0, width, height, first_tile, palette);
-    UploadUiTextWindowPalette(palette);
+    u32 const bank = palette;
+    CpuFastSet(gUiSharedPalette, BG_PLTT_BANKS[bank], PLTT_SIZE_4BPP / sizeof(u32));
     return false;
 }
 
@@ -56,13 +52,7 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
 
     u32 background_and_screen;
     {
-        u32 background_index;
-        {
-            u32 mask = BackgroundMask;
-            background_index = background & mask;
-            // Retain the original temporary's register allocation for the packed read.
-            mask = 0;
-        }
+        u32 const background_index = background & BackgroundMask;
         u8 const configuration = config[0];
         background_and_screen = ~static_cast<u32>(BackgroundMask);
         background_and_screen &= configuration;
