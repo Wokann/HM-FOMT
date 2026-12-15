@@ -402,10 +402,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                     *group = handle->GetGroupData();
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
 
-                    // Preserve the tile source across the tile-index lookup.
-                    IndexedResourceTileUnit const * tile_source = group->tiles.data;
-                    IndexedResourceTileUnit const * data;
-                    asm("" : "=l"(data) : "0"(tile_source));
+                    IndexedResourceTileUnit const * data = group->tiles.data;
                     u32 offset = i * 4 + core->tiles.emotion_bubble.GetTileIndex();
                     UploadMinigameTiles(queue, data, offset,
                         core->emotion_bubble_groups[i].tiles.GetByteCount());
@@ -453,10 +450,7 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
                     *group = handle->GetGroupData();
                     HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
 
-                    // Preserve the tile source across the tile-index lookup.
-                    IndexedResourceTileUnit const * tile_source = group->tiles.data;
-                    IndexedResourceTileUnit const * data;
-                    asm("" : "=l"(data) : "0"(tile_source));
+                    IndexedResourceTileUnit const * data = group->tiles.data;
                     u32 offset = i * 4 + core->tiles.chicken.GetTileIndex();
                     UploadMinigameTiles(queue, data, offset,
                         core->chicken_groups[i].tiles.GetByteCount());
@@ -1487,18 +1481,17 @@ extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
     }
 }
 
-// Empty barriers around setup and submission preserve the Thumb spill order across the nine DMA copies.
 struct ResultTileTransfer : DmaTransferDescriptor {
     ResultTileTransfer(void const * source, void * destination, u32 bytes)
     {
         SetCopy(source, destination, bytes);
-        asm("");
     }
 };
 
 static inline void QueueResultTransfer(HardwareDmaQueue * queue, ResultTileTransfer const & transfer)
 {
     DmaTransferDescriptor const * element = &transfer;
+    // Keep both barriers around submission to preserve Thumb spill order for the nine DMA copies.
     asm("");
     queue->Append<true>(*element);
     asm("");
