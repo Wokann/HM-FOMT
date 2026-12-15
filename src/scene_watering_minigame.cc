@@ -1684,7 +1684,7 @@ extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
 
 // Reload the range after allocation before copying the existing descriptors.
 static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
-    DmaTransferDescriptor * position, u32 count, DmaTransferDescriptor const * value)
+    DmaTransferDescriptor * position, u32 count, DmaTransferDescriptor const & value)
 {
     u32 old_size = queue->last - queue->first;
     u32 new_size = old_size + std::max(old_size, count);
@@ -1693,10 +1693,10 @@ static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
     end = uninitialized_copy_ptrs(
         static_cast<HardwareDmaQueue volatile *>(queue)->first, position, end);
     if (count == 1) {
-        std::construct(end, *value);
+        std::construct(end, value);
         ++end;
     } else {
-        end = uninitialized_fill_n_ptrs(end, count, *value);
+        end = uninitialized_fill_n_ptrs(end, count, value);
     }
 
     std::destroy(queue->first, queue->last);
@@ -1704,11 +1704,9 @@ static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
         free(queue->first);
 
     // Keep the byte extent first in the Thumb address calculation.
-    u32 capacity = new_size * sizeof(DmaTransferDescriptor);
-    capacity += reinterpret_cast<uptr>(storage);
-    queue->first = storage;
-    queue->last = end;
-    queue->allocation.end = reinterpret_cast<DmaTransferDescriptor *>(capacity);
+    uptr capacity_end = new_size * sizeof(DmaTransferDescriptor);
+    capacity_end += reinterpret_cast<uptr>(storage);
+    SetArrayStorage(*queue, storage, end, reinterpret_cast<DmaTransferDescriptor *>(capacity_end));
 }
 
 // Keep the append separate so the descriptor retains its stack slot.
@@ -1719,7 +1717,7 @@ static inline void AppendTimeUpDmaTransfer(HardwareDmaQueue * queue, DmaTransfer
             std::construct(queue->last, transfer);
         ++queue->last;
     } else {
-        GrowTimeUpDmaQueue(queue, queue->last, 1, &transfer);
+        GrowTimeUpDmaQueue(queue, queue->last, 1, transfer);
     }
 }
 
