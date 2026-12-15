@@ -145,16 +145,15 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
         u32 * count_address = &rows.count;
         ShopScreenRow * first = SaleRowBegin<5>(rows.Begin());
         ShopScreenRow * last = rows.End();
+        // Preserve the cursor and end registers across the count reload.
         register ShopScreenRow * stop asm("r2") = last;
         register ShopScreenRow * current asm("r1") = first;
         // Read the count independently of the end iterator.
         asm("" : "+r"(count_address));
         u32 count = *count_address;
         image = save;
-        // Materialize the three registers before advancing the cursor.
-        asm("" : : "r"(image), "r"(current), "r"(stop));
-        while (current != stop)
-            ++current;
+        for (; current != stop; ++current)
+            current->~ShopScreenRow();
         *count_address = count - (last - first);
     }
 
@@ -496,8 +495,7 @@ i32 PoultryFarmShopSceneCore::Run()
                         u32 * first = chicken_menu.Begin();
                         u32 * last = chicken_menu.End();
                         // Reload the count after computing the original iterator range.
-                        asm("" : : : "memory");
-                        chicken_menu.count -= last - first;
+                        chicken_menu.count = static_cast<u32 volatile &>(chicken_menu.count) - (last - first);
                         u32 count = 0;
                         for (i = 0; i < save->farm.coop.GetCapacity(); ++i) {
                             if (reserved != -1 && i == static_cast<u32>(reserved))
