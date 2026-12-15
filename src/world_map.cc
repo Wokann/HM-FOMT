@@ -506,8 +506,9 @@ EC void ClearWorldMapTileRectangle(GameSceneWorldMap * map, u32 layer,
         for (u32 column = 0; column < width; ++column) {
             u32 index = position.x + column + (position.y + row) * map_width;
             // The empty entry clears the flip and palette bits too.
-            u16 & tile = reinterpret_cast<u16 &>(map->tile_layers[layer][index]);
-            tile = 0x3FF;
+            WorldMapBgTile & tile = map->tile_layers[layer][index];
+            WorldMapBgTile const empty = {0x3FF, 0, 0, 0};
+            tile = empty;
             map->tile_attributes[index].fields.blocks_movement = false;
             map->tile_attributes[index].fields.interaction_script_id = 0;
         }
@@ -558,55 +559,41 @@ EC void RefreshCoopFeedTrough(GameSceneWorldMap * map, u32 index)
     map->view_changed = true;
 }
 
+static inline void ApplyBarnTroughPatch(GameSceneWorldMap * map, FieldRenderRectDescriptor const & patch,
+    u8 const * coordinates, u32 index)
+{
+    u32 offset = index * sizeof(FeedTroughTilePosition);
+    u32 x = coordinates[offset];
+    u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
+    u32 y = y_coordinates[offset];
+    ApplyMapTilePatch(map, patch, x, y);
+}
+
 EC void RefreshBarnFeedTrough(GameSceneWorldMap * map, u32 trough)
 {
+    // Load the two coordinate columns from separate byte bases to preserve the original indexing.
+    u8 const * const pregnancy =
+        reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
+    u8 const * const regular =
+        reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed);
+
     switch (static_cast<i32>(map->map_data_id)) {
     case MAP_DATA_BARN:
         if (trough >= BARN_PREGNANCY_FEED_TROUGH_NORTH) {
-            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
-            u8 const * coordinates =
-                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
-            u32 byte_offset = (trough - BARN_PREGNANCY_FEED_TROUGH_NORTH) * sizeof(FeedTroughTilePosition);
-            u32 x = coordinates[byte_offset];
-            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
-            u32 y = y_coordinates[byte_offset];
-            ApplyMapTilePatch(map, patch, x, y);
+            ApplyBarnTroughPatch(map, gBarnFeedTroughPatch, pregnancy,
+                trough - BARN_PREGNANCY_FEED_TROUGH_NORTH);
             break;
         }
-        {
-            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
-            u8 const * coordinates =
-                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed);
-            u32 byte_offset = trough * sizeof(FeedTroughTilePosition);
-            u32 x = coordinates[byte_offset];
-            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
-            u32 y = y_coordinates[byte_offset];
-            ApplyMapTilePatch(map, patch, x, y);
-        }
+        ApplyBarnTroughPatch(map, gBarnFeedTroughPatch, regular, trough);
         break;
     case MAP_DATA_BARN_UPGRADE_1:
         if (trough >= BARN_PREGNANCY_FEED_TROUGH_NORTH) {
-            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
-            u8 const * coordinates =
-                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_pregnancy_feed);
-            u32 byte_offset = (trough - BARN_PREGNANCY_FEED_TROUGH_NORTH) * sizeof(FeedTroughTilePosition);
-            u32 x = coordinates[byte_offset];
-            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
-            u32 y = y_coordinates[byte_offset];
-            ApplyMapTilePatch(map, patch, x, y);
+            ApplyBarnTroughPatch(map, gBarnFeedTroughPatch, pregnancy,
+                trough - BARN_PREGNANCY_FEED_TROUGH_NORTH);
             break;
         }
-        {
-            FieldRenderRectDescriptor const & patch = gBarnFeedTroughPatch;
-            u8 const * coordinates =
-                reinterpret_cast<u8 const *>(&gFieldRenderPatchArgumentData.barn_feed)
-                + BARN_FEED_TROUGH_NORTH_ROW_SLOT_05 * sizeof(FeedTroughTilePosition);
-            u32 byte_offset = trough * sizeof(FeedTroughTilePosition);
-            u32 x = coordinates[byte_offset];
-            u8 const * y_coordinates = coordinates + offsetof(FeedTroughTilePosition, y);
-            u32 y = y_coordinates[byte_offset];
-            ApplyMapTilePatch(map, patch, x, y);
-        }
+        ApplyBarnTroughPatch(map, gBarnFeedTroughPatch,
+            regular + BARN_FEED_TROUGH_NORTH_ROW_SLOT_05 * sizeof(FeedTroughTilePosition), trough);
         break;
     case MAP_DATA_TUTORIAL_BARN:
         {
