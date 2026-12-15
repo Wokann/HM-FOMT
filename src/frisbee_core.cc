@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "graphics/archives/minigame_frisbee_interface/layout.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
@@ -758,18 +759,6 @@ static inline void AppendFrisbeeDmaTransfer(HardwareDmaQueue * queue, const DmaT
     }
 }
 
-typedef void (*FrisbeeRewardGroupEntry)(IndexedResourceGroupResult *, IndexedResourceProvider const *, u32);
-
-static inline void ReadFrisbeeRewardGroup(IndexedResourceGroupResult * out,
-    IndexedResourceProvider const * provider, u32 index, FrisbeeRewardGroupEntry const * target)
-{
-    // Keep the output in r0 before loading the virtual target into a low register.
-    register IndexedResourceGroupResult * destination asm("r0") = out;
-    FrisbeeRewardGroupEntry entry = *target;
-    asm("" : "+l"(entry) : "l"(destination));
-    entry(destination, provider, index);
-}
-
 extern "C" i32 __modsi3(i32, i32);
 extern "C" i32 __divsi3(i32 dividend, i32 divisor);
 extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore *);
@@ -777,7 +766,7 @@ extern "C" i32 SelectFrisbeeThrowResult(FrisbeeCore *);
 extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
 {
     // Constructing the group here would initialize it before the provider fills its return slot.
-    u8 group_return_storage[sizeof(IndexedResourceGroupResult)] ALIGN(4);
+    u8 group_return_storage[sizeof(IndexedResourceGroupResult)] ALIGN(__alignof__(IndexedResourceGroupResult));
     DmaTransferDescriptor transfer;
     u8 article_storage[sizeof(Article)] ALIGN(4);
     i32 round_finished = 0;
@@ -935,8 +924,9 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     core->music_player_2.Start(AUDIO_SFX_DOCTOR_EXAMINATION);
                     core->disc_flight_progress = 0;
                     i16 * const phase = &core->disc_phase;
-                    register u8 visible asm("r2") = 1;
-                    asm("" : : "l"(visible));
+                    u8 visible = 1;
+                    // Load visibility before the phase store without fixing a register.
+                    asm("" : "+l"(visible));
                     *phase = 1;
                     core->sprite_318.visible = visible;
                 }
@@ -1378,15 +1368,15 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     u8 const * weights = gAnimalFestivalRewardChanceWeights;
                     void * reward_slot = article_storage;
                     IndexedResourceResult * resolved_entries = &core->sprite_430.resource.resolved_resource;
-                    // Form the palette range address before the resource group call.
+                    // Keep the palette address live separately from the resolved entry list.
                     do
                     {
-                        palette_range =
-                            &reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->palettes;
+                        palette_range = reinterpret_cast<IndexedResourcePaletteRange *>(
+                            group_return_storage + offsetof(IndexedResourceGroupResult, palettes));
                     } while (0);
                     descriptor = &transfer;
-                    tile_range =
-                        &reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage)->tiles;
+                    tile_range = reinterpret_cast<IndexedResourceTileRange *>(
+                        group_return_storage + offsetof(IndexedResourceGroupResult, tiles));
                     if (ticket < weights[weight_index])
                     {
                         reward_index = weight_index;
@@ -1413,15 +1403,9 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     new (InPlace, reward_slot) Article(article_id);
                     Article const * article = static_cast<Article *>(reward_slot);
                     ResolveIndexedResourceHandle(reward_handle, article->GetIconId());
-                    IndexedResourceProvider * provider = reward_handle->resource;
-                    FrisbeeRewardGroupEntry const * const vtable =
-                        *reinterpret_cast<FrisbeeRewardGroupEntry const * const *>(provider);
-                    // Read the vtable before computing the resource group index.
-                    asm("" : : "l"(vtable));
-                    ReadFrisbeeRewardGroup(
-                        reinterpret_cast<IndexedResourceGroupResult *>(group_return_storage), provider,
-                        (*resolved_entries)[reward_handle->current_entry_index].group_index,
-                        &vtable[4]);
+                    new (InPlace, group_return_storage) IndexedResourceGroupResult(
+                        reward_handle->resource->GetGroupData(
+                            (*resolved_entries)[reward_handle->current_entry_index].group_index));
 
                     // Reload each range from the return slot after the virtual call. The length
                     // uses the earlier range pointer to preserve the original load order.
@@ -1447,9 +1431,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     slot_index = core->tiles_4F0.GetTileIndex();
                     byte_count = tiles.data ? tile_range->byte_count : 0;
                     {
-                        HardwareDmaQueue * active_queue;
-                        // Keep the queue pointer live across the descriptor setup.
-                        THUMB_REGISTER_SCOPE(3, active_queue = tile_queue);
+                        HardwareDmaQueue * active_queue = tile_queue;
                         transfer.SetCopy(source, OBJ_VRAM_TILES[slot_index], byte_count);
                         AppendFrisbeeDmaTransfer(active_queue, descriptor);
                     }
