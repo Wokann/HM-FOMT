@@ -8,7 +8,7 @@
 #include "font_decimal.hh"
 #include "font_draw.hh"
 #include "game_state_types.hh"
-#include "hardware_blend_owner.hh"
+#include "hardware_blend.hh"
 #include "shop_ui.hh"
 
 #include "money_account.hh"
@@ -70,17 +70,6 @@ enum {
     QuantitySelectorColumn = 5,
     SeedShopFadeStep = 0x889,
     SeedShopNoticeComplete = 3,
-};
-
-struct SupermarketBlendOwner : HardwareBlendOwner {
-    explicit SupermarketBlendOwner(HardwareBlendObject * blend)
-        : HardwareBlendOwner(blend)
-    {
-    }
-
-    // Keep the owner in aggregate stack storage so it can reuse the icon
-    // group's completed return slot on the original compiler.
-    u8 aggregate_storage[0];
 };
 
 inline void ShowSeedShopMessage(ShopScreenCore * shop, char const * text, u32 portrait)
@@ -196,15 +185,15 @@ void SupermarketSceneCore::Run()
     UpdateDescription(selected_row);
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
-    SupermarketBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    fade.Begin(SeedShopFadeStep, 1, 1);
-    GetHardwareCommandList(&state)->Append(fade.object);
+    SmartPtr<HardwareBlendObject> fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
+    fade->Begin(SeedShopFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(fade.Get());
     bool closing = false;
 
     for (;;) {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
-        if (fade.IsQueued()) {
+        if (fade->IsLinked()) {
             UpdateShopScreenDisplay(this);
             continue;
         }
@@ -355,10 +344,11 @@ void SupermarketSceneCore::Run()
             break;
 
         case ConfirmSeedShopExit:
-            if (dialog_state == SeedShopNoticeComplete && !fade.IsQueued()) {
+            if (dialog_state == SeedShopNoticeComplete && !fade->IsLinked()) {
                 closing = true;
-                fade.End(SeedShopFadeStep, 1, 1);
-                GetHardwareCommandList(&state)->Append(fade.object);
+                i16 step = SeedShopFadeStep;
+                fade->blend.End(step, 1, 1);
+                GetHardwareCommandList(&state)->Append(fade.Get());
             }
             break;
         }

@@ -5,7 +5,7 @@
 #include "font_decimal.hh"
 #include "font_draw.hh"
 #include "game_state_types.hh"
-#include "hardware_blend_owner.hh"
+#include "hardware_blend.hh"
 #include "shop_ui.hh"
 
 #include "money_account.hh"
@@ -56,16 +56,6 @@ enum {
     QuantitySelectorColumn = 5,
     ClinicFadeStep = 0x889,
     ClinicNoticeComplete = 3,
-};
-
-struct ClinicBlendOwner : HardwareBlendOwner {
-    explicit ClinicBlendOwner(HardwareBlendObject * blend)
-        : HardwareBlendOwner(blend)
-    {
-    }
-
-    // Keep the blend owner in the completed icon return slot.
-    u8 aggregate_storage[0];
 };
 
 } // namespace
@@ -134,21 +124,17 @@ void ClinicShopSceneCore::Run()
     SetScrollPosition(scroll.Get(), scroll_y);
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>((tile_row + 8) * 8));
     UpdateDescription(selected_row);
-    {
-        HardwareDisplayState * display = GetHardwareDisplayState(&state);
-        HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
-        display->SetBlendControl(control);
-    }
+    GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
-    ClinicBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-    fade.Begin(ClinicFadeStep, 1, 1);
-    GetHardwareCommandList(&state)->Append(fade.object);
+    SmartPtr<HardwareBlendObject> fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
+    fade->Begin(ClinicFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(fade.Get());
     bool closing = false;
 
     for (;;) {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
-        if (!fade.object->IsLinked()) {
+        if (!fade->IsLinked()) {
             if (closing)
                 return;
 
@@ -292,13 +278,12 @@ receipt:
 
             case ConfirmClinicExit:
                 if (dialog_state == ClinicNoticeComplete) {
-                    HardwareBlendObject * active = fade.object;
-                    if (!active->IsLinked()) {
+                    if (!fade->IsLinked()) {
                         phase = BrowseMedicine;
                         closing = true;
-                        u32 step = ClinicFadeStep;
-                        EndHardwareBlend(&active->blend, step, 1, 1);
-                        GetHardwareCommandList(&state)->Append(fade.object);
+                        i16 step = ClinicFadeStep;
+                        fade->blend.End(step, 1, 1);
+                        GetHardwareCommandList(&state)->Append(fade.Get());
                     }
                 }
                 break;
