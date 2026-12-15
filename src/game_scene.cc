@@ -1196,7 +1196,7 @@ void GameScene::BeginEggIncubation(i32 incubator)
 static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescriptor * position,
     u32 count, DmaTransferDescriptor const * value)
 {
-    u32 old_size = queue->last - queue->first;
+    u32 old_size = queue->Size();
     u32 capacity = old_size + std::max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(capacity);
     DmaTransferDescriptor * finish = replacement;
@@ -1204,8 +1204,7 @@ static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescri
     finish = uninitialized_copy_ptrs(queue->first, position, finish);
 
     if (count == 1) {
-        if (finish != nullptr)
-            new (finish) DmaTransferDescriptor(*value);
+        std::construct(finish, *value);
         ++finish;
     } else {
         finish = uninitialized_fill_n_ptrs(finish, count, *value);
@@ -1217,12 +1216,7 @@ static inline void GrowFlashDmaQueue(HardwareDmaQueue * queue, DmaTransferDescri
     }
     if (queue->first != nullptr)
         free(queue->first);
-    {
-        DmaTransferDescriptor * end = replacement + capacity;
-        queue->first = replacement;
-        queue->last = finish;
-        queue->allocation.end = end;
-    }
+    SetArrayStorage(*queue, replacement, finish, replacement + capacity);
 }
 
 static inline void QueueFlashDmaFill(HardwareDmaQueue * queue, DmaTransferDescriptor * transfer,
@@ -1232,8 +1226,7 @@ static inline void QueueFlashDmaFill(HardwareDmaQueue * queue, DmaTransferDescri
     transfer->SetFill(value, reinterpret_cast<void *>(tile * TILE_SIZE_4BPP + base_address), count);
     DmaTransferDescriptor const * source = transfer;
     if (queue->last != queue->allocation.end) {
-        if (queue->last != nullptr)
-            new (queue->last) DmaTransferDescriptor(*source);
+        std::construct(queue->last, *source);
         ++queue->last;
     } else {
         GrowFlashDmaQueue(current, queue->last, 1, source);

@@ -125,14 +125,9 @@ static inline void GrowIdentityTransfers(HardwareDmaQueue * queue, DmaTransferDe
         std::construct(end, transfer);
         ++end;
     } else {
-        // Explicit fill and destroy cursors preserve the JP stack slots.
-        // The two overseas upload loops need the STL range overloads.
+        // The overseas uploads need the STL range overloads to retain their stack layout.
 #if defined(REGION_JP)
-        u32 remaining = count;
-        DmaTransferDescriptor * fill = end;
-        for (; remaining != 0; --remaining, ++fill)
-            std::construct(fill, transfer);
-        end = fill;
+        end = uninitialized_fill_n_ptrs(end, count, transfer);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         end = std::uninitialized_fill_n(end, count, transfer);
 #endif
@@ -149,10 +144,7 @@ static inline void GrowIdentityTransfers(HardwareDmaQueue * queue, DmaTransferDe
     if (queue->first != nullptr)
         free(queue->first);
 
-    DmaTransferDescriptor * limit = storage + capacity;
-    queue->first = storage;
-    queue->last = end;
-    queue->allocation.end = limit;
+    SetArrayStorage(*queue, storage, end, storage + capacity);
 }
 
 static inline void UploadIdentityTiles(HardwareDmaQueue * queue, DmaTransferDescriptor & transfer,

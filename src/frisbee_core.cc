@@ -717,7 +717,7 @@ void UpdateFrisbeeDialogue(FrisbeeCore * core)
 static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDescriptor * old_end,
     u32 count, DmaTransferDescriptor const * transfer)
 {
-    u32 old_size = queue->last - queue->first;
+    u32 old_size = queue->Size();
     u32 new_size = old_size + Max(old_size, count);
     DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
     DmaTransferDescriptor * replacement_end = replacement;
@@ -725,7 +725,7 @@ static inline void GrowFrisbeeDmaQueue(HardwareDmaQueue * queue, DmaTransferDesc
     if (count == 1)
     {
         std::construct(replacement_end, *transfer);
-        replacement_end++;
+        ++replacement_end;
     }
     else
     {
