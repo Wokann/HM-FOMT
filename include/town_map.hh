@@ -167,7 +167,7 @@ extern char const gText_TownMap_MothersHillLabel[];
 
 // Plain inline container helpers are not part of the virtual interface's
 // explicitly emitted standalone methods.
-#include "resource_handle.hh"
+#include "map_markers.hh"
 
 struct TownMapMarkerCountEntry {
     TownMapMarkerPosition position;
@@ -219,39 +219,6 @@ struct TownMapMarkerInsertResult {
     bool inserted;
 };
 
-struct TownMapMarker {
-    TownMapMarker(i32 x, i32 y, IndexedResourceProvider * archive,
-        u32 index, i32 scroll_delta)
-        : x(x), y(y), resource(archive, index, scroll_delta) {}
-
-    TownMapMarker(i32 x, i32 y, IndexedResourceHandle const & handle)
-        : x(x), y(y), resource(handle) {}
-
-    i32 x;
-    i32 y;
-    IndexedResourceHandle resource;
-};
-
-struct TownMapMarkers {
-    struct Allocator {};
-    // The stateless allocator precedes the capacity pointer.
-    struct Allocation {
-        Allocator allocator;
-        TownMapMarker * end;
-    };
-    inline ~TownMapMarkers();
-    inline void PushBack(TownMapMarker const & value);
-
-    TownMapMarker * first;
-    TownMapMarker * last;
-    Allocation allocation;
-};
-
-
-extern "C" void EraseTownMapMarkerNodes(TownMapMarkerCounts *, TownMapMarkerNode *);
-
-
-
 #pragma interface "town_map.hh"
 #include "scene.hh"
 #include "actor.hh"
@@ -259,12 +226,8 @@ extern "C" void EraseTownMapMarkerNodes(TownMapMarkerCounts *, TownMapMarkerNode
 #include "ui_state.hh"
 #include "map_clock_status.hh"
 #include "resource_sprite_renderer.hh"
-#include "resource_handle.hh"
+
 struct GameStateSaveImage;
-
-
-
-#pragma interface "town_map.hh"
 struct TownMapUiCore;
 
 // The native UI owns its core and returns the result-bearing continuation.
@@ -297,7 +260,7 @@ struct TownMapUiCore : HardwareContext {
     FixedStr<127> farm_label;
     char const * description_text;
     IndexedResourceArchive marker_archive;
-    TownMapMarkers markers;
+    MapMarkers markers;
     TownMapMarkerCounts marker_counts;
 };
 

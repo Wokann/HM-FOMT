@@ -2,6 +2,7 @@
 #include "constants/calendar.h"
 #include "constants/maps.h"
 #include "farm_map_screen.hh"
+#include "map_marker_insertion.hh"
 #include <memory>
 #include "calendar.hh"
 #include "game_state.hh"
@@ -295,48 +296,6 @@ void FarmMapScreenCore::ScrollAndDrawArrows(i32 dx, i32 dy)
     scroll_x = x;
 }
 
-template<class T>
-static inline void FreeFarmMarkers(T * first, size_t count)
-{
-    if (first != nullptr)
-        free(first);
-}
-
-static inline void GrowFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScreenMarker * old_end,
-    u32 count, FarmMapScreenMarker const & marker)
-{
-    u32 old_size = old_end - markers.first;
-    u32 new_size = old_size + Max(old_size, count);
-    FarmMapScreenMarker * replacement = AllocateArrayStorage<FarmMapScreenMarker>(new_size);
-    FarmMapScreenMarker * end = replacement;
-    end = uninitialized_copy_ptrs(markers.first, old_end, end);
-    if (count == 1) {
-        std::construct(end, marker);
-        ++end;
-    } else {
-        end = std::uninitialized_fill_n(end, count, marker);
-    }
-    FarmMapScreenMarker * first = markers.first;
-    std::destroy(first, markers.last);
-    // Keep the allocator capacity argument to preserve the spill order across rows.
-    FreeFarmMarkers(markers.first, markers.allocation.end - markers.first);
-    SetArrayStorage(markers, replacement, end, replacement + new_size);
-}
-
-template<bool reload_end>
-static inline void AppendFarmMapMarker(FarmMapScreenMarkers & markers, FarmMapScreenMarker const & marker)
-{
-    if (markers.last != markers.allocation.end) {
-        std::construct(markers.last, marker);
-        ++markers.last;
-    } else {
-        // Only indoor markers reload the insertion point after the capacity check.
-        FarmMapScreenMarker * end = reload_end
-            ? static_cast<volatile FarmMapScreenMarkers &>(markers).last : markers.last;
-        GrowFarmMapMarker(markers, end, 1, marker);
-    }
-}
-
 // Copy the byte range directly so the end pointer needs no conversion to a word count.
 static inline void * CopyIndoorMarkers(void const * first, void const * last, void * output)
 {
@@ -348,11 +307,11 @@ static inline void GrowIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 *
     u32 count, u32 const & resource_entry)
 {
     u32 old_size = old_end - row.first;
-    u32 new_size = old_size + Max(old_size, count);
+    u32 new_size = old_size + std::max(old_size, count);
     u32 * replacement = AllocateArrayStorage<u32>(new_size);
     u32 * end = static_cast<u32 *>(CopyIndoorMarkers(row.first, old_end, replacement));
     end = FillN(end, count, resource_entry);
-    FreeFarmMarkers(row.first, row.allocation.end - row.first);
+    FreeMapMarkerStorage(row.first, row.allocation.end - row.first);
     SetArrayStorage(row, replacement, end, replacement + new_size);
 }
 
@@ -411,7 +370,7 @@ void FarmMapScreenCore::AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_en
         else if (static_cast<u32>(marker_y) > 352)
             marker_y = 352;
 
-        AppendFarmMapMarker<false>(markers, FarmMapScreenMarker(marker_x, marker_y,
+        markers.PushBack<false>(MapMarker(marker_x, marker_y,
             IndexedResourceHandle(&marker_archive, resource_entry, 256)));
         break;
     }
@@ -433,7 +392,7 @@ void FarmMapScreenCore::AddLocationMarker(u32 map, i32 x, i32 y, u32 resource_en
 struct FarmMapMarkerStorage
 {
     // Indoor rows reuse the same aligned storage for each marker and its resource.
-    u8 entry[sizeof(FarmMapScreenMarker)] ALIGN(__alignof__(FarmMapScreenMarker));
+    u8 entry[sizeof(MapMarker)] ALIGN(__alignof__(MapMarker));
     u8 handle[sizeof(IndexedResourceHandle)] ALIGN(__alignof__(IndexedResourceHandle));
 
     IndexedResourceHandle * Resource()
@@ -441,9 +400,9 @@ struct FarmMapMarkerStorage
         return reinterpret_cast<IndexedResourceHandle *>(handle);
     }
 
-    FarmMapScreenMarker * Marker()
+    MapMarker * Marker()
     {
-        return reinterpret_cast<FarmMapScreenMarker *>(entry);
+        return reinterpret_cast<MapMarker *>(entry);
     }
 };
 
@@ -456,7 +415,7 @@ static inline void ConstructIndoorMarker(FarmMapScreenCore & core, FarmMapMarker
     IndexedResourceProvider * archive = &core.marker_archive;
     i32 step = 256;
     new (storage.Resource()) IndexedResourceHandle(archive, id, step);
-    new (storage.Marker()) FarmMapScreenMarker(x, y, *storage.Resource());
+    new (storage.Marker()) MapMarker(x, y, *storage.Resource());
 }
 
 void FarmMapScreenCore::AddIndoorMarkers(u32 index)
@@ -479,7 +438,7 @@ void FarmMapScreenCore::AddIndoorMarkers(u32 index)
         do {
             i32 horizontal_spacing = 4;
             ConstructIndoorMarker(*this, storage, x, y, current);
-            AppendFarmMapMarker<true>(markers, *storage.Marker());
+            markers.PushBack<true>(*storage.Marker());
             x += horizontal_spacing;
             ++current;
         } while (current != end);
@@ -494,7 +453,7 @@ void FarmMapScreenCore::AddIndoorMarkers(u32 index)
         do {
             i32 horizontal_spacing = 4;
             ConstructIndoorMarker(*this, storage, x, y, current);
-            AppendFarmMapMarker<true>(markers, *storage.Marker());
+            markers.PushBack<true>(*storage.Marker());
             x += horizontal_spacing;
             ++current;
         } while (current != end);
@@ -509,7 +468,7 @@ void FarmMapScreenCore::AddIndoorMarkers(u32 index)
         do {
             i32 horizontal_spacing = 4;
             ConstructIndoorMarker(*this, storage, x, y, current);
-            AppendFarmMapMarker<true>(markers, *storage.Marker());
+            markers.PushBack<true>(*storage.Marker());
             x += horizontal_spacing;
             ++current;
         } while (current != end);
@@ -561,9 +520,9 @@ void FarmMapScreenCore::SetTilemapPalette(u32 first_screen, u32 left, u32 row,
 
 void FarmMapScreenCore::RenderMarkers()
 {
-    FarmMapScreenMarkers const & entries = markers;
-    FarmMapScreenMarker * marker = entries.first;
-    FarmMapScreenMarker * end = entries.last;
+    MapMarkers const & entries = markers;
+    MapMarker * marker = entries.first;
+    MapMarker * end = entries.last;
     for (; marker != end; ++marker) {
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
         DrawResourceSprite(&renderer, buffer, marker->resource.GetGroupData(),
@@ -581,7 +540,8 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
       arrow_archive(&gUiNavigationArrowArchive),
       up_arrow(&arrow_archive, 0, 0x100), down_arrow(&arrow_archive, 1, 0x100),
       right_arrow(&arrow_archive, 2, 0x100), left_arrow(&arrow_archive, 3, 0x100),
-      marker_archive(&gFarmStatusMapIndexedResourceArchive)
+      marker_archive(&gFarmStatusMapIndexedResourceArchive),
+      markers(MapMarkers::Allocator())
 {
     u32 index = 0;
     // Keep the archive bases in separate high registers across the sprite loads.
@@ -759,9 +719,9 @@ static inline SceneTransitionOwner RunFarmMapSession(FarmMapScreenCore * map)
             dx += speed;
         map->ScrollAndDrawArrows(dx, dy);
 
-        FarmMapScreenMarkers const & markers = map->markers;
-        FarmMapScreenMarker * first = markers.first;
-        FarmMapScreenMarker * last = markers.last;
+        MapMarkers const & markers = map->markers;
+        MapMarker * first = markers.first;
+        MapMarker * last = markers.last;
         for (; first != last; ++first)
             UpdateIndexedResourceHandle(&first->resource);
         if (!held.buttons.a)

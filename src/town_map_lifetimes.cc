@@ -157,10 +157,3 @@ inline TownMapMarkerCounts::~TownMapMarkerCounts()
     if (header != nullptr)
         free(header);
 }
-
-inline TownMapMarkers::~TownMapMarkers()
-{
-    destroy_ptrs(first, last);
-    if (first != nullptr)
-        free(first);
-}

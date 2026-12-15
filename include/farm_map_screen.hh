@@ -6,42 +6,10 @@
 
 #include "scene.hh"
 #include "hardware_context.hh"
-#include "resource_handle.hh"
+#include "map_markers.hh"
 #include "resource_sprite_renderer.hh"
 
 struct GameStateSaveImage;
-// Marker coordinates are map pixels. Each entry carries its own borrowed
-// resource handle, while the list owns the 28-byte entry allocation.
-struct FarmMapScreenMarker
-{
-    FarmMapScreenMarker(i32 x, i32 y, IndexedResourceHandle const & resource)
-        : x(x), y(y), resource(resource) {}
-
-    i32 x;
-    i32 y;
-    IndexedResourceHandle resource;
-};
-
-struct FarmMapScreenMarkers
-{
-    struct Allocator {
-        Allocator() {}
-        Allocator(Allocator const &) {}
-    };
-    struct Allocation {
-        Allocator allocator;
-        FarmMapScreenMarker * end;
-        Allocation(Allocator const & value) : allocator(value), end(nullptr) {}
-    };
-
-    FarmMapScreenMarkers(Allocator const & value = Allocator())
-        : first(nullptr), last(nullptr), allocation(value) {}
-    inline ~FarmMapScreenMarkers();
-
-    FarmMapScreenMarker * first;
-    FarmMapScreenMarker * last;
-    Allocation allocation;
-};
 
 // Each row owns a range; its stateless allocator and capacity form the final subobject.
 struct FarmMapScreenIndoorMarkerRow
@@ -128,7 +96,7 @@ struct FarmMapScreenCore : HardwareContext
     IndexedResourceHandle right_arrow;
     IndexedResourceHandle left_arrow;
     IndexedResourceArchive marker_archive;
-    FarmMapScreenMarkers markers;
+    MapMarkers markers;
     // Farmhouse, chicken coop, barn, then horse stable; see AddLocationMarker.
     FarmMapScreenIndoorMarkers indoor_markers[4];
 };

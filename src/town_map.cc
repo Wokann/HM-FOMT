@@ -13,6 +13,7 @@
 #include "gbaio.h"
 #include "game_scene.hh"
 #include "town_map.hh"
+#include "map_marker_insertion.hh"
 #include "farm_map_screen.hh"
 #include "game_menu.hh"
 #include "calendar.hh"
@@ -24,40 +25,6 @@
 #include <memory>
 #include <string.h>
 #include <algorithm>
-
-static inline void GrowTownMapMarkers(TownMapMarkers * markers, TownMapMarker * old_end,
-    u32 count, TownMapMarker const * value)
-{
-    u32 size = markers->last - markers->first;
-    u32 capacity = size + std::max(size, count);
-    TownMapMarker * replacement = AllocateArrayStorage<TownMapMarker>(capacity);
-    TownMapMarker * end = replacement;
-    end = uninitialized_copy_ptrs(markers->first, old_end, end);
-    if (count == 1) {
-        std::construct(end, *value);
-        end++;
-    } else {
-        end = uninitialized_fill_n_ptrs(end, count, *value);
-    }
-    {
-        TownMapMarker * last = markers->last;
-        for (TownMapMarker * marker = markers->first; marker != last; marker++)
-            marker->~TownMapMarker();
-    }
-    if (markers->first != nullptr)
-        free(markers->first);
-    SetArrayStorage(*markers, replacement, end, replacement + capacity);
-}
-
-inline void TownMapMarkers::PushBack(TownMapMarker const & value)
-{
-    if (last != allocation.end) {
-        std::construct(last, value);
-        last++;
-    } else {
-        GrowTownMapMarkers(this, last, 1, &value);
-    }
-}
 
 void FadeInTownMap(TownMapUiCore * core)
 {
@@ -296,7 +263,7 @@ static inline void FindTownMapPositionLowerBound(RedBlackTreeNode ** result, Tow
 }
 
 struct TownMapMarkerStorage {
-    u8 marker[sizeof(TownMapMarker)] ALIGN(4);
+    u8 marker[sizeof(MapMarker)] ALIGN(4);
     TownMapMarkerLookup lookup;
 };
 
@@ -371,18 +338,18 @@ void AddTownMapMarker(TownMapUiCore * core, Location const * location, u32 resou
     // The resource handle reuses the space occupied by the completed lookup.
     storage.lookup.~TownMapMarkerLookup();
     new (&storage.lookup) IndexedResourceHandle(&core->marker_archive, resource_id, MarkerScrollDelta);
-    new (InPlace, marker) TownMapMarker(
+    new (InPlace, marker) MapMarker(
         stacked_x, y, *reinterpret_cast<IndexedResourceHandle *>(&storage.lookup));
 
-    core->markers.PushBack(*reinterpret_cast<TownMapMarker *>(storage.marker));
+    core->markers.PushBack<false>(*reinterpret_cast<MapMarker *>(storage.marker));
 }
 
 void DrawTownMap(TownMapUiCore * core)
 {
     UpdateTownMapUi(core);
-    TownMapMarkers const & entries = core->markers;
-    TownMapMarker * marker = entries.first;
-    TownMapMarker * end = entries.last;
+    MapMarkers const & entries = core->markers;
+    MapMarker * marker = entries.first;
+    MapMarker * end = entries.last;
     for (; marker != end; ++marker) {
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         DrawResourceSprite(&core->renderer, buffer, marker->resource.GetGroupData(), marker->x, marker->y);
@@ -472,13 +439,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         core->description_text = nullptr;
         IndexedResourceArchive * archive = &core->marker_archive;
         new (InPlace, archive) IndexedResourceArchive(&gFarmStatusMapIndexedResourceArchive);
-        {
-            TownMapMarkers * markers = &core->markers;
-            markers->first = nullptr;
-            markers->last = nullptr;
-            TownMapMarkers::Allocation * allocation = &markers->allocation;
-            allocation->end = nullptr;
-        }
+        new (InPlace, &core->markers) MapMarkers;
 
         TownMapMarkerCounts * tree = &core->marker_counts;
         tree->header = nullptr;
@@ -786,9 +747,9 @@ SceneTransitionOwner TownMapUiScene::Run()
                 delta_x += speed;
         }
         UpdateTownMapHotspot(core, delta_x, delta_y);
-        TownMapMarkers * markers = &core->markers;
-        TownMapMarker * marker = markers->first;
-        TownMapMarker * end = markers->last;
+        MapMarkers * markers = &core->markers;
+        MapMarker * marker = markers->first;
+        MapMarker * end = markers->last;
         while (marker != end) {
             UpdateIndexedResourceHandle(&marker->resource);
             ++marker;
