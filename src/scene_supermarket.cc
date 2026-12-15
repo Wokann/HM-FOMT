@@ -83,17 +83,6 @@ struct SupermarketBlendOwner : HardwareBlendOwner {
     u8 aggregate_storage[0];
 };
 
-template<class T, u32 Capacity>
-inline void AppendSupermarketEntry(ShopScreenList<T, Capacity> & list, T const & value)
-{
-    if ((list.count) < Capacity) {
-        T * entry = list.entries + list.count;
-        if (entry != nullptr)
-            new (entry) T(value);
-        ++list.count;
-    }
-}
-
 inline void ShowSeedShopMessage(ShopScreenCore * shop, char const * text, u32 portrait)
 {
     SetShopMessageText(shop, text);
@@ -109,9 +98,9 @@ void SupermarketSceneCore::Run()
     ShippingBin const * shipping = &save->farm.shipping_bin;
     switch (save->clock.calendar.date.GetSeason()) {
     case SEASON_SPRING: {
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedTurnip));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedPotato));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedCucumber));
+        catalog.PushBack(SeedTurnip);
+        catalog.PushBack(SeedPotato);
+        catalog.PushBack(SeedCucumber);
 
         u32 crops = 0;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_TURNIP)
@@ -124,14 +113,14 @@ void SupermarketSceneCore::Run()
             && shipping->GetAmountShipped(ITEM_FOOD_CUCUMBER) >= SeedShippingRequirement)
             ++crops;
         if (crops == 3)
-            AppendSupermarketEntry(catalog, static_cast<u32>(SeedStrawberry));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedGrass));
+            catalog.PushBack(SeedStrawberry);
+        catalog.PushBack(SeedGrass);
         break;
     }
     case SEASON_SUMMER: {
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedTomato));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedCorn));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedOnion));
+        catalog.PushBack(SeedTomato);
+        catalog.PushBack(SeedCorn);
+        catalog.PushBack(SeedOnion);
 
         u32 crops = 0;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_TOMATO)
@@ -144,14 +133,14 @@ void SupermarketSceneCore::Run()
             && shipping->GetAmountShipped(ITEM_FOOD_ONION) >= SeedShippingRequirement)
             ++crops;
         if (crops == 3)
-            AppendSupermarketEntry(catalog, static_cast<u32>(SeedPumpkin));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedGrass));
+            catalog.PushBack(SeedPumpkin);
+        catalog.PushBack(SeedGrass);
         break;
     }
     case SEASON_FALL: {
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedEggplant));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedCarrot));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedSweetPotato));
+        catalog.PushBack(SeedEggplant);
+        catalog.PushBack(SeedCarrot);
+        catalog.PushBack(SeedSweetPotato);
 
         u32 crops = 0;
         if (shipping->IsDisplayEnabled(ITEM_FOOD_EGGPLANT)
@@ -164,8 +153,8 @@ void SupermarketSceneCore::Run()
             && shipping->GetAmountShipped(ITEM_FOOD_SWEET_POTATO) >= SeedShippingRequirement)
             ++crops;
         if (crops == 3)
-            AppendSupermarketEntry(catalog, static_cast<u32>(SeedSpinach));
-        AppendSupermarketEntry(catalog, static_cast<u32>(SeedGrass));
+            catalog.PushBack(SeedSpinach);
+        catalog.PushBack(SeedGrass);
         break;
     }
     }
@@ -188,7 +177,7 @@ void SupermarketSceneCore::Run()
         group = preview.handle.GetGroupData();
         icon.tiles = group.tiles.GetData();
         icon.palette = group.palettes.GetData();
-        AppendSupermarketEntry(entries, icon);
+        entries.PushBack(icon);
         {
             u16 * tilemap = &scroll->rows[tile_row][25];
 #if MENU_DIGIT_WIDTH == 2
@@ -205,189 +194,176 @@ void SupermarketSceneCore::Run()
     SetScrollPosition(scroll.Get(), scroll_y);
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>((tile_row + 8) * 8));
     UpdateDescription(selected_row);
-    {
-        HardwareDisplayState * display = GetHardwareDisplayState(&state);
-        HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
-        // Materialize the halfword value in its original temporary slot.
-        asm ("" : : "m"(control));
-        display->SetBlendControl(control);
-    }
+    GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
-    {
-        SupermarketBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
-        BeginHardwareBlend(&fade.object->blend, SeedShopFadeStep, 1, 1);
-        GetHardwareCommandList(&state)->Append(fade.object);
-        bool closing = false;
+    SupermarketBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
+    fade.Begin(SeedShopFadeStep, 1, 1);
+    GetHardwareCommandList(&state)->Append(fade.object);
+    bool closing = false;
 
-        for (;;) {
-            UpdateHardwareFrame(this);
-            UpdateHardwareInput(&state);
-            if (fade.object->IsLinked()) {
-                UpdateShopScreenDisplay(this);
-                continue;
-            }
-            if (closing)
-                goto close_shop;
+    for (;;) {
+        UpdateHardwareFrame(this);
+        UpdateHardwareInput(&state);
+        if (fade.IsQueued()) {
+            UpdateShopScreenDisplay(this);
+            continue;
+        }
+        if (closing)
+            return;
 
-            switch (phase) {
-            case BrowseSeeds: {
-                if (previous_selected_row != static_cast<i32>(selected_row))
-                    UpdateDescription(selected_row);
+        switch (phase) {
+        case BrowseSeeds: {
+            if (previous_selected_row != static_cast<i32>(selected_row))
+                UpdateDescription(selected_row);
 
-                if (confirm_ready) {
-                    offer = gSupermarketCropSeedCatalog[catalog[selected_row]];
-                    u32 price = offer.price;
-                    u32 capacity = save->farmer.rucksack.GetAvailableSpaceForTool(offer.item_id);
-                    capacity += save->farm.farm_house.tool_chest.GetAvailableSpaceFor(offer.item_id);
-                    if (save->farmer.held_tool.IsEmpty()) {
-                        capacity += ToolStack::MAX_AMOUNT;
-                    } else {
-                        Tool held = save->farmer.held_tool.GetTool();
-                        bool const same_tool = (held.GetId() == offer.item_id);
-                        if (same_tool)
-                            capacity += ToolStack::MAX_AMOUNT - save->farmer.held_tool.GetAmount();
-                    }
-
-                    u32 in_rucksack = save->farmer.rucksack.GetAmountOfTool(offer.item_id);
-                    u32 held_count = 0;
-                    u32 in_chest = save->farm.farm_house.tool_chest.GetAmountOf(offer.item_id);
-                    if (!save->farmer.held_tool.IsEmpty()) {
-                        Tool held = save->farmer.held_tool.GetTool();
-                        bool const same_tool = (held.GetId() == offer.item_id);
-                        if (same_tool)
-                            held_count = save->farmer.held_tool.GetAmount();
-                    }
-
-                    char number[SHOP_QUANTITY_BUFFER_SIZE];
-                    FormatMenuDecimal(in_rucksack + held_count + in_chest, number, SHOP_QUANTITY_DIGITS);
-                    bool const can_afford = (save->money_account.GetBalance() >= offer.price);
-                    if (can_afford) {
-                        if (capacity == 0) {
-                            SetShopMessageText(this, gText_Supermarket_EquipmentCapacityFull);
-                            phase = DismissSeedNotice;
-                        } else {
-                            quantity_selector.Configure(price, capacity, QuantitySelectorColumn);
-                            phase = ChooseSeedQuantity;
-                            Tool seed(offer.item_id);
-                            description.Clear();
-                            char const * const & name = seed.GetName();
-                            FixedStr<99> & text = (description += name);
-                            text += gText_Supermarket_BlankLinePair;
-                            AppendShopOwnedQuantity(text, number);
-                            SetShopDescriptionText(this, description);
-                        }
-                    } else {
-                        ShowSeedShopMessage(this, gText_Supermarket_InsufficientGold, TALK_PORTRAIT_JEFF_AFRAID);
-                        phase = DismissSeedNotice;
-                    }
-                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
-                    if (has_purchased)
-                        ShowSeedShopMessage(this, gText_Supermarket_ThankYou, TALK_PORTRAIT_JEFF_NORMAL);
-                    else
-                        ShowSeedShopMessage(this, gText_Supermarket_PurchaseConfirmation, TALK_PORTRAIT_JEFF_AFRAID);
-                    phase = ConfirmSeedShopExit;
+            if (confirm_ready) {
+                offer = gSupermarketCropSeedCatalog[catalog[selected_row]];
+                u32 price = offer.price;
+                u32 capacity = save->farmer.rucksack.GetAvailableSpaceForTool(offer.item_id);
+                capacity += save->farm.farm_house.tool_chest.GetAvailableSpaceFor(offer.item_id);
+                if (save->farmer.held_tool.IsEmpty()) {
+                    capacity += ToolStack::MAX_AMOUNT;
+                } else {
+                    Tool held = save->farmer.held_tool.GetTool();
+                    bool const same_tool = (held.GetId() == offer.item_id);
+                    if (same_tool)
+                        capacity += ToolStack::MAX_AMOUNT - save->farmer.held_tool.GetAmount();
                 }
 
-                previous_selected_row = selected_row;
-                UpdateShopInputState(this, catalog.count);
-                break;
-            }
+                u32 in_rucksack = save->farmer.rucksack.GetAmountOfTool(offer.item_id);
+                u32 held_count = 0;
+                u32 in_chest = save->farm.farm_house.tool_chest.GetAmountOf(offer.item_id);
+                if (!save->farmer.held_tool.IsEmpty()) {
+                    Tool held = save->farmer.held_tool.GetTool();
+                    bool const same_tool = (held.GetId() == offer.item_id);
+                    if (same_tool)
+                        held_count = save->farmer.held_tool.GetAmount();
+                }
 
-            case OfferMoreSeeds:
-                if (dialog_state == SeedShopNoticeComplete) {
-                    ShowSeedShopMessage(this, gText_Supermarket_PurchaseMorePrompt, TALK_PORTRAIT_JEFF_NORMAL);
+                char number[SHOP_QUANTITY_BUFFER_SIZE];
+                FormatMenuDecimal(in_rucksack + held_count + in_chest, number, SHOP_QUANTITY_DIGITS);
+                bool const can_afford = (save->money_account.GetBalance() >= offer.price);
+                if (can_afford) {
+                    if (capacity == 0) {
+                        SetShopMessageText(this, gText_Supermarket_EquipmentCapacityFull);
+                        phase = DismissSeedNotice;
+                    } else {
+                        quantity_selector.Configure(price, capacity, QuantitySelectorColumn);
+                        phase = ChooseSeedQuantity;
+                        Tool seed(offer.item_id);
+                        description.Clear();
+                        char const * const & name = seed.GetName();
+                        FixedStr<99> & text = (description += name);
+                        text += gText_Supermarket_BlankLinePair;
+                        AppendShopOwnedQuantity(text, number);
+                        SetShopDescriptionText(this, description);
+                    }
+                } else {
+                    ShowSeedShopMessage(this, gText_Supermarket_InsufficientGold, TALK_PORTRAIT_JEFF_AFRAID);
                     phase = DismissSeedNotice;
                 }
-                break;
-
-            case DismissSeedNotice:
-                if (dialog_state == SeedShopNoticeComplete) {
-                    HideUiWindowPortrait(&dialog);
-                    phase = BrowseSeeds;
-                    previous_selected_row = -1;
-                }
-                break;
-
-            case ChooseSeedQuantity:
-                if (GetHardwarePressedKeys(&state) & A_BUTTON) {
-                    u32 amount = quantity_selector.GetQuantity();
-                    bool all_in_chest = true;
-                    quantity_selector.Hide();
-                    UpdateDescription(selected_row);
-                    offer = gSupermarketCropSeedCatalog[catalog[selected_row]];
-                    SubtractMoneyFromAccount(&save->money_account, offer.price * amount);
-                    DrawShopMoney(this);
-
-                    bool empty_hand = save->farmer.held_tool.IsEmpty();
-                    if (empty_hand) {
-                        ToolStack * held = &save->farmer.held_tool;
-                        *held = ToolStack(Tool(offer.item_id), amount);
-                        // Direct handover and a fully delivered remainder share this receipt.
-                        goto purchase_thanks;
-                    } else {
-                        {
-                            Tool held = save->farmer.held_tool.GetTool();
-                            bool const same_tool = (held.GetId() == offer.item_id);
-                            if (same_tool) {
-                                u32 room = ToolStack::MAX_AMOUNT - save->farmer.held_tool.GetAmount();
-                                if (amount > room) {
-                                    save->farmer.held_tool.AddAmount(room);
-                                    amount -= room;
-                                    if (room != 0)
-                                        all_in_chest = false;
-                                } else {
-                                    save->farmer.held_tool.AddAmount(amount);
-                                    amount = 0;
-                                }
-                            }
-                        }
-
-                        if (amount != 0) {
-                            u32 remainder = save->farmer.rucksack.AddAmountOfTool(offer.item_id, amount);
-                            if (amount > remainder)
-                                all_in_chest = false;
-                            if (remainder != 0) {
-                                save->farm.farm_house.tool_chest.AddAmountOf(offer.item_id, remainder);
-                                if (all_in_chest)
-                                    SetShopMessageText(this, gText_Supermarket_EquipmentDelivery);
-                                else
-                                    SetShopMessageText(this, gText_Supermarket_DeliveryPartial);
-                            } else {
-                                goto purchase_thanks;
-                            }
-                        } else {
-                        purchase_thanks:
-                            SetShopMessageText(this, gText_Supermarket_ThankYou);
-                        }
-                    }
-                    dialog.ShowPortrait(TALK_PORTRAIT_JEFF_HAPPY);
-                    phase = OfferMoreSeeds;
-                    has_purchased = true;
-                } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
-                    quantity_selector.Hide();
-                    phase = BrowseSeeds;
-                    UpdateDescription(selected_row);
-                } else if (quantity_selector.IsActive()) {
-                    quantity_selector.Update();
-                }
-                break;
-
-            case ConfirmSeedShopExit:
-                if (dialog_state == SeedShopNoticeComplete && !fade.object->IsLinked()) {
-                    closing = true;
-                    {
-                        u32 step = SeedShopFadeStep;
-                        EndHardwareBlend(&fade.object->blend, step, 1, 1);
-                    }
-                    GetHardwareCommandList(&state)->Append(fade.object);
-                }
-                break;
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                if (has_purchased)
+                    ShowSeedShopMessage(this, gText_Supermarket_ThankYou, TALK_PORTRAIT_JEFF_NORMAL);
+                else
+                    ShowSeedShopMessage(this, gText_Supermarket_PurchaseConfirmation, TALK_PORTRAIT_JEFF_AFRAID);
+                phase = ConfirmSeedShopExit;
             }
-            UpdateShopScreenDisplay(this);
+
+            previous_selected_row = selected_row;
+            UpdateShopInputState(this, catalog.count);
+            break;
         }
+
+        case OfferMoreSeeds:
+            if (dialog_state == SeedShopNoticeComplete) {
+                ShowSeedShopMessage(this, gText_Supermarket_PurchaseMorePrompt, TALK_PORTRAIT_JEFF_NORMAL);
+                phase = DismissSeedNotice;
+            }
+            break;
+
+        case DismissSeedNotice:
+            if (dialog_state == SeedShopNoticeComplete) {
+                HideUiWindowPortrait(&dialog);
+                phase = BrowseSeeds;
+                previous_selected_row = -1;
+            }
+            break;
+
+        case ChooseSeedQuantity:
+            if (GetHardwarePressedKeys(&state) & A_BUTTON) {
+                u32 amount = quantity_selector.GetQuantity();
+                bool all_in_chest = true;
+                quantity_selector.Hide();
+                UpdateDescription(selected_row);
+                offer = gSupermarketCropSeedCatalog[catalog[selected_row]];
+                SubtractMoneyFromAccount(&save->money_account, offer.price * amount);
+                DrawShopMoney(this);
+
+                bool empty_hand = save->farmer.held_tool.IsEmpty();
+                if (empty_hand) {
+                    ToolStack * held = &save->farmer.held_tool;
+                    *held = ToolStack(Tool(offer.item_id), amount);
+                    // Direct handover and a fully delivered remainder share this receipt.
+                    goto purchase_thanks;
+                } else {
+                    {
+                        Tool held = save->farmer.held_tool.GetTool();
+                        bool const same_tool = (held.GetId() == offer.item_id);
+                        if (same_tool) {
+                            u32 room = ToolStack::MAX_AMOUNT - save->farmer.held_tool.GetAmount();
+                            if (amount > room) {
+                                save->farmer.held_tool.AddAmount(room);
+                                amount -= room;
+                                if (room != 0)
+                                    all_in_chest = false;
+                            } else {
+                                save->farmer.held_tool.AddAmount(amount);
+                                amount = 0;
+                            }
+                        }
+                    }
+
+                    if (amount != 0) {
+                        u32 remainder = save->farmer.rucksack.AddAmountOfTool(offer.item_id, amount);
+                        if (amount > remainder)
+                            all_in_chest = false;
+                        if (remainder != 0) {
+                            save->farm.farm_house.tool_chest.AddAmountOf(offer.item_id, remainder);
+                            if (all_in_chest)
+                                SetShopMessageText(this, gText_Supermarket_EquipmentDelivery);
+                            else
+                                SetShopMessageText(this, gText_Supermarket_DeliveryPartial);
+                        } else {
+                            goto purchase_thanks;
+                        }
+                    } else {
+                    purchase_thanks:
+                        SetShopMessageText(this, gText_Supermarket_ThankYou);
+                    }
+                }
+                dialog.ShowPortrait(TALK_PORTRAIT_JEFF_HAPPY);
+                phase = OfferMoreSeeds;
+                has_purchased = true;
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
+                quantity_selector.Hide();
+                phase = BrowseSeeds;
+                UpdateDescription(selected_row);
+            } else if (quantity_selector.IsActive()) {
+                quantity_selector.Update();
+            }
+            break;
+
+        case ConfirmSeedShopExit:
+            if (dialog_state == SeedShopNoticeComplete && !fade.IsQueued()) {
+                closing = true;
+                fade.End(SeedShopFadeStep, 1, 1);
+                GetHardwareCommandList(&state)->Append(fade.object);
+            }
+            break;
+        }
+        UpdateShopScreenDisplay(this);
     }
-close_shop:
-    return;
 }
 
 
@@ -466,8 +442,7 @@ void SupermarketPurchaseSceneCore::Run()
     u32 count = rows.Size();
     SupermarketCatalogEntry const * selected = snapshot;
     if (count < ARRAY_COUNT(rows.entries)) {
-        ShopScreenRow * entry = rows.End();
-        new (entry) ShopScreenRow(row);
+        new (rows.End()) ShopScreenRow(row);
         ++rows.count;
     }
 
@@ -480,23 +455,15 @@ void SupermarketPurchaseSceneCore::Run()
 #endif
     }
     Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
-    {
-        HardwareDisplayState * display = GetHardwareDisplayState(&state);
-        HardwareDisplayRegisterValue control;
-        u16 flags = BLDCNT_TGT1_ALL;
-        // Stage the halfword before updating the display shadow.
-        control.value = flags;
-        display->registers.blend_control = flags;
-    }
+    GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
 
     struct BlendCommand {
         HardwareBlendObject * object;
         // Keep the command in the completed icon return slot, as in the seed shop.
         u8 aggregate_storage[0];
     } command;
-    HardwareBlendObject * fade = new HardwareBlendObject(GetHardwareDisplayState(&state));
-    command.object = fade;
-    BeginHardwareBlend(&fade->blend, SeedShopFadeStep, 1, 1);
+    command.object = new HardwareBlendObject(GetHardwareDisplayState(&state));
+    command.object->blend.Begin(SeedShopFadeStep, 1, 1);
     GetHardwareCommandList(&state)->Append(command.object);
     bool closing = false;
 
@@ -536,16 +503,15 @@ void SupermarketPurchaseSceneCore::Run()
     AppendShopOwnedQuantity(text, owned_quantity);
     SetShopDescriptionText(this, description);
 
-    HardwareBlendObject * const * fade_slot = &command.object;
+    HardwareBlendObject * const & fade = command.object;
     i32 receipt_phase = ShowFoodPurchaseReceipt;
 
     for (;;) {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&state);
-        HardwareBlendObject * active_fade = *fade_slot;
-        if (!active_fade->IsLinked()) {
+        if (!fade->IsLinked()) {
             if (closing) {
-                delete active_fade;
+                delete fade;
                 return;
             }
 
@@ -614,8 +580,8 @@ deliver_food:
                 if (dialog_state == SeedShopNoticeComplete) {
                     *current_phase = FadeOutFoodPurchase;
                     closing = true;
-                    EndHardwareBlend(&active_fade->blend, SeedShopFadeStep, 1, 1);
-                    GetHardwareCommandList(&state)->Append(*fade_slot);
+                    fade->blend.End(SeedShopFadeStep, 1, 1);
+                    GetHardwareCommandList(&state)->Append(fade);
                 }
                 break;
             case FadeOutFoodPurchase:
