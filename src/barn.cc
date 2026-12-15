@@ -1,3 +1,5 @@
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "config.h"
 #include "utility/algorithm.hh"
 #include "barn.hh"
@@ -392,15 +394,14 @@ void Barn::Remove(u32 ent_idx)
 
 void Barn::RemoveAndRecordLifespan(u32 ent_idx)
 {
-    // for some reason variables here a duplicated
-
     BarnAnimal * barn_animal = GetBarnAnimal(ent_idx);
-    BarnAnimal * barn_animal_2 = barn_animal;
+    // Keep the sheep record inputs live across the cow lookup.
+    BarnAnimal * sheep = barn_animal;
 
     if (barn_animal != nullptr)
     {
         u32 age = barn_animal->GetAge();
-        u32 age_2 = age;
+        u32 sheep_age = age;
 
         if (GetCow(ent_idx) != nullptr)
         {
@@ -412,20 +413,15 @@ void Barn::RemoveAndRecordLifespan(u32 ent_idx)
         }
         else
         {
-            if (longest_lived_sheep_age < age_2)
+            if (longest_lived_sheep_age < sheep_age)
             {
-                longest_lived_sheep_age = age_2;
-                longest_lived_sheep_name = barn_animal_2->GetName();
+                longest_lived_sheep_age = sheep_age;
+                longest_lived_sheep_name = sheep->GetName();
             }
         }
 
         Remove(ent_idx);
     }
-}
-
-static inline void SetAnimalPositionWithinBarn(BarnAnimal * barn_animal, Vec2 const & vec)
-{
-    barn_animal->SetLocation(ActorLocation(Location(0x25, vec.x, vec.y), 3));
 }
 
 void Barn::DayUpdate()
@@ -441,7 +437,8 @@ void Barn::DayUpdate()
             continue;
 
         BarnAnimal * barn_animal = ent[pregnancy_stall_ent_idx[i]].AsBarnAnimal();
-        BarnAnimal * barn_animal_2 = barn_animal;
+        // Preserve the stall occupant across the feeding calls.
+        BarnAnimal * occupant = barn_animal;
 
         if (barn_animal == nullptr)
             continue;
@@ -455,9 +452,8 @@ void Barn::DayUpdate()
             barn_animal->SetFed();
         }
 
-        Vec2 vec;
-        vec = method_0800D0C0(i);
-        SetAnimalPositionWithinBarn(barn_animal_2, vec);
+        Vec2 const & position = method_0800D0C0(i);
+        occupant->SetLocation(ActorLocation(Location(MAP_BARN, position.x, position.y), FACING_RIGHT));
     }
 
     pregnancy_stall_bushels = 0;
@@ -483,8 +479,7 @@ void Barn::DayUpdate()
         {
             if (!barn_animal->HasBeenFed() && !barn_animal->IsPregnant() && feed_count != 0)
             {
-                // TODO: what's up with that?
-                if (barn_animal->GetLocation().GetMap() == 0x25)
+                if (barn_animal->GetLocation().GetMap() == MAP_BARN)
                 {
                     feed_count--;
                     barn_animal->SetFed();
@@ -545,7 +540,7 @@ int Barn::AttemptBirth(u32 pregnancy_stall_idx)
     pregnancy_stall_ent_idx[pregnancy_stall_idx] = -1;
 
     vec = method_0800D1D8(pregnancy_stall_idx);
-    ActorLocation actor_location = ActorLocation(Location(0x25, vec.x, vec.y), 2);
+    ActorLocation actor_location = ActorLocation(Location(MAP_BARN, vec.x, vec.y), FACING_LEFT);
 
     Cow * parent_cow = ent[ent_idx].AsCow();
 

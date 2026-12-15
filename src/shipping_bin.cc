@@ -141,13 +141,6 @@ bool ShippingBin::HasShippedOneOfEachMineral() const
     return true;
 }
 
-// required for matching ShippingBin::Ship
-// reference can be replaced with regular GetValueShipped
-static inline u32 GetValueShippedInl(ShippingBin const & self)
-{
-    return self.value_shipped;
-}
-
 void ShippingBin::Ship(Product const & slot)
 {
     u32 price = slot.GetPrice();
@@ -156,7 +149,7 @@ void ShippingBin::Ship(Product const & slot)
     {
         product_stats[slot.GetId()].ShipOne();
 
-        u32 old_value_shipped = GetValueShippedInl(*this);
+        u32 const old_value_shipped = value_shipped;
         value_shipped = old_value_shipped + Min<u32>(MAX_VALUE_TRACKED - old_value_shipped, price);
     }
 }
