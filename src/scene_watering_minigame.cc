@@ -1,7 +1,5 @@
 #include "constants/portraits.h"
 #include "constants/songs.h"
-#include "allocation_failure.hh"
-#include "utility/container_algorithms.hh"
 #include "scene_minigames.hh"
 #include "new.hh"
 #include "obj_palette_collection.hh"
@@ -1682,52 +1680,13 @@ extern "C" void RunWateringMinigameRound(HarvestSpriteWateringCore * core)
     }
 }
 
-// Reload the range after allocation before copying the existing descriptors.
-static inline void GrowTimeUpDmaQueue(HardwareDmaQueue * queue,
-    DmaTransferDescriptor * position, u32 count, DmaTransferDescriptor const & value)
-{
-    u32 old_size = queue->last - queue->first;
-    u32 new_size = old_size + std::max(old_size, count);
-    DmaTransferDescriptor * storage = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
-    DmaTransferDescriptor * end = storage;
-    end = uninitialized_copy_ptrs(
-        static_cast<HardwareDmaQueue volatile *>(queue)->first, position, end);
-    if (count == 1) {
-        std::construct(end, value);
-        ++end;
-    } else {
-        end = uninitialized_fill_n_ptrs(end, count, value);
-    }
-
-    std::destroy(queue->first, queue->last);
-    if (queue->first != nullptr)
-        free(queue->first);
-
-    // Keep the byte extent first in the Thumb address calculation.
-    uptr capacity_end = new_size * sizeof(DmaTransferDescriptor);
-    capacity_end += reinterpret_cast<uptr>(storage);
-    SetArrayStorage(*queue, storage, end, reinterpret_cast<DmaTransferDescriptor *>(capacity_end));
-}
-
-// Keep the append separate so the descriptor retains its stack slot.
-static inline void AppendTimeUpDmaTransfer(HardwareDmaQueue * queue, DmaTransferDescriptor const & transfer)
-{
-    if (queue->last != queue->allocation.end) {
-        if (queue->last != nullptr)
-            std::construct(queue->last, transfer);
-        ++queue->last;
-    } else {
-        GrowTimeUpDmaQueue(queue, queue->last, 1, transfer);
-    }
-}
-
 // Use the resource byte count width to preserve the descriptor stack slots.
 static inline void QueueTimeUpDmaCopy(HardwareDmaQueue * queue,
     void const * source, void * destination, u16 size)
 {
     DmaTransferDescriptor transfer;
     transfer.SetCopy(source, destination, size);
-    AppendTimeUpDmaTransfer(queue, transfer);
+    queue->Append<true>(transfer);
 }
 
 extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
