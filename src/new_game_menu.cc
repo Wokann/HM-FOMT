@@ -240,7 +240,7 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
                 SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
                     core->save_slot_status[slot].Data(), 0, nullptr);
                 core->phase = NEW_GAME_MENU_NOTICE;
-                core->music_player_2.Start(0xC5);
+                core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 MarkSramSaveSlotPresent(&core->sram, slot);
                 SetLastUsedSramSaveSlot(&core->sram, slot);
                 return true;
@@ -250,15 +250,8 @@ bool TrySaveNewGameMenuSlot(NewGameMenuCore * core)
     SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
         gText_NewGameSave_SaveFailed, 0, nullptr);
     core->phase = NEW_GAME_MENU_NOTICE;
-    core->music_player_2.Start(0xC7);
+    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
     return false;
-}
-
-static inline void SetMenuContinuation(SceneTransitionOwner & owner, SceneTransition * next)
-{
-    if (next != owner.get())
-        delete owner.get();
-    owner.value = next;
 }
 
 bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
@@ -277,9 +270,9 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
                 if (core->current_save != nullptr)
                     new (core->current_save) GameStateSaveImage(*loaded.get());
             } else {
-                SetMenuContinuation(core->continuation, new NewGameLoadedSaveTransition(loaded));
+                core->continuation = new NewGameLoadedSaveTransition(loaded);
             }
-            core->music_player_2.Start(0xC5);
+            core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
             SetLastUsedSramSaveSlot(&core->sram, slot);
             return true;
         }
@@ -289,7 +282,7 @@ bool TryLoadNewGameMenuSlot(NewGameMenuCore * core)
     SetUiWindowTextAtSpeedWithVariables(&core->ui_state,
         gText_NewGameSave_LoadFailed, 0, nullptr);
     core->phase = NEW_GAME_MENU_NOTICE;
-    core->music_player_2.Start(0xC7);
+    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
     return false;
 }
 
@@ -576,10 +569,10 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
 
                     u32 slot = core->choices[1];
                     // Form the slot stride before adding the saved options offset.
-                    register u32 const offset asm("r0") = slot * sizeof(GameDisplayOptions);
-                    register uptr const indexed_base asm("r4") = offset + reinterpret_cast<uptr>(core);
-                    GameDisplayOptions const * options = reinterpret_cast<GameDisplayOptions const *>(
-                        indexed_base + offsetof(NewGameMenuCore, saved_display_options));
+                    u32 const offset = slot * sizeof(GameDisplayOptions);
+                    uptr address = offset + reinterpret_cast<uptr>(core);
+                    address += offsetof(NewGameMenuCore, saved_display_options);
+                    GameDisplayOptions const * options = reinterpret_cast<GameDisplayOptions const *>(address);
                     u8 const * flags = reinterpret_cast<u8 const *>(options);
                     {
                         // The control choice reads the packed word, while the other choices read its low byte.
