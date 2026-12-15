@@ -200,10 +200,9 @@ i32 GameSceneMenuCursorData::MoveDown()
         {
             next = gMenuGridNavigation[next].down;
             if (next == 0) {
-                GameMenuPanel const * panel = core->left_panel.Get();
-                u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
-                u8 header = storage[offsetof(GameMenuPanelState, show_header)];
-                next = header ? 0 : old;
+                // Keep the header offset local to the wrap check.
+                u8 const GameMenuTilemapPanel::*header_flag = &GameMenuTilemapPanel::show_header;
+                next = (core->left_panel.Get()->*header_flag) ? 0 : old;
             }
         }
     }
@@ -220,10 +219,9 @@ i32 GameSceneMenuCursorData::MoveDown()
         {
             next = gMenuGridNavigation[next].down;
             if (next == 9) {
-                GameMenuPanel const * panel = core->right_panel.value;
-                u8 const * storage = reinterpret_cast<u8 const *>(panel + 1);
-                u8 header = storage[offsetof(GameMenuPanelState, show_header)];
-                next = header ? 9 : old;
+                // Keep the header offset local to the wrap check.
+                u8 const GameMenuSpritePanel::*header_flag = &GameMenuSpritePanel::show_header;
+                next = (core->right_panel.value->*header_flag) ? 9 : old;
             }
         }
     }

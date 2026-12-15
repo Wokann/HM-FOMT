@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "constants/fishing.h"
 #include "config.h"
 #include "fishing_results_data.hh"
@@ -18,7 +19,8 @@ bool FishingRecords::RegisterCatch(u32 index, u32 size) {
     bool changed = false;
     u32 * count = &records[index].count;
     if (*count <= 999999999) ++*count;
-    u8 * maximum_base = reinterpret_cast<u8 *>(&records[0].maximum_size);
+    // Index the size column from the full array to keep its address independent of count.
+    u8 * maximum_base = reinterpret_cast<u8 *>(&records) + offsetof(FishingRecord, maximum_size);
     u32 * maximum = reinterpret_cast<u32 *>(maximum_base + index * sizeof(FishingRecord));
     if (new_maximum > *maximum) {
         *maximum = new_maximum;
