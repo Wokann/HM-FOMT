@@ -90,7 +90,7 @@ struct HorseRaceSaveData {
     // Three rounds of four names; entries below hold only the current round.
     u8 contestant_name_ids[12];
     HorseRaceSavedEntry entries[4];
-    u32 round_index : 2; // 0..2 while racing, 3 when all rounds are over.
+    u8 round_index : 2; // 0..2 while racing, 3 when all rounds are over.
     u32 medals : 17;
     bool power_berry_redeemed : 1;
     bool jewel_of_truth_redeemed : 1;

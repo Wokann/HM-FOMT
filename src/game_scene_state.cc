@@ -71,24 +71,6 @@ static inline DmaTransferDescriptor * SceneFillDescriptor(DmaTransferDescriptor 
     return &fill;
 }
 
-static inline u8 SceneClockColon(GameSceneState * state)
-{
-    u32 visible = 0;
-    if (state->game_object->IsTimePaused() || (state->save->clock.calendar.time.clock_minute & 1))
-        visible = 1;
-    return visible;
-}
-
-static inline void SetSceneWeather(MapClockStatusHudWidget * clock, u32 weather)
-{
-    SetMapClockStatusHudWeather(&clock->content, weather);
-}
-
-static inline void SetSceneCalendar(MapClockStatusHudWidget * clock, u8 show_colon, GameCalendar const & calendar)
-{
-    UpdateMapClockStatusHudCalendar(&clock->content, calendar, show_colon);
-}
-
 // Reload the staged register value as a halfword before updating the display shadow.
 static inline u16 * SceneHalfword(u16 & value)
 {
@@ -179,9 +161,15 @@ static inline void InitializeSceneClock(GameSceneState * state, bool immediate)
             state->time_window->Open();
     }
     MapClockStatusHudWidget * clock = state->time_window.Get();
-    SetSceneCalendar(clock, SceneClockColon(state), state->save->clock.calendar);
+    u32 colon_visible = 0;
+    if (state->game_object->IsTimePaused() || (state->save->clock.calendar.time.clock_minute & 1))
+        colon_visible = 1;
+    u8 const show_colon = colon_visible;
+    GameCalendar const & calendar = state->save->clock.calendar;
+    UpdateMapClockStatusHudCalendar(&clock->content, calendar, show_colon);
     MapClockStatusHudWidget * weather = state->time_window.Get();
-    SetSceneWeather(weather, state->save->clock.weather_today);
+    u32 const today_weather = state->save->clock.weather_today;
+    SetMapClockStatusHudWeather(&weather->content, today_weather);
 }
 
 static inline void OfferHelpTopics(UiStateOwner * window, char const * first, char const * second,
@@ -401,10 +389,9 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         HideSceneWorld(state);
         HorseRaceSaveData const & race = state->save->horse_race;
         i32 result;
-        // The round index is the low two bits of the final race status word.
         if (race.race_cancelled)
             result = -1;
-        else if ((reinterpret_cast<u8 const *>(&race)[sizeof(race) - sizeof(u32)] & 3) == 3)
+        else if (race.round_index == 3)
             result = race.player_horse_won ? 1 : 2;
         else
             result = 0;
@@ -962,7 +949,8 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 SetMapClockStatusHudColonVisible(&indicator->content, colon);
             }
             MapClockStatusHudWidget * weather = state->time_window.Get();
-            SetSceneWeather(weather, state->save->clock.weather_today);
+            u32 const today_weather = state->save->clock.weather_today;
+            SetMapClockStatusHudWeather(&weather->content, today_weather);
             ToolStack const & held = state->save->farmer.held_tool;
             if (held.IsEmpty()) {
                 ClearMapClockStatusHudToolIcon(&state->time_window->content);
