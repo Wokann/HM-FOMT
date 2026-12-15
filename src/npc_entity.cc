@@ -490,15 +490,6 @@ static inline i32 NpcPathOverlapMask(Box const & first, Box const & second)
         & (first.y1 - second.y2) & (second.y1 - first.y2);
 }
 
-static inline bool ShouldAdvanceScheduleEntry(
-    ANpcEntity const * npc, Schedule const * schedule, ScheduleEntry const * entry, u32 minute)
-{
-    i32 next_entry_due = 0;
-    if (npc->schedule_entry_index + 1 < schedule->num_time_entries && minute >= entry[1].time)
-        next_entry_due = 1;
-    return next_entry_due;
-}
-
 extern "C" void AdvanceNpcPath(ANpcEntity & self)
 {
     GameObject * world = GetGameWorld(self);
@@ -626,7 +617,8 @@ extern "C" void AdvanceNpcPath(ANpcEntity & self)
             // Keep the collision axis live while selecting the two movement addresses.
             i32 horizontal = use_x;
 
-            i32 next_entry_due = ShouldAdvanceScheduleEntry(&self, schedule, entry, minute);
+            bool const next_entry_due = (self.schedule_entry_index + 1 < schedule->num_time_entries
+                && minute >= entry[1].time);
             if (next_entry_due && self.GetMap() != world->vfunc_14()) {
                 self.path_point_index = 0;
                 ++self.schedule_entry_index;
@@ -1484,8 +1476,10 @@ ChildNpcActor::ChildNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 {
 }
 
-static inline void ApplyChildNpcAnimations(ChildNpcActor & actor, Child const * child)
+extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor)
 {
+    GameStateSaveImage const & game = *actor.schedule_context;
+    Child const * const child = game.npcs.GetChild();
     if (child == nullptr)
         return;
     u32 idle = ANIMATION_CHILD_WALKING_IDLE;
@@ -1502,12 +1496,6 @@ static inline void ApplyChildNpcAnimations(ChildNpcActor & actor, Child const * 
 
     SetNpcIdleAnimation(actor, idle);
     SetNpcWalkingAnimation(actor, walking);
-}
-
-extern "C" void RefreshChildNpcAnimations(ChildNpcActor & actor)
-{
-    GameStateSaveImage const & game = *actor.schedule_context;
-    ApplyChildNpcAnimations(actor, game.npcs.GetChild());
 }
 
 void ChildNpcActor::UpdateSchedule(i32 time)
