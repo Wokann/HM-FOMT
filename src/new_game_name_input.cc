@@ -1,7 +1,5 @@
 #include "config.h"
 #include "new_game_name_input.hh"
-#include "utility/algorithm.hh"
-#include "utility/container_algorithms.hh"
 #include "new.hh"
 #include "obj_palette_collection.hh"
 
@@ -92,56 +90,6 @@ SceneTransitionOwner RunNameInputCore(NewGameNameInputCore * core)
     return SceneTransitionOwner();
 }
 
-// The keyboard rasterizer needs the early return on allocation failure for Thumb register allocation.
-static inline void * AllocateTextDmaBytes(u32 bytes)
-{
-    void * memory = malloc(bytes);
-    if (memory == nullptr)
-        return RetryMemoryAllocation(bytes);
-    return memory;
-}
-
-static inline DmaTransferDescriptor * AllocateTextDmaDescriptors(u32 count)
-{
-    return count != 0 ? static_cast<DmaTransferDescriptor *>(
-        AllocateTextDmaBytes(count * sizeof(DmaTransferDescriptor))) : nullptr;
-}
-
-static inline void GrowTextDmaQueue(HardwareDmaQueue * queue,
-    DmaTransferDescriptor * old_end, u32 count, DmaTransferDescriptor const & value)
-{
-    u32 old_size = old_end - queue->first;
-    u32 new_size = old_size + Max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateTextDmaDescriptors(new_size);
-    DmaTransferDescriptor * end = replacement;
-    end = uninitialized_copy_ptrs(queue->first, old_end, end);
-    if (count == 1) {
-        if (end != nullptr)
-            new (end) DmaTransferDescriptor(value);
-        ++end;
-    } else {
-        end = uninitialized_fill_n_ptrs(end, count, value);
-    }
-    DmaTransferDescriptor * old_last = queue->last;
-    DmaTransferDescriptor * const old_first = queue->first;
-    DestroyDmaDescriptors(old_first, old_last);
-    if (old_first != nullptr)
-        free(old_first);
-    SetArrayStorage(*queue, replacement, end, replacement + new_size);
-}
-
-static inline void AppendTextDmaTransfer(HardwareDmaQueue * queue,
-    DmaTransferDescriptor const & value)
-{
-    if (queue->last != queue->allocation.end) {
-        if (queue->last != nullptr)
-            new (queue->last) DmaTransferDescriptor(value);
-        ++queue->last;
-    } else {
-        GrowTextDmaQueue(queue, queue->last, 1, value);
-    }
-}
-
 static u16 (* const sNameInputTilemap)[32] = BG_VRAM_DATA->screen_rows[24];
 
 static inline void SetNameInputMapTile(u32 x, u32 y, u16 tile)
@@ -154,7 +102,7 @@ static inline void QueueNameInputTiles(HardwareDmaQueue * queue, void const * so
 {
     DmaTransferDescriptor transfer;
     transfer.SetCopy(source, destination, bytes);
-    AppendTextDmaTransfer(queue, transfer);
+    queue->Append<true>(transfer);
 }
 
 void InitializeNameInputScreen(NewGameNameInputCore * core)
@@ -299,24 +247,16 @@ void ResetNameInputCore(NewGameNameInputCore * core)
 // Refresh the editable name and queue its full two-tile-high buffer.
 void RenderNameInputName(NewGameNameInputCore * core)
 {
-    u32 bytes = sizeof(core->name_buffer.tiles);
     NewGameNameInputKeyboardBuffer & buffer = core->name_buffer;
+    u32 const bytes = buffer.TileBytes();
 #ifdef UNIFY_REGIONS
     buffer.Clear();
 #else
     buffer.ClearRect(0, 0, 96, 16, 0);
 #endif
     buffer.DrawString(144, 0, core->name);
-    HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(buffer.tiles,
+    QueueNameInputTiles(GetHardwareDmaQueue(&core->state), buffer.TileData(),
         BG_VRAM_DATA->bytes + bytes * ARRAY_COUNT(core->keyboard_buffers), bytes);
-    AppendTextDmaTransfer(queue, transfer);
-}
-
-static inline void QueueNameInputRow(HardwareDmaQueue * queue, void const * source, u32 offset, u32 bytes)
-{
-    QueueNameInputTiles(queue, source, BG_CHAR_BLOCKS[0] + offset, bytes);
 }
 
 void RenderNameInputKeyboard(NewGameNameInputCore * core)
@@ -329,8 +269,8 @@ void RenderNameInputKeyboard(NewGameNameInputCore * core)
         core->keyboard_buffers[i].Clear();
         core->keyboard_buffers[i].DrawString(0, 0, gNewGameNameEntryCharacterRows.page_bytes[core->keyboard_page]
             + (i * NEW_GAME_NAME_ENTRY_ROW_WIDTH - NEW_GAME_NAME_ENTRY_ROW_WIDTH));
-        QueueNameInputRow(GetHardwareDmaQueue(&core->state),
-            core->keyboard_buffers[i].TileData(), i * bytes, bytes);
+        QueueNameInputTiles(GetHardwareDmaQueue(&core->state),
+            core->keyboard_buffers[i].TileData(), BG_CHAR_BLOCKS[0] + i * bytes, bytes);
     }
     enum { Buttons = NEW_GAME_NAME_INPUT_KEYBOARD_BUFFER_COUNT - 1 };
     core->keyboard_buffers[Buttons].Clear();
