@@ -526,21 +526,16 @@ static inline void DrawWorldEventIcon(GameSceneGroupSprite * sprite,
     sprite->Draw(context, x, y, priorities, order, 1);
 }
 
-static inline GameScenePaletteResource & WorldPalette(GameScenePaletteResource * resources, i32 index)
-{
-    return resources[index];
-}
-
 static inline void UploadWorldPalettes(GameScenePaletteCache & cache, HardwareDmaQueue * queue, u32 tinted)
 {
-    u32 i = 0;
-    u32 count = cache.used_slots;
-    for (; i < count; ++i) {
+    for (u32 i = 0, count = cache.used_slots; i < count; ++i) {
         GameScenePaletteSlot * slots = cache.slot_pool.entries;
-        GameScenePaletteSlot & entry = *(slots + i);
+        GameScenePaletteSlot & entry = slots[i];
         if (static_cast<u8>(entry.resource_index) >> 7)
             continue;
-        GameScenePaletteResource & palette = WorldPalette(cache.resources, entry.resource_index);
+        i32 const index = entry.resource_index;
+        GameScenePaletteResource * resources = cache.resources;
+        GameScenePaletteResource & palette = resources[index];
         if (!palette.palette_dirty && entry.uploaded)
             continue;
         IndexedResourcePaletteBank * source = &palette.blended_palette;

@@ -88,11 +88,6 @@ static inline char const * ScriptCallText(ScriptEngine const & engine, u32 id)
     return gText_ScriptEngineUi_Error;
 }
 
-static inline bool HasScriptMinigameExperience(HarvestSprite const & sprite, HarvestSprite::Task task)
-{
-    return sprite.GetMinigameExp(task) != 0;
-}
-
 int ScriptEngine::OnCall(int id)
 {
     ScriptEngine * const engine = this;
@@ -1458,10 +1453,7 @@ int ScriptEngine::OnCall(int id)
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
         HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
-        i32 experienced = 0;
-        if (character != nullptr)
-            experienced = HasScriptMinigameExperience(*character, task);
-        engine->stack.Push(experienced);
+        engine->stack.Push(character != nullptr && character->GetMinigameExp(task) != 0);
         break;
     }
     case ScriptCall::StartHarvestSpriteTask: {
