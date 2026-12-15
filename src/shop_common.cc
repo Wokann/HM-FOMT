@@ -754,25 +754,30 @@ static inline void ClearShopSlotMap(ShopResourceSlotMap & map)
         free(map.header);
 }
 
-// The palette lookup returns its iterator by value and captures the sentinel before descent.
-static inline ShopResourceSlotIterator FindShopPaletteSlot(ShopResourceSlotMap & map,
-    void const * const & source, RedBlackTreeNode *& end)
+static inline RedBlackTreeNode * FindShopSlotLowerBound(ShopResourceSlotMap const & map,
+    void const * const & source, RedBlackTreeNode ** end = nullptr)
 {
-    RedBlackTreeNode * result = map.header;
-    RedBlackTreeNode * current = result->parent;
-    end = result;
-    while (current) {
-        bool before = false;
-        if (static_cast<ShopResourceSlotNode *>(current)->entry.source < source)
-            before = true;
+    RedBlackTreeNode * lower = map.header;
+    RedBlackTreeNode * current = lower->parent;
+    if (end)
+        *end = lower;
+    while (current != nullptr) {
+        bool const before = (static_cast<ShopResourceSlotNode *>(current)->entry.source < source);
         if (!before) {
-            result = current;
+            lower = current;
             current = current->left;
         } else {
             current = current->right;
         }
     }
-    return ShopResourceSlotIterator(result);
+    return lower;
+}
+
+// The palette lookup returns its iterator by value and captures the sentinel before descent.
+static inline ShopResourceSlotIterator FindShopPaletteSlot(ShopResourceSlotMap const & map,
+    void const * const & source, RedBlackTreeNode *& end)
+{
+    return ShopResourceSlotIterator(FindShopSlotLowerBound(map, source, &end));
 }
 
 // The packed temporary uses a block copy before conversion to the tree entry.
@@ -898,24 +903,11 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
             void const * source = row.tiles;
             RedBlackTreeNode * header;
             ShopResourceSlotIterator it;
-            // Keep the tile key and output iterator addressable across the tree walk.
-            void const * const * key = &source;
-            ShopResourceSlotIterator * position = &it;
-            RedBlackTreeNode * lower = tiles.header;
-            RedBlackTreeNode * current = lower->parent;
-            while (current) {
-                bool before = false;
-                if (static_cast<ShopResourceSlotNode *>(current)->entry.source < *key)
-                    before = true;
-                if (!before) {
-                    lower = current;
-                    current = current->left;
-                } else {
-                    current = current->right;
-                }
-            }
+            // Keep the output iterator addressable across the tile lookup.
+            ShopResourceSlotIterator & position = it;
+            RedBlackTreeNode * lower = FindShopSlotLowerBound(tiles, source);
             header = tiles.header;
-            position->node = lower;
+            position.node = lower;
             {
                 bool insert = false;
                 ShopResourceSlotIterator end(header);
