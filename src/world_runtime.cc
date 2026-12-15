@@ -38,32 +38,18 @@ GameSceneWorldData::~GameSceneWorldData()
     }
 }
 
-static inline bool HasRetainedPaletteSlot(GameScenePaletteResource const & resource)
-{
-    return resource.palette_slot >= 0;
-}
-
-static inline GameScenePaletteSlot & GetPaletteSlot(GameScenePaletteSlotPool & pool, u32 index)
-{
-    return pool.entries[index];
-}
-
-static inline u32 GetPaletteSlotCapacity(GameScenePaletteSlotPool const & pool)
-{
-    return ARRAY_COUNT(pool.entries);
-}
-
 i32 GameScenePaletteCache::AcquirePaletteBank(u32 index)
 {
     GameScenePaletteResource * resource = resources;
-    std::advance(resource, index);
-    if (HasRetainedPaletteSlot(*resource))
-        return GetPaletteSlot(slot_pool, resource->palette_slot).palette_bank;
-    i32 occupied = used_slots;
-    if (static_cast<u32>(occupied) < GetPaletteSlotCapacity(slot_pool)) {
+    resource += index;
+    if (resource->HasRetainedSlot())
+        return slot_pool[resource->palette_slot].palette_bank;
+    u32 capacity = ARRAY_COUNT(slot_pool.entries);
+    u32 occupied = used_slots;
+    if (occupied < capacity) {
         u8 slot_index = occupied;
         used_slots = slot_index + 1;
-        GameScenePaletteSlot & slot = GetPaletteSlot(slot_pool, slot_index);
+        GameScenePaletteSlot & slot = slot_pool[slot_index];
         if (slot.resource_index != index) {
             slot.resource_index = index;
             slot.uploaded = false;

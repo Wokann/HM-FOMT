@@ -1,3 +1,4 @@
+#include "utility/algorithm.hh"
 #include "rucksack.hh"
 #include "new.hh"
 #include "prelude.h"
@@ -504,11 +505,6 @@ static inline u32 WorldSpritePriorities(u32 layer)
         | WorldSpritePriority(layer, 2) | WorldSpritePriority(layer, 3);
 }
 
-static inline AEntity ** WorldEntityEnd(GameSceneWorld * world)
-{
-    return world->data.entities + ARRAY_COUNT(world->data.entities);
-}
-
 // Keep the selected sprite separate from the slot while evaluating both camera coordinates.
 static inline GameSceneGroupSprite * WorldIconSprite(GameSceneGroupSprite * sprite)
 {
@@ -522,29 +518,9 @@ static inline void DrawWorldEventIcon(GameSceneGroupSprite * sprite,
     sprite->Draw(context, x, y, priorities, order, 1);
 }
 
-static inline void ClearWorldPaletteBanks(u8 * bank, i32 count, i32 const & value)
-{
-    for (; count > 0; --count, ++bank)
-        *bank = value;
-}
-
 static inline GameScenePaletteResource & WorldPalette(GameScenePaletteResource * resources, i32 index)
 {
     return resources[index];
-}
-
-static inline void BeginWorldPalettes(GameScenePaletteCache & cache)
-{
-    cache.previous_slots = cache.used_slots;
-    for (u32 i = 0; i < cache.previous_slots; ++i) {
-        GameScenePaletteSlot & slot = cache.slot_pool.entries[i];
-        if (!(static_cast<u8>(slot.resource_index) >> 7)) {
-            i8 & palette_slot = WorldPalette(cache.resources, slot.resource_index).palette_slot;
-            // The zero term keeps the -1 sentinel inside the slot loop.
-            palette_slot = -1 + (static_cast<u32>(static_cast<u16>(i)) >> 16);
-        }
-    }
-    cache.used_slots = 0;
 }
 
 static inline void UploadWorldPalettes(GameScenePaletteCache & cache, HardwareDmaQueue * queue, u32 tinted)
@@ -569,16 +545,6 @@ static inline void UploadWorldPalettes(GameScenePaletteCache & cache, HardwareDm
     }
 }
 
-static inline void ReleaseWorldPalettes(GameScenePaletteCache & cache)
-{
-    for (u32 i = cache.used_slots; i < cache.previous_slots; ++i) {
-        GameScenePaletteSlot & entry = cache.slot_pool.entries[i];
-        // The zero term preserves the index register across the final slot scan.
-        if (!((static_cast<u8>(entry.resource_index) >> 7) + (static_cast<u16>(i) >> 16)))
-            entry.resource_index = -1;
-    }
-}
-
 static inline void DrawWorldLandingSprite(WorldItemLandingGraphic & item,
     GameSceneSpriteDrawContext const & sprites, i32 x, i32 y)
 {
@@ -596,8 +562,8 @@ static inline void DrawWorldLandingSprite(WorldItemLandingGraphic & item,
 
 void GameSceneWorld::Draw(GameObjectDrawContext const & context)
 {
-    ClearWorldPaletteBanks(data.palette_cache.encoded_palette_banks,
-        ARRAY_COUNT(data.palette_cache.encoded_palette_banks), 0);
+    FillN(data.palette_cache.encoded_palette_banks,
+        static_cast<i32>(ARRAY_COUNT(data.palette_cache.encoded_palette_banks)), 0);
 
     EntityAuxiliarySprites * auxiliary = data.entity_auxiliary_sprites.Get();
     HardwareDmaQueue * queue = context.queue;
@@ -616,7 +582,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
     }
 
     data.map->Draw(*context.queue, *context.display, *context.commands);
-    BeginWorldPalettes(data.palette_cache);
+    data.palette_cache.BeginFrame();
 
     u32 capacity = 124 - context.sprites->sprite_count;
     if (capacity <= 128) {
@@ -787,7 +753,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
             cursor = 0;
         AEntity ** const & base = entities;
         AEntity ** start = base + cursor;
-        AEntity ** end = WorldEntityEnd(this);
+        AEntity ** end = data.EntitiesEnd();
         AEntity ** it = start;
         if (batch.count >= capacity) {
             cursor = it - entities;
@@ -818,7 +784,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
 
     MapData const * map = GetMapData(data.map->map_data_id);
     UploadWorldPalettes(data.palette_cache, context.queue, map->environment ^ 1);
-    ReleaseWorldPalettes(data.palette_cache);
+    data.palette_cache.ReleaseUnusedSlots();
 }
 
 void GameSceneWorld::RefreshMapTimeOfDayPalette()

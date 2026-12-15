@@ -1,3 +1,4 @@
+#include "utility/algorithm.hh"
 #include "constants/entities.h"
 #include "constants/maps.h"
 #include <new>
@@ -58,39 +59,10 @@ void FarmingTutorialWorld::Update(GameObjectUpdateContext const & input)
     }
 }
 
-static inline void ClearWorldPaletteBanks(u8 * bank, i32 count, i32 const & value)
-{
-    for (; count > 0; --count, ++bank)
-        *bank = value;
-}
-
-static inline void BeginWorldPalettes(GameScenePaletteCache * cache)
-{
-    cache->previous_slots = cache->used_slots;
-    for (u32 i = 0; i < cache->previous_slots; ++i) {
-        GameScenePaletteResource * resources = cache->resources;
-        if (!(static_cast<u8>(cache->slot_pool.entries[i].resource_index) >> 7)) {
-            GameScenePaletteResource * resource = resources;
-            resource += cache->slot_pool.entries[i].resource_index;
-            resource->palette_slot = -1;
-        }
-    }
-    cache->used_slots = 0;
-}
-
-static inline void ReleaseWorldPalettes(GameScenePaletteCache * cache)
-{
-    for (u32 i = cache->used_slots; i < cache->previous_slots; ++i) {
-        GameScenePaletteSlot * entry = &cache->slot_pool.entries[i];
-        // Keep the index live until the slot test without changing its sign bit.
-        if (!((static_cast<u8>(entry->resource_index) >> 7) + (static_cast<u16>(i) >> 16)))
-            entry->resource_index = -1;
-    }
-}
-
 void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
 {
-    ClearWorldPaletteBanks(data.palette_cache.encoded_palette_banks, 32, 0);
+    FillN(data.palette_cache.encoded_palette_banks,
+        static_cast<i32>(ARRAY_COUNT(data.palette_cache.encoded_palette_banks)), 0);
     data.map->Draw(*input.queue, *input.display, *input.commands);
 
     EntityAuxiliarySprites * auxiliary = data.entity_auxiliary_sprites.Get();
@@ -100,7 +72,7 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
         auxiliary->resources_pending = 0;
     }
 
-    BeginWorldPalettes(&data.palette_cache);
+    data.palette_cache.BeginFrame();
     // Fetch the sprite buffer again after the map and auxiliary sprites have drawn.
     u32 capacity = 124 - input.sprites->sprite_count;
     if (capacity <= 128) {
@@ -205,7 +177,7 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
                 entry->uploaded = true;
         }
     }
-    ReleaseWorldPalettes(&data.palette_cache);
+    data.palette_cache.ReleaseUnusedSlots();
 }
 
 void FarmingTutorialWorld::ChangeMap(Location const & location)

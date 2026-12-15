@@ -23,6 +23,8 @@ struct GameScenePaletteResource {
     GameScenePaletteResource()
         : palette_slot(-1), claimed(0), palette_dirty(false), apply_environment_tint(1) {}
 
+    bool HasRetainedSlot() const { return palette_slot >= 0; }
+
     IndexedResourcePaletteBank base_palette;
     IndexedResourcePaletteBank transition_palettes[2];
     IndexedResourcePaletteBank blended_palette;
@@ -47,6 +49,8 @@ struct GameScenePaletteSlot {
 // Entries release their hardware handles in reverse order on destruction.
 struct GameScenePaletteSlotPool {
     GameScenePaletteSlot entries[13];
+
+    GameScenePaletteSlot & operator[](u32 index) { return entries[index]; }
 };
 
 struct GameScenePaletteCache {
@@ -62,9 +66,37 @@ struct GameScenePaletteCache {
     // Returns a retained or newly assigned OBJ bank, or -1 when the pool is full.
     i32 AcquirePaletteBank(u32 index);
 
+    // Reset resource bindings before drawing and release only slots not reused this frame.
+    void BeginFrame();
+    void ReleaseUnusedSlots();
+
     u32 ResourceCount() const { return ARRAY_COUNT(resources); }
 };
 
+inline void GameScenePaletteCache::BeginFrame()
+{
+    previous_slots = used_slots;
+    for (u32 i = 0; i < previous_slots; ++i) {
+        // Keep the resource base separate from the indexed cursor during the slot scan.
+        GameScenePaletteResource * first = resources;
+        if (!(static_cast<u8>(slot_pool.entries[i].resource_index) >> 7)) {
+            GameScenePaletteResource * resource = first;
+            resource += slot_pool.entries[i].resource_index;
+            resource->palette_slot = -1;
+        }
+    }
+    used_slots = 0;
+}
+
+inline void GameScenePaletteCache::ReleaseUnusedSlots()
+{
+    for (u32 i = used_slots; i < previous_slots; ++i) {
+        GameScenePaletteSlot * entry = &slot_pool.entries[i];
+        // Keep the index live until the slot test without changing its sign bit.
+        if (!((static_cast<u8>(entry->resource_index) >> 7) + (static_cast<u16>(i) >> 16)))
+            entry->resource_index = -1;
+    }
+}
 
 // This one-word owner is passed by value to the native data constructor.
 // Transfer clears the source slot; destruction uses the map's real virtual ABI.
