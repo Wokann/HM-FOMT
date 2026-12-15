@@ -304,59 +304,45 @@ void WorldSpriteEffects::Draw(WorldSpriteDrawBuffer * buffer, HardwareDmaQueue &
 
 static inline u32 GetWorldEffectTileSizeShift(u32 kind)
 {
-    u32 size_shift;
     switch (kind) {
     case WORLD_SPRITE_EFFECT_BREAK_GOLDEN_LUMBER:
     case WORLD_SPRITE_EFFECT_BREAK_LUMBER:
-        size_shift = 2;
-        break;
+        return 2;
     case WORLD_SPRITE_EFFECT_CUT_VEGETATION:
     case WORLD_SPRITE_EFFECT_BREAK_SMALL_STONE:
     case WORLD_SPRITE_EFFECT_BREAK_BRANCH:
     case WORLD_SPRITE_EFFECT_BREAK_MINE_ROCK:
     default:
-        size_shift = 3;
-        break;
+        return 3;
     case WORLD_SPRITE_EFFECT_BREAK_LARGE_STONE:
     case WORLD_SPRITE_EFFECT_BREAK_STUMP:
-        size_shift = 5;
-        break;
+        return 5;
     case WORLD_SPRITE_EFFECT_BREAK_LARGE_PLOT_STONE:
-        size_shift = 4;
-        break;
+        return 4;
     case WORLD_SPRITE_EFFECT_BREAK_HUGE_STONE:
-        size_shift = 6;
-        break;
+        return 6;
     }
-    return size_shift;
-}
-
-static inline bool ResetWorldEffectTile(ObjTileCollectionEntry * const & tile, u32 size_shift)
-{
-    tile->Reset(size_shift);
-    return tile->HasHandle();
 }
 
 static inline void AllocateWorldEffectTiles(WorldSpriteEffectFrames & frame, u32 size_shift)
 {
-    u32 completed = 0;
-    ObjTileCollectionEntry * tile = frame.tiles;
-    do {
-        if (!ResetWorldEffectTile(tile, size_shift))
+    for (u32 index = 0; index < ARRAY_COUNT(frame.tiles); ++index) {
+        frame.tiles[index].Reset(size_shift);
+        if (!frame.tiles[index].HasHandle())
             return;
-        ++tile;
-    } while (++completed < ARRAY_COUNT(frame.tiles));
+    }
     frame.tiles_allocated = true;
     frame.tiles_upload_pending = true;
 }
 
-static inline u8 & PrepareWorldEffectPalette(WorldSpriteEffectsState & state, u32 kind)
+static inline void PrepareWorldEffectPalette(WorldSpriteEffectsState & state, u32 kind)
 {
     if (!(state.frames + kind)->tiles_allocated) {
         AllocateWorldEffectTiles(state.frames[kind], GetWorldEffectTileSizeShift(kind));
         state.tiles_upload_pending = true;
     }
-    return state.palette_source_kind;
+    state.palette_upload_pending = true;
+    state.palette_source_kind = kind;
 }
 
 extern "C" void SpawnWorldSpriteEffect(WorldSpriteEffects * effects, i32 x, i32 y, u32 kind)
@@ -373,9 +359,7 @@ extern "C" void SpawnWorldSpriteEffect(WorldSpriteEffects * effects, i32 x, i32 
         instance.lifetime = 12;
         instance.kind = kind;
 
-        u8 & palette_source_kind = PrepareWorldEffectPalette(state, kind);
-        state.palette_upload_pending = true;
-        palette_source_kind = kind;
+        PrepareWorldEffectPalette(state, kind);
         break;
     }
 }
