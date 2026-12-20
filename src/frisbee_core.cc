@@ -579,13 +579,15 @@ SceneTransitionOwner FrisbeeCore::Run()
         throw_finished = static_cast<u16>(UpdateFrisbeeRound(this));
         GetHardwareDisplayState(&state)->registers.background_scroll[3][0] =
             (display_value.value = course_scroll_x);
-        if (background_animation_tick < COURSE_FRAMES_PER_BACKGROUND) {
-            ++background_animation_tick;
+        u8 tick = background_animation_tick;
+        if (tick < COURSE_FRAMES_PER_BACKGROUND) {
+            background_animation_tick = tick + 1;
         } else {
-            // Keep the frame tick reset on the rollover path.
-            u32 reset = 0;
-            asm("" : "+l"(reset));
-            background_animation_tick = reset;
+            // Keep the zero load on the rollover path, after the scroll update.
+            do {
+                tick = 0;
+            } while (0);
+            background_animation_tick = tick;
             background_animation_frame = (background_animation_frame + 1) & 3;
             QueueHardwareDmaTransfer(GetHardwareDmaQueue(&state),
                 background_animation_tiles[background_animation_frame],
