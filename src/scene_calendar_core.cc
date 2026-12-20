@@ -447,12 +447,11 @@ void CalendarSceneCore::BuildMonthGrid()
     // Keep the elapsed month count in r1 up to the weekday calculation.
     register i32 months asm("r1") = year * 4;
     months += season;
-    asm("" : "+l"(months));
 
     i32 row;
     i32 event_index;
     i32 day;
-    i32 column = months * 2 % 7;
+    i32 column = (months + months) % 7;
     CalendarFestivalDate const * festivals = gCalendarFestivalDates;
     row = 0;
     event_index = 1;
