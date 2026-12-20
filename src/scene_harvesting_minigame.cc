@@ -1,8 +1,6 @@
 #include <string.h>
-#include <new>
 
 #include "prelude.h"
-#include "new.hh"
 #include "hardware_input.hh"
 #include <iterator>
 #include "scene_minigames.hh"
@@ -1006,12 +1004,7 @@ extern "C" void ShowHarvestingMinigameResults(HarvestSpriteHarvestingCore * core
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.control.dispcnt,
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     core->ui_state = nullptr;
-    {
-        void * memory = ::operator new(sizeof(UiStateOwner));
-        ObjTileCollection tiles;
-        ObjPaletteCollection palettes;
-        core->ui_state = new (InPlace, memory) UiStateOwner(0, 24, 0, 0, tiles, palettes);
-    }
+    core->ui_state = new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection());
     {
         UiStateOwner * window = core->ui_state.Get();
         HardwareCoreState * hardware = GetHardwareCoreState(&core->state);

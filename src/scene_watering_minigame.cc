@@ -1,14 +1,11 @@
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "scene_minigames.hh"
-#include "new.hh"
 #include "obj_palette_collection.hh"
 #include "prelude.h"
 #include "scene_watering_minigame.hh"
 #include "harvest_sprite_minigame_graphics.hh"
 #include "hardware_input.hh"
-// The UI scene allocates its concrete minigame core.
-#include <new>
 #include <string.h>
 #include <stddef.h>
 #include "gbaio.h"
@@ -1699,10 +1696,8 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
         BlendStep = 0x889,
     };
     char text[3 * MENU_DIGIT_WIDTH + 1];
-    i32 frame;
-    u32 reset;
-    frame = 0;
-    reset = 0;
+    i32 frame = 0;
+    u32 reset = 0;
     core->sprite_5F0_handle->scroll_delta = frame;
     core->sprite_5A0_handle->scroll_delta = frame;
     core->sprite_728_handle->scroll_delta = PlaybackDelta;
@@ -1719,15 +1714,8 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
                 ++core->round_index;
                 core->phase = WATERING_DEMONSTRATION;
                 core->watering_order_broken = 0;
-                {
-                    // Keep the allocation live across the archive lookup to preserve the DMA stack slots.
-                    void * storage = ::operator new(sizeof(IndexedResourceHandle));
-                    asm("" : : "l"(storage));
-                    IndexedResourceArchive * resource = core->start_banner_archive.Get();
-                    IndexedResourceHandle * const handle = new (InPlace, storage) IndexedResourceHandle(
-                        resource, 0, PlaybackDelta);
-                    core->round_banner_handle = handle;
-                }
+                core->round_banner_handle = new IndexedResourceHandle(
+                    core->start_banner_archive.Get(), 0, PlaybackDelta);
                 ResolveIndexedResourceHandle(core->round_banner_handle.Get(), 0);
                 core->round_banner_group = core->round_banner_handle->GetGroupData();
 
@@ -1896,12 +1884,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     WriteHardwareDisplayFlags(GetHardwareDisplayState(&core->state)->registers.control.dispcnt,
         DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
     core->ui_state = nullptr;
-    {
-        void * storage = ::operator new(sizeof(UiStateOwner));
-        ObjTileCollection tiles;
-        ObjPaletteCollection palettes;
-        core->ui_state = new (InPlace, storage) UiStateOwner(0, 24, 0, 0, tiles, palettes);
-    }
+    core->ui_state = new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection());
     {
         UiStateOwner * dialog = core->ui_state.Get();
         HardwareInputState * input = &GetHardwareCoreState(&core->state)->input;

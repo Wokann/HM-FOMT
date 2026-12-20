@@ -2,9 +2,7 @@
 #include "config.h"
 #include "constants/songs.h"
 #include "obj_palette_collection.hh"
-#include "new.hh"
 #include "game_scene.hh"
-#include <new>
 #include "hardware_context.hh"
 #include "hardware_display_state.hh"
 #include "scene_chicken_festival.hh"
@@ -168,12 +166,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
 void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
 {
     ui_state = nullptr;
-    {
-        void * storage = ::operator new(sizeof(UiStateOwner));
-        ObjTileCollection tiles;
-        ObjPaletteCollection palettes;
-        ui_state = new (InPlace, storage) UiStateOwner(0, 15, 0, 0, tiles, palettes);
-    }
+    ui_state = new UiStateOwner(0, 15, 0, 0, ObjTileCollection(), ObjPaletteCollection());
     ui_state->ShowPortrait(0);
 
     ObjTileCollectionEntry participant_tiles;
@@ -1284,12 +1277,7 @@ void ChickenFestivalMinigameCore::PrepareRoundDisplay()
 void ChickenFestivalMinigameCore::UpdateRoundResult()
 {
     ui_state = nullptr;
-    {
-        void * storage = ::operator new(sizeof(UiStateOwner));
-        ObjTileCollection tiles;
-        ObjPaletteCollection palettes;
-        ui_state = new (InPlace, storage) UiStateOwner(0, 15, 0, 0, tiles, palettes);
-    }
+    ui_state = new UiStateOwner(0, 15, 0, 0, ObjTileCollection(), ObjPaletteCollection());
     ui_state->ShowPortrait(0);
 
     ObjTileCollectionEntry participant_tiles;

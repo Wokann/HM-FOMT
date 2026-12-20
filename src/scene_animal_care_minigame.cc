@@ -1,8 +1,6 @@
 #include <string.h>
-#include <new>
 
 #include "prelude.h"
-#include "new.hh"
 #include "hardware_input.hh"
 #include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
@@ -1569,12 +1567,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         }
         window.value = empty;
     }
-    {
-        void * memory = ::operator new(sizeof(UiStateOwner));
-        ObjTileCollection tiles;
-        ObjPaletteCollection palettes;
-        core->ui_state = new (InPlace, memory) UiStateOwner(0, 24, 0, 0, tiles, palettes);
-    }
+    core->ui_state = new UiStateOwner(0, 24, 0, 0, ObjTileCollection(), ObjPaletteCollection());
     {
         UiStateOwner * window = core->ui_state.Get();
         HardwareInputState * input = &GetHardwareCoreState(&core->state)->input;
