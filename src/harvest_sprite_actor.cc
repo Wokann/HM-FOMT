@@ -632,33 +632,25 @@ extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const
     case HARVEST_SPRITE_TARGET_HARVEST_PLOT:
     {
         FieldPlot const & plot = farm->field.PlotAt(target->x_or_index, target->y);
-        if (plot.GetContentsStage() == 5)
-        {
+        if (plot.GetContentsStage() == 5) {
             FieldPlot harvest = plot;
             RucksackItem item = harvest.PickUpContents();
-            if (!item.IsEmpty())
-            {
-                switch (item.GetKind())
-                {
+            if (!item.IsEmpty()) {
+                bool sellable;
+                switch (item.GetKind()) {
                 default:
                     return false;
                 case RucksackItem::KIND_FOOD:
-                {
-                    u32 price = GetPlotFoodPrice(item);
-                    // Keep each arm's nonzero test in r1 so agbcp does not merge the two returns.
-                    register u32 const mask asm("r1") = -price | price;
-                    return mask >> 31;
-                }
+                    sellable = (GetPlotFoodPrice(item) != 0);
+                    break;
                 case RucksackItem::KIND_ARTICLE:
-                {
-                    u32 price = Product(item.GetArticle()).GetPrice();
-                    // Keep each arm's nonzero test in r1 so agbcp does not merge the two returns.
-                    register u32 const mask asm("r1") = -price | price;
-                    return mask >> 31;
+                    sellable = (Product(item.GetArticle()).GetPrice() != 0);
+                    break;
                 }
-                }
+                return sellable;
             }
         }
+        return false;
     }
     case HARVEST_SPRITE_TARGET_NONE:
     default:
@@ -926,8 +918,6 @@ extern "C" void SetEntityUiResource(HarvestSpriteActor * state,
 }
 
 extern "C" bool TryPerformHarvestSpriteWork(HarvestSpriteActor * state);
-extern "C" bool IsHarvestSpriteWorkTargetAvailable(HarvestSpriteWorkTarget const * target,
-    Farm const * farm, GameObject const * world);
 
 static inline i32 AbsoluteValue(i32 value)
 {
