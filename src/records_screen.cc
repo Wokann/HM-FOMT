@@ -9,6 +9,7 @@
 #include "font_decimal.hh"
 #include "decimal_text.hh"
 #include "item.hh"
+#include "thumb_register_scope.h"
 
 #include <new>
 
@@ -710,16 +711,8 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     }
 
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>(row * 8));
-    // Keep the page live across archive cleanup. Fewer inputs change
-    // the stack offsets of the label buffers.
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
-    asm ("" : : "r"(this));
+    // Preserve label buffer spill slots across archive cleanup.
+    KeepThumbStackOrder<8>();
 }
 
 #undef QUEUE_RECORD_LABEL

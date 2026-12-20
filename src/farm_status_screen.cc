@@ -472,27 +472,12 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     SetScrollBottomLimit(view, row * 8);
 }
 
-static inline void QueueAnimalPageTransfer(HardwareDmaQueue * queue, void const * source,
-    void * destination, u32 bytes)
-{
-    QueueHardwareDmaTransfer(queue, source, destination, bytes);
-
-    // Each inlined transfer needs six empty barriers to preserve agbcp's
-    // spill order for the label and descriptor addresses. They emit no code.
-    asm ("");
-    asm ("");
-    asm ("");
-    asm ("");
-    asm ("");
-    asm ("");
-}
-
 template <u32 Width>
 static inline void DrawAnimalStatusLabel(HardwareDmaQueue * queue,
     UiTextTileBuffer<Width> & label, char const * text, u32 tile)
 {
     label.DrawLabel(text);
-    QueueAnimalPageTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
+    QueueHardwareDmaTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
 }
 
 FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImage * image,
@@ -527,14 +512,17 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
 #endif
     DrawAnimalStatusLabel(queue, count_label, day_unit, DAY_TILE);
 
-    QueueAnimalPageTransfer(queue, gAnimalFestivalIcon01Tiles,
+    QueueHardwareDmaTransfer(queue, gAnimalFestivalIcon01Tiles,
         BG_VRAM_TILES[CHAMPION_TILE], 4 * TILE_SIZE_4BPP);
-    QueueAnimalPageTransfer(queue, gAnimalFestivalIcon01Palette,
+    QueueHardwareDmaTransfer(queue, gAnimalFestivalIcon01Palette,
         BG_PLTT_BANKS[1], PLTT_SIZE_4BPP);
-    QueueAnimalPageTransfer(queue, gAnimalAffectionHeartIconTiles,
+    QueueHardwareDmaTransfer(queue, gAnimalAffectionHeartIconTiles,
         BG_VRAM_TILES[HEART_TILE], TILE_SIZE_4BPP);
-    QueueAnimalPageTransfer(queue, gAnimalAffectionHeartIconPalette,
+    QueueHardwareDmaTransfer(queue, gAnimalAffectionHeartIconPalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
+
+    // Keep label and DMA descriptor addresses in their original spill slots.
+    KeepThumbStackOrder<76>();
 }
 
 u32 const * FarmStatusAnimalPage::DrawAnimalName(u32 index, char const * text)

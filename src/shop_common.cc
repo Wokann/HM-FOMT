@@ -849,7 +849,7 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
         u32 i = 0;
 #if defined(REGION_JP)
         // Keep the JP row loop spill slots in order after inlining the indicator draws.
-        KeepThumbStackOrder<4>();
+        KeepThumbStackOrder<2>();
         do {
             if (shop->rows[i].y + 8 >= shop->scroll_y)
                 break;

@@ -2516,10 +2516,8 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
     DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
         core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
 
-    // Empty statements retain the spill order of the two sets of row indices in agbcp.
-    asm(""); asm(""); asm(""); asm("");
-    asm(""); asm(""); asm(""); asm("");
-    asm(""); asm(""); asm(""); asm("");
+    // Preserve the spill order of the two rows of arena sprites.
+    KeepThumbStackOrder<12>();
 }
 
 // Prepare palette DMA separately so the descriptor address is recomputed at the call site.
