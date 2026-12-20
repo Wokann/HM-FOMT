@@ -3698,13 +3698,12 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
         pressed.value = input->pressed;
     }
 
-    // Keep the captured keys available as both bitfields and bytes.
-    asm ("" : "+m"(held), "+m"(pressed));
     if (player->condition_action) {
         player->action_state = 0;
         return;
     }
-    if (held.bytes[1] & (L_BUTTON >> 8)) {
+    u8 const * held_bytes = held.bytes;
+    if (held_bytes[1] & (L_BUTTON >> 8)) {
         if (pressed.buttons.up | pressed.buttons.left) {
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->action_state = 0x16;
@@ -3725,12 +3724,13 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             }
             return;
         }
-        if (pressed.bytes[0] & A_BUTTON) {
+        u8 const * pressed_bytes = pressed.bytes;
+        if (pressed_bytes[0] & A_BUTTON) {
             if (IsHeldItemEmpty(&player->farmer->held_item))
                 player->CycleRucksackWhileEmptyHanded(true);
             else
                 player->CycleRucksackWhileHolding(true);
-        } else if (pressed.bytes[0] & B_BUTTON) {
+        } else if (pressed_bytes[0] & B_BUTTON) {
             if (IsHeldItemEmpty(&player->farmer->held_item)) {
                 player->CycleSelectedTool(false);
             } else if (!IsHeldItemWrapped(&player->farmer->held_item)
@@ -3749,7 +3749,7 @@ extern "C" void UpdatePlayerItemShortcutInput(PlayerActor * player, HardwareInpu
             } else {
                 player->action_state = 0;
             }
-        } else if (pressed.bytes[1] & (R_BUTTON >> 8)) {
+        } else if (pressed_bytes[1] & (R_BUTTON >> 8)) {
             player->action_state = 0;
         }
     } else if (IsHeldItemEmpty(&player->farmer->held_item)) {
@@ -3769,8 +3769,6 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
         held.value = input->held;
         pressed.value = input->pressed;
     }
-    // Keep one snapshot for both bitfield and byte views.
-    asm ("" : "+m"(pressed));
     if (player->condition_action) {
         player->action_state = 0;
         return;
@@ -3783,23 +3781,21 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
         if (IsHeldItemEmpty(&player->farmer->held_item))
             player->AdvanceToolCharge();
 
-        // Check the four packed directional bits without consuming the
-        // snapshot used by the following prioritized key tests.
-        u32 state = pressed.value;
-        u32 vertical = ((state << 25) >> 31) | ((state << 24) >> 31);
-        u32 mixed = ((state << 26) >> 31) | vertical;
-        u32 direction_bits = ((state << 27) >> 31) | mixed;
+        u32 const vertical = pressed.buttons.up | pressed.buttons.down;
+        u32 const left_or_vertical = pressed.buttons.left | vertical;
+        u32 const direction_bits = pressed.buttons.right | left_or_vertical;
         if (direction_bits) {
-            if (pressed.bytes[0] & DPAD_LEFT) {
+            u8 const * direction_keys = pressed.bytes;
+            if (direction_keys[0] & DPAD_LEFT) {
                 if (player->facing != FACING_LEFT)
                     player->SetAnimFacing(FACING_LEFT);
-            } else if (pressed.bytes[0] & DPAD_RIGHT) {
+            } else if (direction_keys[0] & DPAD_RIGHT) {
                 if (player->facing != FACING_RIGHT)
                     player->SetAnimFacing(FACING_RIGHT);
-            } else if (pressed.bytes[0] & DPAD_UP) {
+            } else if (direction_keys[0] & DPAD_UP) {
                 if (player->facing != FACING_UP)
                     player->SetAnimFacing(FACING_UP);
-            } else if (pressed.bytes[0] & DPAD_DOWN) {
+            } else if (direction_keys[0] & DPAD_DOWN) {
                 if (player->facing != FACING_DOWN)
                     player->SetAnimFacing(FACING_DOWN);
             }
@@ -4438,19 +4434,17 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         held.value = input->held;
         pressed.value = input->pressed;
     }
-    // Keep the captured key words in their original Thumb stack order.
-    asm ("" : : "m"(pressed), "m"(held));
-
     player->movement_mode = 0;
-    if (pressed.bytes[0] & A_BUTTON) {
+    u8 const * pressed_bytes = pressed.bytes;
+    if (pressed_bytes[0] & A_BUTTON) {
         player->action_state = 1;
         *idle_frames = 0;
-    } else if (pressed.bytes[0] & B_BUTTON) {
+    } else if (pressed_bytes[0] & B_BUTTON) {
         player->action_state = 2;
         *idle_frames = 0;
         if (static_cast<u8>(IsHeldItemEmpty(&player->farmer->held_item)))
             player->InitializeToolCharge();
-    } else if (pressed.bytes[1] & (L_BUTTON >> 8)) {
+    } else if (pressed_bytes[1] & (L_BUTTON >> 8)) {
         player->action_state = 3;
         *idle_frames = 0;
     } else {
@@ -4460,13 +4454,14 @@ extern "C" void UpdateIdlePlayerInput(PlayerActor * player, HardwareInputState *
         if (held.buttons.r | dpad) {
             u8 direction = player->facing;
             u8 previous_direction = direction;
-            if (held.buttons.left)
+            u8 const * held_bytes = held.bytes;
+            if (held_bytes[0] & DPAD_LEFT)
                 direction = FACING_LEFT;
-            else if (held.buttons.right)
+            else if (held_bytes[0] & DPAD_RIGHT)
                 direction = FACING_RIGHT;
-            else if (held.buttons.up)
+            else if (held_bytes[0] & DPAD_UP)
                 direction = FACING_UP;
-            else if (held.buttons.down)
+            else if (held_bytes[0] & DPAD_DOWN)
                 direction = FACING_DOWN;
 
             if (direction != previous_direction) {
