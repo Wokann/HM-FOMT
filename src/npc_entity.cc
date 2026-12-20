@@ -513,10 +513,9 @@ extern "C" void AdvanceNpcPath(ANpcEntity & self)
     i32 refresh_kind = 0;
 
     void const * const points = path->points;
-    // Load the shared point base before checking the route length.
-    asm ("" : : "l"(points));
-    if (points && path->num_points) {
-        if (self.path_point_index >= path->num_points)
+    u16 point_count;
+    if (points && (point_count = path->num_points) != 0) {
+        if (self.path_point_index >= point_count)
             return;
 
         if (!path->uses_speed_points) {
