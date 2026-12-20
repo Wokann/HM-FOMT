@@ -3033,7 +3033,6 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
 
     bool found = false;
     u32 row = 0;
-    i32 width = Farm::FIELD_WIDTH;
     FieldPlot const * plots = save->farm.field.plots;
 
     do {
@@ -3047,9 +3046,9 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
         do {
             if (plot->GetContentsType() == FIELD_PLOT_PASTURE_GRASS
                 && plot->GetContentsStage() == MATURE_GRASS_STAGE) {
-                i32 dx = x - position.x;
-                i32 dy = y - position.y;
-                i32 distance = static_cast<i32>(static_cast<u32>(dx) * dx + static_cast<u32>(dy) * dy);
+                i32 const dx = x - position.x;
+                i32 const dy = y - position.y;
+                i32 const distance = static_cast<i32>(static_cast<u32>(dx) * dx + static_cast<u32>(dy) * dy);
                 // The comparison and the saved distance use separate registers.
                 i32 const candidate = distance;
                 if (!found || distance < best_distance) {
@@ -3071,14 +3070,11 @@ bool GameSceneWorld::GrazeNearestMatureGrass(Vec2 const & position)
 
     if (found) {
         FieldPlot * field = save->farm.field.plots;
-        i32 selected = best_column + Farm::FIELD_WIDTH * best_row;
+        i32 const selected = best_column + Farm::FIELD_WIDTH * best_row;
         field[selected].CutWithSickle();
 
-        // Keep the scan coordinates in registers across the virtual map query.
-        asm volatile("");
-        asm volatile("");
-        asm volatile("");
         if (vfunc_14() == MAP_FARM) {
+            i32 width = Farm::FIELD_WIDTH;
             tile_x = best_column * 2 + 34;
             u32 first_tile_y = best_row * 2 + 20;
             map = data.map.value;
