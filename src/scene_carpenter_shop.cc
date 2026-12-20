@@ -166,19 +166,18 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     register ShopScreenList<ShopScreenRow, 40> * list asm("r4") = &rows;
     ShopScreenRow * first = rows.Begin();
     ShopScreenRow * const last = &list->entries[rows.Size()];
-    ShopScreenRow * stop = last;
-    // Keep the loop bound separate from the end used to update the count.
-    asm ("" : "+l"(stop));
+    ShopScreenRow * const stop = last;
     ShopScreenRow * current = first;
-    u32 size;
-    // The single pass keeps the saved count separate from the first row.
+    u32 const size = list->count;
     do {
-        size = list->count;
-    } while (0);
-    for (; current != stop; ++current)
+        // Keep the first comparison on the loop bound rather than the saved end.
+        bool const range_empty = (current == stop);
+        (void)range_empty;
+        if (current == stop)
+            break;
         current->~ShopScreenRow();
-    current = first;
-    list->count = size - (last - current);
+    } while (++current != stop);
+    list->count = size - (last - first);
 
     switch (category) {
     case CARPENTER_REMODEL_WINDOW:
