@@ -2,7 +2,6 @@
 #include "constants/calendar.h"
 #include "constants/songs.h"
 #include <algorithm>
-#include <new>
 #include "npc_collection.hh"
 #include "hardware_blend_owner.hh"
 #include "thumb_register_scope.h"
@@ -27,7 +26,7 @@ inline CalendarSprite::CalendarSprite(IndexedResourceProvider * archive)
 
 CalendarSceneCore::CalendarSceneCore(GameStateSaveImage * image)
     : HardwareContext(HardwareInputRepeatParameters(30, 1)), image(image), dialogue_mode(0),
-      ui(::operator new(sizeof(UiStateOwner)), 15, dialogue_mode),
+      ui(new UiStateOwner(0, 31, 15, dialogue_mode, ObjTileCollection(), ObjPaletteCollection())),
       music_player_1(1), music_player_0(0), music_player_2(2),
       glyph_archive(&gCalendarUiIndexedResourceArchive),
       marker_archive(&gCalendarMarkerIndexedResourceArchive),
