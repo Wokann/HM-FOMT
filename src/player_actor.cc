@@ -1347,42 +1347,40 @@ Product PlayerActor::GetHeldProduct() const
 static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
 {
     // Animation indices are group bases; actor facing is applied separately.
-    const u32 idle = 402;
-    const u32 carrying = 338;
-    u32 result = idle;
+    u32 result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
     player.tool_icon_override = 0xFFFF;
     switch (player.action_state) {
     case 0:
         if (!IsHeldItemEmpty(&player.farmer->held_item)) {
             switch (player.movement_mode) {
             case 0:
-                result = carrying;
+                result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
                 break;
             case 1:
-                result = 342;
+                result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
                 break;
             case 2:
-                result = 334;
+                result = ANIMATION_PLAYER_RUN_HOLDING_ITEM;
                 break;
             }
         } else {
             switch (player.movement_mode) {
             case 0:
-                result = idle;
+                result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
                 break;
             case 1: {
                 u8 pushing = player.animal_push_timeout;
-                i32 movement_animation = 306;
+                i32 movement_animation = ANIMATION_PLAYER_MOVE_ANIMAL;
                 if (!pushing)
-                    movement_animation += 148;
+                    movement_animation = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
                 result = movement_animation;
                 break;
             }
             case 2: {
                 u8 pushing = player.animal_push_timeout;
-                i32 movement_animation = 306;
+                i32 movement_animation = ANIMATION_PLAYER_MOVE_ANIMAL;
                 if (!pushing)
-                    movement_animation += 44;
+                    movement_animation = ANIMATION_PLAYER_RUN_EMPTY_HANDED;
                 result = movement_animation;
                 break;
             }
@@ -1401,13 +1399,13 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
                 player.tool_icon_override =
                     player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
             } else {
-                result = idle;
+                result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
             }
         }
         break;
     case 4: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
-        result = idle;
+        result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
         if (empty)
             break;
         goto holding;
@@ -1416,9 +1414,9 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 3:
     case 5: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
-        result = idle;
+        result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
         if (!empty)
-            result -= 64;
+            result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
         break;
     }
     case 13:
@@ -1427,13 +1425,13 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 11:
     case 12:
     case 14:
-        result = 414;
+        result = ANIMATION_PLAYER_PUT_AWAY_PRESENTED_ITEM;
         break;
     case 15:
-        result = 78;
+        result = ANIMATION_PLAYER_EAT;
         break;
     case 16:
-        result = 70;
+        result = ANIMATION_PLAYER_DRINK;
         break;
     case 19:
         result = 318;
@@ -1448,7 +1446,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         break;
     }
     case 27: {
-        result = 490;
+        result = ANIMATION_PLAYER_REFILL_WATERING_CAN;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
@@ -1457,10 +1455,10 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 29:
         if (player.tool_target.spiral.swing_step == player.tool_target.spiral.swing_limit) {
         standing:
-            result = idle;
+            result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
         } else {
             i32 remaining = player.tool_target.spiral.swing_limit - player.tool_target.spiral.swing_step;
-            result = 386;
+            result = ANIMATION_PLAYER_SICKLE_CHARGED_SWING;
             if (remaining == 1)
                 result += 4;
             player.tool_icon_override =
@@ -1471,19 +1469,19 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 26:
         goto standing;
     case 30: {
-        result = 118;
+        result = ANIMATION_PLAYER_FISHING_ROD_WAITING;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
     case 31: {
-        result = 110;
+        result = ANIMATION_PLAYER_FISHING_ROD_CATCH;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
     }
     case 32: {
-        result = 114;
+        result = ANIMATION_PLAYER_FISHING_ROD_COLLECT_FISH;
         player.tool_icon_override =
             player.farmer->GetUpgradedTool(player.farmer->held_tool.GetTool()).GetIconId();
         break;
@@ -1508,7 +1506,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
             companion->SetAnimIfChanged(1914);
             break;
         case 1:
-            result = 238;
+            result = ANIMATION_PLAYER_RIDING_HORSE_WALK;
             companion->SetAnimIfChanged(1918);
             break;
         case 2:
@@ -1527,26 +1525,26 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         static_cast<AActorEntity *>(player.game_object->GetEntity(ENTITY_FARM_HORSE))->SetAnimIfChanged(1914);
         break;
     case PLAYER_CONDITION_STAMINA_HALF:
-        result = 262;
+        result = ANIMATION_PLAYER_SWEAT;
         break;
     case PLAYER_CONDITION_STAMINA_FIFTH:
-        result = 258;
+        result = ANIMATION_PLAYER_BACK_PAIN;
         break;
     case PLAYER_CONDITION_STAMINA_TWENTIETH:
         result = 254;
         break;
     case PLAYER_CONDITION_STAMINA_EMPTY:
-        result = 250;
+        result = ANIMATION_PLAYER_COLLAPSE;
         break;
     case PLAYER_CONDITION_FATIGUE_HALF:
-        result = 290;
+        result = ANIMATION_PLAYER_HOLD_HEAD_IN_PAIN;
         break;
     case PLAYER_CONDITION_FATIGUE_HIGH:
-        result = 286;
+        result = ANIMATION_PLAYER_COLLAPSE_HOLDING_HEAD;
         break;
     case PLAYER_CONDITION_FATIGUE_MAX:
     case 43:
-        result = 282;
+        result = ANIMATION_PLAYER_FAINT_FROM_EXHAUSTION;
         break;
     case 44: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
@@ -1567,35 +1565,34 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 49:
     case 54:
     case 55:
-        result = 326;
+        result = ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM;
         break;
     case 48:
     case 50:
     case 56:
     case 57:
     holding:
-        result = carrying;
+        result = ANIMATION_PLAYER_IDLE_HOLDING_ITEM;
         break;
     case 18:
     case 51:
-        result = 314;
+        result = ANIMATION_PLAYER_RUCKSACK_DEPOSIT;
         break;
     case 10:
     case 21:
     case 47:
     case 52:
-        result = 66;
+        result = ANIMATION_PLAYER_RAISE_ARMS;
         break;
     case 53: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
-        result = 454;
-        if (empty)
-            break;
-    }
-        result = 342;
+        result = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
+        if (!empty)
+            result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
         break;
+    }
     case 8:
-        result = player.action_timer ? 242 : 246;
+        result = player.action_timer ? ANIMATION_PLAYER_BATHE_IN_HOT_SPRING : 246;
         break;
     }
     return result;
