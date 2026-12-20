@@ -655,19 +655,14 @@ extern "C" void RunHarvestingMinigameInstructions(HarvestSpriteHarvestingCore * 
 extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * core)
 {
 #ifdef UNIFY_REGIONS
-    struct ScorePrompt {
-        char digits[3 * MENU_DIGIT_WIDTH + 1];
-        char message[sizeof(gText_HarvestSpriteMiniGame_Harvest_ScorePrefix) - 1
-            + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix)];
-        u16 display_flags;
-        i32 score_pending;
-        i32 elapsed_frames;
-    } prompt;
+    char digits[3 * MENU_DIGIT_WIDTH + 1];
+    char score_message[sizeof(gText_HarvestSpriteMiniGame_Harvest_ScorePrefix) - 1
+        + 3 * MENU_DIGIT_WIDTH + sizeof(gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix)];
 
-    FormatMenuDecimal(core->target_score, prompt.digits, 0);
-    strcpy(prompt.message, gText_HarvestSpriteMiniGame_Harvest_ScorePrefix);
-    strcat(prompt.message, prompt.digits);
-    strcat(prompt.message, gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix);
+    FormatMenuDecimal(core->target_score, digits, 0);
+    strcpy(score_message, gText_HarvestSpriteMiniGame_Harvest_ScorePrefix);
+    strcat(score_message, digits);
+    strcat(score_message, gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix);
 #else
 #if defined(REGION_JP)
     enum {
@@ -690,63 +685,45 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         SuffixBytes = 11, SuffixCapacity = 12,
     };
 #endif
-    struct ScorePrompt {
-        char digits[DigitCapacity];
-        char prefix_copy[PrefixCapacity];
+    char digits[DigitCapacity];
+    char prefix_copy[PrefixCapacity];
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        char lead_copy[LeadCapacity];
+    char lead_copy[LeadCapacity];
 #endif
-        char suffix_copy[SuffixCapacity];
-        char message[36];
-        u16 display_flags;
-        i32 score_pending;
-        i32 elapsed_frames;
-    } prompt;
+    char suffix_copy[SuffixCapacity];
+    char score_message[36] ALIGN(4);
 
-    FormatMenuDecimal(core->target_score, prompt.digits, 0);
+    FormatMenuDecimal(core->target_score, digits, 0);
 
     // Form each stack-buffer argument before loading its source symbol.
-    char * const prefix_copy_buffer = prompt.prefix_copy;
+    char * const prefix_copy_buffer = prefix_copy;
     char const * const & prefix = gText_HarvestSpriteMiniGame_Harvest_ScorePrefix;
     memcpy(prefix_copy_buffer, prefix, PrefixBytes);
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    char * const lead_copy_buffer = prompt.lead_copy;
+    char * const lead_copy_buffer = lead_copy;
     char const * lead = gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix;
     memcpy(lead_copy_buffer, lead, LeadBytes);
 #endif
-    char * const suffix_copy_buffer = prompt.suffix_copy;
+    char * const suffix_copy_buffer = suffix_copy;
     char const * suffix = gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix;
     memcpy(suffix_copy_buffer, suffix, SuffixBytes);
 
     // The command prefix is written twice before the score is appended.
     typedef char AlignedChar ALIGN(4);
     AlignedChar const * const control = prefix;
-    AlignedChar * const message = prompt.message;
-    memcpy(message, control, PrefixBytes);
-    memcpy(message, control, PrefixBytes);
+    memcpy(score_message, control, PrefixBytes);
+    memcpy(score_message, control, PrefixBytes);
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    strcat(message, lead);
+    strcat(score_message, lead);
 #endif
-    strcat(message, prompt.digits);
-    strcat(message, suffix);
+    strcat(score_message, digits);
+    strcat(score_message, suffix);
 #endif
 
-    // Store the pending flag through r3 before clearing the frame counter.
-    register i32 pending_value asm("r3") = 1;
-    prompt.score_pending = pending_value;
-    prompt.elapsed_frames = 0;
-    {
-        u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
-        enum {
-            DisplayFlags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
-                         | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
-        };
-        // Form the local halfword address before expanding the display mask.
-        u16 * const flags = &prompt.display_flags;
-        u16 const value = DisplayFlags;
-        *flags = value;
-        *shadow = value;
-    }
+    bool score_pending = true;
+    i32 elapsed_frames = 0;
+    GetHardwareDisplayState(&core->state)->SetDisplayFlags(
+        DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_ON);
 
     {
         HideUiWindowPortrait(core->ui_state.Get());
@@ -778,23 +755,17 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
         u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
 
         switch (next_state) {
-        case 0: {
-            // Preserve the distinct load used for the close-or-open decision.
-            register i32 pending asm("r3") = prompt.score_pending;
-            if (pending == 0) {
+        case 0:
+            if (!score_pending)
                 core->phase = 2;
-                // Keep r3 live until the phase store so its address uses r0 as scratch.
-                asm("" : : "l"(pending));
-            } else {
+            else
                 OpenUiWindow(core->ui_state.Get());
-            }
             break;
-        }
         case 3:
             if (previous_state == 1) {
-                SetUiWindowText(core->ui_state.Get(), prompt.message);
+                SetUiWindowText(core->ui_state.Get(), score_message);
                 core->ui_state->DisableResume();
-                prompt.score_pending = 0;
+                score_pending = false;
             }
             break;
         case 1:
@@ -805,19 +776,9 @@ extern "C" void ShowHarvestingMinigameTargetScore(HarvestSpriteHarvestingCore * 
             break;
         }
 
-        // Keep the timeout check independent of the switch decision.
-        register i32 pending asm("r1") = prompt.score_pending;
-        if (!pending) {
-            // Keep the increment and timeout comparison in the same scratch register.
-            register i32 const frame asm("r2") = prompt.elapsed_frames + 1;
-            prompt.elapsed_frames = frame;
-            if (frame > 120) {
-                // Keep the owner offset separate when reloading the window on timeout.
-                register u32 owner_offset asm("r3") = offsetof(HarvestSpriteHarvestingCore, ui_state);
-                asm("" : : "l"(&core->ui_state), "l"(owner_offset));
-                core->ui_state->EnableResume();
-                CloseUiWindow(core->ui_state.Get());
-            }
+        if (!score_pending && ++elapsed_frames > 120) {
+            core->ui_state->EnableResume();
+            CloseUiWindow(core->ui_state.Get());
         }
 
         DrawHarvestingMinigameFrame(core);
