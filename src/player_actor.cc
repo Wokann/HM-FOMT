@@ -1408,12 +1408,9 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 4: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
         result = idle;
-        if (!empty) {
-            // Keep the original branch into the shared holding animation.
-            asm volatile("");
-            goto holding;
-        }
-        break;
+        if (empty)
+            break;
+        goto holding;
     }
     case 1:
     case 3:
@@ -2460,19 +2457,16 @@ extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
     slot.position = position;
 
     i32 animation;
-    // The empty constraints keep the down and left additions in their cases.
     switch (facing) {
     case FACING_DOWN:
     default:
         animation = variant + 0x650;
-        asm volatile("" : : "l"(animation));
         break;
     case FACING_UP:
         animation = variant + 0x652;
         break;
     case FACING_LEFT:
         animation = variant + 0x654;
-        asm volatile("" : : "l"(animation));
         break;
     case FACING_RIGHT:
         animation = variant + 0x656;
