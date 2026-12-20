@@ -307,8 +307,7 @@ GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveIm
     GameSceneEventIconRecord const * icons = controller->event_icon_records;
     u32 icon_count;
     do {
-        // Keep the active state across sprite construction for the initial upload flag.
-        register u32 state asm("sl") = icons->state;
+        u8 const state = icons->state;
         if (state == 1 && icons->location.map == world->data.map->map) {
             SmartPtr<GameSceneGroupSprite> * slot = &world->event_icon_sprites[index];
             // Two scopes keep the group destination and icon owner in their original slots.
@@ -319,7 +318,7 @@ GameSceneWorld * ConstructGameSceneWorld(GameSceneWorld * world, GameStateSaveIm
                 ReplaceChangeMapIcon(slot, icon);
             );
         }
-        ++icons;
+        std::advance(icons, 1);
         ++index;
         // Compare with the count directly, without folding it to the last index.
         icon_count = ARRAY_COUNT(controller->event_icon_records);
