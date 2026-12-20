@@ -1269,16 +1269,18 @@ void GameScene::FlashScreenColor(u32 color)
             u16 * blend = new (static_cast<void *>(&transfer)) u16;
             *blend = BLDCNT_TGT1_BG0 | (1 << 6)
                 | ((BLDCNT_TGT1_ALL & ~BLDCNT_TGT1_BG0) << 8);
-            current->display.registers.blend_control = *blend;
+            u16 & control = current->display.registers.blend_control;
+            control = *blend;
 
-            // Keep the zero in a register before the strength and alpha writes.
-            u32 frame = 0;
-            asm ("" : "+l"(frame));
-            current->screen_flash_strength = 16;
-            weight = 16 | (16 << 8);
+            // Share the initial zero so Thumb loads it after writing BLDCNT.
+            u32 zero = 0;
+            weight = zero;
+            u32 const strength = 16;
+            current->screen_flash_strength = strength;
+            weight |= strength | (strength << 8);
             *blend = weight;
             current->display.registers.blend_alpha = weight;
-            current->screen_flash_frame = frame;
+            current->screen_flash_frame = zero;
         }
         current->script_state = 0x1A;
     }
