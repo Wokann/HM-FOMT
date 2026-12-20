@@ -1,4 +1,5 @@
 #include "rgb5_blend_weights.h"
+#include "gbaio.h"
 #include <string.h>
 
 extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u16 const * first,
@@ -16,10 +17,10 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
     register AlignedColor const * secondary asm("r2") = second;
     AlignedColor * end = output + 16;
 
-    register u32 upper_red_blue asm("r5") = 0x7c1f0000;
+    register u32 upper_red_blue asm("r5") = RGB(31, 0, 31) << 16;
     register u32 lower_red_blue asm("r4") = upper_red_blue >> 16;
-    u32 const upper_green = 0x03e00000;
-    u32 const lower_green = 0x03e0;
+    u32 const lower_green = RGB(0, 31, 0);
+    u32 const upper_green = lower_green << 16;
 
     // Each iteration blends two RGB555 colors. Keep the packed channel
     // carries and read both input pairs before storing the output.
@@ -31,8 +32,8 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         scratch = second_pair & upper_red_blue;
         u32 const high_second = (second_pair & upper_green) | (scratch >> 16);
         register u32 weighted_sum asm("r12") = high_second * second_weight;
-        // Finish the upper product before fetching the other color pair.
-        asm ("" : : "r"(weighted_sum) : "memory");
+        // Keep the upper product in ip across the first palette load.
+        asm ("" : : "r"(weighted_sum));
 
         u32 colors;
         memcpy(&colors, primary, sizeof(colors));
@@ -49,7 +50,7 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
 
         u32 const first_lower_rb = first_pair & lower_red_blue;
         // Keep the upper channels live until the lower red and blue have been extracted.
-        asm ("" : : "r"(weighted_sum), "r"(scratch), "r"(first_channels));
+        asm ("" : : "r"(first_channels));
         first_pair &= lower_green;
         first_channels = first_lower_rb | (first_pair << 16);
 
