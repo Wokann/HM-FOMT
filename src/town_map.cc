@@ -503,8 +503,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
             text += gText_TownMap_PlayerFarmLabel;
         }
 
-        // Keep the save pointer in the original register across the actor and basket calls.
-        register GameStateSaveImage * save asm("r4") = core->save;
+        GameStateSaveImage * save = core->save;
         Farmer * farmer = &save->farmer;
         new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(farmer))
             ActorLocation(farmer->GetLocation());
@@ -520,7 +519,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
                 new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(dog))
                     ActorLocation(dog->GetLocation());
             }
-            AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(save + 1),
+            AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(core),
                 reinterpret_cast<ActorLocation *>(TOWN_MAP_LOCATION_SLOT(state)),
                 TOWN_MAP_MARKER_DOG);
         }
@@ -533,7 +532,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
                     new (InPlace, TOWN_MAP_LOCATION_SLOT(state) + TOWN_MAP_HALFWORD_DEPENDENCY(basket))
                         Location(basket->GetLocation());
                 }
-                AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(held + 1),
+                AddTownMapMarker(core + TOWN_MAP_HALFWORD_DEPENDENCY(core),
                     reinterpret_cast<Location *>(TOWN_MAP_LOCATION_SLOT(state)),
                     TOWN_MAP_MARKER_SHIPPING_BASKET);
             }
