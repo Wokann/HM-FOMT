@@ -842,14 +842,12 @@ i32 YodelRanchShopSceneCore::Run()
                 DrawShopMoney(this);
                 has_purchased = true;
                 dialog.ShowPortrait(TALK_PORTRAIT_BARLEY_NORMAL);
-                // Remove the two sale rows and the bell, reloading the list size after each pop.
-                if (catalog.count)
+                // Remove both sale rows and the purchased bell before restoring the sale options.
+                if (catalog.Size())
                     --catalog.count;
-                asm("" : : : "memory");
-                if (catalog.count)
+                if (catalog.Size())
                     --catalog.count;
-                asm("" : : : "memory");
-                if (catalog.count)
+                if (catalog.Size())
                     --catalog.count;
                 catalog.PushBack(7);
                 catalog.PushBack(8);
