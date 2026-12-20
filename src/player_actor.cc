@@ -2490,8 +2490,8 @@ static inline void DrawFootprint(PlayerSpriteSlot & slot, GameSceneSpriteDrawCon
 static inline void DrawWorldHeldSprite(GameSceneIndexedSprite & sprite,
     GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 priority, u32 sort_key)
 {
-    // Expand both held-item priorities from the same low register.
-    register u32 uniform_priority asm("r0") = priority;
+    // Use the same two-bit priority for all four source layers.
+    u8 const uniform_priority = priority;
     u32 priorities = uniform_priority | (uniform_priority << 2) |
         (uniform_priority << 4) | (uniform_priority << 6);
     sprite.Draw(context, x, y, priorities, sort_key);
