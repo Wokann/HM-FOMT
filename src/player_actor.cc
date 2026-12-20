@@ -2066,9 +2066,10 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
     if (IsHeldItemWrapped(held_item))
         return HELD_ITEM_PLACEMENT_THROW;
 
-    // Binding the water probe X coordinate keeps the two probe registers in order.
-    register i32 water_x asm("r9") = player->GetQ16X() >> 16;
-    i32 water_y = player->GetQ16Y() >> 16;
+    i32 water_x = player->GetQ16X() >> 16;
+    // Convert Y in place to keep the two water coordinates in their original register order.
+    i32 water_y = player->GetQ16Y();
+    water_y >>= 16;
     i32 x = water_x;
     i32 y = water_y;
 
