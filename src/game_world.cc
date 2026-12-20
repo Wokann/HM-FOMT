@@ -1141,25 +1141,18 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
             case WEATHER_TYPHOON:
             case WEATHER_SNOWSTORM:
                 switch (phase) {
-                case TIME_OF_DAY_PERIOD_NIGHT:
-                    // The first fill needs its own register scope before the morning colors.
-                    do {
-                        Rgb5BlendWeights weights;
-                        weights.Set(10, 20);
-                        u16 * destination = resource->transition_palettes[0].colors;
-                        {
-                            Rgb5BlendWeights const & packed_weights = weights;
-                            // Keep the night color in r3 through the fill of the first bank.
-                            register u32 night asm("r3") = RGB(9, 9, 9);
-                            u32 color = night;
-                            FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
-                            asm("" : : "r"(night));
-                            BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
-                        }
-                    } while (0);
+                case TIME_OF_DAY_PERIOD_NIGHT: {
+                    Rgb5BlendWeights weights;
+                    weights.Set(10, 20);
+                    u16 * destination = resource->transition_palettes[0].colors;
+                    Rgb5BlendWeights const & packed_weights = weights;
+                    u32 const color = RGB(9, 9, 9);
+                    FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
+                    BlendRgb5PaletteBank(destination, tint.colors, resource->base_palette.colors, packed_weights);
                     TINT_WORLD_BANK(NextSpritePaletteBank(resource->transition_palettes)->colors,
                         resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
                     break;
+                }
                 case TIME_OF_DAY_PERIOD_MORNING:
                     TINT_WORLD_BANK(resource->transition_palettes[0].colors,
                         resource, 9, 21, RGB(10, 29, 6), FillTransitionTint);
