@@ -465,7 +465,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         }
 
         u32 marker = 0;
-        IndexedResourceResult * entries = snapshot;
+        IndexedResourceResult const & entries = *snapshot;
         do {
             u16 const * id = marker_ids + marker;
             new (InPlace, returned) IndexedResourceResult(
@@ -473,19 +473,12 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
             IndexedResourceResult * resolved = new (InPlace, state.resolved_entries) IndexedResourceResult(
                 reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
             u32 entry = 0;
-            u32 count;
-            {
-                IndexedResourceEntry const * data = resolved->entries;
-                u32 present = 0;
-                if (data != nullptr)
-                    present = snapshot->entry_count;
-                count = present;
-            }
+            u32 const count = resolved->entries ? snapshot->entry_count : 0;
             // Retain the bounds value across the outer counter increment.
             marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
             while (entry < count) {
                 // Keep the entry address in r1 for the group index load.
-                register IndexedResourceEntry const * record asm("r1") = &entries->entries[entry];
+                register IndexedResourceEntry const * record asm("r1") = &entries[entry];
                 u16 const group_id = record->group_index;
                 u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry);
                 new (InPlace, state.marker_group + output) IndexedResourceGroupResult(
