@@ -174,8 +174,8 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&shop->state);
         IndexedResourcePaletteRange const & colors = cursor.palettes;
         IndexedResourcePaletteBank const * data = colors.GetData();
-        u32 bank = shop->cursor_palette.GetIndex();
-        u32 bytes = colors.GetByteCount();
+        u32 const & bank = shop->cursor_palette.GetIndex();
+        u32 const & bytes = colors.GetByteCount();
         HardwareDmaQueue * queue = dma;
         queue->PushBack(MakeShopTransfer(transfer, data, OBJ_PLTT_BANKS[bank], bytes));
     }
@@ -184,8 +184,8 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&shop->state);
         IndexedResourcePaletteRange const & colors = navigation_arrow.palettes;
         IndexedResourcePaletteBank const * data = colors.GetData();
-        u32 bank = shop->navigation_arrow_palette.GetIndex();
-        u32 bytes = colors.GetByteCount();
+        u32 const & bank = shop->navigation_arrow_palette.GetIndex();
+        u32 const & bytes = colors.GetByteCount();
         HardwareDmaQueue * queue = dma;
         queue->PushBack(MakeShopTransfer(transfer, data, OBJ_PLTT_BANKS[bank], bytes));
     }
@@ -194,14 +194,11 @@ void InitializeShopScreenDisplay(ShopScreenCore * shop)
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&shop->state);
         IndexedResourcePaletteRange const & colors = quantity_arrow.palettes;
         IndexedResourcePaletteBank const * data = colors.GetData();
-        u32 bank = shop->quantity_arrow_palette.GetIndex();
-        u32 bytes = colors.GetByteCount();
+        u32 const & bank = shop->quantity_arrow_palette.GetIndex();
+        u32 const & bytes = colors.GetByteCount();
         HardwareDmaQueue * queue = dma;
         queue->PushBack(MakeShopTransfer(transfer, data, OBJ_PLTT_BANKS[bank], bytes));
     }
-
-    // Keep digit, text size and transfer temporaries in their original spill order.
-    KeepThumbStackOrder<8>();
 }
 
 extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
