@@ -189,8 +189,8 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             u32 flags = DISPCNT_BG0_ON << layer;
             // Preserve the low-register copy of the window mask before accessing DISPCNT.
             register u32 window asm("r3") = EnableWindow0;
-            register u32 mask asm("r1");
-            asm ("" : "=l"(mask) : "0"(window));
+            u32 mask = window;
+            asm ("" : : "l"(window));
             flags |= mask;
             register HardwareDisplayState * target asm("r5") = display;
             target->registers.control.dispcnt |= flags;
@@ -227,11 +227,10 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             {
                 i32 y_coordinate = static_cast<i16>(position.y);
                 i32 center = (y_coordinate + (y_coordinate + height)) / 2;
-                // Keep the height in a low register for the signed division bias.
-                register u32 extent asm("r3") = open_height;
+                // Keep a low-register copy live through the signed division by two.
+                register i32 extent asm("r3") = open_height;
+                y = center - open_height / 2;
                 asm ("" : : "l"(extent));
-                register i32 sign asm("r0") = extent >> 31;
-                y = center - ((open_height + sign) >> 1);
             }
             open_width = (width * opening_frame) / 9;
             x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
