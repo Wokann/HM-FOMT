@@ -146,12 +146,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
     u32 const WindowAllLayers = 0x3F;
 
     UiTextWindowRegisterStaging staging;
-    i32 upload_mode, empty;
-    u32 opening_frame;
-    u16 previous_y;
-    u8 configuration;
-    i32 background_mask;
-    u16 * window_inside;
+    i32 upload_mode;
 
     switch (phase) {
     case HIDDEN:
@@ -171,16 +166,15 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
     }
 
     HardwareLinkedList * pending = &pending_uploads;
-    empty = 0;
-    if (pending->first == &pending->sentinel)
-        empty = 1;
+    bool const empty = (pending->first == &pending->sentinel);
     if (!empty)
         uploads->Splice(pending);
 
     if (phase) {
+        u32 opening_frame;
         i32 open_height = 0;
         // This packed byte supplies both the background index and the screen block.
-        configuration = *(reinterpret_cast<u8 const *>(this)
+        u8 const configuration = *(reinterpret_cast<u8 const *>(this)
             + offsetof(UiTextWindow, height) + sizeof(height));
         i32 const layer = background;
 
@@ -209,8 +203,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0HOFS) = staging.output.value;
             {
                 UiTextWindowRegisterStaging & saved = staging;
-                previous_y = position.y;
-                saved.output.value = -static_cast<i32>(previous_y);
+                saved.output.value = -static_cast<i32>(position.y);
                 display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0VOFS) = saved.output.value;
                 // Retain the frame register used by both open-size calculations.
                 THUMB_REGISTER_SCOPE(4, opening_frame = frame);
@@ -221,7 +214,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         if (opening_frame > 8) {
             staging.output.value = (position.x << 8) | (position.x + width);
             display->registers.window_horizontal[0] = staging.output.value;
-            staging.output.value = (previous_y << 8) | (previous_y + height);
+            staging.output.value = (position.y << 8) | (position.y + height);
             display->registers.window_vertical[0] = staging.output.value;
         } else {
             i32 y;
@@ -243,11 +236,10 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             display->registers.window_vertical[0] = staging.output.value;
         }
 
-        {
-            staging.output.value = WindowAllLayers;
-            window_inside = &display->registers.window_inside;
-            *window_inside = staging.output.value;
-        }
+        staging.output.value = WindowAllLayers;
+        display->registers.window_inside = staging.output.value;
+
+        i32 background_mask;
         {
             UiTextWindowRegisterStaging & saved = staging;
             background_mask = saved.background_configuration;
@@ -259,7 +251,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         upload_mode = mode;
         if (upload_mode == 2) {
             // Keep the inside mask in its original register through the blend write.
-            THUMB_REGISTER_SCOPE(3, *window_inside |= WindowBlend);
+            THUMB_REGISTER_SCOPE(3, display->registers.window_inside |= WindowBlend);
             {
                 u32 const blend = background_mask | (1u << 6)
                     | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
