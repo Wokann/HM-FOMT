@@ -28,11 +28,6 @@ SpecialMerchantShopSceneCore::~SpecialMerchantShopSceneCore()
 {
 }
 
-static inline SpecialMerchantShopCatalogEntry GetSpecialMerchantShopCatalogEntry(u32 selection)
-{
-    return gSpecialMerchantShopCatalog[selection];
-}
-
 static inline void AssignArticleIcon(IndexedResourceGroupResult & group, IndexedResourceGroupResult const & icon)
 {
     // Keep the article return slot live across the copy so its address is hoisted before the catalog cursor.
@@ -75,7 +70,8 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
             // Keep the catalog cursor in a high register across both icon lookups.
             THUMB_REGISTER_SCOPE(3, asm ("" : : "r"(selection)));
             row.y = tile_row * 8;
-            SpecialMerchantShopCatalogEntry entry = GetSpecialMerchantShopCatalogEntry(*selection);
+            SpecialMerchantShopCatalogEntry entry;
+            entry = gSpecialMerchantShopCatalog[*selection];
             catalog_count = &catalog.count;
 
             if (entry.item_id != SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL) {
