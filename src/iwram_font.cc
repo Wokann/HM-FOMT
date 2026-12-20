@@ -39,7 +39,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 
         u32 const previous_left_edge = previous_left >> 28;
         u32 const previous_right_shadow = previous_right << 4;
-        u32 previous_left_shadow = previous_left << 4;
+        u32 const previous_left_shadow = previous_left << 4;
 
         do {
             if ((packet & bit) != 0)
@@ -53,15 +53,14 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         // Carry the overflow pixel from the left tile into the right tile.
         right = (right << 4) | (left >> 28);
         left <<= 4;
-        // Stage the offset in r2 so r1 can hold the finished tile until the store.
-        register u32 offset_right asm("r2") = (right << 4) | previous_left_edge;
+        u32 const offset_right = (right << 4) | previous_left_edge;
 
         // The current edge also contributes to the shadow in the right tile.
-        u32 const left_edge = left >> 28;
-        u32 shadow = left_edge | previous_right_shadow;
-        shadow = (offset_right | shadow) & ~right;
-        register u32 composite_right asm("r1") = right | (shadow << 1);
-        shadow = (previous_left_shadow | (left << 4)) & ~left;
+        u32 const edge_shadow = (left >> 28) | previous_right_shadow;
+        u32 shadow = (offset_right | edge_shadow) & ~right;
+        u32 const composite_right = right | (shadow << 1);
+        shadow = previous_left_shadow | (left << 4);
+        shadow &= ~left;
         previous_right = right;
         ++line;
         row[FONT_TILE_ROWS] = composite_right;
@@ -80,8 +79,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
     ++row;
     row = NextGlyphTileRow(row, line);
     if (line < 2 * FONT_TILE_ROWS) {
-        // Use r2 for both blank tile stores after writing the bottom shadow.
-        register u32 zero asm("r2") = previous_right;
+        u32 const zero = previous_right;
         do {
             row[FONT_TILE_ROWS] = zero;
             ++line;
