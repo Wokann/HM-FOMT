@@ -28,8 +28,6 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 
     // Load each aligned word once, then shift out completed rows.
     u32 packet;
-    u32 last_right_shift;
-    u32 last_left_edge;
     do {
         // Keep the left ink in ip during the two conditional pixel updates.
         register u32 pixel asm("r1") = 1;
@@ -56,19 +54,14 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         } while (bit != 0);
 
         // Carry the overflow pixel from the left tile into the right tile.
-        // Separate the shifts so the carry and shadow survive the row stores.
-        u32 spill = left >> 28;
-        asm ("" : "+r"(spill));
-        right = spill | (right << 4);
+        right = (right << 4) | (left >> 28);
         left <<= 4;
-        register u32 shifted_right asm("r8") = right << 4;
-        asm ("" : "+r"(shifted_right));
-        register u32 offset_right asm("r2") = shifted_right | previous_left_edge;
+        register u32 offset_right asm("r2") = (right << 4) | previous_left_edge;
 
         // Reuse the edge register after combining the previous row.
         previous_left_edge = left >> 28;
-        register u32 offset_left asm("r3") = previous_left_edge | previous_right;
-        register u32 right_shadow asm("r3") = (offset_right | offset_left) & ~right;
+        register u32 right_shadow asm("r3") = previous_left_edge | previous_right;
+        right_shadow = (offset_right | right_shadow) & ~right;
         register u32 composite_right asm("r1") = right | (right_shadow << 1);
         previous_right = right;
         ++line;
@@ -78,11 +71,9 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         ++row;
         previous_left = left;
         row = NextGlyphTileRow(row, line);
-        last_right_shift = shifted_right;
-        last_left_edge = previous_left_edge;
     } while (line <= 13);
 
-    u32 right_bottom = last_right_shift | last_left_edge;
+    u32 right_bottom = (previous_right << 4) | (previous_left >> 28);
     // Reuse the previous row register for the final clear.
     register u32 fill asm("r9") = 0;
     right_bottom <<= 1;
