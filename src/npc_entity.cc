@@ -374,15 +374,13 @@ void ANpcEntity::UpdateSchedule(i32 refresh_kind)
         }
         if (refresh_kind > 1)
             *wait = 0;
-        {
-            u32 use_x = 0;
-            if (!speed_point->is_y_coord)
-                use_x = 1;
-            direction = use_x;
-        }
-        offset = speed_point->coord - y;
-        if (direction)
-            offset = speed_point->coord - x;
+        bool target_on_x = false;
+        if (!speed_point->is_y_coord)
+            target_on_x = true;
+
+        // Copy the axis before computing the offset to preserve the original register transfer.
+        bool const horizontal = target_on_x;
+        offset = speed_point->coord - (target_on_x ? x : y);
         if (*wait == 0 && offset != 0) {
             i32 speed;
             if (!movement_pause_frames)
@@ -391,7 +389,7 @@ void ANpcEntity::UpdateSchedule(i32 refresh_kind)
                 speed = 0;
             if (speed_point->speed)
                 speed *= speed_point->speed;
-            if (direction) {
+            if (horizontal) {
                 if (offset < 0) {
                     direction = FACING_LEFT;
                     x_speed_q16 = -speed;
@@ -405,8 +403,7 @@ void ANpcEntity::UpdateSchedule(i32 refresh_kind)
                     direction = FACING_UP;
                     y_speed_q16 = -speed;
                 } else {
-                    // Materialize the facing separately from the earlier axis test.
-                    asm ("" : "=l"(direction) : "0"(static_cast<u32>(FACING_DOWN)));
+                    direction = FACING_DOWN;
                     y_speed_q16 = speed;
                 }
                 x_speed_q16 = 0;
@@ -415,7 +412,7 @@ void ANpcEntity::UpdateSchedule(i32 refresh_kind)
             if (!movement_pause_frames)
                 moving = 1;
         } else {
-            if (direction)
+            if (horizontal)
                 x = speed_point->coord;
             else
                 y = speed_point->coord;
