@@ -170,12 +170,10 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     ShopScreenRow * current = first;
     u32 const size = list->count;
     do {
-        // Keep the first comparison on the loop bound rather than the saved end.
-        bool const range_empty = (current == stop);
-        (void)range_empty;
-        if (current == stop)
+        ShopScreenRow * const entry = current;
+        if (entry == stop)
             break;
-        current->~ShopScreenRow();
+        entry->~ShopScreenRow();
     } while (++current != stop);
     list->count = size - (last - first);
 

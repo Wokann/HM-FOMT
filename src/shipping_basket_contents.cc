@@ -50,12 +50,10 @@ void ShippingBasketContents::Clear()
     u8 * current = first;
     u32 const previous_size = count;
     do {
-        // Keep the first comparison through agbcp's CSE pass.
-        bool const range_empty = (current == range_end);
-        (void)range_empty;
-        if (current == range_end)
+        u8 * const entry = current;
+        if (entry == range_end)
             break;
-        current->~u8();
+        entry->~u8();
     } while (++current != range_end);
     count = previous_size - (last - first);
 }

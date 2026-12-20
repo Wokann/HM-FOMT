@@ -116,12 +116,10 @@ void BlacksmithShopSceneCore::DrawCatalog()
     ShopScreenRow * it = first;
     u32 const count = list->count;
     do {
-        // Keep the initial comparison on the same iterators as the loop back edge.
-        bool const range_empty = (it == end);
-        (void)range_empty;
-        if (it == end)
+        ShopScreenRow * const entry = it;
+        if (entry == end)
             break;
-        it->~ShopScreenRow();
+        entry->~ShopScreenRow();
     } while (++it != end);
     u32 removed = 0;
     std::distance(first, last, removed);

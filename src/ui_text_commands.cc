@@ -12,12 +12,10 @@ bool UiDmaTransferCommand::Run()
         DmaTransferDescriptor * current = first;
         u32 const saved_count = static_cast<u32 const volatile &>(transfers->count);
         do {
-            // Keep the first comparison on the loop cursor through agbcp's CSE pass.
-            bool const range_empty = (current == range_end);
-            (void)range_empty;
-            if (current == range_end)
+            DmaTransferDescriptor * const entry = current;
+            if (entry == range_end)
                 break;
-            current->~DmaTransferDescriptor();
+            entry->~DmaTransferDescriptor();
         } while (++current != range_end);
         transfers->count = saved_count - (last - first);
     }
