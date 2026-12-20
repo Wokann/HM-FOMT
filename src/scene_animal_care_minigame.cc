@@ -1435,20 +1435,13 @@ extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
     }
 }
 
-struct ResultTileTransfer : DmaTransferDescriptor {
-    ResultTileTransfer(void const * source, void * destination, u32 bytes)
-    {
-        SetCopy(source, destination, bytes);
-    }
-};
-
-static inline void QueueResultTransfer(HardwareDmaQueue * queue, ResultTileTransfer const & transfer)
+// Passing the byte count by reference preserves the score screen stack layout.
+static inline void QueueResultTransfer(HardwareDmaQueue * queue, void const * source, void * destination,
+    u32 const & bytes)
 {
-    DmaTransferDescriptor const * element = &transfer;
-    // Keep both barriers around submission to preserve Thumb spill order for the nine DMA copies.
-    asm("");
-    queue->Append<true>(*element);
-    asm("");
+    DmaTransferDescriptor transfer;
+    transfer.SetCopy(source, destination, bytes);
+    queue->Append<true>(transfer);
 }
 
 struct AnimalCareScoreRows {
@@ -1552,9 +1545,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         u32 tile = i * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
         // Keep the queue live separately while constructing the transfer.
         HardwareDmaQueue * target = queue;
-        ResultTileTransfer transfer(buffer, OBJ_VRAM_TILES[tile],
-                                    core->result_tiles[i].TileBytes());
-        QueueResultTransfer(target, transfer);
+        QueueResultTransfer(target, buffer, OBJ_VRAM_TILES[tile],
+            core->result_tiles[i].TileBytes());
         FillHardwareDma3(0, &core->result_sprites[i], sizeof(core->result_sprites[i]));
         if (i != 2) {
             core->result_sprites[i] = InitializeMosaicSpriteOam(
@@ -1585,8 +1577,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
-        QueueResultTransfer(
-            queue, ResultTileTransfer(source, OBJ_VRAM_TILES[tile + LEFT_SCORE_SPRITE_TILES], bytes));
+        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile + LEFT_SCORE_SPRITE_TILES], bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -1596,7 +1587,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         u32 bytes = palette.GetByteCount();
         {
             HardwareDmaQueue * target = queue;
-            QueueResultTransfer(target, ResultTileTransfer(source, OBJ_PLTT_BANKS[9], bytes));
+            QueueResultTransfer(target, source, OBJ_PLTT_BANKS[9], bytes);
         }
     }
 
@@ -1619,8 +1610,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.result_score.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
-        QueueResultTransfer(
-            queue, ResultTileTransfer(source, OBJ_VRAM_TILES[tile + RIGHT_SCORE_SPRITE_TILES], bytes));
+        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile + RIGHT_SCORE_SPRITE_TILES], bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -1630,7 +1620,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         u32 bytes = palette.GetByteCount();
         {
             HardwareDmaQueue * target = queue;
-            QueueResultTransfer(target, ResultTileTransfer(source, OBJ_PLTT_BANKS[11], bytes));
+            QueueResultTransfer(target, source, OBJ_PLTT_BANKS[11], bytes);
         }
     }
 
@@ -1660,7 +1650,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         IndexedResourceTileUnit const * source = tiles.data;
         u32 tile = core->tiles.reaction.GetTileIndex();
         u32 bytes = tiles.GetByteCount();
-        QueueResultTransfer(queue, ResultTileTransfer(source, OBJ_VRAM_TILES[tile], bytes));
+        QueueResultTransfer(queue, source, OBJ_VRAM_TILES[tile], bytes);
     }
     {
         HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
@@ -1670,7 +1660,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
         u32 bytes = palette.GetByteCount();
         {
             HardwareDmaQueue * target = queue;
-            QueueResultTransfer(target, ResultTileTransfer(source, OBJ_PLTT_BANKS[12], bytes));
+            QueueResultTransfer(target, source, OBJ_PLTT_BANKS[12], bytes);
         }
     }
 
@@ -1747,9 +1737,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                         u32 tile = score_row * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
                         // Keep the queue live separately while constructing the transfer.
                         HardwareDmaQueue * target = queue;
-                        ResultTileTransfer transfer(buffer, OBJ_VRAM_TILES[tile],
-                                                    core->result_tiles[score_row].TileBytes());
-                        QueueResultTransfer(target, transfer);
+                        QueueResultTransfer(target, buffer, OBJ_VRAM_TILES[tile],
+                            core->result_tiles[score_row].TileBytes());
                     }
                     if (displayed_scores[score_row] == final_scores[score_row])
                         ++score_row;
@@ -1770,9 +1759,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
                             u32 tile = i * TILES_PER_SCORE_ROW + core->tiles.result_score.GetTileIndex();
                             // Keep the queue live separately while constructing the transfer.
                             HardwareDmaQueue * target = queue;
-                            ResultTileTransfer transfer(buffer, OBJ_VRAM_TILES[tile],
-                                                        core->result_tiles[i].TileBytes());
-                            QueueResultTransfer(target, transfer);
+                            QueueResultTransfer(target, buffer, OBJ_VRAM_TILES[tile],
+                                core->result_tiles[i].TileBytes());
                         }
                     }
                     if (displayed_scores[0] == final_scores[0] && displayed_scores[1] == final_scores[1]
