@@ -75,10 +75,8 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
         u32 label_index;
         if (input_enabled)
         {
-            u32 const repeated = input->repeated;
-            HardwareKeySnapshot keys = { repeated };
-            // Keep the direction bits separate from the repeated A button test.
-            asm("" : "+l"(keys.value));
+            HardwareKeySnapshot const repeated = { input->repeated };
+            HardwareKeySnapshot const keys(repeated);
             if (keys.buttons.left | keys.buttons.right)
             {
                 if (keys.value & DPAD_LEFT)
@@ -100,7 +98,7 @@ u32 MainMenuWidget::UpdateImpl(HardwareInputState const * input, HardwareSpriteB
                 label = gMenuEntryLabels[selection];
                 blink_frame = 20;
             }
-            else if ((repeated & A_BUTTON) && music)
+            else if ((keys.value & A_BUTTON) && music)
                 music->Start(AUDIO_SFX_MENU_CONFIRM);
         }
 
