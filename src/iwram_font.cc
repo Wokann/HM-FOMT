@@ -12,7 +12,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 {
     uptr source_address = reinterpret_cast<uptr>(glyph);
     u32 * row = *destination;
-    // Keep the row counter independent of the preceding shadow, even at zero.
+    // Keep the row counter in r5 and the previous right tile in r9 even when both start at zero.
     register u32 previous_right asm("r9") = 0;
     u32 previous_left = 0;
     register u32 line asm("r5") = 0;
@@ -29,7 +29,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
     // Load each aligned word once, then shift out completed rows.
     u32 packet;
     do {
-        // Keep the left ink in ip during the two conditional pixel updates.
+        // Keep the pixel mask in r1 and the left ink in ip during both pixel updates.
         register u32 pixel asm("r1") = 1;
         u32 bit = 0x80;
         register u32 left asm("r12") = 0;
@@ -40,8 +40,8 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
             packet >>= 16;
         source_address += 2;
 
-        register u32 previous_left_edge asm("r7") = previous_left >> 28;
-        previous_right <<= 4;
+        u32 const previous_left_edge = previous_left >> 28;
+        u32 const previous_right_shadow = previous_right << 4;
         u32 previous_left_shadow = previous_left << 4;
 
         do {
@@ -56,11 +56,12 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         // Carry the overflow pixel from the left tile into the right tile.
         right = (right << 4) | (left >> 28);
         left <<= 4;
+        // Stage the offset in r2 so r1 can hold the finished tile until the store.
         register u32 offset_right asm("r2") = (right << 4) | previous_left_edge;
 
-        // Reuse the edge register after combining the previous row.
-        previous_left_edge = left >> 28;
-        register u32 shadow asm("r3") = previous_left_edge | previous_right;
+        // The current edge also contributes to the shadow in the right tile.
+        u32 const left_edge = left >> 28;
+        u32 shadow = left_edge | previous_right_shadow;
         shadow = (offset_right | shadow) & ~right;
         register u32 composite_right asm("r1") = right | (shadow << 1);
         previous_right = right;
@@ -84,6 +85,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
     ++row;
     row = NextGlyphTileRow(row, line);
     if (line <= 15) {
+        // Use r2 for both blank tile stores after writing the bottom shadow.
         register u32 zero asm("r2") = previous_right;
         do {
             row[FONT_TILE_ROWS] = zero;
