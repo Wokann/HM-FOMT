@@ -42,19 +42,20 @@
 struct PACKED ScheduleWeekday {
     u32 value : 3;
 
-    explicit ScheduleWeekday(u32 days)
+    ScheduleWeekday(u32 day, u32 season, u32 cycle_year)
     {
+        cycle_year += 6;
+        // Preserve the unused bits of the packed byte across the weekday calculation.
+        u32 raw;
+        asm ("" : "=r"(raw));
+        u32 days = day + (season * 30 + cycle_year * 120);
         if (days > DAY_OF_WEEK_SATURDAY)
             days %= DAY_OF_WEEK_SATURDAY + 1;
 
-        // Replace only the low three bits of r6, preserving its upper bits.
-        register u32 raw asm("r6");
-        asm ("" : "=l"(raw));
         u32 upper = ~7u;
         u32 const weekday = days & 7;
         upper &= raw;
-        raw = upper | weekday;
-        reinterpret_cast<u8 &>(*this) = raw;
+        reinterpret_cast<u8 &>(*this) = upper | weekday;
     }
 };
 
@@ -65,9 +66,7 @@ GameDayDate::GameDayDate(GameCalendar const & calendar)
     u32 cycle_year = calendar.year.GetCycleYear();
     u32 season = calendar.date.GetSeason();
     u32 day = calendar.date.GetDay();
-    cycle_year += 6;
-    day += season * 30 + cycle_year * 120;
-    ScheduleWeekday weekday(day);
+    ScheduleWeekday weekday(day, season, cycle_year);
     // Retain the native callee-save set selected for the packed temporaries.
     __asm__ volatile ("" : : : "r9", "sl");
     u32 year = calendar.GetYear(200);
