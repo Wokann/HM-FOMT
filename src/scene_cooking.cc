@@ -1892,13 +1892,13 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
 #if defined(REGION_JP)
     for (i32 i = 0; i < 11; ++i) {
         scratch[0] = gText_Cooking_Recipe_ListTitle[i * 2];
-        // Keep the character address in a low register across the glyph clear.
-        asm("" : : "l"(&scratch[0]));
         if (scratch[0] != 0) {
             scratch[1] = gText_Cooking_Recipe_ListTitle[i * 2 + 1];
             glyph.Clear();
-            u32 lead = scratch[0] << 8;
-            glyph.DrawCharacterExt(0, 0, scratch[1] | lead, 0, 1);
+            // Reload the lead byte after clearing the glyph buffer.
+            u8 const volatile & lead = scratch[0];
+            u32 const high = lead << 8;
+            glyph.DrawCharacterExt(0, 0, scratch[1] | high, 0, 1);
             CopyHardwareDma3(glyph.TileData(),
                 OBJ_VRAM_TILES[core->label_tiles.GetTileIndex() + i * 4],
                 glyph.TileBytes());
@@ -2290,13 +2290,13 @@ extern "C" void InitializeCookingIngredientSelection(CookingSceneCore * core)
     u8 character[2];
     for (i32 i = 0; i < 11; ++i) {
         character[0] = gText_Cooking_Recipe_StorageHeader[i * 2];
-        // Keep the Shift-JIS pair together in a low register for glyph drawing.
-        asm("" : : "l"(&character[0]));
         if (character[0] != 0) {
             character[1] = gText_Cooking_Recipe_StorageHeader[i * 2 + 1];
             glyph.Clear();
-            u32 lead = character[0] << 8;
-            glyph.DrawCharacterExt(0, 0, character[1] | lead, 0, 1);
+            // Reload the lead byte after clearing the glyph buffer.
+            u8 const volatile & lead = character[0];
+            u32 const high = lead << 8;
+            glyph.DrawCharacterExt(0, 0, character[1] | high, 0, 1);
             CopyHardwareDma3(glyph.TileData(),
                 OBJ_VRAM_TILES[core->label_tiles.GetTileIndex() + i * 4],
                 glyph.TileBytes());
