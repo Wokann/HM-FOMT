@@ -225,8 +225,8 @@ EC inline void DrawUiTextRows(UiTextRowOutput * object, HardwareSpriteBufferStat
                 UiTextRowEntry & entry = line->Entry(column);
                 HardwareSpriteOamSlot attributes = { { 0 } };
                 attributes.bits.mosaic = 1;
-                attributes.bits.shape = 1;
-                attributes.bits.size = 2;
+                attributes.bits.shape = ST_OAM_H_RECTANGLE;
+                attributes.bits.size = ST_OAM_SIZE_2;
                 if (entry.state.HasHandle())
                     attributes.bits.tile_index = entry.state.GetTileIndex();
                 else
@@ -306,17 +306,6 @@ UiStatePayload::~UiStatePayload()
 {
 }
 
-struct UiSpriteWordPair {
-    u32 position_and_mode;
-    u32 tile_palette_and_matrix;
-};
-
-union UiSpriteAttributes {
-    UiSpriteWordPair pair;
-    HardwareSpriteOamEntry fields;
-    u64 packed;
-};
-
 #define WRITE_UI_DISPLAY_HALFWORD(destination, flags) \
     { \
         HardwareDisplayRegisterValue temporary; \
@@ -369,7 +358,6 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
     HardwareDisplayState * display, HardwareLinkedList * queue,
     HardwareInterruptList * events, HardwareMusicPlayerSlot * sound)
 {
-    UiSpriteAttributes row_template;
     u16 pressed = keys->pressed;
     u16 repeated = keys->repeated;
     UiTextInputAdapter text_input(pressed, allow_resume);
@@ -475,28 +463,25 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 QueueUiCopy(records, pixels, OBJ_VRAM_TILES[tile], frame.tiles.GetByteCount());
             }
 
-            UiSpriteAttributes cursor;
-            // Copy the archived OAM record as two words before applying unsigned screen coordinates.
-            cursor.packed = *reinterpret_cast<u64 const *>(frame.sprites.data);
+            // The archive stores signed offsets, but the hardware cursor uses unsigned OAM coordinates.
+            HardwareSpriteOamEntry cursor = *reinterpret_cast<HardwareSpriteOamEntry const *>(frame.sprites.data);
             if (state == UI_WINDOW_CHOICES) {
                 UiTextLayoutPosition const position = GetUiChoiceLayoutPosition(choice_layout, choice_index);
-                u32 y = cursor.fields.y + 115;
-                cursor.fields.y = y + position.row * 17;
-                u32 x = cursor.fields.x + 8;
-                cursor.fields.x = x + position.column * 8;
+                u32 y = cursor.y + 115;
+                cursor.y = y + position.row * 17;
+                u32 x = cursor.x + 8;
+                cursor.x = x + position.column * 8;
             } else {
-                cursor.fields.x = cursor.fields.x + 236;
-                cursor.fields.y = cursor.fields.y + 160;
+                cursor.x = cursor.x + 236;
+                cursor.y = cursor.y + 160;
                 if (!update.flags.entry_advanced && update.flags.group_changed
                     && (sound_flags.enabled & UI_SOUND_WAIT) && sound)
                     sound->Start(AUDIO_SFX_PAGE_ADVANCE);
             }
-            cursor.fields.tile.palette_bank = palette.GetIndex();
-            cursor.fields.tile.index = background_state.GetTileIndex();
-            cursor.fields.mosaic = 1;
-            sprites->AppendSprite(cursor.fields);
-            // Keep the reused row template stack slot allocated in the cursor block.
-            asm("" : "=m"(row_template));
+            cursor.tile.palette_bank = palette.GetIndex();
+            cursor.tile.index = background_state.GetTileIndex();
+            cursor.mosaic = 1;
+            sprites->AppendSprite(cursor);
         }
 
         u16 horizontal_scroll = 0;
@@ -518,79 +503,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
 
         u32 progress = window_animation_frame;
         if (progress >= UI_WINDOW_ANIMATION_FRAMES) {
-            {
-                UiTextRowOutput * text_output = &output;
-                ObjPaletteCollectionEntry * text_palette = text_output->palette;
-                i32 palette_bank = text_palette->GetIndex();
-                if (palette_bank >= 0) {
-                    UiSpriteAttributes sprite;
-                    i32 next_row, sprite_y;
-                    u32 mosaic;
-                    i32 row = 0;
-                    i32 screen_y = 107;
-                    do {
-                        i32 const palette_bits = palette_bank << 4;
-                        i32 physical_row = row + text_output->top_row;
-                        if (physical_row > 2)
-                            physical_row -= 3;
-                        UiTextRowEntry * entries = text_output->rows[physical_row]->entries;
-                        i32 x = 8;
-                        next_row = row + 1;
-                        i32 const next_y = screen_y + 17;
-                        HardwareSpriteOamEntry * current = &sprite.fields;
-                        {
-                            // The tile lookup advances the state address separately from the entry handle.
-                            u8 * tile_allocation = reinterpret_cast<u8 *>(&entries[0].state);
-                            UiTextRowEntry * entry = entries;
-                            i32 column = 6;
-                            do {
-                                row_template.packed = 0;
-                                mosaic = 0x1000;
-                                row_template.pair.position_and_mode =
-                                    ((((row_template.pair.position_and_mode | mosaic) & 0xFFFF3FFF) | 0x4000)
-                                    & 0x3FFFFFFF) | 0x80000000;
-                                ObjTileCollectionEntry const & allocation = entry->state;
-                                if (allocation.HasHandle()) {
-                                    u32 tile = (::GetObjTileIndex(tile_allocation, allocation.handle) << 22) >> 22;
-                                    u32 field_mask = 0xFFFFFC00;
-                                    row_template.pair.tile_palette_and_matrix =
-                                        (row_template.pair.tile_palette_and_matrix & field_mask) | tile;
-                                } else {
-                                    u32 field_mask = 0xFFFFFCFF;
-                                    field_mask &= row_template.pair.position_and_mode;
-                                    row_template.pair.position_and_mode = field_mask | 0x200;
-                                }
-                                sprite.packed = row_template.packed;
-                                {
-                                    u32 y, field_mask;
-                                    sprite_y = screen_y;
-                                    y = static_cast<u8>(sprite_y);
-                                    field_mask = 0xFFFFFF00;
-                                    sprite.pair.position_and_mode =
-                                        (sprite.pair.position_and_mode & field_mask) | y;
-                                }
-                                current->x = x;
-                                // Only the high byte of attribute 2 is updated for the palette.
-                                u8 & palette_byte = reinterpret_cast<u8 *>(&current->tile)[1];
-                                palette_byte = (palette_byte & 15) | palette_bits;
-                                sprites->AppendSprite(sprite.fields);
-
-                                tile_allocation += sizeof(UiTextRowEntry);
-                                ++entry;
-                                --column;
-                                x += 32;
-                            } while (column >= 0);
-                        }
-                        row = next_row;
-                        // Preserve the row position's register across the inner loop.
-                        do {
-                            screen_y = next_y;
-                        } while (0);
-                        // Clear the scratch Y value between rows to preserve the stack slots.
-                        sprite_y = 0;
-                    } while (row <= 2);
-                }
-            }
+            DrawUiTextRows(&output, sprites);
 
             queue->Append(&output_command);
             WRITE_UI_DISPLAY_HALFWORD(display->registers.window_horizontal[0], 0x00F0);
@@ -672,21 +585,19 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
                 }
 
                 {
-                    UiSpriteAttributes sprite;
-                    sprite.packed = 0;
-                    sprite.fields.y = 84;
-                    sprite.fields.x = 136;
-                    sprite.fields.shape = ST_OAM_H_RECTANGLE;
-                    sprite.fields.size = ST_OAM_SIZE_2;
-                    sprite.fields.tile.index = choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE;
-                    sprite.fields.tile.palette_bank = palette.GetIndex();
-                    sprite.fields.mosaic = 1;
+                    HardwareSpriteOamEntry sprite = { 0 };
+                    sprite.y = 84;
+                    sprite.x = 136;
+                    sprite.shape = ST_OAM_H_RECTANGLE;
+                    sprite.size = ST_OAM_SIZE_2;
+                    sprite.tile.index = choice_state.GetTileIndex() + UI_NAMEPLATE_FIRST_TILE;
+                    sprite.tile.palette_bank = palette.GetIndex();
+                    sprite.mosaic = 1;
                     u32 index = 0;
-                    HardwareSpriteOamEntry & attributes = sprite.fields;
                     do {
-                        sprites->AppendSprite(sprite.fields);
-                        attributes.x += 32;
-                        attributes.tile.index += 8;
+                        sprites->AppendSprite(sprite);
+                        sprite.x += 32;
+                        sprite.tile.index += 8;
                     } while (++index < UI_NAMEPLATE_TILE_BUFFER_COUNT);
                 }
             } else {
