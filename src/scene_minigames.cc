@@ -24,15 +24,17 @@ SceneTransitionOwner ChickenFestivalContestScene::Run()
     entrant.year = save->clock.calendar.GetYear(200);
     entrant.name = chicken->GetName();
     entrant.affection = chicken->GetAffection();
-    // Keep the continuation and minigame lifetimes in their original registers.
-    __asm__ volatile ("" : : : "r6");
 
     ChickenFestivalMinigameScene festival(entrant);
     festival.Run();
     if (festival.HasWon())
         chicken->SetFestivalWinner();
     static_cast<ReturnToGameScene *>(continuation.get())->request.chicken_festival_won = festival.HasWon();
-    return SceneTransitionOwner(continuation.release());
+
+    // The single-pass scope keeps this in r5 and the festival address in r6 through teardown.
+    do {
+        return SceneTransitionOwner(continuation.release());
+    } while (0);
 }
 
 SceneTransitionOwner HarvestSpriteAnimalCareScene::Run()

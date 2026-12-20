@@ -11,7 +11,7 @@ struct GameStateSaveImage;
 #pragma interface "scene_minigames_lifetimes.cc"
 
 // This scene runs the entered chicken through the contest and resumes the
-// original world scene. The contest Run body remains native assembly.
+// original world scene.
 struct ChickenFestivalContestScene : AScene {
     inline ChickenFestivalContestScene(SceneTransitionOwner next, GameStateSaveImage * image);
     virtual SceneTransitionOwner Run();
