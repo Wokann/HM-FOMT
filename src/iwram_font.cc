@@ -111,15 +111,12 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
 
     u32 packet;
     u32 edge;
-    u32 left_shadow;
-    // Keep the shadow in r3 through the last row of the glyph.
-    register u32 shadow asm("r3");
-    register u32 bit asm("r6");
+    u32 shadow_bits;
 
     // Load each aligned word once, then shift out completed rows.
     do {
         u32 pixel = 1;
-        bit = 0x80;
+        u32 bit = 0x80;
         u32 foreground = 0;
         if ((source_address & 3) == 0)
             packet = *reinterpret_cast<u32 const *>(source_address);
@@ -128,7 +125,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         ++source_address;
 
         u32 previous_edge = previous >> 28;
-        left_shadow = previous << 4;
+        shadow_bits = previous << 4;
 
         do {
             if ((packet & bit) != 0)
@@ -139,36 +136,34 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
 
         // Leave one clear column and carry its shadow into the right tile.
         foreground <<= 4;
-        shadow = (left_shadow | (foreground << 4)) & ~foreground;
+        u32 left = (shadow_bits | (foreground << 4)) & ~foreground;
         previous = foreground;
         // Extract the edge from the current ink, not the saved copy.
         asm ("" : "+r"(foreground));
         edge = foreground >> 28;
-        u32 right = (edge | previous_edge) << 1;
-        u32 mixed = foreground | (shadow << 1);
-        row[FONT_TILE_ROWS] = right;
+        shadow_bits = (edge | previous_edge) << 1;
+        left = foreground | (left << 1);
+        row[FONT_TILE_ROWS] = shadow_bits;
         ++line;
-        *row = mixed;
+        *row = left;
         ++row;
         row = NextGlyphTileRow(row, line);
     } while (line <= 13);
 
-    shadow = edge << 1;
-    left_shadow = previous << 5;
-    // The exhausted bit mask supplies the zero for the final blank row.
-    register u32 fill asm("r8") = bit;
-    asm ("" : "+r"(fill));
-    row[FONT_TILE_ROWS] = shadow;
+    u32 const right_bottom = edge << 1;
+    shadow_bits = previous << 5;
+    previous = 0;
+    row[FONT_TILE_ROWS] = right_bottom;
     ++line;
-    *row = left_shadow;
+    *row = shadow_bits;
     ++row;
     row = NextGlyphTileRow(row, line);
     if (line <= 15) {
-        left_shadow = fill;
+        u32 const blank = previous;
         do {
-            row[FONT_TILE_ROWS] = left_shadow;
+            row[FONT_TILE_ROWS] = blank;
             ++line;
-            *row = left_shadow;
+            *row = blank;
             ++row;
             row = NextGlyphTileRow(row, line);
         } while (line <= 15);
