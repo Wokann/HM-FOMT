@@ -2,30 +2,19 @@
 
 #include <string.h>
 
-// These native glyph expanders run in ARM IWRAM. Thumb callers use the
-// compiler's normal interworking long call to their real entry points.
-extern "C" void DrawGlyph2Tile(FontDoubleWidthGlyph const *glyph,
-    FontGlyphTiles *destination) __attribute__((long_call));
-extern "C" void DrawGlyph1Tile(FontSingleWidthGlyph const *glyph,
-    FontGlyphTiles *destination) __attribute__((long_call));
-
 // Converts one Shift-JIS two-byte code to the index used by the font's
 // double-width glyph map. Returns -1 for a code outside that map.
 i32 GetShiftJisGlyphMapIndex(i32 character)
 {
-    u32 low_byte;
-    u32 high_byte;
-    u32 row;
-
-    if ((u32)character > 0xFFFF)
+    if (static_cast<u32>(character) > 0xFFFF)
         return -1;
 
-    low_byte = character & 0xFF;
-    high_byte = (character & 0xFF00) >> 8;
-    if ((u32)(low_byte - 0x40) > 0xBC
+    u32 low_byte = character & 0xFF;
+    u32 high_byte = (character & 0xFF00) >> 8;
+    if (low_byte - 0x40 > 0xBC
         || high_byte <= 0x80
         || high_byte > 0xEA
-        || (u32)(high_byte - 0xA0) <= 0x3F) {
+        || high_byte - 0xA0 <= 0x3F) {
         return -1;
     }
 
@@ -35,7 +24,7 @@ i32 GetShiftJisGlyphMapIndex(i32 character)
         high_byte -= 0xC1;
 
     low_byte -= 0x40;
-    row = high_byte * 3;
+    u32 const row = high_byte * 3;
     return (row << 6) - row + low_byte;
 }
 
@@ -99,10 +88,7 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
 #endif
 #if defined(REGION_JP) || defined(LANGUAGE_JP)
     if (character == 0x81CD) {
-        FontDoubleWidthGlyph const *glyph = &gFontSpecialGlyph81CD;
-        FontGlyphTiles *output = destination;
-
-        DrawGlyph2Tile(glyph, output);
+        DrawGlyph2Tile(&gFontSpecialGlyph81CD, destination);
         return 2;
     }
 #endif
@@ -124,22 +110,14 @@ i32 DrawCharacterGlyph(FontGlyphTiles *destination, i32 character)
     if (destination != nullptr) {
         if (glyph_index >= 0) {
             if (glyph_width != 1) {
-                FontDoubleWidthGlyph const *glyph = &gFontDoubleWidthGlyphData[glyph_index];
-
-                DrawGlyph2Tile(glyph, destination);
+                DrawGlyph2Tile(&gFontDoubleWidthGlyphData[glyph_index], destination);
             } else {
-                FontSingleWidthGlyph const *glyph = &gFontSingleWidthGlyphData[glyph_index];
-
-                DrawGlyph1Tile(glyph, destination);
+                DrawGlyph1Tile(&gFontSingleWidthGlyphData[glyph_index], destination);
             }
         } else {
             memset(destination, 0, sizeof(*destination));
         }
     }
 
-    i32 result = 0;
-
-    if (glyph_index >= 0)
-        result = glyph_width;
-    return result;
+    return glyph_index >= 0 ? glyph_width : 0;
 }

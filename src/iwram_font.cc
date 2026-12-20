@@ -21,7 +21,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         ++line;
         *row = 0;
         ++row;
-    } while (line <= 1);
+    } while (line < 2);
 
     // Load each aligned word once, then shift out completed rows.
     u32 packet;
@@ -69,7 +69,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         ++row;
         previous_left = left;
         row = NextGlyphTileRow(row, line);
-    } while (line <= 13);
+    } while (line < 2 + FONT_GLYPH_ROWS);
 
     u32 const right_bottom = (previous_right << 4) | (previous_left >> 28);
     u32 const bottom_shadow = previous_left << 5;
@@ -79,7 +79,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
     *row = bottom_shadow;
     ++row;
     row = NextGlyphTileRow(row, line);
-    if (line <= 15) {
+    if (line < 2 * FONT_TILE_ROWS) {
         // Use r2 for both blank tile stores after writing the bottom shadow.
         register u32 zero asm("r2") = previous_right;
         do {
@@ -88,7 +88,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
             *row = zero;
             ++row;
             row = NextGlyphTileRow(row, line);
-        } while (line <= 15);
+        } while (line < 2 * FONT_TILE_ROWS);
     }
 }
 
@@ -104,7 +104,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         ++line;
         *row = 0;
         ++row;
-    } while (line <= 1);
+    } while (line < 2);
 
     u32 packet;
     u32 edge;
@@ -145,7 +145,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         *row = left;
         ++row;
         row = NextGlyphTileRow(row, line);
-    } while (line <= 13);
+    } while (line < 2 + FONT_GLYPH_ROWS);
 
     u32 const right_bottom = edge << 1;
     shadow_bits = previous << 5;
@@ -155,7 +155,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
     *row = shadow_bits;
     ++row;
     row = NextGlyphTileRow(row, line);
-    if (line <= 15) {
+    if (line < 2 * FONT_TILE_ROWS) {
         u32 const blank = previous;
         do {
             row[FONT_TILE_ROWS] = blank;
@@ -163,6 +163,6 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
             *row = blank;
             ++row;
             row = NextGlyphTileRow(row, line);
-        } while (line <= 15);
+        } while (line < 2 * FONT_TILE_ROWS);
     }
 }
