@@ -1354,12 +1354,8 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
 
-        GameSceneTalkWindowOwner * owner = &core->ui_state;
-        // Materialize the owner offset separately from the window pointer.
-        u32 const owner_offset = offsetof(HarvestSpriteAnimalCareCore, ui_state);
-        asm("" : : "l"(owner_offset));
-        i32 previous_state = owner->Get()->GetState();
-        UiStateOwner * window = owner->Get();
+        i32 previous_state = core->ui_state.Get()->GetState();
+        UiStateOwner * window = core->ui_state.Get();
         HardwareCoreState * hardware = GetHardwareCoreState(&core->state);
         HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&core->state);
         HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
@@ -1367,20 +1363,19 @@ extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * 
         HardwareInterruptList * interrupts = GetHardwareInterruptList(&core->state);
         HardwareMusicPlayerSlot * music = &core->music_player_1;
 
-        // Load the music slot offset in r2 before stacking the update arguments.
-        register u32 music_offset asm("r2") = offsetof(HarvestSpriteAnimalCareCore, music_player_1);
-        asm("" : : "l"(music_offset));
-
         u32 next_state = window->Update(&hardware->input, sprites, display, commands, interrupts, music);
 
         switch (next_state) {
         case 0: {
             // Preserve the distinct load used for the close-or-open decision.
             register i32 pending asm("r3") = prompt.score_pending;
-            if (pending == 0)
+            if (pending == 0) {
                 core->phase = 2;
-            else
+                // Keep r3 live until the phase store so its address uses r0 as scratch.
+                asm("" : : "l"(pending));
+            } else {
                 OpenUiWindow(core->ui_state.Get());
+            }
             break;
         }
         case 3:
