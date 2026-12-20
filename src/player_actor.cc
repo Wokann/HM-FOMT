@@ -2803,11 +2803,11 @@ void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & conte
     FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(entity);
     i32 map = player->GetMap();
     register GameObjectBase * address asm("r1") = player->GetGameObject();
-    asm ("" : : "l"(address));
     GameObjectBase * world = address;
     u8 frame_changed = sprite.tiles_pending_upload;
     register i32 loaded_x asm("r2") = player->GetQ16X();
-    asm ("" : : "l"(loaded_x));
+    // Keep the world pointer in r1 through the coordinate load in r2.
+    asm ("" : : "l"(address));
     i32 x_q16 = loaded_x;
     i32 actor_x = x_q16 >> 16;
     i32 y_q16 = player->GetQ16Y();
