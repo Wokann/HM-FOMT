@@ -296,14 +296,10 @@ enum NewGameDisplayOptionBit {
 static inline void ApplyDisplayOptions(NewGameMenuCore * core, GameDisplayOptions const & display)
 {
     NewGameMenuSpriteAttributes const & sprite = core->option_attributes;
-    // Keep the packed option test separate from the conditional choice update.
+    // Keep the control scheme choice in r1 so the packed flag is tested before the byte store.
     register u32 choice asm("r1") = 0;
-    asm ("" : : "l"(choice));
-    u32 bit = static_cast<u32>(display.control_scheme) << 31;
-    asm ("" : : "l"(bit));
-    if (bit != 0)
+    if (display.control_scheme)
         choice = 1;
-    asm ("" : : "l"(choice));
     core->choices[2] = choice;
     SubmitNewGameMenuChoiceSprite(core, 2, sprite);
 
@@ -361,19 +357,12 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
     if (current_save != nullptr) {
         choices[0] = 0;
         choices[1] = last_save_slot != 0;
-        // Keep the settings address live through the first option test.
-        asm ("" : : "l"(&current_save->display_options));
         ApplyDisplayOptions(this, current_save->display_options);
     } else {
         active_row = 1;
         choices[0] = 1;
         choices[1] = last_save_slot != 0;
-        u32 const slot = choices[1];
-        // Add the slot stride before the fixed offset of saved_display_options.
-        register u32 const offset asm("r0") = slot * sizeof(GameDisplayOptions);
-        register uptr const indexed_base asm("r4") = offset + reinterpret_cast<uptr>(this);
-        asm ("" : : "l"(indexed_base));
-        ApplyDisplayOptions(this, saved_display_options[slot]);
+        ApplyDisplayOptions(this, saved_display_options[choices[1]]);
     }
 }
 
