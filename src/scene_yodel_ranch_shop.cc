@@ -86,27 +86,28 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
 {
     u32 row_index = 4;
 
-    // Keep the original range for the count update and clear it with low-register iterators.
+    // Preserve the original range for the count update.
     u32 * count = &rows.count;
     ShopScreenRow * first = rows.Begin();
     ShopScreenRow * last = rows.End();
-    register ShopScreenRow * stop asm("r2") = rows.End();
-    register ShopScreenRow * current asm("r1") = rows.Begin();
-    asm("" : "+l"(count) : "r"(current), "r"(stop));
-
-    // The count and save pointer stay live across the destruction loop.
-    u32 size;
+    ShopScreenRow * const stop = rows.End();
+    ShopScreenRow * current = rows.Begin();
+    // Keep the count load separate from the end pointer calculation.
+    asm("" : "+l"(count));
+    u32 const size = *count;
+    GameStateSaveImage * game = save;
     do {
-        size = *count;
-    } while (0);
-    GameStateSaveImage * game;
-    do {
-        game = save;
-    } while (0);
+        ShopScreenRow * const entry = current;
+        if (entry == stop)
+            break;
 
-    std::destroy(current, stop);
-    u32 removed = 0;
-    std::distance(first, last, removed);
+        // Advancing a separate cursor keeps the back edge past the empty-range check.
+        ShopScreenRow * next = entry;
+        std::advance(next, 1);
+        entry->~ShopScreenRow();
+        current = next;
+    } while (current != stop);
+    u32 const removed = std::distance(first, last);
     *count = size - removed;
 
     // Keep the layout values local so agbcp spills the loop counters before the DMA size.
@@ -123,13 +124,16 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
     u32 const NAME_COLUMN = 6;
     u32 const ICON_X = 16;
     u32 const TROPHY_X = 32;
+    u32 const HEART_TILES = 4;
+    u32 const MAP_WIDTH = 32;
+    u32 const HEART_ROW_OFFSET = 1;
 
     ShopScreenRow row;
     DmaTransferDescriptor upload;
     for (u32 index = 0; index < game->farm.barn.GetCapacity()
         && animals[index].animal_index != -1; ++index, game = save) {
         YodelRanchAnimalSaleEntry const * animal = animals;
-        std::advance(animal, index);
+        animal += index;
 
         Cow * cow = nullptr;
         Sheep * sheep = nullptr;
@@ -177,26 +181,26 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
         queue->Append<true>(MakeShopTransfer(upload, data, BG_VRAM_TILES[first_tile],
             sizeof(name_tiles[index].tiles)));
         Fill2DGfxTilemapRect(&scroll->rows[row_index][NAME_COLUMN],
-            static_cast<u16>(first_tile), LABEL_WIDTH, LABEL_HEIGHT, 0, 32);
+            static_cast<u16>(first_tile), LABEL_WIDTH, LABEL_HEIGHT, 0, MAP_WIDTH);
 
         // Keep the same tile index live for the transfer and both heart loops.
         u32 heart_tile = HEART_TILE;
         queue = GetHardwareDmaQueue(&state);
         queue->PushBack(MakeShopTransfer(upload, gAnimalAffectionHeartIconTiles,
-            BG_VRAM_TILES[heart_tile], 4 * TILE_SIZE_4BPP));
+            BG_VRAM_TILES[heart_tile], HEART_TILES * TILE_SIZE_4BPP));
         queue = GetHardwareDmaQueue(&state);
         queue->PushBack(MakeShopTransfer(upload, gAnimalAffectionHeartIconPalette,
             BG_PLTT_BANKS[HEART_PALETTE], PLTT_SIZE_4BPP));
 
         if (animal_icon == COW_ICON) {
             for (u32 heart = 0; heart < GetAffectionHearts(cow->GetAffection()); ++heart) {
-                Fill2DGfxTilemapRect(&scroll->rows[row_index + 1][HEART_COLUMN + heart],
-                    static_cast<u16>(heart_tile), 1, 1, HEART_PALETTE, 32);
+                Fill2DGfxTilemapRect(&scroll->rows[row_index + HEART_ROW_OFFSET][HEART_COLUMN + heart],
+                    static_cast<u16>(heart_tile), 1, 1, HEART_PALETTE, MAP_WIDTH);
             }
         } else {
             for (u32 heart = 0; heart < GetAffectionHearts(sheep->GetAffection()); ++heart) {
-                Fill2DGfxTilemapRect(&scroll->rows[row_index + 1][HEART_COLUMN + heart],
-                    static_cast<u16>(heart_tile), 1, 1, HEART_PALETTE, 32);
+                Fill2DGfxTilemapRect(&scroll->rows[row_index + HEART_ROW_OFFSET][HEART_COLUMN + heart],
+                    static_cast<u16>(heart_tile), 1, 1, HEART_PALETTE, MAP_WIDTH);
             }
         }
         row_index += LABEL_HEIGHT;
