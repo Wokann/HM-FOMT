@@ -2,6 +2,11 @@
 
 u32 gRandomSeed SECTION(".data.iwram") = 1;
 
+struct RandomParameters {
+    u32 multiplier;
+    u32 increment;
+};
+
 void srand(unsigned int seed)
 {
     // Both entry points read the seed address from one Thumb literal pool.
@@ -13,28 +18,25 @@ void srand(unsigned int seed)
 // Keep rand and its PC-relative literal pool in the same executable section.
 SECTION(".text") int rand(void)
 {
-    // LDM loads in register order. With r0 as the base, the last output follows r1 and r2.
+    // LDM loads the seed address first, then the two consecutive parameter words.
     register u32 *seed_slot __asm__("r1");
-    register u32 multiplier __asm__("r2");
-    u32 increment;
+    struct RandomParameters parameters;
 
     __asm__("adr r0, sRandomConstants\n\t"
-        "ldmia r0!, {%0, %1, %2}"
-        : "=l"(seed_slot), "=l"(multiplier), "=l"(increment)
+        "ldmia r0!, {%0, %1, %H1}"
+        : "=l"(seed_slot), "=l"(parameters)
         :
         : "r0");
 
     // Keep the full 32-bit seed and return only the low 31 bits.
-    *seed_slot = *seed_slot * multiplier + increment;
+    *seed_slot = *seed_slot * parameters.multiplier + parameters.increment;
     return (*seed_slot << 1) >> 1;
 }
 
 static const struct {
     u32 *seed_slot;
-    u32 multiplier;
-    u32 increment;
+    struct RandomParameters parameters;
 } sRandomConstants SECTION(".text") = {
     &gRandomSeed,
-    0x41C64E6D,
-    12345,
+    { 0x41C64E6D, 12345 },
 };
