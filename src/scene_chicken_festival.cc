@@ -839,7 +839,7 @@ void ChickenFestivalMinigameCore::UpdateRoundPreview()
     }
 
     // Keep the DMA descriptor addresses in their original spill slots across both loops.
-    KeepThumbStackOrder<92>();
+    KeepThumbStackOrder<89>();
 }
 
 extern "C" {

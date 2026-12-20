@@ -729,11 +729,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<180>();
+                KeepThumbStackOrder<174>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
-                KeepThumbStackOrder<172>();
+                KeepThumbStackOrder<169>();
 #endif
                 return;
             }

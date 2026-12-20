@@ -375,7 +375,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     }
 
     // Keep the three DMA descriptor addresses in their original spill slots.
-    KeepThumbStackOrder<61>();
+    KeepThumbStackOrder<58>();
 }
 
 extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core);

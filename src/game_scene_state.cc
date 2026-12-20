@@ -421,7 +421,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
     }
 
     // Preserve the frame-loop spill order across the menu and dialogue branches.
-    KeepThumbStackOrder<176>();
+    KeepThumbStackOrder<26>();
     for (;;) {
         UpdateHardwareKeyRepeat(&input);
         GameCalendar previous = state->save->clock.calendar;
