@@ -583,7 +583,7 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
 extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
 {
     i32 result = 0;
-    u32 state = 0;
+    i8 state = 0;
     EnableHardwareForcedBlank(core);
     core->selection_highlight_palette.Reset();
     core->label_palette.Reset();
@@ -603,10 +603,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
     do {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
-        // The Thumb switch dispatches on the state in r0.
-        i32 current_state = state;
-        asm("" : "+l"(current_state));
-        switch (current_state) {
+        switch (state) {
         case 0:
             if (!blend.IsQueued())
                 state = 1;
@@ -784,7 +781,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
 extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
 {
     i32 result = 0;
-    u32 state = 0;
+    i8 state = 0;
     FixedStr<127> description;
 #if !defined(BUGFIX) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
     FixedStr<7> gift;
@@ -813,10 +810,7 @@ extern "C" i16 SelectCookingIngredients(CookingSceneCore * core)
     do {
         UpdateHardwareFrame(core);
         UpdateHardwareInput(&core->state);
-        // The Thumb switch dispatches on the state in r0.
-        u32 current_state = state;
-        asm("" : "+l"(current_state));
-        switch (current_state) {
+        switch (state) {
         case 0:
             if (!blend.IsQueued())
                 state = 1;
