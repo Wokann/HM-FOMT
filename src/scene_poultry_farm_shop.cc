@@ -145,15 +145,18 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
         u32 * count_address = &rows.count;
         ShopScreenRow * first = SaleRowBegin<5>(rows.Begin());
         ShopScreenRow * last = rows.End();
-        // Preserve the cursor and end registers across the count reload.
-        register ShopScreenRow * stop asm("r2") = last;
-        register ShopScreenRow * current asm("r1") = first;
+        ShopScreenRow * const stop = last;
+        ShopScreenRow * current = first;
         // Read the count independently of the end iterator.
         asm("" : "+r"(count_address));
         u32 count = *count_address;
         image = save;
-        for (; current != stop; ++current)
-            current->~ShopScreenRow();
+        do {
+            ShopScreenRow * const entry = current;
+            if (entry == stop)
+                break;
+            entry->~ShopScreenRow();
+        } while (++current != stop);
         *count_address = count - (last - first);
     }
 

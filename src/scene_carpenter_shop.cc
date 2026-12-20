@@ -95,11 +95,11 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     IndexedResourceGroupResult group;
     i32 tile_row = 4;
 
-    // Clearing the rows uses separate low registers for the list, end, cursor and saved count.
+    // Keep the list in r5 across the count reload and row traversal.
     register ShopScreenList<ShopScreenRow, 40> * list asm("r5") = &rows;
     ShopScreenRow * first = rows.Begin();
     ShopScreenRow * last = list->entries + rows.count;
-    register ShopScreenRow * stop asm("r4") = last;
+    ShopScreenRow * const stop = last;
 
     ShopScreenList<ShopScreenRow, 40> * output = list;
     ShopScreenRow * current = first;
@@ -108,8 +108,12 @@ i32 CarpenterShopSceneCore::DrawCatalog()
         current = list->entries;
     ShopScreenRow * it = current;
     u32 old_count = list->count;
-    for (; it != stop; ++it)
-        it->~ShopScreenRow();
+    do {
+        ShopScreenRow * const entry = it;
+        if (entry == stop)
+            break;
+        entry->~ShopScreenRow();
+    } while (++it != stop);
     current = first;
     list->count = old_count - (last - current);
 

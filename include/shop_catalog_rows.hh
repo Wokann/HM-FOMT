@@ -8,13 +8,17 @@ static inline void ClearShopCatalogRows(ShopScreenCore & shop)
     u32 * count_address = &shop.rows.count;
     ShopScreenRow * first_row = shop.rows.Begin();
     ShopScreenRow * last_row = shop.rows.End();
-    // Keep the cursor and end in low registers across the count reload.
-    register ShopScreenRow * stop asm("r2") = last_row;
-    register ShopScreenRow * current asm("r1") = first_row;
+    ShopScreenRow * const stop = last_row;
+    ShopScreenRow * current = first_row;
+    // Load the count independently of the end iterator.
     asm("" : "+r"(count_address));
     u32 const size = *count_address;
-    for (; current != stop; ++current)
-        current->~ShopScreenRow();
+    do {
+        ShopScreenRow * const entry = current;
+        if (entry == stop)
+            break;
+        entry->~ShopScreenRow();
+    } while (++current != stop);
     *count_address = size - (last_row - first_row);
 }
 

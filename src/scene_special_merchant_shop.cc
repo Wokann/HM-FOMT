@@ -51,20 +51,20 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     IndexedResourceGroupResult current_group;
 
     ClearScrollBuffer(scroll.Get());
-    // Keep the range endpoints separate from the count reload.
+    // Keep the first row in ip for the count update after traversal.
     u32 * count_address = &rows.count;
     register ShopScreenRow * first asm("r12") = rows.Begin();
     ShopScreenRow * const last = rows.End();
-    register ShopScreenRow const * finish asm("r2") = last;
+    ShopScreenRow const * const finish = last;
     ShopScreenRow * current = first;
-    asm ("" : "+r"(first), "+r"(count_address));
+    asm ("" : "+r"(count_address));
     u32 const previous_count = *count_address;
-    if (current != finish) {
-        do {
-            current->~ShopScreenRow();
-            ++current;
-        } while (current != finish);
-    }
+    do {
+        ShopScreenRow * const entry = current;
+        if (entry == finish)
+            break;
+        entry->~ShopScreenRow();
+    } while (++current != finish);
     *count_address = previous_count - (last - first);
 
     u32 index = 0;
