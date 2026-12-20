@@ -412,14 +412,9 @@ void SupermarketPurchaseSceneCore::Run()
     IndexedResourceGroupResult group;
     row.y = tile_row * 8;
 
-    SupermarketCatalogEntry offer;
-    SupermarketCatalogEntry const product = gSupermarketFoodCatalog[item_id];
-    // Keep the catalog snapshot across icon resolution and use a low register for the copy.
-    register SupermarketCatalogEntry * snapshot asm("r8") = &offer;
-    register SupermarketCatalogEntry * destination asm("r4") = snapshot;
-    *destination = product;
+    SupermarketCatalogEntry offer = gSupermarketFoodCatalog[item_id];
     {
-        u32 const & code = destination->item_id;
+        u32 const & code = offer.item_id;
         Food food(code);
         u16 food_icon = food.GetIconId();
         ResolveIndexedResourceHandle(&preview.handle, food_icon);
@@ -428,20 +423,14 @@ void SupermarketPurchaseSceneCore::Run()
     row.tiles = group.tiles.GetData();
     row.palette = group.palettes.GetData();
 
-    // Read the row count before retaining the offer for the purchase loop.
-    u32 count = rows.Size();
-    SupermarketCatalogEntry const * selected = snapshot;
-    if (count < ARRAY_COUNT(rows.entries)) {
-        new (rows.End()) ShopScreenRow(row);
-        ++rows.count;
-    }
+    rows.PushBack(row);
 
     {
         u16 * price_tile = &scroll->rows[tile_row][25];
 #if MENU_DIGIT_WIDTH == 2
-        DrawDecimalTo2x2Tilemap(selected->price, price_tile, SeedPriceFirstTile, 0, 32);
+        DrawDecimalTo2x2Tilemap(offer.price, price_tile, SeedPriceFirstTile, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
-        DrawDecimalTo1x2Tilemap(selected->price, price_tile, SeedPriceFirstTile, 0, 32);
+        DrawDecimalTo1x2Tilemap(offer.price, price_tile, SeedPriceFirstTile, 0, 32);
 #endif
     }
     Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
@@ -458,12 +447,12 @@ void SupermarketPurchaseSceneCore::Run()
     bool closing = false;
 
     offer = gSupermarketFoodCatalog[item_id];
-    u32 price = selected->price;
+    u32 price = offer.price;
     u32 empty_hand = 0;
     u32 fridge_space = 0;
     u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
     if (save->farm.farm_house.GetFridge() != nullptr)
-        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(selected->item_id);
+        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(offer.item_id);
     if (IsHeldItemEmpty(&save->farmer.held_item))
         empty_hand = 1;
     u32 capacity = bag_space + empty_hand + fridge_space;
@@ -471,13 +460,13 @@ void SupermarketPurchaseSceneCore::Run()
 
     u32 held_count = 0;
     u32 fridge_count = 0;
-    u32 bag_count = save->farmer.rucksack.GetAmountOfFood(selected->item_id);
+    u32 bag_count = save->farmer.rucksack.GetAmountOfFood(offer.item_id);
     if (save->farm.farm_house.GetFridge() != nullptr)
-        fridge_count = save->farm.farm_house.GetFridge()->GetAmountOf(selected->item_id);
+        fridge_count = save->farm.farm_house.GetFridge()->GetAmountOf(offer.item_id);
     if (!IsHeldItemEmpty(&save->farmer.held_item)
         && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_FOOD) {
         Food held = GetHeldFood(&save->farmer.held_item);
-        bool same_food = (held.GetId() == selected->item_id);
+        bool same_food = (held.GetId() == offer.item_id);
         if (same_food)
             held_count = 1;
     }
@@ -485,7 +474,7 @@ void SupermarketPurchaseSceneCore::Run()
     char owned_quantity[SHOP_QUANTITY_BUFFER_SIZE];
     FormatMenuDecimal(bag_count + held_count + fridge_count, owned_quantity, SHOP_QUANTITY_DIGITS);
 
-    Food described_food(selected->item_id);
+    Food described_food(offer.item_id);
     description.Clear();
     char const * const & name = described_food.GetName();
     FixedStr<99> & text = (description += name);
@@ -512,12 +501,12 @@ void SupermarketPurchaseSceneCore::Run()
                     u32 remaining = quantity_selector.GetQuantity();
                     bool all_delivered = true;
                     save->npcs.AddUnk00_6(remaining);
-                    SubtractMoneyFromAccount(&save->money_account, selected->price * remaining);
+                    SubtractMoneyFromAccount(&save->money_account, offer.price * remaining);
                     DrawShopMoney(this);
 
                     if (empty_hand != 0) {
                         remaining -= empty_hand;
-                        SetHeldFood(&save->farmer.held_item, Food(selected->item_id));
+                        SetHeldFood(&save->farmer.held_item, Food(offer.item_id));
                         all_delivered = false;
                     }
 
@@ -527,7 +516,7 @@ void SupermarketPurchaseSceneCore::Run()
                         // allocation without adding a phase write or a runtime branch.
                         if ((static_cast<u16>(remaining) >> 16) != 0)
                             asm("" : : "l"(current_phase), "l"(receipt_phase));
-                        unplaced = save->farmer.rucksack.AddAmountOfFood(selected->item_id, remaining);
+                        unplaced = save->farmer.rucksack.AddAmountOfFood(offer.item_id, remaining);
                         if (remaining > unplaced)
                             all_delivered = false;
                         // Branch past the common receipt only for a refrigerator delivery.
@@ -541,7 +530,7 @@ void SupermarketPurchaseSceneCore::Run()
                     break;
 
 deliver_food:
-                    save->farm.farm_house.GetFridge()->AddAmountOf(selected->item_id, unplaced);
+                    save->farm.farm_house.GetFridge()->AddAmountOf(offer.item_id, unplaced);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     char const * const full_delivery = gText_Supermarket_FoodDelivery;
                     char const * const partial_delivery = gText_Supermarket_FoodDelivery_2;
