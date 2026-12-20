@@ -58,13 +58,6 @@ struct UiTextLayoutPosition
 // rounds this value object to one word, rather than a scalar u16 argument.
 struct UiChoiceKeyState
 {
-    enum
-    {
-        RIGHT = 0x10,
-        LEFT = 0x20,
-        UP = 0x40,
-        DOWN = 0x80,
-    };
     u16 value;
 };
 
@@ -438,19 +431,17 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
         break;
     }
     case UI_WINDOW_CHOICES: {
-        UiTextRowOutput * text_output = &output;
-        // Preserve the row output base across the pending-upload byte read.
-        asm("" : "+l"(text_output));
-        if (!text_output->upload_pending) {
+        if (!IsUiTextOutputUploadPending(&output)) {
             if (pressed & A_BUTTON) {
                 state = UI_WINDOW_READY;
                 if ((sound_flags.enabled & UI_SOUND_CONFIRM_CHOICE) && sound)
                     sound->Start(AUDIO_SFX_MENU_CONFIRM);
             } else {
-                u32 down = (static_cast<u32>(repeated) << 24) >> 31;
-                u32 up = (static_cast<u32>(repeated) << 25) >> 31;
-                u32 left = (static_cast<u32>(repeated) << 26) >> 31;
-                u32 right = (static_cast<u32>(repeated) << 27) >> 31;
+                HardwareKeySnapshot const directions = { repeated };
+                u32 const down = directions.buttons.down;
+                u32 const up = directions.buttons.up;
+                u32 const left = directions.buttons.left;
+                u32 const right = directions.buttons.right;
                 if ((down ^ up) != (left ^ right)) {
                     u32 old_choice = choice_index;
                     UiChoiceKeyState choice_keys = { repeated };
@@ -468,9 +459,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
 
     {
         HardwareLinkedList * pending = &commands;
-        u32 empty = (pending->first == &pending->sentinel);
-        // Keep the sentinel comparison as a separate boolean before the splice.
-        asm("" : "+l"(empty));
+        bool const empty = (pending->first == &pending->sentinel);
         if (!empty)
             queue->Splice(pending);
     }
@@ -938,46 +927,46 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
     switch (layout) {
     case 0:
     case 5:
-        if (keys.value & (UiChoiceKeyState::UP | UiChoiceKeyState::DOWN)) {
+        if (keys.value & (DPAD_UP | DPAD_DOWN)) {
             switch (selection) {
             case 1: return 2;
             case 2: return 1;
             }
-        } else if (keys.value & (UiChoiceKeyState::LEFT | UiChoiceKeyState::RIGHT)) {
+        } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             return selection;
         }
         break;
     case 1:
-        if (keys.value & UiChoiceKeyState::DOWN) {
+        if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
             case 2: return 3;
             case 3: return 1;
             }
-        } else if (keys.value & UiChoiceKeyState::UP) {
+        } else if (keys.value & DPAD_UP) {
             switch (selection) {
             case 1: return 3;
             case 2: return 1;
             case 3: return 2;
             }
-        } else if (keys.value & (UiChoiceKeyState::LEFT | UiChoiceKeyState::RIGHT)) {
+        } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             return selection;
         }
         break;
     case 6:
-        if (keys.value & UiChoiceKeyState::DOWN) {
+        if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
             case 2: return 1;
             case 3: return 2;
             }
-        } else if (keys.value & UiChoiceKeyState::UP) {
+        } else if (keys.value & DPAD_UP) {
             switch (selection) {
             case 1: return 2;
             case 2: return 1;
             case 3: return 2;
             }
-        } else if (keys.value & (UiChoiceKeyState::LEFT | UiChoiceKeyState::RIGHT)) {
+        } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
             case 1: return 3;
             case 2: return 3;
@@ -987,21 +976,21 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
         break;
     case 2:
     case 7:
-        if (keys.value & UiChoiceKeyState::DOWN) {
+        if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
             case 2: return 1;
             case 3: return 4;
             case 4: return 3;
             }
-        } else if (keys.value & UiChoiceKeyState::UP) {
+        } else if (keys.value & DPAD_UP) {
             switch (selection) {
             case 1: return 2;
             case 2: return 1;
             case 3: return 4;
             case 4: return 3;
             }
-        } else if (keys.value & (UiChoiceKeyState::LEFT | UiChoiceKeyState::RIGHT)) {
+        } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
             case 1: return 3;
             case 2: return 4;
@@ -1011,7 +1000,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
         }
         break;
     case 3:
-        if (keys.value & UiChoiceKeyState::DOWN) {
+        if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
             case 2: return 3;
@@ -1019,7 +1008,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             case 4: return 5;
             case 5: return 4;
             }
-        } else if (keys.value & UiChoiceKeyState::UP) {
+        } else if (keys.value & DPAD_UP) {
             switch (selection) {
             case 1: return 3;
             case 2: return 1;
@@ -1027,7 +1016,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             case 4: return 5;
             case 5: return 4;
             }
-        } else if (keys.value & (UiChoiceKeyState::LEFT | UiChoiceKeyState::RIGHT)) {
+        } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
             case 1: return 4;
             case 2: return 5;
@@ -1038,7 +1027,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
         }
         break;
     case 4:
-        if (keys.value & UiChoiceKeyState::DOWN) {
+        if (keys.value & DPAD_DOWN) {
             switch (selection) {
             case 1: return 2;
             case 2: return 3;
@@ -1047,7 +1036,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             case 5: return 6;
             case 6: return 4;
             }
-        } else if (keys.value & UiChoiceKeyState::UP) {
+        } else if (keys.value & DPAD_UP) {
             switch (selection) {
             case 1: return 3;
             case 2: return 1;
@@ -1056,7 +1045,7 @@ i32 MoveUiChoiceSelection(u32 layout, i32 selection, UiChoiceKeyState keys)
             case 5: return 4;
             case 6: return 5;
             }
-        } else if (keys.value & (UiChoiceKeyState::LEFT | UiChoiceKeyState::RIGHT)) {
+        } else if (keys.value & (DPAD_LEFT | DPAD_RIGHT)) {
             switch (selection) {
             case 1: return 4;
             case 2: return 5;
