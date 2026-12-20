@@ -296,11 +296,7 @@ enum NewGameDisplayOptionBit {
 static inline void ApplyDisplayOptions(NewGameMenuCore * core, GameDisplayOptions const & display)
 {
     NewGameMenuSpriteAttributes const & sprite = core->option_attributes;
-    // Keep the control scheme choice in r1 so the packed flag is tested before the byte store.
-    register u32 choice asm("r1") = 0;
-    if (display.control_scheme)
-        choice = 1;
-    core->choices[2] = choice;
+    core->choices[2] = (display.control_scheme == true);
     SubmitNewGameMenuChoiceSprite(core, 2, sprite);
 
     core->choices[3] = (display.show_clock == false);
