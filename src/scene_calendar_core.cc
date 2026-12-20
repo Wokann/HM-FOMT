@@ -427,31 +427,31 @@ void CalendarSceneCore::BuildMonthGrid()
 {
     // Add the week offset before the grid address to preserve the Thumb operand order.
     i32 line = 0;
+    i32 grid_offset;
     u8 blank = 0;
     uptr const cells = reinterpret_cast<uptr>(days);
     do {
-        i32 offset = line * 8;
+        i32 row_offset = line * 8;
         i32 const next = line + 1;
-        offset -= line;
-        i32 remaining = 6;
-        uptr cell = offset + cells + 6;
+        row_offset -= line;
+        grid_offset = 6;
+        uptr cell = row_offset + cells + grid_offset;
         do {
             *reinterpret_cast<u8 *>(cell) = blank;
             --cell;
-        } while (--remaining >= 0);
+        } while (--grid_offset >= 0);
         line = next;
     } while (line < 6);
     for (i32 index = 0; index < 10; ++index)
         events[index].event_id = -1;
 
-    // Keep the elapsed month count in r1 up to the weekday calculation.
-    register i32 months asm("r1") = year * 4;
-    months += season;
-
     i32 row;
     i32 event_index;
     i32 day;
-    i32 column = (months + months) % 7;
+
+    // Each 30-day season advances the first weekday by two columns.
+    grid_offset = year * 4 + season;
+    i32 column = (grid_offset * 2) % 7;
     CalendarFestivalDate const * festivals = gCalendarFestivalDates;
     row = 0;
     event_index = 1;
