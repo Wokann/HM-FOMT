@@ -12,17 +12,14 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 {
     uptr source_address = reinterpret_cast<uptr>(glyph);
     u32 * row = *destination;
-    // Keep the row counter in r5 and the previous right tile in r9 even when both start at zero.
-    register u32 previous_right asm("r9") = 0;
+    u32 previous_right = 0;
     u32 previous_left = 0;
-    register u32 line asm("r5") = 0;
-    asm ("" : "+r"(line));
-    u32 const blank = line;
+    u32 line = 0;
 
     do {
-        row[FONT_TILE_ROWS] = blank;
+        row[FONT_TILE_ROWS] = 0;
         ++line;
-        *row = blank;
+        *row = 0;
         ++row;
     } while (line <= 1);
 
@@ -74,12 +71,10 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         row = NextGlyphTileRow(row, line);
     } while (line <= 13);
 
-    u32 right_bottom = (previous_right << 4) | (previous_left >> 28);
-    // Reuse the previous row register for the final clear.
+    u32 const right_bottom = (previous_right << 4) | (previous_left >> 28);
+    u32 const bottom_shadow = previous_left << 5;
     previous_right = 0;
-    right_bottom <<= 1;
-    u32 bottom_shadow = previous_left << 5;
-    row[FONT_TILE_ROWS] = right_bottom;
+    row[FONT_TILE_ROWS] = right_bottom << 1;
     ++line;
     *row = bottom_shadow;
     ++row;
