@@ -2564,9 +2564,8 @@ extern "C" void LoadChickenFestivalArenaSprites(ChickenFestivalMinigameCore * co
         core->parameters_884[i]->tile_offset = first_tile + ArenaSecondRow + i * ArenaTilesPerDecoration;
         core->parameters_884[i]->palette_offset = core->palettes_73C[i + 5].GetIndex();
         core->parameters_884[i]->priority = 1;
-        // Keep the priority and mosaic stores separate during loop optimization.
-        asm("");
-        core->parameters_884[i]->mosaic = 1;
+        u8 & mosaic = core->parameters_884[i]->mosaic;
+        mosaic = 1;
         core->parameters_884[i]->x = positions[i + 5].x;
         core->parameters_884[i]->y = positions[i + 5].y;
     }
