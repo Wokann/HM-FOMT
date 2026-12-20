@@ -180,11 +180,14 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 
     if (phase) {
         // Preserve the allocation of the value shared by scroll setup and height calculation.
-        THUMB_REGISTER_SCOPE(4, open_height = 0);
+        THUMB_REGISTER_SCOPE(2, open_height = 0);
         // This packed byte supplies both the background index and the screen block.
         configuration = *(reinterpret_cast<u8 const *>(this)
             + offsetof(UiTextWindow, height) + sizeof(height));
         layer = background;
+
+        // DISPCNT and the later blend write both take the display address in r5.
+        register HardwareDisplayState * target asm("r5");
         {
             u32 flags = DISPCNT_BG0_ON << layer;
             // Preserve the low-register copy of the window mask before accessing DISPCNT.
@@ -192,7 +195,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             u32 mask = window;
             asm ("" : : "l"(window));
             flags |= mask;
-            register HardwareDisplayState * target asm("r5") = display;
+            target = display;
             target->registers.control.dispcnt |= flags;
         }
         {
@@ -257,12 +260,12 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         upload_mode = mode;
         if (upload_mode == 2) {
             // Keep the inside mask in its original register through the blend write.
-            THUMB_REGISTER_SCOPE(5, *window_inside |= WindowBlend);
+            THUMB_REGISTER_SCOPE(3, *window_inside |= WindowBlend);
             {
                 u32 const blend = background_mask | (1u << 6)
                     | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
                 // Write BLDCNT and BLDALPHA together through the same low register.
-                register HardwareDisplayState * target asm("r5") = display;
+                target = display;
                 asm ("" : : "l"(target));
                 memcpy(&target->registers.blend_control, &blend, sizeof(blend));
             }
