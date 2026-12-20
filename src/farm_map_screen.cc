@@ -482,31 +482,26 @@ void FarmMapScreenCore::SetTilemapPalette(u32 first_screen, u32 left, u32 row,
     // Keep the palette mask as a halfword object for the original agbcp codegen.
     u16 palette_field[1];
     *palette_field = 0xf000u;
-    u32 right = left + width;
-    u32 bottom = height + row;
+    u32 row_mask = 31;
+    u32 const right = left + width;
+    u32 const bottom = height + row;
     if (row < bottom) {
         do {
             u32 palette_bits = static_cast<u16>(palette << 12) & *palette_field;
             u32 column = left;
-            u32 following_row = row + 1;
+            u32 const following_row = row + 1;
             if (column < right) {
-                u32 row_block = (row >> 5) * 2;
-                row &= 31;
-                // This empty block changes the row-offset register, not the VRAM accesses.
-                do {} while (0);
-                uptr row_address = BG_VRAM + row * 32 * sizeof(u16);
+                u32 const row_block = (row >> 5) * 2;
+                row &= row_mask;
+                uptr const row_address = BG_VRAM + row * 32 * sizeof(u16);
                 u32 tile_flags = 0xfff;
                 do {
+                    u32 const screen = first_screen + (row_block + (column >> 5));
                     u16 * entry = reinterpret_cast<u16 *>(
-                        (first_screen + (row_block + (column >> 5))) * BG_SCREEN_SIZE + row_address
+                        screen * BG_SCREEN_SIZE + row_address
                         + (column & 31) * sizeof(u16));
-                    // Keep the device access visible to agbcp; these constraints emit no instructions.
-                    __asm__ volatile ("" : "+m"(*entry));
-                    u32 entry_bits = *entry;
-                    entry_bits &= tile_flags;
-                    entry_bits |= palette_bits;
-                    *entry = static_cast<u16>(entry_bits);
-                    __asm__ volatile ("" : "+m"(*entry));
+                    u32 const entry_bits = *entry;
+                    *entry = (entry_bits & tile_flags) | palette_bits;
                     ++column;
                 } while (column < right);
             }
@@ -514,9 +509,6 @@ void FarmMapScreenCore::SetTilemapPalette(u32 first_screen, u32 left, u32 row,
         } while (row < bottom);
     }
 }
-
-
-
 
 void FarmMapScreenCore::RenderMarkers()
 {
