@@ -66,8 +66,8 @@ i32 WonShopSceneCore::DrawCatalog()
 
     // Keep the list base in r6 while the erase cursor advances.
     register ShopScreenList<ShopScreenRow, 40> * list asm("r6") = &rows;
-    ShopScreenRow * first = rows.Begin();
-    ShopScreenRow * end = list->entries + rows.count;
+    ShopScreenRow * const first = rows.Begin();
+    ShopScreenRow * const end = list->entries + rows.count;
     ShopScreenRow * finish = end;
     // Keep the loop bound separate from the end pointer used to update the count.
     asm("" : "+l"(finish));
@@ -76,10 +76,9 @@ i32 WonShopSceneCore::DrawCatalog()
     if (static_cast<u16>(rows.count) >> 16)
         begin = list->entries;
     ShopScreenRow * current = begin;
-    u32 count = list->count;
+    u32 const count = list->count;
     ScrollState * scroll_buffer = scroll.Get();
-    while (current != finish)
-        ++current;
+    destroy_ptrs(current, finish);
     // Reuse the cursor for the start of the erased range.
     current = first;
     list->count = count - (end - current);
@@ -97,8 +96,9 @@ i32 WonShopSceneCore::DrawCatalog()
         void * preview = tool_storage;
         preview = article_storage;
         preview = nullptr;
-        WonShopCatalogEntry entry;
-        WonShopCatalogEntry * current_entry = &entry;
+        WonShopCatalogEntry entry_storage;
+        // Keep one address for the catalog copy, icon preview and price load.
+        WonShopCatalogEntry & entry = entry_storage;
         u32 const * item_index = catalog.Begin();
         IndexedResourceHandle * handle = &icon.handle;
 
@@ -106,18 +106,16 @@ i32 WonShopSceneCore::DrawCatalog()
             limit = &catalog.count;
             row.y = tile_row * 8;
             i32 kind = *item_index;
-            *current_entry = gWonShopCatalog[kind];
+            entry = gWonShopCatalog[kind];
             bool const is_article = (kind <= 2);
             u16 icon_id;
             if (!is_article) {
                 preview = tool_storage;
-                u32 const id = current_entry->item_id;
-                new (preview) Tool(id);
+                new (preview) Tool(entry.item_id);
                 icon_id = static_cast<Tool *>(preview)->GetIconId();
             } else {
                 preview = article_storage;
-                u32 const id = current_entry->item_id;
-                new (preview) Article(id);
+                new (preview) Article(entry.item_id);
                 icon_id = static_cast<Article *>(preview)->GetIconId();
             }
             // The identity test folds away after preventing early hoisting of the icon lookup address.
@@ -130,9 +128,9 @@ i32 WonShopSceneCore::DrawCatalog()
             }
 
 #if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(current_entry->price, &scroll->rows[tile_row][25], 160, 0, 32);
+            DrawDecimalTo2x2Tilemap(entry.price, &scroll->rows[tile_row][25], 160, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(current_entry->price, &scroll->rows[tile_row][25], 160, 0, 32);
+            DrawDecimalTo1x2Tilemap(entry.price, &scroll->rows[tile_row][25], 160, 0, 32);
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             tile_row += 2;
