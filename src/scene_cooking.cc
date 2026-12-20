@@ -1830,15 +1830,13 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
 
     HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
-    // Keep the display mask copy in r2 for both halfword stores.
-    u16 & output = staged;
-    register u16 flags asm("r2") = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
+    staged = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
         | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
-    output = flags;
     // Keep the border and palette zero separate from the preceding DMA arguments.
     u16 zero = 0;
-    asm("" : "=r"(zero) : "0"(zero));
-    display->registers.control.dispcnt = flags;
+    asm("" : "+r"(zero));
+    u16 & control = display->registers.control.dispcnt;
+    control = staged;
     GetHardwareDisplayState(&core->state)->registers.background_control[3] =
         (staged = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
     GetHardwareDisplayState(&core->state)->registers.background_control[2] =
