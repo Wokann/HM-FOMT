@@ -208,8 +208,6 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                     u32 barn_reservation_index = 0;
                     u32 shift_mask = 31;
                     u32 single_bit = 1;
-                    // Keep the barn reservation mask operands in their native order.
-                    asm("" : "+l"(shift_mask), "+l"(single_bit));
 
                     do
                     {
@@ -319,14 +317,8 @@ extern "C" HarvestSpriteWorkTarget SelectHarvestSpriteAnimalWorkTarget(
                 if (hungry_count > occupied_coop_feeders)
                 {
                     u32 coop_reservation_index = 0;
-                    u32 shift_mask;
-                    u32 single_bit;
-                    // A single-pass scope keeps the shift operands in the native registers.
-                    do
-                    {
-                        shift_mask = 31;
-                        single_bit = 1;
-                    } while (0);
+                    u32 shift_mask = 31;
+                    u32 single_bit = 1;
 
                     do
                     {
