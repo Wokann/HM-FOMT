@@ -381,21 +381,23 @@ u32 YodelRanchShopSceneCore::CountPregnantAnimals() const
     return count;
 }
 
-static inline void AppendLivestockStock(FixedStr<99> & buffer, char const * text, u32 terminator,
-    char const * number)
+template <size_t MaxLen>
+static inline void AppendLivestockName(FixedStr<MaxLen> & buffer, char const * text)
 {
-    char * destination = &buffer[0];
-    u32 used = strlen(destination);
-    char * end = destination + used;
-    u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+    char * const destination = &buffer[0];
+    u32 const used = strlen(destination);
+    char * const end = destination + used;
+    u32 const remaining = MaxLen - used;
     if (remaining) {
-        u32 length = strlen(text);
-        if (length > remaining)
-            length = remaining;
+        u32 const length = Min<u32>(strlen(text), remaining);
         memcpy(end, text, length);
-        end[length] = terminator;
+        end[length] = 0;
     }
+}
 
+static inline void AppendLivestockStock(FixedStr<99> & buffer, char const * text, char const * number)
+{
+    AppendLivestockName(buffer, text);
     buffer += gText_LivestockShop_BlankLinePair;
     AppendShopOwnedQuantity(buffer, number);
 }
@@ -522,7 +524,7 @@ i32 YodelRanchShopSceneCore::Run()
                             Article fodder(selection.entry.code);
                             purchase_description.Clear();
                             char const * const & name = fodder.GetName();
-                            AppendLivestockStock(purchase_description, name, 0, number);
+                            AppendLivestockStock(purchase_description, name, number);
                             SetShopDescriptionText(this, purchase_description);
                             quantity_selector.Configure(selection.entry.price, available, 5);
                             phase = LIVESTOCK_QUANTITY;
@@ -572,7 +574,7 @@ i32 YodelRanchShopSceneCore::Run()
                                     Tool tool(selection.entry.code);
                                     purchase_description.Clear();
                                     char const * const & name = tool.GetName();
-                                    AppendLivestockStock(purchase_description, name, 0, number);
+                                    AppendLivestockStock(purchase_description, name, number);
                                     SetShopDescriptionText(this, purchase_description);
                                     quantity_selector.Configure(selection.entry.price, available, 5);
                                     phase = LIVESTOCK_QUANTITY;
@@ -956,33 +958,11 @@ i32 YodelRanchShopSceneCore::Run()
                         save->farm.barn.Remove(sale.animal_index);
                         description = gText_LivestockShop_Empty;
                         description += gText_LivestockShop_AnimalSalePrefix;
-#if defined(UNIFY_REGIONS) || (defined(BUGFIX) && defined(REGION_DE))
-                        description += save->farm.GetName();
-#else
-                        char const * name = save->farm.GetName();
+                        char const * const & name = save->farm.GetName();
                         FixedStr<127> & line = description;
-#if defined(REGION_DE)
-                        char const * length_source = name;
-                        // Keep both string addresses live when measuring the German delivery text.
-                        asm("" : "+r"(length_source) : "r"(&line));
-#else
-                        // Keep the length pointer in r8 across the destination length check.
-                        register char const * length_source asm("r8") = name;
-#endif
-                        char * start = &line[0];
-                        u32 used = strlen(start);
-                        char * end = start + used;
-                        u32 space = FixedStr<127>::MAX_LENGTH - used;
-                        if (space) {
-                            u32 length = strlen(length_source);
-                            if (length > space)
-                                length = space;
-                            memcpy(end, name, length);
-                            end[length] = 0;
-                        }
-#if defined(REGION_DE)
+                        AppendLivestockName(line, name);
+#if defined(REGION_DE) && !defined(BUGFIX) && !defined(UNIFY_REGIONS)
                         line += gText_LivestockShop_AnimalDeliveryLineBreak;
-#endif
 #endif
                         description += gText_LivestockShop_AnimalDelivery;
                         SetShopMessageText(this, description);
