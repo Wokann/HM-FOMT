@@ -4,9 +4,9 @@
 extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u16 const * first,
     u16 const * second, Rgb5BlendWeights weights)
 {
-    // Process both colors without spilling the pair or the two partial sums.
-    register u32 first_factor asm("r9") = weights.first;
-    u32 first_weight = first_factor + 1;
+    // Reuse one scratch value for weight and channel extraction to keep their live ranges separate.
+    u32 scratch = weights.first;
+    u32 const first_weight = scratch + 1;
     register u32 second_weight asm("r6") = weights.second + 1;
 
     // Bank cursors advance by two 16-bit colors, so each pair starts on a word boundary.
@@ -28,8 +28,8 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         memcpy(&second_pair, secondary, sizeof(second_pair));
         secondary += 2;
 
-        register u32 upper_rb asm("r9") = second_pair & upper_red_blue;
-        u32 high_second = (second_pair & upper_green) | (upper_rb >> 16);
+        scratch = second_pair & upper_red_blue;
+        u32 const high_second = (second_pair & upper_green) | (scratch >> 16);
         register u32 weighted_sum asm("r12") = high_second * second_weight;
         // Finish the upper product before fetching the other color pair.
         asm ("" : : "r"(weighted_sum) : "memory");
@@ -39,24 +39,24 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         // The ARM prologue preserves r11 while it holds the first packed pair.
         register u32 first_pair asm("r11") = colors;
         primary += 2;
-        upper_rb = first_pair & upper_red_blue;
+        scratch = first_pair & upper_red_blue;
         u32 green = first_pair & upper_green;
-        register u32 first_channels asm("r14") = green | (upper_rb >> 16);
+        register u32 first_channels asm("r14") = green | (scratch >> 16);
 
-        u32 low_second = (second_pair & lower_red_blue) | ((second_pair & lower_green) << 16);
-        register u32 low_sum asm("r9") = low_second * second_weight;
+        u32 const low_second = (second_pair & lower_red_blue) | ((second_pair & lower_green) << 16);
+        scratch = low_second * second_weight;
         weighted_sum += first_channels * first_weight;
 
-        u32 first_lower_rb = first_pair & lower_red_blue;
+        u32 const first_lower_rb = first_pair & lower_red_blue;
         // Keep the upper channels live until the lower red and blue have been extracted.
-        asm ("" : : "r"(weighted_sum), "r"(low_sum), "r"(first_channels));
+        asm ("" : : "r"(weighted_sum), "r"(scratch), "r"(first_channels));
         first_pair &= lower_green;
         first_channels = first_lower_rb | (first_pair << 16);
 
-        u32 high = ((weighted_sum << 11) & upper_red_blue) | ((weighted_sum >> 5) & upper_green);
-        weighted_sum = first_channels * first_weight + low_sum;
+        u32 const high = ((weighted_sum << 11) & upper_red_blue) | ((weighted_sum >> 5) & upper_green);
+        weighted_sum = first_channels * first_weight + scratch;
         register u32 rb_low asm("r9") = (weighted_sum >> 5) & lower_red_blue;
-        // Extract red and blue before shifting the lower green channel.
+        // Keep the low red and blue result in r9 while extracting green.
         asm ("" : : "r"(rb_low));
         green = weighted_sum >> 21;
         u32 pair = high | (rb_low | (green & lower_green));
