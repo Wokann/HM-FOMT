@@ -544,20 +544,19 @@ inline FarmMapScreenCore::FarmMapScreenCore(GameStateSaveImage * image, SceneTra
       markers(MapMarkers::Allocator())
 {
     u32 index = 0;
-    // Keep the archive bases in separate high registers across the sprite loads.
     IndexedResourceArchive * source = &arrow_archive;
     u32 count = source->group_descriptor_count;
-    register IndexedResourceArchive * arrows asm("sb") = source;
+    // Keep both archive addresses available across the two sprite loading loops.
+    IndexedResourceArchive * arrows = source;
+    IndexedResourceArchive * icons = &marker_archive;
+
     for (; index < count; ++index) {
         IndexedResourceGroupResult group = arrows->IndexedResourceArchive::GetGroupData(index);
         LoadResourceSprite(&renderer, &group);
     }
 
     index = 0;
-    register IndexedResourceArchive * icons asm("r8") = &marker_archive;
     count = icons->group_descriptor_count;
-    // Retain the marker archive address after reading its group count.
-    asm("" : "+r"(icons));
     for (; index < count; ++index) {
         IndexedResourceGroupResult group = icons->IndexedResourceArchive::GetGroupData(index);
         LoadResourceSprite(&renderer, &group);
