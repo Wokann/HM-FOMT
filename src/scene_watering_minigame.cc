@@ -241,33 +241,21 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     ResolveIndexedResourceHandle(core->sprite_578_handle.Get(), 0);
     core->sprite_578_parameters->x = 192;
     core->sprite_578_parameters->y = 0;
-    IndexedResourceSpriteParameters * const swirl = core->sprite_578_parameters.Get();
-    swirl->tile_offset = core->tiles.golden_swirl.GetTileIndex();
+    core->sprite_578_parameters->tile_offset = core->tiles.golden_swirl.GetTileIndex();
     core->sprite_578_parameters->palette_offset = 7;
     core->sprite_578_parameters->priority = 1;
     core->sprite_578_parameters->mosaic = 1;
     core->sprite_578_group = core->sprite_578_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-        core->sprite_578_group.tiles.GetData(), core->tiles.golden_swirl.GetTileIndex(),
-        0, core->sprite_578_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-        core->sprite_578_group.palettes.GetData(), OBJ_PLTT_BANKS[7],
-        core->sprite_578_group.palettes.GetByteCount());
+    UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_578_group, core->tiles.golden_swirl, 7);
 
     core->sprite_728_handle = new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, 256);
     core->sprite_728_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_728_handle.Get(), 6);
-    IndexedResourceSpriteParameters * const field_marker = core->sprite_728_parameters.Get();
-    field_marker->tile_offset = core->tiles.emotion_bubble.GetTileIndex();
+    core->sprite_728_parameters->tile_offset = core->tiles.emotion_bubble.GetTileIndex();
     core->sprite_728_parameters->palette_offset = 8;
     core->sprite_728_parameters->mosaic = 1;
     core->sprite_728_group = core->sprite_728_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-        core->sprite_728_group.tiles.GetData(), core->tiles.emotion_bubble.GetTileIndex(),
-        0, core->sprite_728_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-        core->sprite_728_group.palettes.GetData(), OBJ_PLTT_BANKS[8],
-        core->sprite_728_group.palettes.GetByteCount());
+    UPLOAD_MINIGAME_GROUP(&core->state, core->sprite_728_group, core->tiles.emotion_bubble, 8);
 
     core->sprite_5A0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     IndexedResourceSpriteParameters * actor = new IndexedResourceSpriteParameters;
@@ -282,18 +270,12 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
     core->actor_shadow_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->actor_shadow_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->actor_shadow_handle.Get(), 2330);
-    IndexedResourceSpriteParameters * const actor_effect = core->actor_shadow_parameters.Get();
-    actor_effect->tile_offset = core->tiles.actor_shadow.GetTileIndex();
+    core->actor_shadow_parameters->tile_offset = core->tiles.actor_shadow.GetTileIndex();
     core->actor_shadow_parameters->palette_offset = 10;
     core->actor_shadow_parameters->priority = 1;
     core->actor_shadow_parameters->mosaic = 1;
     core->actor_shadow_group = core->actor_shadow_handle->GetGroupData();
-    QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-        core->actor_shadow_group.tiles.GetData(), core->tiles.actor_shadow.GetTileIndex(),
-        0, core->actor_shadow_group.tiles.GetByteCount());
-    QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-        core->actor_shadow_group.palettes.GetData(), OBJ_PLTT_BANKS[10],
-        core->actor_shadow_group.palettes.GetByteCount());
+    UPLOAD_MINIGAME_GROUP(&core->state, core->actor_shadow_group, core->tiles.actor_shadow, 10);
 
     core->sprite_5F0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->sprite_5F0_parameters = new IndexedResourceSpriteParameters;
@@ -303,8 +285,7 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
         first_sprite_animation + core->sprite_variant * animations_per_sprite);
     core->sprite_5F0_parameters->x = core->sprite_x;
     core->sprite_5F0_parameters->y = core->sprite_y;
-    IndexedResourceSpriteParameters * const selected_sprite = core->sprite_5F0_parameters.Get();
-    selected_sprite->tile_offset = core->tiles.cell_effect.GetTileIndex();
+    core->sprite_5F0_parameters->tile_offset = core->tiles.cell_effect.GetTileIndex();
     core->sprite_5F0_parameters->palette_offset = 4;
     core->sprite_5F0_parameters->priority = 1;
     core->sprite_5F0_parameters->mosaic = 1;
@@ -316,28 +297,18 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
         ObjTileCollectionEntry const * row_tiles;
         for (column = 0; column < HarvestSpriteWateringCore::GRID_WIDTH; ++column) {
             index = row * HarvestSpriteWateringCore::GRID_WIDTH + column;
-            {
-                IndexedResourceSpriteParameters * parameters = new IndexedResourceSpriteParameters;
-                core->sprites_6A0_parameters[index] = parameters;
-            }
+            core->sprites_6A0_parameters[index] = new IndexedResourceSpriteParameters;
             core->sprites_6A0_parameters[index]->x = 80 + column * 16;
             core->sprites_6A0_parameters[index]->y = 40 + row * 16;
-            {
-                IndexedResourceSpriteParameters * cell = core->sprites_6A0_parameters[index].Get();
-                row_tiles = &core->tiles.seedlings;
-                cell->tile_offset = row_tiles->GetTileIndex();
-            }
+            IndexedResourceSpriteParameters * cell = core->sprites_6A0_parameters[index].Get();
+            row_tiles = &core->tiles.seedlings;
+            cell->tile_offset = row_tiles->GetTileIndex();
             core->sprites_6A0_parameters[index]->palette_offset = 5;
             core->sprites_6A0_parameters[index]->priority = 1;
             core->sprites_6A0_parameters[index]->mosaic = 1;
         }
         core->sprites_6A0_group = core->sprites_6A0_handle->GetGroupData();
-        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            core->sprites_6A0_group.tiles.GetData(), row_tiles->GetTileIndex(),
-            0, core->sprites_6A0_group.tiles.GetByteCount());
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            core->sprites_6A0_group.palettes.GetData(), OBJ_PLTT_BANKS[5],
-            core->sprites_6A0_group.palettes.GetByteCount());
+        UPLOAD_MINIGAME_GROUP(&core->state, core->sprites_6A0_group, *row_tiles, 5);
     }
 
     IndexedResourceHandle * background_cells = new IndexedResourceHandle(core->soil_tile_archive.Get(), 0, 256);
@@ -347,32 +318,22 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
         ObjTileCollectionEntry const * row_tiles;
         for (column = 0; column < HarvestSpriteWateringCore::GRID_WIDTH; ++column) {
             index = row * HarvestSpriteWateringCore::GRID_WIDTH + column;
-            {
-                IndexedResourceSpriteParameters * parameters = new IndexedResourceSpriteParameters;
-                core->sprites_618_parameters[index] = parameters;
-            }
+            core->sprites_618_parameters[index] = new IndexedResourceSpriteParameters;
             core->sprites_618_parameters[index]->x = 80 + column * 16;
             core->sprites_618_parameters[index]->y = 40 + row * 16;
-            {
-                IndexedResourceSpriteParameters * cell = core->sprites_618_parameters[index].Get();
-                row_tiles = &core->tiles.soil;
-                cell->tile_offset = row_tiles->GetTileIndex();
-            }
+            IndexedResourceSpriteParameters * cell = core->sprites_618_parameters[index].Get();
+            row_tiles = &core->tiles.soil;
+            cell->tile_offset = row_tiles->GetTileIndex();
             core->sprites_618_parameters[index]->palette_offset = 6;
             core->sprites_618_parameters[index]->priority = 1;
             core->sprites_618_parameters[index]->mosaic = 1;
         }
         core->sprites_618_group = core->sprites_618_handle->GetGroupData();
-        QueueObjTileTransfer(GetHardwareDmaQueue(&core->state),
-            core->sprites_618_group.tiles.GetData(), row_tiles->GetTileIndex(),
-            0, core->sprites_618_group.tiles.GetByteCount());
-        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state),
-            core->sprites_618_group.palettes.GetData(), OBJ_PLTT_BANKS[6],
-            core->sprites_618_group.palettes.GetByteCount());
+        UPLOAD_MINIGAME_GROUP(&core->state, core->sprites_618_group, *row_tiles, 6);
     }
 
     // Keep the three DMA descriptor addresses in their original spill slots.
-    KeepThumbStackOrder<58>();
+    KeepThumbStackOrder<45>();
 }
 
 extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core);
