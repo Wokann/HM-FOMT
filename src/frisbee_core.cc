@@ -538,10 +538,10 @@ SceneTransitionOwner FrisbeeCore::Run()
 
             if (contest == 1) {
                 AnimalFestivalRankingEntry ranking;
-                // Take the address before initializing the byte and halfword separately.
-                asm("" : : "l"(&ranking));
-                ranking.animal_index = 0;
-                ranking.score = 0;
+                // Address the scratch entry before clearing its byte and halfword separately.
+                AnimalFestivalRankingEntry * const entry = &ranking;
+                entry->animal_index = 0;
+                entry->score = 0;
                 i32 position = 10;
                 if (first_throw_distance < second_throw_distance)
                     first_throw_distance = second_throw_distance;
@@ -923,12 +923,8 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     }
                     core->music_player_2.Start(AUDIO_SFX_DOCTOR_EXAMINATION);
                     core->disc_flight_progress = 0;
-                    i16 * const phase = &core->disc_phase;
-                    u8 visible = 1;
-                    // Load visibility before the phase store without fixing a register.
-                    asm("" : "+l"(visible));
-                    *phase = 1;
-                    core->sprite_318.visible = visible;
+                    core->disc_phase = 1;
+                    core->sprite_318.visible = 1;
                 }
             }
             if (core->sprite_200.animation_update.flags.wrapped)
