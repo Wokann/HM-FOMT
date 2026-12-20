@@ -89,15 +89,13 @@ void ClinicShopSceneCore::Run()
             item_count = &catalog.count;
             display_rows = &rows;
             row.y = tile_row * 8;
-            ClinicCatalogEntry const product = gClinicCatalog[catalog[i]];
-            // Use a low register for the copy and keep its address across icon resolution.
-            register ClinicCatalogEntry * destination asm("r2") = &offer;
-            *destination = product;
+            offer = gClinicCatalog[catalog[i]];
             ClinicCatalogEntry const * selected = &offer;
+            // Keep the price lookup address separate from the catalog copy.
+            asm("" : "+r"(selected));
 
             {
-                u32 const & code = destination->food_id;
-                Food preview(code);
+                Food preview(offer.food_id);
                 u16 icon_id = preview.GetIconId();
                 ResolveIndexedResourceHandle(&icon.handle, icon_id);
             }
@@ -109,7 +107,9 @@ void ClinicShopSceneCore::Run()
             u16 * price_tile = &scroll->rows[tile_row][25];
             u32 price;
             // Keep the price source live through the row insertion.
-            THUMB_REGISTER_SCOPE(3, price = selected->price);
+            do {
+                price = selected->price;
+            } while (0);
 #if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(price, price_tile, PriceFirstTile, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1

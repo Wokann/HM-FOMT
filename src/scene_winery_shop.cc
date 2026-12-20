@@ -56,22 +56,19 @@ void WineryShopSceneCore::Run()
     if (i < catalog.Size()) {
         u32 const * count;
         ShopScreenList<ShopScreenRow, 40> * list;
-        WineryShopCatalogEntry * selected;
         do {
             count = &catalog.count;
             list = &rows;
             row.y = tile_y * 8;
 
-            WineryShopCatalogEntry const offer = gWineryShopCatalog[catalog[i]];
-            // Keep the address of the catalog copy in r2, separate from the later price lookup.
-            register WineryShopCatalogEntry * destination asm("r2") = &entry;
-            *destination = offer;
-            selected = &entry;
+            entry = gWineryShopCatalog[catalog[i]];
+            WineryShopCatalogEntry const * selected = &entry;
+            // Keep the price lookup address separate from the catalog copy.
+            asm("" : "+r"(selected));
 
             IndexedResourceHandle * handle = &sprite.handle;
-            u32 const food_id = destination->food_id;
             // Reload the preview from its slot after construction to preserve the call sequence.
-            new (storage) Food(food_id);
+            new (storage) Food(entry.food_id);
             Food const * preview = reinterpret_cast<Food *>(storage);
             ResolveIndexedResourceHandle(handle, preview->GetIconId());
             group = handle->GetGroupData();
@@ -82,7 +79,9 @@ void WineryShopSceneCore::Run()
             u16 * price_tile = &scroll->rows[tile_y][25];
             u32 price;
             // Keep the offer address live across icon resolution.
-            THUMB_REGISTER_SCOPE(3, price = selected->price);
+            do {
+                price = selected->price;
+            } while (0);
 #if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(price, price_tile, 160, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
