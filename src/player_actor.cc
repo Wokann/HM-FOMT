@@ -2058,19 +2058,8 @@ enum HeldItemPlacement
     HELD_ITEM_PLACEMENT_THROW_DOG_BALL,
 };
 
-struct HeldItemPlacementFrame
-{
-    Location destination;
-    u8 article_storage[sizeof(Article)] ALIGN(4);
-    Box dog_bounds;
-    Box chicken_bounds;
-    Box basket_bounds;
-};
-
 extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
 {
-    u8 terrain_result[sizeof(MapTerrainView)] ALIGN(4);
-    HeldItemPlacementFrame frame;
     HeldItem const * held_item = &player->farmer->held_item;
     if (IsHeldItemEmpty(held_item))
         return HELD_ITEM_PLACEMENT_KEEP_HELD;
@@ -2104,8 +2093,11 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
 
     GameObject * world = GetGameWorld(*player);
     u32 map_id = player->location_map;
-    MapTerrainView * terrain = new (terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
+    MapTerrainView const & terrain = world->GetMapTerrain(map_id);
 
+    Box dog_bounds;
+    Box chicken_bounds;
+    Box basket_bounds;
     Box * bounds;
     switch (held_item->GetKind()) {
     case HELD_ITEM_KIND_FOOD:
@@ -2113,23 +2105,12 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
     default:
         break;
     case HELD_ITEM_KIND_ARTICLE: {
-        {
-            Article value = held_item->GetArticle();
-            Article * article;
-            // Materialize the returned article in the original one-byte slot.
-            do {
-                article = new (frame.article_storage) Article(value);
-            } while (0);
-            bool can_discard = article->CanBeDiscarded();
-            // Preserve the article slot address allocation in agbcp.
-            article = nullptr;
-            if (!can_discard)
-                break;
-        }
-        Article * article = reinterpret_cast<Article *>(frame.article_storage);
-        switch (article->GetId()) {
+        Article const & article = held_item->GetArticle();
+        if (!article.CanBeDiscarded())
+            break;
+        switch (article.GetId()) {
         case ITEM_ARTICLE_STONES:
-            if (!IsMapTerrainFootprintOnWater(*terrain, water_x, water_y))
+            if (!IsMapTerrainFootprintOnWater(terrain, water_x, water_y))
                 break;
             goto throw_item;
         case ITEM_ARTICLE_BALL:
@@ -2143,14 +2124,14 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
         }
 
         i32 result = world->CheckFarmPlotArticlePlacement(
-            *new (&frame.destination) Location(map_id, x, y), *article);
+            Location(map_id, x, y), article);
         switch (result) {
         case FARM_PLOT_ARTICLE_BLOCKED:
             break;
         case FARM_PLOT_ARTICLE_CAN_PLACE:
             return HELD_ITEM_PLACEMENT_SET_DOWN;
         case FARM_PLOT_ARTICLE_OUTSIDE_PLOT:
-            if (article->GetId() != ITEM_ARTICLE_STONES)
+            if (article.GetId() != ITEM_ARTICLE_STONES)
                 goto throw_item;
             break;
         }
@@ -2160,20 +2141,20 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
         // Keep the article paths on one throw exit for the original Thumb branch layout.
         return HELD_ITEM_PLACEMENT_THROW;
     case HELD_ITEM_KIND_DOG:
-        bounds = &frame.dog_bounds;
+        bounds = &dog_bounds;
         goto check_bounds;
     case HELD_ITEM_KIND_CHICKEN:
-        bounds = &frame.chicken_bounds;
+        bounds = &chicken_bounds;
         goto check_bounds;
     case HELD_ITEM_KIND_BASKET:
-        bounds = &frame.basket_bounds;
+        bounds = &basket_bounds;
     check_bounds:
         // The three held-entity kinds share the collision test.
         bounds->x1 = x - 7;
         bounds->y1 = y - 4;
         bounds->x2 = x + 7;
         bounds->y2 = y + 5;
-        return IsMapTerrainBoxBlocked(*terrain, *bounds)
+        return IsMapTerrainBoxBlocked(terrain, *bounds)
             ? HELD_ITEM_PLACEMENT_KEEP_HELD : HELD_ITEM_PLACEMENT_SET_DOWN;
     case HELD_ITEM_KIND_ACTOR_GRAPHIC:
         break;
@@ -3259,7 +3240,6 @@ void PlayerActor::InitializeToolCharge()
 extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
 {
     enum { MaxPushFrames = 90, PushTimeout = 8 };
-    u8 terrain_storage[sizeof(MapTerrainView)] ALIGN(4);
     GameObject * world;
     u32 map_id, can_push, facing, push_duration, slot_count;
     u32 const * collision_slots;
@@ -3350,9 +3330,9 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
         player->x_q16 = x;
         player->y_q16 = y;
     } else {
-        MapTerrainView * terrain = new (terrain_storage) MapTerrainView(world->GetMapTerrain(map_id));
+        MapTerrainView const & terrain = world->GetMapTerrain(map_id);
         terrain_bounds = player->GetBox();
-        if (IsMapTerrainBoxBlocked(*terrain, terrain_bounds)) {
+        if (IsMapTerrainBoxBlocked(terrain, terrain_bounds)) {
             player->x_q16 = x;
             player->y_q16 = y;
         } else {
@@ -3373,7 +3353,7 @@ extern "C" void UpdatePlayerMovementAndCollision(PlayerActor * player)
                 destination->y2 = dy + y2;
             }
             {
-                bool can_move = !IsMapTerrainBoxBlocked(*terrain, next);
+                bool can_move = !IsMapTerrainBoxBlocked(terrain, next);
                 if (can_move) {
                     player->x_q16 = x;
                     player->y_q16 = y;
@@ -3404,13 +3384,6 @@ u32 PlayerActor::SelectActionAnimation()
 
 enum { InteractionDistance = 16 };
 
-struct MountedInputFrame {
-    Location target;
-    u8 terrain_result[sizeof(MapTerrainView)] ALIGN(4);
-    GameSceneScriptRequest request;
-    HardwareKeySnapshot held;
-};
-
 static inline FieldRenderTileAttributes const * FindInteractionTile(
     MapTerrainView const & terrain, u32 x, u32 y)
 {
@@ -3431,43 +3404,41 @@ static inline FieldRenderTileAttributes const * FindInteractionTile(
 
 extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputState * input)
 {
-    // Keep both returned objects ahead of the script request and key snapshot.
-    MountedInputFrame frame;
-
-    frame.held.value = 0;
+    HardwareKeySnapshot keys = {};
     u16 pressed = 0;
     if (input) {
-        frame.held.value = input->held;
+        keys.value = input->held;
         pressed = input->pressed;
     }
 
     player->movement_mode = 0;
     if (!player->condition_action && (pressed & A_BUTTON)) {
-        new (&frame.target) Location(player->AEntity::GetLocation());
+        Location target = player->AEntity::GetLocation();
         switch (player->facing) {
         case FACING_UP:
-            frame.target.y -= InteractionDistance;
+            target.y -= InteractionDistance;
             break;
         case FACING_DOWN:
-            frame.target.y += InteractionDistance;
+            target.y += InteractionDistance;
             break;
         case FACING_LEFT:
-            frame.target.x -= InteractionDistance;
+            target.x -= InteractionDistance;
             break;
         case FACING_RIGHT:
-            frame.target.x += InteractionDistance;
+            target.x += InteractionDistance;
             break;
         }
 
         u32 map_id = player->location_map;
         GameObject * world = GetGameWorld(*player);
-        MapTerrainView * terrain = new (frame.terrain_result) MapTerrainView(world->GetMapTerrain(map_id));
-        u32 const x = frame.target.x >> 3;
-        u32 const y = frame.target.y >> 3;
-        FieldRenderTileAttributes const * tile = FindInteractionTile(*terrain, x, y);
+        MapTerrainView const & terrain = world->GetMapTerrain(map_id);
+        u32 const x = target.x >> 3;
+        u32 const y = target.y >> 3;
+        FieldRenderTileAttributes const * tile = FindInteractionTile(terrain, x, y);
         if (tile && tile->fields.interaction_script_id) {
+            GameSceneScriptRequest request;
             GetGameWorld(*player)->QueueScript(
-                frame.request.Assign(tile->fields.interaction_script_id, 0), 0);
+                request.Assign(tile->fields.interaction_script_id, 0), 0);
             return;
         }
     }
@@ -3478,19 +3449,18 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
     if (player->condition_action || (pressed & (A_BUTTON | B_BUTTON))) {
         player->action_state = 0x23;
     } else {
-        HardwareKeySnapshot const captured = frame.held;
+        HardwareKeySnapshot const captured = keys;
         u32 const vertical = captured.buttons.up | captured.buttons.down;
         u32 const left_or_vertical = captured.buttons.left | vertical;
         u32 const dpad = captured.buttons.right | left_or_vertical;
         if (captured.buttons.r | dpad) {
-            HardwareKeySnapshot * held = &frame.held;
-            if (held->buttons.left)
+            if (keys.buttons.left)
                 direction = FACING_LEFT;
-            else if (held->buttons.right)
+            else if (keys.buttons.right)
                 direction = FACING_RIGHT;
-            else if (held->buttons.up)
+            else if (keys.buttons.up)
                 direction = FACING_UP;
-            else if (held->buttons.down)
+            else if (keys.buttons.down)
                 direction = FACING_DOWN;
 
             // Keep the facing in its Thumb register through the movement switch.
@@ -3515,14 +3485,14 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
             THUMB_REGISTER_SCOPE(3, {
                 u32 const control_scheme = player->save_image->display_options.control_scheme;
                 if (control_scheme == 0) {
-                    if (!held->buttons.r) {
+                    if (!keys.buttons.r) {
                         player->movement_mode = 1;
                     } else {
                         player->movement_mode = 2;
                         dx *= 2;
                         dy *= 2;
                     }
-                } else if (!held->buttons.r) {
+                } else if (!keys.buttons.r) {
                     player->movement_mode = 2;
                     // Keep both R-button tests ahead of the shared speed calculation.
                     do {
