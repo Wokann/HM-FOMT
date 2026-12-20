@@ -2783,19 +2783,15 @@ void FarmingTutorialPlayerSpriteController::Update()
 void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & context)
 {
     FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(entity);
-    i32 map = player->GetMap();
-    register GameObjectBase * address asm("r1") = player->GetGameObject();
-    GameObjectBase * world = address;
-    u8 frame_changed = sprite.tiles_pending_upload;
-    register i32 loaded_x asm("r2") = player->GetQ16X();
-    // Keep the world pointer in r1 through the coordinate load in r2.
-    asm ("" : : "l"(address));
-    i32 x_q16 = loaded_x;
-    i32 actor_x = x_q16 >> 16;
+    i32 const map_id = player->GetMap();
+    GameObjectBase * const world = player->GetGameObject();
+    u8 const frame_changed = sprite.tiles_pending_upload;
+    i32 const x_q16 = player->GetQ16X();
+    i32 const actor_x = x_q16 >> 16;
     i32 y_q16 = player->GetQ16Y();
-    i32 actor_y = y_q16 >> 16;
+    i32 const actor_y = y_q16 >> 16;
     GameSceneSpriteDrawContext sprites(context.queue, context.buffer);
-    u32 ground_priority = GetActorSpritePriorityMode(map, actor_x, actor_y);
+    u32 const ground_priority = GetActorSpritePriorityMode(map_id, actor_x, actor_y);
     priority_mode = ground_priority;
 
     FarmingTutorialHeldGraphic const & graphic = player->graphic;
@@ -2809,7 +2805,7 @@ void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & conte
             world->GetEntityAuxiliarySprites()->Draw(context.buffer, x, y, 0);
         i32 graphic_y = ((held_y_q16 - graphic.height) >> 16) - context.camera_y;
         u32 priority;
-        if (map <= MAP_MOTHERS_HILL_SUMMIT) {
+        if (map_id <= MAP_MOTHERS_HILL_SUMMIT) {
             priority = 1;
             if (ground_priority != 1)
                 priority = 2;
