@@ -32,8 +32,6 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         scratch = second_pair & upper_red_blue;
         u32 const high_second = (second_pair & upper_green) | (scratch >> 16);
         register u32 weighted_sum asm("r12") = high_second * second_weight;
-        // Keep the upper product in ip across the first palette load.
-        asm ("" : : "r"(weighted_sum));
 
         u32 colors;
         memcpy(&colors, primary, sizeof(colors));
@@ -42,23 +40,25 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         primary += 2;
         scratch = first_pair & upper_red_blue;
         u32 green = first_pair & upper_green;
-        register u32 first_channels asm("r14") = green | (scratch >> 16);
+        u32 const upper_channels = green | (scratch >> 16);
 
         u32 const low_second = (second_pair & lower_red_blue) | ((second_pair & lower_green) << 16);
         scratch = low_second * second_weight;
-        weighted_sum += first_channels * first_weight;
+        // Keep the upper product separate until both channel groups are ready.
+        asm ("" : "+r"(weighted_sum) : "r"(upper_channels));
+        weighted_sum += upper_channels * first_weight;
 
         u32 const first_lower_rb = first_pair & lower_red_blue;
-        // Keep the upper channels live until the lower red and blue have been extracted.
-        asm ("" : : "r"(first_channels));
         first_pair &= lower_green;
-        first_channels = first_lower_rb | (first_pair << 16);
+        u32 const lower_channels = first_lower_rb | (first_pair << 16);
+        // Keep the red and blue mask result separate from the packed channels.
+        asm ("" : : "r"(first_lower_rb));
 
         u32 const high = ((weighted_sum << 11) & upper_red_blue) | ((weighted_sum >> 5) & upper_green);
-        weighted_sum = first_channels * first_weight + scratch;
+        weighted_sum = lower_channels * first_weight + scratch;
         register u32 rb_low asm("r9") = (weighted_sum >> 5) & lower_red_blue;
-        // Keep the low red and blue result in r9 while extracting green.
-        asm ("" : : "r"(rb_low));
+        // Keep the lower channels live across the multiply-accumulate.
+        asm ("" : : "r"(lower_channels));
         green = weighted_sum >> 21;
         u32 pair = high | (rb_low | (green & lower_green));
         memcpy(output, &pair, sizeof(pair));
