@@ -365,9 +365,8 @@ void CarpenterShopSceneCore::Run()
                     game = save;
                     balance = game->money_account.GetBalance();
                     bool const insufficient = (balance < entry->gold_cost);
-                    char terminator = insufficient;
-                    // On success the comparison yields zero. Keep that byte live for both terminators.
-                    asm("" : "+r"(terminator));
+                    // On success, reuse the zero result for both string terminators.
+                    char const terminator = insufficient ? 1 : 0;
                     if (insufficient) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
