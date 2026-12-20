@@ -962,13 +962,12 @@ i32 YodelRanchShopSceneCore::Run()
                         FixedStr<127> & line = description;
 #if defined(REGION_DE)
                         char const * length_source = name;
-                        // Reserve r8 for the destination while appending the German line break.
-                        asm("" : : : "r8");
+                        // Keep both string addresses live when measuring the German delivery text.
+                        asm("" : "+r"(length_source) : "r"(&line));
 #else
                         // Keep the length pointer in r8 across the destination length check.
                         register char const * length_source asm("r8") = name;
 #endif
-                        asm("" : "+r"(length_source) : "r"(&line));
                         char * start = &line[0];
                         u32 used = strlen(start);
                         char * end = start + used;

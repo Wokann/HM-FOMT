@@ -1420,8 +1420,6 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
     case 5: {
         bool empty = IsHeldItemEmpty(&player.farmer->held_item);
         result = idle;
-        // Preserve the relative animation offset instead of folding it to a shared constant.
-        asm("" : "+l"(result));
         if (!empty)
             result -= 64;
         break;
@@ -1829,8 +1827,6 @@ bool PlayerActor::SetHeldItem(RucksackItem const & item, bool wrapped)
         return false;
     action_active = 1;
     PickUpRucksackItem(item, wrapped);
-    // Keep the native register allocation across the inlined animation selector.
-    asm volatile("" : : : "r5");
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
     return true;
 }
@@ -2138,8 +2134,6 @@ extern "C" HeldItemPlacement CheckHeldItemPlacement(PlayerActor * player)
         Article * article = reinterpret_cast<Article *>(frame.article_storage);
         switch (article->GetId()) {
         case ITEM_ARTICLE_STONES:
-            // Prevent reallocating the coordinates before the water check.
-            asm ("" : : "h"(water_x), "h"(water_y));
             if (!IsMapTerrainFootprintOnWater(*terrain, water_x, water_y))
                 break;
             goto throw_item;
@@ -2504,8 +2498,8 @@ static inline void DrawFootprint(PlayerSpriteSlot & slot, GameSceneSpriteDrawCon
 static inline void DrawWorldHeldSprite(GameSceneIndexedSprite & sprite,
     GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 priority, u32 sort_key)
 {
+    // Expand both held-item priorities from the same low register.
     register u32 uniform_priority asm("r0") = priority;
-    asm ("" : : "l"(uniform_priority));
     u32 priorities = uniform_priority | (uniform_priority << 2) |
         (uniform_priority << 4) | (uniform_priority << 6);
     sprite.Draw(context, x, y, priorities, sort_key);
@@ -2812,13 +2806,6 @@ void FarmingTutorialPlayerSpriteController::Update()
     }
 }
 
-static inline void DrawTutorialHeldSprite(GameSceneIndexedSprite & sprite,
-    GameSceneSpriteDrawContext const & context, i32 x, i32 y, u32 priority, u32 sort_key)
-{
-    u32 priorities = priority | (priority << 2) | (priority << 4) | (priority << 6);
-    sprite.Draw(context, x, y, priorities, sort_key);
-}
-
 void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & context)
 {
     FarmingTutorialPlayer * player = static_cast<FarmingTutorialPlayer *>(entity);
@@ -2847,15 +2834,14 @@ void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & conte
         if (shadow_visible)
             world->GetEntityAuxiliarySprites()->Draw(context.buffer, x, y, 0);
         i32 graphic_y = ((held_y_q16 - graphic.height) >> 16) - context.camera_y;
-        register u32 priority asm("r0");
+        u32 priority;
         if (map <= MAP_MOTHERS_HILL_SUMMIT) {
             priority = 1;
             if (ground_priority != 1)
                 priority = 2;
         } else
             priority = 1;
-        asm ("" : : "l"(priority));
-        DrawTutorialHeldSprite(resource_sprite, sprites, x, graphic_y, priority, sort_key);
+        DrawWorldHeldSprite(resource_sprite, sprites, x, graphic_y, priority, sort_key);
     }
 
     EntitySpriteController::Draw(context);
@@ -3836,8 +3822,8 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
             // The direction path already returned, so this is the cleared state.
             player->action_state = direction_bits;
         } else if (({
+            // Keep the button byte separate from the shared mask.
             register u32 key asm("r1") = key_bytes[0];
-            asm ("" : "+l"(primary_bit));
             primary_bit & key;
         })) {
             // This branch follows the R-key check; cancel_pressed is zero.
@@ -3846,8 +3832,8 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
                 rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, cancel_pressed), 0);
             player->action_state = cancel_pressed;
         } else {
+            // Keep the shoulder test in the return register before checking the held item.
             register u32 switch_selected asm("r0") = tool_key_bit & shoulder_keys;
-            asm ("" : : "l"(switch_selected));
             if (switch_selected) {
                 if (IsHeldItemEmpty(&player->farmer->held_item)) {
                     player->CycleSelectedTool(false);

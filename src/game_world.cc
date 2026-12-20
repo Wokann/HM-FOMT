@@ -3762,11 +3762,8 @@ u32 GameSceneWorld::ShowItemLanding(Location const & location, RucksackItem cons
         icon = ICON_WRAPPED_GIFT;
     }
     Vec2 position(location.x, location.y);
-    register IndexedResourceArchive * archive_result asm("r0") = GetObjectIconArchive();
-    WorldItemLandingGraphic * graphic = &data.item_landing_graphic;
-    // Keep the archive in the return register until the landing state is addressed.
-    asm ("" : "+l"(archive_result) : "l"(graphic));
-    return graphic->Reset(archive_result, static_cast<u16>(icon), this, position, on_land);
+    return data.item_landing_graphic.Reset(GetObjectIconArchive(), static_cast<u16>(icon),
+        this, position, on_land);
 }
 
 void RefreshWorldFireplaceSprite(GameSceneWorld & world)
