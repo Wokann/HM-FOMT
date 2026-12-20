@@ -358,12 +358,11 @@ void CarpenterShopSceneCore::Run()
                 CarpenterCatalogEntry * entry = current;
                 char quantity_text[SHOP_QUANTITY_BUFFER_SIZE];
                 u32 space;
+                GameStateSaveImage * game;
 
                 switch (index) {
                 case CARPENTER_BUY_LUMBER: {
-                    GameStateSaveImage * game;
-                    // Weight the save pointer load to keep it live through the price check.
-                    THUMB_REGISTER_SCOPE(4, game = save);
+                    game = save;
                     balance = game->money_account.GetBalance();
                     bool const insufficient = (balance < entry->gold_cost);
                     char terminator = insufficient;
@@ -400,9 +399,7 @@ void CarpenterShopSceneCore::Run()
                 }
 
                 case CARPENTER_BUY_GOLDEN_LUMBER: {
-                    GameStateSaveImage * game;
-                    // Weight the save pointer load to keep it live through the price check.
-                    THUMB_REGISTER_SCOPE(4, game = save);
+                    game = save;
                     balance = game->money_account.GetBalance();
                     bool const insufficient = (balance < entry->gold_cost);
                     if (insufficient) {
@@ -457,7 +454,7 @@ void CarpenterShopSceneCore::Run()
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
                         phase = CLOSE_MAIN_MESSAGE;
                     } else {
-                        GameStateSaveImage * game = save;
+                        game = save;
                         balance = game->money_account.GetBalance();
                         bool const insufficient = (balance < entry->gold_cost);
                         if (insufficient) {
@@ -609,7 +606,7 @@ void CarpenterShopSceneCore::Run()
                     *entry = gCarpenterCatalog[remodel_catalog[selected_row]];
                     GameStateSaveImage * game;
                     // Weight the save pointer load to keep it live through the price check.
-                    THUMB_REGISTER_SCOPE(11, game = save);
+                    THUMB_REGISTER_SCOPE(10, game = save);
                     balance = game->money_account.GetBalance();
                     bool const insufficient = (balance < entry->gold_cost);
                     if (insufficient) {

@@ -499,11 +499,11 @@ i32 YodelRanchShopSceneCore::Run()
                     u32 product = catalog[selected_row];
                     item = gLivestockShopCatalog[product];
                     u32 available;
+                    GameStateSaveImage * game;
+
                     switch (item.mode) {
                     case 0: {
-                        GameStateSaveImage * const game = save;
-                        // Keep the save pointer live for the barn check and reuse the balance for the comparison.
-                        asm ("" : : "r"(game));
+                        game = save;
                         u32 price_check = game->money_account.GetBalance();
                         price_check = (price_check < selection.entry.price);
                         bool const insufficient = price_check;
@@ -530,8 +530,7 @@ i32 YodelRanchShopSceneCore::Run()
                         break;
                     }
                     case 2: {
-                        GameStateSaveImage * game = save;
-                        u32 balance = game->money_account.GetBalance();
+                        u32 balance = save->money_account.GetBalance();
                         u32 insufficient = (balance < selection.entry.price);
                         if (insufficient) {
                             SetShopMessageText(this, gText_LivestockShop_InsufficientGold);
@@ -588,7 +587,7 @@ i32 YodelRanchShopSceneCore::Run()
                         break;
                     }
                     case 1: {
-                        GameStateSaveImage * const game = save;
+                        game = save;
                         // Keep the save pointer live for the barn check and reuse the balance for the comparison.
                         asm ("" : : "r"(game));
                         u32 price_check = game->money_account.GetBalance();
