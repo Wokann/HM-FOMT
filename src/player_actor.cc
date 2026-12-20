@@ -3776,7 +3776,6 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
     // The held B key and the pressed L key occupy the same bit within
     // their respective bytes in a GBA key snapshot.
     u32 tool_key_bit = B_BUTTON;
-    asm ("" : "+l"(tool_key_bit));
     if (static_cast<u8>(held.value & tool_key_bit)) {
         if (IsHeldItemEmpty(&player->farmer->held_item))
             player->AdvanceToolCharge();
@@ -3801,27 +3800,27 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
             }
             return;
         }
-        u8 const * key_bytes = pressed.bytes;
-        u32 shoulder_keys = key_bytes[1];
-        u32 primary_bit = A_BUTTON;
-        asm ("" : "+l"(primary_bit));
-        u32 cancel_pressed = primary_bit & shoulder_keys;
+        u32 const shoulder_keys = pressed.bytes[1];
+        // Keep the R mask separate from the A button test in the low byte.
+        u32 const shoulder_mask = R_BUTTON >> 8;
+        u32 cancel_pressed;
+        asm ("" : "=l"(cancel_pressed) : "0"(shoulder_mask));
+        cancel_pressed &= shoulder_keys;
         if (cancel_pressed) {
             // The direction path already returned, so this is the cleared state.
             player->action_state = direction_bits;
-        } else if (({
-            // Keep the button byte separate from the shared mask.
-            register u32 key asm("r1") = key_bytes[0];
-            primary_bit & key;
-        })) {
+        } else if (pressed.buttons.a) {
             // This branch follows the R-key check; cancel_pressed is zero.
             GameSceneScriptRequest rucksack_request;
             GetGameWorld(*player)->QueueScript(
                 rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, cancel_pressed), 0);
             player->action_state = cancel_pressed;
         } else {
-            // Keep the shoulder test in the return register before checking the held item.
-            register u32 switch_selected asm("r0") = tool_key_bit & shoulder_keys;
+            // Keep the L test in a separate register from the shared button mask.
+            u32 switch_selected;
+            do {
+                switch_selected = tool_key_bit & shoulder_keys;
+            } while (0);
             if (switch_selected) {
                 if (IsHeldItemEmpty(&player->farmer->held_item)) {
                     player->CycleSelectedTool(false);
