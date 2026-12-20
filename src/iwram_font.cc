@@ -60,14 +60,14 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 
         // Reuse the edge register after combining the previous row.
         previous_left_edge = left >> 28;
-        register u32 right_shadow asm("r3") = previous_left_edge | previous_right;
-        right_shadow = (offset_right | right_shadow) & ~right;
-        register u32 composite_right asm("r1") = right | (right_shadow << 1);
+        register u32 shadow asm("r3") = previous_left_edge | previous_right;
+        shadow = (offset_right | shadow) & ~right;
+        register u32 composite_right asm("r1") = right | (shadow << 1);
         previous_right = right;
         ++line;
-        register u32 left_shadow asm("r3") = (previous_left_shadow | (left << 4)) & ~left;
+        shadow = (previous_left_shadow | (left << 4)) & ~left;
         row[FONT_TILE_ROWS] = composite_right;
-        *row = left | (left_shadow << 1);
+        *row = left | (shadow << 1);
         ++row;
         previous_left = left;
         row = NextGlyphTileRow(row, line);
@@ -75,7 +75,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
 
     u32 right_bottom = (previous_right << 4) | (previous_left >> 28);
     // Reuse the previous row register for the final clear.
-    register u32 fill asm("r9") = 0;
+    previous_right = 0;
     right_bottom <<= 1;
     u32 bottom_shadow = previous_left << 5;
     row[FONT_TILE_ROWS] = right_bottom;
@@ -84,7 +84,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
     ++row;
     row = NextGlyphTileRow(row, line);
     if (line <= 15) {
-        register u32 zero asm("r2") = fill;
+        register u32 zero asm("r2") = previous_right;
         do {
             row[FONT_TILE_ROWS] = zero;
             ++line;
@@ -100,9 +100,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
     uptr source_address = reinterpret_cast<uptr>(glyph);
     u32 * row = *destination;
     u32 line = 0;
-    // Separate the initial shadow from the loop counter.
     u32 previous = 0;
-    asm ("" : "+r"(previous));
 
     do {
         row[FONT_TILE_ROWS] = 0;
@@ -111,14 +109,18 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         ++row;
     } while (line <= 1);
 
-    // Load each aligned word once, then shift out completed rows.
     u32 packet;
     u32 edge;
+    u32 left_shadow;
+    // Keep the shadow in r3 through the last row of the glyph.
+    register u32 shadow asm("r3");
     register u32 bit asm("r6");
+
+    // Load each aligned word once, then shift out completed rows.
     do {
         u32 pixel = 1;
         bit = 0x80;
-        register u32 foreground asm("r12") = 0;
+        u32 foreground = 0;
         if ((source_address & 3) == 0)
             packet = *reinterpret_cast<u32 const *>(source_address);
         else
@@ -126,7 +128,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         ++source_address;
 
         u32 previous_edge = previous >> 28;
-        u32 previous_shadow = previous << 4;
+        left_shadow = previous << 4;
 
         do {
             if ((packet & bit) != 0)
@@ -137,11 +139,11 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
 
         // Leave one clear column and carry its shadow into the right tile.
         foreground <<= 4;
-        register u32 shadow asm("r3") = (previous_shadow | (foreground << 4)) & ~foreground;
+        shadow = (left_shadow | (foreground << 4)) & ~foreground;
         previous = foreground;
-        edge = foreground >> 28;
-        // Keep the current ink separate from the saved row until both stores.
+        // Extract the edge from the current ink, not the saved copy.
         asm ("" : "+r"(foreground));
+        edge = foreground >> 28;
         u32 right = (edge | previous_edge) << 1;
         u32 mixed = foreground | (shadow << 1);
         row[FONT_TILE_ROWS] = right;
@@ -151,22 +153,22 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         row = NextGlyphTileRow(row, line);
     } while (line <= 13);
 
-    register u32 right_bottom asm("r3") = edge << 1;
-    register u32 bottom_shadow asm("r2") = previous << 5;
+    shadow = edge << 1;
+    left_shadow = previous << 5;
     // The exhausted bit mask supplies the zero for the final blank row.
     register u32 fill asm("r8") = bit;
     asm ("" : "+r"(fill));
-    row[FONT_TILE_ROWS] = right_bottom;
+    row[FONT_TILE_ROWS] = shadow;
     ++line;
-    *row = bottom_shadow;
+    *row = left_shadow;
     ++row;
     row = NextGlyphTileRow(row, line);
     if (line <= 15) {
-        register u32 zero asm("r2") = fill;
+        left_shadow = fill;
         do {
-            row[FONT_TILE_ROWS] = zero;
+            row[FONT_TILE_ROWS] = left_shadow;
             ++line;
-            *row = zero;
+            *row = left_shadow;
             ++row;
             row = NextGlyphTileRow(row, line);
         } while (line <= 15);
