@@ -10,6 +10,7 @@
 #include "money_account.hh"
 #include "rucksack.hh"
 #include "prelude.h"
+#include <iterator>
 #include <new>
 #include "scene_blacksmith_shop.hh"
 #include "game_state_types.hh"
@@ -109,16 +110,22 @@ void BlacksmithShopSceneCore::DrawCatalog()
     // Keep the list base and traversal cursors separate from the range used to update the count.
     ShopScreenList<ShopScreenRow, 40> * list = &rows;
     asm("" : "+l"(list));
-    ShopScreenRow * first = rows.Begin();
-    ShopScreenRow * last = list->entries + rows.count;
-    ShopScreenRow * end = last;
-    asm("" : "+l"(end));
+    ShopScreenRow * const first = rows.Begin();
+    ShopScreenRow * const last = list->entries + rows.count;
+    ShopScreenRow * const end = last;
     ShopScreenRow * it = first;
-    asm("" : "+l"(it));
     u32 const count = list->count;
-    for (; it != end; ++it)
+    do {
+        // Keep the initial comparison on the same iterators as the loop back edge.
+        bool const range_empty = (it == end);
+        (void)range_empty;
+        if (it == end)
+            break;
         it->~ShopScreenRow();
-    list->count = count - (last - first);
+    } while (++it != end);
+    u32 removed = 0;
+    std::distance(first, last, removed);
+    list->count = count - removed;
 
     for (u32 index = 0; index < catalog.Size(); row += label_height, ++index) {
         u32 & selected = catalog[index];
