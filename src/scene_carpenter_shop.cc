@@ -9,6 +9,7 @@
 #include "hardware_dma_queue.hh"
 #include "world_runtime.hh"
 #include "thumb_register_scope.h"
+#include "shop_catalog_rows.hh"
 #include "shop_ui.hh"
 #include "money_account.hh"
 #include "rucksack.hh"
@@ -166,20 +167,7 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     i32 label = CARPENTER_WINDOW_WITH_SHUTTERS;
     i32 tile_row = 4;
 
-    // Keep the row list in r4 across the count reload and the erase loop.
-    register ShopScreenList<ShopScreenRow, 40> * list asm("r4") = &rows;
-    ShopScreenRow * first = rows.Begin();
-    ShopScreenRow * const last = &list->entries[rows.Size()];
-    ShopScreenRow * const stop = last;
-    ShopScreenRow * current = first;
-    u32 const size = list->count;
-    do {
-        ShopScreenRow * const entry = current;
-        if (entry == stop)
-            break;
-        entry->~ShopScreenRow();
-    } while (++current != stop);
-    list->count = size - (last - first);
+    ClearShopCatalogRows(*this);
 
     switch (category) {
     case CARPENTER_REMODEL_WINDOW:
@@ -192,7 +180,11 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
         label = CARPENTER_RED_MAILBOX;
         break;
     }
-    u32 tile = label * (18 * 2) + 208;
+    // Keep the first tile in the same register as the list count address after clearing the rows.
+    u32 tile;
+    do {
+        tile = label * (18 * 2) + 208;
+    } while (0);
     i32 rows_left = 2;
     do {
         Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile), 18, 2, 0, 32);
