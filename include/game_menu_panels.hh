@@ -7,6 +7,7 @@
 #include "hardware_sound.hh"
 #include "resource_handle.hh"
 #include "ui_state.hh"
+#include "ui_text_rows.hh"
 #include "utility/fixed_str.hh"
 #include "game_menu_command_queue.hh"
 
@@ -27,8 +28,7 @@ extern MenuGridPosition const gMenuGridTilePositions[9];
 struct GameMenuPanel {
     HardwareLinkedList * link_list;
     GameSceneMenuCommandQueue commands;
-    u32 unk_0C;
-    u8 glyph_tiles[0x200];
+    UiTextTileBuffer<8> heading_tiles;
     virtual ~GameMenuPanel();
     virtual void PruneCompletedCommands();
 protected:

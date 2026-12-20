@@ -177,25 +177,13 @@ void GameMenuTilemapPanel::DrawFrame()
             0x1c, 2, 2, 1, 32);
     }
 
-    bool no_heading = heading.IsEmpty();
-    if (no_heading)
+    if (heading.IsEmpty())
         return;
-    {
-        UiTextTileDimensions size(8, 2);
-        Clear2DGfxBuffer(size.Pack(), glyph_tiles, 0);
-    }
+    heading_tiles.Clear();
     i32 x = 64 - 8 * strlen(heading);
-    {
-        UiTextTileDimensions size(8, 2);
-        DrawStringTo2DGfxBufferExt(size.Pack(),
-            glyph_tiles, x, 0, heading, no_heading, 1);
-    }
-    // In the native build the draw call and the queue growth each set up
-    // their own constant arguments; do not keep the foreground color live.
-    asm volatile ("" : : : "r5", "r9");
-    u32 bytes = sizeof(glyph_tiles);
-    HardwareDmaQueue * queue = dma_queue;
-    QueueHardwareDmaTransfer(queue, glyph_tiles, BG_VRAM_TILES[0x58], bytes);
+    heading_tiles.DrawStringExt(x, 0, heading, 0, 1);
+    QueueHardwareDmaTransfer(dma_queue, heading_tiles.TileData(),
+        BG_VRAM_TILES[0x58], heading_tiles.TileBytes());
     QueueMenuPanelTilemapRect(this, BG_VRAM_DATA->screen_rows[30][0] + 6,
         0x58, 8, 2, 0, 32);
 }
@@ -440,25 +428,13 @@ void GameMenuSpritePanel::DrawFrame()
             0x1c, 2, 2, 1, 32);
     }
 
-    bool no_heading = heading.IsEmpty();
-    if (no_heading)
+    if (heading.IsEmpty())
         return;
-    {
-        UiTextTileDimensions size(8, 2);
-        Clear2DGfxBuffer(size.Pack(), glyph_tiles, 0);
-    }
+    heading_tiles.Clear();
     i32 x = 64 - 8 * strlen(heading);
-    {
-        UiTextTileDimensions size(8, 2);
-        DrawStringTo2DGfxBufferExt(size.Pack(),
-            glyph_tiles, x, 0, heading, no_heading, 1);
-    }
-    // In the native build the draw call and the queue growth each set up
-    // their own constant arguments; do not keep the foreground color live.
-    asm volatile ("" : : : "r5", "r9");
-    u32 bytes = sizeof(glyph_tiles);
-    HardwareDmaQueue * queue = dma_queue;
-    QueueHardwareDmaTransfer(queue, glyph_tiles, BG_VRAM_TILES[0x68], bytes);
+    heading_tiles.DrawStringExt(x, 0, heading, 0, 1);
+    QueueHardwareDmaTransfer(dma_queue, heading_tiles.TileData(),
+        BG_VRAM_TILES[0x68], heading_tiles.TileBytes());
     QueueMenuPanelTilemapRect(this, BG_VRAM_DATA->screen_rows[30][0] + 21,
         0x68, 8, 2, 0, 32);
 }
