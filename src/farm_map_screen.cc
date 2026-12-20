@@ -669,18 +669,11 @@ FarmMapScreenScene::~FarmMapScreenScene()
 static inline SceneTransitionOwner RunFarmMapSession(FarmMapScreenCore * map)
 {
     HardwareDisplayState * display = GetHardwareDisplayState(&map->state);
-    HardwareDisplayRegisterValue display_value;
-    u16 & staged = display_value.value;
-    // Keep DISPCNT in the same low register for the staged and shadow writes.
-    register u16 dispcnt asm("r1") = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
-        | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
-    display->registers.control.dispcnt = staged = dispcnt;
-    display->registers.background_control[3] = staged =
-        BGCNT_SIZE(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC;
-    display->registers.background_control[2] = staged =
-        BGCNT_SIZE(3) | BGCNT_SCREENBASE(24) | BGCNT_MOSAIC;
-    display->registers.background_control[1] = staged =
-        BGCNT_SIZE(3) | BGCNT_SCREENBASE(20) | BGCNT_MOSAIC;
+    display->SetDisplayFlags(DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
+        | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    display->SetBackgroundFlags(3, BGCNT_SIZE(3) | BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
+    display->SetBackgroundFlags(2, BGCNT_SIZE(3) | BGCNT_SCREENBASE(24) | BGCNT_MOSAIC);
+    display->SetBackgroundFlags(1, BGCNT_SIZE(3) | BGCNT_SCREENBASE(20) | BGCNT_MOSAIC);
     map->LoadGraphics();
     map->FadeIn();
 
