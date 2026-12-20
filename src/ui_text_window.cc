@@ -146,7 +146,6 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
     u32 const WindowAllLayers = 0x3F;
 
     UiTextWindowRegisterStaging staging;
-    i32 layer, open_height, open_width, y, x;
     i32 upload_mode, empty;
     u32 opening_frame;
     u16 previous_y;
@@ -179,21 +178,20 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         uploads->Splice(pending);
 
     if (phase) {
-        // Preserve the allocation of the value shared by scroll setup and height calculation.
-        THUMB_REGISTER_SCOPE(2, open_height = 0);
+        i32 open_height = 0;
         // This packed byte supplies both the background index and the screen block.
         configuration = *(reinterpret_cast<u8 const *>(this)
             + offsetof(UiTextWindow, height) + sizeof(height));
-        layer = background;
+        i32 const layer = background;
 
         // DISPCNT and the later blend write both take the display address in r5.
         register HardwareDisplayState * target asm("r5");
         {
             u32 flags = DISPCNT_BG0_ON << layer;
-            // Keep the window mask and its copy in separate low registers for DISPCNT.
+            // Keep the initial scroll height live while copying the mask for DISPCNT.
             u32 window = EnableWindow0;
             u32 mask = window;
-            asm ("" : "+l"(window), "+l"(mask));
+            asm ("" : "+l"(window), "+l"(mask) : "r"(open_height));
             flags |= mask;
             target = display;
             target->registers.control.dispcnt |= flags;
@@ -226,6 +224,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             staging.output.value = (previous_y << 8) | (previous_y + height);
             display->registers.window_vertical[0] = staging.output.value;
         } else {
+            i32 y;
             open_height = (height * opening_frame) / 9;
             {
                 i32 y_coordinate = static_cast<i16>(position.y);
@@ -235,8 +234,8 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
                 y = center - open_height / 2;
                 asm ("" : : "l"(extent));
             }
-            open_width = (width * opening_frame) / 9;
-            x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
+            i32 const open_width = (width * opening_frame) / 9;
+            i32 const x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
                 - open_width / 2;
             staging.output.value = (static_cast<u32>(x) << 8) | (x + open_width);
             display->registers.window_horizontal[0] = staging.output.value;
