@@ -263,21 +263,6 @@ struct CarpenterShopSelection {
     CarpenterShopSelection(HardwareBlendObject * command) : fade(command) {}
 };
 
-static inline void AppendCarpenterQuantity(FixedStr<99> & buffer, char const * text, u32 terminator)
-{
-    char * destination = &buffer[0];
-    u32 used = strlen(destination);
-    char * end = destination + used;
-    u32 remaining = FixedStr<99>::MAX_LENGTH - used;
-    if (remaining) {
-        u32 length = strlen(text);
-        if (length > remaining)
-            length = remaining;
-        memcpy(end, text, length);
-        end[length] = terminator;
-    }
-}
-
 static inline void RepositionCarpenterCatalog(CarpenterShopSceneCore * shop, i32 row_count)
 {
     shop->scroll_y = 0;
@@ -379,7 +364,6 @@ void CarpenterShopSceneCore::Run()
                 CarpenterCatalogEntry * entry = current;
                 char quantity_text[SHOP_QUANTITY_BUFFER_SIZE];
                 u32 space;
-                FixedStr<99> * description;
 
                 switch (index) {
                 case CARPENTER_BUY_LUMBER: {
@@ -387,8 +371,8 @@ void CarpenterShopSceneCore::Run()
                     // Weight the save pointer load to keep it live through the price check.
                     THUMB_REGISTER_SCOPE(4, game = save);
                     balance = game->money_account.GetBalance();
-                    bool insufficient = balance < entry->gold_cost;
-                    u32 terminator = insufficient;
+                    bool const insufficient = (balance < entry->gold_cost);
+                    char terminator = insufficient;
                     // On success the comparison yields zero. Keep that byte live for both terminators.
                     asm("" : "+r"(terminator));
                     if (insufficient) {
@@ -405,9 +389,17 @@ void CarpenterShopSceneCore::Run()
                         FormatMenuDecimal(save->farm.GetStoredLumberCount(), quantity_text, SHOP_QUANTITY_DIGITS);
 
                         quantity_description[0] = terminator;
-                        description = &quantity_description;
-                        AppendCarpenterQuantity(*description, gText_Carpenter_LumberHeader, terminator);
-                        AppendShopOwnedQuantity(*description, quantity_text);
+                        FixedStr<99> & description = quantity_description;
+                        char const * header = gText_Carpenter_LumberHeader;
+                        u32 used = strlen(description);
+                        char * end = &description[used];
+                        u32 remaining = FixedStr<99>::MAX_LENGTH - used;
+                        if (remaining) {
+                            u32 length = Min<u32>(strlen(header), remaining);
+                            memcpy(end, header, length);
+                            end[length] = terminator;
+                        }
+                        AppendShopOwnedQuantity(description, quantity_text);
                         SetShopDescriptionText(this, quantity_description);
                     }
                     break;
@@ -418,7 +410,7 @@ void CarpenterShopSceneCore::Run()
                     // Weight the save pointer load to keep it live through the price check.
                     THUMB_REGISTER_SCOPE(4, game = save);
                     balance = game->money_account.GetBalance();
-                    bool insufficient = balance < entry->gold_cost;
+                    bool const insufficient = (balance < entry->gold_cost);
                     if (insufficient) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
@@ -450,12 +442,10 @@ void CarpenterShopSceneCore::Run()
                                 owned_shelf = save->farm.farm_house.GetShelf()->GetAmountOf(ITEM_ARTICLE_GOLDEN_LUMBER);
                             FormatMenuDecimal(owned_pack + held_one + owned_shelf, quantity_text, SHOP_QUANTITY_DIGITS);
 
-                            char * buffer = &quantity_description[0];
-                            u32 terminator = 0;
-                            *buffer = terminator;
-                            description = &quantity_description;
-                            AppendCarpenterQuantity(*description, gText_Carpenter_GoldenLumberHeader, terminator);
-                            AppendShopOwnedQuantity(*description, quantity_text);
+                            quantity_description.Clear();
+                            FixedStr<99> & description = quantity_description;
+                            description += gText_Carpenter_GoldenLumberHeader;
+                            AppendShopOwnedQuantity(description, quantity_text);
                             SetShopDescriptionText(this, quantity_description);
                         }
                     }
@@ -475,7 +465,7 @@ void CarpenterShopSceneCore::Run()
                     } else {
                         GameStateSaveImage * game = save;
                         balance = game->money_account.GetBalance();
-                        bool insufficient = balance < entry->gold_cost;
+                        bool const insufficient = (balance < entry->gold_cost);
                         if (insufficient) {
                             SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                             dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
@@ -627,7 +617,7 @@ void CarpenterShopSceneCore::Run()
                     // Weight the save pointer load to keep it live through the price check.
                     THUMB_REGISTER_SCOPE(11, game = save);
                     balance = game->money_account.GetBalance();
-                    bool insufficient = balance < entry->gold_cost;
+                    bool const insufficient = (balance < entry->gold_cost);
                     if (insufficient) {
                         SetShopMessageText(this, gText_Carpenter_InsufficientGold);
                         dialog.ShowPortrait(TALK_PORTRAIT_GOTZ_NORMAL);
