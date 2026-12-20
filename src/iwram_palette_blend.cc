@@ -28,8 +28,8 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         memcpy(&second_pair, secondary, sizeof(second_pair));
         secondary += 2;
 
-        register u32 rb_second asm("r9") = second_pair & upper_red_blue;
-        u32 high_second = (second_pair & upper_green) | (rb_second >> 16);
+        register u32 upper_rb asm("r9") = second_pair & upper_red_blue;
+        u32 high_second = (second_pair & upper_green) | (upper_rb >> 16);
         register u32 high_sum asm("r12") = high_second * second_weight;
         // Finish the upper product before fetching the other color pair.
         asm ("" : : "r"(high_sum) : "memory");
@@ -39,22 +39,22 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         // The ARM prologue preserves r11 while it holds the first packed pair.
         register u32 first_pair asm("r11") = colors;
         primary += 2;
-        register u32 rb_first asm("r9") = first_pair & upper_red_blue;
+        upper_rb = first_pair & upper_red_blue;
         register u32 first_upper_green asm("r3") = first_pair & upper_green;
-        register u32 high_first asm("r14") = first_upper_green | (rb_first >> 16);
+        register u32 first_channels asm("r14") = first_upper_green | (upper_rb >> 16);
 
         u32 low_second = (second_pair & lower_red_blue) | ((second_pair & lower_green) << 16);
         register u32 low_sum asm("r9") = low_second * second_weight;
-        high_sum += high_first * first_weight;
-        // Keep both partial sums in registers while reusing the first pair.
-        asm ("" : : "r"(high_sum), "r"(low_sum));
+        high_sum += first_channels * first_weight;
 
-        register u32 first_lower_rb asm("r3") = first_pair & lower_red_blue;
+        u32 first_lower_rb = first_pair & lower_red_blue;
+        // Keep the upper channels live until the lower red and blue have been extracted.
+        asm ("" : : "r"(high_sum), "r"(low_sum), "r"(first_channels));
         first_pair &= lower_green;
-        register u32 low_first asm("r14") = first_lower_rb | (first_pair << 16);
+        first_channels = first_lower_rb | (first_pair << 16);
 
         u32 high = ((high_sum << 11) & upper_red_blue) | ((high_sum >> 5) & upper_green);
-        register u32 low_product asm("r12") = low_first * first_weight + low_sum;
+        register u32 low_product asm("r12") = first_channels * first_weight + low_sum;
         register u32 rb_low asm("r9") = (low_product >> 5) & lower_red_blue;
         // Extract red and blue before shifting the lower green channel.
         asm ("" : : "r"(rb_low));
