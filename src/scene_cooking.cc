@@ -1549,13 +1549,11 @@ extern "C" i16 RecordCookingResult(CookingSceneCore * core, CookingRecipeEvaluat
     EvaluateCookingRecipeWithFallback(core, core->stored_recipe, stored_result);
     i32 const stamina_difference = evaluation.stamina_bonus - stored_result.stamina_bonus;
     i32 const fatigue_difference = evaluation.fatigue_bonus - stored_result.fatigue_bonus;
-    u8 stamina_description;
+    u8 stamina_description = 0;
     u8 fatigue_description = 0;
-    // Keep zero and both deltas live together, leaving r4 for the stamina message.
-    asm("" : "+l"(fatigue_description) : "l"(stamina_difference), "l"(fatigue_difference) : "r4");
 
     if (stamina_difference <= -11)
-        stamina_description = fatigue_description;
+        stamina_description = 0;
     else if (stamina_difference <= -6)
         stamina_description = 1;
     else if (stamina_difference <= -2)
