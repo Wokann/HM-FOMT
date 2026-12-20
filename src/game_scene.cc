@@ -1610,6 +1610,11 @@ struct OccupiedMineTiles {
         return slots + count;
     }
 
+    ~OccupiedMineTiles()
+    {
+        std::destroy(slots, End());
+    }
+
     void Append(i32 column, i32 row)
     {
         MineFloorPosition position;
@@ -1674,12 +1679,50 @@ extern "C" void GenerateMineFloorLayout(GameScene * scene, i32 mine_kind, i32 de
 
     MineFloorPosition const * input = positions.count == 0 ? nullptr : positions.slots;
     state->save->mine_floor.GenerateLayout(mine_kind, floor, input, positions.count);
-    std::destroy(positions.slots, positions.End());
 }
 
 static inline i32 MineCellToPixels(u8 cell, i32 origin)
 {
     return cell * (8 << MINE_TILES_PER_CELL_SHIFT) + origin * 8;
+}
+
+static inline MineFloorPosition GenerateMineLanding(GameSceneState * state, i32 mine_kind, u32 floor)
+{
+    OccupiedMineTiles occupied;
+
+    AEntity * basket = state->game_object->GetEntity(ENTITY_BASKET);
+    if (basket != nullptr && IsEntityOnMineFloor(basket, mine_kind, floor)) {
+        Box box = basket->GetBox();
+        occupied.Append(box.x1 / 8, box.y1 / 8);
+        occupied.Append(box.x2 / 8, box.y1 / 8);
+        occupied.Append(box.x1 / 8, box.y2 / 8);
+        occupied.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    AEntity * dog = state->game_object->GetEntity(ENTITY_FARM_DOG);
+    if (dog != nullptr && IsEntityOnMineFloor(dog, mine_kind, floor)) {
+        Box box = dog->GetBox();
+        occupied.Append(box.x1 / 8, box.y1 / 8);
+        occupied.Append(box.x2 / 8, box.y1 / 8);
+        occupied.Append(box.x1 / 8, box.y2 / 8);
+        occupied.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    AEntity * ball = state->game_object->GetEntity(ENTITY_BALL);
+    if (ball != nullptr && IsEntityOnMineFloor(ball, mine_kind, floor)) {
+        Box box = ball->GetBox();
+        occupied.Append(box.x1 / 8, box.y1 / 8);
+        occupied.Append(box.x2 / 8, box.y1 / 8);
+        occupied.Append(box.x1 / 8, box.y2 / 8);
+        occupied.Append(box.x2 / 8, box.y2 / 8);
+    }
+
+    MineFloorPosition const * input = nullptr;
+    u32 count = occupied.count;
+    if (count != 0)
+        input = occupied.slots;
+
+    return state->save->mine_floor.GenerateLayout(mine_kind, floor, input, count);
 }
 
 extern "C" void DescendMineFloor(GameScene * scene)
@@ -1693,105 +1736,11 @@ extern "C" void DescendMineFloor(GameScene * scene)
     if (map - MAP_SPRING_MINE_FLOOR_0 <= MAP_SPRING_MINE_FLOOR_255 - MAP_SPRING_MINE_FLOOR_0) {
         next_map = map + 1;
         u32 floor = next_map - MAP_SPRING_MINE_FLOOR_0;
-        OccupiedMineTiles occupied;
-
-        AEntity * basket = state->game_object->GetEntity(ENTITY_BASKET);
-        if (basket != nullptr && IsEntityOnMineFloor(basket, MINE_SPRING, floor)) {
-            Box box = basket->GetBox();
-            occupied.Append(box.x1 / 8, box.y1 / 8);
-            occupied.Append(box.x2 / 8, box.y1 / 8);
-            occupied.Append(box.x1 / 8, box.y2 / 8);
-            occupied.Append(box.x2 / 8, box.y2 / 8);
-        }
-
-        AEntity * dog = state->game_object->GetEntity(ENTITY_FARM_DOG);
-        if (dog != nullptr && IsEntityOnMineFloor(dog, MINE_SPRING, floor)) {
-            Box box = dog->GetBox();
-            occupied.Append(box.x1 / 8, box.y1 / 8);
-            occupied.Append(box.x2 / 8, box.y1 / 8);
-            occupied.Append(box.x1 / 8, box.y2 / 8);
-            occupied.Append(box.x2 / 8, box.y2 / 8);
-        }
-
-        AEntity * ball = state->game_object->GetEntity(ENTITY_BALL);
-        if (ball != nullptr && IsEntityOnMineFloor(ball, MINE_SPRING, floor)) {
-            Box box = ball->GetBox();
-            occupied.Append(box.x1 / 8, box.y1 / 8);
-            occupied.Append(box.x2 / 8, box.y1 / 8);
-            occupied.Append(box.x1 / 8, box.y2 / 8);
-            occupied.Append(box.x2 / 8, box.y2 / 8);
-        }
-
-        MineFloorPosition const * input = nullptr;
-        u32 count = occupied.count;
-        if (count != 0)
-            input = occupied.slots;
-
-        MineFloorPosition landing = state->save->mine_floor.GenerateLayout(MINE_SPRING, floor,
-            input, count);
-
-        // Keep the landing address out of saved registers across GenerateLayout.
-        // The cleanup label splits the live range without emitting a load.
-        register void * cleanup asm("r0") = &&finishSpringLayout;
-    finishSpringLayout:
-        MineFloorPosition * last = occupied.End();
-        MineFloorPosition * first = occupied.slots;
-
-        register MineFloorPosition * result asm("r0") = &landing;
-        for (; first != last; ++first)
-            first->~MineFloorPosition();
-        entrance = *result;
+        entrance = GenerateMineLanding(state, MINE_SPRING, floor);
     } else if (map - MAP_LAKE_MINE_FLOOR_0 <= MAP_LAKE_MINE_FLOOR_255 - MAP_LAKE_MINE_FLOOR_0) {
         next_map = map + 1;
         u32 floor = next_map - MAP_LAKE_MINE_FLOOR_0;
-        OccupiedMineTiles occupied;
-
-        AEntity * basket = state->game_object->GetEntity(ENTITY_BASKET);
-        if (basket != nullptr && IsEntityOnMineFloor(basket, MINE_LAKE, floor)) {
-            Box box = basket->GetBox();
-            occupied.Append(box.x1 / 8, box.y1 / 8);
-            occupied.Append(box.x2 / 8, box.y1 / 8);
-            occupied.Append(box.x1 / 8, box.y2 / 8);
-            occupied.Append(box.x2 / 8, box.y2 / 8);
-        }
-
-        AEntity * dog = state->game_object->GetEntity(ENTITY_FARM_DOG);
-        if (dog != nullptr && IsEntityOnMineFloor(dog, MINE_LAKE, floor)) {
-            Box box = dog->GetBox();
-            occupied.Append(box.x1 / 8, box.y1 / 8);
-            occupied.Append(box.x2 / 8, box.y1 / 8);
-            occupied.Append(box.x1 / 8, box.y2 / 8);
-            occupied.Append(box.x2 / 8, box.y2 / 8);
-        }
-
-        AEntity * ball = state->game_object->GetEntity(ENTITY_BALL);
-        if (ball != nullptr && IsEntityOnMineFloor(ball, MINE_LAKE, floor)) {
-            Box box = ball->GetBox();
-            occupied.Append(box.x1 / 8, box.y1 / 8);
-            occupied.Append(box.x2 / 8, box.y1 / 8);
-            occupied.Append(box.x1 / 8, box.y2 / 8);
-            occupied.Append(box.x2 / 8, box.y2 / 8);
-        }
-
-        MineFloorPosition const * input = nullptr;
-        u32 count = occupied.count;
-        if (count != 0)
-            input = occupied.slots;
-
-        MineFloorPosition landing = state->save->mine_floor.GenerateLayout(MINE_LAKE, floor,
-            input, count);
-
-        // Keep the landing address out of saved registers across GenerateLayout.
-        // The cleanup label splits the live range without emitting a load.
-        register void * cleanup asm("r0") = &&finishLakeLayout;
-    finishLakeLayout:
-        MineFloorPosition * last = occupied.End();
-        MineFloorPosition * first = occupied.slots;
-
-        register MineFloorPosition * result asm("r0") = &landing;
-        for (; first != last; ++first)
-            first->~MineFloorPosition();
-        entrance = *result;
+        entrance = GenerateMineLanding(state, MINE_LAKE, floor);
     } else {
         return;
     }
