@@ -94,14 +94,6 @@ set_portrait:
     row.palette = palette;
 }
 
-static inline u32 HasFestivalKey(u32 value, u32 mask)
-{
-    u32 result = value & mask;
-    // Test the masked key as a low register value.
-    asm("" : "+l"(result));
-    return result;
-}
-
 // Pass the packed dimensions as a word before setting the glyph arguments.
 static inline void DrawFestivalDigit(u32 dims, void * tiles, u32 glyph, i32 background, i32 ink)
 {
@@ -729,11 +721,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<174>();
+                KeepThumbStackOrder<169>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
-                KeepThumbStackOrder<169>();
+                KeepThumbStackOrder<156>();
 #endif
                 return;
             }
@@ -767,7 +759,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 SetScrollPosition(core->scroll.Get(), core->scroll_position);
                 break;
             }
-            if (HasFestivalKey(GetHardwareRepeatedKeys(&core->state), DPAD_UP)) {
+            if (static_cast<u16>(GetHardwareRepeatedKeys(&core->state)) & DPAD_UP) {
                 i32 & y = core->cursor.row.position;
                 if (y > FestivalSelectionCursorRow::TOP) {
                     switch (y) {
@@ -791,7 +783,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                     core->music.Start(203);
                 }
                 SetScrollPosition(core->scroll.Get(), core->scroll_position);
-            } else if (HasFestivalKey(GetHardwareRepeatedKeys(&core->state), DPAD_DOWN)) {
+            } else if (static_cast<u16>(GetHardwareRepeatedKeys(&core->state)) & DPAD_DOWN) {
                 i32 height = core->scroll->bottom_limit;
                 u16 limit = height - 160;
                 i32 & y = core->cursor.row.position;
@@ -817,7 +809,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                     core->music.Start(203);
                 }
                 SetScrollPosition(core->scroll.Get(), core->scroll_position);
-            } else if (HasFestivalKey(GetHardwarePressedKeys(&core->state), A_BUTTON)) {
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&core->state)) & A_BUTTON) {
                 switch (core->kind) {
                 case FESTIVAL_ANIMAL_CHICKEN: {
                     Chicken * animal = core->save->farm.coop.GetChicken(
@@ -873,7 +865,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 }
                 OpenUiWindow(&core->ui);
                 core->phase = FESTIVAL_SELECTION_SHOW_ELIGIBILITY;
-            } else if (HasFestivalKey(GetHardwarePressedKeys(&core->state), B_BUTTON)) {
+            } else if (static_cast<u16>(GetHardwarePressedKeys(&core->state)) & B_BUTTON) {
                 OpenUiWindow(&core->ui);
                 core->phase = FESTIVAL_SELECTION_ASK_TO_CANCEL;
             }
@@ -1176,7 +1168,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
         {
             // The wider labels change the spill order of the two row iterators.
-            KeepFestivalTemporaries<620>();
+            KeepFestivalTemporaries<364>();
 #endif
             u32 row_index;
             {
