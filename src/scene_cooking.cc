@@ -1835,15 +1835,13 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
     HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
-    // Keep the control mask in r3, stage its copy in r2 and retain zero in r5 for the border.
+    // Keep the staged display flags in r2 and zero in r5 for the border.
     u16 & output = StageDisplayValue(scratch);
-    register u32 control asm("r3") = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
+    register u16 flags asm("r2") = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
         | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
-    register u32 flags asm("r2");
-    asm("" : "=l"(flags) : "0"(control));
     output = flags;
     register i32 zero asm("r5") = 0;
-    static_cast<volatile u16 &>(display->registers.control.dispcnt) = flags;
+    display->registers.control.dispcnt = flags;
     GetHardwareDisplayState(&core->state)->registers.background_control[3] =
         (StageDisplayValue(scratch) = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
     GetHardwareDisplayState(&core->state)->registers.background_control[2] =
