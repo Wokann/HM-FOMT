@@ -1737,10 +1737,9 @@ extern "C" void DescendMineFloor(GameScene * scene)
         MineFloorPosition * last = occupied.End();
         MineFloorPosition * first = occupied.slots;
 
-        // Materialize both range bounds before reusing r0 for the landing cell.
-        asm("" : "+l"(first), "+l"(last));
         register MineFloorPosition * result asm("r0") = &landing;
-        std::destroy(first, last);
+        for (; first != last; ++first)
+            first->~MineFloorPosition();
         entrance = *result;
     } else if (map - MAP_LAKE_MINE_FLOOR_0 <= MAP_LAKE_MINE_FLOOR_255 - MAP_LAKE_MINE_FLOOR_0) {
         next_map = map + 1;
@@ -1789,10 +1788,9 @@ extern "C" void DescendMineFloor(GameScene * scene)
         MineFloorPosition * last = occupied.End();
         MineFloorPosition * first = occupied.slots;
 
-        // Materialize both range bounds before reusing r0 for the landing cell.
-        asm("" : "+l"(first), "+l"(last));
         register MineFloorPosition * result asm("r0") = &landing;
-        std::destroy(first, last);
+        for (; first != last; ++first)
+            first->~MineFloorPosition();
         entrance = *result;
     } else {
         return;
