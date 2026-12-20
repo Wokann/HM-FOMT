@@ -497,10 +497,10 @@ i32 YodelRanchShopSceneCore::Run()
                     u32 available;
                     switch (item.mode) {
                     case 0: {
-                        GameStateSaveImage * game = save;
+                        GameStateSaveImage * const game = save;
                         // Keep the balance in r2 and the save pointer live for the barn check.
                         register u32 balance asm("r2") = game->money_account.GetBalance();
-                        asm("" : "+r"(game) : "r"(balance));
+                        asm ("" : : "r"(game));
                         u32 insufficient = (balance < selection.entry.price);
                         // The successful purchase path reuses the zero comparison result as the terminator.
                         u8 terminator = insufficient;
@@ -585,10 +585,10 @@ i32 YodelRanchShopSceneCore::Run()
                         break;
                     }
                     case 1: {
-                        GameStateSaveImage * game = save;
+                        GameStateSaveImage * const game = save;
                         // Keep the balance in r2 and the save pointer live for the barn check.
                         register u32 balance asm("r2") = game->money_account.GetBalance();
-                        asm("" : "+r"(game) : "r"(balance));
+                        asm ("" : : "r"(game));
                         u32 insufficient = (balance < selection.entry.price);
                         if (insufficient) {
                             SetShopMessageText(this, gText_LivestockShop_InsufficientGold);
