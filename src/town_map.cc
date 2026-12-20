@@ -441,13 +441,13 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         u32 cursor_count = cursor_archive->group_descriptor_count;
         u16 * marker_ids;
         FixedStr<127> * label;
-        void * returned;
+        u8 * returned_storage;
         FixedStr<127> * description = &core->farm_description;
         label = &core->farm_label;
         IndexedResourceArchive * marker_archive = &core->marker_archive;
         marker_ids = state.cursor.marker_ids;
-        returned = state.returned_entries;
-        IndexedResourceResult * snapshot = reinterpret_cast<IndexedResourceResult *>(state.resolved_entries);
+        returned_storage = state.returned_entries;
+        u8 const * resolved_storage = state.resolved_entries;
 
         // Re-form each address from its stack slot for the original Thumb calls.
         while (cursor < cursor_count) {
@@ -465,15 +465,17 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         }
 
         u32 marker = 0;
-        IndexedResourceResult const & entries = *snapshot;
         do {
             u16 const * id = marker_ids + marker;
-            new (InPlace, returned) IndexedResourceResult(
+            new (InPlace, returned_storage) IndexedResourceResult(
                 marker_archive->IndexedResourceArchive::Resolve(*id));
             IndexedResourceResult * resolved = new (InPlace, state.resolved_entries) IndexedResourceResult(
                 reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
+            // Bind the view only after constructing this set of marker entries.
+            IndexedResourceResult const & entries =
+                *reinterpret_cast<IndexedResourceResult const *>(resolved_storage);
             u32 entry = 0;
-            u32 const count = resolved->entries ? snapshot->entry_count : 0;
+            u32 const count = resolved->entries ? entries.entry_count : 0;
             // Retain the bounds value across the outer counter increment.
             marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
             while (entry < count) {
