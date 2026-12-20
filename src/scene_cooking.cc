@@ -1811,43 +1811,42 @@ extern "C" void UpdateCookingDialogue(CookingSceneCore * core)
     }
 }
 
-// Stage the halfword separately before copying it to the display shadow.
-static inline u16 & StageDisplayValue(u8 (&storage)[2])
-{
-    return *reinterpret_cast<u16 *>(storage);
-}
-
 extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
 {
     // The register writes and the Shift-JIS pair use the same aligned two-byte slot.
-    u8 scratch[2] ALIGN(2);
+    u16 staged;
     HardwareDisplayState * initial = GetHardwareDisplayState(&core->state);
+    // Take the slot address before loading the initial scroll offset.
+    u16 & scroll = staged;
     u16 offset;
-    StageDisplayValue(scratch) = (offset = 0);
+    scroll = (offset = 0);
     initial->registers.background_scroll[1][0] = offset;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[1][1] = StageDisplayValue(scratch) = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[2][0] = StageDisplayValue(scratch) = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[2][1] = StageDisplayValue(scratch) = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[3][0] = StageDisplayValue(scratch) = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[3][1] = StageDisplayValue(scratch) = 0;
+    GetHardwareDisplayState(&core->state)->registers.background_scroll[1][1] = staged = 0;
+    GetHardwareDisplayState(&core->state)->registers.background_scroll[2][0] = staged = 0;
+    GetHardwareDisplayState(&core->state)->registers.background_scroll[2][1] = staged = 0;
+    GetHardwareDisplayState(&core->state)->registers.background_scroll[3][0] = staged = 0;
+    GetHardwareDisplayState(&core->state)->registers.background_scroll[3][1] = staged = 0;
     FillHardwareDma3(0, BG_VRAM_DATA->bytes, 0x8000);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[30], BG_SCREEN_SIZE);
+
     HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
-    // Keep the staged display flags in r2 and zero in r5 for the border.
-    u16 & output = StageDisplayValue(scratch);
+    // Keep the display mask copy in r2 for both halfword stores.
+    u16 & output = staged;
     register u16 flags asm("r2") = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
         | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
     output = flags;
-    register i32 zero asm("r5") = 0;
+    // Keep the border and palette zero separate from the preceding DMA arguments.
+    u16 zero = 0;
+    asm("" : "=r"(zero) : "0"(zero));
     display->registers.control.dispcnt = flags;
     GetHardwareDisplayState(&core->state)->registers.background_control[3] =
-        (StageDisplayValue(scratch) = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
+        (staged = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
     GetHardwareDisplayState(&core->state)->registers.background_control[2] =
-        (StageDisplayValue(scratch) = BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
+        (staged = BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
     GetHardwareDisplayState(&core->state)->registers.background_control[1] =
-        (StageDisplayValue(scratch) = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+        (staged = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
     CopyHardwareDma3(gUiSharedTiles, BG_VRAM_DATA->bytes, gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[31], 0, 0, 32, 3, zero, zero);
@@ -1891,14 +1890,17 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     UiSpriteGlyphBuffer glyph;
 #if defined(REGION_JP)
     for (i32 i = 0; i < 11; ++i) {
-        scratch[0] = gText_Cooking_Recipe_ListTitle[i * 2];
-        if (scratch[0] != 0) {
-            scratch[1] = gText_Cooking_Recipe_ListTitle[i * 2 + 1];
+        u8 const first = gText_Cooking_Recipe_ListTitle[i * 2];
+        u8 * const pair = reinterpret_cast<u8 *>(&staged);
+        pair[0] = first;
+        if (pair[0] != 0) {
+            pair[1] = gText_Cooking_Recipe_ListTitle[i * 2 + 1];
+            i32 origin = 0;
             glyph.Clear();
             // Reload the lead byte after clearing the glyph buffer.
-            u8 const volatile & lead = scratch[0];
+            u8 const volatile & lead = pair[0];
             u32 const high = lead << 8;
-            glyph.DrawCharacterExt(0, 0, scratch[1] | high, 0, 1);
+            glyph.DrawCharacterExt(origin, origin, pair[1] | high, 0, 1);
             CopyHardwareDma3(glyph.TileData(),
                 OBJ_VRAM_TILES[core->label_tiles.GetTileIndex() + i * 4],
                 glyph.TileBytes());
