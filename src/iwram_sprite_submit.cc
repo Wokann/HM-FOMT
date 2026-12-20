@@ -16,14 +16,13 @@ static inline void AppendWorldSpriteRecord(WorldSpriteDrawBuffer & buffer,
         u8 * queue_base = reinterpret_cast<u8 *>(&buffer) + queue_offset;
         queue_base += offsetof(WorldSpriteDrawBuffer, priorities);
         WorldSpritePriorityQueue & queue = *reinterpret_cast<WorldSpritePriorityQueue *>(queue_base);
-        u32 const used = queue.count;
+
         u32 const key = sprite_index | (sort_key << 7);
-        if (used < ARRAY_COUNT(queue.keys)) {
-            register u32 offset asm("r3") =
-                offsetof(WorldSpritePriorityQueue, keys) + used * sizeof(u32);
-            // Keep the entry offset separate for the indexed ARM store.
-            asm ("" : "+r"(offset));
-            new (reinterpret_cast<u32 *>(queue_base + offset)) u32(key);
+        if (queue.count < ARRAY_COUNT(queue.keys)) {
+            u32 * const slot = queue.End();
+            // Keep the slot address live separately from the key for the indexed ARM store.
+            asm ("" : : "r"(slot));
+            new (slot) u32(key);
             ++queue.count;
         }
         buffer.sprites[sprite_index] = attributes;
