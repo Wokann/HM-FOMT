@@ -190,10 +190,10 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         register HardwareDisplayState * target asm("r5");
         {
             u32 flags = DISPCNT_BG0_ON << layer;
-            // Preserve the low-register copy of the window mask before accessing DISPCNT.
-            register u32 window asm("r3") = EnableWindow0;
+            // Keep the window mask and its copy in separate low registers for DISPCNT.
+            u32 window = EnableWindow0;
             u32 mask = window;
-            asm ("" : : "l"(window));
+            asm ("" : "+l"(window), "+l"(mask));
             flags |= mask;
             target = display;
             target->registers.control.dispcnt |= flags;
