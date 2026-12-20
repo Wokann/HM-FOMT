@@ -1221,21 +1221,26 @@ static inline void QueueFlashDmaFill(HardwareDmaQueue * queue, DmaTransferDescri
 
 void GameScene::FlashScreenColor(u32 color)
 {
-    u32 map_entry;
+    GameSceneState * current = state;
+    HardwareDisplayRegisters * registers;
+    u16 flags;
+    u16 weight;
+
+    // Keep the tile and map parameters together to preserve the DMA spill order.
+    u32 video_memory = BG_VRAM;
+    u16 tile_index = 488;
+    u32 tile_pixels;
+    u16 map_entry;
     u32 character_block = 3;
     u32 palette_bank = 0;
     u32 screen_block = 31;
-    u32 tile_index = 488;
-    u32 video_memory = BG_VRAM;
 
-    GameSceneState * current = state;
     current->screen_flash_active = 1;
     current->screen_flash_color = color;
-    HardwareDisplayRegisters * registers = &current->display.registers;
-    {
-        u32 flags = registers->control.dispcnt;
-        registers->control.dispcnt = flags | DISPCNT_BG0_ON;
-    }
+    registers = &current->display.registers;
+    flags = registers->control.dispcnt;
+    registers->control.dispcnt = flags | DISPCNT_BG0_ON;
+
     {
         HardwareDisplayRegisterValue shadow;
         DmaTransferDescriptor palette;
@@ -1250,16 +1255,12 @@ void GameScene::FlashScreenColor(u32 color)
 
     {
         DmaTransferDescriptor transfer;
-        {
-            // Every pixel uses palette entry 1.
-            u32 tile_pixels = 0x11111111u;
-            QueueFlashDmaFill(&current->dma_queue, &transfer, tile_pixels,
-                video_memory, TILE_SIZE_4BPP, (character_block << 9) + tile_index);
-        }
-        {
-            u16 entry = ((palette_bank << 12) & 0xF000) | tile_index;
-            map_entry = entry;
-        }
+        // Every pixel uses palette entry 1.
+        tile_pixels = 0x11111111u;
+        QueueFlashDmaFill(&current->dma_queue, &transfer, tile_pixels,
+            video_memory, TILE_SIZE_4BPP, (character_block << 9) + tile_index);
+
+        map_entry = ((palette_bank << 12) & 0xF000) | tile_index;
         QueueFlashDmaFill(&current->dma_queue, &transfer, map_entry | (map_entry << 16),
             (screen_block << 11) + video_memory, 32 * 20 * sizeof(u16));
 
@@ -1269,31 +1270,19 @@ void GameScene::FlashScreenColor(u32 color)
             *blend = BLDCNT_TGT1_BG0 | (1 << 6)
                 | ((BLDCNT_TGT1_ALL & ~BLDCNT_TGT1_BG0) << 8);
             current->display.registers.blend_control = *blend;
-            {
-                u32 frame = 0;
-                // Keep the zero in a register before the strength and alpha writes.
-                asm ("" : "+l"(frame));
-                current->screen_flash_strength = 16;
-                {
-                    u32 weight = 16 | (16 << 8);
-                    *blend = weight;
-                    current->display.registers.blend_alpha = weight;
-                }
-                current->screen_flash_frame = frame;
-            }
+
+            // Keep the zero in a register before the strength and alpha writes.
+            u32 frame = 0;
+            asm ("" : "+l"(frame));
+            current->screen_flash_strength = 16;
+            weight = 16 | (16 << 8);
+            *blend = weight;
+            current->display.registers.blend_alpha = weight;
+            current->screen_flash_frame = frame;
         }
         current->script_state = 0x1A;
     }
-
-    // This expression is discarded. Keeping it preserves the original
-    // spill slots for the tile offset and the two flash counter addresses.
-    map_entry = (map_entry + 11) * (map_entry - 5) ^ (map_entry + 22) * (map_entry - 10)
-        ^ (map_entry + 33) * (map_entry - 15) ^ (map_entry + 44) * (map_entry - 20)
-        ^ (map_entry + 55) * (map_entry - 25) ^ (map_entry + 66) * (map_entry - 30)
-        ^ (map_entry + 77) * (map_entry - 35);
 }
-
-
 
 void GameScene::RebuildMapEntitiesForNewDay()
 {
