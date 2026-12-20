@@ -26,8 +26,8 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
     // Load each aligned word once, then shift out completed rows.
     u32 packet;
     do {
-        // Keep the pixel mask in r1 and the left ink in ip during both pixel updates.
-        register u32 pixel asm("r1") = 1;
+        // Keep the left tile in ip while accumulating both halves of the glyph.
+        u32 pixel = 1;
         u32 bit = 0x80;
         register u32 left asm("r12") = 0;
         u32 right = 0;
@@ -61,9 +61,9 @@ extern "C" SECTION(".text.iwram") void DrawGlyph2Tile(FontDoubleWidthGlyph const
         u32 shadow = left_edge | previous_right_shadow;
         shadow = (offset_right | shadow) & ~right;
         register u32 composite_right asm("r1") = right | (shadow << 1);
+        shadow = (previous_left_shadow | (left << 4)) & ~left;
         previous_right = right;
         ++line;
-        shadow = (previous_left_shadow | (left << 4)) & ~left;
         row[FONT_TILE_ROWS] = composite_right;
         *row = left | (shadow << 1);
         ++row;
