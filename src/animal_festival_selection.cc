@@ -132,7 +132,7 @@ struct FestivalTransitionSlot {
 #if defined(LANGUAGE_JP)
 
 // The barn path subtracts whole seasons and the remaining days from a packed date.
-static inline u8 BarnBirthDate(GameDate * date, u32 total)
+static inline GameDate BarnBirthDate(GameDate * date, u32 total)
 {
     u32 days, seasons;
     if (total < 30) {
@@ -159,16 +159,15 @@ static inline u8 BarnBirthDate(GameDate * date, u32 total)
     else
         day -= 30;
 
-    GameDate birthday;
     Season const season = static_cast<Season>((packed_date << 30) >> 30);
-    birthday.season = season;
-    u32 const initial_season = birthday.season;
+    GameDate::SeasonValue birth_season(season);
+    u32 const initial_season = birth_season.value;
     // Keep the season subtraction in low registers until the bitfield store.
     asm("" : : : "r8", "r9", "r10", "ip");
-    birthday.season = static_cast<Season>(initial_season - seasons);
-    date->season = birthday.season;
+    birth_season.value = static_cast<Season>(initial_season - seasons);
+    date->season = birth_season.value;
     date->day = day;
-    return *reinterpret_cast<u8 const *>(date);
+    return *date;
 }
 #endif
 
@@ -333,31 +332,19 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
 #endif
         Fill2DGfxTilemapRect(&core->scroll->rows[row][27], static_cast<u16>(age_tile), 2, 2, 0, 32);
 #if defined(LANGUAGE_JP)
-        if (kind == FESTIVAL_ANIMAL_CHICKEN) {
-            u32 total = animal->GetAge();
-            GameDate birthday = core->save->clock.calendar.date - total;
-            Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][21],
-                static_cast<u16>(season_tile + birthday.GetSeason() * SEASON_WIDTH * 2), SEASON_WIDTH, 2,
-                0, 32);
-            DrawDecimalTo2x2Tilemap(
-                birthday.GetDay() + 1, &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
-            Fill2DGfxTilemapRect(
-                &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
-        } else {
-            u32 total = animal->GetAge();
-            GameDate date = core->save->clock.calendar.date;
-            u32 packed_birthday = BarnBirthDate(&date, total);
-            Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][21],
-                static_cast<u16>(
-                    season_tile + ((packed_birthday << 30) >> 30) * SEASON_WIDTH * 2),
-                SEASON_WIDTH, 2, 0, 32);
-            // Extract bits 2-6 before taking the address of the day column.
-            u32 const day = ((packed_birthday << 25) >> 27) + 1;
-            DrawDecimalTo2x2Tilemap(day,
-                &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
-            Fill2DGfxTilemapRect(
-                &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
-        }
+        u32 total = animal->GetAge();
+        GameDate date = core->save->clock.calendar.date;
+        GameDate const birthday = (kind == FESTIVAL_ANIMAL_CHICKEN)
+            ? date - total
+            : BarnBirthDate(&date, total);
+
+        Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][21],
+            static_cast<u16>(season_tile + birthday.GetSeason() * SEASON_WIDTH * 2), SEASON_WIDTH, 2,
+            0, 32);
+        DrawDecimalTo2x2Tilemap(
+            birthday.GetDay() + 1, &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
+        Fill2DGfxTilemapRect(
+            &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
     }
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
         u32 total = animal->GetAge();
@@ -711,7 +698,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<106>();
+                KeepThumbStackOrder<105>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
