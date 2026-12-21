@@ -64,22 +64,25 @@ i32 WonShopSceneCore::DrawCatalog()
     ShopScreenSprite icon(&archive);
     IndexedResourceGroupResult group;
 
-    // Keep the list base in r6 while the erase cursor advances.
-    register ShopScreenList<ShopScreenRow, 40> * list asm("r6") = &rows;
+    ShopScreenList<ShopScreenRow, 40> * list = &rows;
     ShopScreenRow * const first = rows.Begin();
-    ShopScreenRow * const end = list->entries + rows.count;
+    ShopScreenRow * const end = rows.End();
     ShopScreenRow * finish = end;
-    // Keep the loop bound separate from the end pointer used to update the count.
-    asm("" : "+l"(finish));
-    ShopScreenRow * begin = first;
-    // This folded test shortens the live ranges of the four resource pointers in agbcp.
+    // Keep the traversal bound and the list base independent of the original range.
+    asm("" : "+r"(finish), "+r"(list));
+    ShopScreenRow * current = first;
+    // agbcp folds this test but keeps the traversal cursor distinct from the range start.
     if (static_cast<u16>(rows.count) >> 16)
-        begin = list->entries;
-    ShopScreenRow * current = begin;
-    u32 const count = list->count;
+        current += finish - current;
+    ShopScreenRow * cursor = current;
+    u32 const count = list->Size();
     ScrollState * scroll_buffer = scroll.Get();
-    destroy_ptrs(current, finish);
-    // Reuse the cursor for the start of the erased range.
+    do {
+        ShopScreenRow * const entry = cursor;
+        if (entry == finish)
+            break;
+        entry->~ShopScreenRow();
+    } while (++cursor != finish);
     current = first;
     list->count = count - (end - current);
     ClearScrollBuffer(scroll_buffer);
