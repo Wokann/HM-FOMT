@@ -2028,7 +2028,6 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
         {
             tint_intensity = 8;
             memcpy(tint.colors + 4, &tint_intensity, sizeof(tint_intensity));
-            asm("" : : "m"(tint.colors[4]));
             green_step = RGB(0, 1, 0);
             memcpy(tint.colors + 8, &green_step, sizeof(green_step));
         }
