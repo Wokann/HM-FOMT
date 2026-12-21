@@ -1883,8 +1883,6 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
     }
 
     IndexedResourcePaletteBank tint;
-    u32 tint_intensity;
-    u32 green_step;
     if (apply_environment_tint == 0)
     {
         palette->transition_palettes[0] = palette->base_palette;
@@ -1899,6 +1897,10 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
             case WEATHER_SUNNY:
             case WEATHER_TYPHOON:
             case WEATHER_SNOWSTORM:
+            {
+                // The afternoon ends and the evening begins with RGB(0, 9, 8).
+                u32 tint_intensity;
+                u32 green_step;
                 switch (period)
                 {
                     case TIME_OF_DAY_PERIOD_NIGHT:
@@ -1947,9 +1949,11 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         weights.Set(3, 27);
                         u16 * destination = palette->transition_palettes[0].colors;
                         Rgb5BlendWeights const & packed_weights = weights;
-                        u32 tint_channel = 8;
-                        u32 packed_tint = RGB(0, tint_channel, 0) | RGB(0, 1, 0);
-                        packed_tint |= RGB(0, 0, tint_channel);
+                        tint_intensity = 8;
+                        u32 const green = RGB(0, tint_intensity, 0);
+                        green_step = RGB(0, 1, 0);
+                        u32 packed_tint = green | green_step;
+                        packed_tint |= RGB(0, 0, tint_intensity);
                         u32 const color = packed_tint;
                         u16 * first_color = tint.colors;
                         u16 * const last_color = tint.colors + ARRAY_COUNT(tint.colors);
@@ -1977,6 +1981,7 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                     }
                 }
                 break;
+            }
             case WEATHER_RAIN:
             case WEATHER_SNOW:
                 switch (period)
@@ -2022,15 +2027,6 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
     GameScenePaletteResource * output_resource;
     {
         GameScenePaletteResource * palette_base = transition_base->resources;
-        // Both color temporaries must reach register allocation before this test is folded away.
-        // The copies are within the local tint bank and produce no runtime stores.
-        if (((reinterpret_cast<uptr>(palette_base) & (1u << 6)) >> 7))
-        {
-            tint_intensity = 8;
-            memcpy(tint.colors + 4, &tint_intensity, sizeof(tint_intensity));
-            green_step = RGB(0, 1, 0);
-            memcpy(tint.colors + 8, &green_step, sizeof(green_step));
-        }
         THUMB_REGISTER_SCOPE(7, output_resource = &palette_base[palette_resource]);
         // Preserve the palette address assignment through the same late dead-code pass.
         if (((reinterpret_cast<uptr>(output_resource) & (1u << 6)) >> 7))
