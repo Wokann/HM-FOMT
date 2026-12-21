@@ -6,6 +6,7 @@
 // Native display updates retain the real descriptor queue's inline expansion.
 #include "hardware_dma_queue.hh"
 #include "shop_common.hh"
+#include "new.hh"
 #include "allocation_failure.hh"
 #include "shop_resource_slots.hh"
 #include "gbaio.h"
@@ -766,14 +767,15 @@ static inline ShopResourceSlotIterator InsertShopSlot(ShopResourceSlotMap & map,
     ShopResourceSlotIterator hint, void const * const & source, i32 const & index)
 {
     ShopSlotPair entry;
+
+    // Construct the packed pair in its final slot. The original block copy uses
+    // that same address for both arguments before the tree entry is built.
     ShopSlotPair pair;
-    ShopSlotPair * address = &pair;
+    ShopSlotPair * const slot = new (InPlace, &pair) ShopSlotPair;
     pair.value.source = source;
     pair.value.slot = index;
-    // The original copy is in place. Keep its source and destination in the same low register.
-    ShopSlotPair * copy;
-    asm("" : "=l"(copy) : "0"(address));
-    *copy = *address;
+    *slot = pair;
+
     entry.value.source = pair.value.source;
     entry.value.slot = pair.value.slot;
     return map.InsertWithHint(hint, entry.value);
