@@ -5,20 +5,18 @@
 #define UTENSIL_COUNT 12
 #define INGREDIENT_GRADE_SPAN 5
 
-static inline u16 CountRemainingIngredients(u16 const * ingredients)
+static inline i16 CountRemainingIngredients(u16 const * ingredients)
 {
-    u16 count = 0;
+    i16 count = 0;
     i32 slot;
     u16 const * ingredient = ingredients;
 
-    for (slot = INGREDIENT_COUNT - 1; slot >= 0; --slot)
+    for (slot = 0; slot < INGREDIENT_COUNT; ++slot)
     {
         if (*ingredient != 0)
         {
-            u32 counter_word = ((u32)count << 16) + (1u << 16);
-            // Increment the count in the upper halfword.
-            asm ("" : "+l"(counter_word));
-            count = counter_word >> 16;
+            i16 const next = count + 1;
+            count = next;
         }
         ++ingredient;
     }
@@ -102,15 +100,12 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
                 }
                 ++utensil_bonus;
                 optional_mask = utensil_bonus->key;
-                // Carry the next utensil mask into the loop test.
-                asm ("" : "+l"(optional_mask));
             }
         }
         if (utensils != 0)
             rejected = 1;
 
-        required = definition->required_ingredients;
-        while (*required != 0)
+        for (required = definition->required_ingredients; *required != 0; ++required)
         {
             i16 matched_slot = -1;
             switch (*required)
@@ -165,7 +160,7 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             }
             default: {
                 i32 slot = 0;
-                u32 item_code = *required & COOKING_INGREDIENT_ITEM_MASK;
+                u16 item_code = *required & COOKING_INGREDIENT_ITEM_MASK;
                 u16 more_alternatives = *required & COOKING_INGREDIENT_OR_NEXT;
 
                 ingredient = ingredients;
@@ -175,13 +170,8 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
                     {
                         matched_slot = slot;
                         // Consume this choice and skip the rest of its alternatives.
-                        if (more_alternatives != 0)
-                        {
-                            do
-                            {
-                                ++required;
-                            } while (*required & COOKING_INGREDIENT_OR_NEXT);
-                        }
+                        while (more_alternatives != 0)
+                            more_alternatives = *++required & COOKING_INGREDIENT_OR_NEXT;
                         break;
                     }
                     ++ingredient;
@@ -201,10 +191,6 @@ CookingRecipeEvaluation EvaluateCookingRecipe(CookingRecipeRecord const * recipe
             }
             else
                 ingredients[matched_slot] = 0;
-
-            ++required;
-            // Carry the advanced cursor into the next key read.
-            asm ("" : "+l"(required));
         }
 
         if (CountRemainingIngredients(ingredients) != 0 && definition->optional_ingredients != NULL)

@@ -356,13 +356,8 @@ extern "C" void DrawWateringMinigameFrame(HarvestSpriteWateringCore * core)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             core->sprite_7E8_group.sprites.Data(),
             core->sprite_7E8_group.sprites.Count(), core->sprite_7E8_parameters.Get());
-        HardwareSpriteOamEntry const * sprite = core->result_sprites;
-        i32 remaining = ARRAY_COUNT(core->result_sprites) - 1;
-        do {
-            GetHardwareSpriteBuffer(&core->state)->AppendSprite(*sprite);
-            ++sprite;
-            --remaining;
-        } while (remaining >= 0);
+        for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->result_sprites)); ++i)
+            GetHardwareSpriteBuffer(&core->state)->AppendSprite(core->result_sprites[i]);
     }
 
     DrawMinigameTimer(core);

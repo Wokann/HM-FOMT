@@ -799,16 +799,11 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 if (lesson == MissedFeeds) {
                     {
                         u32 variation = 60;
-                        i32 * delay = wait_frames;
-                        for (slot = 4; slot >= 0; --slot)
-                            *delay++ = ((variation * static_cast<u16>(rand())) >> 16) + 120;
+                        for (slot = 0; slot < 5; ++slot)
+                            wait_frames[slot] = ((variation * static_cast<u16>(rand())) >> 16) + 120;
                     }
-                    {
-                        AnimalCareFeedState idle = ANIMAL_CARE_FEED_IDLE;
-                        for (slot = 4; slot >= 0; --slot)
-                            feed_states[slot] = idle;
-                    }
-                    slot = 5;
+                    for (slot = 0; slot < 5; ++slot)
+                        feed_states[slot] = ANIMAL_CARE_FEED_IDLE;
                     selection_index = 0;
                     animation_dirty = 1;
                     chicken_y[2] = 0x70;
