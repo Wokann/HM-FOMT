@@ -1855,7 +1855,7 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
             case 0:
                 if (roll >= 90 && roll <= 94)
                     // Give the facing pointer priority over the new direction in Thumb code.
-                    THUMB_REGISTER_SCOPE(9, direction = core->slots[index].direction + 3;);
+                    THUMB_REGISTER_SCOPE(9, direction = core->slots[index].direction + 3);
                 else if (roll >= 95 && roll <= 99)
                     direction = core->slots[index].direction + 1;
                 break;

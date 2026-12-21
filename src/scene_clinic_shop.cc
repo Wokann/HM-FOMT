@@ -173,7 +173,7 @@ void ClinicShopSceneCore::Run()
                     // Folded away before emission. The two catalog accesses keep the
                     // offer address in a high register across the stock and price checks.
                     if ((static_cast<u16>(price) >> 16) != 0) {
-                        THUMB_REGISTER_SCOPE(7, {
+                        THUMB_REGISTER_SCOPE(6, {
                             if (offer.price != gClinicCatalog[catalog[selected_row]].price
                                 || offer.food_id != gClinicCatalog[catalog.entries[selected_row]].food_id)
                                 asm ("" : : "r"(&offer));

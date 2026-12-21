@@ -84,7 +84,7 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
 
         // Keep the entity base in a register for the later circular scan.
         AEntity ** entities;
-        THUMB_REGISTER_SCOPE(3, entities = data.entities;);
+        THUMB_REGISTER_SCOPE(3, entities = data.entities);
         // These zero terms preserve the two end pointers during register allocation.
         AEntity ** player = entities + (ENTITY_TUTORIAL_PLAYER
             + (static_cast<u16>(reinterpret_cast<uptr>(data.EntitiesEnd())) >> 16)

@@ -1403,9 +1403,9 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             // agbcp assigns the long division result at a different depth in JP.
             u32 pixels;
 #if defined(REGION_JP)
-            THUMB_REGISTER_SCOPE(2, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP););
+            THUMB_REGISTER_SCOPE(2, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP));
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            THUMB_REGISTER_SCOPE(5, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP););
+            THUMB_REGISTER_SCOPE(5, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP));
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, mystrile_bar, bar_palette);
             if (level < Farmer::ToolLevel::LEVEL_3 && !HasPendingToolUpgrade(tool))
@@ -1429,7 +1429,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             pixels = (experience - SILVER_EXP) / 150;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             // Keep the bar length live across the tile fills in agbcp.
-            THUMB_REGISTER_SCOPE(2, pixels = (experience - SILVER_EXP) / 150;);
+            THUMB_REGISTER_SCOPE(2, pixels = (experience - SILVER_EXP) / 150);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, gold_bar, bar_palette);
             if (level < Farmer::ToolLevel::LEVEL_2 && !HasPendingToolUpgrade(tool))
@@ -1451,7 +1451,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             pixels = (experience - COPPER_EXP) / 100;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             // Keep the bar length live across the tile fills in agbcp.
-            THUMB_REGISTER_SCOPE(2, pixels = (experience - COPPER_EXP) / 100;);
+            THUMB_REGISTER_SCOPE(2, pixels = (experience - COPPER_EXP) / 100);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, silver_bar, bar_palette);
             if (level < Farmer::ToolLevel::LEVEL_1 && !HasPendingToolUpgrade(tool))
@@ -1473,7 +1473,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             pixels = experience / 50;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             // Keep the bar length live across the tile fills in agbcp.
-            THUMB_REGISTER_SCOPE(2, pixels = experience / 50;);
+            THUMB_REGISTER_SCOPE(2, pixels = experience / 50);
 #endif
             DrawToolExperienceBar<true>(view, row, pixels, copper_bar, bar_palette);
             if (level == Farmer::ToolLevel::LEVEL_0 && !HasPendingToolUpgrade(tool)) {

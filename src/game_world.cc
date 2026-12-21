@@ -670,7 +670,7 @@ void GameSceneWorld::Draw(GameObjectDrawContext const & context)
 
         GameSceneIndexedSprite * television;
         // Keep the television handle live across the animation and house-level calls.
-        THUMB_REGISTER_SCOPE(3, television = television_sprite.Get(););
+        THUMB_REGISTER_SCOPE(3, television = television_sprite.Get());
         if (television) {
             television->UpdateAnimation();
             u32 level = save->farm.farm_house.GetUpgradeLevel();
@@ -1043,7 +1043,7 @@ static inline void FillEveningTint(u16 * first, u32 const * color)
 {
     u16 * last;
     // The evening fill retains the end address across the first bank.
-    THUMB_REGISTER_SCOPE(7, last = first + sizeof(IndexedResourcePaletteBank) / sizeof(u16););
+    THUMB_REGISTER_SCOPE(7, last = first + sizeof(IndexedResourcePaletteBank) / sizeof(u16));
     for (; first != last; ++first)
         *first = *color;
 }
@@ -1080,7 +1080,7 @@ static inline void FillEveningTint(u16 * first, u32 const * color)
         { \
             Rgb5BlendWeights const & packed_weights = weights; \
             u32 rain; \
-            THUMB_REGISTER_SCOPE(2, rain = RGB(18, 17, 26);); \
+            THUMB_REGISTER_SCOPE(2, rain = RGB(18, 17, 26)); \
             u32 color = rain; \
             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color); \
             asm("" : : "r"(rain)); \
@@ -1159,7 +1159,7 @@ EC void UpdateWorldTimeOfDayPalettes(GameSceneWorld & world, u32 hour, u32 minut
                         IndexedResourcePaletteBank * next;
                         // Preserve the bank address through the morning mixer call.
                         THUMB_REGISTER_SCOPE(8, THUMB_REGISTER_SCOPE(8,
-                            next = NextSpritePaletteBank(resource->transition_palettes);););
+                            next = NextSpritePaletteBank(resource->transition_palettes)));
                         // A byte buffer keeps the bank copy as a library call.
                         void const * const source = &resource->base_palette;
                         memcpy(next, source, sizeof(resource->base_palette));
@@ -1863,8 +1863,8 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
         u32 const blend_factor = time_palette_blend;
         u32 transition_weight = 30;
         // Keep the transition-bank base and period in separate registers.
-        THUMB_REGISTER_SCOPE(8, transition_base = &data.palette_cache;);
-        THUMB_REGISTER_SCOPE(8, period = time_of_day_period;);
+        THUMB_REGISTER_SCOPE(8, transition_base = &data.palette_cache);
+        THUMB_REGISTER_SCOPE(5, period = time_of_day_period);
         first_weight = static_cast<u8>(blend_factor);
         second_weight = transition_weight - blend_factor;
     }
@@ -1971,7 +1971,7 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                                     u32 const first_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 1;
                                     u32 const second_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 2;
                                     asm("" : "=m"(destination[0]) : "g"(first_address));
-                                    THUMB_REGISTER_SCOPE(2, asm("" : "=m"(destination[2]) : "g"(second_address)););
+                                    THUMB_REGISTER_SCOPE(2, asm("" : "=m"(destination[2]) : "g"(second_address)));
                                     asm(""
                                         : "=m"(tint.colors[4])
                                         : "g"(reinterpret_cast<uptr>(first_color) ^ reinterpret_cast<uptr>(last_color)));
@@ -2043,11 +2043,11 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
             palette_word = 0x20;
             memcpy(tint.colors + 8, &palette_word, sizeof(palette_word));
         }
-        THUMB_REGISTER_SCOPE(8, output_resource = &palette_base[palette_resource];);
+        THUMB_REGISTER_SCOPE(7, output_resource = &palette_base[palette_resource]);
         // Preserve the palette address assignment through the same late dead-code pass.
         if (((reinterpret_cast<uptr>(output_resource) & (1u << 6)) >> 7))
         {
-            THUMB_REGISTER_SCOPE(8, asm("" : "+g"(output_resource) : "g"(palette_base)););
+            THUMB_REGISTER_SCOPE(7, asm("" : "+g"(output_resource) : "g"(palette_base)));
         }
     }
     BlendRgb5PaletteBank(
