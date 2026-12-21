@@ -2459,16 +2459,17 @@ enum {
 extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCore * core,
                                                       u32 first_tile)
 {
+    // Binding the tile offsets and transfer sizes by reference preserves the Thumb spill order.
     DmaTransferDescriptor transfer;
     for (u32 i = 0; i < 5; ++i) {
-        u32 tile = i * ArenaTilesPerDecoration + first_tile;
+        u32 const & tile = i * ArenaTilesPerDecoration + first_tile;
         core->parameters_7C8[i]->tile_offset = tile;
     }
 
     u32 second = 0;
     u32 banner_tile = first_tile + ArenaMatchBanner;
     for (; second < 2; ++second) {
-        u32 tile = second * ArenaTilesPerDecoration + first_tile + ArenaSecondRow;
+        u32 const & tile = second * ArenaTilesPerDecoration + first_tile + ArenaSecondRow;
         core->parameters_884[second]->tile_offset = tile;
     }
     core->sprite_8CC_parameters->tile_offset = banner_tile;
@@ -2477,15 +2478,15 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             // Form the group stride before adding the tile field, then release the scratch address.
-            u32 stride = i * sizeof(core->groups_7DC[0]);
+            u32 const & stride = i * sizeof(core->groups_7DC[0]);
             uptr entry = stride + reinterpret_cast<uptr>(core);
             IndexedResourceTileUnit const * tiles =
                 reinterpret_cast<IndexedResourceTileRange *>(
                     entry + offsetof(ChickenFestivalMinigameCore, groups_7DC[0].tiles))
                     ->data;
             entry = 0;
-            u32 tile = i * ArenaTilesPerDecoration + first_tile;
-            u32 bytes = core->groups_7DC[i].tiles.GetByteCount();
+            u32 const & tile = i * ArenaTilesPerDecoration + first_tile;
+            u32 const & bytes = core->groups_7DC[i].tiles.GetByteCount();
             TransferChickenGraphics(queue, transfer, tiles, tile, OBJ_VRAM_TILES, bytes);
         }
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
@@ -2497,7 +2498,7 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
         {
             HardwareDmaQueue * queue = GetHardwareDmaQueue(&core->state);
             IndexedResourceTileUnit const * tiles = core->groups_88C[i].tiles.GetData();
-            u32 bytes = core->groups_88C[i].tiles.GetByteCount();
+            u32 const & bytes = core->groups_88C[i].tiles.GetByteCount();
             // Scale the second row's tile index before adding the VRAM base.
             uptr destination = i * ArenaTilesPerDecoration + first_tile;
             destination = (destination + ArenaSecondRow) * TILE_SIZE_4BPP + OBJ_VRAM0;
@@ -2515,9 +2516,6 @@ extern "C" void DrawChickenFestivalCachedArenaSprites(ChickenFestivalMinigameCor
     HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
     DrawIndexedResourceSprites(buffer, core->sprite_8CC_group.sprites.Data(),
         core->sprite_8CC_group.sprites.Count(), core->sprite_8CC_parameters.Get());
-
-    // Preserve the spill order of the two rows of arena sprites.
-    KeepThumbStackOrder<12>();
 }
 
 // Prepare palette DMA separately so the descriptor address is recomputed at the call site.
