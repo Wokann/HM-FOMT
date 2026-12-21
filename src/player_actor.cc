@@ -1585,10 +1585,13 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
         result = ANIMATION_PLAYER_RAISE_ARMS;
         break;
     case 53: {
-        bool empty = IsHeldItemEmpty(&player.farmer->held_item);
-        result = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
-        if (!empty)
-            result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
+        bool const empty = IsHeldItemEmpty(&player.farmer->held_item);
+        // Keep the animation index separate from the player pointer in the inlined selector.
+        do {
+            result = ANIMATION_PLAYER_WALK_EMPTY_HANDED;
+            if (!empty)
+                result = ANIMATION_PLAYER_WALK_HOLDING_ITEM;
+        } while (0);
         break;
     }
     case 8:
@@ -1796,8 +1799,6 @@ void PlayerActor::UseHeldItem()
             break;
         }
     }
-    // Keep the native register allocation across the inlined animation selector.
-    asm volatile("" : : : "r5");
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
     GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
 }
@@ -1832,8 +1833,6 @@ bool PlayerActor::GiveBasket()
         return false;
     action_active = 1;
     PickUpBasket();
-    // Keep the native register allocation across the inlined animation selector.
-    asm volatile("" : : : "r5");
     SetAnim(static_cast<u16>(SelectPlayerActionAnimation(*this)));
     return true;
 }
