@@ -3749,20 +3749,14 @@ extern "C" void UpdatePlayerToolChargeInput(PlayerActor * player, HardwareInputS
             return;
         }
         u32 const shoulder_keys = pressed.bytes[1];
-        // Keep the R mask separate from the A button test in the low byte.
-        u32 const shoulder_mask = R_BUTTON >> 8;
-        u32 cancel_pressed;
-        asm ("" : "=l"(cancel_pressed) : "0"(shoulder_mask));
-        cancel_pressed &= shoulder_keys;
-        if (cancel_pressed) {
-            // The direction path already returned, so this is the cleared state.
-            player->action_state = direction_bits;
+        // The repeated AND keeps the Thumb copy on the mask shared by R and A.
+        if ((shoulder_keys & (R_BUTTON >> 8)) & shoulder_keys) {
+            player->action_state = 0;
         } else if (pressed.buttons.a) {
-            // This branch follows the R-key check; cancel_pressed is zero.
             GameSceneScriptRequest rucksack_request;
             GetGameWorld(*player)->QueueScript(
-                rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, cancel_pressed), 0);
-            player->action_state = cancel_pressed;
+                rucksack_request.Assign(EventScript_0974_SystemMenu_OpenRucksackMenu, 0), 0);
+            player->action_state = 0;
         } else {
             // Keep the L test in a separate register from the shared button mask.
             u32 switch_selected;
