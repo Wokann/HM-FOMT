@@ -1800,17 +1800,22 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
 {
     // The register writes and the Shift-JIS pair use the same aligned two-byte slot.
     u16 staged;
-    HardwareDisplayState * initial = GetHardwareDisplayState(&core->state);
-    // Take the slot address before loading the initial scroll offset.
-    u16 & scroll = staged;
-    u16 offset;
-    scroll = (offset = 0);
-    initial->registers.background_scroll[1][0] = offset;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[1][1] = staged = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[2][0] = staged = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[2][1] = staged = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[3][0] = staged = 0;
-    GetHardwareDisplayState(&core->state)->registers.background_scroll[3][1] = staged = 0;
+    u16 blank;
+
+#define WRITE_RECIPE_BOOK_REGISTER(member, flags) \
+    { \
+        u16 & output = GetHardwareDisplayState(&core->state)->registers.member; \
+        u16 & slot = staged; \
+        slot = (flags); \
+        output = slot; \
+    }
+    WRITE_RECIPE_BOOK_REGISTER(background_scroll[1][0], 0);
+    WRITE_RECIPE_BOOK_REGISTER(background_scroll[1][1], 0);
+    WRITE_RECIPE_BOOK_REGISTER(background_scroll[2][0], 0);
+    WRITE_RECIPE_BOOK_REGISTER(background_scroll[2][1], 0);
+    WRITE_RECIPE_BOOK_REGISTER(background_scroll[3][0], 0);
+    WRITE_RECIPE_BOOK_REGISTER(background_scroll[3][1], 0);
+
     FillHardwareDma3(0, BG_VRAM_DATA->bytes, 0x8000);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
     FillHardwareDma3(~0u, BG_SCREEN_BLOCKS[31], BG_SCREEN_SIZE);
@@ -1819,23 +1824,23 @@ extern "C" void InitializeCookingRecipeBookDisplay(CookingSceneCore * core)
     HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
     staged = DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON
         | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP;
-    // Keep the border and palette zero separate from the preceding DMA arguments.
-    u16 zero = 0;
-    asm("" : "+r"(zero));
+    blank = 0;
     u16 & control = display->registers.control.dispcnt;
     control = staged;
-    GetHardwareDisplayState(&core->state)->registers.background_control[3] =
-        (staged = BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
-    GetHardwareDisplayState(&core->state)->registers.background_control[2] =
-        (staged = BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
-    GetHardwareDisplayState(&core->state)->registers.background_control[1] =
-        (staged = BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+    WRITE_RECIPE_BOOK_REGISTER(background_control[3],
+        BGCNT_PRIORITY(3) | BGCNT_MOSAIC | BGCNT_SCREENBASE(28));
+    WRITE_RECIPE_BOOK_REGISTER(background_control[2],
+        BGCNT_PRIORITY(1) | BGCNT_MOSAIC | BGCNT_SCREENBASE(31));
+    WRITE_RECIPE_BOOK_REGISTER(background_control[1],
+        BGCNT_PRIORITY(2) | BGCNT_MOSAIC | BGCNT_SCREENBASE(30));
+#undef WRITE_RECIPE_BOOK_REGISTER
+
     CopyHardwareDma3(gUiSharedTiles, BG_VRAM_DATA->bytes, gUiSharedTileByteCount);
     FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[28], BG_SCREEN_SIZE);
-    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[31], 0, 0, 32, 3, zero, zero);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[31], 0, 0, 32, 3, blank, blank);
     CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
     BG_PLTT_BANKS[2][0] = RGB(0, 31, 0);
-    BG_PLTT_BANKS[2][1] = zero;
+    BG_PLTT_BANKS[2][1] = blank;
     BG_PLTT_BANKS[2][2] = RGB(24, 16, 16);
     FillHardwareDma3(~0u, core->tilemap, sizeof(core->tilemap));
     u16 tile = 0x2100;
