@@ -223,13 +223,14 @@ void WineryShopSceneCore::Run()
                             carried = true;
                         if (remainder != 0) {
                             save->farm.farm_house.GetFridge()->AddAmountOf(entry.food_id, remainder);
-#if (defined(REGION_US) || defined(REGION_EU)) && !defined(BUGFIX)
-                            SetShopMessageText(this, gText_WineryShop_Delivery);
-#elif defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
+                            // The original English releases use one message for both delivery cases.
                             if (carried)
                                 SetShopMessageText(this, gText_WineryShop_Delivery);
                             else
+#if defined(BUGFIX) || defined(REGION_JP) || defined(REGION_DE)
                                 SetShopMessageText(this, gText_WineryShop_Delivery_2);
+#elif defined(REGION_US) || defined(REGION_EU)
+                                SetShopMessageText(this, gText_WineryShop_Delivery);
 #endif
                             // Share one portrait update without moving the delivery branch past the message pool.
                             goto show_purchase;
@@ -240,10 +241,6 @@ void WineryShopSceneCore::Run()
                 show_purchase:
                     dialog.ShowPortrait(TALK_PORTRAIT_MANNA_HAPPY);
                     phase = AfterPurchase;
-#if defined(REGION_US) || defined(REGION_EU)
-                    // Both deliveries use one line here, but still track items received in person.
-                    asm("" : : "l"(carried));
-#endif
                     has_purchased = true;
                 } else if (static_cast<u16>(GetHardwarePressedKeys(&state)) & B_BUTTON) {
                     quantity_selector.Hide();
