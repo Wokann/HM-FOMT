@@ -95,32 +95,24 @@ SceneTransitionOwner CookingSceneCore::Run()
     do {
         switch (phase) {
         case Start:
-            if (show_recipes) {
-                // Reload the page offset independently of the show_recipes field.
-                asm volatile ("" : : : "r1");
-                u32 const page_offset = offsetof(CookingSceneCore, recipe_page);
-                recipe_page = 0;
-                asm ("" : : "r"(page_offset));
-                last_recipe_page = recipe_count / 8;
-                if (recipe_count % 8 == 0)
-                    --last_recipe_page;
-                selected_recipe_row = 0;
-                last_recipe_row = 7;
-                phase = StoredRecipeList;
-            } else {
+            if (!show_recipes) {
                 phase = Utensils;
+                break;
             }
+            recipe_page = 0;
+            last_recipe_page = recipe_count / 8;
+            if (recipe_count % 8 == 0)
+                --last_recipe_page;
+            selected_recipe_row = 0;
+            last_recipe_row = 7;
+            phase = StoredRecipeList;
             break;
         case StoredRecipeList: {
             i16 result = SelectStoredCookingRecipe(this);
             if (result == -1)
                 finished = 1;
-            if (result == 1) {
-                u32 const phase_offset = offsetof(CookingSceneCore, phase);
+            if (result == 1)
                 phase = StoredRecipeDetails;
-                // Keep the field offset live through the halfword store.
-                asm ("" : : "r"(phase_offset));
-            }
             break;
         }
         case StoredRecipeDetails: {
