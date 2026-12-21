@@ -1433,14 +1433,6 @@ static inline void QueueResultTransfer(HardwareDmaQueue * queue, void const * so
     queue->Append<true>(transfer);
 }
 
-struct AnimalCareScoreRows {
-    i32 rows[3];
-    void Set(u32 index, i32 value)
-    {
-        rows[index] = value;
-    }
-};
-
 // Keep both score snapshots as out-of-line copies.
 namespace AnimalCareResults
 {
@@ -1483,11 +1475,14 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     i32 final_scores[NUM_SCORE_ROWS];
     i32 snapshot[NUM_SCORE_ROWS];
     {
-        AnimalCareScoreRows values;
-        values.Set(0, core->feeds_counted);
-        values.Set(1, core->feeding_mistakes);
-        values.Set(2, core->score);
-        AnimalCareResults::memcpy(snapshot, &values, sizeof(snapshot));
+        i32 values[NUM_SCORE_ROWS];
+        i32 * row = values;
+        *row = core->feeds_counted;
+        ++row;
+        *row = core->feeding_mistakes;
+        ++row;
+        *row = core->score;
+        AnimalCareResults::memcpy(snapshot, values, sizeof(snapshot));
     }
     AnimalCareResults::memcpy(final_scores, snapshot, sizeof(final_scores));
     i32 count_frame = 0;
