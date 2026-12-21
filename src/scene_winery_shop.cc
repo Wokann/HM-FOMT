@@ -124,24 +124,20 @@ void WineryShopSceneCore::Run()
                 }
 
                 if (confirm_ready) {
-                    WineryShopCatalogEntry const product = gWineryShopCatalog[catalog[selected_row]];
-                    WineryShopCatalogEntry * chosen = &entry;
-                    // Keep the catalog copy address in a low register until the fridge check.
-                    asm("" : "+l"(chosen));
-                    *chosen = product;
+                    entry = gWineryShopCatalog[catalog[selected_row]];
 
-                    u32 price = chosen->price;
+                    u32 price = entry.price;
                     u32 available;
                     u32 held_space = 0;
                     u32 fridge_space = 0;
                     u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
 
                     Fridge * fridge = save->farm.farm_house.GetFridge();
-                    selection = chosen;
+                    selection = &entry;
                     // Keep r6 free for the held item while the selection survives both inventory queries.
                     asm("" : "+r"(selection) : : "r6");
                     if (fridge != nullptr)
-                        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(chosen->food_id);
+                        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(selection->food_id);
                     if (IsHeldItemEmpty(&save->farmer.held_item))
                         held_space = 1;
                     available = bag_space + held_space + fridge_space;
