@@ -85,10 +85,7 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
         // Keep the entity base in a register for the later circular scan.
         AEntity ** entities;
         THUMB_REGISTER_SCOPE(3, entities = data.entities);
-        // These zero terms preserve the two end pointers during register allocation.
-        AEntity ** player = entities + (ENTITY_TUTORIAL_PLAYER
-            + (static_cast<u16>(reinterpret_cast<uptr>(data.EntitiesEnd())) >> 16)
-            + (static_cast<u16>(reinterpret_cast<uptr>(buffer.priorities + ARRAY_COUNT(buffer.priorities))) >> 16));
+        AEntity ** player = entities + ENTITY_TUTORIAL_PLAYER;
         if (*player)
             (*player)->Draw(draw);
 
@@ -99,8 +96,6 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
         WorldItemLandingGraphic & landing = data.item_landing_graphic;
         if (landing.HasSprite()) {
             GameSceneSpriteDrawContext const sprites(draw.queue, draw.buffer);
-            // Materialize the context before the virtual camera reads.
-            asm ("" : : "m"(sprites.queue), "m"(sprites.buffer));
             i32 camera_x = GetCameraX();
             i32 camera_y = GetCameraY();
             GameSceneSpriteDrawContext const & context = sprites;
@@ -138,7 +133,8 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
                 goto finished;
         check_capacity:;
         } while (buffer.count < capacity);
-        cursor = current - entities;
+        cursor = 0;
+        std::distance(entities, current, cursor);
     finished:
         data.entity_draw_cursor = cursor;
         buffer.WriteSprites(*input.sprites);
