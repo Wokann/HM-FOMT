@@ -180,12 +180,12 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 
         // DISPCNT and the later blend write both take the display address in r5.
         register HardwareDisplayState * target asm("r5");
+        u32 window_bits = EnableWindow0;
         {
             u32 flags = DISPCNT_BG0_ON << layer;
-            // Keep the initial scroll height live while copying the mask for DISPCNT.
-            u32 window = EnableWindow0;
-            u32 mask = window;
-            asm ("" : "+l"(window), "+l"(mask) : "r"(open_height));
+            // Keep the DISPCNT mask and its copy in separate registers.
+            u32 mask = window_bits;
+            asm ("" : "+r"(window_bits), "+r"(mask));
             flags |= mask;
             target = display;
             target->registers.control.dispcnt |= flags;
@@ -222,10 +222,12 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             {
                 i32 y_coordinate = static_cast<i16>(position.y);
                 i32 center = (y_coordinate + (y_coordinate + height)) / 2;
-                // Keep a low-register copy live through the signed division by two.
-                register i32 extent asm("r3") = open_height;
-                y = center - open_height / 2;
-                asm ("" : : "l"(extent));
+                // Keep the sign bit separate from the height so signed halving rounds toward zero.
+                window_bits = open_height;
+                asm ("" : "+r"(window_bits), "+r"(open_height));
+                i32 const bias = window_bits >> 31;
+                i32 const half_height = (open_height + bias) >> 1;
+                y = center - half_height;
             }
             i32 const open_width = (width * opening_frame) / 9;
             i32 const x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
