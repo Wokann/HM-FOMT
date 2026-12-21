@@ -7,7 +7,6 @@
 #include "constants/portraits.h"
 #include "constants/tools.h"
 #include "hardware_blend_owner.hh"
-#include "thumb_register_scope.h"
 #include "game_scene.hh"
 #include "money_account.hh"
 #include "hardware_dma_queue.hh"
@@ -306,7 +305,7 @@ struct PoultryShopOrder {
     PoultryShopOrder(HardwareBlendObject * command) : blend(command) {}
 };
 
-static inline bool CannotAffordPoultryItem(u32 money, PoultryShopCatalogEntry const & item)
+static inline bool CannotAffordPoultryItem(u32 const & money, PoultryShopCatalogEntry const & item)
 {
     return money < item.price;
 }
@@ -319,12 +318,18 @@ static inline void AppendPoultryStock(FixedStr<99> & buffer, char const * const 
     AppendShopOwnedQuantity(buffer, number);
 }
 
+// Passing the balance and message arguments by reference keeps the JP name tile
+// dimensions ahead of the DMA descriptor in the stack frame.
+static inline void ShowPoultryMessage(PoultryFarmShopSceneCore * const & shop,
+    char const * const & text, u32 const & portrait = TALK_PORTRAIT_LILLIA_NORMAL)
+{
+    SetShopMessageText(shop, text);
+    shop->dialog.ShowPortrait(portrait);
+    shop->phase = POULTRY_MESSAGE;
+}
+
 i32 PoultryFarmShopSceneCore::Run()
 {
-#if defined(REGION_JP)
-    // Keep the tile dimensions ahead of the DMA descriptor in the JP spill order.
-    KeepThumbStackOrder<48>();
-#endif
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);
     catalog.PushBack(POULTRY_PRODUCT_FEED);
@@ -377,9 +382,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     switch (selection) {
                     case POULTRY_PRODUCT_FEED: {
                         if (CannotAffordPoultryItem(save->money_account.GetBalance(), product)) {
-                            SetShopMessageText(this, gText_PoultryShop_InsufficientGold);
-                            dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                            phase = POULTRY_MESSAGE;
+                            ShowPoultryMessage(this, gText_PoultryShop_InsufficientGold);
                             break;
                         }
                         if (save->farm.coop.GetStoredBushelCount() >= Coop::MAX_STORED_BUSHELS) {
@@ -400,9 +403,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     }
                     case POULTRY_PRODUCT_MEDICINE: {
                         if (CannotAffordPoultryItem(save->money_account.GetBalance(), product)) {
-                            SetShopMessageText(this, gText_PoultryShop_InsufficientGold);
-                            dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                            phase = POULTRY_MESSAGE;
+                            ShowPoultryMessage(this, gText_PoultryShop_InsufficientGold);
                             break;
                         }
                         u32 held_space = 0;
@@ -419,9 +420,7 @@ i32 PoultryFarmShopSceneCore::Run()
                         available = rucksack_space + held_space
                             + save->farm.farm_house.tool_chest.GetAvailableSpaceFor(ITEM_TOOL_ANIMAL_MEDICINE);
                         if (available == 0) {
-                            SetShopMessageText(this, gText_PoultryShop_InventoryFull);
-                            dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                            phase = POULTRY_MESSAGE;
+                            ShowPoultryMessage(this, gText_PoultryShop_InventoryFull);
                             break;
                         }
                         u32 rucksack_amount = save->farmer.rucksack.GetAmountOfTool(order.entry.code);
@@ -445,9 +444,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     }
                     case POULTRY_PRODUCT_BUY: {
                         if (CannotAffordPoultryItem(save->money_account.GetBalance(), product)) {
-                            SetShopMessageText(this, gText_PoultryShop_InsufficientGold);
-                            dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                            phase = POULTRY_MESSAGE;
+                            ShowPoultryMessage(this, gText_PoultryShop_InsufficientGold);
                             break;
                         }
                         u32 capacity = save->farm.coop.GetCapacity();
@@ -653,9 +650,7 @@ i32 PoultryFarmShopSceneCore::Run()
 
             case POULTRY_PURCHASED:
                 if (dialog_state == POULTRY_NOTICE_COMPLETE) {
-                    SetShopMessageText(this, gText_PoultryShop_PurchaseMorePrompt);
-                    dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                    phase = POULTRY_MESSAGE;
+                    ShowPoultryMessage(this, gText_PoultryShop_PurchaseMorePrompt);
                 }
                 break;
 
@@ -677,9 +672,7 @@ i32 PoultryFarmShopSceneCore::Run()
                     SetScrollBottomLimit(scroll.Get(), (row_count + 8) * 8);
                     selected_row = 0;
                     previous_selected_row = -1;
-                    SetShopMessageText(this, gText_PoultryShop_PurchaseMorePrompt);
-                    dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
-                    phase = POULTRY_MESSAGE;
+                    ShowPoultryMessage(this, gText_PoultryShop_PurchaseMorePrompt);
                 }
                 break;
 
