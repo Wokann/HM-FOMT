@@ -161,7 +161,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 
     if (presentation.phase) {
         u32 opening_frame;
-        i32 window_value = 0;
+        u32 window_value = 0;
         // This packed byte supplies both the background index and the screen block.
         u8 const configuration = *reinterpret_cast<u8 const *>(&presentation);
         i32 const layer = presentation.background;
@@ -208,13 +208,8 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             window_value = (height * opening_frame) / WindowOpenFrames;
             i32 const y_origin = static_cast<i16>(position.y);
             i32 const y_center = (y_origin + (y_origin + height)) / 2;
-            // Keep a low-register copy for the sign bit and the full height in r8.
-            window_bits = window_value;
-            asm ("" : "+r"(window_bits), "+r"(window_value));
             i32 const open_height = window_value;
-            i32 const bias = window_bits >> 31;
-            i32 const half_height = (open_height + bias) >> 1;
-            i32 const y = y_center - half_height;
+            i32 const y = y_center - open_height / 2;
 
             i32 const open_width = (width * opening_frame) / WindowOpenFrames;
             i32 const x_origin = static_cast<i16>(position.x);
@@ -234,7 +229,8 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         {
             UiTextWindowRegisterStaging & saved = staging;
             window_value = saved.background_configuration;
-            background_mask = 1u << ((static_cast<u32>(window_value) << 30) >> 30);
+            window_value = (window_value << 30) >> 30;
+            background_mask = 1u << window_value;
             u32 visible_layers = WindowAllLayers & ~background_mask;
             saved.output.value = visible_layers;
             display->registers.window_outside = saved.output.value;
@@ -242,27 +238,20 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
         upload_mode = presentation.mode;
         if (upload_mode == 2) {
             display->registers.window_inside |= WindowBlend;
-            {
-                u32 const blend = background_mask | (1u << 6)
-                    | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
-                // Write BLDCNT and BLDALPHA together through the same low register.
-                target = display;
-                asm ("" : : "l"(target));
-                memcpy(&target->registers.blend_control, &blend, sizeof(blend));
-            }
+            window_bits = background_mask | (1u << 6)
+                | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
+            u32 const blend = window_bits;
+            // Write BLDCNT and BLDALPHA together through the same low register.
+            target = display;
+            asm ("" : : "l"(target));
+            memcpy(&target->registers.blend_control, &blend, sizeof(blend));
         }
-        if (upload_mode == 1 && !upload.IsLinked()) {
-            // Keep the receiver in sl and reload the list in r1 for the vtable lookup.
-            asm ("" : : "l"(commands) : "r0", "r2", "r4");
+        if (upload_mode == 1 && !upload.IsLinked())
             commands->Append(&upload);
-        }
     } else {
         display->registers.control.dispcnt &= ~(DISPCNT_BG0_ON << presentation.background);
-        if (upload.IsLinked()) {
-            // Removal reloads the list in r4 while keeping the same receiver.
-            asm ("" : : "l"(commands) : "r0", "r1", "r2");
+        if (upload.IsLinked())
             commands->Remove(&upload);
-        }
     }
     return presentation.phase;
 }
