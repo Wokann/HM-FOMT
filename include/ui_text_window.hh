@@ -86,11 +86,22 @@ struct UiTextWindowBorderCommand : HardwareLinkBase {
 };
 
 
-// A BG window owns one pending-upload list and its two concrete commands.
-// Phase values are hidden, opening, closing and visible, respectively.
 struct HardwareDisplayState;
 
 #pragma interface "ui_text_window.hh"
+struct UiTextWindowPresentation {
+    u8 background : 2;
+    u8 screen_block : 5;
+    u16 character_block : 2;
+    u32 first_tile : 10;
+    u8 palette : 4;
+    u16 mode : 8;
+    u8 phase : 8 __attribute__((packed));
+    u8 unk_0c_high : 1;
+    u8 frame;
+};
+
+// A BG window owns one pending-upload list and its two concrete commands.
 struct UiTextWindow {
     UiTextWindow(i32 x, i32 y, u32 width, u32 height, u32 background,
         u32 screen, u32 palette, u32 mode);
@@ -104,15 +115,7 @@ struct UiTextWindow {
     UiPosition position;
     u16 width;
     u16 height;
-    u8 background : 2;
-    u8 screen_block : 5;
-    u16 character_block : 2;
-    u32 first_tile : 10;
-    u8 palette : 4;
-    u16 mode : 8;
-    u8 phase : 8 __attribute__((packed));
-    u8 unk_0c_high : 1;
-    u8 frame;
+    UiTextWindowPresentation presentation;
     HardwareLinkedList pending_uploads;
     UiTextWindowTileUploadCommand upload;
     UiTextWindowBorderCommand border;

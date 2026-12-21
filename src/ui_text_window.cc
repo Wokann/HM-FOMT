@@ -35,7 +35,6 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         FirstTileShift = 9,
         PaletteShift = 3,
         SharedTileOffset = 20,
-        ConfigurationOffset = offsetof(UiTextWindow, height) + sizeof(window->height),
     };
     UiTextWindow::Phase initial_phase_value = UiTextWindow::HIDDEN;
     // The frame and upload phase share a staged halfword.
@@ -48,7 +47,7 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
 
     // The packed fields overlap across byte, halfword and word updates.
     // Keep each intermediate value for the upload and border commands.
-    u8 * const config = reinterpret_cast<u8 *>(window) + ConfigurationOffset;
+    u8 * const config = reinterpret_cast<u8 *>(&window->presentation);
 
     u32 background_and_screen;
     {
@@ -66,12 +65,13 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     }
 
     // Snapshot each packed value before the next overlapping field is written.
-    window->character_block = screen >> 3;
-    u32 const character_configuration = *reinterpret_cast<u16 const *>(config)
+    window->presentation.character_block = screen >> 3;
+    u32 const character_configuration = *reinterpret_cast<u16 const *>(&window->presentation)
         & ((1u << FirstTileShift) - 1);
 
-    window->first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset;
-    u32 tile_state = *reinterpret_cast<u32 const *>(config);
+    window->presentation.first_tile = (screen & 7) * (BG_SCREEN_SIZE / TILE_SIZE_4BPP) + SharedTileOffset;
+    u32 tile_bits;
+    memcpy(&tile_bits, &window->presentation, sizeof(tile_bits));
 
     u32 palette_configuration;
     {
@@ -87,19 +87,15 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         mask = 0;
     }
 
-    window->mode = mode;
-    window->phase = initial_phase_value;
-    window->frame = initial_phase[0];
+    window->presentation.mode = mode;
+    window->presentation.phase = initial_phase_value;
+    window->presentation.frame = initial_phase[0];
 
     new (InPlace, &window->pending_uploads) HardwareLinkedList();
 
     u32 const character_block = (character_configuration << 23) >> 30;
-    // Keep tile extraction in its own scope for Thumb register allocation.
-    u32 first_tile;
-    do {
-        tile_state <<= 13;
-        first_tile = tile_state >> 22;
-    } while (0);
+    u32 tile_state = tile_bits << 13;
+    u32 first_tile = tile_state >> 22;
     u32 const tile_index = (character_block << 9) + first_tile;
     // Reuse the tile temporary for the shared graphics transfer count.
     tile_state = gUiSharedTileByteCount >> 5;
@@ -148,20 +144,20 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
     UiTextWindowRegisterStaging staging;
     i32 upload_mode;
 
-    switch (phase) {
+    switch (presentation.phase) {
     case HIDDEN:
         break;
     case OPENING:
-        if (frame > 8)
-            phase = VISIBLE;
+        if (presentation.frame > 8)
+            presentation.phase = VISIBLE;
         else
-            frame++;
+            presentation.frame++;
         break;
     case CLOSING:
-        if (!frame)
-            phase = HIDDEN;
+        if (!presentation.frame)
+            presentation.phase = HIDDEN;
         else
-            frame--;
+            presentation.frame--;
         break;
     }
 
@@ -170,13 +166,12 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
     if (!empty)
         uploads->Splice(pending);
 
-    if (phase) {
+    if (presentation.phase) {
         u32 opening_frame;
         i32 open_height = 0;
         // This packed byte supplies both the background index and the screen block.
-        u8 const configuration = *(reinterpret_cast<u8 const *>(this)
-            + offsetof(UiTextWindow, height) + sizeof(height));
-        i32 const layer = background;
+        u8 const configuration = *reinterpret_cast<u8 const *>(&presentation);
+        i32 const layer = presentation.background;
 
         // DISPCNT and the later blend write both take the display address in r5.
         register HardwareDisplayState * target asm("r5");
@@ -194,7 +189,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             u32 const control_offset = layer * sizeof(display->registers.background_control[0]);
             u32 const scroll_offset = layer * sizeof(display->registers.background_scroll[0]);
 
-            staging.output.value = BGCNT_CHARBASE(character_block)
+            staging.output.value = BGCNT_CHARBASE(presentation.character_block)
                 | BGCNT_SCREENBASE(((static_cast<u32>(configuration) << 25) >> 27))
                 | BGCNT_MOSAIC;
             display->RegisterAtOffset(control_offset + REG_OFFSET_BG0CNT) = staging.output.value;
@@ -206,7 +201,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
                 saved.output.value = -static_cast<i32>(position.y);
                 display->RegisterAtOffset(scroll_offset + REG_OFFSET_BG0VOFS) = saved.output.value;
                 // Retain the frame register used by both open-size calculations.
-                THUMB_REGISTER_SCOPE(4, opening_frame = frame);
+                THUMB_REGISTER_SCOPE(4, opening_frame = presentation.frame);
                 saved.background_configuration = configuration;
             }
         }
@@ -250,7 +245,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             saved.output.value = visible_layers;
             display->registers.window_outside = saved.output.value;
         }
-        upload_mode = mode;
+        upload_mode = presentation.mode;
         if (upload_mode == 2) {
             // Keep the inside mask in its original register through the blend write.
             THUMB_REGISTER_SCOPE(3, display->registers.window_inside |= WindowBlend);
@@ -269,31 +264,31 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             commands->Append(&upload);
         }
     } else {
-        display->registers.control.dispcnt &= ~(DISPCNT_BG0_ON << background);
+        display->registers.control.dispcnt &= ~(DISPCNT_BG0_ON << presentation.background);
         if (upload.IsLinked()) {
             // Removal reloads the list in r4 while keeping the same receiver.
             asm ("" : : "l"(commands) : "r0", "r1", "r2");
             commands->Remove(&upload);
         }
     }
-    return phase;
+    return presentation.phase;
 }
 
 void UiTextWindow::Open()
 {
-    u32 previous = phase;
+    u32 previous = presentation.phase;
     if (previous == HIDDEN) {
-        u32 copy_mode = mode;
+        u32 copy_mode = presentation.mode;
         if (copy_mode != 1)
             pending_uploads.Append(&upload);
         pending_uploads.Append(&border);
-        frame = previous;
+        presentation.frame = previous;
     }
-    switch (phase) {
+    switch (presentation.phase) {
     case HIDDEN:
     case OPENING:
     case CLOSING:
-        phase = OPENING;
+        presentation.phase = OPENING;
         break;
     case VISIBLE:
         break;
@@ -305,20 +300,20 @@ void UiTextWindow::Open()
 void UiTextWindow::OpenImmediate()
 {
     Open();
-    phase = VISIBLE;
-    frame = 9;
+    presentation.phase = VISIBLE;
+    presentation.frame = 9;
 }
 
 void UiTextWindow::Close()
 {
-    if (phase != HIDDEN)
-        phase = CLOSING;
+    if (presentation.phase != HIDDEN)
+        presentation.phase = CLOSING;
 }
 
 void UiTextWindow::CloseImmediate()
 {
-    if (phase != HIDDEN)
-        phase = HIDDEN;
+    if (presentation.phase != HIDDEN)
+        presentation.phase = HIDDEN;
 }
 
 void UiPosition::Set(u32 x, u32 y)
@@ -346,7 +341,7 @@ ControlWidget::~ControlWidget()
 
 u32 ControlWidget::GetPhase() const
 {
-    return state->phase;
+    return state->presentation.phase;
 }
 
 u32 ControlWidget::Update(HardwareDisplayState * display,
