@@ -1320,7 +1320,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     char lead_copy[LeadCapacity];
 #endif
     char suffix_copy[SuffixCapacity];
-    char message[36] ALIGN(4);
+    char buffer[36] ALIGN(4);
     u16 display_flags;
 
     FormatMenuDecimal(core->target_score, digits, 0);
@@ -1336,12 +1336,12 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         memcpy(suffix_copy, suffix, SuffixBytes);
         // The original writes the word-aligned prefix twice before appending the score.
         typedef char AlignedChar ALIGN(4);
-        AlignedChar * const text = message;
+        AlignedChar * const text = buffer;
         AlignedChar const * const control = prefix;
         memcpy(text, control, PrefixBytes);
         memcpy(text, control, PrefixBytes);
-        strcat(message, digits);
-        strcat(message, suffix);
+        strcat(buffer, digits);
+        strcat(buffer, suffix);
     }
 #elif defined(REGION_US) || defined(REGION_EU)
     // The original copies the six-byte command prefix through the library.
@@ -1350,24 +1350,24 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     memcpy(suffix_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix, SuffixBytes);
 
     char const * score_prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
-    char * building_message = message;
-    // Keep the message pointer separate from the later display flag address.
-    asm("" : "+l"(building_message));
     // Write the command prefix twice, reusing its word and tail.
     typedef char AlignedChar ALIGN(4);
     AlignedChar const * const source = score_prefix;
+    enum { TailIndex = sizeof(u32) / sizeof(u16) };
+    u16 * const halfwords = reinterpret_cast<u16 *>(buffer);
+
     u32 control;
     memcpy(&control, source, sizeof(control));
-    memcpy(message, &control, sizeof(control));
-    u16 const tail = *reinterpret_cast<u16 const *>(source + sizeof(control));
-    u16 & ending = *reinterpret_cast<u16 *>(building_message + sizeof(control));
-    ending = tail;
-    memcpy(message, &control, sizeof(control));
-    ending = tail;
-    strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix);
-    strcat(building_message, digits);
-    strcat(building_message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
+    memcpy(buffer, &control, sizeof(control));
+    u16 const tail = reinterpret_cast<u16 const *>(source)[TailIndex];
+    halfwords[TailIndex] = tail;
+    memcpy(buffer, &control, sizeof(control));
+    halfwords[TailIndex] = tail;
+    strcat(buffer, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix);
+    strcat(buffer, digits);
+    strcat(buffer, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
 #endif
+    char const * const message = buffer;
 #endif
 
     i32 elapsed_frames = 0;
