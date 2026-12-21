@@ -2,6 +2,7 @@
 #define SHOP_CATALOG_ROWS_HH
 
 #include "shop_common.hh"
+#include <iterator>
 
 static inline void ClearShopCatalogRows(ShopScreenCore & shop)
 {
@@ -19,7 +20,9 @@ static inline void ClearShopCatalogRows(ShopScreenCore & shop)
             break;
         entry->~ShopScreenRow();
     } while (++current != stop);
-    *count_address = size - (last_row - first_row);
+    u32 removed = 0;
+    std::distance(first_row, last_row, removed);
+    *count_address = size - removed;
 }
 
 #endif
