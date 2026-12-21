@@ -133,45 +133,41 @@ struct FestivalTransitionSlot {
 // The barn path subtracts whole seasons and the remaining days from a packed date.
 static inline u8 BarnBirthDate(GameDate * date, u32 total)
 {
-    u32 days, seasons, day;
-    GameDate birthday;
-    if (total <= 29) {
+    u32 days, seasons;
+    if (total < 30) {
         days = total;
         seasons = 0;
     } else {
         days = total % 30;
         seasons = total / 30;
     }
-    {
-        u32 packed_date;
-        {
-            u32 encoded;
-            u32 current_day;
-            // Keep the input address in a low register for the byte load.
-            asm("" : "+l"(date));
-            encoded = *reinterpret_cast<u8 *>(date);
-            current_day = (encoded << 25) >> 27;
-            // Separate the packed value from the shifted day in the allocator.
-            THUMB_REGISTER_SCOPE(2, packed_date = encoded);
-            day = days - 30;
-            day = current_day - day;
-        }
-        if (day <= 29)
-            seasons++;
-        else
-            day -= 30;
-        {
-            Season season = static_cast<Season>((packed_date << 30) >> 30);
-            u32 initial_season;
-            initial_season = (birthday.season = season);
-            // Keep the season subtraction in low registers until the bitfield store.
-            asm("" : : : "r8", "r9", "r10", "ip");
-            birthday.season = static_cast<Season>(initial_season - seasons);
-            date->season = birthday.season;
-        }
-        date->day = day;
-    }
-    return *reinterpret_cast<u8 *>(date);
+
+    // Keep the date address in a low register across the day and season updates.
+    asm("" : "+l"(date));
+    u8 const encoded = *reinterpret_cast<u8 const *>(date);
+    u32 const current_day = date->GetDay();
+    u32 packed_date;
+    // Keep the original packed byte separate from the extracted day.
+    THUMB_REGISTER_SCOPE(2, packed_date = encoded);
+
+    // Borrow a season when the current day is smaller than the remaining age.
+    u32 day = days - 30;
+    day = current_day - day;
+    if (day < 30)
+        ++seasons;
+    else
+        day -= 30;
+
+    GameDate birthday;
+    Season const season = static_cast<Season>((packed_date << 30) >> 30);
+    birthday.season = season;
+    u32 const initial_season = birthday.season;
+    // Keep the season subtraction in low registers until the bitfield store.
+    asm("" : : : "r8", "r9", "r10", "ip");
+    birthday.season = static_cast<Season>(initial_season - seasons);
+    date->season = birthday.season;
+    date->day = day;
+    return *reinterpret_cast<u8 const *>(date);
 }
 #endif
 
