@@ -25,13 +25,16 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
     // Each iteration blends two RGB555 colors. Keep the packed channel
     // carries and read both input pairs before storing the output.
     do {
-        u32 second_pair;
-        memcpy(&second_pair, secondary, sizeof(second_pair));
+        u32 input;
+        memcpy(&input, secondary, sizeof(input));
+        u32 packed_pair = input;
+        // Keep the loaded pair in a register through both channel extractions.
+        asm ("" : "+r"(packed_pair));
         secondary += 2;
 
-        scratch = second_pair & upper_red_blue;
-        u32 const high_second = (second_pair & upper_green) | (scratch >> 16);
-        register u32 weighted_sum asm("r12") = high_second * second_weight;
+        scratch = packed_pair & upper_red_blue;
+        u32 const high_second = (packed_pair & upper_green) | (scratch >> 16);
+        u32 weighted_sum = high_second * second_weight;
 
         u32 colors;
         memcpy(&colors, primary, sizeof(colors));
@@ -39,28 +42,33 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         register u32 first_pair asm("r11") = colors;
         primary += 2;
         scratch = first_pair & upper_red_blue;
-        u32 green = first_pair & upper_green;
-        u32 const upper_channels = green | (scratch >> 16);
+        u32 first_channels = (first_pair & upper_green) | (scratch >> 16);
 
-        u32 const low_second = (second_pair & lower_red_blue) | ((second_pair & lower_green) << 16);
-        scratch = low_second * second_weight;
+        u32 component = packed_pair & lower_red_blue;
+        packed_pair &= lower_green;
+        component |= packed_pair << 16;
+        scratch = component * second_weight;
+
         // Keep the upper product separate until both channel groups are ready.
-        asm ("" : "+r"(weighted_sum) : "r"(upper_channels));
-        weighted_sum += upper_channels * first_weight;
+        asm ("" : "+r"(weighted_sum));
+        weighted_sum += first_channels * first_weight;
 
         u32 const first_lower_rb = first_pair & lower_red_blue;
         first_pair &= lower_green;
-        u32 const lower_channels = first_lower_rb | (first_pair << 16);
-        // Keep the red and blue mask result separate from the packed channels.
-        asm ("" : : "r"(first_lower_rb));
+        first_channels = first_lower_rb | (first_pair << 16);
 
-        u32 const high = ((weighted_sum << 11) & upper_red_blue) | ((weighted_sum >> 5) & upper_green);
-        weighted_sum = lower_channels * first_weight + scratch;
+        packed_pair = (weighted_sum << 11) & upper_red_blue;
+        component = (weighted_sum >> 5) & upper_green;
+        packed_pair |= component;
+
+        weighted_sum = first_channels * first_weight + scratch;
         register u32 rb_low asm("r9") = (weighted_sum >> 5) & lower_red_blue;
-        // Keep the lower channels live across the multiply-accumulate.
-        asm ("" : : "r"(lower_channels));
-        green = weighted_sum >> 21;
-        u32 pair = high | (rb_low | (green & lower_green));
+        // Keep the accumulator live until the low green bits are extracted.
+        asm ("" : "+r"(weighted_sum));
+        rb_low |= (weighted_sum >> 21) & lower_green;
+        packed_pair |= rb_low;
+
+        u32 pair = packed_pair;
         memcpy(output, &pair, sizeof(pair));
         output += 2;
     } while (output != end);
