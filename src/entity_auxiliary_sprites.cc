@@ -15,18 +15,15 @@ static inline void AssignAuxiliaryPalette(GameScenePaletteIndices & indices, u32
     GameScenePaletteIndices * range = &indices;
     asm("" : "+l"(range));
     if (size > range->count) {
-        u8 * first = indices.resource_indices;
+        u8 * const first = indices.resource_indices;
         std::fill(first, range->End(), value);
-        u32 const previous = range->count;
-        u8 * const last = range->resource_indices + previous;
-        memset(last, value, size - previous);
+        memset(range->End(), value, size - range->count);
         range->count = size;
     } else {
-        u8 * first = indices.resource_indices;
-        u8 * end = first + size;
+        u8 * const first = indices.resource_indices;
+        u8 * const end = first + size;
         std::fill(first, end, value);
-        u8 * previous_end = range->End();
-        indices.count -= previous_end - end;
+        indices.count -= range->End() - end;
     }
 }
 
