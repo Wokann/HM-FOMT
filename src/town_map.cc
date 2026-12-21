@@ -367,7 +367,8 @@ enum TownMapMarkerIndex {
 };
 
 struct TownMapConstructionState {
-    explicit TownMapConstructionState(SceneTransitionOwner & next) : continuation(next) {}
+    explicit TownMapConstructionState(SceneTransitionOwner & next)
+        : continuation(next), returned_entries(InPlace) {}
 
     SceneTransitionOwner continuation;
     u8 window_tiles[sizeof(ObjTileCollection)] ALIGN(4);
@@ -379,7 +380,7 @@ struct TownMapConstructionState {
         u16 marker_ids[TOWN_MAP_MARKER_COUNT];
     } cursor;
     u8 marker_group[sizeof(IndexedResourceGroupResult)];
-    u8 returned_entries[sizeof(IndexedResourceResult)] ALIGN(4);
+    IndexedResourceResult returned_entries;
 };
 
 // Location results reuse the cursor group storage once the markers have loaded.
@@ -440,12 +441,12 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         u32 cursor_count = cursor_archive->group_descriptor_count;
         u16 * marker_ids;
         FixedStr<127> * label;
-        u8 * returned_storage;
+        IndexedResourceResult * returned_storage;
         FixedStr<127> * description = &core->farm_description;
         label = &core->farm_label;
         IndexedResourceArchive * marker_archive = &core->marker_archive;
         marker_ids = state.cursor.marker_ids;
-        returned_storage = state.returned_entries;
+        returned_storage = &state.returned_entries;
 
         // Re-form each address from its stack slot for the original Thumb calls.
         while (cursor < cursor_count) {
@@ -467,8 +468,7 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
             u16 const * id = marker_ids + marker;
             new (InPlace, returned_storage) IndexedResourceResult(
                 marker_archive->IndexedResourceArchive::Resolve(*id));
-            IndexedResourceResult const & entries = IndexedResourceResult(
-                reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
+            IndexedResourceResult const & entries = IndexedResourceResult(state.returned_entries);
             u32 entry = 0;
             u32 const count = entries.Count();
             // Retain the bounds value across the outer counter increment.

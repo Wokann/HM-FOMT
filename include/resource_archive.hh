@@ -3,6 +3,7 @@
 
 #include "prelude.h"
 #include "hardware_sprite_buffer.hh"
+#include "new.hh"
 
 #include "resource_archive_provider.hh"
 #include "resource_archive_records.h"
@@ -12,12 +13,14 @@ struct IndexedResourceResult
     IndexedResourceEntry const & operator[](u32 index) const { return entries[index]; }
     u32 Count() const { return entries ? entry_count : 0; }
 
+    // Reserve a return slot. Resolve constructs the result before the first read.
+    explicit IndexedResourceResult(InPlaceStorage) {}
+
     IndexedResourceResult(IndexedResourceEntry const * a_entries, u16 a_entry_count)
         : entries(a_entries), entry_count(a_entry_count) {}
 
     IndexedResourceEntry const * entries;
     u16 entry_count;
-    u16 unknown_06;
 };
 
 struct IndexedResourceAuxiliaryRecord { u8 bytes[8]; };
