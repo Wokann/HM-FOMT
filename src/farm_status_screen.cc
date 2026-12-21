@@ -477,7 +477,7 @@ static inline void DrawAnimalStatusLabel(HardwareDmaQueue * queue,
     UiTextTileBuffer<Width> & label, char const * text, u32 tile)
 {
     label.DrawLabel(text);
-    QueueHardwareDmaTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
+    QueueReportTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
 }
 
 FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImage * image,
@@ -512,17 +512,14 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
 #endif
     DrawAnimalStatusLabel(queue, count_label, day_unit, DAY_TILE);
 
-    QueueHardwareDmaTransfer(queue, gAnimalFestivalIcon01Tiles,
+    QueueReportTransfer(queue, gAnimalFestivalIcon01Tiles,
         BG_VRAM_TILES[CHAMPION_TILE], 4 * TILE_SIZE_4BPP);
-    QueueHardwareDmaTransfer(queue, gAnimalFestivalIcon01Palette,
+    QueueReportTransfer(queue, gAnimalFestivalIcon01Palette,
         BG_PLTT_BANKS[1], PLTT_SIZE_4BPP);
-    QueueHardwareDmaTransfer(queue, gAnimalAffectionHeartIconTiles,
+    QueueReportTransfer(queue, gAnimalAffectionHeartIconTiles,
         BG_VRAM_TILES[HEART_TILE], TILE_SIZE_4BPP);
-    QueueHardwareDmaTransfer(queue, gAnimalAffectionHeartIconPalette,
+    QueueReportTransfer(queue, gAnimalAffectionHeartIconPalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
-
-    // Keep label and DMA descriptor addresses in their original spill slots.
-    KeepThumbStackOrder<76>();
 }
 
 u32 const * FarmStatusAnimalPage::DrawAnimalName(u32 index, char const * text)
