@@ -243,16 +243,9 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                     BG_VRAM_TILES[0x140 + contestant * ScoreboardNameTiles::TileCount],
                     sizeof(work.name.tiles));
                 u16 const tile = 0x2140 + contestant * ScoreboardNameTiles::TileCount;
-                // The zero mask keeps the map base separate from the two row offsets.
-                uptr const base_address = reinterpret_cast<uptr>(tilemap)
-                    | (static_cast<u32>(tile) >> 31 >> 1);
                 for (i32 column = 0; column < ScoreboardNameTiles::TileWidth; ++column) {
-                    uptr const upper_row = (contestant * 2 + 4) * sizeof(tilemap[0]);
-                    uptr const lower_row = (contestant * 2 + 5) * sizeof(tilemap[0]);
-                    uptr const name_start = base_address + 7 * sizeof(u16);
-                    reinterpret_cast<u16 *>(upper_row + name_start)[column] = tile + column;
-                    reinterpret_cast<u16 *>(lower_row + name_start)[column] =
-                        tile + column + ScoreboardNameTiles::TileWidth;
+                    tilemap[contestant * 2 + 4][7 + column] = tile + column;
+                    tilemap[contestant * 2 + 5][7 + column] = tile + column + ScoreboardNameTiles::TileWidth;
                 }
                 if (contestant == 0 || static_cast<i16>(entry.score) != previous_score) {
                     place = contestant;
@@ -264,25 +257,20 @@ void FrisbeeScoreboardCore::InitializeDisplay()
                 WriteFrisbeeScoreboardGlyphTiles(this, RankOnesColumn, row, (place + 1) % 10);
                 WriteFrisbeeScoreboardGlyphTiles(this, RankSuffixColumn, row, 12);
 
+                // Narrow each quotient again after drawing to keep the signed remainder in a halfword.
                 i16 score = static_cast<i16>(entry.score);
-                i16 remainder;
-                {
-                    u32 hundreds_word = static_cast<u32>(score / 100) << 16;
-                    if (static_cast<i32>(hundreds_word) >> 16)
-                        WriteFrisbeeScoreboardGlyphTiles(this, 20, row, static_cast<i32>(hundreds_word) >> 16);
-                    // Keep the packed signed digit live across the draw call.
-                    asm("" : "+l"(hundreds_word));
-                    remainder = score - (static_cast<i32>(hundreds_word) >> 16) * 100;
-                }
-                {
-                    u32 tens_word = static_cast<u32>(remainder / 10) << 16;
-                    WriteFrisbeeScoreboardGlyphTiles(this, 22, row, static_cast<i32>(tens_word) >> 16);
-                    WriteFrisbeeScoreboardGlyphTiles(this, 24, row, 10);
-                    // The high halfword is also used to compute the remaining ones digit.
-                    asm("" : "+l"(tens_word));
-                    remainder = remainder - (static_cast<i32>(tens_word) >> 16) * 10;
-                }
-                WriteFrisbeeScoreboardGlyphTiles(this, 25, row, remainder);
+                i32 const hundreds = score / 100;
+                if (static_cast<i16>(hundreds))
+                    WriteFrisbeeScoreboardGlyphTiles(this, 20, row, static_cast<i16>(hundreds));
+                i16 digit = hundreds;
+                score -= digit * 100;
+
+                i32 const tens = score / 10;
+                WriteFrisbeeScoreboardGlyphTiles(this, 22, row, static_cast<i16>(tens));
+                WriteFrisbeeScoreboardGlyphTiles(this, 24, row, 10);
+                digit = tens;
+                score -= digit * 10;
+                WriteFrisbeeScoreboardGlyphTiles(this, 25, row, score);
                 WriteFrisbeeScoreboardGlyphTiles(this, 27, row, 11);
                 contestant++;
             } while (contestant < RankingCount);
