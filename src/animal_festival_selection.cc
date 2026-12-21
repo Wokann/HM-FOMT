@@ -403,9 +403,9 @@ resolve_tiles:
     queue->PushBack(copy);
 }
 
-// A separate palette transfer preserves the portrait row stack slots.
+// Pass the palette source and byte count by reference to keep the portrait row stack slots.
 static inline void QueueFestivalPalette(
-    HardwareDmaQueue * queue, void const * source, i32 palette, i32 bytes)
+    HardwareDmaQueue * queue, void const * const & source, u32 palette, u32 const & bytes)
 {
     QueueHardwareDmaTransfer(queue, source, OBJ_PLTT_BANKS[palette], bytes);
 }
@@ -538,7 +538,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     core->scroll = new ScrollState(100, GetHardwareInterruptList(&core->state),
         GetHardwareDisplayState(&core->state), BG_VRAM_DATA->screen_blocks[30]);
     // Separate the row counters from the label temporaries.
-    KeepFestivalTemporaries<147>();
+    KeepFestivalTemporaries<135>();
     i32 row = 0;
     i32 chickens = 0;
     i32 cows = 0;
@@ -711,11 +711,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<118>();
+                KeepThumbStackOrder<106>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
-                KeepThumbStackOrder<110>();
+                KeepThumbStackOrder<98>();
 #endif
                 return;
             }
