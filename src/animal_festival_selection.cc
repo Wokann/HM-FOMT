@@ -1,6 +1,7 @@
 #include "constants/calendar.h"
 #include "constants/festivals.h"
 #include "constants/portraits.h"
+#include "constants/songs.h"
 #include "animal_festival_selection.hh"
 #include "config.h"
 #include "obj_palette_collection.hh"
@@ -88,7 +89,7 @@ inline void KeepFestivalTemporaries<1>()
 template<u8 const * tiles, u16 const * palette>
 static inline void SetFestivalPortrait(FestivalSelectionPortraitRow & row)
 {
-// Keep the two resource loads in the same basic block.
+    // The label preserves the stack order of the overseas portrait and name rows.
 set_portrait:
     row.tiles = tiles;
     row.palette = palette;
@@ -102,7 +103,7 @@ static inline void DrawFestivalDigit(u32 dims, void * tiles, u32 glyph, i32 back
 
 static inline void AddFestivalSlot(FestivalSelectionAnimalSlots * list, u32 index)
 {
-    if (list->count <= 15) {
+    if (list->count < ARRAY_COUNT(list->slots)) {
         u32 * current = &list->slots[list->count];
         if (current)
             *current = index;
@@ -116,7 +117,7 @@ enum { CONDITION_WIDTH = 6, SEASON_WIDTH = 2, DIGIT_WIDTH = 2 };
 enum { CONDITION_WIDTH = 8, SEASON_WIDTH = 6, DIGIT_WIDTH = 1 };
 #endif
 
-enum { DIGIT_TILE = 160, NAME_TILE = 256, ROW_HEIGHT = 6 };
+enum { DIGIT_TILE = 160, NAME_TILE = 256, ROW_HEIGHT = 6, ROW_HEIGHT_PIXELS = ROW_HEIGHT * 8 };
 
 // The zero-length members keep these pointer slots addressable aggregates in agbcp.
 struct FestivalBlendSlot {
@@ -228,7 +229,7 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
         // This label keeps the list address separate from the tile offset in Thumb.
 append_name:
         list = reinterpret_cast<FestivalSelectionRecords<FestivalSelectionNameRow, 16> *>(base + rows_offset);
-        if (list->count <= 15) {
+        if (ARRAY_COUNT(list->storage) > list->count) {
             new (list->End()) FestivalSelectionNameRow(record);
             ++list->count;
         }
@@ -241,11 +242,11 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
     i32 winner_tile, i32 heart_tile, u32 names_offset)
 {
     FestivalSelectionPortraitRow portrait;
-    FestivalSelectionPortraitRow * entry = &portrait;
-    entry->y = row * 8;
-    entry->x = 8;
+    portrait.y = row * 8;
+    portrait.x = 8;
     if (kind == FESTIVAL_ANIMAL_CHICKEN) {
-        switch (static_cast<Chicken *>(animal)->GetGrowthStage()) {
+        Chicken * chicken = static_cast<Chicken *>(animal);
+        switch (chicken->GetGrowthStage()) {
         case ANIMAL_CHICKEN_GROWTH_STAGE_ADULT:
             SetFestivalPortrait<gAdultChickenIconTiles, gAdultChickenIconPalette>(portrait);
             break;
@@ -255,10 +256,11 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
             break;
         }
     } else if (kind == FESTIVAL_ANIMAL_COW) {
-        switch (static_cast<Cow *>(animal)->GetGrowthStage()) {
+        Cow * cow = static_cast<Cow *>(animal);
+        switch (cow->GetGrowthStage()) {
         case ANIMAL_COW_GROWTH_STAGE_ADULT:
             SetFestivalPortrait<gAdultCowIconTiles, gAdultCowIconPalette>(portrait);
-            if (static_cast<Cow *>(animal)->IsPregnant()) {
+            if (cow->IsPregnant()) {
                 SetFestivalPortrait<gPregnantCowIconTiles, gPregnantCowIconPalette>(portrait);
             }
             break;
@@ -271,13 +273,14 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
             break;
         }
     } else {
-        switch (static_cast<Sheep *>(animal)->GetGrowthStage()) {
+        Sheep * sheep = static_cast<Sheep *>(animal);
+        switch (sheep->GetGrowthStage()) {
         case ANIMAL_SHEEP_GROWTH_STAGE_ADULT:
             SetFestivalPortrait<gAdultSheepIconTiles, gAdultSheepIconPalette>(portrait);
-            if (static_cast<Sheep *>(animal)->IsPregnant()) {
+            if (sheep->IsPregnant()) {
                 SetFestivalPortrait<gPregnantSheepIconTiles, gPregnantSheepIconPalette>(portrait);
             }
-            if (static_cast<Sheep *>(animal)->IsSheared()) {
+            if (sheep->IsSheared()) {
                 SetFestivalPortrait<gShearedSheepIconTiles, gShearedSheepIconPalette>(portrait);
             }
             break;
@@ -288,7 +291,7 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
         }
     }
     {
-        if (core->portrait_rows.count <= 15) {
+        if (ARRAY_COUNT(core->portrait_rows.storage) > core->portrait_rows.count) {
             new (core->portrait_rows.End()) FestivalSelectionPortraitRow(portrait);
             ++core->portrait_rows.count;
         }
@@ -541,7 +544,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     core->scroll = new ScrollState(100, GetHardwareInterruptList(&core->state),
         GetHardwareDisplayState(&core->state), BG_VRAM_DATA->screen_blocks[30]);
     // Separate the row counters from the label temporaries.
-    KeepFestivalTemporaries<156>();
+    KeepFestivalTemporaries<147>();
     i32 row = 0;
     i32 chickens = 0;
     i32 cows = 0;
@@ -643,7 +646,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         break;
     }
     }
-    SetScrollBottomLimit(core->scroll.Get(), (row + 6) * 8);
+    SetScrollBottomLimit(core->scroll.Get(), (row + ROW_HEIGHT) * 8);
     SetScrollPosition(core->scroll.Get(), core->scroll_position >> 4);
     core->up_arrow.x = 232;
     core->up_arrow.y = 8;
@@ -766,14 +769,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                         break;
                     }
                     --core->selected_row;
-                    core->music.Start(203);
+                    core->music.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (core->scroll_position <= 0) {
                     core->scroll_position = motion;
                 } else {
                     core->scroll_position -= 4;
                     *frames = *frames - 1;
                     --core->selected_row;
-                    core->music.Start(203);
+                    core->music.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 SetScrollPosition(core->scroll.Get(), core->scroll_position);
             } else if (static_cast<u16>(GetHardwareRepeatedKeys(&core->state)) & DPAD_DOWN) {
@@ -792,14 +795,14 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                         break;
                     }
                     ++core->selected_row;
-                    core->music.Start(203);
+                    core->music.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (core->scroll_position >= static_cast<i16>(limit)) {
                     core->scroll_position = limit;
                 } else {
                     core->scroll_position += 4;
                     *frames = *frames + 1;
                     ++core->selected_row;
-                    core->music.Start(203);
+                    core->music.Start(AUDIO_SFX_MENU_CURSOR);
                 }
                 SetScrollPosition(core->scroll.Get(), core->scroll_position);
             } else if (static_cast<u16>(GetHardwarePressedKeys(&core->state)) & A_BUTTON) {
@@ -1166,7 +1169,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 u32 object_index;
                 FestivalSelectionRecords<FestivalSelectionPortraitRow, 16> * list;
                 for (row_index = 0;
-                     FestivalRowY(core->portrait_rows.storage, row_index) + 48 < core->scroll_position;
+                     FestivalRowY(core->portrait_rows.storage, row_index) + ROW_HEIGHT_PIXELS < core->scroll_position;
                      ++row_index) {
                 }
                 object_index = 0;
@@ -1206,7 +1209,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             {
                 FestivalSelectionRecords<FestivalSelectionNameRow, 16> * list;
                 for (row_index = 0;
-                     FestivalRowY(core->name_rows.storage, row_index) + 48 < core->scroll_position;
+                     FestivalRowY(core->name_rows.storage, row_index) + ROW_HEIGHT_PIXELS < core->scroll_position;
                      ++row_index) {
                 }
                 if (row_index < core->name_rows.count) {
