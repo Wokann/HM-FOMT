@@ -76,7 +76,7 @@ void WineryShopSceneCore::Run()
             list->PushBack(row);
 
             u16 * price_tile = &scroll->rows[tile_y][25];
-            u32 const price = selection->price;
+            u32 const price = entry.price;
 #if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(price, price_tile, 160, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
@@ -134,10 +134,8 @@ void WineryShopSceneCore::Run()
 
                     Fridge * fridge = save->farm.farm_house.GetFridge();
                     selection = &entry;
-                    // Keep r6 free for the held item while the selection survives both inventory queries.
-                    asm("" : "+r"(selection) : : "r6");
                     if (fridge != nullptr)
-                        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(selection->food_id);
+                        fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(entry.food_id);
                     if (IsHeldItemEmpty(&save->farmer.held_item))
                         held_space = 1;
                     available = bag_space + held_space + fridge_space;
@@ -162,7 +160,7 @@ void WineryShopSceneCore::Run()
                             char amount[SHOP_QUANTITY_BUFFER_SIZE];
                             FormatMenuDecimal(bag_amount + held_amount + fridge_amount, amount, SHOP_QUANTITY_DIGITS);
 
-                            Food selected(selection->food_id);
+                            Food selected(entry.food_id);
                             description.Clear();
                             char const * const & name = selected.GetName();
                             FixedStr<99> & text = (description += name);
