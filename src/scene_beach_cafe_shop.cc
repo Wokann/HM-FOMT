@@ -1,4 +1,5 @@
 #include "constants/food.h"
+#include "constants/portraits.h"
 #include <new>
 
 #include "new.hh"
@@ -45,6 +46,8 @@ void BeachCafeShopSceneCore::UpdateDescription(u32 selection)
 
 namespace {
 
+enum { BeachCafeFadeStep = 0x889 };
+
 enum BeachCafePhase {
     BEACH_CAFE_SELECTING,
     BEACH_CAFE_DIALOGUE,
@@ -77,19 +80,16 @@ void BeachCafeShopSceneCore::Run()
     ShopScreenSprite sprite(&archive);
     IndexedResourceGroupResult group;
 
-    // The food used to look up each icon and the later blend state share a stack slot.
-    struct BlendStorage {
-        u8 bytes[sizeof(HardwareBlendObject *)];
-    } ALIGN(4) storage;
+    // The food preview, display control and blend pointer occupy this slot in turn.
+    u8 storage[sizeof(HardwareBlendObject *)] ALIGN(4);
 
-    ShopMealMenuEntry * selected_entry;
+    ShopMealMenuEntry const * selected_entry;
     ShopCatalog * catalog_entries;
     void * shared_slot;
-    IndexedResourceHandle * icon_handle;
     u32 catalog_index = 0;
     {
         u32 count = this->catalog.count;
-        shared_slot = storage.bytes;
+        shared_slot = storage;
         if (catalog_index < count)
         {
             do
@@ -115,7 +115,7 @@ void BeachCafeShopSceneCore::Run()
                 }
 
                 // Borrow the handle after choosing the icon so it does not compete with the catalog cursor.
-                icon_handle = &sprite.handle;
+                IndexedResourceHandle * icon_handle = &sprite.handle;
                 ResolveIndexedResourceHandle(icon_handle, icon);
                 group = icon_handle->GetGroupData();
                 work.row.tiles = group.tiles.GetData();
@@ -151,11 +151,11 @@ void BeachCafeShopSceneCore::Run()
     BlendPointer * blend_slot = new (shared_slot) BlendPointer;
     // Form the pointer slot before assigning the blend object to it.
     *blend_slot = blend;
-    blend->Begin(0x889, 1, 1);
+    blend->Begin(BeachCafeFadeStep, 1, 1);
     GetHardwareCommandList(&this->state)->Append(*blend_slot);
     bool closing = false;
     {
-        BlendPointer * active_slot = blend_slot;
+        HardwareBlendObject * const & active_blend = *blend_slot;
         ShopCatalog & selection_catalog = this->catalog;
 
         SmartPtr<ShopMealOrder> * active_order;
@@ -167,7 +167,6 @@ void BeachCafeShopSceneCore::Run()
         {
             ::UpdateHardwareFrame(this);
             UpdateHardwareInput(&this->state);
-            HardwareBlendObject * active_blend = *active_slot;
             if (active_blend->IsLinked())
             {
                 UpdateShopScreenDisplay(this);
@@ -224,14 +223,14 @@ void BeachCafeShopSceneCore::Run()
                     else
                     {
                         SetShopMessageText(this, gText_BeachCafeShop_InsufficientGold);
-                        this->dialog.ShowPortrait(0x9d);
+                        this->dialog.ShowPortrait(TALK_PORTRAIT_KAI_SURPRISED);
                         this->phase = BEACH_CAFE_DIALOGUE;
                     }
                 }
                 else if (static_cast<u16>(GetHardwarePressedKeys(&this->state)) & B_BUTTON)
                 {
                     SetShopMessageText(this, gText_BeachCafeShop_NoOrder);
-                    this->dialog.ShowPortrait(0x99);
+                    this->dialog.ShowPortrait(TALK_PORTRAIT_KAI_NORMAL);
                     this->phase = BEACH_CAFE_CLOSING;
                 }
                 this->previous_selected_row = this->selected_row;
@@ -265,7 +264,7 @@ void BeachCafeShopSceneCore::Run()
                 this->has_ordered = true;
                 ::DrawShopMoney(this);
                 SetShopMessageText(this, gText_BeachCafeShop_OrderComplete);
-                this->dialog.ShowPortrait(0x9a);
+                this->dialog.ShowPortrait(TALK_PORTRAIT_KAI_HAPPY);
                 this->phase = BEACH_CAFE_DIALOGUE;
                 break;
             }
@@ -274,8 +273,8 @@ void BeachCafeShopSceneCore::Run()
                 if (this->dialog_state == 3)
                 {
                     closing = true;
-                    active_blend->blend.End(0x889, 1, 1);
-                    GetHardwareCommandList(&this->state)->Append(*active_slot);
+                    active_blend->blend.End(BeachCafeFadeStep, 1, 1);
+                    GetHardwareCommandList(&this->state)->Append(active_blend);
                 }
                 break;
             }
