@@ -458,10 +458,9 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
                 reinterpret_cast<IndexedResourceGroupResult *>(state.cursor.cursor_group + group_offset));
             ++cursor;
         }
-        {
-            u16 const * ids = gTownMapResourceIds;
-            memcpy(state.cursor.marker_ids + TOWN_MAP_HALFWORD_DEPENDENCY(cursor_count), ids, sizeof(state.cursor.marker_ids));
-        }
+        u16 const * resource_id = gTownMapResourceIds;
+        memcpy(state.cursor.marker_ids + TOWN_MAP_HALFWORD_DEPENDENCY(cursor_count),
+            resource_id, sizeof(state.cursor.marker_ids));
 
         u32 marker = 0;
         do {
@@ -474,10 +473,11 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
             // Retain the bounds value across the outer counter increment.
             marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
             while (entry < count) {
-                // Keep the entry address in r1 for the group index load.
-                register IndexedResourceEntry const * record asm("r1") = &entries[entry];
-                u16 const group_id = record->group_index;
-                u32 output = TOWN_MAP_HALFWORD_DEPENDENCY(entry);
+                u32 const output = TOWN_MAP_HALFWORD_DEPENDENCY(entry * sizeof(IndexedResourceEntry));
+                // The first assignment folds away but keeps the table base in r1 during indexing.
+                resource_id = &entries[0].group_index;
+                resource_id = &entries[entry].group_index;
+                u16 const group_id = *resource_id;
                 new (InPlace, state.marker_group + output) IndexedResourceGroupResult(
                     marker_archive->IndexedResourceArchive::GetGroupData(group_id));
                 LoadResourceSprite(&core->renderer,
