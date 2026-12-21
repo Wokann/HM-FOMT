@@ -126,6 +126,8 @@ struct UiTextWindowRegisterStaging {
     u8 background_configuration;
 };
 
+static u32 const WindowOpenFrames = 9;
+
 u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * uploads,
     HardwareLinkedList * commands)
 {
@@ -139,7 +141,7 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
     case HIDDEN:
         break;
     case OPENING:
-        if (presentation.frame > 8)
+        if (presentation.frame >= WindowOpenFrames)
             presentation.phase = VISIBLE;
         else
             presentation.frame++;
@@ -197,27 +199,27 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             }
         }
 
-        if (opening_frame > 8) {
+        if (opening_frame >= WindowOpenFrames) {
             staging.output.value = (position.x << 8) | (position.x + width);
             display->registers.window_horizontal[0] = staging.output.value;
             staging.output.value = (position.y << 8) | (position.y + height);
             display->registers.window_vertical[0] = staging.output.value;
         } else {
-            i32 y;
-            open_height = (height * opening_frame) / 9;
-            {
-                i32 y_coordinate = static_cast<i16>(position.y);
-                i32 center = (y_coordinate + (y_coordinate + height)) / 2;
-                // Keep the sign bit separate from the height so signed halving rounds toward zero.
-                window_bits = open_height;
-                asm ("" : "+r"(window_bits), "+r"(open_height));
-                i32 const bias = window_bits >> 31;
-                i32 const half_height = (open_height + bias) >> 1;
-                y = center - half_height;
-            }
-            i32 const open_width = (width * opening_frame) / 9;
-            i32 const x = (static_cast<i16>(position.x) + (static_cast<i16>(position.x) + width)) / 2
-                - open_width / 2;
+            open_height = (height * opening_frame) / WindowOpenFrames;
+            i32 const y_origin = static_cast<i16>(position.y);
+            i32 const y_center = (y_origin + (y_origin + height)) / 2;
+            // Keep a low-register copy for the sign bit and the full height in r8.
+            window_bits = open_height;
+            asm ("" : "+r"(window_bits), "+r"(open_height));
+            i32 const bias = window_bits >> 31;
+            i32 const half_height = (open_height + bias) >> 1;
+            i32 const y = y_center - half_height;
+
+            i32 const open_width = (width * opening_frame) / WindowOpenFrames;
+            i32 const x_origin = static_cast<i16>(position.x);
+            i32 const x_center = (x_origin + (x_origin + width)) / 2;
+            i32 const x = x_center - open_width / 2;
+
             staging.output.value = (static_cast<u32>(x) << 8) | (x + open_width);
             display->registers.window_horizontal[0] = staging.output.value;
             staging.output.value = (static_cast<u32>(y) << 8) | (y + open_height);
@@ -267,13 +269,12 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
 
 void UiTextWindow::Open()
 {
-    u32 previous = presentation.phase;
-    if (previous == HIDDEN) {
+    if (presentation.phase == HIDDEN) {
         u32 copy_mode = presentation.mode;
         if (copy_mode != 1)
             pending_uploads.Append(&upload);
         pending_uploads.Append(&border);
-        presentation.frame = previous;
+        presentation.frame = 0;
     }
     switch (presentation.phase) {
     case HIDDEN:
@@ -292,7 +293,7 @@ void UiTextWindow::OpenImmediate()
 {
     Open();
     presentation.phase = VISIBLE;
-    presentation.frame = 9;
+    presentation.frame = WindowOpenFrames;
 }
 
 void UiTextWindow::Close()
