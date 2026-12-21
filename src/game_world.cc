@@ -1070,8 +1070,8 @@ static inline void FillEveningTint(u16 * first, u32 const * color)
         } \
     } while (0)
 
-// The second bank reuses the rain color. Both constraints keep the first
-// destination in the high register until the mixer call.
+// One pass keeps the rain color in a low register for both banks.
+// Both constraints keep the first destination in the high register until the mixer call.
 #define TINT_RAIN_BANK(SOURCE) \
     do { \
         Rgb5BlendWeights weights; \
@@ -1080,7 +1080,9 @@ static inline void FillEveningTint(u16 * first, u32 const * color)
         { \
             Rgb5BlendWeights const & packed_weights = weights; \
             u32 rain; \
-            THUMB_REGISTER_SCOPE(2, rain = RGB(18, 17, 26)); \
+            do { \
+                rain = RGB(18, 17, 26); \
+            } while (0); \
             u32 color = rain; \
             FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color); \
             asm("" : : "r"(rain)); \
@@ -1863,7 +1865,7 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
         u32 const blend_factor = time_palette_blend;
         u32 transition_weight = 30;
         // Keep the transition-bank base and period in separate registers.
-        THUMB_REGISTER_SCOPE(8, transition_base = &data.palette_cache);
+        THUMB_REGISTER_SCOPE(3, transition_base = &data.palette_cache);
         THUMB_REGISTER_SCOPE(5, period = time_of_day_period);
         first_weight = static_cast<u8>(blend_factor);
         second_weight = transition_weight - blend_factor;
@@ -1881,8 +1883,8 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
     }
 
     IndexedResourcePaletteBank tint;
-    u32 temporary_channel;
-    u32 palette_word;
+    u32 tint_intensity;
+    u32 green_step;
     if (apply_environment_tint == 0)
     {
         palette->transition_palettes[0] = palette->base_palette;
@@ -1930,56 +1932,43 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         memcpy(&palette->transition_palettes[0], source, sizeof(palette->base_palette));
                         weights.Set(3, 27);
                         u16 * destination = NextSpritePaletteBank(palette->transition_palettes)->colors;
-                        {
-                            Rgb5BlendWeights const & packed_weights = weights;
-                            temporary_channel = 8;
-                            u32 color = ((temporary_channel << 5) | (palette_word = 0x20)) | (temporary_channel << 10);
-                            FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
-                            BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, packed_weights);
-                        }
+                        Rgb5BlendWeights const & packed_weights = weights;
+                        tint_intensity = 8;
+                        u32 const green = RGB(0, tint_intensity, 0);
+                        green_step = RGB(0, 1, 0);
+                        u32 const color = green | green_step | RGB(0, 0, tint_intensity);
+                        FillSpritePaletteTint(tint.colors, tint.colors + ARRAY_COUNT(tint.colors), &color);
+                        BlendRgb5PaletteBank(destination, tint.colors, palette->base_palette.colors, packed_weights);
                         break;
                     }
                     case TIME_OF_DAY_PERIOD_EVENING:
                     {
                         Rgb5BlendWeights weights;
-                        u32 color;
+                        weights.Set(3, 27);
+                        u16 * destination = palette->transition_palettes[0].colors;
+                        Rgb5BlendWeights const & packed_weights = weights;
+                        u32 tint_channel = 8;
+                        u32 packed_tint = RGB(0, tint_channel, 0) | RGB(0, 1, 0);
+                        packed_tint |= RGB(0, 0, tint_channel);
+                        u32 const color = packed_tint;
+                        u16 * first_color = tint.colors;
+                        u16 * const last_color = tint.colors + ARRAY_COUNT(tint.colors);
+                        u32 const * const tint_value = &color;
+                        for (; first_color != last_color; ++first_color)
+                            *first_color = *tint_value;
+                        // agbcp sees these palette temporaries before folding the always-zero test.
+                        if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7))
                         {
-                            u16 * destination;
-                            weights.Set(3, 27);
-                            destination = palette->transition_palettes[0].colors;
-                            {
-                                Rgb5BlendWeights const & packed_weights = weights;
-                                u32 tint_channel;
-                                u32 packed_tint;
-                                u16 * first_color;
-                                u16 * last_color;
-                                u32 const * tint_value;
-                                tint_channel = 8;
-                                packed_tint = (tint_channel << 5) | 0x20;
-                                packed_tint |= (tint_channel << 10);
-                                color = packed_tint;
-                                first_color = tint.colors;
-                                last_color = tint.colors + ARRAY_COUNT(tint.colors);
-                                tint_value = &color;
-                                for (; first_color != last_color; ++first_color)
-                                {
-                                    *first_color = *tint_value;
-                                }
-                                // agbcp sees these palette temporaries before folding the always-zero test.
-                                if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7))
-                                {
-                                    u32 const first_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 1;
-                                    u32 const second_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 2;
-                                    asm("" : "=m"(destination[0]) : "g"(first_address));
-                                    THUMB_REGISTER_SCOPE(2, asm("" : "=m"(destination[2]) : "g"(second_address)));
-                                    asm(""
-                                        : "=m"(tint.colors[4])
-                                        : "g"(reinterpret_cast<uptr>(first_color) ^ reinterpret_cast<uptr>(last_color)));
-                                }
-                                BlendRgb5PaletteBank(
-                                    destination, tint.colors, palette->base_palette.colors, packed_weights);
-                            }
+                            u32 const first_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 1;
+                            u32 const second_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 2;
+                            asm("" : "=m"(destination[0]) : "g"(first_address));
+                            THUMB_REGISTER_SCOPE(2, asm("" : "=m"(destination[2]) : "g"(second_address)));
+                            asm(""
+                                : "=m"(tint.colors[4])
+                                : "g"(reinterpret_cast<uptr>(first_color) ^ reinterpret_cast<uptr>(last_color)));
                         }
+                        BlendRgb5PaletteBank(
+                            destination, tint.colors, palette->base_palette.colors, packed_weights);
                         do {
                             TINT_WORLD_BANK(NextSpritePaletteBank(palette->transition_palettes)->colors, palette,
                                 10, 20, RGB(9, 9, 9), FillSpritePaletteTint);
@@ -2037,11 +2026,11 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
         // The copies are within the local tint bank and produce no runtime stores.
         if (((reinterpret_cast<uptr>(palette_base) & (1u << 6)) >> 7))
         {
-            temporary_channel = 8;
-            memcpy(tint.colors + 4, &temporary_channel, sizeof(temporary_channel));
+            tint_intensity = 8;
+            memcpy(tint.colors + 4, &tint_intensity, sizeof(tint_intensity));
             asm("" : : "m"(tint.colors[4]));
-            palette_word = 0x20;
-            memcpy(tint.colors + 8, &palette_word, sizeof(palette_word));
+            green_step = RGB(0, 1, 0);
+            memcpy(tint.colors + 8, &green_step, sizeof(green_step));
         }
         THUMB_REGISTER_SCOPE(7, output_resource = &palette_base[palette_resource]);
         // Preserve the palette address assignment through the same late dead-code pass.
