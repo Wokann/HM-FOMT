@@ -36,15 +36,20 @@ struct PACKED ChickenFestivalSlotPresentation {
     u8 effect_active;
 };
 
+struct PACKED ALIGN(2) ChickenFestivalPosition {
+    u16 x;
+    u16 y;
+};
+
 // Per-slot record of the minigame's 0x40-byte stride array at +0x6C.
 // Offsets proven by SetSlotState2 (+0x00 state, +0x08 direction) and
 // func_080B97FC (+0x14 flags, seen at +0x80 for slot 0 and +0xC0 for slot 1).
 struct ChickenFestivalSlot {
     enum Direction {
-        DIRECTION_LEFT = 0,
-        DIRECTION_DOWN = 1,
-        DIRECTION_RIGHT = 2,
-        DIRECTION_UP = 3,
+        DIRECTION_UP = 0,
+        DIRECTION_RIGHT = 1,
+        DIRECTION_DOWN = 2,
+        DIRECTION_LEFT = 3,
     };
     void Move();
 
@@ -57,16 +62,15 @@ struct ChickenFestivalSlot {
     i32 ring_boundary_result;      /* +0x18 */
     u8 unk_1C;                    /* +0x1C */
     u8 unk_1D;                    /* +0x1D */
-    u16 y_q8;                     /* +0x1E, Q8.8 position */
-    u16 x_q8;                     /* +0x20, Q8.8 position */
+    ChickenFestivalPosition position; /* +0x1E, Q8.8 screen coordinates */
     u8 affection;                 /* +0x22 */
     u8 movement_step;             /* +0x23, Q8.8 increment */
     u8 unk_24[2];                 /* +0x24 */
     u8 unk_26;                    /* +0x26 */
     u8 ai_turn_ticks;             /* +0x27 */
     u8 ai_action_ticks;           /* +0x28 */
-    u8 unk_29;                    /* +0x29 */
-    u16 unk_2A;                   /* +0x2A, resolved offset */
+    u8 sprite_priority;           /* +0x29 */
+    u16 sprite_y_q8;              /* +0x2A, state 5 sprite Y */
     u8 unk_2C[3];                 /* +0x2C, +0x2D used by the phase updater */
     u8 unk_2F;                    /* +0x2F */
     u8 unk_30;                    /* +0x30 */
@@ -224,7 +228,7 @@ extern "C" void UpdateChickenFestivalParticipantAction(ChickenFestivalMinigameCo
 extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore *);
 
 extern "C" bool IsChickenFestivalTargetInCone(ChickenFestivalMinigameCore const *,
-    u16 origin_y, u16 origin_x, i32 direction, u16 target_y, u16 target_x,
+    u16 origin_x, u16 origin_y, i32 direction, u16 target_x, u16 target_y,
     u8 radius, u16 half_angle);
 
 enum

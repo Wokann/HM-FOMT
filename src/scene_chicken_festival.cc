@@ -194,8 +194,8 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
         handles_91C[index] = new IndexedResourceHandle(archive_784.Get(), 0, 256);
         parameters_924[index] = new IndexedResourceSpriteParameters;
         ResolveIndexedResourceHandle(handles_91C[index].Get(), 2);
-        parameters_924[index]->x = (slots[index].y_q8 >> 8) - 9;
-        parameters_924[index]->y = (slots[index].x_q8 >> 8) - 32;
+        parameters_924[index]->x = (slots[index].position.x >> 8) - 9;
+        parameters_924[index]->y = (slots[index].position.y >> 8) - 32;
         parameters_924[index]->tile_offset = index * 4 + effect_tile_index;
         parameters_924[index]->palette_offset = palette_71C.GetIndex();
         groups_92C[index] = handles_91C[index]->GetGroupData();
@@ -343,8 +343,8 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
             if (!slots[participant].presentation.effect_active)
                 continue;
 
-            parameters_924[participant]->x = (slots[participant].y_q8 >> 8) - 9;
-            parameters_924[participant]->y = (slots[participant].x_q8 >> 8) - 32;
+            parameters_924[participant]->x = (slots[participant].position.x >> 8) - 9;
+            parameters_924[participant]->y = (slots[participant].position.y >> 8) - 32;
             if (UpdateIndexedResourceHandle(handles_91C[participant].Get()).flags.group_changed) {
                 groups_92C[participant] = handles_91C[participant]->GetGroupData();
                 {
@@ -377,9 +377,9 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                                            parameters_AEC[i].Get());
             } else {
                 ChickenFestivalSlot const & slot = slots[i - 8];
-                parameters_AEC[i]->x = slot.y_q8 >> 8;
-                parameters_AEC[i]->y = slot.x_q8 >> 8;
-                parameters_AEC[i]->priority = slot.unk_29;
+                parameters_AEC[i]->x = slot.position.x >> 8;
+                parameters_AEC[i]->y = slot.position.y >> 8;
+                parameters_AEC[i]->priority = slot.sprite_priority;
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
                 DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(), group_AA8.sprites.Count(),
                                            parameters_AEC[i].Get());
@@ -409,7 +409,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         break;
     case 2:
         core->slots[0].state = 0;
-        core->slots[0].direction = 2;
+        core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         core->unk_B3B[0] = 0;
         core->slots[0].unk_1C = 0;
         core->round_sprite_frames[0] = 1;
@@ -436,7 +436,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             core->slots[0].state = 1;
             core->slots[1].state = 1;
             core->slots[1].movement_step = core->unk_B64;
-            core->slots[1].direction = 2;
+            core->slots[1].direction = ChickenFestivalSlot::DIRECTION_DOWN;
         }
         else
         {
@@ -451,9 +451,10 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         core->unk_B3B[0] = 0;
         core->slots[0].unk_1C = 0;
         core->slots[1].state = 2;
-        core->slots[1].direction = 1;
-        core->slots[0].direction = 3;
-        core->slots[0].ring_boundary_result = GetChickenFestivalRingBoundaryResult(core, core->slots[0].y_q8, core->slots[0].x_q8);
+        core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
+        core->slots[0].direction = ChickenFestivalSlot::DIRECTION_LEFT;
+        core->slots[0].ring_boundary_result = GetChickenFestivalRingBoundaryResult(
+            core, core->slots[0].position.x, core->slots[0].position.y);
         if (core->slots[0].ring_boundary_result > 0)
             core->slots[0].state = 1;
         else if (core->slots[0].ring_boundary_result == 0)
@@ -464,7 +465,7 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
         break;
     case 5:
         core->slots[1].state = 2;
-        core->slots[1].direction = 1;
+        core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
         if (core->unk_B3B[0] == 1)
             core->music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
         if (core->unk_B3B[0] <= 59)
@@ -482,30 +483,31 @@ extern "C" void UpdateChickenFestivalInstructionDemo(ChickenFestivalMinigameCore
             core->unk_B3B[0] = 180;
         if (core->slots[0].ring_boundary_result >= 0)
         {
-            core->slots[0].ring_boundary_result = GetChickenFestivalRingBoundaryResult(core, core->slots[0].y_q8, core->slots[0].x_q8);
+            core->slots[0].ring_boundary_result = GetChickenFestivalRingBoundaryResult(
+                core, core->slots[0].position.x, core->slots[0].position.y);
             if (core->slots[0].ring_boundary_result < 0)
             {
                 core->ui_state->EnableResume();
                 core->unk_B3B[0] = 180;
                 core->slots[0].state = 0;
-                if (core->slots[0].x_q8 >> 11 <= 9)
-                    core->slots[0].unk_29 = 2;
-                core->slots[0].x_q8 += 768;
+                if (core->slots[0].position.y >> 11 <= 9)
+                    core->slots[0].sprite_priority = 2;
+                core->slots[0].position.y += 768;
             }
         }
         break;
     case 6:
         core->slots[0].unk_1C = 0;
         core->unk_B3B[0] = 0;
-        core->slots[0].unk_29 = 1;
+        core->slots[0].sprite_priority = 1;
         for (u32 index = 0; index < 2; ++index)
         {
             core->slots[index].state = 2;
-            core->slots[index].y_q8 = 120 << 8;
-            core->slots[index].x_q8 = (index * 24 + 58) << 8;
+            core->slots[index].position.x = 120 << 8;
+            core->slots[index].position.y = (index * 24 + 58) << 8;
         }
-        core->slots[0].direction = 2;
-        core->slots[1].direction = 0;
+        core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
+        core->slots[1].direction = ChickenFestivalSlot::DIRECTION_UP;
         core->round_sprite_frames[0] = 0;
         break;
     }
@@ -564,19 +566,19 @@ extern "C" void LoadChickenFestivalParticipantGraphic(ChickenFestivalMinigameCor
 extern "C" void ResetChickenFestivalParticipants(ChickenFestivalMinigameCore * core)
 {
     for (i32 i = 0; i < 2; ++i) {
-        core->slots[i].y_q8 = 120 << 8;
-        core->slots[i].x_q8 = (58 + i * 24) << 8;
+        core->slots[i].position.x = 120 << 8;
+        core->slots[i].position.y = (58 + i * 24) << 8;
         core->slots[i].movement_step = core->default_movement_step;
         core->slots[i].unk_31 = 1;
-        core->slots[i].unk_29 = 1;
+        core->slots[i].sprite_priority = 1;
         core->slots[i].state = 2;
         core->slots[i].cached_state = 2;
         core->slots[i].presentation.effect_active = 0;
     }
-    core->slots[0].direction = 3;
-    core->slots[0].cached_direction = 3;
-    core->slots[1].direction = 1;
-    core->slots[1].cached_direction = 1;
+    core->slots[0].direction = ChickenFestivalSlot::DIRECTION_LEFT;
+    core->slots[0].cached_direction = ChickenFestivalSlot::DIRECTION_LEFT;
+    core->slots[1].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
+    core->slots[1].cached_direction = ChickenFestivalSlot::DIRECTION_RIGHT;
     LoadChickenFestivalParticipantGraphic(core, 0);
     LoadChickenFestivalParticipantGraphic(core, 1);
 }
@@ -1038,9 +1040,9 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                                        parameters_AEC[i].Get());
         } else {
             ChickenFestivalSlot const & slot = slots[i - 8];
-            parameters_AEC[i]->x = slot.y_q8 >> 8;
-            parameters_AEC[i]->y = slot.x_q8 >> 8;
-            parameters_AEC[i]->priority = slot.unk_29;
+            parameters_AEC[i]->x = slot.position.x >> 8;
+            parameters_AEC[i]->y = slot.position.y >> 8;
+            parameters_AEC[i]->priority = slot.sprite_priority;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
             DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(), group_AA8.sprites.Count(),
                                        parameters_AEC[i].Get());
@@ -1074,7 +1076,7 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
             for (participant = 0; participant < 2; ++participant) {
 
                 slots[participant].ring_boundary_result = GetChickenFestivalRingBoundaryResult(
-                    this, slots[participant].y_q8, slots[participant].x_q8);
+                    this, slots[participant].position.x, slots[participant].position.y);
                 if (!slots[participant].unk_30) {
                     if (slots[participant].unk_2C[1] && !slots[participant].unk_2C[2]) {
                         if (participant == 0)
@@ -1126,15 +1128,15 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
 
         // The vertical screen position determines which chicken is submitted first.
         for (participant = 0; participant < 2; ++participant) {
-            if (slots[0].x_q8 > slots[1].x_q8)
+            if (slots[0].position.y > slots[1].position.y)
                 DrawChickenFestivalParticipant(this, participant, participant_tile);
             else
                 DrawChickenFestivalParticipant(this, 1 - participant, participant_tile);
             if (!slots[participant].presentation.effect_active)
                 continue;
 
-            parameters_924[participant]->x = (slots[participant].y_q8 >> 8) - 9;
-            parameters_924[participant]->y = (slots[participant].x_q8 >> 8) - 32;
+            parameters_924[participant]->x = (slots[participant].position.x >> 8) - 9;
+            parameters_924[participant]->y = (slots[participant].position.y >> 8) - 32;
             if (UpdateIndexedResourceHandle(handles_91C[participant].Get()).flags.group_changed) {
                 groups_92C[participant] = handles_91C[participant]->GetGroupData();
                 {
@@ -1169,9 +1171,9 @@ void ChickenFestivalMinigameCore::UpdateActiveRound()
                                            parameters_AEC[i].Get());
             } else {
                 ChickenFestivalSlot const & slot = slots[i - 8];
-                parameters_AEC[i]->x = slot.y_q8 >> 8;
-                parameters_AEC[i]->y = slot.x_q8 >> 8;
-                parameters_AEC[i]->priority = slot.unk_29;
+                parameters_AEC[i]->x = slot.position.x >> 8;
+                parameters_AEC[i]->y = slot.position.y >> 8;
+                parameters_AEC[i]->priority = slot.sprite_priority;
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
                 DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(), group_AA8.sprites.Count(),
                                            parameters_AEC[i].Get());
@@ -1197,8 +1199,8 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
         core->slots[index].unk_1D = 0;
         core->slots[index].unk_2C[1] = 0;
         core->slots[index].unk_2C[2] = 0;
-        core->slots[index].y_q8 = 120 << 8;
-        core->slots[index].x_q8 = (index * 24 + 58) << 8;
+        core->slots[index].position.x = 120 << 8;
+        core->slots[index].position.y = (index * 24 + 58) << 8;
         core->slots[index].movement_step = core->default_movement_step;
         core->slots[index].unk_2F = 0;
         core->slots[index].state = 2;
@@ -1212,13 +1214,13 @@ extern "C" void InitializeChickenFestivalRound(ChickenFestivalMinigameCore * cor
         core->slots[index].unk_26 = 0;
         core->slots[index].ai_turn_ticks = core->ai_turn_interval;
         core->slots[index].ai_action_ticks = 2;
-        core->slots[index].unk_29 = 1;
+        core->slots[index].sprite_priority = 1;
         core->slots[index].presentation.effect_active = 0;
     }
-    core->slots[0].direction = ChickenFestivalSlot::DIRECTION_RIGHT;
-    core->slots[0].cached_direction = ChickenFestivalSlot::DIRECTION_UP;
-    core->slots[1].direction = ChickenFestivalSlot::DIRECTION_LEFT;
-    core->slots[1].cached_direction = ChickenFestivalSlot::DIRECTION_DOWN;
+    core->slots[0].direction = ChickenFestivalSlot::DIRECTION_DOWN;
+    core->slots[0].cached_direction = ChickenFestivalSlot::DIRECTION_LEFT;
+    core->slots[1].direction = ChickenFestivalSlot::DIRECTION_UP;
+    core->slots[1].cached_direction = ChickenFestivalSlot::DIRECTION_RIGHT;
 
     LoadChickenFestivalParticipantGraphic(core, 0);
     LoadChickenFestivalParticipantGraphic(core, 1);
@@ -1397,9 +1399,9 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                     group_ACC.sprites.Count(), parameters_AEC[i].Get());
             } else {
                 ChickenFestivalSlot const & slot = slots[i - 8];
-                parameters_AEC[i]->x = slot.y_q8 >> 8;
-                parameters_AEC[i]->y = slot.x_q8 >> 8;
-                parameters_AEC[i]->priority = slot.unk_29;
+                parameters_AEC[i]->x = slot.position.x >> 8;
+                parameters_AEC[i]->y = slot.position.y >> 8;
+                parameters_AEC[i]->priority = slot.sprite_priority;
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&this->state);
                 DrawIndexedResourceSprites(buffer, group_AA8.sprites.Data(),
                     group_AA8.sprites.Count(), parameters_AEC[i].Get());
@@ -1454,18 +1456,18 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
     // Keep the copied sprite parameters and the state in the same Thumb allocation scope.
     do {
         parameters = *core->parameters_7AC[index].Get();
-        parameters.x = core->slots[index].y_q8 >> 8;
+        parameters.x = core->slots[index].position.x >> 8;
         state = core->slots[index].state;
     } while (0);
     if (state != 5)
-        parameters.y = core->slots[index].x_q8 >> 8;
+        parameters.y = core->slots[index].position.y >> 8;
     else
-        parameters.y = core->slots[index].unk_2A >> 8;
+        parameters.y = core->slots[index].sprite_y_q8 >> 8;
     u32 tile;
     parameters.tile_offset = tile = first_tile + index * 4;
     parameters.palette_offset = core->palettes_72C[index].GetIndex();
     parameters.mosaic = 1;
-    parameters.priority = core->slots[index].unk_29;
+    parameters.priority = core->slots[index].sprite_priority;
     {
         HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
         // Retain the record pointer while resolving the optional sprite count.
@@ -1497,8 +1499,8 @@ extern "C" void DrawChickenFestivalParticipant(ChickenFestivalMinigameCore * cor
 extern "C" void UpdateChickenFestivalOpponentResponse(ChickenFestivalMinigameCore * core)
 {
     if (core->slots[1].state <= 1) {
-        if (IsChickenFestivalTargetInCone(core, core->slots[1].y_q8, core->slots[1].x_q8,
-            core->slots[1].direction, core->slots[0].y_q8, core->slots[0].x_q8,
+        if (IsChickenFestivalTargetInCone(core, core->slots[1].position.x, core->slots[1].position.y,
+            core->slots[1].direction, core->slots[0].position.x, core->slots[0].position.y,
             core->cone_radii[1], core->cone_half_angle)) {
             if (core->slots[1].affection > 80) {
                 u32 roll = (static_cast<u32>(rand()) & 0xFFFF) >> 9;
@@ -1556,16 +1558,16 @@ extern "C" void func_080B9428(ChickenFestivalMinigameCore * self)
     self->music_player_2.Start(0xCC);
 }
 
-extern "C" i32 GetChickenFestivalRingBoundaryResult(ChickenFestivalMinigameCore *, u32 y_q8, u32 x_q8)
+extern "C" i32 GetChickenFestivalRingBoundaryResult(ChickenFestivalMinigameCore *, u32 x_q8, u32 y_q8)
 {
-    u32 y_bits = y_q8 << 16;
     u32 x_bits = x_q8 << 16;
+    u32 y_bits = y_q8 << 16;
     i32 a;
     i32 b;
     i32 v;
 
-    a = (y_bits >> 24) - 120;
-    b = (x_bits >> 24) - 76;
+    a = (x_bits >> 24) - 120;
+    b = (y_bits >> 24) - 76;
     v = 0x384000 - (a * a * 1600 + b * b * 2304);
 
     if ((u32)(v - 1) <= 0x2c6fe)
@@ -1586,11 +1588,11 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
     {
         if (core->slots[target_index].state == 5)
         {
-            if (IsChickenFestivalTargetInCone(core, core->slots[target_index].y_q8, core->slots[target_index].x_q8,
-                    core->slots[target_index].direction, core->slots[index].y_q8, core->slots[index].x_q8,
+            if (IsChickenFestivalTargetInCone(core, core->slots[target_index].position.x, core->slots[target_index].position.y,
+                    core->slots[target_index].direction, core->slots[index].position.x, core->slots[index].position.y,
                     core->cone_radii[1], core->cone_half_angle)
-                && IsChickenFestivalTargetInCone(core, core->slots[index].y_q8, core->slots[index].x_q8,
-                    core->slots[index].direction, core->slots[target_index].y_q8, core->slots[target_index].x_q8,
+                && IsChickenFestivalTargetInCone(core, core->slots[index].position.x, core->slots[index].position.y,
+                    core->slots[index].direction, core->slots[target_index].position.x, core->slots[target_index].position.y,
                     core->cone_radii[1], core->cone_half_angle))
             {
                 core->slots[index].unk_2C[1] = 0;
@@ -1607,8 +1609,8 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
     }
     else
     {
-        if (IsChickenFestivalTargetInCone(core, core->slots[index].y_q8, core->slots[index].x_q8,
-            core->slots[index].direction, core->slots[target_index].y_q8, core->slots[target_index].x_q8,
+        if (IsChickenFestivalTargetInCone(core, core->slots[index].position.x, core->slots[index].position.y,
+            core->slots[index].direction, core->slots[target_index].position.x, core->slots[target_index].position.y,
             core->cone_radii[1], core->cone_half_angle))
         {
             func_080B97FC(core, index);
@@ -1638,26 +1640,26 @@ extern "C" void UpdateChickenFestivalAttack(ChickenFestivalMinigameCore * core,
 }
 
 extern "C" bool IsChickenFestivalTargetInCone(ChickenFestivalMinigameCore const *,
-    u16 origin_y, u16 origin_x, i32 direction, u16 target_y, u16 target_x,
+    u16 origin_x, u16 origin_y, i32 direction, u16 target_x, u16 target_y,
     u8 radius, u16 half_angle)
 {
-    // The downward cone wraps around zero on the 16-bit angle circle.
+    // The right-facing cone wraps around zero on the 16-bit angle circle.
     u32 wrapped_half_width = half_angle;
     i32 signed_half_width = static_cast<u16>(wrapped_half_width);
-    i32 dy = (target_y >> 8) - (origin_y >> 8);
-    i32 dx = (origin_x >> 8) - (target_x >> 8);
-    if (dy * dy + dx * dx > radius * radius)
+    i32 dx = (target_x >> 8) - (origin_x >> 8);
+    i32 dy = (origin_y >> 8) - (target_y >> 8);
+    if (dx * dx + dy * dy > radius * radius)
         return false;
-    u16 angle = ArcTan2(dy, dx);
+    u16 angle = ArcTan2(dx, dy);
     i32 lower_bound;
-    if (direction == ChickenFestivalSlot::DIRECTION_DOWN) {
+    if (direction == ChickenFestivalSlot::DIRECTION_RIGHT) {
         if (angle < wrapped_half_width)
             return true;
         lower_bound = 0x10000 - wrapped_half_width;
     } else {
         i32 center = direction;
-        if (center == ChickenFestivalSlot::DIRECTION_UP)
-            center = ChickenFestivalSlot::DIRECTION_DOWN;
+        if (center == ChickenFestivalSlot::DIRECTION_LEFT)
+            center = ChickenFestivalSlot::DIRECTION_RIGHT;
         ++center;
         center <<= 14;
         if (angle >= signed_half_width + center)
@@ -1922,16 +1924,16 @@ extern "C" void UpdateChickenFestivalAiAction(ChickenFestivalMinigameCore * core
             }
         }
     }
-    if (direction > 3)
+    if (direction > ChickenFestivalSlot::DIRECTION_LEFT)
         direction -= 4;
     core->slots[index].direction = direction;
 
     if (core->slots[index].ai_action_ticks > 1) {
         // Reuse the reset value when a chicken faces its target without attacking.
         core->slots[index].ai_action_ticks = direction = 0;
-        if (IsChickenFestivalTargetInCone(core, core->slots[index].y_q8, core->slots[index].x_q8,
-                                          core->slots[index].direction, core->slots[target].y_q8,
-                                          core->slots[target].x_q8, 16, 0x2000)) {
+        if (IsChickenFestivalTargetInCone(core, core->slots[index].position.x, core->slots[index].position.y,
+                                          core->slots[index].direction, core->slots[target].position.x,
+                                          core->slots[target].position.y, 16, 0x2000)) {
             if (core->slots[index].affection > 239
                 && ((static_cast<u32>(rand()) & 0xFFFF) >> 9) > 120) {
                 if (index == 0) {
@@ -2013,7 +2015,7 @@ extern "C" void UpdateChickenFestivalIdleFacing(ChickenFestivalMinigameCore * co
         }
     }
 
-    if (direction > ChickenFestivalSlot::DIRECTION_UP)
+    if (direction > ChickenFestivalSlot::DIRECTION_LEFT)
         direction -= 4;
     core->slots[index].direction = direction;
     core->slots[index].state = 0;
@@ -2036,29 +2038,29 @@ void ChickenFestivalMinigameCore::SetSlotState4(u8 index)
 u8 ChickenFestivalMinigameCore::GetRelativeTargetDirection(u8 origin, u8 target) const
 {
     u8 relative = 0;
-    i32 dy = slots[target].y_q8 - slots[origin].y_q8;
-    i32 dx = slots[origin].x_q8 - slots[target].x_q8;
-    if ((dy > 0 && dx > 0 && dx > dy)
-        || (dy < 0 && dx > 0 && dx > -dy)
-        || (dx > 0 && dy == 0))
+    i32 dx = slots[target].position.x - slots[origin].position.x;
+    i32 dy = slots[origin].position.y - slots[target].position.y;
+    if ((dx > 0 && dy > 0 && dy > dx)
+        || (dx < 0 && dy > 0 && dy > -dx)
+        || (dy > 0 && dx == 0))
         relative = 4 - slots[origin].direction;
-    else if (dy > 0 && ((dx > 0 && dy > dx)
-        || (dx < 0 && dy > -dx) || dx == 0))
+    else if (dx > 0 && ((dy > 0 && dx > dy)
+        || (dy < 0 && dx > -dy) || dy == 0))
         relative = 5 - slots[origin].direction;
-    else if ((dy > 0 && dx < 0 && dy < -dx)
-        || (dy < 0 && dx < 0 && dy > dx)
-        || (dx < 0 && dy == 0))
+    else if ((dx > 0 && dy < 0 && dx < -dy)
+        || (dx < 0 && dy < 0 && dx > dy)
+        || (dy < 0 && dx == 0))
         relative = 6 - slots[origin].direction;
-    else if (dy < 0 && ((dx < 0 && dy < dx)
-        || (dx > 0 && dy < -dx) || dx == 0))
+    else if (dx < 0 && ((dy < 0 && dx < dy)
+        || (dy > 0 && dx < -dy) || dy == 0))
         relative = 7 - slots[origin].direction;
-    else if (dy > 0 && dx > 0 && dy == dx)
+    else if (dx > 0 && dy > 0 && dx == dy)
         relative = 12 - slots[origin].direction;
-    else if (dy > 0 && dx < 0 && dy == -dx)
+    else if (dx > 0 && dy < 0 && dx == -dy)
         relative = 13 - slots[origin].direction;
-    else if (dy < 0 && dx < 0 && dy == dx)
+    else if (dx < 0 && dy < 0 && dx == dy)
         relative = 14 - slots[origin].direction;
-    else if (dy < 0 && dx > 0 && dy == -dx)
+    else if (dx < 0 && dy > 0 && dx == -dy)
         relative = 15 - slots[origin].direction;
     u8 cardinal = relative - 4;
     if (cardinal <= 7)
@@ -2137,14 +2139,14 @@ extern "C" void SelectChickenFestivalParticipantAction(ChickenFestivalSlot * slo
 
 void ChickenFestivalSlot::Move()
 {
-    if (direction == DIRECTION_LEFT)
-        x_q8 -= movement_step;
-    else if (direction == DIRECTION_DOWN)
-        y_q8 += movement_step;
+    if (direction == DIRECTION_UP)
+        position.y -= movement_step;
     else if (direction == DIRECTION_RIGHT)
-        x_q8 += movement_step;
-    else if (direction == DIRECTION_UP)
-        y_q8 -= movement_step;
+        position.x += movement_step;
+    else if (direction == DIRECTION_DOWN)
+        position.y += movement_step;
+    else if (direction == DIRECTION_LEFT)
+        position.x -= movement_step;
 }
 
 // Anonymous four-byte stubs reached from the minigame phase dispatch. The JP
@@ -2169,23 +2171,23 @@ extern "C" void func_080BA200(void * self)
 extern "C" void UpdateChickenFestivalState5Offset(ChickenFestivalSlot * slot)
 {
     if (slot->unk_1C == 0 || slot->unk_1C == 1)
-        slot->unk_2A = slot->x_q8;
+        slot->sprite_y_q8 = slot->position.y;
     else if (slot->unk_1C == 2)
-        slot->unk_2A = slot->x_q8;
+        slot->sprite_y_q8 = slot->position.y;
     else if (slot->unk_1C == 9)
-        slot->unk_2A = slot->x_q8 - 0x350;
+        slot->sprite_y_q8 = slot->position.y - 0x350;
     else if (slot->unk_1C == 19)
-        slot->unk_2A = slot->x_q8 - 0x600;
+        slot->sprite_y_q8 = slot->position.y - 0x600;
     else if (slot->unk_1C == 29)
-        slot->unk_2A = slot->x_q8 - 0x800;
+        slot->sprite_y_q8 = slot->position.y - 0x800;
     else if (slot->unk_1C == 39)
-        slot->unk_2A = slot->x_q8 - 0x600;
+        slot->sprite_y_q8 = slot->position.y - 0x600;
     else if (slot->unk_1C == 49)
-        slot->unk_2A = slot->x_q8 - 0x350;
+        slot->sprite_y_q8 = slot->position.y - 0x350;
     else if (slot->unk_1C == 57)
-        slot->unk_2A = slot->x_q8;
+        slot->sprite_y_q8 = slot->position.y;
     else if (slot->unk_1C > 57)
-        slot->unk_2A = slot->x_q8;
+        slot->sprite_y_q8 = slot->position.y;
 }
 
 extern "C" void func_080BA284(ChickenFestivalMinigameCore * self)
@@ -2426,12 +2428,12 @@ extern "C" void CheckChickenFestivalRoundWinner(ChickenFestivalMinigameCore * se
 {
     if (self->slots[0].ring_boundary_result < 0)
     {
-        if ((self->slots[0].x_q8 >> 8) <= 0x47)
+        if ((self->slots[0].position.y >> 8) <= 0x47)
         {
-            self->slots[0].unk_29 = 2;
+            self->slots[0].sprite_priority = 2;
         }
 
-        self->slots[0].x_q8 += 0x300;
+        self->slots[0].position.y += 0x300;
 
         self->phase = 3;
         self->round_sprite_frames[0] = 0;
@@ -2440,12 +2442,12 @@ extern "C" void CheckChickenFestivalRoundWinner(ChickenFestivalMinigameCore * se
     }
     else if (self->slots[1].ring_boundary_result < 0)
     {
-        if ((self->slots[0].x_q8 >> 8) <= 0x47)
+        if ((self->slots[0].position.y >> 8) <= 0x47)
         {
-            self->slots[1].unk_29 = 2;
+            self->slots[1].sprite_priority = 2;
         }
 
-        self->slots[1].x_q8 += 0x300;
+        self->slots[1].position.y += 0x300;
 
         self->phase = 3;
         self->round_sprite_frames[1] = 1;
@@ -2838,9 +2840,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
     // until the last two entries reach the actual slots.
     u32 i = 0;
     SmartPtr<IndexedResourceSpriteParameters> * current = core->parameters_AEC;
-    uptr position = reinterpret_cast<uptr>(&core->slots[0].y_q8) - 8 * sizeof(ChickenFestivalSlot);
-    // Keep the coordinate cursor in a low register ahead of the owner offset.
-    asm("" : "+l"(position));
+    uptr position_address = reinterpret_cast<uptr>(&core->slots[0].position) - 8 * sizeof(ChickenFestivalSlot);
     u32 offset = 0;
     for (; i < 10; ++i) {
         IndexedResourceSpriteParameters * parameters = new IndexedResourceSpriteParameters;
@@ -2864,14 +2864,15 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
             DrawIndexedResourceSprites(buffer, sprites, count, owner->Get());
         } else {
             ChickenFestivalSlot const & slot = *reinterpret_cast<ChickenFestivalSlot const *>(
-                position - offsetof(ChickenFestivalSlot, y_q8));
-            parameters->x = slot.y_q8 >> 8;
-            parameters->y = slot.x_q8 >> 8;
+                position_address - offsetof(ChickenFestivalSlot, position));
+            ChickenFestivalPosition const & point = slot.position;
+            parameters->x = point.x >> 8;
+            parameters->y = point.y >> 8;
             parameters->tile_offset = participant_tiles.GetTileIndex();
             current->Get()->palette_offset = palette.GetIndex();
-            current->Get()->x = slot.y_q8 >> 8;
-            current->Get()->y = slot.x_q8 >> 8;
-            current->Get()->priority = slot.unk_29;
+            current->Get()->x = point.x >> 8;
+            current->Get()->y = point.y >> 8;
+            current->Get()->priority = slot.sprite_priority;
             HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&core->state);
             HardwareSpriteOamRecord const * sprites = core->group_AA8.sprites.Data();
             u32 count = 0;
@@ -2886,7 +2887,7 @@ extern "C" void InitializeChickenFestivalRoundOverlaySprites(ChickenFestivalMini
 
         current->Get()->mosaic = 1;
         ++current;
-        position += sizeof(ChickenFestivalSlot);
+        position_address += sizeof(ChickenFestivalSlot);
         offset += sizeof(*current);
     }
 }
