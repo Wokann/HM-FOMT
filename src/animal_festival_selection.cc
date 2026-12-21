@@ -204,8 +204,7 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
 #endif
     {
         i32 ink = 1;
-        char const * name = animal->GetName();
-        reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->DrawStringExt(0, 0, name, 0, ink);
+        reinterpret_cast<NameTiles *>(name_bytes + base + names_offset)->DrawStringExt(0, 0, animal->GetName(), 0, ink);
     }
 #if defined(REGION_JP)
     else {
@@ -286,21 +285,17 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
             break;
         }
     }
-    {
-        if (ARRAY_COUNT(core->portrait_rows.storage) > core->portrait_rows.count) {
-            new (core->portrait_rows.End()) FestivalSelectionPortraitRow(portrait);
-            ++core->portrait_rows.count;
-        }
+    if (ARRAY_COUNT(core->portrait_rows.storage) > core->portrait_rows.count) {
+        new (core->portrait_rows.End()) FestivalSelectionPortraitRow(portrait);
+        ++core->portrait_rows.count;
     }
 #if defined(REGION_JP)
     if (kind == FESTIVAL_ANIMAL_CHICKEN && animal->IsFestivalWinner())
-        Fill2DGfxTilemapRect(
-            &core->scroll->rows[row - 2][1], static_cast<u16>(winner_tile), 2, 2, 1, 32);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     if (animal->IsFestivalWinner())
+#endif
         Fill2DGfxTilemapRect(
             &core->scroll->rows[row - 2][1], static_cast<u16>(winner_tile), 2, 2, 1, 32);
-#endif
     {
         u32 heart;
         for (heart = 0; heart < animal->GetAffection() / 25; heart++)
@@ -1144,7 +1139,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         {
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             // The wider labels change the spill order of the two row iterators.
-            KeepFestivalTemporaries<364>();
+            KeepFestivalTemporaries<355>();
 #endif
             u32 row_index;
             {
