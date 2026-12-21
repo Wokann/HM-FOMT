@@ -306,18 +306,15 @@ static inline void * CopyIndoorMarkers(void const * first, void const * last, vo
 template<bool first_row>
 static inline void AppendIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 const & resource_entry)
 {
-    u32 * last = row.last;
-    u32 * limit = row.allocation.end;
+    u32 * const last = row.last;
+    u32 * const limit = row.allocation.end;
     u32 * slot = last;
     // The first row keeps a distinct insertion cursor for the capacity check and store.
     if (first_row)
         asm ("" : "+l"(slot));
     if (slot != limit) {
         std::construct(slot, resource_entry);
-        if (first_row)
-            row.last = slot + 1;
-        else
-            ++row.last;
+        row.last = (first_row ? slot : row.last) + 1;
         return;
     }
 
