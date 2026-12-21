@@ -65,10 +65,8 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
             continue;
 
         u32 const size_index = coordinates >> 30;
-        u32 const shape_offset = (coordinates & 0xc000u) >> 11;
-        // Finish the shape offset before combining it with the size bits.
-        asm ("" : : "r"(shape_offset));
-        u32 const offset = shape_offset | (size_index * sizeof(HardwareSpriteDimensions));
+        u16 const shape_offset = (coordinates & 0xc000u) >> 11;
+        u32 const offset = (size_index * sizeof(HardwareSpriteDimensions)) | shape_offset;
         u8 const * sizes = reinterpret_cast<u8 const *>(&gHardwareSpriteDimensions);
         HardwareSpriteDimensions const dimensions =
             *reinterpret_cast<HardwareSpriteDimensions const *>(sizes + offset);
