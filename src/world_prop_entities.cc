@@ -7,7 +7,6 @@
 #include "entity_ui.hh"
 #include "entity_auxiliary_sprites.hh"
 #include "animal_actor.hh"
-#include "thumb_register_scope.h"
 #include "event_state.hh"
 #include <stdlib.h>
 
@@ -536,17 +535,13 @@ static inline u32 SubmitEffectGroup(GameSceneSpriteBase * sprite, GameSceneSprit
 {
     WorldSpriteDrawBuffer * buffer;
     GameObjectBase * world;
-    ObjTileCollectionEntry * tiles;
 
     // Keep the draw buffer live while the Thumb load advances from world to tiles.
     do {
         buffer = context->buffer;
-    } while (0);
-    THUMB_REGISTER_SCOPE(3, {
         world = sprite->world;
-        tiles = &sprite->tiles;
-    });
-    if (tiles->HasHandle()) {
+    } while (0);
+    if (sprite->tiles.HasHandle()) {
         u32 tile = sprite->tile_index;
         GameScenePaletteIndices const & palettes = sprite->palettes;
         return SubmitWorldSpriteRecords(buffer, x, y, 0xFF, sort_key, group->sprites,
@@ -593,12 +588,14 @@ static inline void DrawEventSparkle(GameSceneIndexedSprite * sprite, i32 x, i32 
 static inline void DrawEventGroup(GameSceneGroupSprite * sprite, GameSceneSpriteDrawContext * context,
     i32 x, i32 y, u8 tint)
 {
-    IndexedResourceGroupResult * group = &sprite->group;
-    if (SubmitEffectGroup(sprite, context, x, y, 0x8000, group) && sprite->upload_pending) {
-        // Keep the same group register through both uploads.
-        asm("" : : "l"(group));
-        sprite->QueueTileUpload(*context->queue, group->tiles);
+    IndexedResourceGroupResult * group;
+    // Keep the group address live across both upload calls in Thumb code.
+    do {
+        group = &sprite->group;
+    } while (0);
 
+    if (SubmitEffectGroup(sprite, context, x, y, 0x8000, group) && sprite->upload_pending) {
+        sprite->QueueTileUpload(*context->queue, group->tiles);
         sprite->UploadPalettes(group->palettes, tint);
         sprite->upload_pending = 0;
     }
