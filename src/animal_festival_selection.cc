@@ -390,7 +390,13 @@ resolve_tiles:
     queue->PushBack(copy);
 }
 
-// Pass the palette source and byte count by reference to keep the portrait row stack slots.
+// Keep the frame data and transfer sizes by reference for the original DMA spill order.
+static inline void QueueFestivalTiles(
+    HardwareDmaQueue * queue, void const * const & source, u32 const & tile, u32 const & bytes)
+{
+    QueueHardwareDmaTransfer(queue, source, OBJ_VRAM_TILES[tile], bytes);
+}
+
 static inline void QueueFestivalPalette(
     HardwareDmaQueue * queue, void const * const & source, u32 palette, u32 const & bytes)
 {
@@ -698,12 +704,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<105>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
-                KeepThumbStackOrder<98>();
 #endif
+                KeepThumbStackOrder<84>();
                 return;
             }
             case 1:
@@ -1106,8 +1111,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             parameters.mosaic = 1;
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state), frame.sprites.Data(),
                 frame.sprites.Count(), &parameters);
-            QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), frame.tiles.GetData(),
-                OBJ_VRAM_TILES[core->cursor_tiles.GetTileIndex()], frame.tiles.GetByteCount());
+            QueueFestivalTiles(GetHardwareDmaQueue(&core->state), frame.tiles.GetData(),
+                core->cursor_tiles.GetTileIndex(), frame.tiles.GetByteCount());
         }
         if (core->up_arrow.visible) {
             if (animate)
@@ -1121,8 +1126,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             parameters.tile_offset = core->arrow_tiles.GetTileIndex();
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state), frame.sprites.Data(),
                 frame.sprites.Count(), &parameters);
-            QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), frame.tiles.GetData(),
-                OBJ_VRAM_TILES[core->arrow_tiles.GetTileIndex()], frame.tiles.GetByteCount());
+            QueueFestivalTiles(GetHardwareDmaQueue(&core->state), frame.tiles.GetData(),
+                core->arrow_tiles.GetTileIndex(), frame.tiles.GetByteCount());
         }
         if (core->down_arrow.visible) {
             if (animate)
@@ -1136,8 +1141,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
             parameters.tile_offset = core->arrow_tiles.GetTileIndex();
             DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state), frame.sprites.Data(),
                 frame.sprites.Count(), &parameters);
-            QueueHardwareDmaTransfer(GetHardwareDmaQueue(&core->state), frame.tiles.GetData(),
-                OBJ_VRAM_TILES[core->arrow_tiles.GetTileIndex()], frame.tiles.GetByteCount());
+            QueueFestivalTiles(GetHardwareDmaQueue(&core->state), frame.tiles.GetData(),
+                core->arrow_tiles.GetTileIndex(), frame.tiles.GetByteCount());
         }
 
         {
