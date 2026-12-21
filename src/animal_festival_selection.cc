@@ -145,11 +145,10 @@ static inline GameDate BarnBirthDate(GameDate * date, u32 total)
 
     // Keep the date address in a low register across the day and season updates.
     asm("" : "+l"(date));
-    u8 const encoded = *reinterpret_cast<u8 const *>(date);
     u32 const current_day = date->GetDay();
-    u32 packed_date;
-    // Keep the original packed byte separate from the extracted day.
-    THUMB_REGISTER_SCOPE(2, packed_date = encoded);
+    // Keep the original date and the extracted day in separate low registers.
+    GameDate original;
+    THUMB_REGISTER_SCOPE(2, original = *date);
 
     // Borrow a season when the current day is smaller than the remaining age.
     u32 day = days - 30;
@@ -159,8 +158,7 @@ static inline GameDate BarnBirthDate(GameDate * date, u32 total)
     else
         day -= 30;
 
-    Season const season = static_cast<Season>((packed_date << 30) >> 30);
-    GameDate::SeasonValue birth_season(season);
+    GameDate::SeasonValue birth_season(original.GetSeason());
     u32 const initial_season = birth_season.value;
     // Keep the season subtraction in low registers until the bitfield store.
     asm("" : : : "r8", "r9", "r10", "ip");
