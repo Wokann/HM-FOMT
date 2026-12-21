@@ -380,7 +380,6 @@ struct TownMapConstructionState {
     } cursor;
     u8 marker_group[sizeof(IndexedResourceGroupResult)];
     u8 returned_entries[sizeof(IndexedResourceResult)] ALIGN(4);
-    u8 resolved_entries[sizeof(IndexedResourceResult)] ALIGN(4);
 };
 
 // Location results reuse the cursor group storage once the markers have loaded.
@@ -447,7 +446,6 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
         IndexedResourceArchive * marker_archive = &core->marker_archive;
         marker_ids = state.cursor.marker_ids;
         returned_storage = state.returned_entries;
-        u8 const * resolved_storage = state.resolved_entries;
 
         // Re-form each address from its stack slot for the original Thumb calls.
         while (cursor < cursor_count) {
@@ -469,13 +467,10 @@ TownMapUiScene::TownMapUiScene(GameStateSaveImage * image, SceneTransitionOwner 
             u16 const * id = marker_ids + marker;
             new (InPlace, returned_storage) IndexedResourceResult(
                 marker_archive->IndexedResourceArchive::Resolve(*id));
-            IndexedResourceResult * resolved = new (InPlace, state.resolved_entries) IndexedResourceResult(
+            IndexedResourceResult const & entries = IndexedResourceResult(
                 reinterpret_cast<IndexedResourceResult const &>(state.returned_entries));
-            // Bind the view only after constructing this set of marker entries.
-            IndexedResourceResult const & entries =
-                *reinterpret_cast<IndexedResourceResult const *>(resolved_storage);
             u32 entry = 0;
-            u32 const count = resolved->entries ? entries.entry_count : 0;
+            u32 const count = entries.Count();
             // Retain the bounds value across the outer counter increment.
             marker += 1 + TOWN_MAP_HALFWORD_DEPENDENCY(count);
             while (entry < count) {
