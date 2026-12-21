@@ -1,6 +1,5 @@
 #include "constants/songs.h"
 #include "sprite_oam.h"
-#include "thumb_register_scope.h"
 #include "ui_text_window_border.hh"
 #include "horse_race.hh"
 #include "obj_palette_collection.hh"
@@ -707,19 +706,6 @@ extern "C" void UpdateShopInputState(ShopScreenCore * shop, u32 row_count)
     }
 }
 
-static inline void AppendShopSprite(HardwareSpriteBufferState * buffer, HardwareSpriteOamEntry const & sprite)
-{
-    u32 index = buffer->sprite_count;
-    if (index < 128) {
-        // Copy attributes 0-2 as a word and a halfword, preserving the affine coefficient.
-        HardwareSpriteOamWords & words = buffer->sprites[index].words;
-        HardwareSpriteOamWords const & value = reinterpret_cast<HardwareSpriteOamWords const &>(sprite);
-        words.position_and_mode = value.position_and_mode;
-        words.tile_palette = value.tile_palette;
-        buffer->sprite_count = index + 1;
-    }
-}
-
 #if !defined(REGION_JP)
 static inline void InitializeShopSlotMap(ShopResourceSlotMap & map)
 {
@@ -824,29 +810,25 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
         HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&shop->state);
         u32 tile = shop->money_label_tiles.GetTileIndex();
         u32 palette = shop->money_label_palette.GetIndex();
-        AppendShopSprite(sprites, InitializeMosaicSpriteOam(16, 4, tile, palette, 0, animate, 0));
+        sprites->AppendSprite(InitializeMosaicSpriteOam(16, 4, tile, palette, 0, animate, 0));
     }
 
     UiStateOwner & dialog = shop->dialog;
     shop->previous_dialog_state = dialog.GetState();
     HardwareInputState * input = &GetHardwareCoreState(&shop->state)->input;
-    HardwareSpriteBufferState * sprites = GetHardwareSpriteBuffer(&shop->state);
-    HardwareDisplayState * display = GetHardwareDisplayState(&shop->state);
-    HardwareLinkedList * commands = GetHardwareCommandList(&shop->state);
-    HardwareInterruptList * interrupts = GetHardwareInterruptList(&shop->state);
+    // Bind the four returned pointers to keep the JP row index and sprite spill slots in order.
+    HardwareSpriteBufferState * const & sprites = GetHardwareSpriteBuffer(&shop->state);
+    HardwareDisplayState * const & display = GetHardwareDisplayState(&shop->state);
+    HardwareLinkedList * const & commands = GetHardwareCommandList(&shop->state);
+    HardwareInterruptList * const & interrupts = GetHardwareInterruptList(&shop->state);
     HardwareMusicPlayerSlot * music = &shop->music;
     shop->dialog_state = dialog.Update(input, sprites, display, commands, interrupts, music);
 
     animate = shop->dialog_state == 3 && !shop->quantity_selector.IsActive();
 
     if (shop->rows.count) {
-        // These unused scalars preserve the spill order of the row index and source pointers in agbcp.
-        u32 order0, order1, order2, order3, order4, order5;
-        u32 order6, order7, order8, order9, order10;
         u32 i = 0;
 #if defined(REGION_JP)
-        // Keep the JP row loop spill slots in order after inlining the indicator draws.
-        KeepThumbStackOrder<2>();
         do {
             if (shop->rows[i].y + 8 >= shop->scroll_y)
                 break;
@@ -867,7 +849,7 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
                 HardwareDmaQueue * palette_queue = pal_dma;
                 palette_queue->Append<true>(MakeShopTransfer(transfer, palette_row.palette, OBJ_PLTT_BANKS[palette], PLTT_SIZE_4BPP));
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&shop->state);
-                AppendShopSprite(buffer, InitializeMosaicSpriteOam(shop->rows[i].x,
+                buffer->AppendSprite(InitializeMosaicSpriteOam(shop->rows[i].x,
                     shop->rows[i].y - shop->scroll_y, tile, palette, 2, 1, 0));
                 ++slot;
             }
@@ -947,7 +929,7 @@ void UpdateShopScreenDisplay(ShopScreenCore * shop)
             }
             if (tile >= 0 && palette >= 0) {
                 HardwareSpriteBufferState * buffer = GetHardwareSpriteBuffer(&shop->state);
-                AppendShopSprite(buffer, InitializeMosaicSpriteOam(shop->rows[i].x,
+                buffer->AppendSprite(InitializeMosaicSpriteOam(shop->rows[i].x,
                     shop->rows[i].y - shop->scroll_y, tile, palette, 2, 1, 0));
             }
         }
