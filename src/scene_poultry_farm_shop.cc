@@ -114,20 +114,6 @@ extern u16 const gAnimalFestivalIcon01Palette[];
 extern u8 const gAnimalAffectionHeartIconTiles[];
 extern u16 const gAnimalAffectionHeartIconPalette[];
 
-// These inlined identity calls emit no instructions. They keep agbcp from
-// swapping the spill slots for the sale index and the DMA allocation size.
-template<unsigned Depth>
-static inline ShopScreenRow * SaleRowBegin(ShopScreenRow * first)
-{
-    return SaleRowBegin<Depth - 1>(SaleRowBegin<Depth - 1>(first));
-}
-
-template<>
-inline ShopScreenRow * SaleRowBegin<0>(ShopScreenRow * first)
-{
-    return first;
-}
-
 u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 {
     i32 const FIRST_SALE_TILE_ROW = 4;
@@ -140,17 +126,22 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
     u32 const ICON_X = 16;
     u32 const TROPHY_X = 32;
     i32 const ROW_PIXELS = 8;
+    u32 const NAME_WIDTH = PoultryShopNameTiles::TileWidth;
+    u32 const ROW_HEIGHT = 2;
     u32 const NAME_COLUMN = 6;
+    u32 const HEART_ROW_OFFSET = 1;
+    u32 const HEART_ICON_TILES = 4;
     u32 const HEART_COLUMN = 19;
 
     // Keep the save pointer live across the row traversal.
     GameStateSaveImage * image;
     {
-        u32 * count_address = &rows.count;
-        ShopScreenRow * const first = SaleRowBegin<4>(rows.Begin());
+        ShopScreenList<ShopScreenRow, 40> & list = rows;
+        u32 * count_address = &list.count;
+        ShopScreenRow * const first = rows.Begin();
         ShopScreenRow * const last = rows.End();
-        ShopScreenRow * const stop = last;
-        ShopScreenRow * current = first;
+        ShopScreenRow * const stop = rows.End();
+        ShopScreenRow * current = rows.Begin();
         // Read the count independently of the end iterator.
         asm("" : "+r"(count_address));
         u32 const count = *count_address;
@@ -159,9 +150,13 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
             ShopScreenRow * const entry = current;
             if (entry == stop)
                 break;
-            entry->~ShopScreenRow();
-        } while (++current != stop);
-        u32 const removed = std::distance(first, last);
+            ShopScreenRow * next = entry;
+            std::advance(next, 1);
+            std::destroy(entry);
+            current = next;
+        } while (current != stop);
+        u32 removed = 0;
+        std::distance(first, last, removed);
         *count_address = count - removed;
     }
 
@@ -193,26 +188,26 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
         HardwareDmaQueue * queue = available;
         // The name transfer retains the old queue base across descriptor destruction.
         queue->Append<true>(MakeShopTransfer(transfer, tiles, BG_VRAM_TILES[label_tile],
-            sizeof(name_tiles[index].tiles)));
+            name_tiles[index].TileBytes()));
 
         Fill2DGfxTilemapRect(&scroll->rows.first[tile_row].tiles[NAME_COLUMN],
-            static_cast<u16>(label_tile), 12, 2, 0, 32);
+            static_cast<u16>(label_tile), NAME_WIDTH, ROW_HEIGHT, 0, 32);
 
         u32 icon = AFFECTION_HEART_TILE;
         queue = GetHardwareDmaQueue(&state);
         queue->PushBack(MakeShopTransfer(transfer, gAnimalAffectionHeartIconTiles,
-            BG_VRAM_TILES[icon], 4 * TILE_SIZE_4BPP));
+            BG_VRAM_TILES[icon], HEART_ICON_TILES * TILE_SIZE_4BPP));
 
         queue = GetHardwareDmaQueue(&state);
         queue->PushBack(MakeShopTransfer(transfer, gAnimalAffectionHeartIconPalette,
             BG_PLTT_BANKS[AFFECTION_HEART_PALETTE_BANK], sizeof(BG_PLTT_BANKS[AFFECTION_HEART_PALETTE_BANK])));
 
         for (u32 heart = 0; heart < GetChickenAffectionHearts(chicken); ++heart) {
-            i32 heart_row = tile_row + 1;
+            i32 heart_row = tile_row + HEART_ROW_OFFSET;
             Fill2DGfxTilemapRect(&scroll->rows.first[heart_row].tiles[HEART_COLUMN + heart],
                 static_cast<u16>(icon), 1, 1, AFFECTION_HEART_PALETTE_BANK, 32);
         }
-        tile_row += 2;
+        tile_row += ROW_HEIGHT;
     }
     return tile_row;
 }
