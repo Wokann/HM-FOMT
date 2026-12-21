@@ -75,6 +75,7 @@ void ClinicShopSceneCore::Run()
 
     ShopScreenRow row;
     ClinicCatalogEntry offer;
+    ClinicCatalogEntry const * selected;
     row.x = 16;
     u32 tile_row = 4;
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
@@ -90,12 +91,10 @@ void ClinicShopSceneCore::Run()
             display_rows = &rows;
             row.y = tile_row * 8;
             offer = gClinicCatalog[catalog[i]];
-            ClinicCatalogEntry const * selected = &offer;
-            // Keep the price lookup address separate from the catalog copy.
-            asm("" : "+r"(selected));
+            selected = &offer;
 
             {
-                Food preview(offer.food_id);
+                Food preview(selected->food_id);
                 u16 icon_id = preview.GetIconId();
                 ResolveIndexedResourceHandle(&icon.handle, icon_id);
             }
@@ -105,11 +104,7 @@ void ClinicShopSceneCore::Run()
             display_rows->PushBack(row);
 
             u16 * price_tile = &scroll->rows[tile_row][25];
-            u32 price;
-            // Keep the price source live through the row insertion.
-            do {
-                price = selected->price;
-            } while (0);
+            u32 const price = selected->price;
 #if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(price, price_tile, PriceFirstTile, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
@@ -117,8 +112,7 @@ void ClinicShopSceneCore::Run()
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
             tile_row += 2;
-            // Preserve the loop counter separately from the catalog cursor.
-            THUMB_REGISTER_SCOPE(2, ++i);
+            ++i;
         } while (i < *item_count);
     }
     SetScrollPosition(scroll.Get(), scroll_y);
@@ -238,7 +232,8 @@ void ClinicShopSceneCore::Run()
                     bool all_delivered = true;
                     quantity_selector.Hide();
                     UpdateDescription(selected_row);
-                    offer = gClinicCatalog[catalog[selected_row]];
+                    selected = &gClinicCatalog[catalog[selected_row]];
+                    offer = *selected;
                     SubtractMoneyFromAccount(&save->money_account, offer.price * remaining);
                     DrawShopMoney(this);
 
