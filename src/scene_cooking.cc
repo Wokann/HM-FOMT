@@ -395,26 +395,13 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
         volatile u32 preparation_storage;
         EnableHardwareForcedBlank(core);
         core->selection_highlight_palette.Reset();
-        {
-            RucksackItem * slot = core->ingredients;
-            i32 remaining = ARRAY_COUNT(core->ingredients) - 1;
-            do {
-                new (const_cast<u32 *>(&preparation_storage)) RucksackItem;
-                *slot = *reinterpret_cast<RucksackItem *>(const_cast<u32 *>(&preparation_storage));
-                ++slot;
-            } while (--remaining >= 0);
+        for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->ingredients)); ++i) {
+            RucksackItem * const empty = reinterpret_cast<RucksackItem *>(const_cast<u32 *>(&preparation_storage));
+            new (empty) RucksackItem;
+            core->ingredients[i] = *empty;
         }
-        {
-            u8 zero = 0;
-            i32 left = ARRAY_COUNT(core->ingredient_slot_masks) - 1;
-            // Traverse the enclosing object's byte representation. The final
-            // decrement stays within that object, before the first page mask.
-            u8 * mask = reinterpret_cast<u8 *>(core) + offsetof(CookingSceneCore, ingredient_slot_masks)
-                + ARRAY_COUNT(core->ingredient_slot_masks) - 1;
-            do {
-                *mask-- = zero;
-            } while (--left >= 0);
-        }
+        for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->ingredient_slot_masks)); ++i)
+            core->ingredient_slot_masks[i] = 0;
         InitializeCookingRecipePanels(core, core->stored_recipe);
         {
             HardwareDisplayState * display = GetHardwareDisplayState(&core->state);

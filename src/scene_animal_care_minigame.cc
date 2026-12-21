@@ -1119,14 +1119,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     animation_dirty = 1;
                     feeding_pause = 0;
 
-                    // Keep the cursor separate from the lower bound before advancing to the last flag.
-                    iptr const first = reinterpret_cast<iptr>(fed);
-                    iptr address = first;
-                    asm("" : "+l"(address));
-                    address += ARRAY_COUNT(fed) - 1;
-                    do
-                        *reinterpret_cast<u8 *>(address) = 0;
-                    while (--address >= first);
+                    for (slot = 0; slot < 5; ++slot)
+                        fed[slot] = 0;
                 }
                 for (slot = 0; slot < 5; ++slot) {
                     switch (chicken_phases[slot]) {

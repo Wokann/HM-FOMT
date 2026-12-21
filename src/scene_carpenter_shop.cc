@@ -186,12 +186,11 @@ i32 CarpenterShopSceneCore::DrawRemodelChoices(i32 category)
     do {
         tile = label * (18 * 2) + 208;
     } while (0);
-    i32 rows_left = 2;
-    do {
+    for (i32 i = 0; i < 3; ++i) {
         Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile), 18, 2, 0, 32);
         tile_row += 2;
         tile += 36;
-    } while (--rows_left >= 0);
+    }
     return tile_row;
 }
 

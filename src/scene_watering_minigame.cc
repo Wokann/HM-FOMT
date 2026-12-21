@@ -597,14 +597,11 @@ extern "C" u16 GetWateringInstructionPortrait(HarvestSpriteWateringCore * core);
 
 static inline void ClearWateringInstructionCells(HarvestSpriteWateringCore * core)
 {
-    u8 clear = 0;
-    WateringMinigameCellAnimationState * cell = core->cell_animations;
-    i32 remaining = ARRAY_COUNT(core->cell_animations) - 1;
-    do {
-        cell->watered = clear;
-        cell->sparkling = clear;
-        ++cell;
-    } while (--remaining >= 0);
+    for (i32 i = 0; i < static_cast<i32>(ARRAY_COUNT(core->cell_animations)); ++i) {
+        WateringMinigameCellAnimationState & cell = core->cell_animations[i];
+        cell.watered = 0;
+        cell.sparkling = 0;
+    }
 }
 
 static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * core, u8 cell)
