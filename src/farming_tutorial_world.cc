@@ -84,7 +84,7 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
 
         // Keep the entity base in a register for the later circular scan.
         AEntity ** entities;
-        THUMB_REGISTER_SCOPE(4, entities = data.entities;);
+        THUMB_REGISTER_SCOPE(3, entities = data.entities;);
         // These zero terms preserve the two end pointers during register allocation.
         AEntity ** player = entities + (ENTITY_TUTORIAL_PLAYER
             + (static_cast<u16>(reinterpret_cast<uptr>(data.EntitiesEnd())) >> 16)
@@ -97,25 +97,21 @@ void FarmingTutorialWorld::Draw(GameObjectDrawContext const & input)
             effects->Draw(&buffer, *draw.queue);
 
         WorldItemLandingGraphic & landing = data.item_landing_graphic;
-        // Leave r4 free for the local draw context across the camera calls.
-        asm ("" : : : "r4");
         if (landing.HasSprite()) {
-            GameSceneSpriteDrawContext sprites(draw.queue, draw.buffer);
+            GameSceneSpriteDrawContext const sprites(draw.queue, draw.buffer);
             // Materialize the context before the virtual camera reads.
-            asm ("" : : "m"(sprites));
+            asm ("" : : "m"(sprites.queue), "m"(sprites.buffer));
             i32 camera_x = GetCameraX();
             i32 camera_y = GetCameraY();
+            GameSceneSpriteDrawContext const & context = sprites;
             if (landing.HasSprite()) {
-                // Separate context borrows preserve the spill order on the two draw paths.
                 if (landing.timed) {
                     if (landing.flicker_phase > 2) {
-                        GameSceneSpriteDrawContext const * flicker = &sprites;
-                        landing.sprite->Draw(*flicker, landing.position.x - camera_x,
+                        landing.sprite->Draw(context, landing.position.x - camera_x,
                             landing.position.y - camera_y, 0xAA, 0x8000 - landing.position.y);
                     }
                 } else {
-                    GameSceneSpriteDrawContext const * steady = &sprites;
-                    landing.sprite->Draw(*steady, landing.position.x - camera_x,
+                    landing.sprite->Draw(context, landing.position.x - camera_x,
                         landing.position.y - camera_y, 0xAA, 0x8000 - landing.position.y);
                 }
             }
