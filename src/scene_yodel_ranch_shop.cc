@@ -43,7 +43,7 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
         do {
             u32 item_index = catalog[index];
             LivestockShopCatalogEntry item = gLivestockShopCatalog[item_index];
-            u32 tile_id = item_index * 24 + 208;
+            u32 tile_id = item_index * YodelRanchNameTiles::TileCount + 208;
             if (item.mode == 0 || item.mode == 2) {
                 ShopScreenRow row;
                 row.x = 16;
@@ -65,7 +65,8 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
                 row.palette = group.palettes.GetData();
                 rows.PushBack(row);
             }
-            Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id), 12, 2, 0, 32);
+            Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id),
+                YodelRanchNameTiles::TileWidth, 2, 0, 32);
             if (catalog[index] <= 6) {
 #if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
@@ -84,37 +85,15 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
 {
     u32 row_index = 4;
 
-    // Preserve the original range for the count update.
-    u32 * count = &rows.count;
-    ShopScreenRow * first = rows.Begin();
-    ShopScreenRow * last = rows.End();
-    ShopScreenRow * const stop = rows.End();
-    ShopScreenRow * current = rows.Begin();
-    // Keep the count load separate from the end pointer calculation.
-    asm("" : "+l"(count));
-    u32 const size = *count;
-    GameStateSaveImage * game = save;
-    do {
-        ShopScreenRow * const entry = current;
-        if (entry == stop)
-            break;
-
-        // Advancing a separate cursor keeps the back edge past the empty-range check.
-        ShopScreenRow * next = entry;
-        std::advance(next, 1);
-        entry->~ShopScreenRow();
-        current = next;
-    } while (current != stop);
-    u32 const removed = std::distance(first, last);
-    *count = size - removed;
+    GameStateSaveImage * game;
+    ClearAnimalSaleRows(*this, game);
 
     // Keep the layout values local so agbcp spills the loop counters before the DMA size.
     u32 const COW_ICON = 30;
     u32 const FIRST_LABEL = 9;
     u32 const ROW_PIXELS = 8;
-    u32 const LABEL_WIDTH = 12;
+    u32 const LABEL_WIDTH = YodelRanchNameTiles::TileWidth;
     u32 const LABEL_HEIGHT = 2;
-    u32 const LABEL_TILES = LABEL_WIDTH * LABEL_HEIGHT;
     u32 const HEART_PALETTE = 1;
     u32 const TILE_BASE = 0xD0;
     u32 const HEART_TILE = 0x328;
@@ -131,7 +110,7 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
     for (u32 index = 0; index < game->farm.barn.GetCapacity()
         && animals[index].animal_index != -1; ++index, game = save) {
         YodelRanchAnimalSaleEntry const * animal = animals;
-        animal += index;
+        std::advance(animal, index);
 
         Cow * cow = nullptr;
         Sheep * sheep = nullptr;
@@ -167,14 +146,14 @@ u32 YodelRanchShopSceneCore::DrawAnimalSaleList(u32 animal_icon)
 
         name_tiles[index].Clear();
         if (animal_icon == COW_ICON)
-            name_tiles[index].Draw(cow->GetName());
+            name_tiles[index].DrawStringExt(0, 0, cow->GetName(), 0, 1);
         else
-            name_tiles[index].Draw(sheep->GetName());
+            name_tiles[index].DrawStringExt(0, 0, sheep->GetName(), 0, 1);
 
-        u32 first_tile = TILE_BASE + (index + FIRST_LABEL) * LABEL_TILES;
+        u32 first_tile = TILE_BASE + (index + FIRST_LABEL) * YodelRanchNameTiles::TileCount;
         // Resolve the name buffer before keeping the queue across growth.
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
-        u32 const * data = name_tiles[index].tiles;
+        u32 const * data = name_tiles[index].TileData();
         HardwareDmaQueue * queue = dma;
         queue->Append<true>(MakeShopTransfer(upload, data, BG_VRAM_TILES[first_tile],
             sizeof(name_tiles[index].tiles)));
@@ -451,15 +430,15 @@ i32 YodelRanchShopSceneCore::Run()
         LivestockShopCatalogEntry item = gLivestockShopCatalog[i];
         name_tiles[i].Clear();
         if (item.mode != 0 && item.mode != 2)
-            name_tiles[i].Draw(item.primary_text);
-        u32 tile = i * 24 + 0xD0;
+            name_tiles[i].DrawStringExt(0, 0, item.primary_text, 0, 1);
+        u32 tile = i * YodelRanchNameTiles::TileCount + 0xD0;
         HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
-        u32 const * tiles = name_tiles[i].tiles;
+        u32 const * tiles = name_tiles[i].TileData();
         // Bind the queue after taking the address of the source tiles.
         HardwareDmaQueue * queue = dma;
         DmaTransferDescriptor transfer;
         queue->PushBack(MakeShopTransfer(transfer, tiles, BG_VRAM_TILES[tile],
-            sizeof(name_tiles[i].tiles)));
+            name_tiles[i].TileBytes()));
     }
 
     // Share one cleared flag across all sixteen cached descriptions.

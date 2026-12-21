@@ -8,7 +8,7 @@
 #include "shop_common.hh"
 #include "utility/fixed_str.hh"
 #include "ui_text_commands.hh"
-#include "font_draw.hh"
+#include "ui_text_rows.hh"
 
 struct GameStateSaveImage;
 
@@ -17,25 +17,7 @@ struct YodelRanchAnimalSaleEntry {
     u32 price;
 };
 
-// Native 12 by 2 tile label, preceded by one untouched word.
-struct YodelRanchNameTiles {
-    YodelRanchNameTiles() {}
-    void Clear()
-    {
-        UiTextTileDimensions size(12, 2);
-        Clear2DGfxBuffer(size.Pack(), tiles, 0);
-    }
-    void Draw(char const * text)
-    {
-        // Keep the foreground separate from the background argument during Thumb reload.
-        u32 foreground = 1;
-        UiTextTileDimensions size(12, 2);
-        DrawStringTo2DGfxBufferExt(size.Pack(), tiles,
-            0, 0, text, 0, foreground);
-    }
-    u32 unk_00;
-    u32 tiles[12 * 2 * 8];
-};
+typedef UiTextTileBuffer<12> YodelRanchNameTiles;
 
 struct YodelRanchAnimalDescription {
     bool ready;

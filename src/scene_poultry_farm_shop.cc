@@ -132,32 +132,8 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
     u32 const HEART_ICON_TILES = 4;
     u32 const HEART_COLUMN = 19;
 
-    // Keep the save pointer live across the row traversal.
     GameStateSaveImage * image;
-    {
-        ShopScreenList<ShopScreenRow, 40> & list = rows;
-        u32 * count_address = &list.count;
-        ShopScreenRow * const first = rows.Begin();
-        ShopScreenRow * const last = rows.End();
-        ShopScreenRow * const stop = rows.End();
-        ShopScreenRow * current = rows.Begin();
-        // Read the count independently of the end iterator.
-        asm("" : "+r"(count_address));
-        u32 const count = *count_address;
-        image = save;
-        do {
-            ShopScreenRow * const entry = current;
-            if (entry == stop)
-                break;
-            ShopScreenRow * next = entry;
-            std::advance(next, 1);
-            std::destroy(entry);
-            current = next;
-        } while (current != stop);
-        u32 removed = 0;
-        std::distance(first, last, removed);
-        *count_address = count - removed;
-    }
+    ClearAnimalSaleRows(*this, image);
 
     ShopScreenRow row;
     DmaTransferDescriptor transfer;
