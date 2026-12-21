@@ -2423,9 +2423,8 @@ extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
     i32 y = actor.GetQ16Y() >> 16;
 
     i32 const facing = actor.GetFacing();
-    i32 variant = index & 1;
-    // Keep the alternating frame separate from the slot index until the facing switch.
-    asm("" : "+l"(variant));
+    // Keep the alternating foot and the next slot in the same signed halfword.
+    i16 step = index & 1;
 
     PlayerSpriteSlot & slot = *reinterpret_cast<PlayerSpriteSlot *>(storage + offset);
     slot.active = true;
@@ -2436,24 +2435,23 @@ extern "C" void UpdatePlayerFootstepEffect(PlayerSpriteController & controller)
     switch (facing) {
     case FACING_DOWN:
     default:
-        animation = variant + 0x650;
+        animation = step + 0x650;
         break;
     case FACING_UP:
-        animation = variant + 0x652;
+        animation = step + 0x652;
         break;
     case FACING_LEFT:
-        animation = variant + 0x654;
+        animation = step + 0x654;
         break;
     case FACING_RIGHT:
-        animation = variant + 0x656;
+        animation = step + 0x656;
         break;
     }
     slot.sprite.SetAnimation(animation);
-    u32 following = index + 1;
-    u32 next = 0;
-    if (following < PlayerSpriteSlots::CAPACITY)
-        next = following;
-    controller.next_footprint = next;
+
+    step = index + 1;
+    u32 const following = step;
+    controller.next_footprint = following < PlayerSpriteSlots::CAPACITY ? following : 0;
 }
 
 extern "C" const u16 gPortraitArchivePaletteTrailer[];
