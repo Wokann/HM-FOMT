@@ -130,26 +130,30 @@ inline ShopScreenRow * SaleRowBegin<0>(ShopScreenRow * first)
 
 u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 {
-    enum {
-        FIRST_SALE_TILE_ROW = 4,
-        FIRST_CHICKEN_LABEL = 4,
-        LABEL_TILE_BASE = 208,
-        AFFECTION_HEART_TILE = 0x1F0,
-        AFFECTION_HEART_PALETTE_BANK = 1
-    };
-
+    i32 const FIRST_SALE_TILE_ROW = 4;
     i32 tile_row = FIRST_SALE_TILE_ROW;
+
+    u32 const FIRST_CHICKEN_LABEL = 4;
+    u32 const LABEL_TILE_BASE = 208;
+    u32 const AFFECTION_HEART_TILE = 0x1F0;
+    u32 const AFFECTION_HEART_PALETTE_BANK = 1;
+    u32 const ICON_X = 16;
+    u32 const TROPHY_X = 32;
+    i32 const ROW_PIXELS = 8;
+    u32 const NAME_COLUMN = 6;
+    u32 const HEART_COLUMN = 19;
+
     // Keep the save pointer live across the row traversal.
     GameStateSaveImage * image;
     {
         u32 * count_address = &rows.count;
-        ShopScreenRow * first = SaleRowBegin<5>(rows.Begin());
-        ShopScreenRow * last = rows.End();
+        ShopScreenRow * const first = SaleRowBegin<4>(rows.Begin());
+        ShopScreenRow * const last = rows.End();
         ShopScreenRow * const stop = last;
         ShopScreenRow * current = first;
         // Read the count independently of the end iterator.
         asm("" : "+r"(count_address));
-        u32 count = *count_address;
+        u32 const count = *count_address;
         image = save;
         do {
             ShopScreenRow * const entry = current;
@@ -157,7 +161,8 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
                 break;
             entry->~ShopScreenRow();
         } while (++current != stop);
-        *count_address = count - (last - first);
+        u32 const removed = std::distance(first, last);
+        *count_address = count - removed;
     }
 
     ShopScreenRow row;
@@ -167,13 +172,13 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
     for (u32 index = 0; index < image->farm.coop.GetCapacity()
         && chickens[index].chicken_index != -1; ++index, image = save) {
         chicken = save->farm.coop.GetChicken(chickens[index].chicken_index);
-        row.x = 16;
-        row.y = tile_row * 8;
+        row.x = ICON_X;
+        row.y = tile_row * ROW_PIXELS;
         row.tiles = gAdultChickenIconTiles;
         row.palette = gAdultChickenIconPalette;
         rows.PushBack(row);
         if (chicken->IsFestivalWinner()) {
-            row.x = 32;
+            row.x = TROPHY_X;
             row.tiles = gAnimalFestivalIcon01Tiles;
             row.palette = gAnimalFestivalIcon01Palette;
             rows.PushBack(row);
@@ -181,7 +186,7 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 
         name_tiles[index].Clear();
         name_tiles[index].DrawStringExt(0, 0, chicken->GetName(), 0, 1);
-        u32 label_tile = (index + FIRST_CHICKEN_LABEL) * PoultryShopNameTiles::TileCount + LABEL_TILE_BASE;
+        u32 const label_tile = (index + FIRST_CHICKEN_LABEL) * PoultryShopNameTiles::TileCount + LABEL_TILE_BASE;
         // Take the queue address before resolving the name tiles.
         HardwareDmaQueue * available = GetHardwareDmaQueue(&state);
         u32 const * tiles = name_tiles[index].TileData();
@@ -190,7 +195,7 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
         queue->Append<true>(MakeShopTransfer(transfer, tiles, BG_VRAM_TILES[label_tile],
             sizeof(name_tiles[index].tiles)));
 
-        Fill2DGfxTilemapRect(&scroll->rows.first[tile_row].tiles[6],
+        Fill2DGfxTilemapRect(&scroll->rows.first[tile_row].tiles[NAME_COLUMN],
             static_cast<u16>(label_tile), 12, 2, 0, 32);
 
         u32 icon = AFFECTION_HEART_TILE;
@@ -204,7 +209,7 @@ u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 
         for (u32 heart = 0; heart < GetChickenAffectionHearts(chicken); ++heart) {
             i32 heart_row = tile_row + 1;
-            Fill2DGfxTilemapRect(&scroll->rows.first[heart_row].tiles[19 + heart],
+            Fill2DGfxTilemapRect(&scroll->rows.first[heart_row].tiles[HEART_COLUMN + heart],
                 static_cast<u16>(icon), 1, 1, AFFECTION_HEART_PALETTE_BANK, 32);
         }
         tile_row += 2;
