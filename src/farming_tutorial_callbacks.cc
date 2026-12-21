@@ -372,12 +372,12 @@ inline int FarmingTutorialScene::OnCall(int id)
             *control = GetHardwareDisplayState(hardware)->registers.control.dispcnt
                 | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON;
             if (mode == 1) {
-                u16 * blend = &GetHardwareDisplayState(hardware)->registers.blend_control;
-                *blend = GetHardwareDisplayState(hardware)->registers.blend_control
+                u16 * blend = &GetHardwareDisplayState(hardware)->registers.blend.control;
+                *blend = GetHardwareDisplayState(hardware)->registers.blend.control
                     | BLDCNT_EFFECT_LIGHTEN;
             } else {
-                u16 * blend = &GetHardwareDisplayState(hardware)->registers.blend_control;
-                *blend = GetHardwareDisplayState(hardware)->registers.blend_control
+                u16 * blend = &GetHardwareDisplayState(hardware)->registers.blend.control;
+                *blend = GetHardwareDisplayState(hardware)->registers.blend.control
                     | BLDCNT_EFFECT_DARKEN;
             }
         }

@@ -44,7 +44,7 @@ void GameCubeLinkUiCore::Run()
     AcknowledgeAndEnableInterrupts(0x80);
     SetInterruptNestingMask(0, 0x80);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
-        &HardwareDisplayRegisters::blend_control, BLDCNT_TGT1_ALL);
+        REG_BASE + REG_OFFSET_BLDCNT, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(GetHardwareDisplayState(&this->state)));
     blend.object->blend.Begin(0x889, 1, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);

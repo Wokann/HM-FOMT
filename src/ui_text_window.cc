@@ -240,11 +240,9 @@ u32 UiTextWindow::Update(HardwareDisplayState * display, HardwareLinkedList * up
             display->registers.window_inside |= WindowBlend;
             window_bits = background_mask | (1u << 6)
                 | (BLDCNT_TGT1_ALL << 8) | (8u << 16) | (8u << 24);
-            u32 const blend = window_bits;
-            // Write BLDCNT and BLDALPHA together through the same low register.
+            // Publish BLDCNT and BLDALPHA in one word for the display transfer.
             target = display;
-            asm ("" : : "l"(target));
-            memcpy(&target->registers.blend_control, &blend, sizeof(blend));
+            static_cast<volatile u32 &>(target->registers.blend_word) = window_bits;
         }
         if (upload_mode == 1 && !upload.IsLinked())
             commands->Append(&upload);

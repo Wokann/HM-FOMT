@@ -619,7 +619,7 @@ i32 UiStatePayload::Update(HardwareInputState * keys, HardwareSpriteBufferState 
             u16 & window_inside = display->registers.window_inside;
             window_inside |= UI_WINDOW_BLEND_ENABLE;
             u32 blend = (1 << background) | (BLDCNT_TGT1_ALL << 8) | (1 << 6) | (8 << 16) | (8 << 24);
-            memcpy(&display->registers.blend_control, &blend, sizeof(blend));
+            memcpy(&display->registers.blend_word, &blend, sizeof(blend));
         } else if (mode == 1 && tile_copy.IsLinked() == 0) {
             events->Append(&tile_copy);
         }

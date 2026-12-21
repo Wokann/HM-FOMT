@@ -592,11 +592,11 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
             ReadHardwareDisplayHalfword(current->display.registers.control.dispcnt)
                 | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
         if (mode == 1)
-            WriteHardwareDisplayHalfword(current->display.registers.blend_control,
-                ReadHardwareDisplayHalfword(current->display.registers.blend_control) | BLDCNT_EFFECT_LIGHTEN);
+            WriteHardwareDisplayHalfword(current->display.registers.blend.control,
+                ReadHardwareDisplayHalfword(current->display.registers.blend.control) | BLDCNT_EFFECT_LIGHTEN);
         else
-            WriteHardwareDisplayHalfword(current->display.registers.blend_control,
-                ReadHardwareDisplayHalfword(current->display.registers.blend_control) | BLDCNT_EFFECT_DARKEN);
+            WriteHardwareDisplayHalfword(current->display.registers.blend.control,
+                ReadHardwareDisplayHalfword(current->display.registers.blend.control) | BLDCNT_EFFECT_DARKEN);
     }
 }
 
@@ -1269,7 +1269,7 @@ void GameScene::FlashScreenColor(u32 color)
             u16 * blend = new (static_cast<void *>(&transfer)) u16;
             *blend = BLDCNT_TGT1_BG0 | (1 << 6)
                 | ((BLDCNT_TGT1_ALL & ~BLDCNT_TGT1_BG0) << 8);
-            u16 & control = current->display.registers.blend_control;
+            u16 & control = current->display.registers.blend.control;
             control = *blend;
 
             // Share the initial zero so Thumb loads it after writing BLDCNT.
@@ -1279,7 +1279,7 @@ void GameScene::FlashScreenColor(u32 color)
             current->screen_flash_strength = strength;
             weight |= strength | (strength << 8);
             *blend = weight;
-            current->display.registers.blend_alpha = weight;
+            current->display.registers.blend.alpha = weight;
             current->screen_flash_frame = zero;
         }
         current->script_state = 0x1A;

@@ -82,7 +82,7 @@ bool HardwareBlendController::Update()
             volatile u16 * control;
             if (display != 0)
             {
-                u16 & shadow_control = display->registers.blend_control;
+                u16 & shadow_control = display->registers.blend.control;
                 control = &shadow_control;
             }
             else

@@ -646,7 +646,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
         u16 * flags = &control.value;
         *flags = BLDCNT_TGT1_ALL;
-        u16 * reg = &display->registers.blend_control;
+        u16 * reg = &display->registers.blend.control;
         *reg = *flags;
     }
     blend_slot.object = new HardwareBlendObject(GetHardwareDisplayState(&core->state));

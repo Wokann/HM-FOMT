@@ -401,7 +401,7 @@ extern "C" i16 RunSelectedCookingRecipe(CookingSceneCore * core)
                 new (const_cast<u32 *>(&preparation_storage)) HardwareDisplayRegisterValue;
             u16 const control = BLDCNT_TGT1_ALL;
             WriteHardwareDisplayHalfword(registers->value, control);
-            WriteHardwareDisplayHalfword(display->registers.blend_control, control);
+            WriteHardwareDisplayHalfword(display->registers.blend.control, control);
         }
     }
     HardwareBlendObject * effect = new HardwareBlendObject(GetHardwareDisplayState(&core->state));

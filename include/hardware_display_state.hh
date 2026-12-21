@@ -85,8 +85,14 @@ struct HardwareDisplayRegisters {
     u16 window_outside;
     u16 mosaic;
     u16 unk_4E;
-    u16 blend_control;
-    u16 blend_alpha;
+    // BLDCNT and BLDALPHA can be queued together as one DMA word.
+    union {
+        u32 blend_word;
+        struct {
+            u16 control;
+            u16 alpha;
+        } blend;
+    };
     u16 blend_brightness;
     u16 unk_56;
 };
@@ -128,7 +134,7 @@ struct HardwareDisplayState {
 
     void SetBlendControl(HardwareDisplayRegisterValue const & control)
     {
-        WriteHardwareDisplayHalfword(registers.blend_control, control.value);
+        WriteHardwareDisplayHalfword(registers.blend.control, control.value);
     }
 
     void SetBackgroundX(unsigned int index, HardwareDisplayRegisterValue const & input)
@@ -153,17 +159,7 @@ inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
     u16 const & value = input;
     destination = value;
 }
-
-inline void WriteHardwareDisplayRegister(HardwareDisplayState & display,
-    u16 HardwareDisplayRegisters::* field, u16 input)
-{
-    u16 const & value = input;
-    display.registers.*field = value;
-}
 #endif
-
-
-
 
 EXTERN_C
 

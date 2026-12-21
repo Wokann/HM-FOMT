@@ -170,7 +170,7 @@ static inline void ClearSceneLayers(GameSceneState * state)
 {
     state->display.registers.control.dispcnt &=
         ~(DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
-    state->display.registers.blend_control &= ~BLDCNT_EFFECT_MASK;
+    state->display.registers.blend.control &= ~BLDCNT_EFFECT_MASK;
     state->display.registers.mosaic = 0;
 }
 
@@ -229,7 +229,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         *target = VisibleDisplayFlags;
         state->display.registers.control.dispcnt = *staged;
         *target = BLDCNT_TGT1_ALL;
-        u16 & blend = state->display.registers.blend_control;
+        u16 & blend = state->display.registers.blend.control;
         blend = *staged;
     }
 
@@ -809,10 +809,10 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 u16 * target = &value.value;
                 *target = BLDCNT_TGT1_ALL;
                 u16 * staged = SceneHalfword(value.value);
-                u16 & control = state->display.registers.blend_control;
+                u16 & control = state->display.registers.blend.control;
                 control = *staged;
                 *target = 0;
-                u16 & alpha = state->display.registers.blend_alpha;
+                u16 & alpha = state->display.registers.blend.alpha;
                 alpha = *staged;
                 state->script_state = 2;
             } else {
@@ -827,7 +827,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                 state->screen_flash_strength = gScreenFlashBlendStrengths[state->screen_flash_frame];
                 HardwareDisplayRegisterValue value;
                 value.value = 0x1000 + state->screen_flash_strength;
-                u16 & alpha = state->display.registers.blend_alpha;
+                u16 & alpha = state->display.registers.blend.alpha;
                 alpha = *SceneHalfword(value.value);
                 ++state->screen_flash_frame;
             }

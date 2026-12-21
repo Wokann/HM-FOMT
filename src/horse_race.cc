@@ -250,7 +250,7 @@ SceneTransitionOwner HorseRaceCore::Run()
 {
     EnableHardwareForcedBlank(this);
     WriteHardwareDisplayRegister(*GetHardwareDisplayState(&this->state),
-        &HardwareDisplayRegisters::blend_control, BLDCNT_TGT1_ALL);
+        REG_BASE + REG_OFFSET_BLDCNT, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
         GetHardwareDisplayState(&this->state)));
     ui_state->ShowPortrait(117);

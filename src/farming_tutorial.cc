@@ -37,7 +37,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
         {
             HardwareDisplayState * display = GetHardwareDisplayState(&state);
             control.value = BLDCNT_TGT1_ALL;
-            display->registers.blend_control = control.value;
+            display->registers.blend.control = control.value;
         }
 
         song_players.Add<false>(music_player_1);
@@ -123,7 +123,7 @@ SceneTransitionOwner FarmingTutorialScene::Run()
                 world_hidden = 1;
                 GetHardwareDisplayState(&state)->registers.control.dispcnt &=
                     ~(DISPCNT_BG0_ON | DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON);
-                GetHardwareDisplayState(&state)->registers.blend_control &= ~BLDCNT_EFFECT_MASK;
+                GetHardwareDisplayState(&state)->registers.blend.control &= ~BLDCNT_EFFECT_MASK;
                 GetHardwareDisplayState(&state)->registers.mosaic = fading;
                 script_state = fading;
             }

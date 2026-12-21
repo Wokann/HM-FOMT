@@ -210,7 +210,7 @@ SceneTransitionOwner FrisbeeCore::Run()
     u32 throw_finished = 0;
 
     EnableHardwareForcedBlank(this);
-    GetHardwareDisplayState(&state)->registers.blend_control =
+    GetHardwareDisplayState(&state)->registers.blend.control =
         (display_value.value = BLDCNT_TGT1_ALL | BLDCNT_EFFECT_LIGHTEN);
     GetHardwareDisplayState(&state)->registers.blend_brightness = (display_value.value = 16);
     HardwareBlendOwner fade(new HardwareBlendObject(GetHardwareDisplayState(&state)));
