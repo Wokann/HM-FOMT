@@ -5,22 +5,24 @@
 extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u16 const * first,
     u16 const * second, Rgb5BlendWeights weights)
 {
-    // Reuse one scratch value for weight and channel extraction to keep their live ranges separate.
-    u32 scratch = weights.first;
+    // Keep weight extraction and the low pair in r9 across the packed multiplies.
+    register u32 scratch asm("r9") = weights.first;
     u32 const first_weight = scratch + 1;
     u32 const second_weight = weights.second + 1;
 
     // Bank cursors advance by two 16-bit colors, so each pair starts on a word boundary.
     typedef u16 AlignedColor ALIGN(4);
-    register AlignedColor * output asm("r0") = destination;
-    register AlignedColor const * primary asm("r1") = first;
-    register AlignedColor const * secondary asm("r2") = second;
-    AlignedColor * end = output + 16;
+    AlignedColor * const end = destination + 16;
 
     u32 upper_red_blue = RGB(31, 0, 31) << 16;
+    // Keep the shifted mask in r4 so both weights stay in their original registers.
     register u32 lower_red_blue asm("r4") = upper_red_blue >> 16;
     u32 const lower_green = RGB(0, 31, 0);
     u32 const upper_green = lower_green << 16;
+
+    AlignedColor * output = destination;
+    AlignedColor const * primary = first;
+    AlignedColor const * secondary = second;
 
     // Each iteration blends two RGB555 colors. Keep the packed channel
     // carries and read both input pairs before storing the output.
@@ -33,7 +35,7 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
 
         scratch = packed_pair & upper_red_blue;
         u32 component = (packed_pair & upper_green) | (scratch >> 16);
-        u32 const upper_product = component * second_weight;
+        u32 weighted_sum = component * second_weight;
 
         u32 colors;
         memcpy(&colors, primary, sizeof(colors));
@@ -47,20 +49,18 @@ extern "C" SECTION(".text.iwram") void BlendRgb5PaletteBank(u16 * destination, u
         component |= (packed_pair & lower_green) << 16;
         scratch = component * second_weight;
 
-        u32 weighted_sum = upper_product + first_channels * first_weight;
+        weighted_sum += first_channels * first_weight;
 
-        u32 const first_lower_rb = first_pair & lower_red_blue;
+        component = first_pair & lower_red_blue;
         first_pair &= lower_green;
-        first_channels = first_lower_rb | (first_pair << 16);
+        first_channels = component | (first_pair << 16);
 
         packed_pair = (weighted_sum << 11) & upper_red_blue;
-        component = (weighted_sum >> 5) & upper_green;
-        packed_pair |= component;
+        packed_pair |= (weighted_sum >> 5) & upper_green;
 
         weighted_sum = first_channels * first_weight + scratch;
-        register u32 rb_low asm("r9") = (weighted_sum >> 5) & lower_red_blue;
-        rb_low |= (weighted_sum >> 21) & lower_green;
-        packed_pair |= rb_low;
+        scratch = (weighted_sum >> 5) & lower_red_blue;
+        packed_pair |= scratch | ((weighted_sum >> 21) & lower_green);
 
         u32 pair = packed_pair;
         memcpy(output, &pair, sizeof(pair));
