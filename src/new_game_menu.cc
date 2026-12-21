@@ -433,8 +433,10 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                     core->current_save ? core->selector_attributes : core->option_attributes);
             }
 
-            u32 cancel_mask = B_BUTTON + MenuKeyHighHalf(keys >> 2);
-            u8 cancel = static_cast<u8>(keys & cancel_mask);
+            u32 const key_high = MenuKeyHighHalf(keys);
+            enum { FirstOptionRow = 2 };
+            u32 first_option = FirstOptionRow + key_high;
+            u8 cancel = static_cast<u8>(keys & B_BUTTON);
             if (cancel) {
                 if (core->current_save) {
                     if (core->active_row != 1)
@@ -471,7 +473,7 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                     if (core->save_slot_status[slot].IsEmpty() != choice_mask) {
                         SetUiWindowPromptChoices(&core->ui_state, gText_NewGameSave_LoadPrompt,
                             yes, no, nullptr, nullptr, nullptr);
-                        *phase = static_cast<NewGameMenuPhase>(cancel_mask);
+                        *phase = static_cast<NewGameMenuPhase>(NEW_GAME_MENU_LOAD_CONFIRMATION + key_high);
                     } else {
                         SetUiWindowTextAtSpeedWithVariables(&core->ui_state, gText_NewGameStatus_NoSavedData, 0, 0);
                         *phase = NEW_GAME_MENU_NOTICE;
@@ -598,11 +600,11 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
                 u32 * active_row = &core->active_row;
                 if (next) {
                     if (previous == 0)
-                        next = cancel_mask + MenuKeyHighHalf(keys >> 9);
+                        next = static_cast<u8>(first_option);
                     else
                         next = previous == 5 ? 0 : previous + 1;
                 } else {
-                    if (previous == 2)
+                    if (previous == FirstOptionRow)
                         next = 0;
                     else if (previous == 1)
                         next = 5 + MenuKeyHighHalf(keys >> 10);
