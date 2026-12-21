@@ -92,56 +92,49 @@ static inline void UpdateSceneDialogue(UiStateOwner * window, HardwareInputState
     window->Update(input, sprites, display, commands, interrupts, music);
 }
 
-template<bool Continuing>
 static inline void ShiftPendingRequests(GameSceneScriptRequest * first, GameSceneScriptRequest * last,
     GameSceneScriptRequest * destination)
 {
-    // Keep the continuation cursor in a low register across the shift.
-    if (Continuing)
-        asm("" : "+l"(destination));
     for (i32 count = last - first; count > 0; --count)
         *destination++ = *first++;
 }
 
-template<bool Continuing, u32 Capacity>
+template<u32 Capacity>
 static inline void EraseSceneRequest(GameSceneScriptQueue<Capacity> & queue, GameSceneScriptRequest * position)
 {
     if (queue.count != 0) {
         GameSceneScriptRequest * last = queue.End();
         GameSceneScriptRequest * next = position + 1;
         if (next != last)
-            ShiftPendingRequests<Continuing>(next, last, position);
+            ShiftPendingRequests(next, last, position);
         --queue.count;
     }
 }
 
-template<bool Continuing, u32 Capacity>
+template<u32 Capacity>
 static inline GameSceneScriptRequest TakeFirstRequest(GameSceneScriptQueue<Capacity> & queue)
 {
     GameSceneScriptRequest * first = queue.Data();
     GameSceneScriptRequest request = *first;
     // The first queue shares its base with the enclosing queue list.
     if (Capacity == 2)
-        EraseSceneRequest<Continuing>(queue, first);
+        EraseSceneRequest(queue, first);
     else {
         GameSceneScriptQueue<Capacity> & source = queue;
-        EraseSceneRequest<Continuing>(source, first);
+        EraseSceneRequest(source, first);
     }
     return request;
 }
 
 template<u32 Capacity>
-static inline u32 QueueEmpty(GameSceneScriptQueue<Capacity> const & queue)
+static inline bool QueueEmpty(GameSceneScriptQueue<Capacity> const & queue)
 {
     return queue.count == 0;
 }
 
-static inline u32 RequestsEmpty(GameSceneScriptQueues const & queues)
+static inline bool RequestsEmpty(GameSceneScriptQueues const & queues)
 {
-    u32 empty = 0;
-    if (QueueEmpty(queues.queue_0) && QueueEmpty(queues.queue_1) && QueueEmpty(queues.queue_2))
-        empty = 1;
-    return empty;
+    return QueueEmpty(queues.queue_0) && QueueEmpty(queues.queue_1) && QueueEmpty(queues.queue_2);
 }
 
 template<u32 selection>
@@ -188,7 +181,7 @@ static inline void HideSceneWorld(GameSceneState * state)
     ClearSceneLayers(state);
 }
 
-static inline u32 IsScreenFading(HardwareBlendController * blend)
+static inline bool IsScreenFading(HardwareBlendController * blend)
 {
     return blend->GetStep() != 0;
 }
@@ -420,8 +413,6 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
         break;
     }
 
-    // Preserve the frame-loop spill order across the menu and dialogue branches.
-    KeepThumbStackOrder<26>();
     for (;;) {
         UpdateHardwareKeyRepeat(&input);
         GameCalendar previous = state->save->clock.calendar;
@@ -548,7 +539,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             }
             break;
         case 4: {
-            if (!static_cast<u8>(IsScreenFading(state->screen_blend.Get()))) {
+            if (!IsScreenFading(state->screen_blend.Get())) {
                 state->pending_transition = new TownMapTransition(0, state->save);
                 return state->pending_transition;
             }
@@ -704,29 +695,18 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             AScriptEngine * engine = &gCurrentGameSceneScriptController->script_engine;
             if (!engine->RunUntilYield()) {
                 GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
-                u32 empty = RequestsEmpty(queues);
-                if (!empty) {
+                if (!RequestsEmpty(queues)) {
                     GameSceneScriptRequest request;
-                    u32 vacant = queues.queue_0.count == 0;
-                    if (!vacant)
-                        request = TakeFirstRequest<true>(queues.queue_0);
-                    else {
-                        GameSceneScriptQueue<40> & normal = queues.queue_1;
-                        vacant = normal.count == 0;
-                        if (!vacant)
-                            request = TakeFirstRequest<true>(normal);
-                        else {
-                            GameSceneScriptQueue<1> & last = queues.queue_2;
-                            vacant = last.count == 0;
-                            if (!vacant)
-                                request = TakeFirstRequest<true>(last);
-                            else
-                                request.Assign(empty, empty);
-                        }
-                    }
-                    // Keep the request live across the controller reload.
-                    THUMB_REGISTER_SCOPE(2, gCurrentGameSceneScriptController->script_engine.LoadById(
-                        request.script_id, request.context_value));
+                    if (!QueueEmpty(queues.queue_0))
+                        request = TakeFirstRequest(queues.queue_0);
+                    else if (!QueueEmpty(queues.queue_1))
+                        request = TakeFirstRequest(queues.queue_1);
+                    else if (!QueueEmpty(queues.queue_2))
+                        request = TakeFirstRequest(queues.queue_2);
+                    else
+                        request.Assign(0, 0);
+                    gCurrentGameSceneScriptController->script_engine.LoadById(
+                        request.script_id, request.context_value);
                 } else {
                     if (state->talk_window.Get())
                         state->talk_window = nullptr;
@@ -741,8 +721,6 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                     InitializeSceneClock(state, true);
                     state->script_state = 0;
                 }
-                // Keep the empty flag in a separate register through dispatch.
-                empty = 0;
             }
             break;
         }
@@ -912,7 +890,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             minute = static_cast<u8>(minute);
             if (old_minute != minute) {
                 if (static_cast<u8>(minute % 10) == 0) {
-                    u32 digits = static_cast<u8>(today->time.clock_minute / 10u) * 10;
+                    u32 digits = today->time.clock_minute / 10u * 10;
                     SetMapClockStatusHudMinuteDigits(&clock->content, digits);
                     if (previous.time.clock_hour != today->time.clock_hour) {
                         MapClockStatusHudWidget * hours = state->time_window.Get();
@@ -958,31 +936,19 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
             state->screen_blend->Update();
         if (state->script_state == 0) {
             GameSceneScriptQueues & queues = gCurrentGameSceneScriptController->queues;
-            if (!RequestsEmpty(queues)) {
-                u32 fading = IsScreenFading(state->screen_blend.Get());
-                if (!fading) {
-                    PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));
-                    if (!player || !player->IsClockPausedByAction()) {
-                        GameSceneScriptRequest request;
-                        u32 vacant = queues.queue_0.count == 0;
-                        if (!vacant)
-                            request = TakeFirstRequest<false>(queues.queue_0);
-                        else {
-                            GameSceneScriptQueue<40> & normal = queues.queue_1;
-                            vacant = normal.count == 0;
-                            if (!vacant)
-                                request = TakeFirstRequest<false>(normal);
-                            else {
-                                GameSceneScriptQueue<1> & last = queues.queue_2;
-                                vacant = last.count == 0;
-                                if (!vacant)
-                                    request = TakeFirstRequest<false>(last);
-                                else
-                                    request.Assign(fading, fading);
-                            }
-                        }
-                        StartSceneEventScript(state, request.script_id, request.context_value);
-                    }
+            if (!RequestsEmpty(queues) && !IsScreenFading(state->screen_blend.Get())) {
+                PlayerActor * player = static_cast<PlayerActor *>(state->game_object->GetEntity(ENTITY_PLAYER));
+                if (!player || !player->IsClockPausedByAction()) {
+                    GameSceneScriptRequest request;
+                    if (!QueueEmpty(queues.queue_0))
+                        request = TakeFirstRequest(queues.queue_0);
+                    else if (!QueueEmpty(queues.queue_1))
+                        request = TakeFirstRequest(queues.queue_1);
+                    else if (!QueueEmpty(queues.queue_2))
+                        request = TakeFirstRequest(queues.queue_2);
+                    else
+                        request.Assign(0, 0);
+                    StartSceneEventScript(state, request.script_id, request.context_value);
                 }
             }
         }
