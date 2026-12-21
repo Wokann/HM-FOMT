@@ -69,12 +69,10 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     if (index < catalog.count) {
         u32 const * catalog_count;
         do {
-            u32 const * selection = &catalog.entries[index];
-            // Keep the catalog cursor in a high register across both icon lookups.
-            THUMB_REGISTER_SCOPE(3, asm ("" : : "r"(selection)));
+            u32 const & selection = catalog.entries[index];
             row.y = tile_row * 8;
             SpecialMerchantShopCatalogEntry entry;
-            entry = gSpecialMerchantShopCatalog[*selection];
+            entry = gSpecialMerchantShopCatalog[selection];
             catalog_count = &catalog.count;
 
             if (entry.item_id != SPECIAL_MERCHANT_RECORD_PLAYER_SENTINEL) {
@@ -108,7 +106,9 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, row_stride);
             tile_row += 2;
-        } while (++index < *catalog_count);
+            // Keep the catalog cursor in a high register across both icon lookups.
+            THUMB_REGISTER_SCOPE(3, ++index);
+        } while (index < *catalog_count);
     }
 
     scroll_y = 0;
