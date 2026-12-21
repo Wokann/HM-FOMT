@@ -36,9 +36,6 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         PaletteShift = 3,
         SharedTileOffset = 20,
     };
-    UiTextWindow::Phase initial_phase_value = UiTextWindow::HIDDEN;
-    // The frame and upload phase share a staged halfword.
-    u16 initial_phase[1] = { initial_phase_value };
 
     window->position.x = x;
     window->position.y = y;
@@ -53,14 +50,13 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     {
         u32 const background_index = background & BackgroundMask;
         u8 const configuration = config[0];
-        background_and_screen = ~static_cast<u32>(BackgroundMask);
+        background_and_screen = ~BackgroundMask;
         background_and_screen &= configuration;
         background_and_screen |= background_index;
-        {
-            u32 screen_index = (screen & ScreenBlockMask) << ScreenBlockAddressShift;
-            background_and_screen &= ~(static_cast<u32>(ScreenBlockMask) << ScreenBlockAddressShift);
-            background_and_screen |= screen_index;
-        }
+
+        u32 const screen_index = (screen & ScreenBlockMask) << ScreenBlockAddressShift;
+        background_and_screen &= ~(ScreenBlockMask << ScreenBlockAddressShift);
+        background_and_screen |= screen_index;
         config[0] = background_and_screen;
     }
 
@@ -76,20 +72,19 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     u32 palette_configuration;
     {
         u32 mask = PaletteMask;
-        u32 palette_bits = (palette & mask) << PaletteShift;
+        u32 const palette_bits = (palette & mask) << PaletteShift;
         u8 & palette_byte = config[sizeof(u16)];
         u8 const configuration = palette_byte;
-        palette_configuration = ~(static_cast<u32>(PaletteMask) << PaletteShift);
+        mask <<= PaletteShift;
+        palette_configuration = ~mask;
         palette_configuration &= configuration;
         palette_configuration |= palette_bits;
         palette_byte = palette_configuration;
-        // Retain the palette mask's live range through its packed field write.
-        mask = 0;
     }
 
     window->presentation.mode = mode;
-    window->presentation.phase = initial_phase_value;
-    window->presentation.frame = initial_phase[0];
+    window->presentation.phase = UiTextWindow::HIDDEN;
+    window->presentation.frame = 0;
 
     new (InPlace, &window->pending_uploads) HardwareLinkedList();
 
@@ -99,7 +94,7 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
     u32 const tile_index = (character_block << 9) + first_tile;
     // Reuse the tile temporary for the shared graphics transfer count.
     tile_state = gUiSharedTileByteCount >> 5;
-    u8 dither = (mode == 1);
+    bool const dither = (mode == 1);
     {
         UiTextWindowTileUploadCommand * upload = &window->upload;
         u32 const * source = gUiSharedTiles;
@@ -109,22 +104,18 @@ extern "C" UiTextWindow * ConstructUiTextWindow(UiTextWindow * window, i32 x, i3
         upload->destination = destination;
         upload->tile_count = tile_state;
         upload->dither = dither;
-        upload->phase = initial_phase[0];
+        upload->phase = 0;
     }
     {
         i32 tile_x = static_cast<i16>(window->position.x) / 8;
         i32 tile_y = static_cast<i16>(window->position.y) / 8;
-        u32 tile_width = window->width >> 3;
-        u32 tile_height = window->height >> 3;
-        {
-            u8 screen_block = (background_and_screen << 25) >> 27;
-            u32 palette_bank = (palette_configuration << 25) >> 28;
-            new (InPlace, &window->border) UiTextWindowBorderCommand(
-                tile_x, tile_y, tile_width, tile_height, screen_block & ScreenBlockMask,
-                first_tile, palette_bank);
-            // Keep the initial zero live through both link constructors on Thumb.
-            initial_phase_value = UiTextWindow::HIDDEN;
-        }
+        u32 const tile_width = window->width >> 3;
+        u32 const tile_height = window->height >> 3;
+        u8 const screen_block = (background_and_screen << 25) >> 27;
+        u32 const palette_bank = (palette_configuration << 25) >> 28;
+        new (InPlace, &window->border) UiTextWindowBorderCommand(
+            tile_x, tile_y, tile_width, tile_height, screen_block & ScreenBlockMask,
+            first_tile, palette_bank);
     }
     return window;
 }
