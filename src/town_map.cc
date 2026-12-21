@@ -664,9 +664,8 @@ SceneTransitionOwner TownMapUiScene::Run()
         if (pressed & B_BUTTON)
             break;
 
-        i32 toggle = A_BUTTON;
-        // Keep the toggle value separate from the A-button test in the Thumb register allocation.
-        asm("" : "+l"(toggle) : "l"(pressed));
+        // The zero high half keeps the toggle in a separate register across the sound call.
+        u8 const toggle = 1 + (static_cast<u16>(pressed) >> 16);
         if (pressed & A_BUTTON) {
             if (core->allow_teleport == 1) {
                 if (core->current_hotspot != TOWN_MAP_HOTSPOT_COUNT &&
@@ -689,9 +688,8 @@ SceneTransitionOwner TownMapUiScene::Run()
                 StartHardwareSong(AUDIO_SFX_INCORRECT_ANSWER);
             } else {
                 StartHardwareSong(AUDIO_SFX_PAGE_ADVANCE);
-                u8 show_alternate = core->show_alternate_text;
-                show_alternate ^= toggle;
-                core->show_alternate_text = show_alternate;
+                u8 const show_alternate = core->show_alternate_text;
+                core->show_alternate_text = show_alternate ^ toggle;
             }
         }
 
