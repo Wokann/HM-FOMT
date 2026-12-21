@@ -76,34 +76,28 @@ void DrawShopMoney(ShopScreenCore * shop)
 #endif
 }
 
-static inline void InitializeShopWindow(HardwareDisplayState * display, u16 input)
-{
-    u16 flags = ReadHardwareDisplayHalfword(input);
-    u32 zero = 0;
-    // Keep the border arguments in a low register across the display write.
-    asm("" : "+l"(zero));
-    display->registers.control.dispcnt = flags;
-    CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
-    FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[30], 0x800);
-    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[30], 0, 0, 30, 3, zero, zero);
-    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
-    FillHardwareDma3(0x03FF03FF, BG_SCREEN_BLOCKS[29], 0x800);
-}
-
 void InitializeShopScreenDisplay(ShopScreenCore * shop)
 {
-    GetHardwareDisplayState(&shop->state)->SetBackgroundFlags(0, BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
-    GetHardwareDisplayState(&shop->state)->SetBackgroundFlags(1,
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&shop->state)->registers.background_control[0],
+        BGCNT_SCREENBASE(28) | BGCNT_MOSAIC);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&shop->state)->registers.background_control[1],
         BGCNT_SCREENBASE(29) | BGCNT_MOSAIC | BGCNT_PRIORITY(2));
-    GetHardwareDisplayState(&shop->state)->SetBackgroundFlags(2,
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&shop->state)->registers.background_control[2],
         BGCNT_SCREENBASE(30) | BGCNT_WRAP | BGCNT_MOSAIC | BGCNT_PRIORITY(1));
-    GetHardwareDisplayState(&shop->state)->SetBackgroundFlags(3, BGCNT_SCREENBASE(31) | BGCNT_MOSAIC);
+    WriteHardwareDisplayFlags(GetHardwareDisplayState(&shop->state)->registers.background_control[3],
+        BGCNT_SCREENBASE(31) | BGCNT_MOSAIC);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], 0x800);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[30], 0x800);
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[31], 0x800);
     FillHardwareDma3(0, BG_CHAR_BLOCKS[0], 0x8000);
-    InitializeShopWindow(GetHardwareDisplayState(&shop->state),
+
+    GetHardwareDisplayState(&shop->state)->SetDisplayFlags(
         DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_BG3_ON | DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
+    CopyHardwareDma3(gUiSharedTiles, BG_CHAR_BLOCKS[0], gUiSharedTileByteCount);
+    FillHardwareDma3(0x00030003, BG_SCREEN_BLOCKS[30], 0x800);
+    DrawUiTextWindowBorder(BG_SCREEN_BLOCKS[30], 0, 0, 30, 3, 0, 0);
+    CopyHardwareDma3(gUiSharedPalette, BG_PLTT_BANKS[0], PLTT_SIZE_4BPP);
+    FillHardwareDma3(0x03FF03FF, BG_SCREEN_BLOCKS[29], 0x800);
     GetHardwareDisplayState(&shop->state)->SetVerticalOffset(3, 0x1EB);
 
 #if MENU_DIGIT_WIDTH == 2
