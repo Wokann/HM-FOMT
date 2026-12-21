@@ -91,7 +91,7 @@ ShippingRecordsPage::ShippingRecordsPage(ScrollMenu * menu, GameStateSaveImage *
     };
 
     shipped_count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), shipped_count_suffix.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), shipped_count_suffix.TileData(),
         BG_VRAM_TILES[SuffixTile], shipped_count_suffix.TileBytes());
 
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
@@ -175,31 +175,31 @@ FishingRecordsPage::FishingRecordsPage(ScrollMenu * menu, GameStateSaveImage * i
     };
 
     name_heading.DrawLabel(gText_Records_Name);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), name_heading.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), name_heading.TileData(),
         BG_VRAM_TILES[NameTile], name_heading.TileBytes());
 
     maximum_size_heading.DrawLabel(gText_Records_MaximumSize);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), maximum_size_heading.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), maximum_size_heading.TileData(),
         BG_VRAM_TILES[MaximumSizeTile], maximum_size_heading.TileBytes());
 
     results_heading.DrawLabel(gText_Records_Results);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), results_heading.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), results_heading.TileData(),
         BG_VRAM_TILES[ResultsTile], results_heading.TileBytes());
 
     fish_unit.DrawLabel(gText_Records_FishUnit);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), fish_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), fish_unit.TileData(),
         BG_VRAM_TILES[FishUnitTile], fish_unit.TileBytes());
 
     meter_unit.DrawLabel(gText_Records_MeterUnit);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), meter_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), meter_unit.TileData(),
         BG_VRAM_TILES[MeterUnitTile], meter_unit.TileBytes());
 
     centimeter_unit.DrawLabel(gText_Records_CentimeterUnit);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), centimeter_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), centimeter_unit.TileData(),
         BG_VRAM_TILES[CentimeterUnitTile], centimeter_unit.TileBytes());
 
     count_suffix.DrawLabel(gText_Records_ShippedCountSuffix);
-    QueueReportTransfer(GetHardwareDmaQueue(&this->menu->state), count_suffix.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&this->menu->state), count_suffix.TileData(),
         BG_VRAM_TILES[CountSuffixTile], count_suffix.TileBytes());
 
     IndexedResourceArchive archive(&gCommonIndexedResourceArchive);
@@ -342,7 +342,7 @@ static inline void AppendBestSprite(RecordsScreenPage * page, i32 y, u32 index)
         u32 const size = (label).TileBytes(); \
         HardwareDmaQueue * target = queue; \
         WriteLabel(transfer, (label).TileData(), BG_VRAM_TILES[tile], size); \
-        AppendReportTransfer(target, transfer); \
+        InsertDmaDescriptor(target, transfer); \
     }
 
 OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image)

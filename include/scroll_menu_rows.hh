@@ -40,51 +40,6 @@ inline void ScrollMenuRows<Row>::PushBack(Row const & value)
     }
 }
 
-// The report pages insert at the end of the DMA range. The general insertion
-// path preserves the address lifetimes of their labels in agbcp.
-static inline void GrowReportTransfers(HardwareDmaQueue * queue, DmaTransferDescriptor * position,
-    u32 count, DmaTransferDescriptor const & value, bool at_end)
-{
-    u32 old_size = queue->Size();
-    u32 new_size = old_size + std::max(old_size, count);
-    DmaTransferDescriptor * replacement = AllocateArrayStorage<DmaTransferDescriptor>(new_size);
-    DmaTransferDescriptor * end = replacement;
-    end = uninitialized_copy_ptrs(queue->first, position, end);
-    if (count == 1) {
-        std::construct(end, value);
-        ++end;
-    } else {
-        end = std::uninitialized_fill_n(end, count, value);
-    }
-    if (!at_end) {
-        u32 remaining = std::distance(position, queue->last);
-        end = uninitialized_copy_ptrs(position, position + remaining, end);
-    }
-    std::destroy(queue->first, queue->last);
-    if (queue->first != nullptr)
-        free(queue->first);
-    SetArrayStorage(*queue, replacement, end, replacement + new_size);
-}
-
-static inline void AppendReportTransfer(HardwareDmaQueue * queue,
-    DmaTransferDescriptor const & value)
-{
-    if (queue->last != queue->allocation.end) {
-        std::construct(queue->last, value);
-        std::advance(queue->last, 1);
-    } else {
-        GrowReportTransfers(queue, queue->last, 1, value, true);
-    }
-}
-
-static inline void QueueReportTransfer(HardwareDmaQueue * queue, void const * source,
-    void * destination, u32 byte_count)
-{
-    DmaTransferDescriptor transfer;
-    transfer.SetCopy(source, destination, byte_count);
-    AppendReportTransfer(queue, transfer);
-}
-
 // Report rows advance the capacity iterator separately from the used range.
 // The shorter ScrollMenuRows::Grow changes the page constructor stack layout.
 template <class Row>

@@ -191,53 +191,53 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     UiTextTileBuffer<2> & birds = bird_count_label;
     i32 bird_tile = 0x38;
     birds.DrawLabel(bird_unit);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), birds.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), birds.TileData(),
         BG_VRAM_TILES[bird_tile], birds.TileBytes());
 
     i32 head_tile = 0x3C;
     head_count_label.DrawLabel(head_unit);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), head_count_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), head_count_label.TileData(),
         BG_VRAM_TILES[head_tile], head_count_label.TileBytes());
     animal_count_label.DrawLabel(animal_unit);
     i32 animal_tile = 0x40;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), animal_count_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), animal_count_label.TileData(),
         BG_VRAM_TILES[animal_tile], animal_count_label.TileBytes());
     sheet_count_label.DrawLabel(sheet_unit);
     i32 sheet_tile = 0x44;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), sheet_count_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), sheet_count_label.TileData(),
         BG_VRAM_TILES[sheet_tile], sheet_count_label.TileBytes());
     piece_count_label.DrawLabel(piece_unit);
     i32 piece_tile = 0x48;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), piece_count_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), piece_count_label.TileData(),
         BG_VRAM_TILES[piece_tile], piece_count_label.TileBytes());
     lumber_count_label.DrawLabel(lumber_unit);
     i32 lumber_tile = 0x4C;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), lumber_count_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), lumber_count_label.TileData(),
         BG_VRAM_TILES[lumber_tile], lumber_count_label.TileBytes());
     gold_unit.DrawLabel(gText_FarmStatus_GoldUnit);
     i32 gold_tile = 0x50;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
         BG_VRAM_TILES[gold_tile], gold_unit.TileBytes());
 
     i32 champion_tile = 0x54;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gAnimalFestivalIcon01Tiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalFestivalIcon01Tiles,
         BG_VRAM_TILES[champion_tile], 4 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gAnimalFestivalIcon01Palette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalFestivalIcon01Palette,
         BG_PLTT_BANKS[1], PLTT_SIZE_4BPP);
     i32 heart_tile = 0x58;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconTiles,
         BG_VRAM_TILES[heart_tile], TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconPalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
     i32 power_berry_tile = 0x5C;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusPowerBerryIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusPowerBerryIconTiles,
         BG_VRAM_TILES[power_berry_tile], TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusPowerBerryIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusPowerBerryIconPalette,
         BG_PLTT_BANKS[3], PLTT_SIZE_4BPP);
     i32 mystic_berry_tile = 0x5D;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusMysticBerryIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusMysticBerryIconTiles,
         BG_VRAM_TILES[mystic_berry_tile], TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusMysticBerryIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusMysticBerryIconPalette,
         BG_PLTT_BANKS[4], PLTT_SIZE_4BPP);
 
     i32 row = 4;
@@ -263,7 +263,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     AppendReportRow(&sprites, icon);
     farmer_name.Clear();
     farmer_name.DrawString(0, 0, save_image->farmer.GetName());
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), farmer_name.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), farmer_name.TileData(),
         BG_VRAM_TILES[0x180], farmer_name.TileBytes());
     Fill2DGfxTilemapRect(&view->rows[row][2], 0x180, 12, 2, 0, 32);
     if (HasFarmerMysticBerry(save_image->farmer))
@@ -312,7 +312,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
             AppendReportRow(&sprites, icon);
             spouse_name.Clear();
             spouse_name.DrawString(0, 0, save_image->npcs.GetCharacterName(character));
-            QueueReportTransfer(GetHardwareDmaQueue(&menu->state), spouse_name.TileData(),
+            InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), spouse_name.TileData(),
                 BG_VRAM_TILES[0x198], spouse_name.TileBytes());
             Fill2DGfxTilemapRect(&view->rows[row][2], 0x198, 12, 2, 0, 32);
             u32 hearts = std::min(10u, spouse->GetLove() / 6553);
@@ -330,7 +330,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
             AppendReportRow(&sprites, icon);
             child_name.Clear();
             child_name.DrawString(0, 0, child->GetName());
-            QueueReportTransfer(GetHardwareDmaQueue(&menu->state), child_name.TileData(),
+            InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), child_name.TileData(),
                 BG_VRAM_TILES[0x1B0], child_name.TileBytes());
             Fill2DGfxTilemapRect(&view->rows[row][17], 0x1B0, 12, 2, 0, 32);
             u32 hearts = std::min(10u, child->GetFriendship() / 25);
@@ -350,7 +350,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
         Fill2DGfxTilemapRect(&view->rows[row - 2][0], static_cast<u16>(champion_tile), 2, 2, 1, 32);
     dog_name.Clear();
     dog_name.DrawString(0, 0, save_image->dog.GetName());
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), dog_name.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), dog_name.TileData(),
         BG_VRAM_TILES[0x1C8], dog_name.TileBytes());
     Fill2DGfxTilemapRect(&view->rows[row][2], 0x1C8, 12, 2, 0, 32);
     u32 dog_hearts = std::min(10u, save_image->dog.GetAffection() / 25);
@@ -369,7 +369,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
                 static_cast<u16>(champion_tile), 2, 2, 1, 32);
         horse_name.Clear();
         horse_name.DrawString(0, 0, horse->GetName());
-        QueueReportTransfer(GetHardwareDmaQueue(&menu->state), horse_name.TileData(),
+        InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), horse_name.TileData(),
             BG_VRAM_TILES[0x1E0], horse_name.TileBytes());
         Fill2DGfxTilemapRect(&view->rows[row][17], 0x1E0, 12, 2, 0, 32);
         u32 hearts = std::min(10u, horse->GetAffection() / 25);
@@ -477,7 +477,7 @@ static inline void DrawAnimalStatusLabel(HardwareDmaQueue * queue,
     UiTextTileBuffer<Width> & label, char const * text, u32 tile)
 {
     label.DrawLabel(text);
-    QueueReportTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
+    InsertHardwareDmaTransfer(queue, label.TileData(), BG_VRAM_TILES[tile], label.TileBytes());
 }
 
 FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImage * image,
@@ -512,13 +512,13 @@ FarmStatusAnimalPage::FarmStatusAnimalPage(ScrollMenu * owner, GameStateSaveImag
 #endif
     DrawAnimalStatusLabel(queue, count_label, day_unit, DAY_TILE);
 
-    QueueReportTransfer(queue, gAnimalFestivalIcon01Tiles,
+    InsertHardwareDmaTransfer(queue, gAnimalFestivalIcon01Tiles,
         BG_VRAM_TILES[CHAMPION_TILE], 4 * TILE_SIZE_4BPP);
-    QueueReportTransfer(queue, gAnimalFestivalIcon01Palette,
+    InsertHardwareDmaTransfer(queue, gAnimalFestivalIcon01Palette,
         BG_PLTT_BANKS[1], PLTT_SIZE_4BPP);
-    QueueReportTransfer(queue, gAnimalAffectionHeartIconTiles,
+    InsertHardwareDmaTransfer(queue, gAnimalAffectionHeartIconTiles,
         BG_VRAM_TILES[HEART_TILE], TILE_SIZE_4BPP);
-    QueueReportTransfer(queue, gAnimalAffectionHeartIconPalette,
+    InsertHardwareDmaTransfer(queue, gAnimalAffectionHeartIconPalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
 }
 
@@ -741,19 +741,19 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
     ScrollState * view = scroll.Get();
     day_unit.DrawLabel(gText_FarmStatus_DayUnit);
     i32 day_tile = 0x38;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
         BG_VRAM_TILES[day_tile], day_unit.TileBytes());
     days_remaining.DrawLabel(gText_FarmStatus_DaysRemaining);
     i32 remaining_tile = 0x3C;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), days_remaining.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), days_remaining.TileData(),
         BG_VRAM_TILES[remaining_tile], days_remaining.TileBytes());
     work_assignment.DrawLabel(gText_FarmStatus_WorkAssignment);
     i32 assignment_tile = 0x3C + 2 * DAYS_REMAINING_WIDTH;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), work_assignment.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), work_assignment.TileData(),
         BG_VRAM_TILES[assignment_tile], work_assignment.TileBytes());
     not_assigned.DrawLabel(gText_FarmStatus_NotAssigned);
     i32 idle_tile = 0x54;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), not_assigned.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), not_assigned.TileData(),
         BG_VRAM_TILES[idle_tile], not_assigned.TileBytes());
 
 #if defined(LANGUAGE_JP)
@@ -762,46 +762,46 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
     enum { BAR_TILE = 0x9C, REMAINING_COLUMN = 24, DAYS_COLUMN = 19, UNIT_COLUMN = 21 };
 #endif
     i32 heart_tile = 0x6C;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconTiles,
         BG_VRAM_TILES[heart_tile], 4 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gAnimalAffectionHeartIconPalette,
         BG_PLTT_BANKS[1], PLTT_SIZE_4BPP);
     // Keep the first two task slots adjacent across the DMA insertions in agbcp.
     i32 watering_tile = 0x70;
     i32 harvest_tile;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTile070,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTile070,
         BG_VRAM_TILES[watering_tile], TILE_SIZE_4BPP);
     harvest_tile = 0x71;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTile071,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTile071,
         BG_VRAM_TILES[harvest_tile], TILE_SIZE_4BPP);
     i32 animals_tile = 0x72;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTile072,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTile072,
         BG_VRAM_TILES[animals_tile], TILE_SIZE_4BPP);
     i32 watering_job_tile = 0x73;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles073,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles073,
         BG_VRAM_TILES[watering_job_tile], 4 * TILE_SIZE_4BPP);
     i32 harvest_job_tile = 0x77;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles077,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles077,
         BG_VRAM_TILES[harvest_job_tile], 4 * TILE_SIZE_4BPP);
     i32 animals_job_tile = 0x7B;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteCakeIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteCakeIconTiles,
         BG_VRAM_TILES[animals_job_tile], 4 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteCakeIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteCakeIconPalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
     i32 watering_bar_tile = BAR_TILE;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles09C,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles09C,
         BG_VRAM_TILES[watering_bar_tile], 9 * TILE_SIZE_4BPP);
     i32 harvest_bar_tile = BAR_TILE + 9;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles0A5,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles0A5,
         BG_VRAM_TILES[harvest_bar_tile], 9 * TILE_SIZE_4BPP);
     i32 animals_bar_tile = BAR_TILE + 18;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles0AE,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesTiles0AE,
         BG_VRAM_TILES[animals_bar_tile], 9 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesPagePalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpritesPagePalette,
         BG_PLTT_BANKS[3], PLTT_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconTiles,
         OBJ_VRAM_TILES[5], TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconPalette,
         OBJ_PLTT_BANKS[1], PLTT_SIZE_4BPP);
 
     i32 row = 4;
@@ -985,36 +985,36 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
 
     i32 day_tile = 0x38;
     day_unit.DrawLabel(gText_FarmStatus_DayUnit);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), day_unit.TileData(),
         BG_VRAM_TILES[day_tile], day_unit.TileBytes());
     i32 gold_tile = 0x3C;
     gold_unit.DrawLabel(gText_FarmStatus_GoldUnit);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gold_unit.TileData(),
         BG_VRAM_TILES[gold_tile], gold_unit.TileBytes());
     i32 plus_tile = 0x40;
     plus_sign.DrawLabel(gText_FarmStatus_PlusSign);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), plus_sign.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), plus_sign.TileData(),
         BG_VRAM_TILES[plus_tile], plus_sign.TileBytes());
     i32 minus_tile = 0x44;
     minus_sign.DrawLabel(gText_FarmStatus_MinusSign);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), minus_sign.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), minus_sign.TileData(),
         BG_VRAM_TILES[minus_tile], minus_sign.TileBytes());
 
     i32 season_tile = 0x48;
     spring.DrawLabel(gText_FarmStatus_Spring);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), spring.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), spring.TileData(),
         BG_VRAM_TILES[season_tile], spring.TileBytes());
     i32 summer_tile = 0x48 + SEASON_LABEL_WIDTH * 2;
     summer.DrawLabel(gText_FarmStatus_Summer);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), summer.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), summer.TileData(),
         BG_VRAM_TILES[summer_tile], summer.TileBytes());
     i32 autumn_tile = 0x48 + SEASON_LABEL_WIDTH * 4;
     autumn.DrawLabel(gText_FarmStatus_Autumn);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), autumn.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), autumn.TileData(),
         BG_VRAM_TILES[autumn_tile], autumn.TileBytes());
     i32 winter_tile = 0x48 + SEASON_LABEL_WIDTH * 6;
     winter.DrawLabel(gText_FarmStatus_Winter);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), winter.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), winter.TileData(),
         BG_VRAM_TILES[winter_tile], winter.TileBytes());
 
 #ifdef UNIFY_REGIONS
@@ -1023,13 +1023,13 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
     i32 month_tile = EXPENSE_BAR_TILE + 9;
     if (*gText_FarmStatus_MonthSuffix) {
         month.DrawLabel(gText_FarmStatus_MonthSuffix);
-        QueueReportTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
+        InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
             BG_VRAM_TILES[month_tile], month.TileBytes());
     }
 #elif defined(REGION_JP)
     i32 month_tile = 0x58;
     month.DrawLabel(gText_FarmStatus_MonthSuffix);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), month.TileData(),
         BG_VRAM_TILES[month_tile], month.TileBytes());
     enum { YEAR_TILE = 0x60, INCOME_TILE = 0x68, EXPENSE_TILE = 0x70 };
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
@@ -1037,32 +1037,32 @@ FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSave
 #endif
     i32 year_tile = YEAR_TILE;
     year.DrawLabel(gText_FarmStatus_YearLabel);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), year.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), year.TileData(),
         BG_VRAM_TILES[year_tile], year.TileBytes());
     i32 income_tile = INCOME_TILE;
     income.DrawLabel(gText_FarmStatus_Income);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), income.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), income.TileData(),
         BG_VRAM_TILES[income_tile], income.TileBytes());
     i32 expense_tile = EXPENSE_TILE;
     expenses.DrawLabel(gText_FarmStatus_Expenses);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), expenses.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), expenses.TileData(),
         BG_VRAM_TILES[expense_tile], expenses.TileBytes());
 
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusCreatureIcon11Tiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusCreatureIcon11Tiles,
         OBJ_VRAM_TILES[16], 4 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusCreatureIcon11Palette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusCreatureIcon11Palette,
         OBJ_PLTT_BANKS[2], PLTT_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gUiNumberGlyphTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gUiNumberGlyphTiles,
         BG_VRAM_TILES[0x150], 13 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsTiles09C,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsTiles09C,
         BG_VRAM_TILES[INCOME_BAR_TILE], 9 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsTiles0A5,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsTiles0A5,
         BG_VRAM_TILES[EXPENSE_BAR_TILE], 9 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsPagePalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusEarningsPagePalette,
         BG_PLTT_BANKS[2], PLTT_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconTiles,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconTiles,
         OBJ_VRAM_TILES[5], TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconPalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusHarvestSpriteTaskIconPalette,
         OBJ_PLTT_BANKS[1], PLTT_SIZE_4BPP);
 
     FarmStatusEarningsMarkerRow marker;
@@ -1245,31 +1245,31 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
     ScrollState * view = scroll.Get();
     upgrade_status_label.DrawLabel(gText_FarmStatus_ToolUpgradeInProgress);
     i32 shop_tile = 0x38;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), upgrade_status_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), upgrade_status_label.TileData(),
         BG_VRAM_TILES[shop_tile], upgrade_status_label.TileBytes());
     upgrade_offer_label.DrawLabel(gText_FarmStatus_ToolUpgradeAvailable);
     i32 offer_tile = 0x44;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), upgrade_offer_label.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), upgrade_offer_label.TileData(),
         BG_VRAM_TILES[offer_tile], upgrade_offer_label.TileBytes());
     percent_sign.DrawLabel(gText_FarmStatus_PercentSign);
     i32 percent_tile = 0x54;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), percent_sign.TileData(),
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), percent_sign.TileData(),
         BG_VRAM_TILES[percent_tile], percent_sign.TileBytes());
 
     i32 level_palette = 1;
     i32 copper_level = 0x58;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile058,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile058,
         BG_VRAM_TILES[copper_level], TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsPaletteBank1,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsPaletteBank1,
         BG_PLTT_BANKS[level_palette], PLTT_SIZE_4BPP);
     i32 silver_level = 0x59;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile059,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile059,
         BG_VRAM_TILES[silver_level], TILE_SIZE_4BPP);
     i32 gold_level = 0x5A;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile05A,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile05A,
         BG_VRAM_TILES[gold_level], TILE_SIZE_4BPP);
     i32 mystrile_level = 0x5B;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile05B,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTile05B,
         BG_VRAM_TILES[mystrile_level], TILE_SIZE_4BPP);
 
     i32 bar_palette = 2;
@@ -1279,18 +1279,18 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
     enum { BAR_TILE = 0x9C };
 #endif
     i32 copper_bar = BAR_TILE;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles09C,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles09C,
         BG_VRAM_TILES[copper_bar], 9 * TILE_SIZE_4BPP);
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsPagePalette,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsPagePalette,
         BG_PLTT_BANKS[bar_palette], PLTT_SIZE_4BPP);
     i32 silver_bar = BAR_TILE + 9;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0A5,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0A5,
         BG_VRAM_TILES[silver_bar], 9 * TILE_SIZE_4BPP);
     i32 gold_bar = BAR_TILE + 18;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0AE,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0AE,
         BG_VRAM_TILES[gold_bar], 9 * TILE_SIZE_4BPP);
     i32 mystrile_bar = BAR_TILE + 27;
-    QueueReportTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0B7,
+    InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0B7,
         BG_VRAM_TILES[mystrile_bar], 9 * TILE_SIZE_4BPP);
 
     // The order here is the farmer's experience array, with the hoe first.
