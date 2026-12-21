@@ -96,19 +96,20 @@ i32 CarpenterShopSceneCore::DrawCatalog()
     IndexedResourceGroupResult group;
     i32 tile_row = 4;
 
-    // Keep the list in r5 across the count reload and row traversal.
-    register ShopScreenList<ShopScreenRow, 40> * list asm("r5") = &rows;
-    ShopScreenRow * first = rows.Begin();
-    ShopScreenRow * last = list->entries + rows.count;
+    ShopScreenList<ShopScreenRow, 40> * list = &rows;
+    ShopScreenRow * const first = rows.Begin();
+    ShopScreenRow * last = rows.End();
     ShopScreenRow * const stop = last;
 
     ShopScreenList<ShopScreenRow, 40> * output = list;
+    // Keep the list base and erased range end live independently of the traversal.
+    asm("" : "+r"(list), "+r"(last));
     ShopScreenRow * current = first;
     // The folded high half keeps the destruction cursor distinct from the first row.
     if (static_cast<u16>(rows.count) >> 16)
-        current = list->entries;
+        current = list->Begin();
     ShopScreenRow * it = current;
-    u32 old_count = list->count;
+    u32 const old_count = list->Size();
     do {
         ShopScreenRow * const entry = it;
         if (entry == stop)
