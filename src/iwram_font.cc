@@ -109,6 +109,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
     } while (line < 2);
 
     u32 packet;
+    u32 foreground;
     u32 edge;
     u32 shadow_bits;
 
@@ -116,7 +117,7 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
     do {
         u32 pixel = 1;
         u32 bit = 0x80;
-        u32 foreground = 0;
+        foreground = 0;
         if ((source_address & 3) == 0)
             packet = *reinterpret_cast<u32 const *>(source_address);
         else
@@ -136,9 +137,10 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         // Leave one clear column and carry its shadow into the right tile.
         foreground <<= 4;
         u32 left = (shadow_bits | (foreground << 4)) & ~foreground;
-        previous = foreground;
-        // Extract the edge from the current ink, not the saved copy.
-        asm ("" : "+r"(foreground));
+        // Keep the saved row separate so the ARM edge shift still reads the current ink.
+        do {
+            previous = foreground;
+        } while (0);
         edge = foreground >> 28;
         shadow_bits = (edge | previous_edge) << 1;
         left = foreground | (left << 1);
@@ -149,7 +151,9 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
         row = NextGlyphTileRow(row, line);
     } while (line < 2 + FONT_GLYPH_ROWS);
 
-    u32 const right_bottom = edge << 1;
+    // Only the final edge casts a shadow into the lower right tile.
+    foreground = edge;
+    u32 const right_bottom = foreground << 1;
     shadow_bits = previous << 5;
     previous = 0;
     row[FONT_TILE_ROWS] = right_bottom;
@@ -158,7 +162,9 @@ extern "C" SECTION(".text.iwram") void DrawGlyph1Tile(FontSingleWidthGlyph const
     ++row;
     row = NextGlyphTileRow(row, line);
     if (line < 2 * FONT_TILE_ROWS) {
-        u32 const blank = previous;
+        // Reuse the ink accumulator for the cleared rows below the shadow.
+        foreground = previous;
+        u32 const blank = foreground;
         do {
             row[FONT_TILE_ROWS] = blank;
             ++line;
