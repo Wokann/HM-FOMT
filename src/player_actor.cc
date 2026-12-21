@@ -3569,18 +3569,14 @@ extern "C" void UpdatePlayerRucksackInput(PlayerActor * player, HardwareInputSta
 {
     GameSceneScriptRequest chord_request;
     GameSceneScriptRequest rucksack_request;
-    HardwareKeySnapshot held;
-    HardwareKeySnapshot pressed;
-    HardwareKeySnapshot repeated;
-    // Allocate the two request slots before the captured key words.
-    asm ("" : "=m"(chord_request), "=m"(rucksack_request), "=m"(held), "=m"(pressed));
+    HardwareKeySnapshot held = { 0 };
+    HardwareKeySnapshot pressed = { 0 };
+    HardwareKeySnapshot repeated = { 0 };
 
-    held.value = 0;
-    pressed.value = 0;
-    repeated.value = 0;
     if (input != nullptr) {
-        held.value = input->held;
-        pressed.value = input->pressed;
+        // Copy the two hardware halfwords into the low halves of the saved key words.
+        memcpy(&held.value, &input->held, sizeof(input->held));
+        memcpy(&pressed.value, &input->pressed, sizeof(input->pressed));
         repeated.value = input->repeated;
     }
     if (player->condition_action) {
