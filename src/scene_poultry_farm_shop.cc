@@ -323,7 +323,7 @@ i32 PoultryFarmShopSceneCore::Run()
 {
 #if defined(REGION_JP)
     // Keep the tile dimensions ahead of the DMA descriptor in the JP spill order.
-    KeepThumbStackOrder<49>();
+    KeepThumbStackOrder<48>();
 #endif
     EnableHardwareForcedBlank(this);
     InitializeShopScreenDisplay(this);

@@ -421,19 +421,19 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     {
         u16 & reg = GetHardwareDisplayState(&core->state)->registers.background_control[0];
         u16 * slot = &control.value;
-        *slot = 0x1D40;
+        *slot = BGCNT_SCREENBASE(29) | BGCNT_MOSAIC | BGCNT_PRIORITY(0);
         reg = *slot;
     }
     {
         u16 & reg = GetHardwareDisplayState(&core->state)->registers.background_control[1];
         u16 * slot = &control.value;
-        *slot = 0x1E41;
+        *slot = BGCNT_SCREENBASE(30) | BGCNT_MOSAIC | BGCNT_PRIORITY(1);
         reg = *slot;
     }
     {
         u16 & reg = GetHardwareDisplayState(&core->state)->registers.background_control[2];
         u16 * slot = &control.value;
-        *slot = 0x3F42;
+        *slot = BGCNT_SCREENBASE(31) | BGCNT_WRAP | BGCNT_MOSAIC | BGCNT_PRIORITY(2);
         reg = *slot;
     }
     FillHardwareDma3(0xFFFFFFFF, BG_SCREEN_BLOCKS[29], 3 * BG_SCREEN_SIZE);
@@ -441,7 +441,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     {
         u16 & reg = GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
         u16 * slot = &control.value;
-        *slot = 0x1640;
+        *slot = DISPCNT_OBJ_ON | DISPCNT_BG2_ON | DISPCNT_BG1_ON | DISPCNT_OBJ_1D_MAP;
         reg = *slot;
     }
     CopyHardwareDma3(gUiSharedTiles, BG_VRAM_TILES[0], gUiSharedTileByteCount);
@@ -661,12 +661,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     {
         HardwareDisplayState * display = GetHardwareDisplayState(&core->state);
         u16 * flags = &control.value;
-        *flags = 63;
+        *flags = BLDCNT_TGT1_ALL;
         u16 * reg = &display->registers.blend_control;
         *reg = *flags;
     }
-    HardwareBlendObject * blend = new HardwareBlendObject(GetHardwareDisplayState(&core->state));
-    blend_slot.object = blend;
+    blend_slot.object = new HardwareBlendObject(GetHardwareDisplayState(&core->state));
     BeginHardwareBlend(&blend_slot.object->blend, 0x889, 1, 1);
     GetHardwareCommandList(&core->state)->Append(blend_slot.object);
     leaving = false;
@@ -682,9 +681,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
         UiStateOwner * ui = &core->ui;
         HardwareMusicPlayerSlot * music = &core->music;
         i32 response = ui->Update(input, sprites, display, commands, interrupts, music);
-        HardwareBlendObject * active = blend_slot.object;
-
-        bool busy = (active->previous_slot != nullptr);
+        bool busy = (blend_slot.object->previous_slot != nullptr);
         {
             FestivalTransitionSlot handoff;
 #if defined(REGION_JP)
@@ -717,7 +714,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<169>();
+                KeepThumbStackOrder<168>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
@@ -1159,10 +1156,8 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 OBJ_VRAM_TILES[core->arrow_tiles.GetTileIndex()], frame.tiles.GetByteCount());
         }
 
-#if defined(REGION_JP)
         {
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        {
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             // The wider labels change the spill order of the two row iterators.
             KeepFestivalTemporaries<364>();
 #endif
