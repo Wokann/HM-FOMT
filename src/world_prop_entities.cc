@@ -596,7 +596,7 @@ static inline void DrawEventGroup(GameSceneGroupSprite * sprite, GameSceneSprite
     IndexedResourceGroupResult * group = &sprite->group;
     if (SubmitEffectGroup(sprite, context, x, y, 0x8000, group) && sprite->upload_pending) {
         // Keep the same group register through both uploads.
-        THUMB_REGISTER_SCOPE(4, asm("" : : "l"(group)));
+        asm("" : : "l"(group));
         sprite->QueueTileUpload(*context->queue, group->tiles);
 
         sprite->UploadPalettes(group->palettes, tint);

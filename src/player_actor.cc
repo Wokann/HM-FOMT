@@ -585,7 +585,7 @@ void PlayerActor::Update(EntityUpdateContext const & context)
                 if (indices)
                     offset = indices[offset];
                 // Keep the selected tile in the original Thumb register.
-                THUMB_REGISTER_SCOPE(5, tile = attributes + offset);
+                THUMB_REGISTER_SCOPE(2, tile = attributes + offset);
             } else {
                 tile = nullptr;
             }
@@ -3456,46 +3456,37 @@ extern "C" void UpdateMountedPlayerInput(PlayerActor * player, HardwareInputStat
             else if (keys.buttons.down)
                 direction = FACING_DOWN;
 
-            // Keep the facing in its Thumb register through the movement switch.
-            do {
-                switch (direction) {
-                case FACING_LEFT:
-                    dx = -2;
-                    break;
-                case FACING_RIGHT:
-                    dx = 2;
-                    break;
-                case FACING_UP:
-                    dy = -2;
-                    break;
-                case FACING_DOWN:
-                    dy = 2;
-                    break;
-                }
-            } while (0);
+            switch (direction) {
+            case FACING_LEFT:
+                dx = -2;
+                break;
+            case FACING_RIGHT:
+                dx = 2;
+                break;
+            case FACING_UP:
+                dy = -2;
+                break;
+            case FACING_DOWN:
+                dy = 2;
+                break;
+            }
 
-            // Keep the held R button and both speeds in their original Thumb registers.
-            THUMB_REGISTER_SCOPE(3, {
-                u32 const control_scheme = player->save_image->display_options.control_scheme;
-                if (control_scheme == 0) {
-                    if (!keys.buttons.r) {
-                        player->movement_mode = 1;
-                    } else {
-                        player->movement_mode = 2;
-                        dx *= 2;
-                        dy *= 2;
-                    }
-                } else if (!keys.buttons.r) {
-                    player->movement_mode = 2;
-                    // Keep both R-button tests ahead of the shared speed calculation.
-                    do {
-                        dx *= 2;
-                    } while (0);
-                    dy *= 2;
-                } else {
+            u32 const control_scheme = player->save_image->display_options.control_scheme;
+            if (control_scheme == 0) {
+                if (!keys.buttons.r) {
                     player->movement_mode = 1;
+                } else {
+                    player->movement_mode = 2;
+                    dx *= 2;
+                    dy *= 2;
                 }
-            });
+            } else if (!keys.buttons.r) {
+                player->movement_mode = 2;
+                dx *= 2;
+                dy *= 2;
+            } else {
+                player->movement_mode = 1;
+            }
         }
     }
 

@@ -1416,7 +1416,7 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
                     {
                         HardwareDmaQueue * active_queue;
                         // Keep the queue pointer live across the descriptor setup.
-                        THUMB_REGISTER_SCOPE(3, active_queue = palette_queue);
+                        THUMB_REGISTER_SCOPE(2, active_queue = palette_queue);
                         transfer.SetCopy(source, OBJ_PLTT_BANKS[slot_index], byte_count);
                         AppendFrisbeeDmaTransfer(active_queue, descriptor);
                     }

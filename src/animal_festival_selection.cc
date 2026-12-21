@@ -152,7 +152,7 @@ static inline u8 BarnBirthDate(GameDate * date, u32 total)
             encoded = *reinterpret_cast<u8 *>(date);
             current_day = (encoded << 25) >> 27;
             // Separate the packed value from the shifted day in the allocator.
-            THUMB_REGISTER_SCOPE(5, packed_date = encoded);
+            THUMB_REGISTER_SCOPE(2, packed_date = encoded);
             day = days - 30;
             day = current_day - day;
         }

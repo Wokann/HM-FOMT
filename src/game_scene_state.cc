@@ -725,7 +725,7 @@ SceneTransitionOwner RunGameSceneState(GameSceneState * state)
                         }
                     }
                     // Keep the request live across the controller reload.
-                    THUMB_REGISTER_SCOPE(3, gCurrentGameSceneScriptController->script_engine.LoadById(
+                    THUMB_REGISTER_SCOPE(2, gCurrentGameSceneScriptController->script_engine.LoadById(
                         request.script_id, request.context_value));
                 } else {
                     if (state->talk_window.Get())
