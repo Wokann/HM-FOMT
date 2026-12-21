@@ -383,11 +383,13 @@ static inline void ReleaseFestivalSelection(
     out->value = transfer.release();
 }
 
-// Pass the nine label sizes by reference to preserve the stack order of the tile offsets.
-template<bool first>
-static inline void QueueFestivalLabel(
-    HardwareDmaQueue * queue, void const * source, i32 tile, i32 const & bytes)
+// Derive the transfer size from the label. Passing tile and size by reference
+// preserves the stack slots used by the selection screen.
+template<bool first, class Label>
+static inline void QueueFestivalLabel(HardwareDmaQueue * queue, Label const & label, u32 const & tile,
+    u32 const & bytes = Label::TileCount * TILE_SIZE_4BPP)
 {
+    u32 const * source = label.TileData();
     DmaTransferDescriptor copy;
     // Preserve the tile offset stack slots when queuing the first label.
     u8 transfer_space[first ? 12 : 0];
@@ -476,57 +478,48 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
 #endif
     core->healthy_label.Clear();
     core->healthy_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Healthy, 0, 1);
-    QueueFestivalLabel<true>(GetHardwareDmaQueue(&core->state), core->healthy_label.TileData(),
-        condition_tiles[0], core->healthy_label.TileBytes());
+    QueueFestivalLabel<true>(GetHardwareDmaQueue(&core->state), core->healthy_label, condition_tiles[0]);
     tile_offset = CONDITION_WIDTH * 2;
     condition_tiles[1] = tile_offset + 32;
     core->unhappy_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Unhappy, 0, 1);
-    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->unhappy_label.TileData(),
-        condition_tiles[1], core->unhappy_label.TileBytes());
+    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->unhappy_label, condition_tiles[1]);
     tile_offset += CONDITION_WIDTH * 2;
     condition_tiles[2] = tile_offset + 32;
     core->sick_label.Clear();
     core->sick_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Sick, 0, 1);
-    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->sick_label.TileData(), condition_tiles[2],
-        core->sick_label.TileBytes());
+    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->sick_label, condition_tiles[2]);
     tile_offset += CONDITION_WIDTH * 2;
     i32 season_tile = tile_offset + 32;
     core->spring_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Spring, 0, 1);
-    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->spring_label.TileData(), season_tile,
-        core->spring_label.TileBytes());
+    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->spring_label, season_tile);
     tile_offset += SEASON_WIDTH * 2;
     {
         i32 tile = tile_offset + 32;
         core->summer_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Summer, 0, 1);
-        QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->summer_label.TileData(), tile,
-            core->summer_label.TileBytes());
+        QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->summer_label, tile);
     }
     tile_offset += SEASON_WIDTH * 2;
     {
         i32 tile = tile_offset + 32;
         core->autumn_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Autumn, 0, 1);
-        QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->autumn_label.TileData(), tile,
-            core->autumn_label.TileBytes());
+        QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->autumn_label, tile);
     }
     tile_offset += SEASON_WIDTH * 2;
     {
         i32 tile = tile_offset + 32;
         core->winter_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Winter, 0, 1);
-        QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->winter_label.TileData(), tile,
-            core->winter_label.TileBytes());
+        QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->winter_label, tile);
     }
     tile_offset += SEASON_WIDTH * 2;
     // Keep the age and day tile offsets in their original spill slots.
-    KeepFestivalTemporaries<330>();
+    KeepFestivalTemporaries<324>();
     i32 age_tile = tile_offset + 32;
     core->age_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Age, 0, 1);
-    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->age_label.TileData(), age_tile,
-        core->age_label.TileBytes());
+    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->age_label, age_tile);
     tile_offset += 4;
     i32 day_tile = tile_offset + 32;
     core->day_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Day, 0, 1);
-    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->day_label.TileData(), day_tile,
-        core->day_label.TileBytes());
+    QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->day_label, day_tile);
     tile_offset += 4;
 
     i32 winner_tile = tile_offset + 32;
@@ -718,11 +711,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<136>();
+                KeepThumbStackOrder<118>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
-                KeepThumbStackOrder<128>();
+                KeepThumbStackOrder<110>();
 #endif
                 return;
             }
