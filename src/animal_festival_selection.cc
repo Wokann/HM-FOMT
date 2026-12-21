@@ -383,9 +383,10 @@ static inline void ReleaseFestivalSelection(
     out->value = transfer.release();
 }
 
+// Pass the nine label sizes by reference to preserve the stack order of the tile offsets.
 template<bool first>
 static inline void QueueFestivalLabel(
-    HardwareDmaQueue * queue, void const * source, i32 tile, i32 bytes)
+    HardwareDmaQueue * queue, void const * source, i32 tile, i32 const & bytes)
 {
     DmaTransferDescriptor copy;
     // Only the first label reserves the space of a second DMA descriptor.
@@ -516,7 +517,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     }
     tile_offset += SEASON_WIDTH * 2;
     // Keep the age and day tile offsets in their original spill slots.
-    KeepFestivalTemporaries<375>();
+    KeepFestivalTemporaries<348>();
     i32 age_tile = tile_offset + 32;
     core->age_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Age, 0, 1);
     QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->age_label.TileData(), age_tile,
@@ -717,11 +718,11 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 // Keep one cleanup path and the original spill order across both exits.
 #if defined(REGION_JP)
                 delete finished;
-                KeepThumbStackOrder<168>();
+                KeepThumbStackOrder<144>();
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
-                KeepThumbStackOrder<156>();
+                KeepThumbStackOrder<136>();
 #endif
                 return;
             }
