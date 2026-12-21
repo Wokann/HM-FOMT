@@ -370,23 +370,22 @@ static inline void ReleaseFestivalSelection(
     out->value = transfer.release();
 }
 
-// Derive the transfer size from the label. Passing tile and size by reference
-// preserves the stack slots used by the selection screen.
+// Derive the transfer size from the label. References keep the source and
+// byte offset in their original stack slots across the nine transfers.
 template<bool first, class Label>
 static inline void QueueFestivalLabel(HardwareDmaQueue * queue, Label const & label, u32 const & tile,
     u32 const & bytes = Label::TileCount * TILE_SIZE_4BPP)
 {
-    u32 const * source = label.TileData();
+    u32 const * const & source = label.TileData();
     DmaTransferDescriptor copy;
     // Preserve the tile offset stack slots when queuing the first label.
     u8 transfer_space[first ? 12 : 0];
-    u32 base;
-    u32 destination = tile * TILE_SIZE_4BPP;
-    base = BG_VRAM;
-    // Keep the VRAM base load separate from the tile offset calculation.
+    u8 * base;
+    u32 const & offset = tile * TILE_SIZE_4BPP;
+    base = BG_VRAM_DATA->bytes;
+    // Load the VRAM base separately from the shifted tile offset.
 resolve_tiles:
-    destination += base;
-    copy.SetCopy(source, reinterpret_cast<void *>(destination), bytes);
+    copy.SetCopy(source, &base[offset], bytes);
     queue->PushBack(copy);
 }
 
@@ -505,7 +504,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     }
     tile_offset += SEASON_WIDTH * 2;
     // Keep the age and day tile offsets in their original spill slots.
-    KeepFestivalTemporaries<324>();
+    KeepFestivalTemporaries<234>();
     i32 age_tile = tile_offset + 32;
     core->age_label.DrawStringExt(0, 0, gText_AnimalStatusScreen_Age, 0, 1);
     QueueFestivalLabel<false>(GetHardwareDmaQueue(&core->state), core->age_label, age_tile);
@@ -531,7 +530,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
     core->scroll = new ScrollState(100, GetHardwareInterruptList(&core->state),
         GetHardwareDisplayState(&core->state), BG_VRAM_DATA->screen_blocks[30]);
     // Separate the row counters from the label temporaries.
-    KeepFestivalTemporaries<135>();
+    KeepFestivalTemporaries<118>();
     i32 row = 0;
     i32 chickens = 0;
     i32 cows = 0;
@@ -708,7 +707,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
 #endif
-                KeepThumbStackOrder<84>();
+                KeepThumbStackOrder<57>();
                 return;
             }
             case 1:
