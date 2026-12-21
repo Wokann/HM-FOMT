@@ -2,6 +2,7 @@
 #include "resource_archive.hh"
 #include "world_sprite_buffer.hh"
 #include <placement_new.h>
+#include <string.h>
 
 enum { BANK_CACHE_BIAS = 16 };
 
@@ -19,10 +20,7 @@ static inline void AppendWorldSpriteRecord(WorldSpriteDrawBuffer & buffer,
 
         u32 const key = sprite_index | (sort_key << 7);
         if (queue.count < ARRAY_COUNT(queue.keys)) {
-            u32 * const slot = queue.End();
-            // Keep the slot address live separately from the key for the indexed ARM store.
-            asm ("" : : "r"(slot));
-            new (slot) u32(key);
+            new (queue.End()) u32(key);
             ++queue.count;
         }
         buffer.sprites[sprite_index] = attributes;
@@ -73,7 +71,10 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
         if (screen_x + dimensions.width <= 0 || screen_y + dimensions.height <= 0)
             continue;
 
-        u32 const tile_palette = *reinterpret_cast<u32 *>(&sprite.words.tile_palette);
+        // The second OAM word spans attr2 and the affine coefficient.
+        enum { AttributeOffset = offsetof(HardwareSpriteOamWords, tile_palette) };
+        u32 tile_palette;
+        memcpy(&tile_palette, reinterpret_cast<u8 const *>(&sprite.words) + AttributeOffset, sizeof(tile_palette));
         u32 const palette_bits = tile_palette & (15u << 12);
         u32 const palette_index = palette_bits >> 12;
         i32 palette_bank = banks[palette_index] - BANK_CACHE_BIAS;
@@ -83,12 +84,16 @@ extern "C" SECTION(".text.iwram") u32 SubmitWorldSpriteRecords(WorldSpriteDrawBu
             banks[palette_index] = palette_bank + BANK_CACHE_BIAS;
         }
         sprite.words.position_and_mode = PackWorldSpriteCoordinates(coordinates, screen_x, screen_y);
+
+        // Each source priority selects two bits from the mapping.
+        u32 const priority_shift = (tile_palette & 0xc00u) >> 9;
         u32 const base_attributes = ((tile_palette & 0x3ffu) + tile_offset)
             | (static_cast<u32>(palette_bank) << 12);
-        u32 const priority = ((priorities >> ((tile_palette & 0xc00u) >> 9)) << 10) & 0xc00u;
-        // This word also contains the affine coefficient in its high half.
+        u32 const priority = ((priorities >> priority_shift) << 10) & 0xc00u;
+
         // The full palette result is shifted in, including the failure value.
-        *reinterpret_cast<u32 *>(&sprite.words.tile_palette) = base_attributes | priority;
+        u32 const attributes = base_attributes | priority;
+        memcpy(reinterpret_cast<u8 *>(&sprite.words) + AttributeOffset, &attributes, sizeof(attributes));
         AppendWorldSpriteRecord(*buffer, sprite.bits, sort_key);
         ++visible_count;
     }
