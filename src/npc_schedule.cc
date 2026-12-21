@@ -45,17 +45,13 @@ struct PACKED ScheduleWeekday {
     ScheduleWeekday(u32 day, u32 season, u32 cycle_year)
     {
         cycle_year += 6;
-        // Preserve the unused bits of the packed byte across the weekday calculation.
-        u32 raw;
-        asm ("" : "=r"(raw));
         u32 days = day + (season * 30 + cycle_year * 120);
         if (days > DAY_OF_WEEK_SATURDAY)
             days %= DAY_OF_WEEK_SATURDAY + 1;
 
-        u32 upper = ~7u;
-        u32 const weekday = days & 7;
-        upper &= raw;
-        reinterpret_cast<u8 &>(*this) = upper | weekday;
+        // Clear the packed field before merging the three weekday bits.
+        value = 0;
+        value |= days & 7;
     }
 };
 
@@ -67,8 +63,8 @@ GameDayDate::GameDayDate(GameCalendar const & calendar)
     u32 season = calendar.date.GetSeason();
     u32 day = calendar.date.GetDay();
     ScheduleWeekday weekday(day, season, cycle_year);
-    // Retain the native callee-save set selected for the packed temporaries.
-    __asm__ volatile ("" : : : "r9", "sl");
+    // Include sl in the original Thumb save set alongside r8 and r9.
+    __asm__ volatile ("" : : : "sl");
     u32 year = calendar.GetYear(200);
 
     u32 const hour = calendar.time.clock_hour;
