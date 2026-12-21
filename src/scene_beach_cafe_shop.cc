@@ -187,12 +187,10 @@ void BeachCafeShopSceneCore::Run()
 
                 if (this->confirm_ready)
                 {
-                    // The zero offset keeps the menu slot live across the balance check.
-                    ShopMealMenuEntry * entry = &work.menu_entry
-                        + (reinterpret_cast<uptr>(&selection_catalog) >> 16 >> 16);
+                    ShopMealMenuEntry * entry = &work.menu_entry;
                     *entry = gBeachCafeShopMenu[selection_catalog[this->selected_row]];
-                    // Keep the copied menu entry in its stack slot across the balance lookup.
-                    asm ("" : "+m"(*entry));
+                    // Keep the menu entry address live across the balance lookup.
+                    asm ("" : "+r"(entry));
                     u32 const balance = this->save->money_account.GetBalance();
                     bool can_afford_order = false;
                     u32 const price = entry->price;
