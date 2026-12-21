@@ -34,8 +34,6 @@ CalendarSceneCore::CalendarSceneCore(GameStateSaveImage * image)
       glyph_sprite(&glyph_archive), marker_sprite(&marker_archive), cursor_sprite(&cursor_archive),
       glyph_tiles(7), marker_tiles(6), cursor_tiles(4), date(SEASON_SPRING, 0)
 {
-    // Preserve the original saved register set during member construction.
-    asm("" : : : "r10");
     date = this->image->clock.calendar.date;
     u32 value = this->image->clock.calendar.year.encoded;
     u32 remainder = value << 29;
@@ -53,7 +51,8 @@ CalendarSceneCore::CalendarSceneCore(GameStateSaveImage * image)
             --previous_day;
         }
         current.day = previous_day;
-        if (date.GetSeason() == SEASON_WINTER && date.GetDay() == 29)
+        GameDate::SeasonValue const previous_season(date.GetSeason());
+        if (previous_season.value == SEASON_WINTER && date.GetDay() == 29)
             --year;
     }
 

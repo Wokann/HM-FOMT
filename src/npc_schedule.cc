@@ -63,14 +63,12 @@ GameDayDate::GameDayDate(GameCalendar const & calendar)
     u32 season = calendar.date.GetSeason();
     u32 day = calendar.date.GetDay();
     ScheduleWeekday weekday(day, season, cycle_year);
-    // Include sl in the original Thumb save set alongside r8 and r9.
-    __asm__ volatile ("" : : : "sl");
     u32 year = calendar.GetYear(200);
 
-    u32 const hour = calendar.time.clock_hour;
-    if (hour < 6) {
+    if (calendar.time.clock_hour < 6) {
         --date;
-        if (date.GetSeason() == SEASON_WINTER && date.GetDay() == 29)
+        GameDate::SeasonValue const previous_season(date.GetSeason());
+        if (previous_season.value == SEASON_WINTER && date.GetDay() == 29)
             --year;
         weekday.value = static_cast<i32>(weekday.value) > 1 ? weekday.value - 1 : 6;
     }
