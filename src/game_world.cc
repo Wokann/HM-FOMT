@@ -1947,13 +1947,10 @@ void GameSceneWorld::SetSpritePaletteColors(u16 const * colors, u32 palette_reso
                         // agbcp sees these palette temporaries before folding the always-zero test.
                         if (((reinterpret_cast<uptr>(destination) & (1u << 6)) >> 7))
                         {
-                            u32 const first_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 1;
-                            u32 const second_address = reinterpret_cast<uptr>(palette->base_palette.colors) + 2;
-                            asm("" : "=m"(destination[0]) : "g"(first_address));
-                            THUMB_REGISTER_SCOPE(2, asm("" : "=m"(destination[2]) : "g"(second_address)));
-                            asm(""
-                                : "=m"(tint.colors[4])
-                                : "g"(reinterpret_cast<uptr>(first_color) ^ reinterpret_cast<uptr>(last_color)));
+                            asm (""
+                                : "=m"(destination[0]), "=m"(destination[2])
+                                : "g"(palette->base_palette.colors + 1), "g"(palette->base_palette.colors + 2));
+                            asm ("" : "=m"(tint.colors[4]) : "g"(last_color - first_color));
                         }
                         BlendRgb5PaletteBank(
                             destination, tint.colors, palette->base_palette.colors, packed_weights);
