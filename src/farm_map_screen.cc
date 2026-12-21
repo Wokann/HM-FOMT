@@ -303,18 +303,6 @@ static inline void * CopyIndoorMarkers(void const * first, void const * last, vo
         static_cast<u8 *>(output), __true_type());
 }
 
-static inline void GrowIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 * old_end,
-    u32 count, u32 const & resource_entry)
-{
-    u32 old_size = old_end - row.first;
-    u32 new_size = old_size + std::max(old_size, count);
-    u32 * replacement = AllocateArrayStorage<u32>(new_size);
-    u32 * end = static_cast<u32 *>(CopyIndoorMarkers(row.first, old_end, replacement));
-    end = FillN(end, count, resource_entry);
-    FreeMapMarkerStorage(row.first, row.allocation.end - row.first);
-    SetArrayStorage(row, replacement, end, replacement + new_size);
-}
-
 template<bool first_row>
 static inline void AppendIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32 const & resource_entry)
 {
@@ -330,9 +318,19 @@ static inline void AppendIndoorMapMarker(FarmMapScreenIndoorMarkerRow & row, u32
             row.last = slot + 1;
         else
             ++row.last;
-    } else {
-        GrowIndoorMapMarker(row, row.last, 1, resource_entry);
+        return;
     }
+
+    // Save the old range before sizing the replacement for one more marker.
+    u32 * old_end = last;
+    u32 insert_count = 1;
+    u32 old_size = old_end - row.first;
+    u32 new_size = old_size + std::max(old_size, insert_count);
+    u32 * replacement = AllocateArrayStorage<u32>(new_size);
+    u32 * end = static_cast<u32 *>(CopyIndoorMarkers(row.first, old_end, replacement));
+    end = FillN(end, insert_count, resource_entry);
+    FreeMapMarkerStorage(row.first, limit - row.first);
+    SetArrayStorage(row, replacement, end, replacement + new_size);
 }
 
 static inline void AddFarmMapIndoorMarker(FarmMapScreenIndoorMarkers & building, u32 resource_entry)
