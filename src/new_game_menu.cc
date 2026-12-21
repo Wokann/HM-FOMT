@@ -362,16 +362,6 @@ NewGameMenuCore::NewGameMenuCore(GameStateSaveImage * save, SceneTransitionOwner
     }
 }
 
-// Bind the returned group by reference to keep the cursor copy in its return slot.
-static inline void SetNewGameCursorSprite(NewGameMenuCore * core,
-    IndexedResourceGroupResult const & cursor_group)
-{
-    HardwareSpriteOamRecord const & sprite = *cursor_group.sprites.Data();
-    // Copy the raw OAM byte without sign-extending the Y bitfield.
-    core->selector_attributes.bits.y = static_cast<u32>(sprite.y) & 0xff;
-    core->selector_attributes.bits.x = sprite.x;
-}
-
 // The zero high halfword keeps the input masks live until register allocation.
 static inline u32 MenuKeyHighHalf(u32 value)
 {
@@ -430,16 +420,17 @@ SceneTransitionOwner RunNewGameMenuCore(NewGameMenuCore * core)
         NewGameMenuPhase * current_phase = phase;
         switch (*current_phase) {
         case NEW_GAME_MENU_SELECTION: {
-            {
-                IndexedResourceHandle * selector = &core->selector_resource;
-                IndexedResourceUpdateResult update = UpdateIndexedResourceHandle(selector);
-                if (update.flags.group_changed) {
-                    SetNewGameCursorSprite(core, selector->GetGroupData());
-                    u32 const & active_row = core->active_row;
-                    SubmitNewGameMenuChoiceSprite(core, active_row, core->selector_attributes);
-                    SubmitNewGameMenuCursorSprite(core, active_row,
-                        core->current_save ? core->selector_attributes : core->option_attributes);
-                }
+            if (UpdateIndexedResourceHandle(&core->selector_resource).flags.group_changed) {
+                HardwareSpriteOamRecord const & sprite =
+                    core->selector_resource.GetGroupData().sprites.Data()[0];
+                // Copy the raw OAM byte without sign-extending the Y bitfield.
+                core->selector_attributes.bits.y = static_cast<u32>(sprite.y) & 0xff;
+                core->selector_attributes.bits.x = sprite.x;
+
+                u32 const & active_row = core->active_row;
+                SubmitNewGameMenuChoiceSprite(core, active_row, core->selector_attributes);
+                SubmitNewGameMenuCursorSprite(core, active_row,
+                    core->current_save ? core->selector_attributes : core->option_attributes);
             }
 
             u32 cancel_mask = B_BUTTON + MenuKeyHighHalf(keys >> 2);
