@@ -51,6 +51,7 @@ void WineryShopSceneCore::Run()
     typedef HardwareBlendObject * BlendPointer;
     u8 storage[sizeof(BlendPointer)] ALIGN(4);
     WineryShopCatalogEntry entry;
+    WineryShopCatalogEntry const * selection;
 
     u32 i = 0;
     if (i < catalog.Size()) {
@@ -62,13 +63,11 @@ void WineryShopSceneCore::Run()
             row.y = tile_y * 8;
 
             entry = gWineryShopCatalog[catalog[i]];
-            WineryShopCatalogEntry const * selected = &entry;
-            // Keep the price lookup address separate from the catalog copy.
-            asm("" : "+r"(selected));
+            selection = &entry;
 
             IndexedResourceHandle * handle = &sprite.handle;
             // Reload the preview from its slot after construction to preserve the call sequence.
-            new (storage) Food(entry.food_id);
+            new (storage) Food(selection->food_id);
             Food const * preview = reinterpret_cast<Food *>(storage);
             ResolveIndexedResourceHandle(handle, preview->GetIconId());
             group = handle->GetGroupData();
@@ -77,11 +76,7 @@ void WineryShopSceneCore::Run()
             list->PushBack(row);
 
             u16 * price_tile = &scroll->rows[tile_y][25];
-            u32 price;
-            // Keep the offer address live across icon resolution.
-            do {
-                price = selected->price;
-            } while (0);
+            u32 const price = selection->price;
 #if MENU_DIGIT_WIDTH == 2
             DrawDecimalTo2x2Tilemap(price, price_tile, 160, 0, 32);
 #elif MENU_DIGIT_WIDTH == 1
@@ -89,10 +84,7 @@ void WineryShopSceneCore::Run()
 #endif
             Fill2DGfxTilemapRect(&scroll->rows[tile_y][26], 32, 2, 2, 0, 32);
             tile_y += 2;
-            // Keep the index in a low register alongside the catalog cursor.
-            do {
-                ++i;
-            } while (0);
+            ++i;
         } while (i < *count);
     }
 
@@ -145,16 +137,16 @@ void WineryShopSceneCore::Run()
                     u32 bag_space = save->farmer.rucksack.GetEmptyItemSlotCount();
 
                     Fridge * fridge = save->farm.farm_house.GetFridge();
-                    WineryShopCatalogEntry * offer = chosen;
-                    // Keep r6 free for the held item while the offer survives both inventory queries.
-                    asm("" : "+r"(offer) : : "r6");
+                    selection = chosen;
+                    // Keep r6 free for the held item while the selection survives both inventory queries.
+                    asm("" : "+r"(selection) : : "r6");
                     if (fridge != nullptr)
                         fridge_space = save->farm.farm_house.GetFridge()->GetAvailableSpaceFor(chosen->food_id);
                     if (IsHeldItemEmpty(&save->farmer.held_item))
                         held_space = 1;
                     available = bag_space + held_space + fridge_space;
 
-                    bool const affordable = (save->money_account.GetBalance() >= offer->price);
+                    bool const affordable = (save->money_account.GetBalance() >= selection->price);
                     if (affordable) {
                         if (available == 0) {
                             SetShopMessageText(this, gText_WineryShop_InventoryFull);
@@ -163,18 +155,18 @@ void WineryShopSceneCore::Run()
                         } else {
                             u32 held_amount = 0;
                             u32 fridge_amount = 0;
-                            u32 bag_amount = save->farmer.rucksack.GetAmountOfFood(offer->food_id);
+                            u32 bag_amount = save->farmer.rucksack.GetAmountOfFood(selection->food_id);
                             if (save->farm.farm_house.GetFridge() != nullptr)
-                                fridge_amount = save->farm.farm_house.GetFridge()->GetAmountOf(offer->food_id);
+                                fridge_amount = save->farm.farm_house.GetFridge()->GetAmountOf(selection->food_id);
                             if (!IsHeldItemEmpty(&save->farmer.held_item)
                                 && save->farmer.held_item.GetKind() == HELD_ITEM_KIND_FOOD
-                                && GetHeldFood(&save->farmer.held_item).GetId() == offer->food_id)
+                                && GetHeldFood(&save->farmer.held_item).GetId() == selection->food_id)
                                 held_amount = 1;
 
                             char amount[SHOP_QUANTITY_BUFFER_SIZE];
                             FormatMenuDecimal(bag_amount + held_amount + fridge_amount, amount, SHOP_QUANTITY_DIGITS);
 
-                            Food selected(offer->food_id);
+                            Food selected(selection->food_id);
                             description.Clear();
                             char const * const & name = selected.GetName();
                             FixedStr<99> & text = (description += name);
