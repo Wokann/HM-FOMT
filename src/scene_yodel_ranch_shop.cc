@@ -66,8 +66,6 @@ u32 YodelRanchShopSceneCore::DrawCatalog()
                 rows.PushBack(row);
             }
             Fill2DGfxTilemapRect(&scroll->rows[tile_row][2], static_cast<u16>(tile_id), 12, 2, 0, 32);
-            // Preserve the old compiler's catalogue-index lifetime across the price branch.
-            __asm__ volatile ("" : : : "r7");
             if (catalog[index] <= 6) {
 #if MENU_DIGIT_WIDTH == 2
                 DrawDecimalTo2x2Tilemap(item.price, &scroll->rows[tile_row][25], 160, 0, 32);
@@ -623,10 +621,11 @@ i32 YodelRanchShopSceneCore::Run()
                         for (i32 j = 15; j >= 0; --j)
                             animals[j].animal_index = empty;
                         if (animal_kind == 7) {
+                            Cow * cow;
                             contest = save->farm.barn.GetContestAnimalIndex();
                             for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                 if (contest == -1 || i != contest) {
-                                    Cow * cow = save->farm.barn.GetCow(i);
+                                    cow = save->farm.barn.GetCow(i);
                                     if (cow && !cow->IsPregnant() && cow->GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT)
                                         break;
                                 }
@@ -642,11 +641,9 @@ i32 YodelRanchShopSceneCore::Run()
                                 slot = 0;
                                 for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                     if (contest == -1 || i != contest) {
-                                        Cow * cow = save->farm.barn.GetCow(i);
+                                        cow = save->farm.barn.GetCow(i);
                                         if (!cow || cow->IsPregnant())
                                             continue;
-                                        // Leave r4 available for the sale entry offset after the growth check.
-                                        asm("" : : : "r4");
                                         if (cow->GetGrowthStage() == ANIMAL_COW_GROWTH_STAGE_ADULT) {
                                             animal_menu.PushBack(9);
                                             animals[slot].animal_index = i;
@@ -666,10 +663,11 @@ i32 YodelRanchShopSceneCore::Run()
                                 phase = LIVESTOCK_SELL;
                             }
                         } else {
+                            Sheep * sheep;
                             contest = save->farm.barn.GetContestAnimalIndex();
                             for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                 if (contest == -1 || i != contest) {
-                                    Sheep * sheep = save->farm.barn.GetSheep(i);
+                                    sheep = save->farm.barn.GetSheep(i);
                                     if (sheep && !sheep->IsPregnant() && sheep->GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT)
                                         break;
                                 }
@@ -686,11 +684,9 @@ i32 YodelRanchShopSceneCore::Run()
                                 for (i = 0; i < save->farm.barn.GetCapacity(); ++i) {
                                     if (save->farm.barn.GetContestAnimalIndex() == -1
                                         || i != save->farm.barn.GetContestAnimalIndex()) {
-                                        Sheep * sheep = save->farm.barn.GetSheep(i);
+                                        sheep = save->farm.barn.GetSheep(i);
                                         if (!sheep || sheep->IsPregnant())
                                             continue;
-                                        // Leave r4 available for the sale entry offset after the growth check.
-                                        asm("" : : : "r4");
                                         if (sheep->GetGrowthStage() == ANIMAL_SHEEP_GROWTH_STAGE_ADULT) {
                                             animal_menu.PushBack(10);
                                             animals[slot].animal_index = i;
