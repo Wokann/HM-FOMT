@@ -306,9 +306,9 @@ struct PoultryShopOrder {
     PoultryShopOrder(HardwareBlendObject * command) : blend(command) {}
 };
 
-static inline bool CannotAffordPoultryItem(u32 money, PoultryShopCatalogEntry const * item)
+static inline bool CannotAffordPoultryItem(u32 money, PoultryShopCatalogEntry const & item)
 {
-    return money < item->price;
+    return money < item.price;
 }
 
 static inline void AppendPoultryStock(FixedStr<99> & buffer, char const * const & name,
@@ -337,12 +337,9 @@ i32 PoultryFarmShopSceneCore::Run()
         name_tiles[i].Clear();
         if (i > POULTRY_PRODUCT_MEDICINE)
             name_tiles[i].DrawStringExt(0, 0, entry.primary_text, 0, 1);
-        u32 tile = 208 + i * PoultryShopNameTiles::TileCount;
-        HardwareDmaQueue * dma = GetHardwareDmaQueue(&state);
-        u32 const * tiles = name_tiles[i].TileData();
-        // Bind the queue after the tile source so the descriptor uses the original argument order.
-        HardwareDmaQueue * queue = dma;
-        QueueHardwareDmaTransfer(queue, tiles, BG_VRAM_TILES[tile], sizeof(name_tiles[i].tiles));
+        u32 const tile = 208 + i * PoultryShopNameTiles::TileCount;
+        QueueHardwareDmaTransfer(GetHardwareDmaQueue(&state), name_tiles[i].TileData(),
+            BG_VRAM_TILES[tile], name_tiles[i].TileBytes());
     }
 
     u32 row_count = DrawCatalog();
@@ -374,14 +371,12 @@ i32 PoultryFarmShopSceneCore::Run()
                 previous_selected_row = selected_row;
                 UpdateShopInputState(this, catalog.Size());
                 if (confirm_ready) {
-                    PoultryShopCatalogEntry * product = &order.entry;
-                    u32 selection = catalog[selected_row];
-                    *product = gPoultryShopCatalog[selection];
+                    PoultryShopCatalogEntry & product = order.entry;
+                    u32 const selection = catalog[selected_row];
+                    product = gPoultryShopCatalog[selection];
                     switch (selection) {
-
-            case POULTRY_PRODUCT_FEED: {
-                        bool insufficient = CannotAffordPoultryItem(save->money_account.GetBalance(), product);
-                        if (insufficient) {
+                    case POULTRY_PRODUCT_FEED: {
+                        if (CannotAffordPoultryItem(save->money_account.GetBalance(), product)) {
                             SetShopMessageText(this, gText_PoultryShop_InsufficientGold);
                             dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                             phase = POULTRY_MESSAGE;
@@ -393,7 +388,7 @@ i32 PoultryFarmShopSceneCore::Run()
                             break;
                         }
                         available = Coop::MAX_STORED_BUSHELS - save->farm.coop.GetStoredBushelCount();
-                        quantity_selector.Configure(product->price, available, 5);
+                        quantity_selector.Configure(product.price, available, 5);
                         char number[SHOP_QUANTITY_BUFFER_SIZE];
                         FormatMenuDecimal(save->farm.coop.GetStoredBushelCount(), number, SHOP_QUANTITY_DIGITS);
                         Article article(order.entry.code);
@@ -403,10 +398,8 @@ i32 PoultryFarmShopSceneCore::Run()
                         phase = POULTRY_QUANTITY;
                         break;
                     }
-
-            case POULTRY_PRODUCT_MEDICINE: {
-                        bool insufficient = CannotAffordPoultryItem(save->money_account.GetBalance(), product);
-                        if (insufficient) {
+                    case POULTRY_PRODUCT_MEDICINE: {
+                        if (CannotAffordPoultryItem(save->money_account.GetBalance(), product)) {
                             SetShopMessageText(this, gText_PoultryShop_InsufficientGold);
                             dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                             phase = POULTRY_MESSAGE;
@@ -450,10 +443,8 @@ i32 PoultryFarmShopSceneCore::Run()
                         phase = POULTRY_QUANTITY;
                         break;
                     }
-
-            case POULTRY_PRODUCT_BUY: {
-                        bool insufficient = CannotAffordPoultryItem(save->money_account.GetBalance(), product);
-                        if (insufficient) {
+                    case POULTRY_PRODUCT_BUY: {
+                        if (CannotAffordPoultryItem(save->money_account.GetBalance(), product)) {
                             SetShopMessageText(this, gText_PoultryShop_InsufficientGold);
                             dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                             phase = POULTRY_MESSAGE;
@@ -476,8 +467,7 @@ i32 PoultryFarmShopSceneCore::Run()
                         }
                         break;
                     }
-
-            case POULTRY_PRODUCT_SELL: {
+                    case POULTRY_PRODUCT_SELL: {
                         i32 reserved = save->farm.coop.GetContestAnimalIndex();
                         i32 empty = -1;
                         for (i32 i = Coop::MAX_CAPACITY - 1; i >= 0; --i)
@@ -579,14 +569,12 @@ i32 PoultryFarmShopSceneCore::Run()
                     SubtractMoneyFromAccount(&save->money_account, entry.price * amount);
                     DrawShopMoney(this);
                     switch (catalog[selected_row]) {
-
-            case POULTRY_PRODUCT_FEED:
+                    case POULTRY_PRODUCT_FEED:
                         save->farm.coop.AddStoredBushels(amount);
                         SetShopMessageText(this, gText_PoultryShop_FeedPurchaseComplete);
                         dialog.ShowPortrait(TALK_PORTRAIT_LILLIA_NORMAL);
                         break;
-
-            case POULTRY_PRODUCT_MEDICINE: {
+                    case POULTRY_PRODUCT_MEDICINE: {
                         bool carried = false;
                         if (save->farmer.held_tool.IsEmpty()) {
                             save->farmer.held_tool = ToolStack(Tool(ITEM_TOOL_ANIMAL_MEDICINE), amount);
