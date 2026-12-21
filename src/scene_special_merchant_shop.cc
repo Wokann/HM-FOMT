@@ -46,21 +46,24 @@ void SpecialMerchantShopSceneCore::DrawCatalog()
     IndexedResourceGroupResult current_group;
 
     ClearScrollBuffer(scroll.Get());
-    // Keep the first row in ip for the count update after traversal.
-    u32 * count_address = &rows.count;
-    register ShopScreenRow * first asm("r12") = rows.Begin();
-    ShopScreenRow * const last = rows.End();
-    ShopScreenRow const * const finish = last;
+    ShopScreenList<ShopScreenRow, 40> * list = &rows;
+    ShopScreenRow * const first = list->Begin();
+    ShopScreenRow * const last = list->End();
+    ShopScreenRow * const finish = last;
     ShopScreenRow * current = first;
-    asm ("" : "+r"(count_address));
-    u32 const previous_count = *count_address;
+    // Reload the count separately from the end pointer.
+    asm ("" : "+r"(list));
+    // A single pass keeps the first row in ip across the erase loop in agbcp.
     do {
-        ShopScreenRow * const entry = current;
-        if (entry == finish)
-            break;
-        entry->~ShopScreenRow();
-    } while (++current != finish);
-    *count_address = previous_count - (last - first);
+        u32 const previous_count = list->Size();
+        do {
+            ShopScreenRow * const entry = current;
+            if (entry == finish)
+                break;
+            entry->~ShopScreenRow();
+        } while (++current != finish);
+        list->count = previous_count - (last - first);
+    } while (0);
 
     u32 index = 0;
     if (index < catalog.count) {
