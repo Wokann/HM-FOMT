@@ -181,9 +181,12 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
     u32 name_slot, i32 visible_index, u32 names_offset, u32 hearts)
 {
     typedef UiTextTileBuffer<12> NameTiles;
+    typedef FestivalSelectionRecords<FestivalSelectionNameRow, 16> NameRows;
 
     FestivalSelectionNameRow record;
     FestivalSelectionNameRow * entry = &record;
+    // Keep the row list independent of the tile buffer stride.
+    NameRows FestivalAnimalSelectionCore::* rows = &FestivalAnimalSelectionCore::name_rows;
     u32 name_bytes;
     entry->y = row * 8;
     if (coop) {
@@ -221,11 +224,7 @@ static inline void DrawFestivalName(FestivalAnimalSelectionCore * core, Livestoc
         }
     }
     {
-        u32 rows_offset = offsetof(FestivalAnimalSelectionCore, name_rows);
-        FestivalSelectionRecords<FestivalSelectionNameRow, 16> * list;
-        // This label keeps the list address separate from the tile offset in Thumb.
-append_name:
-        list = reinterpret_cast<FestivalSelectionRecords<FestivalSelectionNameRow, 16> *>(base + rows_offset);
+        NameRows * list = &(core->*rows);
         if (ARRAY_COUNT(list->storage) > list->count) {
             new (list->End()) FestivalSelectionNameRow(record);
             ++list->count;
@@ -705,7 +704,7 @@ SceneTransitionOwner RunFestivalAnimalSelectionCore(FestivalAnimalSelectionCore 
                 delete static_cast<SceneTransition *>(handoff.value);
                 delete blend_slot.object;
 #endif
-                KeepThumbStackOrder<57>();
+                KeepThumbStackOrder<53>();
                 return;
             }
             case 1:
