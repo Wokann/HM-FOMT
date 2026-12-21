@@ -23,8 +23,8 @@ static inline void UploadMinigamePalette(HardwareDmaQueue * queue,
     IndexedResourcePaletteRange const & range, void * address)
 {
     DmaTransferDescriptor transfer;
-    IndexedResourcePaletteBank const * palette = range.GetData();
-    u32 bytes = range.GetByteCount();
+    IndexedResourcePaletteBank const * const & palette = range.GetData();
+    u32 const & bytes = range.GetByteCount();
     HardwareDmaQueue * destination = queue;
     transfer.SetCopy(palette, address, bytes);
     destination->PushBack(transfer);
@@ -45,12 +45,13 @@ static inline void DrawMinigameTimer(Core * core)
     }
 }
 
+// The queue, index and palette temporaries use const references to preserve DMA spill order.
 // Look up the tile index after loading the tile data, before querying its size.
 #define UPLOAD_MINIGAME_GROUP(state_slot, group, tile, palette) { \
-    HardwareDmaQueue * queue = GetHardwareDmaQueue(state_slot); \
+    HardwareDmaQueue * const & queue = GetHardwareDmaQueue(state_slot); \
     IndexedResourceTileRange const & tiles = (group).tiles; \
     IndexedResourceTileUnit const * data = tiles.data; \
-    u32 index = (tile).GetTileIndex(); \
+    u32 const & index = (tile).GetTileIndex(); \
     UploadMinigameTiles(queue, data, index, tiles.GetByteCount()); \
     UploadMinigamePalette(GetHardwareDmaQueue(state_slot), (group).palettes, OBJ_PLTT_BANKS[palette]); \
 }

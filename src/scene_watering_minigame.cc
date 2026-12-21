@@ -331,9 +331,6 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
         core->sprites_618_group = core->sprites_618_handle->GetGroupData();
         UPLOAD_MINIGAME_GROUP(&core->state, core->sprites_618_group, *row_tiles, 6);
     }
-
-    // Keep the three DMA descriptor addresses in their original spill slots.
-    KeepThumbStackOrder<45>();
 }
 
 extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core);

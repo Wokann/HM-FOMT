@@ -9,7 +9,6 @@
 #include "font_decimal.hh"
 #include "decimal_text.hh"
 #include "item.hh"
-#include "thumb_register_scope.h"
 
 #include <new>
 
@@ -519,7 +518,9 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     Fill2DGfxTilemapRect(&state->rows[row][DailyAmountColumn],
         HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
-    DRAW_RECORD_NUMBER(GetMoneyAccountMaximumDailyIncome(&save_image->money_account),
+    // Bind the four record amounts by reference to preserve the label buffer spill order.
+    u32 const & daily_income = GetMoneyAccountMaximumDailyIncome(&save_image->money_account);
+    DRAW_RECORD_NUMBER(daily_income,
         &state->rows[row][25], NumberTile, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
     row += 2;
@@ -531,7 +532,8 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     Fill2DGfxTilemapRect(&state->rows[row][DailyAmountColumn],
         HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
-    DRAW_RECORD_NUMBER(GetMoneyAccountMaximumDailyExpense(&save_image->money_account),
+    u32 const & daily_expense = GetMoneyAccountMaximumDailyExpense(&save_image->money_account);
+    DRAW_RECORD_NUMBER(daily_expense,
         &state->rows[row][25], NumberTile, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
     row += 2;
@@ -543,7 +545,8 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     Fill2DGfxTilemapRect(&state->rows[row][SeasonalAmountColumn],
         HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
-    DRAW_RECORD_NUMBER(GetMoneyAccountMaximumSeasonalIncome(&save_image->money_account),
+    u32 const & seasonal_income = GetMoneyAccountMaximumSeasonalIncome(&save_image->money_account);
+    DRAW_RECORD_NUMBER(seasonal_income,
         &state->rows[row][25], NumberTile, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
     row += 2;
@@ -555,7 +558,8 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     Fill2DGfxTilemapRect(&state->rows[row][SeasonalAmountColumn],
         HighestAmountTile, highest_amount_label.TileWidth, 2, 0, 32);
     row += 2;
-    DRAW_RECORD_NUMBER(GetMoneyAccountMaximumSeasonalExpense(&save_image->money_account),
+    u32 const & seasonal_expense = GetMoneyAccountMaximumSeasonalExpense(&save_image->money_account);
+    DRAW_RECORD_NUMBER(seasonal_expense,
         &state->rows[row][25], NumberTile, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[row][26], GoldUnitTile, gold_unit.TileWidth, 2, 0, 32);
     row += 3;
@@ -711,8 +715,6 @@ OtherRecordsPage::OtherRecordsPage(ScrollMenu * menu, GameStateSaveImage * image
     }
 
     SetScrollBottomLimit(scroll.Get(), static_cast<i16>(row * 8));
-    // Preserve label buffer spill slots across archive cleanup.
-    KeepThumbStackOrder<8>();
 }
 
 #undef QUEUE_RECORD_LABEL
