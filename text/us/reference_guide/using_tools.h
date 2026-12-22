@@ -77,7 +77,8 @@ ReferenceGuide gReferenceGuide_UsingTools = {
     "hits. A fully charged Silver",
     "Hammer takes two hits for",
     "large Stones and six for",
-    "huge Stones. A fully charged",
+    "huge Stones. With a",
+    "fully charged",
 #else
     "Stones more easily. If you",
     "upgrade to the Copper",

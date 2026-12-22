@@ -168,7 +168,7 @@ void DecodeGameCubeLinkName(GameCubeLinkSaveData const *, char * output, u8 cons
 #if defined(REGION_JP)
 #ifdef BUGFIX
         // Wire indexes are one-based, including the final nonzero glyph.
-        if (static_cast<u32>(value - 1) >= ARRAY_COUNT(gLinkCommunicationCharacterCodeTable) - 1)
+        if (value > ARRAY_COUNT(gLinkCommunicationCharacterCodeTable) - 1)
 #else
         // The original receiver stops one index before the encoder's last glyph.
         if (value >= ARRAY_COUNT(gLinkCommunicationCharacterCodeTable) - 1)
