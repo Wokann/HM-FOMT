@@ -196,7 +196,7 @@ void GameScene::WaitForEntityMovement(u32 id)
     AActorEntity * entity = static_cast<AActorEntity *>(current->game_object->GetEntity(id));
     current->waiting_entity = entity;
     if (entity != nullptr)
-        current->script_state = 0x16;
+        current->script_state = SCENE_PHASE_WAIT_FOR_ENTITY;
 }
 
 void GameScene::SetEntityAnimation(u32 id, u32 animation)
@@ -269,7 +269,7 @@ void GameScene::WaitForCameraMovement()
 {
     GameSceneState * current = state;
     if (!current->game_object->IsCameraMovementComplete())
-        current->script_state = 0x17;
+        current->script_state = SCENE_PHASE_WAIT_FOR_CAMERA;
 }
 
 void GameScene::PlayBGM(i32 mode, u32 sequence, GameSceneBgmSettings const & settings)
@@ -322,7 +322,7 @@ void GameScene::OpenTalkWindow()
     }
     if (current->talk_window->GetState() != UI_WINDOW_READY) {
         OpenUiWindow(current->talk_window.Get());
-        current->script_state = 0x0E;
+        current->script_state = SCENE_PHASE_WAIT_FOR_TALK_OPEN;
     }
 }
 
@@ -343,7 +343,7 @@ void GameScene::CloseTalkWindow()
         ClearSceneDialogueNameplate(current);
         ClearSceneDialoguePortrait(current);
         HideSceneDialogueHeartIndicator(current);
-        current->script_state = 0x0F;
+        current->script_state = SCENE_PHASE_WAIT_FOR_TALK_CLOSE;
     }
 }
 
@@ -353,7 +353,7 @@ void GameScene::ShowTalkMessage(char const * text, u32 rate)
     if (UiStateOwner * window = current->talk_window.Get()) {
         SetUiWindowTextAtSpeedWithVariables(window,
             text, static_cast<u16>(rate), current->text_variables.Get());
-        current->script_state = 0x10;
+        current->script_state = SCENE_PHASE_WAIT_FOR_MESSAGE;
     }
 }
 
@@ -364,7 +364,7 @@ void GameScene::TalkTelevisionMessage(char const * text)
         SetUiWindowTextAtSpeedWithVariables(window,
             text, 0x40, current->text_variables.Get());
         // Television uses a separate completion state, not slow dialogue.
-        current->script_state = 0x11;
+        current->script_state = SCENE_PHASE_WAIT_FOR_TELEVISION;
     }
 }
 
@@ -459,7 +459,7 @@ void GameScene::ShowTalkPromptChoices(char const * prompt, char const * first, c
                 prompt, first, second,
                 third, fourth, variables);
         }
-        current->script_state = 0x14;
+        current->script_state = SCENE_PHASE_WAIT_FOR_CHOICE;
     }
 }
 
@@ -493,7 +493,7 @@ void GameScene::ShowTalkChoices(char const * first, char const * second, char co
                 second, third, fourth,
                 fifth, sixth, variables);
         }
-        current->script_state = 0x14;
+        current->script_state = SCENE_PHASE_WAIT_FOR_CHOICE;
     }
 }
 
@@ -519,7 +519,7 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
     // Start the original direction-specific controller and wait state.
     if (fade_out != 0) {
         EndHardwareBlend(current->screen_blend.Get(), step, mode, mosaic);
-        current->script_state = 0x12;
+        current->script_state = SCENE_PHASE_WAIT_FOR_FADE_OUT;
         current->world_display_hidden = 0;
         current->fade_uses_black = mode == BLEND_MODE_DARKEN;
     } else {
@@ -527,7 +527,7 @@ void GameScene::FadeScreen(u32 style, i32 speed, bool fade_out, bool call_scene_
         if (call_scene_hook != 0)
             current->game_object->RefreshMapTimeOfDayPalette();
         BeginHardwareBlend(current->screen_blend.Get(), step, mode, mosaic);
-        current->script_state = 0x13;
+        current->script_state = SCENE_PHASE_WAIT_FOR_FADE_IN;
         current->world_display_hidden = fade_out;
         current->fade_uses_black = mode == BLEND_MODE_DARKEN;
         // Keep native halfword writes: these are the DISPCNT and BLDCNT
@@ -593,7 +593,7 @@ void GameScene::WaitFrames(i32 frames)
     GameSceneState * current = state;
     // Retain only the low halfword. Zero is not an immediate completion.
     current->wait_frames = frames;
-    current->script_state = 0x15;
+    current->script_state = SCENE_PHASE_WAIT_FOR_FRAMES;
 }
 
 void GameScene::OpenSupermarketShop()
@@ -602,7 +602,7 @@ void GameScene::OpenSupermarketShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SUPERMARKET_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new SupermarketTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenSupermarketPurchase(i32 item)
@@ -611,7 +611,7 @@ void GameScene::OpenSupermarketPurchase(i32 item)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SUPERMARKET_PURCHASE);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new SupermarketPurchaseTransition(continuation, current->save, item);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenWonShop()
@@ -620,7 +620,7 @@ void GameScene::OpenWonShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_WON_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new WonShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenCarpenterShop()
@@ -629,7 +629,7 @@ void GameScene::OpenCarpenterShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CARPENTER_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new CarpenterShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenBlacksmithShop()
@@ -638,7 +638,7 @@ void GameScene::OpenBlacksmithShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_BLACKSMITH_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new BlacksmithShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenClinicShop()
@@ -647,7 +647,7 @@ void GameScene::OpenClinicShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CLINIC_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ClinicShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenBeachCafeShop()
@@ -656,7 +656,7 @@ void GameScene::OpenBeachCafeShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_BEACH_CAFE_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new BeachCafeShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenYodelRanchShop()
@@ -665,7 +665,7 @@ void GameScene::OpenYodelRanchShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_YODEL_RANCH_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new YodelRanchShopTransition(continuation, current->save, 0);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenWineryShop()
@@ -674,7 +674,7 @@ void GameScene::OpenWineryShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_WINERY_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new WineryShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenInnShop()
@@ -683,7 +683,7 @@ void GameScene::OpenInnShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_INN_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new InnShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenPoultryFarmShop()
@@ -692,7 +692,7 @@ void GameScene::OpenPoultryFarmShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_POULTRY_FARM_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new PoultryFarmShopTransition(continuation, current->save, 0);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenVanShop()
@@ -701,7 +701,7 @@ void GameScene::OpenVanShop()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SPECIAL_MERCHANT_SHOP);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new SpecialMerchantShopTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenGiftWrappingMenu()
@@ -710,7 +710,7 @@ void GameScene::OpenGiftWrappingMenu()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_GIFT_WRAPPING);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new GiftWrappingTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::ShowReferencePage(i32 page_id)
@@ -719,7 +719,7 @@ void GameScene::ShowReferencePage(i32 page_id)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_REFERENCE_PAGE);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ReferencePageTransition(continuation, current->save, page_id);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenBookList()
@@ -729,7 +729,7 @@ void GameScene::OpenBookList()
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ReferencePageTransition(
         continuation, current->save, ReferencePageScene::BOOK_LIST);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenLetterList()
@@ -739,7 +739,7 @@ void GameScene::OpenLetterList()
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ReferencePageTransition(
         continuation, current->save, ReferencePageScene::LETTER_LIST);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenCalendar()
@@ -748,7 +748,7 @@ void GameScene::OpenCalendar()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CALENDAR);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new CalendarTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenToolChest()
@@ -757,7 +757,7 @@ void GameScene::OpenToolChest()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_TOOL_CHEST);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ToolChestTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenRefrigerator()
@@ -766,7 +766,7 @@ void GameScene::OpenRefrigerator()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_REFRIGERATOR);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new RefrigeratorTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenShelf()
@@ -775,7 +775,7 @@ void GameScene::OpenShelf()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_SHELF);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ShelfTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenClock()
@@ -784,7 +784,7 @@ void GameScene::OpenClock()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CLOCK);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ClockTransition(current->save, continuation);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenCookingMenu()
@@ -793,7 +793,7 @@ void GameScene::OpenCookingMenu()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_COOKING_MENU);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new CookingTransition(continuation, current->save, false);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenRecipeList()
@@ -802,7 +802,7 @@ void GameScene::OpenRecipeList()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_RECIPE_LIST);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new CookingTransition(continuation, current->save, true);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunGameCubeLink()
@@ -811,16 +811,16 @@ void GameScene::RunGameCubeLink()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_GAMECUBE_LINK);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new GameCubeLinkTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunHarvestSpriteAnimalCareMinigame(i32 sprite_id)
 {
     GameSceneState * current = state;
-    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_ANIMALCARE_MINIGAME);
+    GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_ANIMAL_CARE_MINIGAME);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new HarvestSpriteAnimalCareTransition(next, current->save, sprite_id);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunHarvestSpriteHarvestingMinigame(i32 sprite_id)
@@ -829,7 +829,7 @@ void GameScene::RunHarvestSpriteHarvestingMinigame(i32 sprite_id)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_HARVESTING_MINIGAME);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new HarvestSpriteHarvestingTransition(next, current->save, sprite_id);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunHarvestSpriteWateringMinigame(i32 sprite_id)
@@ -838,7 +838,7 @@ void GameScene::RunHarvestSpriteWateringMinigame(i32 sprite_id)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HARVEST_SPRITE_WATERING_MINIGAME);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new HarvestSpriteWateringTransition(next, current->save, sprite_id);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::StartFarmInheritanceFlashback()
@@ -847,7 +847,7 @@ void GameScene::StartFarmInheritanceFlashback()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FARM_INHERITANCE_FLASHBACK);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new IntroStoryTransition(next, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenRucksackMenu()
@@ -856,14 +856,14 @@ void GameScene::OpenRucksackMenu()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_RUCKSACK_MENU);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new RucksackMenuTransition(next, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenTownMap(u8 allow_teleport)
 {
     GameSceneState * current = state;
     current->pending_transition = new TownMapTransition(allow_teleport ? 2 : 0, current->GetSave());
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::SelectFestivalAnimal(i32 kind)
@@ -872,7 +872,7 @@ void GameScene::SelectFestivalAnimal(i32 kind)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FESTIVAL_ANIMAL_SELECTION);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new FestivalAnimalSelectionTransition(next, current->save, kind);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunStaffCredits()
@@ -881,7 +881,7 @@ void GameScene::RunStaffCredits()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_STAFF_CREDITS);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new StaffCreditsTransition(next);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenFarmingTutorial(i32 kind)
@@ -890,7 +890,7 @@ void GameScene::OpenFarmingTutorial(i32 kind)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FARMING_TUTORIAL);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new FarmingTutorialTransition(next, kind);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenNameEntry(i32 kind, i32 target_index)
@@ -899,7 +899,7 @@ void GameScene::OpenNameEntry(i32 kind, i32 target_index)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_NAME_ENTRY);
     SceneTransitionOwner next(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new SavedNameEntryTransition(next, current->save, kind, target_index);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::PrepareClockMenuTransition()
@@ -957,7 +957,7 @@ bool GameScene::TryShipPlayerHeldItem()
     GameSceneState * current = state;
     bool result;
     if (static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->TryShipHeldItem()) {
-        current->script_state = 0x19;
+        current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
         result = true;
     } else {
         result = false;
@@ -969,7 +969,7 @@ bool GameScene::SetPlayerHeldItem(RucksackItem const & item, bool wrapped)
 {
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->SetHeldItem(item, wrapped);
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
     return true;
 }
 
@@ -977,7 +977,7 @@ bool GameScene::GivePlayerBasket()
 {
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->GiveBasket();
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
     return true;
 }
 
@@ -985,14 +985,14 @@ void GameScene::ThrowPlayerHeldItem()
 {
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->ThrowHeldItem();
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::UsePlayerHeldItem()
 {
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))->UseHeldItem();
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::ClearPlayerHeldItem()
@@ -1059,7 +1059,7 @@ void GameScene::RunChickenFestivalContest()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_CHICKEN_FESTIVAL_CONTEST);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new ChickenFestivalContestTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunHorseRace(i32 mode)
@@ -1069,7 +1069,7 @@ void GameScene::RunHorseRace(i32 mode)
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new HorseRaceTransition(continuation, current->save,
         mode != FESTIVAL_HORSE_RACE_MODE_BETTING);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::OpenHorseRaceMedalExchange()
@@ -1078,7 +1078,7 @@ void GameScene::OpenHorseRaceMedalExchange()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_HORSE_RACE_MEDAL_EXCHANGE);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new HorseRaceMedalExchangeTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::RunFrisbeeGame(bool contest)
@@ -1087,7 +1087,7 @@ void GameScene::RunFrisbeeGame(bool contest)
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FRISBEE_GAME);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new FrisbeeTransition(continuation, current->save, contest);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 void GameScene::ShowFrisbeeScoreboard()
@@ -1096,7 +1096,7 @@ void GameScene::ShowFrisbeeScoreboard()
     GameSceneResumeRequest request(GameSceneResumeRequest::AFTER_FRISBEE_SCOREBOARD);
     SceneTransitionOwner continuation(new ReturnToGameScene(current->GetSave(), request));
     current->pending_transition = new FrisbeeScoreboardTransition(continuation, current->save);
-    current->script_state = 0x18;
+    current->script_state = SCENE_PHASE_TRANSITION;
 }
 
 EC GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene)
@@ -1226,7 +1226,7 @@ void GameScene::FlashScreenColor(u32 color)
             current->display.registers.blend.alpha = weight;
             current->screen_flash_frame = zero;
         }
-        current->script_state = 0x1A;
+        current->script_state = SCENE_PHASE_SCREEN_FLASH;
     }
 }
 
@@ -1402,7 +1402,7 @@ extern "C" void ShowLivestockNeglectDeathSummary(GameScene * scene)
 
     if (UiStateOwner * window = state->talk_window.Get()) {
         ShowMemorialText(window, *next, state->text_variables.Get());
-        state->script_state = 0x10;
+        state->script_state = SCENE_PHASE_WAIT_FOR_MESSAGE;
     }
 }
 
@@ -1468,7 +1468,7 @@ extern "C" void ShowNaturalLivestockDeathSummary(GameScene * scene)
 
     if (UiStateOwner * window = state->talk_window.Get()) {
         ShowMemorialText(window, *next, state->text_variables.Get());
-        state->script_state = 0x10;
+        state->script_state = SCENE_PHASE_WAIT_FOR_MESSAGE;
     }
 }
 
@@ -1484,7 +1484,7 @@ void GameScene::BeginHoldingActorGraphic(i32 animation_id)
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(
         ENTITY_PLAYER))->BeginHoldingActorGraphic(animation);
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::ObtainPowerBerry()
@@ -1492,7 +1492,7 @@ void GameScene::ObtainPowerBerry()
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(
         ENTITY_PLAYER))->ObtainPowerBerry();
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::ObtainMysticBerry()
@@ -1500,7 +1500,7 @@ void GameScene::ObtainMysticBerry()
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(
         ENTITY_PLAYER))->ObtainMysticBerry();
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 bool GameScene::IsHarvestSpriteDailyWorkComplete(i32 sprite_id)
@@ -1903,27 +1903,27 @@ void GameScene::RefreshFarmhouseStocking()
 
 void GameScene::CreateNewYearSunriseEffect()
 {
-    CreateEntityNewYearSunriseEffect(state->game_object->GetEntity(0x5D));
+    CreateEntityNewYearSunriseEffect(state->game_object->GetEntity(ENTITY_EVENT_EFFECT_HOST));
 }
 
 void GameScene::PlayNewYearSunriseEffect()
 {
     GameSceneState * current = state;
-    PlayEntityNewYearSunriseEffect(current->game_object->GetEntity(0x5D));
+    PlayEntityNewYearSunriseEffect(current->game_object->GetEntity(ENTITY_EVENT_EFFECT_HOST));
     // The callback may change scene.state; the native write uses this state.
-    current->script_state = 0x1C;
+    current->script_state = SCENE_PHASE_WAIT_FOR_SUNRISE;
 }
 
 void GameScene::DestroyNewYearSunriseEffect()
 {
-    DestroyEntityNewYearSunriseEffect(state->game_object->GetEntity(0x5D));
+    DestroyEntityNewYearSunriseEffect(state->game_object->GetEntity(ENTITY_EVENT_EFFECT_HOST));
 }
 
 void GameScene::PlayStarSparkleEffect()
 {
     GameSceneState * current = state;
-    PlayEntityStarSparkleEffect(current->game_object->GetEntity(0x5D));
-    current->script_state = 0x1B;
+    PlayEntityStarSparkleEffect(current->game_object->GetEntity(ENTITY_EVENT_EFFECT_HOST));
+    current->script_state = SCENE_PHASE_WAIT_FOR_STAR_SPARKLE;
 }
 
 void GameScene::EnterHotSpringBathingState()
@@ -2007,7 +2007,7 @@ void GameScene::EatRandomMeal()
     // Native order obtains the player/vtable before selecting the meal.
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))
         ->EatFood(ChooseRandomMeal(*current));
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::PreparePlayerForScriptedAnimation()
@@ -2021,7 +2021,7 @@ void GameScene::RestorePlayerAfterScriptedAnimation()
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))
         ->RestoreAfterScriptedAnimation();
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::CreateEventIcon(i32 slot, i32 x, i32 y, i32 priority, i32 icon_id)
@@ -2050,7 +2050,7 @@ void GameScene::ShowPlayerHoldingTool(i32 tool_id)
     GameSceneState * current = state;
     static_cast<PlayerActor *>(current->game_object->GetEntity(ENTITY_PLAYER))
         ->ShowHoldingTool(tool_id);
-    current->script_state = 0x19;
+    current->script_state = SCENE_PHASE_WAIT_FOR_PLAYER_ACTION;
 }
 
 void GameScene::CureAllSickLivestock()
