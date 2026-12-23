@@ -9,7 +9,7 @@ void EventScript_0023_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupS
     if (VarGet(VAR_KAREN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
     }
-    if (VarGet(VAR_KAREN_PURPLE_HEART_RESPONSE) == KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS)
+    if (VarGet(VAR_KAREN_PURPLE_HEART_RESPONSE) == KAREN_PURPLE_HEART_RESPONSE_MOON_DROP_SEEDS)
     {
         SetEntityFacing(ENTITY_SASHA, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         OpenTalkWindow();
