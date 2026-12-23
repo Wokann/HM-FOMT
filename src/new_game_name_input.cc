@@ -386,7 +386,7 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
         if (static_cast<i8>(core->sprites[0].row) < 0) {
             core->sprites[0].row = bottom_row;
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            core->sprites[0].column = 12;
+            core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
 #endif
         }
         if (static_cast<i8>(core->sprites[0].row) == last_character_row) {
@@ -412,20 +412,20 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
             }
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
             if (static_cast<i8>(core->sprites[0].row) == bottom_row)
-                core->sprites[0].column = 12;
+                core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
 #endif
         } else if (input & DPAD_RIGHT) {
             core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
             if (static_cast<i8>(core->sprites[0].row) == bottom_row) {
 #if defined(REGION_JP)
                 if (static_cast<i8>(core->sprites[0].column) <= 4)
-                    core->sprites[0].column = 7;
+                    core->sprites[0].column = NAME_INPUT_PREVIOUS_PAGE_COLUMN;
                 else if (static_cast<i8>(core->sprites[0].column) > 9)
-                    core->sprites[0].column = 2;
+                    core->sprites[0].column = NAME_INPUT_NEXT_PAGE_COLUMN;
                 else
-                    core->sprites[0].column = 12;
+                    core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                core->sprites[0].column = 12;
+                core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
 #endif
             } else {
                 core->sprites[0].column++;
@@ -448,13 +448,13 @@ void MoveNameInputKeyboardCursor(NewGameNameInputCore * core)
             if (static_cast<i8>(core->sprites[0].row) == bottom_row) {
 #if defined(REGION_JP)
                 if (static_cast<i8>(core->sprites[0].column) <= 4)
-                    core->sprites[0].column = 12;
+                    core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
                 else if (static_cast<i8>(core->sprites[0].column) > 9)
-                    core->sprites[0].column = 7;
+                    core->sprites[0].column = NAME_INPUT_PREVIOUS_PAGE_COLUMN;
                 else
-                    core->sprites[0].column = 2;
+                    core->sprites[0].column = NAME_INPUT_NEXT_PAGE_COLUMN;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                core->sprites[0].column = 12;
+                core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
 #endif
             } else {
                 core->sprites[0].column--;
@@ -491,11 +491,6 @@ void InsertNameInputCharacter(NewGameNameInputCore * core)
         core->name[core->sprites[1].column * 2 + 1] = character[1];
         core->sprites[1].column++;
     }
-    if (core->sprites[1].column > 5) {
-        core->sprites[0].column = 12;
-        core->sprites[0].row = 6;
-        core->sprites[1].column = 5;
-    }
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
     if (core->name[core->sprites[1].column] == character[0])
         core->sprites[1].column++;
@@ -503,32 +498,28 @@ void InsertNameInputCharacter(NewGameNameInputCore * core)
         core->name[core->sprites[1].column] = character[0];
         core->sprites[1].column++;
     }
-    if (core->sprites[1].column > 11) {
-        core->sprites[0].column = 12;
-#if defined(REGION_DE)
-        core->sprites[0].row = 7;
-#elif defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-        core->sprites[0].row = 6;
 #endif
-        core->sprites[1].column = 11;
+    if (core->sprites[1].column > NAME_INPUT_LAST_CHARACTER) {
+        core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
+        core->sprites[0].row = NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE;
+        core->sprites[1].column = NAME_INPUT_LAST_CHARACTER;
     }
-#endif
 }
 
 void EraseNameInputCharacter(NewGameNameInputCore * core, u8 index)
 {
 #if defined(REGION_JP)
     u8 byte_index = index * 2;
-    for (; byte_index < 10; byte_index += 2) {
+    for (; byte_index < NAME_INPUT_BYTES - 2; byte_index += 2) {
         core->name[byte_index] = core->name[byte_index + 2];
         core->name[byte_index + 1] = core->name[byte_index + 3];
     }
-    core->name[10] = 0x81;
-    core->name[11] = 0x51;
+    core->name[NAME_INPUT_BYTES - 2] = 0x81;
+    core->name[NAME_INPUT_BYTES - 1] = 0x51;
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    for (; index < 11; index++)
+    for (; index < NAME_INPUT_BYTES - 1; index++)
         core->name[index] = core->name[index + 1];
-    core->name[11] = '_';
+    core->name[NAME_INPUT_BYTES - 1] = '_';
 #endif
 }
 
@@ -540,7 +531,7 @@ bool NormalizeNameInput(NewGameNameInputCore * core)
 
     // Scan all fixed slots, not strlen(name). Spaces count as blank characters
     // but remain significant at the end of a nonblank name; placeholders do not.
-    for (int index = 0, next = 0; index < 12; index = next) {
+    for (int index = 0, next = 0; index < NAME_INPUT_BYTES; index = next) {
 #if defined(REGION_JP)
         u32 high = static_cast<u8>(core->normalized_name[index]) << 8;
         u32 character = static_cast<u8>(core->normalized_name[index + 1]) | high;
@@ -566,11 +557,7 @@ bool NormalizeNameInput(NewGameNameInputCore * core)
         }
 #endif
     }
-#if defined(REGION_JP)
-    if (blank_count == 6)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    if (blank_count == 12)
-#endif
+    if (blank_count == NAME_INPUT_CHARACTERS)
         length = 0;
     else {
 #if defined(REGION_JP)
@@ -635,19 +622,18 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
         } else {
             u8 placeholder_count = 0;
 #if defined(REGION_JP)
-            for (int index = 0; index < 12; index += 2) {
+            for (int index = 0; index < NAME_INPUT_BYTES; index += 2) {
                 u16 character = (static_cast<u8>(core->name[index]) << 8)
                     | static_cast<u8>(core->name[index + 1]);
                 if (character == 0x8151)
                     placeholder_count++;
             }
-            if (placeholder_count == 6)
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-            for (int index = 0; index < 12; index++)
+            for (int index = 0; index < NAME_INPUT_BYTES; index++)
                 if (core->name[index] == '_')
                     placeholder_count++;
-            if (placeholder_count == 12)
 #endif
+            if (placeholder_count == NAME_INPUT_CHARACTERS)
                 core->music_player_2.Start(AUDIO_SFX_ERROR);
             else {
                 EraseNameInputCharacter(core, 0);
@@ -671,7 +657,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
                 core->confirmation_active = 1;
             core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
         } else {
-            core->sprites[0].column = 12;
+            core->sprites[0].column = NAME_INPUT_CONFIRM_COLUMN;
             core->sprites[0].row = NEW_GAME_NAME_ENTRY_ROWS_PER_PAGE;
             core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
         }
@@ -680,11 +666,7 @@ void ProcessNameInputKeys(NewGameNameInputCore * core)
             core->sprites[1].column--;
         core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
     } else if (shoulders & (R_BUTTON >> 8)) {
-#if defined(REGION_JP)
-        if (core->sprites[1].column != 5)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        if (core->sprites[1].column != 11)
-#endif
+        if (core->sprites[1].column != NAME_INPUT_LAST_CHARACTER)
             core->sprites[1].column++;
         core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
     }
