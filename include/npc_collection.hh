@@ -146,7 +146,7 @@ struct NpcCollection
     /* +000 */ u32 unk_00_6 : 7;
     /* +001 */ u32 library_second_floor_visit_count : 8;
     /* +002 */ bool library_second_floor_visited_today : 1;
-    /* +002 */ u32 unk_02_6 : 3;
+    /* +002 */ u32 average_friendship_bonus_stage : 3;
     /* +003 */ bool has_child : 1;
     /* +003 */ u32 unk_03_2 : 3;
     /* +003 */ u32 : 3;

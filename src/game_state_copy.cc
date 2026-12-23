@@ -586,7 +586,7 @@ NpcCollection::NpcCollection(NpcCollection const & other)
       unk_00_6(other.unk_00_6),
       library_second_floor_visit_count(other.library_second_floor_visit_count),
       library_second_floor_visited_today(other.library_second_floor_visited_today),
-      unk_02_6(other.unk_02_6),
+      average_friendship_bonus_stage(other.average_friendship_bonus_stage),
       has_child(other.has_child),
       unk_03_2(other.unk_03_2),
       child(other.child),

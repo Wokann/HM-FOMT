@@ -67,7 +67,7 @@ static inline ActorLocation InitialNpcLocation()
 
 NpcCollection::NpcCollection()
     : paid_inn_order_count(0), unk_00_6(0), library_second_floor_visit_count(0), library_second_floor_visited_today(false),
-      unk_02_6(0), has_child(false), unk_03_2(0),
+      average_friendship_bonus_stage(0), has_child(false), unk_03_2(0),
       wedding_date(),
       lillia(InitialNpcLocation()),
       rick(InitialNpcLocation()),
@@ -709,7 +709,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
     }
 
-    if (unk_02_6 <= 4) {
+    if (average_friendship_bonus_stage <= 4) {
         u32 friendship = 0;
         u32 count = 0;
         for (u32 id = 0; id <= ENTITY_TIMID; ++id) {
@@ -731,14 +731,15 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             }
         }
         u32 average = friendship / count;
-        while (unk_02_6 <= 4 && average >= gAverageFriendshipLoveThresholds[unk_02_6]) {
+        while (average_friendship_bonus_stage <= 4
+            && average >= gAverageFriendshipLoveThresholds[average_friendship_bonus_stage]) {
             if (!married || spouse == ENTITY_POPURI) popuri.AddLove(2500);
             if (!married || spouse == ENTITY_MARY) mary.AddLove(2500);
             if (!married || spouse == ENTITY_KAREN) karen.AddLove(2500);
             if (!married || spouse == ENTITY_ELLI) elli.AddLove(2500);
             if (!married || spouse == ENTITY_ANN) ann.AddLove(2500);
             if (!married || spouse == ENTITY_HARVEST_GODDESS) harvest_goddess.AddLove(2500);
-            ++unk_02_6;
+            ++average_friendship_bonus_stage;
         }
     }
     ActorLocation location;
