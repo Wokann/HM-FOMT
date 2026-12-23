@@ -1,3 +1,5 @@
+#include "constants/entities.h"
+#include "constants/maps.h"
 #include "npc_schedule_won.hh"
 #include "game_state.hh"
 #include <algorithm>
@@ -28,34 +30,4 @@ extern "C" u32 SelectWonSchedule(GameStateSaveImage const * context)
     return 0;
 }
 
-extern "C" WonScheduleData const gWonScheduleData = {
-    // descriptor
-    {
-        SelectWonSchedule,
-        ARRAY_COUNT(gWonScheduleData.table_choices),
-        gWonScheduleData.table_choices,
-    },
-    // table_choices
-    {
-        nullptr,
-        &gWonScheduleData.table_storage[0],
-        &gWonScheduleData.table_storage[1],
-    },
-    // table_storage
-    {
-        { ARRAY_COUNT(gWonScheduleData.entries_0), gWonScheduleData.entries_0 },
-        { ARRAY_COUNT(gWonScheduleData.entries_1), gWonScheduleData.entries_1 },
-    },
-    // entries_0
-    {
-        { 0x00000000, &gWonScheduleData.payload_storage[0] },
-    },
-    // entries_1
-    {
-        { 0x00000000, &gWonScheduleData.payload_storage[0] },
-    },
-    // payload_storage
-    {
-        { nullptr, 0, 191, 141, 13, 2, false },
-    },
-};
+#include "generated/npcs/won.inc"
