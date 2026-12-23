@@ -72,16 +72,16 @@ void GameCubeLinkUiCore::Run()
             case 5: break;
             case 6:
                 switch (GetResult()) {
-                case 0: break;
-                case 1:
+                case TRANSFER_SUCCESS: break;
+                case TRANSFER_CANCELED_OR_FAILED:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
                     ui.ShowPortrait(0x38);
                     break;
-                case 2:
+                case TRANSFER_CANCELED_BY_PARTNER:
                     SetUiWindowText(&ui, gText_LinkCommunication_OtherPlayerCanceled);
                     ui.ShowPortrait(0x3A);
                     break;
-                case 3:
+                case TRANSFER_RECORD_REJECTED:
                     SetUiWindowText(&ui, gText_LinkCommunication_IncompatibleGameData);
                     ui.ShowPortrait(0x3A);
                     break;
@@ -143,7 +143,7 @@ void GameCubeLinkUiCore::Run()
         case 5:
             phase_changed = true;
             if (IsFinished()) {
-                if (GetResult() == 0) {
+                if (GetResult() == TRANSFER_SUCCESS) {
                     SetUiWindowText(&ui, gText_LinkCommunication_Complete);
                     ui.ShowPortrait(0x39);
                     SetPhase(7);
@@ -168,13 +168,13 @@ void GameCubeLinkUiCore::Run()
         case 6:
             if (ui.GetState() == UI_WINDOW_READY) {
                 switch (GetResult()) {
-                case 3:
+                case TRANSFER_RECORD_REJECTED:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
                     ui.ShowPortrait(0x38);
                     SetPhase(7);
                     result = GAMECUBE_LINK_RESULT_INCOMPATIBLE_SAVE_DATA;
                     break;
-                case 2:
+                case TRANSFER_CANCELED_BY_PARTNER:
                     SetUiWindowText(&ui, gText_LinkCommunication_QuitCommunication);
                     ui.ShowPortrait(0x38);
                     // fall through
@@ -414,7 +414,7 @@ void LinkWordProtocol::UpdateConnect(u32 input)
         if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
         } else if (WasTransferCanceled()) {
-            result = 1;
+            result = TRANSFER_CANCELED_OR_FAILED;
             next_state = &gLinkWordProtocolFinished;
         } else {
             next_state = &gLinkWordProtocolMetadata;
@@ -459,7 +459,7 @@ void LinkWordProtocol::UpdateRecordCheck(u32 input)
                 next_state = &gLinkWordProtocolDecision;
             }
         } else {
-            result = 3;
+            result = TRANSFER_RECORD_REJECTED;
             next_state = &gLinkWordProtocolFinished;
         }
     }
@@ -499,13 +499,13 @@ void LinkWordProtocol::UpdateDecision(u32 input)
         if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
         } else if (WasTransferCanceled()) {
-            result = 1;
+            result = TRANSFER_CANCELED_OR_FAILED;
             next_state = &gLinkWordProtocolFinished;
         } else if (!accepted) {
-            result = 1;
+            result = TRANSFER_CANCELED_OR_FAILED;
             next_state = &gLinkWordProtocolFinished;
         } else if (!DidPartnerAcceptTransfer()) {
-            result = 2;
+            result = TRANSFER_CANCELED_BY_PARTNER;
             next_state = &gLinkWordProtocolFinished;
         } else {
             next_state = &gLinkWordProtocolPayload;
@@ -524,7 +524,7 @@ void LinkWordProtocol::UpdatePayload(u32 input)
         if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
         } else {
-            result = 0;
+            result = TRANSFER_SUCCESS;
             next_state = &gLinkWordProtocolFinished;
         }
     }
@@ -551,7 +551,7 @@ void LinkWordProtocol::UpdateRetry(u32 input)
         next_state = &gLinkWordProtocolConnect;
         break;
     case 3:
-        result = 1;
+        result = TRANSFER_CANCELED_OR_FAILED;
         next_state = &gLinkWordProtocolFinished;
         break;
     }
@@ -621,7 +621,7 @@ void LinkBlockProtocol::UpdateConnect(u32 input)
         if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
         } else if (WasTransferCanceled()) {
-            result = 1;
+            result = TRANSFER_CANCELED_OR_FAILED;
             next_state = &gLinkBlockProtocolFinished;
         } else {
             next_state = &gLinkBlockProtocolMetadata;
@@ -666,7 +666,7 @@ void LinkBlockProtocol::UpdateRecordCheck(u32 input)
                 next_state = &gLinkBlockProtocolDecision;
             }
         } else {
-            result = 3;
+            result = TRANSFER_RECORD_REJECTED;
             next_state = &gLinkBlockProtocolFinished;
         }
     }
@@ -706,13 +706,13 @@ void LinkBlockProtocol::UpdateDecision(u32 input)
         if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
         } else if (WasTransferCanceled()) {
-            result = 1;
+            result = TRANSFER_CANCELED_OR_FAILED;
             next_state = &gLinkBlockProtocolFinished;
         } else if (!accepted) {
-            result = 1;
+            result = TRANSFER_CANCELED_OR_FAILED;
             next_state = &gLinkBlockProtocolFinished;
         } else if (!DidPartnerAcceptTransfer()) {
-            result = 2;
+            result = TRANSFER_CANCELED_BY_PARTNER;
             next_state = &gLinkBlockProtocolFinished;
         } else {
             next_state = &gLinkBlockProtocolPayload;
@@ -731,7 +731,7 @@ void LinkBlockProtocol::UpdatePayload(u32 input)
         if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
         } else {
-            result = 0;
+            result = TRANSFER_SUCCESS;
             next_state = &gLinkBlockProtocolFinished;
         }
     }
@@ -758,7 +758,7 @@ void LinkBlockProtocol::UpdateRetry(u32 input)
         next_state = &gLinkBlockProtocolConnect;
         break;
     case 3:
-        result = 1;
+        result = TRANSFER_CANCELED_OR_FAILED;
         next_state = &gLinkBlockProtocolFinished;
         break;
     }

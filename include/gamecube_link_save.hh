@@ -13,11 +13,14 @@ enum { GAMECUBE_LINK_ENCODED_NAME_SIZE = 8 };
 enum { GAMECUBE_LINK_ENCODED_NAME_SIZE = 13 };
 #endif
 
+static int const GAMECUBE_LINK_LOCAL_MILESTONE_BYTES = 4;
+static int const GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES = 8;
+
 struct PACKED GameCubeLinkOutgoingPacket {
     u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 player_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 child_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
-    u8 milestones[4];
+    u8 milestones[GAMECUBE_LINK_LOCAL_MILESTONE_BYTES];
 };
 
 struct PACKED GameCubeLinkIncomingPacket {
@@ -25,7 +28,7 @@ struct PACKED GameCubeLinkIncomingPacket {
     u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 player_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 child_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
-    u8 milestones[8];
+    u8 milestones[GAMECUBE_LINK_RECEIVED_MILESTONE_BYTES];
 };
 
 // The block protocol sends the first two words. The third word holds the
