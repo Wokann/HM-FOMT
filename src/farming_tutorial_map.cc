@@ -1,6 +1,7 @@
 #include "farming_tutorial_map.hh"
 #include "saved_map_graphics.hh"
 #include "map_data.hh"
+#include "map_terrain.hh"
 #include "map_selection.h"
 #include "compression.hh"
 #include "hardware_dma.hh"

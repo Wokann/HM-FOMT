@@ -3,8 +3,6 @@
 
 #include "map_terrain.hh"
 
-#include "world_map.hh"
-
 extern FieldRenderTileAttributes const gFieldRenderBlockedTileAttributes[];
 extern u8 const gFieldRenderBlockedPatchIndices[][2];
 extern FieldRenderTileAttributes const gFieldRenderClearTileAttributes[];

@@ -4,7 +4,7 @@
 #include "prelude.h"
 #include "font_draw.hh"
 #include "gbaio.h"
-#include "game_state.hh"
+#include "game_state_types.hh"
 #include "hardware_context.hh"
 #include "hardware_sound.hh"
 #include "obj_palette_collection.hh"

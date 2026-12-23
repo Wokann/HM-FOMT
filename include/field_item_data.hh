@@ -4,6 +4,8 @@
 #include "field.hh"
 #include "field_item_records.h"
 
+struct Box;
+
 struct FieldItemInstance : FieldItemRecord
 {
     u32 unk_0C;

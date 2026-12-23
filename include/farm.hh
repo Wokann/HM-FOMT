@@ -4,6 +4,7 @@
 #include "prelude.h"
 
 #include "utility/fixed_str.hh"
+#include "utility/vec2.hh"
 #include "horse.hh"
 #include "shipping_bin.hh"
 #include "farm_house.hh"

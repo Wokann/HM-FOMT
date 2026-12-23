@@ -4,9 +4,6 @@
 #include "prelude.h"
 
 #include "constants/calendar.h"
-#include "animal.hh"
-#include "map_data.hh"
-#include "resource_archive.hh"
 
 // TODO: move elsewhere
 struct Box
@@ -60,8 +57,6 @@ struct UnkMapBox : public Box
     {
     }
 };
-
-#include "game_object.hh"
 
 struct PACKED GameDate
 {

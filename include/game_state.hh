@@ -2,7 +2,7 @@
 #define GAME_STATE_HH
 
 #include "prelude.h"
-#include "world_ambient_sprites.hh"
+#include "world_ambient_types.hh"
 #include "farm.hh"
 #include "farmer.hh"
 #include "dog.hh"

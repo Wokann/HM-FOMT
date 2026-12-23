@@ -6,7 +6,6 @@
 // The four reusable records back entity slots 70-73, not particular NPCs.
 // Actors write their location and animation back here when destroyed; the
 // independently stored event-script halfword is read by their script hook.
-// See docs/mary-native-audit/entities/entity_event_script_audit.md.
 struct GameSceneControllerActorRecord {
     GameSceneControllerActorRecord();
 
@@ -18,7 +17,6 @@ struct GameSceneControllerActorRecord {
 // Six event-local icon slots, in map-local pixels rather than screen pixels.
 // Native creation stores layer & 3 and a u16 icon ID; neither entry checks slots.
 // Construction initializes only state and location, preserving all other bits.
-// See docs/mary-native-audit/entities/event_icon_callables.md.
 struct GameSceneEventIconRecord {
     u32 State() const { return state; }
     GameSceneEventIconRecord();

@@ -2,7 +2,7 @@
 #include "constants/maps.h"
 #include "npc_schedule_gray.hh"
 #include "game_state.hh"
-#include "marriage_candidate.hh"
+
 extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;

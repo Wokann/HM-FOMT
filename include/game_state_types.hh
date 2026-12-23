@@ -3,7 +3,7 @@
 
 #include "prelude.h"
 #include "utility/algorithm.hh"
-#include "world_ambient_sprites.hh"
+#include "world_ambient_types.hh"
 #include "farm.hh"
 #include "farmer_types.hh"
 #include "dog.hh"
