@@ -35,8 +35,4 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-
-// Recovered schedule data at US ROM 0x080F2AF8 (JP 0x080F2354).
-// The two regional payloads differ only in relocated function/data pointers.
-
 #include "generated/npcs/cliff.inc"

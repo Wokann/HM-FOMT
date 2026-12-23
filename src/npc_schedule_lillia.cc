@@ -28,7 +28,4 @@ extern "C" u32 SelectLilliaSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-// Recovered schedule data at US ROM 0x080F280C (JP 0x080F2068).
-// The two regional payloads differ only in relocated function/data pointers.
-
 #include "generated/npcs/lillia.inc"

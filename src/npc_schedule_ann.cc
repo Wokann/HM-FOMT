@@ -70,5 +70,4 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
         return 2;
 }
 
-
 #include "generated/npcs/ann.inc"

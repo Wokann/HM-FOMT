@@ -12,7 +12,4 @@ extern "C" u32 SelectZackSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-// Recovered schedule data at US ROM 0x080F2DC0 (JP 0x080F261C).
-// The two regional payloads differ only in relocated function/data pointers.
-
 #include "generated/npcs/zack.inc"

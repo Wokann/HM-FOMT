@@ -60,7 +60,4 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
     return 0;
 }
 
-// Recovered schedule data at US ROM 0x080F29C0 (JP 0x080F221C).
-// The two regional payloads differ only in relocated function/data pointers.
-
 #include "generated/npcs/child.inc"

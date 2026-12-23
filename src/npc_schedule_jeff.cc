@@ -31,7 +31,4 @@ extern "C" u32 SelectJeffSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-// This is the immediately following, larger instance of the same selector
-// family. The repeated entries intentionally retain their original pointers:
-// native readers distinguish table placement even when a payload is shared.
 #include "generated/npcs/jeff.inc"

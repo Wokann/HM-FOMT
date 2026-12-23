@@ -86,7 +86,4 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
         return 2;
 }
 
-// Recovered schedule data at US ROM 0x080F1FC0 (JP 0x080F181C).
-// The two regional payloads differ only in relocated function/data pointers.
-
 #include "generated/npcs/popuri.inc"

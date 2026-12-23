@@ -69,5 +69,4 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-
 #include "generated/npcs/mary.inc"

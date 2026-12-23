@@ -23,8 +23,4 @@ extern "C" u32 SelectDougSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-// The following selector descriptors were recovered from the contiguous
-// script-adjacent UI resource block.  Their nested C++ objects preserve every
-// original internal pointer as a relocation rather than a ROM address.
-
 #include "generated/npcs/doug.inc"

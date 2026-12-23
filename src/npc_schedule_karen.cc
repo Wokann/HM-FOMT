@@ -83,8 +83,4 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
         return 2;
 }
 
-
-// This 24-choice selector follows immediately in ROM. The aggregate keeps
-// its table pointers, entries, payloads, and pointed detail records in their
-// original physical order while giving every actual pointer a C++ relocation.
 #include "generated/npcs/karen.inc"

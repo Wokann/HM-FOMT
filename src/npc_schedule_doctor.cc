@@ -37,7 +37,4 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-// Recovered schedule data at US ROM 0x080F3010 (JP 0x080F286C).
-// The two regional payloads differ only in relocated function/data pointers.
-
 #include "generated/npcs/doctor.inc"

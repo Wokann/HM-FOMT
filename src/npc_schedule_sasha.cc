@@ -36,6 +36,4 @@ extern "C" u32 SelectSashaSchedule(GameStateSaveImage const * context)
     return 2;
 }
 
-// The next ROM object has five choices, of which the first is null. Keep its
-// tables, entry records, payloads, and detail records contiguous and ordered.
 #include "generated/npcs/sasha.inc"

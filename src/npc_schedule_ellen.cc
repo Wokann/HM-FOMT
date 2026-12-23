@@ -14,8 +14,4 @@ extern "C" u32 SelectEllenSchedule(GameStateSaveImage const * context)
     return 1;
 }
 
-// The physical order below is descriptor, table-choice array, two tables,
-// two entries, the shared payload, and the C++ runtime string immediately
-// following it.  Keeping it as one aggregate preserves the real internal
-// relocations rather than embedding raw ROM addresses.
 #include "generated/npcs/ellen.inc"
