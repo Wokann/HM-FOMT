@@ -46,7 +46,7 @@ void EventScript_1200_FestivalEvent_FireworksFestival_Invitation_Elli(void)
             var_0 = ShowTalkPromptWith2Choices(gText_FestivalEvent_FireworksFestival_Invitation_Elli_InviteToTheFireworks, gText_FestivalEvent_FireworksFestival_Invitation_Elli_Invite, gText_FestivalEvent_FireworksFestival_Invitation_Elli_DontInvite);
             switch (var_0)
             {
-                case PROMPT_CHOICE_OPTION_1:
+                case CHOICE_OPTION_1:
                     VarSet(VAR_FIREWORKS_FESTIVAL_PARTNER, FESTIVAL_FIREWORKS_PARTNER_ELLI);
                     CloseTalkWindow();
                     OpenTalkWindow();
@@ -58,7 +58,7 @@ void EventScript_1200_FestivalEvent_FireworksFestival_Invitation_Elli(void)
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     JumpToScript(EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue);
                     break;
-                case PROMPT_CHOICE_OPTION_2:
+                case CHOICE_OPTION_2:
                     CloseTalkWindow();
                     break;
             }

@@ -12,10 +12,10 @@ void EventScript_0979_MineEvent_ReturnToSurfaceChoice(void)
     CloseTalkWindow();
     switch (var_0)
     {
-        case PROMPT_CHOICE_OPTION_1:
+        case CHOICE_OPTION_1:
             JumpToScript(EventScript_0977_LocationTransition_ReturnToMothersHillWithRivalEventDispatch);
             break;
-        case PROMPT_CHOICE_OPTION_2:
+        case CHOICE_OPTION_2:
             break;
     }
 }

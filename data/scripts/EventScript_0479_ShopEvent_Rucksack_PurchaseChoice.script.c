@@ -25,14 +25,14 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
                 var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Rucksack_PurchaseChoice_SmallRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
                 switch (var_0)
                 {
-                    case PROMPT_CHOICE_OPTION_1:
+                    case CHOICE_OPTION_1:
                         ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
                         SubtractMoney(3000);
                         RedrawRucksackShelfAfterPurchase();
                         SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
                         UpgradeRucksack();
                         break;
-                    case PROMPT_CHOICE_OPTION_2:
+                    case CHOICE_OPTION_2:
                         SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                         ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);
                         break;
@@ -53,14 +53,14 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
                     var_0 = ShowTalkPromptWith2Choices(gText_ShopEvent_Rucksack_PurchaseChoice_LargeRucksackPrice, gText_ShopEvent_Rucksack_PurchaseChoice_Buy, gText_ShopEvent_Rucksack_PurchaseChoice_DontBuy);
                     switch (var_0)
                     {
-                        case PROMPT_CHOICE_OPTION_1:
+                        case CHOICE_OPTION_1:
                             ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseCompletedThanks);
                             SubtractMoney(5000);
                             RedrawRucksackShelfAfterPurchase();
                             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_RUCKSACK_DEPOSIT);
                             UpgradeRucksack();
                             break;
-                        case PROMPT_CHOICE_OPTION_2:
+                        case CHOICE_OPTION_2:
                             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_PurchaseDeclinedConfirmation);

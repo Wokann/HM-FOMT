@@ -31,19 +31,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_PopurisLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_POPURI, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_POPURI, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -68,19 +68,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                 var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AnnsLoveValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_DecreaseLoveBy1000, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToMainMenu);
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_ANN, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_ANN, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -109,19 +109,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
 #endif
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_ELLI, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_ELLI, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -150,19 +150,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
 #endif
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_MARY, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_MARY, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -191,19 +191,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
 #endif
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_KAREN, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_KAREN, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -232,19 +232,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
 #endif
                                 switch (var_0)
                                 {
-                                    case PROMPT_CHOICE_OPTION_1:
+                                    case CHOICE_OPTION_1:
                                         AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, 1000);
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_2:
+                                    case CHOICE_OPTION_2:
                                         AddMarriageCandidateLove(ENTITY_HARVEST_GODDESS, NEG(1000));
                                         var_2 = 0;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_3:
+                                    case CHOICE_OPTION_3:
                                         ClearTalkPortrait();
                                         var_2 = 10;
                                         break;
-                                    case PROMPT_CHOICE_OPTION_4:
+                                    case CHOICE_OPTION_4:
                                         ClearTalkPortrait();
                                         var_2 = 1;
                                         break;
@@ -288,19 +288,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_LilliasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_LILLIA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_LILLIA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -318,19 +318,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_RicksAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_RICK, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_RICK, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -352,19 +352,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_PopurisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_POPURI, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_POPURI, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -382,19 +382,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KaisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_KAI, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_KAI, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -423,19 +423,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_DoctorsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_DOCTOR, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_DOCTOR, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -453,19 +453,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllisAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ELLI, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ELLI, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -487,19 +487,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_StusAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_STU, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_STU, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -517,19 +517,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_EllensAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ELLEN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ELLEN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -558,19 +558,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_KarensAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_KAREN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_KAREN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -588,19 +588,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_JeffsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_JEFF, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_JEFF, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -622,19 +622,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_SashasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_SASHA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_SASHA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -667,19 +667,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_BarleysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_BARLEY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_BARLEY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -697,19 +697,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MaysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_MAY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_MAY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -731,19 +731,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_SaibarasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_SAIBARA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_SAIBARA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -761,19 +761,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GraysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_GRAY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_GRAY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -802,19 +802,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_DukesAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_DUKE, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_DUKE, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -832,19 +832,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MannasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_MANNA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_MANNA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -866,19 +866,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ThomassAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_THOMAS, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_THOMAS, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -896,19 +896,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_HarrissAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_HARRIS, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_HARRIS, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -937,19 +937,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_BasilsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_BASIL, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_BASIL, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -967,19 +967,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AnnasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ANNA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ANNA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1001,19 +1001,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_MarysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_MARY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_MARY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1031,19 +1031,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_CartersAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CARTER, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CARTER, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1072,19 +1072,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_DougsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_DOUG, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_DOUG, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1102,19 +1102,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AnnsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ANN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ANN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1136,19 +1136,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_CliffsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CLIFF, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CLIFF, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1181,19 +1181,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_WonsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_WON, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_WON, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1211,19 +1211,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GourmetsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_GOURMET, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_GOURMET, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1245,19 +1245,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GotzsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_GOTZ, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_GOTZ, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1275,19 +1275,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ZacksAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_ZACK, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_ZACK, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1316,19 +1316,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_GoddessAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_HARVEST_GODDESS, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_HARVEST_GODDESS, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1346,19 +1346,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_StaidsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_STAID, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_STAID, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1380,19 +1380,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_NappysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_NAPPY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_NAPPY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1410,19 +1410,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_BoldsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_BOLD, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_BOLD, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1451,19 +1451,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ChefsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CHEF, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CHEF, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1481,19 +1481,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_AquasAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_AQUA, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_AQUA, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1515,19 +1515,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_HoggysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_HOGGY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_HOGGY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1545,19 +1545,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_TimidsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_TIMID, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_TIMID, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1586,19 +1586,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_VansAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_VAN, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_VAN, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1616,19 +1616,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_LouOrRubysAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_LOU_OR_RUBY, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_LOU_OR_RUBY, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
@@ -1650,19 +1650,19 @@ void EventScript_1031_DebugEvent_CharacterAffectionEditor(void)
                                         var_0 = ShowTalkPromptWith4Choices(gText_DebugEvent_CharacterAffectionEditor_ChildsAffectionValueDisplay, gText_DebugEvent_CharacterAffectionEditor_IncreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_DecreaseFriendshipBy10, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList, gText_DebugEvent_CharacterAffectionEditor_ReturnToCharacterList);
                                         switch (var_0)
                                         {
-                                            case PROMPT_CHOICE_OPTION_1:
+                                            case CHOICE_OPTION_1:
                                                 AddNpcFriendship(ENTITY_CHILD, 10);
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_2:
+                                            case CHOICE_OPTION_2:
                                                 AddNpcFriendship(ENTITY_CHILD, NEG(10));
                                                 var_2 = 0;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_3:
+                                            case CHOICE_OPTION_3:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
-                                            case PROMPT_CHOICE_OPTION_4:
+                                            case CHOICE_OPTION_4:
                                                 ClearTalkPortrait();
                                                 var_2 = 10;
                                                 break;
