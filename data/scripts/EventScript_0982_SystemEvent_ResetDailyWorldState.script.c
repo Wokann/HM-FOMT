@@ -533,7 +533,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (IsLetterRead(LETTER_CHILD_BIRTH_KAI_AND_POPURI) == FALSE)
                 {
-                    if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
+                    if (VarGet(VAR_CHILD_AGE_DAYS) <= CHILD_AGE_DAYS_BIRTH_LETTER_LAST_DAY)
                     {
                         DeliverLetter(LETTER_CHILD_BIRTH_KAI_AND_POPURI);
                     }
@@ -546,7 +546,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (IsLetterRead(LETTER_CHILD_BIRTH_CLIFF_AND_ANN) == FALSE)
                 {
-                    if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
+                    if (VarGet(VAR_CHILD_AGE_DAYS) <= CHILD_AGE_DAYS_BIRTH_LETTER_LAST_DAY)
                     {
                         DeliverLetter(LETTER_CHILD_BIRTH_CLIFF_AND_ANN);
                     }
@@ -559,7 +559,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (IsLetterRead(LETTER_CHILD_BIRTH_RICK_AND_KAREN) == FALSE)
                 {
-                    if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
+                    if (VarGet(VAR_CHILD_AGE_DAYS) <= CHILD_AGE_DAYS_BIRTH_LETTER_LAST_DAY)
                     {
                         DeliverLetter(LETTER_CHILD_BIRTH_RICK_AND_KAREN);
                     }
@@ -572,7 +572,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (IsLetterRead(LETTER_CHILD_BIRTH_DOCTOR_AND_ELLI) == FALSE)
                 {
-                    if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
+                    if (VarGet(VAR_CHILD_AGE_DAYS) <= CHILD_AGE_DAYS_BIRTH_LETTER_LAST_DAY)
                     {
                         DeliverLetter(LETTER_CHILD_BIRTH_DOCTOR_AND_ELLI);
                     }
@@ -585,7 +585,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (IsLetterRead(LETTER_CHILD_BIRTH_MARY_AND_GRAY) == FALSE)
                 {
-                    if (VarGet(VAR_CHILD_AGE_DAYS) <= 5)
+                    if (VarGet(VAR_CHILD_AGE_DAYS) <= CHILD_AGE_DAYS_BIRTH_LETTER_LAST_DAY)
                     {
                         DeliverLetter(LETTER_CHILD_BIRTH_MARY_AND_GRAY);
                     }

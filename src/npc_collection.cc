@@ -1,5 +1,7 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
+#include "constants/events.h"
+#include "constants/family.h"
 #include "constants/maps.h"
 #include "npc_collection.hh"
 #include "birthday_date.hh"
@@ -626,11 +628,14 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     ResetHarvestSpriteForDay(timid, HARVEST_SPRITE_TIMID);
     ClearHarvestSpriteWorkTarget(work_targets.values, HARVEST_SPRITE_TIMID);
 
-    if (events.popuri_pregnancy_event_state == 2 || events.ann_pregnancy_event_state == 2
-        || events.elli_pregnancy_event_state == 2 || events.karen_pregnancy_event_state == 2
-        || events.mary_pregnancy_event_state == 2 || events.harvest_goddess_pregnancy_event_state == 2) {
+    if (events.popuri_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.ann_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.elli_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.karen_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.mary_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED
+        || events.harvest_goddess_pregnancy_event_state == EVENT_LIFECYCLE_COMPLETED) {
         // The native check is equality, not a clamp for larger saved values.
-        if (days_since_pregnancy_event != 60)
+        if (days_since_pregnancy_event != PREGNANCY_DAYS_CHILDBIRTH_EVENT_START)
             ++days_since_pregnancy_event;
     }
 

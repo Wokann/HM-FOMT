@@ -7,7 +7,7 @@
 void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5;
-    if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START) && GetEntityMapId(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMapId(ENTITY_POPURI) == MAP_FARMHOUSE)
+    if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_PRE_WALKING_STAGE_START) && GetEntityMapId(ENTITY_CHILD) != MAP_FARMHOUSE && GetEntityMapId(ENTITY_POPURI) == MAP_FARMHOUSE)
     {
         SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_WITH_NEWBORN);
         var_5 = FALSE;
@@ -1016,7 +1016,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                 {
                                     if (VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && (VarGet(VAR_HOUR) >= 6 && VarGet(VAR_HOUR) < 12))
                                     {
-                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 0 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
                                         {
                                             if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                             {
@@ -1038,7 +1038,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 110)
+                                            if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SPOUSE_FIRST_STEPS_DIALOGUE_START)
                                             {
                                                 if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                 {
@@ -1055,7 +1055,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                             }
                                             else
                                             {
-                                                if (VarGet(VAR_CHILD_AGE_DAYS) >= 110 && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
+                                                if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_SPOUSE_FIRST_STEPS_DIALOGUE_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START || VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_NOT_YET)
                                                 {
                                                     if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                     {
@@ -1072,7 +1072,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                 }
                                                 else
                                                 {
-                                                    if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
+                                                    if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FIRST_STEPS_EVENT_START && VarGet(VAR_CHILD_AGE_DAYS) < CHILD_AGE_DAYS_SPOUSE_OLDER_CHILD_DIALOGUE_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                     {
                                                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                         {
@@ -1089,7 +1089,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                                                     }
                                                     else
                                                     {
-                                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= 230 && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
+                                                        if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_SPOUSE_OLDER_CHILD_DIALOGUE_START && VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)
                                                         {
                                                             if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                                             {
@@ -1291,7 +1291,7 @@ void EventScript_0993_NPCEvent_Popuri_DialogueAndGiftResponses(void)
                             {
                                 if (VarGet(VAR_POPURI_PREGNANCY_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_POPURI_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                 {
-                                    if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < 61)
+                                    if (VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) >= 0 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) < PREGNANCY_DAYS_SPOUSE_DIALOGUE_END_EXCLUSIVE)
                                     {
                                         if (WasNpcSpokenToJustNow(ENTITY_POPURI) == FALSE)
                                         {

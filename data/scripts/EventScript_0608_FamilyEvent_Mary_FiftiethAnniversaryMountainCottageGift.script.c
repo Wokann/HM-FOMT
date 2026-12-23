@@ -21,7 +21,7 @@ void EventScript_0608_FamilyEvent_Mary_FiftiethAnniversaryMountainCottageGift(vo
     SetEntityAnimation(ENTITY_MARY, ANIMATION_MARY_IDLE);
     if (VarGet(VAR_MARY_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
     {
-        if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_FAMILY_SCENE_AND_INJURY_EVENT_START)
+        if (VarGet(VAR_CHILD_AGE_DAYS) >= CHILD_AGE_DAYS_PRE_WALKING_STAGE_START)
         {
             SetEntityPosition(ENTITY_CHILD, X(292), Y(84), FACING_DOWN);
             if (VarGet(VAR_CHILD_CAN_WALK) == CHILD_WALKING_CAN_WALK)

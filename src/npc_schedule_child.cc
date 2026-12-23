@@ -1,5 +1,6 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
+#include "constants/family.h"
 #include "constants/maps.h"
 #include "constants/weather.h"
 #include "npc_schedule_child.hh"
@@ -11,7 +12,7 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
     NpcCollection const & characters = save.npcs;
     Child const * child = characters.GetChild();
     if (child != nullptr) {
-        if (child->GetAgeDays() <= 59) {
+        if (child->GetAgeDays() < CHILD_AGE_DAYS_PRE_WALKING_STAGE_START) {
             u32 spouse = characters.GetSpouseCharacterId();
             if (spouse == ENTITY_HARVEST_GODDESS)
                 return 3;
