@@ -257,7 +257,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                     default:
                         CloseUiWindow(ui_state.Get());
                         break;
-                    case 1:
+                    case UI_WINDOW_OPENING:
                         if (round_index == 1)
                             SetUiWindowText(
                                 ui_state.Get(),
@@ -267,8 +267,8 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                                 ui_state.Get(),
                                 gText_HarvestSpriteMiniGame_ChickenFestival_FinalRoundAnnouncement);
                         break;
-                    case 4:
-                    case 5:
+                    case UI_WINDOW_PRINTING:
+                    case UI_WINDOW_WAITING:
                         if (!unk_B33[1])
                             SetUiWindowPromptChoices(
                                 ui_state.Get(),
@@ -277,7 +277,7 @@ void ChickenFestivalMinigameCore::UpdateRoundIntroduction()
                                 gText_HarvestSpriteMiniGame_ChickenFestival_ExplanationYes, nullptr,
                                 nullptr, nullptr);
                         break;
-                    case 6:
+                    case UI_WINDOW_CHOICES:
                         switch (ui_state->GetChoiceResult()) {
                         case 1:
                             switch (round_index) {
@@ -1355,7 +1355,7 @@ void ChickenFestivalMinigameCore::UpdateRoundResult()
                 }
                 break;
             case 3:
-                if (previous_state != 1) {
+                if (previous_state != UI_WINDOW_OPENING) {
                     CloseUiWindow(dialogue.Get());
                 } else {
                     switch (message_step) {
@@ -2250,15 +2250,15 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
         default:
             CloseUiWindow(core->ui_state.Get());
             break;
-        case 1:
+        case UI_WINDOW_OPENING:
             if (core->unk_B3B[1] == 4 && core->slots[0].ring_boundary_result > 0)
                 core->ui_state->DisableResume();
             if (core->unk_B3B[1] == 5 && core->slots[0].ring_boundary_result == 0)
                 core->ui_state->DisableResume();
             ShowChickenFestivalInstruction(core, core->unk_B3B[1]);
             break;
-        case 4:
-        case 5:
+        case UI_WINDOW_PRINTING:
+        case UI_WINDOW_WAITING:
             ++core->unk_B3B[1];
             if (core->unk_B3B[1] == 6)
                 SetUiWindowPromptChoices(core->ui_state.Get(),
@@ -2271,7 +2271,7 @@ extern "C" i32 UpdateChickenFestivalDialogue(ChickenFestivalMinigameCore * core,
 #endif
                     nullptr, nullptr, nullptr);
             break;
-        case 6:
+        case UI_WINDOW_CHOICES:
             switch (core->ui_state->GetChoiceResult())
             {
             case 1:
