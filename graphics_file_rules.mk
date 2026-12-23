@@ -105,7 +105,7 @@ HORSE_RACE_BG_DIR := graphics/others/festival_horse_race_background
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_tiles.4bpp: GFX_TILE_COUNT := 358
 $(HORSE_RACE_BG_DIR)/festival_horse_race_background_palettes.gbapal: GFX_PALETTE_COLORS := 176
 
-# The last BMP row can contain tiles outside the farmhouse fixture.
+# The last BMP row can contain padding beyond the festival tiles.
 ROSE_SQUARE_FESTIVAL_DIR := graphics/maps/rose_square
 $(ROSE_SQUARE_FESTIVAL_DIR)/contest_reception_tiles.4bpp: GFX_TILE_COUNT := 64
 $(addprefix $(ROSE_SQUARE_FESTIVAL_DIR)/,$(addsuffix _tiles.4bpp,cooking_festival new_years_eve_noodles rice_cake_festival)): GFX_TILE_COUNT := 63
@@ -152,7 +152,6 @@ graphics/archives/object_icons/object_icon_tiles_00.4bpp: GFX_TILE_COUNT := 88
 graphics/archives/object_icons/object_icon_tiles_01.4bpp: GFX_TILE_COUNT := 178
 graphics/archives/object_icons/object_icon_tiles_02.4bpp: GFX_TILE_COUNT := 91
 graphics/archives/object_icons/object_icon_tiles_03.4bpp: GFX_TILE_COUNT := 64
-# Sheet 04 uses all 72 tiles in its BMP.
 graphics/archives/object_icons/object_icon_tiles_05.4bpp: GFX_TILE_COUNT := 76
 graphics/archives/object_icons/object_icon_tiles_06.4bpp: GFX_TILE_COUNT := 88
 graphics/archives/object_icons/object_icon_tiles_07.4bpp: GFX_TILE_COUNT := 92
@@ -183,8 +182,7 @@ $(OBJ_ICON_TALL_TILES): GFX_METATILE := -mwidth 2 -mheight 4
 graphics/archives/cooking_seasoning_mark/cooking_seasoning_mark_tiles.4bpp \
     graphics/archives/festival_chicken_versus_badge/festival_chicken_versus_badge_tiles.4bpp \
     $(patsubst %.bmp,%.4bpp,$(wildcard graphics/archives/television/television_program_tiles_*.bmp)): GFX_METATILE := -mwidth 4 -mheight 2
-graphics/archives/beach_house_sprites/beach_house_sprites_tiles.4bpp \
-    graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
+graphics/archives/dialogue_portraits/dialogue_portrait_tiles_01.4bpp \
     graphics/archives/dialogue_portraits/dialogue_portrait_tiles_02.4bpp \
     graphics/archives/festival_moon_viewing/festival_moon_viewing_tiles.4bpp: GFX_METATILE := -mwidth 4 -mheight 4
 
@@ -552,6 +550,7 @@ $(INTRO_CREDITS_BG_CHARACTER_TILES).lz: $(INTRO_CREDITS_BG_CHARACTER_TRAILER)
 # The source grid may contain unused cells after the final title tile.
 TITLE_FRAME := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_frame_tiles.bmp,4bpp)
 TITLE_LOGO := $(call gfx_path,$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_tiles.bmp,8bpp)
+$(TITLE_LOGO) $(TITLE_FRAME): private GFX_TILE_CHECK := -Werror=num_tiles
 $(TITLE_LOGO): GFX_TILE_COUNT := $(if $(filter jp,$(GFX_PROFILE)),361,237)
 ifeq ($(GFX_PROFILE),jp)
 $(TITLE_FRAME): GFX_METATILE := -mwidth 4 -mheight 2
@@ -590,13 +589,13 @@ $(UI_GRAPHICS_SIZE_HEADER): graphics/others/text_window/border.4bpp graphics/oth
 	@$(GFX_TOOL) $< $@
 
 %.4bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
-	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
+	@$(GFX_TOOL) $< $@ $(GFX_METATILE) $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT) $(GFX_TILE_CHECK))
 
 %.4bpp: %.png $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
 
 %.8bpp: %.bmp $(GFX_TOOL) $(GRAPHICS_RULES)
-	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
+	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT) $(GFX_TILE_CHECK))
 
 %.8bpp: %.png $(GFX_TOOL) $(GRAPHICS_RULES)
 	@$(GFX_TOOL) $< $@ $(if $(GFX_TILE_COUNT),-num_tiles $(GFX_TILE_COUNT))
