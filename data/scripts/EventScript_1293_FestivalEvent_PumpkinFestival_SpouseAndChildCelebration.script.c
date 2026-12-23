@@ -68,8 +68,8 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             }
         }
     }
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(120), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_CAKE));
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(121), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_COOKIES));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(120), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_CAKE));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(121), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_COOKIES));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     VarSet(VAR_PUMPKIN_FESTIVAL_FARMHOUSE_SPOUSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     if (IsPlayerHoldingNothing())

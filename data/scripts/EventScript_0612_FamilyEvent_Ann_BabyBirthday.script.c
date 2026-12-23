@@ -26,8 +26,8 @@ void EventScript_0612_FamilyEvent_Ann_BabyBirthday(void)
     {
         SetEntityAnimation(ENTITY_CHILD, ANIMATION_CHILD_PRE_WALKING_IDLE);
     }
-    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(122), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_APPLE_PIE));
-    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_GRAPE_JUICE));
+    CreateEventIcon(EVENT_ICON_SLOT_0, X(288), Y(122), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_APPLE_PIE));
+    CreateEventIcon(EVENT_ICON_SLOT_1, X(304), Y(124), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_GRAPE_JUICE));
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     EnableScriptedNpcControl();
     SetEntityEventScript(ENTITY_ANN, EventScript_0614_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice);

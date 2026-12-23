@@ -252,7 +252,7 @@ void EventScript_0029_LoveEvent_Karen_04_YellowHeart_TasteHomeCooking(void)
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             SetEntityPosition(ENTITY_KAREN, X(199), Y(201), FACING_LEFT);
             SetEntityAnimation(ENTITY_KAREN, ANIMATION_KAREN_IDLE);
-            CreateEventIcon(EVENT_ICON_SLOT_0, X(166), Y(195), EVENT_ICON_LAYER_LOW_PRIORITY, GetFoodIconId(ITEM_FOOD_FAILED_DISH));
+            CreateEventIcon(EVENT_ICON_SLOT_0, X(166), Y(195), EVENT_ICON_PRIORITY_LOW, GetFoodIconId(ITEM_FOOD_FAILED_DISH));
             FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ShowEntityEmote(ENTITY_KAREN, ENTITY_EMOTE_HAPPY, FALSE);
             WaitFrames(60);
