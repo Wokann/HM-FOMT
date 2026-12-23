@@ -1,3 +1,4 @@
+#include "farm_status_graphics.h"
 #include "config.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
@@ -104,13 +105,6 @@ u32 PoultryFarmShopSceneCore::DrawCatalog()
     }
     return tile_row;
 }
-
-extern u8 const gAdultChickenIconTiles[];
-extern u16 const gAdultChickenIconPalette[];
-extern u8 const gAnimalFestivalIcon01Tiles[];
-extern u16 const gAnimalFestivalIcon01Palette[];
-extern u8 const gAnimalAffectionHeartIconTiles[];
-extern u16 const gAnimalAffectionHeartIconPalette[];
 
 u32 PoultryFarmShopSceneCore::DrawChickenSaleList()
 {
