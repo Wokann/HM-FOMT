@@ -18,6 +18,10 @@ extern char const gText_AnimalMemorial_NamesIntro[];
 extern char const gText_AnimalMemorial_PrayerIntro[];
 extern char const gText_AnimalMemorial_PrayerEnding[];
 extern char const gText_AnimalMemorial_PassedNaturalLife[];
+#if defined(REGION_DE) && !defined(BUGFIX)
+extern char const gText_AnimalMemorial_Header_2[];
+extern char const gText_AnimalMemorial_FarmPrefix_2[];
+#endif
 
 struct GameSceneState;
 struct GameStateSaveImage;
@@ -326,12 +330,5 @@ void UpdateGameSceneHardwareFrame(GameSceneState * state, HardwareSpriteBufferSt
 GameSceneSongPlayerPool & GetSceneSongPlayerPool(GameScene & scene);
 
 EXTERN_C_END
-
-#pragma interface "game_scene.hh"
-
-#if defined(REGION_DE) && !defined(BUGFIX)
-extern char const gText_AnimalMemorial_Header_2[];
-extern char const gText_AnimalMemorial_FarmPrefix_2[];
-#endif
 
 #endif // GAME_SCENE_HH

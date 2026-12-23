@@ -1,36 +1,29 @@
 #ifndef GAME_SCENE_STATE_HH
 #define GAME_SCENE_STATE_HH
 
-#include "prelude.h"
+#include "game_scene.hh"
 #include "utility/algorithm.hh"
-#include "smart_ptr.hh"
-#include <stdlib.h>
 #include "allocation_failure.hh"
-#include "scene.hh"
-#include "entity_actor.hh"
-#include "ui_state.hh"
-#include "main_menu_widget.hh"
+#include "hardware_manager.hh"
 #include "hardware_display_state.hh"
-#include "hardware_sprite_buffer.hh"
-#include "script_engine.hh"
-#include "constants/songs.h"
-#include "utility/vec2.hh"
-#include "resource_handle.hh"
-#include "obj_palette_collection.hh"
-#include "obj_tile_collection.hh"
 #include "hardware_context.hh"
+
 #include "hardware_blend.hh"
 #include "hardware_sound.hh"
-#include "time_of_day_types.hh"
-#include "field_render_farm_house_data.hh"
-#include "game_world.hh"
-#include "player_actor.hh"
-#include "animal_actor.hh"
+#include "constants/songs.h"
+#include "smart_ptr.hh"
+#include "ui_state.hh"
+#include "utility/fixed_str.hh"
+#include <stdlib.h>
 
+#include "main_menu_widget.hh"
 #include "scene_text_variables.hh"
 #include "map_clock_status.hh"
 
-#include "utility/container_algorithms.hh"
+#include "game_world.hh"
+#include "player_actor.hh"
+#include "animal_actor.hh"
+struct AActorEntity;
 struct GameStateSaveImage;
 
 // Shared load-status strings and the four direct help-menu UI labels.
@@ -168,8 +161,6 @@ static inline void StartSceneSong(HardwareMusicPlayerSlot * player, i32 mode, u1
     }
 }
 
-#include "game_scene.hh"
-
 struct GameSceneWorldOwner {
     GameObject * value;
 
@@ -246,7 +237,6 @@ inline GameSceneState::GameSceneState(GameScene * owner, GameStateSaveImage * im
 
 EXTERN_C
 
-// Recovered state callbacks retain address names where semantics are unresolved.
 void RefreshSceneNpcSchedules(GameSceneState * state);
 // Pause the world while the controller runs its active event script.
 void SuspendSceneWorldForScript(GameSceneState * state);
@@ -260,9 +250,7 @@ void ClearSceneDialogueNameplate(GameSceneState * state);
 
 EXTERN_C_END
 
-// The native state-level entry used by current-map position updates.
-// Actor IDs through slot 73 also update facing; other IDs use AEntity location.
-// Coordinates narrow to signed 16 bits and the stored map narrows to 10 bits.
+// Actor slots also update facing. Other entities only receive a location.
 void RelocateEntityToMap(GameSceneState * current, i32 entity_id, u32 map,
     i32 x, i32 y, u32 facing);
 

@@ -11,7 +11,7 @@ struct GameSceneState;
 #include "game_state.hh"
 #include <memory>
 
-static inline void ApplyEntityLocation(GameSceneState * current, i32 entity_id,
+static inline void MoveSceneEntity(GameSceneState * current, i32 entity_id,
     u32 map, i32 x, i32 y, u32 facing)
 {
     if (entity_id <= ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_3) {
@@ -28,20 +28,30 @@ static inline void ApplyEntityLocation(GameSceneState * current, i32 entity_id,
             entity->SuspendNormalUpdates();
         }
     }
+}
+
+static inline void RecordMineFloor(GameSceneState * current, u32 map)
+{
+    i32 floor = 0;
+    if (map >= MAP_SPRING_MINE_FLOOR_1 && map <= MAP_SPRING_MINE_FLOOR_255)
+        floor = map - MAP_SPRING_MINE_FLOOR_0;
+    else if (map >= MAP_LAKE_MINE_FLOOR_1 && map <= MAP_LAKE_MINE_FLOOR_255)
+        floor = map - MAP_LAKE_MINE_FLOOR_0;
+
+    if (floor > 0)
+        UpdateDeepestMineFloor(current->save->farmer, floor);
+}
+
+static inline void ApplyEntityLocation(GameSceneState * current, i32 entity_id,
+    u32 map, i32 x, i32 y, u32 facing)
+{
+    MoveSceneEntity(current, entity_id, map, x, y, facing);
 
     // Missing actors do not suppress the original player-map side effects.
     if (entity_id == ENTITY_PLAYER) {
         if (map == MAP_LIBRARY_2F)
             current->save->npcs.RecordLibrarySecondFloorVisit();
-
-        i32 floor = 0;
-        if (map >= MAP_SPRING_MINE_FLOOR_1 && map <= MAP_SPRING_MINE_FLOOR_255)
-            floor = map - MAP_SPRING_MINE_FLOOR_0;
-        else if (map >= MAP_LAKE_MINE_FLOOR_1 && map <= MAP_LAKE_MINE_FLOOR_255)
-            floor = map - MAP_LAKE_MINE_FLOOR_0;
-
-        if (floor > 0)
-            UpdateDeepestMineFloor(current->save->farmer, floor);
+        RecordMineFloor(current, map);
     }
 }
 
