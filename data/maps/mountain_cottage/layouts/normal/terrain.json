@@ -36,7 +36,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0225_SystemMenu_ClockCalendarDisplay"
+            "interact": "EventScript_0225_LocationInteraction_InspectMountainCottageClock"
         },
         "6": {
             "blocksMovement": true,

@@ -1,5 +1,0 @@
-const char gText_LocationInteraction_InspectSnowman_Plants[] =
-    "植物{Press}";
-
-const char gText_LocationInteraction_InspectSnowman_Snowman[] =
-    "雪人{Press}";

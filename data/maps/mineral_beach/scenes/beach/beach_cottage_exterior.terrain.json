@@ -24,7 +24,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0102_LocationInteraction_InspectSnowman"
+            "interact": "EventScript_0102_LocationInteraction_InspectPlantsAndSnowman"
         },
         "4": {
             "blocksMovement": true,

@@ -2,14 +2,14 @@
 #include "fomt_callables.h"
 #include "fomt_scripts.h"
 
-#include "EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway.h"
+#include "EventScript_0405_LocationInteraction_InspectRoseSquareTrashCan.h"
 
-void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(void)
+void EventScript_0405_LocationInteraction_InspectRoseSquareTrashCan(void)
 {
     if (IsPlayerHoldingNothing() == TRUE)
     {
         OpenTalkWindow();
-        ShowInstantTalkMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+        ShowInstantTalkMessage(gText_LocationInteraction_InspectRoseSquareTrashCan);
         CloseTalkWindow();
     }
     else
@@ -17,7 +17,7 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
         if (GetPlayerHeldItemKind() == HELD_ITEM_KIND_BASKET || GetPlayerHeldItemKind() == HELD_ITEM_KIND_DOG)
         {
             OpenTalkWindow();
-            ShowInstantTalkMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+            ShowInstantTalkMessage(gText_LocationInteraction_InspectRoseSquareTrashCan);
             CloseTalkWindow();
         }
         else
@@ -27,7 +27,7 @@ void EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway(v
                 if (!CanDiscardPlayerHeldArticle())
                 {
                     OpenTalkWindow();
-                    ShowInstantTalkMessage(gText_LocationInteraction_InspectTheSquaresGarbageCanThrowAway);
+                    ShowInstantTalkMessage(gText_LocationInteraction_InspectRoseSquareTrashCan);
                     CloseTalkWindow();
                 }
                 else
