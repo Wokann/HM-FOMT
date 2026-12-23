@@ -199,7 +199,7 @@ void EventScript_1129_FestivalEvent_CookingFestival_Results(void)
     ClearEntityEventScript(ENTITY_MANNA);
     ClearEntityEventScript(ENTITY_RICK);
     ClearEntityEventScript(ENTITY_LILLIA);
-    VarSet(VAR_COOKING_FESTIVAL_COMPLETED, FESTIVAL_PHASE_ADVANCED);
+    VarSet(VAR_COOKING_FESTIVAL_JUDGING_PHASE, FESTIVAL_PHASE_ADVANCED);
     VarSet(VAR_COOKING_FESTIVAL_PLAYER_ENTERED, FALSE);
     PlacePlayerAtFarmhouseBed();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);

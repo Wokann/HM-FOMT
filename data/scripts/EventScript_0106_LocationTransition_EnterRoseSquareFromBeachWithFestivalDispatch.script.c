@@ -89,7 +89,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                     DisableScriptedNpcControl();
                                     VarSet(VAR_BEACH_DAY_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                                     ClearContestAnimal(ANIMAL_KIND_DOG);
-                                    VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FALSE);
+                                    VarSet(VAR_FRISBEE_TOURNAMENT_PLAYER_DOG_ENTRY_SELECTED, FESTIVAL_PLAYER_ENTRY_NOT_SELECTED);
                                     ClearEntityEventScript(ENTITY_THOMAS);
                                     ClearEntityEventScript(ENTITY_JEFF);
                                     ClearEntityEventScript(ENTITY_SASHA);
@@ -151,7 +151,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                 {
                     if (var_0 == SEASON_SPRING && var_1 == DAY_22)
                     {
-                        if (VarGet(VAR_COOKING_FESTIVAL_PHASE) == FESTIVAL_PHASE_INACTIVE)
+                        if (VarGet(VAR_COOKING_FESTIVAL_OPENING_PHASE) == FESTIVAL_PHASE_INACTIVE)
                         {
                             if (var_2 >= 6 && var_2 < 10)
                             {
@@ -161,16 +161,16 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                             {
                                 if (var_2 >= 10 && var_2 < 12)
                                 {
-                                    VarSet(VAR_COOKING_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
+                                    VarSet(VAR_COOKING_FESTIVAL_OPENING_PHASE, FESTIVAL_PHASE_INITIAL);
                                     JumpToScript(EventScript_1100_FestivalEvent_CookingFestival_Opening);
                                 }
                             }
                         }
-                        if (VarGet(VAR_COOKING_FESTIVAL_COMPLETED) == FESTIVAL_PHASE_INACTIVE)
+                        if (VarGet(VAR_COOKING_FESTIVAL_JUDGING_PHASE) == FESTIVAL_PHASE_INACTIVE)
                         {
                             if (var_2 >= 12 && var_2 < 18)
                             {
-                                if (VarGet(VAR_COOKING_FESTIVAL_PHASE) != FESTIVAL_PHASE_ADVANCED)
+                                if (VarGet(VAR_COOKING_FESTIVAL_OPENING_PHASE) != FESTIVAL_PHASE_ADVANCED)
                                 {
                                     if (VarGet(VAR_YEAR) <= 5)
                                     {
@@ -195,7 +195,7 @@ void EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDis
                                             break;
                                     }
                                 }
-                                VarSet(VAR_COOKING_FESTIVAL_COMPLETED, FESTIVAL_PHASE_INITIAL);
+                                VarSet(VAR_COOKING_FESTIVAL_JUDGING_PHASE, FESTIVAL_PHASE_INITIAL);
                                 JumpToScript(EventScript_1114_FestivalEvent_CookingFestival_JudgingSceneSetup);
                             }
                         }
