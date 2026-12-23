@@ -87,65 +87,60 @@ struct NpcCollection
     NpcCollection();
     NpcCollection(NpcCollection const & other);
 
-    // IDs are the canonical Mary character IDs. Name lookup returns the shared
-    // empty string for an invalid ID and reads the saved name for the child.
+    // The child's name comes from the save. Invalid IDs share the empty string.
     char const * GetCharacterName(u32 character_id) const;
-    // The player birthday selects the alternate date for six candidates.
     GameDate GetCharacterBirthday(u32 character_id, GameDate const & player_birthday) const;
-    // Object lookups return null for unsupported IDs. The child requires
-    // has_child, and harvest-sprite slot indices are 0-6.
-    Npc const * GetNpc(u32 character_id) const;
-    MarriageCandidate const * GetMarriageCandidate(u32 character_id) const;
-    HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
     ActorLocation GetNpcLocation(u32 character_id) const;
+
+    Npc const * GetNpc(u32 character_id) const;
     Npc * GetNpc(u32 character_id);
+    MarriageCandidate const * GetMarriageCandidate(u32 character_id) const;
     MarriageCandidate * GetMarriageCandidate(u32 character_id);
+    HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
     HarvestSprite * GetHarvestSpriteByCharacterId(u32 character_id);
     HarvestSprite * GetHarvestSpriteByIndex(u32 index);
     HarvestSprite const * GetHarvestSpriteByIndex(u32 index) const;
 
-    // Preserve the native candidate priority and the two distinct event counts.
-    // A zero result means no matching candidate, not the player.
+    // Zero means no matching candidate for either lookup.
     u32 GetPartnerCharacterId() const;
     u32 GetSpouseCharacterId() const;
     bool IsMarried() const;
+    WeddingDate const & GetWeddingDate() const;
+    void SetWeddingDate(WeddingDate const & date);
 
     Child * GetChild();
     Child const * GetChild() const;
+    void CreateChild(GameDate const & date);
+
+    // Require 250 friendship except for Cliff, Kai, Gourmet, Kappa and the child.
+    bool HasRequiredVillagerFriendship() const;
+    void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
+
+    u32 GetUnk03_2() const;
+    void SetUnk03_2(u32 value);
 
     // Paid inn orders contribute to Ann's daily love update.
     u32 GetPaidInnOrderCount() const;
-    u32 GetUnk00_6() const;
-    u32 GetUnk03_2() const;
-    void SetUnk03_2(u32 value);
     void AddPaidInnOrders(u32 amount);
+    u32 GetUnk00_6() const;
     void AddUnk00_6(u32 amount);
-    // Map-entry counter, once per DayUpdate reset; it feeds Mary's visit bonus.
-    void RecordLibrarySecondFloorVisit();
+    // The first visit each day counts toward Mary's library bonus.
     u32 GetLibrarySecondFloorVisitCount() const;
-
-    // Checks IDs 1-42 at >=250, excluding Cliff, Kai, Gourmet, Van and Child.
-    bool HasRequiredVillagerFriendship() const;
-    void CreateChild(GameDate const & date);
-    void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
+    void RecordLibrarySecondFloorVisit();
 
     // South-town slots 1 and 2 select their entries; all other values use 0.
     ActorLocation const * GetSouthTownNpcLocation1(u32 slot) const;
-    ActorLocation const * GetSouthTownNpcLocation2(u32 slot) const;
-    ActorLocation const * GetYodelRanchHouseNpcLocation() const;
-    ActorLocation const * GetInnSecondFloorNpcLocation() const;
     ActorLocation * GetSouthTownNpcLocation1(u32 slot);
+    ActorLocation const * GetSouthTownNpcLocation2(u32 slot) const;
     ActorLocation * GetSouthTownNpcLocation2(u32 slot);
+    ActorLocation const * GetYodelRanchHouseNpcLocation() const;
     ActorLocation * GetYodelRanchHouseNpcLocation();
+    ActorLocation const * GetInnSecondFloorNpcLocation() const;
     ActorLocation * GetInnSecondFloorNpcLocation();
 
     void InitializeSchedules(GameStateSaveImage const & state);
-
     void DayUpdate(GameStateClock const & clock, GameEventState const & events,
         Farmer const & farmer, Farm const & farm);
-
-    void SetWeddingDate(WeddingDate const & date);
-    WeddingDate const & GetWeddingDate() const;
 
     /* +000 */ u32 paid_inn_order_count : 6;
     /* +000 */ u32 unk_00_6 : 7;
