@@ -1,7 +1,5 @@
 #include "item.hh"
 
-// JP article text. The build emits .align 2, 0 after every declaration.
-
 char const gText_Item_Article_MoonDropGrass_Name[] =
     "ムーンドロップ草";
 

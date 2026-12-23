@@ -1,7 +1,5 @@
 #include "item.hh"
 
-// German article text. Keep declaration order synchronized with its catalog.
-
 char const gText_Item_Article_MoonDropGrass_Name[] =
     "Mondtropfengras";
 

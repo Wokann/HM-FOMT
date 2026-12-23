@@ -1,8 +1,6 @@
 #include "config.h"
 #include "item.hh"
 
-// US food text. Keep entry order and four-byte alignment to preserve ROM layout.
-
 char const gText_Item_Food_Turnip_Name[] =
     "Turnip";
 

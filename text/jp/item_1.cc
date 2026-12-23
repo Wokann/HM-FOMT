@@ -1,5 +1,6 @@
-// Default display text for invalid Item data.
+#include "item.hh"
 
+// Default display text for invalid Item data.
 static char const gBrokenToolName[] =
     "Broken Tool";
 
@@ -14,9 +15,6 @@ static char const gBrokenArticleName[] =
 
 static char const gBrokenShipmentName[] =
     "Broken Shipment";
-#include "item.hh"
-
-// JP tool text. The build emits .align 2, 0 after every declaration.
 
 char const gText_Item_Tool_IronSickle_Name[] =
     "鉄のカマ";

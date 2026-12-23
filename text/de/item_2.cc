@@ -1,8 +1,6 @@
 #include "config.h"
 #include "item.hh"
 
-// German food text. Keep declaration order synchronized with its catalog.
-
 char const gText_Item_Food_Turnip_Name[] =
     "Rübe";
 

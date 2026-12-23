@@ -1,3 +1,6 @@
+#include "item.hh"
+
+// Default display text for invalid Item data.
 static char const gBrokenToolName[] =
     "无效工具";
 
@@ -12,7 +15,6 @@ static char const gBrokenArticleName[] =
 
 static char const gBrokenShipmentName[] =
     "无效出货物";
-#include "item.hh"
 
 char const gText_Item_Tool_IronSickle_Name[] =
     "铁镰刀";

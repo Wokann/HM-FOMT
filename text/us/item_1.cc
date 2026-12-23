@@ -1,6 +1,7 @@
 #include "config.h"
-// Default display text for invalid Item data.
+#include "item.hh"
 
+// Default display text for invalid Item data.
 static char const gBrokenToolName[] =
     "Broken Tool";
 
@@ -15,9 +16,6 @@ static char const gBrokenArticleName[] =
 
 static char const gBrokenShipmentName[] =
     "Broken Shipment";
-#include "item.hh"
-
-// US tool text. Keep entry order and four-byte alignment to preserve ROM layout.
 
 char const gText_Item_Tool_IronSickle_Name[] =
     "Iron Sickle";

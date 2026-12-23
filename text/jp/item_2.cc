@@ -1,7 +1,5 @@
 #include "item.hh"
 
-// JP food text. The build emits .align 2, 0 after every declaration.
-
 char const gText_Item_Food_Turnip_Name[] =
     "かぶ";
 
