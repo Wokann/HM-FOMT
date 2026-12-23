@@ -723,7 +723,7 @@ Farmer::Farmer(Farmer const & other)
       unk_48_1D(other.unk_48_1D),
       consecutive_zero_fatigue_days(other.consecutive_zero_fatigue_days),
       deepest_mine_floor(other.deepest_mine_floor),
-      unk_4C_0F(other.unk_4C_0F),
+      mole_hit_count(other.mole_hit_count),
       days_since_first_rucksack_upgrade(other.days_since_first_rucksack_upgrade),
       held_item(other.held_item),
       held_tool(other.held_tool),

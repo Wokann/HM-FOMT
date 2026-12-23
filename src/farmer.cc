@@ -17,7 +17,7 @@ Farmer::Farmer(char const * player_name, GameDate const & birth_date)
       unk_48_1D(0),
       consecutive_zero_fatigue_days(0),
       deepest_mine_floor(0),
-      unk_4C_0F(0),
+      mole_hit_count(0),
       days_since_first_rucksack_upgrade(0)
 {
 }
@@ -219,9 +219,9 @@ EC unsigned int GetDeepestMineFloor(Farmer const & self)
     return self.deepest_mine_floor;
 }
 
-EC unsigned int func_0800E988(Farmer const & self)
+EC unsigned int GetFarmerMoleHitCount(Farmer const & self)
 {
-    return self.unk_4C_0F;
+    return self.mole_hit_count;
 }
 
 EC unsigned int GetDaysSinceFirstRucksackUpgrade(Farmer const & self)
@@ -502,11 +502,11 @@ EC bool UpdateDeepestMineFloor(Farmer & self, unsigned int floor)
     return false;
 }
 
-EC void func_0800EEF8(Farmer & self)
+EC void RecordFarmerMoleHit(Farmer & self)
 {
-    if (self.unk_4C_0F < 1000000000)
+    if (self.mole_hit_count < 1000000000)
     {
-        self.unk_4C_0F++;
+        self.mole_hit_count++;
     }
 }
 
