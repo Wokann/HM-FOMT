@@ -17,7 +17,7 @@ void EventScript_1254_FestivalEvent_FallHorseRace_SpectatorDialogue_Mary(void)
     {
         ShowTalkHeartIndicator(ENTITY_MARY);
     }
-    if (VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
+    if (VarGet(VAR_FALL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         SetTalkPortrait(TALK_PORTRAIT_MARY_NORMAL);
         ShowTalkMessage(gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Mary_ImGoingToBetTodayBut);

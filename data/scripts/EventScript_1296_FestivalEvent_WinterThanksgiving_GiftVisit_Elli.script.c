@@ -14,7 +14,7 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
     SetTalkNameplateCharacter(ENTITY_ELLI);
     if (IsPlayerHoldingNothing())
     {
-        if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI) == FALSE)
+        if (VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_ELLI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_ELLI);
@@ -79,7 +79,7 @@ void EventScript_1296_FestivalEvent_WinterThanksgiving_GiftVisit_Elli(void)
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, TRUE);
-            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, FALSE);
+            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, FALSE);
             AddMarriageCandidateLove(ENTITY_ELLI, 1000);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_ELLI)) != X(340))

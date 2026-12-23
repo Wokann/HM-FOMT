@@ -61,7 +61,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
         return 21;
     }
     if (season == SEASON_FALL && day == DAY_30
-        && save.event_state.pumpkin_festival_popuri_treat_visit_state != 2)
+        && save.event_state.pumpkin_festival_popuri_treat_visit_event_state != 2)
         return 17;
     MarriageCandidate const * popuri = save.npcs.GetMarriageCandidate(ENTITY_POPURI);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0

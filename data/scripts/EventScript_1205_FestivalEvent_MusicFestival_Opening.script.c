@@ -36,5 +36,5 @@ void EventScript_1205_FestivalEvent_MusicFestival_Opening(void)
     SetEntityEventScript(ENTITY_JEFF, EventScript_1206_FestivalEvent_MusicFestival_Dialogue_Jeff);
     SetEntityEventScript(ENTITY_SASHA, EventScript_1208_FestivalEvent_MusicFestival_Dialogue_Sasha);
     SetEntityEventScript(ENTITY_STU, EventScript_1212_FestivalEvent_MusicFestival_Dialogue_Stu);
-    VarSet(VAR_MUSIC_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_MUSIC_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
 }

@@ -58,5 +58,5 @@ void EventScript_1100_FestivalEvent_CookingFestival_Opening(void)
     SetEntityEventScript(ENTITY_MANNA, EventScript_1111_FestivalEvent_CookingFestival_PreJudgingDialogue_Manna);
     SetEntityEventScript(ENTITY_RICK, EventScript_1101_FestivalEvent_CookingFestival_PreJudgingDialogue_Rick);
     SetEntityEventScript(ENTITY_LILLIA, EventScript_1102_FestivalEvent_CookingFestival_PreJudgingDialogue_Lillia);
-    VarSet(VAR_COOKING_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_COOKING_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
 }

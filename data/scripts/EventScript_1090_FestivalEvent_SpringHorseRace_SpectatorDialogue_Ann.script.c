@@ -17,7 +17,7 @@ void EventScript_1090_FestivalEvent_SpringHorseRace_SpectatorDialogue_Ann(void)
     {
         ShowTalkHeartIndicator(ENTITY_ANN);
     }
-    if (VarGet(VAR_FESTIVAL_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
+    if (VarGet(VAR_SPRING_HORSE_RACE_PLAYER_ENTRY_SELECTED) == FESTIVAL_PLAYER_ENTRY_NOT_SELECTED)
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_NORMAL);
         ShowTalkMessage(gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Ann_HorsesFromYodelFarmAreRacing);

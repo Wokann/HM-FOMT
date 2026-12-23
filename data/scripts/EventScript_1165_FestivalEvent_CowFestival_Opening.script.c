@@ -58,7 +58,7 @@ void EventScript_1165_FestivalEvent_CowFestival_Opening(void)
     }
     EnableScriptedNpcControl();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_COW_FESTIVAL_SESSION_STATE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_COW_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
     SetEntityEventScript(ENTITY_RICK, EventScript_1166_FestivalEvent_CowFestival_PreJudgingDialogue_Rick);
     SetEntityEventScript(ENTITY_POPURI, EventScript_1167_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri);
     SetEntityEventScript(ENTITY_BARLEY, EventScript_1176_FestivalEvent_CowFestival_StartJudgingChoice_Barley);

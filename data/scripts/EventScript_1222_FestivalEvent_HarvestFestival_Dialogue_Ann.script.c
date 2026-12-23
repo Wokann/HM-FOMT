@@ -21,7 +21,7 @@ void EventScript_1222_FestivalEvent_HarvestFestival_Dialogue_Ann(void)
     {
         ShowTalkHeartIndicator(ENTITY_ANN);
     }
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ANN_AFRAID);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Ann_MyStomachIsntFullYetI);

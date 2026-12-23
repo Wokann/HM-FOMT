@@ -15,7 +15,7 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
     SetTalkNameplateCharacter(ENTITY_MARY);
     if (IsPlayerHoldingNothing())
     {
-        if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY) == FALSE)
+        if (VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_MARY_HAPPY);
             ShowTalkHeartIndicator(ENTITY_MARY);
@@ -80,7 +80,7 @@ void EventScript_1298_FestivalEvent_WinterThanksgiving_GiftVisit_Mary(void)
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_MARY, TRUE);
-            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, FALSE);
+            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_MARY, FALSE);
             AddMarriageCandidateLove(ENTITY_MARY, 1000);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_MARY)) != X(340))

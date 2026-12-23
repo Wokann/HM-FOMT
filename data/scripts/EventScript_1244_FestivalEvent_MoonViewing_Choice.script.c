@@ -7,7 +7,7 @@
 void EventScript_1244_FestivalEvent_MoonViewing_Choice(void)
 {
     int var_0, var_1, var_2, var_3, var_4, var_5, var_6, var_7, var_8, var_9;
-    switch (VarGet(VAR_FESTIVAL_MOON_VIEWING_PARTNER_INDEX))
+    switch (VarGet(VAR_MOON_VIEWING_FESTIVAL_PARTNER))
     {
         case FESTIVAL_MOON_VIEWING_PARTNER_KAREN:
             var_1 = ENTITY_KAREN;

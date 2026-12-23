@@ -311,58 +311,58 @@ struct GameEventState {
     u32 new_year_rice_cake_festival_event_state : 2;
     u32 event_guard_state_021 : 2;
 
-    u32 thanksgiving_gift_exchanged_with_karen : 1;
-    u32 thanksgiving_gift_exchanged_with_popuri : 1;
-    u32 thanksgiving_gift_exchanged_with_mary : 1;
-    u32 thanksgiving_gift_exchanged_with_elli : 1;
-    u32 thanksgiving_gift_exchanged_with_ann : 1;
+    u32 spring_thanksgiving_gift_exchanged_with_karen : 1;
+    u32 spring_thanksgiving_gift_exchanged_with_popuri : 1;
+    u32 spring_thanksgiving_gift_exchanged_with_mary : 1;
+    u32 spring_thanksgiving_gift_exchanged_with_elli : 1;
+    u32 spring_thanksgiving_gift_exchanged_with_ann : 1;
 
-    u32 festival_horse_race_invitation_event_state : 2;
-    u32 festival_horse_race_player_entry_selected : 1;
-    u32 spring_festival_horse_race_festival_active : 2;
-    u32 spring_festival_horse_race_result : 1;
+    u32 spring_horse_race_invitation_event_state : 2;
+    u32 spring_horse_race_player_entry_selected : 1;
+    u32 spring_horse_race_phase : 2;
+    u32 spring_horse_race_result : 1;
     u32 cooking_festival_invitation_event_state : 2;
-    u32 cooking_festival_active : 2;
+    u32 cooking_festival_phase : 2;
     u32 cooking_festival_dish_category : 3;
     u32 cooking_festival_completed : 2;
     u32 cooking_festival_player_entered : 1;
     u32 cooking_festival_player_dish_rating : 3;
     u32 frisbee_tournament_invitation_event_state : 2;
     u32 frisbee_tournament_player_dog_entry_selected : 1;
-    u32 beach_day_festival_active : 2;
+    u32 beach_day_festival_phase : 2;
     u32 frisbee_tournament_result : 1;
     u32 chicken_festival_invitation_event_state : 2;
     u32 chicken_festival_player_entry_selected : 1;
-    u32 chicken_festival_active : 2;
+    u32 chicken_festival_phase : 2;
     u32 chicken_festival_result : 1;
     u32 cow_festival_invitation_event_state : 2;
     u32 cow_festival_player_entry_selected : 1;
-    u32 cow_festival_session_state : 2;
-    u32 cow_festival_player_result : 1;
-    u32 fireworks_festival_active : 2;
+    u32 cow_festival_phase : 2;
+    u32 cow_festival_result : 1;
+    u32 fireworks_festival_phase : 2;
     u32 fireworks_festival_partner : 3;
     u32 music_festival_invitation_event_state : 2;
     u32 music_festival_player_performance_accepted : 1;
-    u32 music_festival_active : 2;
+    u32 music_festival_phase : 2;
     u32 harvest_festival_invitation_event_state : 2;
-    u32 harvest_festival_active : 2;
-    u32 harvest_festival_contributed_ingredient_accepted : 1;
+    u32 harvest_festival_phase : 2;
+    u32 harvest_festival_ingredient_accepted : 1;
     u32 harvest_festival_session_phase : 1;
     u32 daily_reset_event_flag : 1;
     u32 moon_viewing_festival_event_state : 2;
     bool unmapped_festival_flag : 1;
 
-    u32 fall_festival_horse_race_invitation_event_state : 2;
-    u32 fall_festival_horse_race_player_entry_selected : 1;
-    u32 fall_festival_horse_race_festival_active : 2;
-    u32 fall_festival_horse_race_result : 1;
+    u32 fall_horse_race_invitation_event_state : 2;
+    u32 fall_horse_race_player_entry_selected : 1;
+    u32 fall_horse_race_phase : 2;
+    u32 fall_horse_race_result : 1;
     u32 sheep_festival_invitation_event_state : 2;
     u32 sheep_festival_player_entry_selected : 1;
-    u32 sheep_festival_active : 2;
+    u32 sheep_festival_phase : 2;
     u32 sheep_festival_result : 1;
-    u32 pumpkin_festival_may_treat_visit_state : 2;
-    u32 pumpkin_festival_stu_treat_visit_state : 2;
-    u32 pumpkin_festival_popuri_treat_visit_state : 2;
+    u32 pumpkin_festival_may_treat_visit_event_state : 2;
+    u32 pumpkin_festival_stu_treat_visit_event_state : 2;
+    u32 pumpkin_festival_popuri_treat_visit_event_state : 2;
     u32 pumpkin_festival_farmhouse_spouse_event_state : 2;
 
     u32 winter_thanksgiving_popuri_visit_event_state : 2;
@@ -378,17 +378,17 @@ struct GameEventState {
     u32 winter_thanksgiving_farmhouse_spouse_gift_event_state : 2;
     u32 daily_event_guard_state : 2;
 
-    u32 festival_starry_night_host_index : 3;
+    u32 starry_night_host : 3;
     u32 starry_night_popuri_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_ann_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_elli_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_karen_invitation_handled : 1; // Preserved by the native constructor.
     u32 starry_night_mary_invitation_handled : 1; // Preserved by the native constructor.
-    u32 starry_night_popuri_event_state : 2;
-    u32 starry_night_ann_event_state : 2;
-    u32 starry_night_elli_event_state : 2;
-    u32 starry_night_karen_event_state : 2;
-    u32 starry_night_mary_event_state : 2;
+    u32 starry_night_popuri_household_event_state : 2;
+    u32 starry_night_ann_household_event_state : 2;
+    u32 starry_night_elli_household_event_state : 2;
+    u32 starry_night_karen_household_event_state : 2;
+    u32 starry_night_mary_household_event_state : 2;
     u32 starry_night_farmhouse_spouse_event_state : 2;
 
     u32 thomas_stocking_delivery_event_state : 2;
@@ -521,7 +521,7 @@ struct GameEventState {
     u32 mary_and_gray_rival_wedding_routing_state : 1;
     u32 elli_and_doctor_rival_wedding_routing_state : 1;
     u32 ann_and_cliff_rival_wedding_routing_state : 1;
-    u32 festival_moon_viewing_partner_index : 3;
+    u32 moon_viewing_festival_partner : 3;
     u32 wedding_anniversaries_elapsed : 6;
 };
 

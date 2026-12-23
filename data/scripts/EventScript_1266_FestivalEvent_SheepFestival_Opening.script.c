@@ -56,7 +56,7 @@ void EventScript_1266_FestivalEvent_SheepFestival_Opening(void)
     }
     EnableScriptedNpcControl();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_SHEEP_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_SHEEP_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
     SetEntityEventScript(ENTITY_RICK, EventScript_1267_FestivalEvent_SheepFestival_PreJudgingDialogue_Rick);
     SetEntityEventScript(ENTITY_KAREN, EventScript_1269_FestivalEvent_SheepFestival_PreJudgingDialogue_Karen);
     SetEntityEventScript(ENTITY_BARLEY, EventScript_1276_FestivalEvent_SheepFestival_StartJudgingChoice_Barley);

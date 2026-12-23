@@ -12,7 +12,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
     SetEntityFacing(ENTITY_CARTER, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     if (VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_03)
     {
-        VarSet(VAR_MUSIC_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+        VarSet(VAR_MUSIC_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
         JumpToScript(EventScript_1204_FestivalEvent_MusicFestival_EntryCheck_Carter);
     }
     OpenTalkWindow();

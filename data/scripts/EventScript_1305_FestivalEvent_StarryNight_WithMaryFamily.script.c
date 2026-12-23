@@ -73,7 +73,7 @@ void EventScript_1305_FestivalEvent_StarryNight_WithMaryFamily(void)
     CloseTalkWindow();
     RemoveEventIcon(EVENT_ICON_SLOT_0);
     RemoveEventIcon(EVENT_ICON_SLOT_1);
-    VarSet(VAR_STARRY_NIGHT_MARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-    VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_NONE);
+    VarSet(VAR_STARRY_NIGHT_MARY_HOUSEHOLD_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_NONE);
     JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
 }

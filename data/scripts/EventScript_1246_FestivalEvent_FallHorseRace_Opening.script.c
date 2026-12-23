@@ -57,7 +57,7 @@ void EventScript_1246_FestivalEvent_FallHorseRace_Opening(void)
     }
     EnableScriptedNpcControl();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_FALL_HORSE_RACE_PHASE, FESTIVAL_PHASE_INITIAL);
     SetEntityEventScript(ENTITY_THOMAS, EventScript_1255_FestivalEvent_FallHorseRace_SpectatorDialogue_Thomas);
     SetEntityEventScript(ENTITY_BARLEY, EventScript_1263_FestivalEvent_FallHorseRace_SpectatorDialogue_Barley);
     SetEntityEventScript(ENTITY_SAIBARA, EventScript_1261_FestivalEvent_FallHorseRace_SpectatorDialogue_Saibara);

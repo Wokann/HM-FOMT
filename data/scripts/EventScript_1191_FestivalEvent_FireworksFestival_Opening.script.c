@@ -43,5 +43,5 @@ void EventScript_1191_FestivalEvent_FireworksFestival_Opening(void)
     SetEntityEventScript(ENTITY_MARY, EventScript_1199_FestivalEvent_FireworksFestival_Invitation_Mary);
     SetEntityEventScript(ENTITY_RICK, EventScript_1193_FestivalEvent_FireworksFestival_Dialogue_Rick);
     SetEntityEventScript(ENTITY_POPURI, EventScript_1194_FestivalEvent_FireworksFestival_Invitation_Popuri);
-    VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
 }

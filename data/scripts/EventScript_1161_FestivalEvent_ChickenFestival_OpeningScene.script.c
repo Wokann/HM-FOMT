@@ -41,7 +41,7 @@ void EventScript_1161_FestivalEvent_ChickenFestival_OpeningScene(void)
     }
     EnableScriptedNpcControl();
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_CHICKEN_FESTIVAL_ACTIVE, FESTIVAL_PHASE_INITIAL);
+    VarSet(VAR_CHICKEN_FESTIVAL_PHASE, FESTIVAL_PHASE_INITIAL);
     SetEntityEventScript(ENTITY_RICK, EventScript_1147_FestivalEvent_ChickenFestival_Opening);
     SetEntityEventScript(ENTITY_BARLEY, EventScript_1153_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley);
     SetEntityEventScript(ENTITY_SAIBARA, EventScript_1152_FestivalEvent_ChickenFestival_PreTournamentDialogue_Saibara);

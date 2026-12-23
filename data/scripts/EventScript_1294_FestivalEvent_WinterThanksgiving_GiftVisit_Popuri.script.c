@@ -14,7 +14,7 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
     SetTalkNameplateCharacter(ENTITY_POPURI);
     if (IsPlayerHoldingNothing())
     {
-        if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI) == FALSE)
+        if (VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
             ShowTalkHeartIndicator(ENTITY_POPURI);
@@ -79,7 +79,7 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_POPURI, TRUE);
-            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, FALSE);
+            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_POPURI, FALSE);
             AddMarriageCandidateLove(ENTITY_POPURI, 1000);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_POPURI)) != X(340))

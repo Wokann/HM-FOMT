@@ -23,7 +23,7 @@ void EventScript_1180_FestivalEvent_CowFestival_PostJudgingDialogue_Doctor(void)
     }
     else
     {
-        if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
+        if (VarGet(VAR_COW_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
         {
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);

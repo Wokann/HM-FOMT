@@ -59,7 +59,7 @@ void EventScript_0143_LocationTransition_ExitChurchWithEventStateCleanupAndMusic
                             }
                             else
                             {
-                                if (VarGet(VAR_MUSIC_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                if (VarGet(VAR_MUSIC_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                                 {
                                     SetEntityFacing(ENTITY_CARTER, FACING_DOWN);
                                     OpenTalkWindow();

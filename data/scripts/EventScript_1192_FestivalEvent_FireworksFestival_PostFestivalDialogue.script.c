@@ -104,7 +104,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
             ClearEntityEventScript(ENTITY_MARY);
             ClearEntityEventScript(ENTITY_RICK);
             ClearEntityEventScript(ENTITY_POPURI);
-            VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+            VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
         }
         else
         {
@@ -124,7 +124,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
             ClearEntityEventScript(ENTITY_MARY);
             ClearEntityEventScript(ENTITY_RICK);
             ClearEntityEventScript(ENTITY_POPURI);
-            VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+            VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
         }
     }
     else
@@ -174,7 +174,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                 ClearEntityEventScript(ENTITY_MARY);
                 ClearEntityEventScript(ENTITY_RICK);
                 ClearEntityEventScript(ENTITY_POPURI);
-                VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
             }
             else
             {
@@ -193,7 +193,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                 ClearEntityEventScript(ENTITY_MARY);
                 ClearEntityEventScript(ENTITY_RICK);
                 ClearEntityEventScript(ENTITY_POPURI);
-                VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
             }
         }
         else
@@ -243,7 +243,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                     ClearEntityEventScript(ENTITY_MARY);
                     ClearEntityEventScript(ENTITY_RICK);
                     ClearEntityEventScript(ENTITY_POPURI);
-                    VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                    VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                 }
                 else
                 {
@@ -262,7 +262,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                     ClearEntityEventScript(ENTITY_MARY);
                     ClearEntityEventScript(ENTITY_RICK);
                     ClearEntityEventScript(ENTITY_POPURI);
-                    VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                    VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                 }
             }
             else
@@ -312,7 +312,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                         ClearEntityEventScript(ENTITY_MARY);
                         ClearEntityEventScript(ENTITY_RICK);
                         ClearEntityEventScript(ENTITY_POPURI);
-                        VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                        VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                     }
                     else
                     {
@@ -331,7 +331,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                         ClearEntityEventScript(ENTITY_MARY);
                         ClearEntityEventScript(ENTITY_RICK);
                         ClearEntityEventScript(ENTITY_POPURI);
-                        VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                        VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                     }
                 }
                 else
@@ -382,7 +382,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                             ClearEntityEventScript(ENTITY_MARY);
                             ClearEntityEventScript(ENTITY_RICK);
                             ClearEntityEventScript(ENTITY_POPURI);
-                            VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                            VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                         }
                         else
                         {
@@ -401,7 +401,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                             ClearEntityEventScript(ENTITY_MARY);
                             ClearEntityEventScript(ENTITY_RICK);
                             ClearEntityEventScript(ENTITY_POPURI);
-                            VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                            VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                         }
                     }
                     else
@@ -433,7 +433,7 @@ void EventScript_1192_FestivalEvent_FireworksFestival_PostFestivalDialogue(void)
                         ClearEntityEventScript(ENTITY_MARY);
                         ClearEntityEventScript(ENTITY_RICK);
                         ClearEntityEventScript(ENTITY_POPURI);
-                        VarSet(VAR_FIREWORKS_FESTIVAL_ACTIVE, FESTIVAL_PHASE_ADVANCED);
+                        VarSet(VAR_FIREWORKS_FESTIVAL_PHASE, FESTIVAL_PHASE_ADVANCED);
                     }
                 }
             }

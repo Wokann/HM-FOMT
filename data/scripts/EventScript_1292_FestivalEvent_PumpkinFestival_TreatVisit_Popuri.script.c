@@ -7,7 +7,7 @@
 void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
 {
     int var_0, var_1;
-    VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     switch (GetPlayerHeldItemKind())
     {
         case HELD_ITEM_KIND_FOOD:
@@ -53,7 +53,7 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
         }
         ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_IThinkItsUnfairThatOnly);
         CloseTalkWindow();
-        VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+        VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
     }
     else
     {
@@ -68,7 +68,7 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
             }
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriAsksForCandy);
             CloseTalkWindow();
-            VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+            VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
         }
         else
         {
@@ -98,7 +98,7 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
                 WaitForEntityMovement(ENTITY_POPURI);
                 SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
                 MoveEntityOffMap(ENTITY_POPURI);
-                VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 RefreshAllNpcSchedules();
             }
             else
@@ -111,7 +111,7 @@ void EventScript_1292_FestivalEvent_PumpkinFestival_TreatVisit_Popuri(void)
                 }
                 ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_AreYouTryingToTrickMe);
                 CloseTalkWindow();
-                VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
+                VarSet(VAR_PUMPKIN_FESTIVAL_POPURI_TREAT_VISIT_EVENT_STATE, EVENT_LIFECYCLE_NOT_STARTED);
             }
         }
     }

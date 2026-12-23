@@ -235,7 +235,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             break;
                         case ITEM_FOOD_COOKIES:
                         case ITEM_FOOD_CHOCOLATE_COOKIES:
-                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI) == FALSE)
+                            if (VarGet(VAR_SEASON) == SEASON_SPRING && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI) == FALSE)
                             {
                                 var_0 = NPC_INTERACTION_THANKSGIVING_GIFT;
                             }
@@ -643,7 +643,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_ELLI_NORMAL);
                                 ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingRivalSpouseGiftResponse);
-                                VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
+                                VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                             }
                             else
                             {
@@ -652,7 +652,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                                     ShowTalkHeartIndicator(ENTITY_ELLI);
                                     ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingPlayerSpouseGiftResponse);
-                                    VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
+                                    VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                                 }
                                 else
                                 {
@@ -664,7 +664,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             ShowTalkHeartIndicator(ENTITY_ELLI);
                                         }
                                         ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingWithoutPriorWinterGiftResponse);
-                                        VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
+                                        VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                                     }
                                     else
                                     {
@@ -677,7 +677,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                                             }
                                             ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse);
                                             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_ELLI, FALSE);
-                                            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
+                                            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_ELLI, TRUE);
                                         }
                                     }
                                 }
@@ -886,7 +886,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED) == FALSE && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_NONE)
+                if (VarGet(VAR_SEASON) == SEASON_WINTER && VarGet(VAR_DAY) == DAY_23 && (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE && VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_SINGLE)) && GetMarriageCandidateLove(ENTITY_ELLI) >= LOVE_HEART_GREEN_MIN && VarGet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED) == FALSE && VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_NONE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                     ShowTalkHeartIndicator(ENTITY_ELLI);
@@ -898,7 +898,7 @@ void EventScript_1018_NPCEvent_Elli_DialogueAndGiftResponses(void)
                             SetTalkPortrait(TALK_PORTRAIT_ELLI_BLUSHING);
                             ShowTalkHeartIndicator(ENTITY_ELLI);
                             ShowTalkMessage(gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationAccepted);
-                            VarSet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX, STARRY_NIGHT_HOST_ELLI_HOUSEHOLD);
+                            VarSet(VAR_STARRY_NIGHT_HOST, STARRY_NIGHT_HOST_ELLI_HOUSEHOLD);
                             VarSet(VAR_STARRY_NIGHT_ELLI_INVITATION_HANDLED, TRUE);
                             break;
                         case CHOICE_OPTION_2:

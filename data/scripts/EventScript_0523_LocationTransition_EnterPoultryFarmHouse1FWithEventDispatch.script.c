@@ -30,7 +30,7 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
             {
                 if (var_1 == SEASON_WINTER && var_2 == DAY_24)
                 {
-                    if (VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD)
+                    if (VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD)
                     {
                         if (var_4 >= 18)
                         {
@@ -153,7 +153,7 @@ void EventScript_0523_LocationTransition_EnterPoultryFarmHouse1FWithEventDispatc
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_POULTRY_FARM_HOUSE_1F, X(120), Y(208));
             SetEntityPosition(ENTITY_PLAYER, X(120), Y(208), FACING_UP);
-            if (var_1 == SEASON_WINTER && var_2 == DAY_24 && VarGet(VAR_FESTIVAL_STARRY_NIGHT_HOST_INDEX) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD)
+            if (var_1 == SEASON_WINTER && var_2 == DAY_24 && VarGet(VAR_STARRY_NIGHT_HOST) == STARRY_NIGHT_HOST_POPURI_HOUSEHOLD)
             {
                 if (var_4 >= 18)
                 {

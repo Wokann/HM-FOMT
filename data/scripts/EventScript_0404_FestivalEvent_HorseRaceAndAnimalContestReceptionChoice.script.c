@@ -11,7 +11,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
     var_2 = VarGet(VAR_MINUTE);
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_UP)
     {
-        if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL || VarGet(VAR_FALL_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+        if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL || VarGet(VAR_FALL_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
         {
             if (!(var_1 == 18 && var_2 == 1))
             {
@@ -56,26 +56,26 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                                         PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
                                         break;
                                     case FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_WON:
-                                        if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                        if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
                                         {
-                                            VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
+                                            VarSet(VAR_SPRING_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
                                             JumpToScript(EventScript_1098_FestivalEvent_SpringHorseRace_PlayerVictory);
                                         }
                                         else
                                         {
-                                            VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
+                                            VarSet(VAR_FALL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
                                             JumpToScript(EventScript_1264_FestivalEvent_FallHorseRace_PlayerVictory);
                                         }
                                         break;
                                     case FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST:
-                                        if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                        if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
                                         {
-                                            VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
+                                            VarSet(VAR_SPRING_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
                                             JumpToScript(EventScript_1081_FestivalEvent_SpringHorseRace_Competition);
                                         }
                                         else
                                         {
-                                            VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
+                                            VarSet(VAR_FALL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
                                             JumpToScript(EventScript_1247_FestivalEvent_FallHorseRace_Competition);
                                         }
                                         break;
@@ -110,26 +110,26 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                                 PlayBGM(AUDIO_START_WEAK, AUDIO_BGM_FESTIVAL);
                                 break;
                             case FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_WON:
-                                if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
                                 {
-                                    VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
+                                    VarSet(VAR_SPRING_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
                                     JumpToScript(EventScript_1098_FestivalEvent_SpringHorseRace_PlayerVictory);
                                 }
                                 else
                                 {
-                                    VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
+                                    VarSet(VAR_FALL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_WON);
                                     JumpToScript(EventScript_1264_FestivalEvent_FallHorseRace_PlayerVictory);
                                 }
                                 break;
                             case FESTIVAL_HORSE_RACE_INTERFACE_PLAYER_LOST:
-                                if (VarGet(VAR_SPRING_FESTIVAL_HORSE_RACE_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                                if (VarGet(VAR_SPRING_HORSE_RACE_PHASE) == FESTIVAL_PHASE_INITIAL)
                                 {
-                                    VarSet(VAR_SPRING_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
+                                    VarSet(VAR_SPRING_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
                                     JumpToScript(EventScript_1081_FestivalEvent_SpringHorseRace_Competition);
                                 }
                                 else
                                 {
-                                    VarSet(VAR_FALL_FESTIVAL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
+                                    VarSet(VAR_FALL_HORSE_RACE_RESULT, FESTIVAL_HORSE_RACE_RESULT_NOT_WON);
                                     JumpToScript(EventScript_1247_FestivalEvent_FallHorseRace_Competition);
                                 }
                                 break;
@@ -229,7 +229,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
         }
         else
         {
-            if (VarGet(VAR_COW_FESTIVAL_SESSION_STATE) == FESTIVAL_PHASE_INITIAL)
+            if (VarGet(VAR_COW_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
             {
                 if (!(var_1 == 18 && var_2 == 1))
                 {
@@ -264,9 +264,9 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
                             SetEntityFacing(ENTITY_BARLEY, FACING_DOWN);
                             if (GetAnimalAffection(ANIMAL_KIND_COW, var_4) >= 200)
                             {
-                                VarSet(VAR_COW_FESTIVAL_PLAYER_RESULT, FESTIVAL_CONTEST_RESULT_WON);
+                                VarSet(VAR_COW_FESTIVAL_RESULT, FESTIVAL_CONTEST_RESULT_WON);
                             }
-                            if (VarGet(VAR_COW_FESTIVAL_PLAYER_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
+                            if (VarGet(VAR_COW_FESTIVAL_RESULT) == FESTIVAL_CONTEST_RESULT_WON)
                             {
                                 JumpToScript(EventScript_1190_FestivalEvent_CowFestival_PlayerVictory);
                             }
@@ -300,7 +300,7 @@ void EventScript_0404_FestivalEvent_HorseRaceAndAnimalContestReceptionChoice(voi
             }
             else
             {
-                if (VarGet(VAR_SHEEP_FESTIVAL_ACTIVE) == FESTIVAL_PHASE_INITIAL)
+                if (VarGet(VAR_SHEEP_FESTIVAL_PHASE) == FESTIVAL_PHASE_INITIAL)
                 {
                     if (!(var_1 == 18 && var_2 == 1))
                     {

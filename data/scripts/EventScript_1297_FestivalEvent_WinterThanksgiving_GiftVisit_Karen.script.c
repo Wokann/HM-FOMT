@@ -14,7 +14,7 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
     SetTalkNameplateCharacter(ENTITY_KAREN);
     if (IsPlayerHoldingNothing())
     {
-        if (VarGet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN) == FALSE)
+        if (VarGet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN) == FALSE)
         {
             SetTalkPortrait(TALK_PORTRAIT_KAREN_HAPPY);
             ShowTalkHeartIndicator(ENTITY_KAREN);
@@ -79,7 +79,7 @@ void EventScript_1297_FestivalEvent_WinterThanksgiving_GiftVisit_Karen(void)
                 }
             }
             VarSet(VAR_WINTER_THANKSGIVING_GIFT_RECEIVED_FROM_KAREN, TRUE);
-            VarSet(VAR_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, FALSE);
+            VarSet(VAR_SPRING_THANKSGIVING_GIFT_EXCHANGED_WITH_KAREN, FALSE);
             AddMarriageCandidateLove(ENTITY_KAREN, 1000);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_HOLDING_ITEM);
             if (X(GetEntityX(ENTITY_KAREN)) != X(340))

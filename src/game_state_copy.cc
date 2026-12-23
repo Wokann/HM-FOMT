@@ -354,58 +354,58 @@ GameEventState::GameEventState(GameEventState const & other)
     new_year_rice_cake_festival_event_state = other.new_year_rice_cake_festival_event_state;
     event_guard_state_021 = other.event_guard_state_021;
 
-    thanksgiving_gift_exchanged_with_karen = other.thanksgiving_gift_exchanged_with_karen;
-    thanksgiving_gift_exchanged_with_popuri = other.thanksgiving_gift_exchanged_with_popuri;
-    thanksgiving_gift_exchanged_with_mary = other.thanksgiving_gift_exchanged_with_mary;
-    thanksgiving_gift_exchanged_with_elli = other.thanksgiving_gift_exchanged_with_elli;
-    thanksgiving_gift_exchanged_with_ann = other.thanksgiving_gift_exchanged_with_ann;
+    spring_thanksgiving_gift_exchanged_with_karen = other.spring_thanksgiving_gift_exchanged_with_karen;
+    spring_thanksgiving_gift_exchanged_with_popuri = other.spring_thanksgiving_gift_exchanged_with_popuri;
+    spring_thanksgiving_gift_exchanged_with_mary = other.spring_thanksgiving_gift_exchanged_with_mary;
+    spring_thanksgiving_gift_exchanged_with_elli = other.spring_thanksgiving_gift_exchanged_with_elli;
+    spring_thanksgiving_gift_exchanged_with_ann = other.spring_thanksgiving_gift_exchanged_with_ann;
 
-    festival_horse_race_invitation_event_state = other.festival_horse_race_invitation_event_state;
-    festival_horse_race_player_entry_selected = other.festival_horse_race_player_entry_selected;
-    spring_festival_horse_race_festival_active = other.spring_festival_horse_race_festival_active;
-    spring_festival_horse_race_result = other.spring_festival_horse_race_result;
+    spring_horse_race_invitation_event_state = other.spring_horse_race_invitation_event_state;
+    spring_horse_race_player_entry_selected = other.spring_horse_race_player_entry_selected;
+    spring_horse_race_phase = other.spring_horse_race_phase;
+    spring_horse_race_result = other.spring_horse_race_result;
     cooking_festival_invitation_event_state = other.cooking_festival_invitation_event_state;
-    cooking_festival_active = other.cooking_festival_active;
+    cooking_festival_phase = other.cooking_festival_phase;
     cooking_festival_dish_category = other.cooking_festival_dish_category;
     cooking_festival_completed = other.cooking_festival_completed;
     cooking_festival_player_entered = other.cooking_festival_player_entered;
     cooking_festival_player_dish_rating = other.cooking_festival_player_dish_rating;
     frisbee_tournament_invitation_event_state = other.frisbee_tournament_invitation_event_state;
     frisbee_tournament_player_dog_entry_selected = other.frisbee_tournament_player_dog_entry_selected;
-    beach_day_festival_active = other.beach_day_festival_active;
+    beach_day_festival_phase = other.beach_day_festival_phase;
     frisbee_tournament_result = other.frisbee_tournament_result;
     chicken_festival_invitation_event_state = other.chicken_festival_invitation_event_state;
     chicken_festival_player_entry_selected = other.chicken_festival_player_entry_selected;
-    chicken_festival_active = other.chicken_festival_active;
+    chicken_festival_phase = other.chicken_festival_phase;
     chicken_festival_result = other.chicken_festival_result;
     cow_festival_invitation_event_state = other.cow_festival_invitation_event_state;
     cow_festival_player_entry_selected = other.cow_festival_player_entry_selected;
-    cow_festival_session_state = other.cow_festival_session_state;
-    cow_festival_player_result = other.cow_festival_player_result;
-    fireworks_festival_active = other.fireworks_festival_active;
+    cow_festival_phase = other.cow_festival_phase;
+    cow_festival_result = other.cow_festival_result;
+    fireworks_festival_phase = other.fireworks_festival_phase;
     fireworks_festival_partner = other.fireworks_festival_partner;
     music_festival_invitation_event_state = other.music_festival_invitation_event_state;
     music_festival_player_performance_accepted = other.music_festival_player_performance_accepted;
-    music_festival_active = other.music_festival_active;
+    music_festival_phase = other.music_festival_phase;
     harvest_festival_invitation_event_state = other.harvest_festival_invitation_event_state;
-    harvest_festival_active = other.harvest_festival_active;
-    harvest_festival_contributed_ingredient_accepted = other.harvest_festival_contributed_ingredient_accepted;
+    harvest_festival_phase = other.harvest_festival_phase;
+    harvest_festival_ingredient_accepted = other.harvest_festival_ingredient_accepted;
     harvest_festival_session_phase = other.harvest_festival_session_phase;
     daily_reset_event_flag = other.daily_reset_event_flag;
     moon_viewing_festival_event_state = other.moon_viewing_festival_event_state;
     unmapped_festival_flag = other.unmapped_festival_flag;
 
-    fall_festival_horse_race_invitation_event_state = other.fall_festival_horse_race_invitation_event_state;
-    fall_festival_horse_race_player_entry_selected = other.fall_festival_horse_race_player_entry_selected;
-    fall_festival_horse_race_festival_active = other.fall_festival_horse_race_festival_active;
-    fall_festival_horse_race_result = other.fall_festival_horse_race_result;
+    fall_horse_race_invitation_event_state = other.fall_horse_race_invitation_event_state;
+    fall_horse_race_player_entry_selected = other.fall_horse_race_player_entry_selected;
+    fall_horse_race_phase = other.fall_horse_race_phase;
+    fall_horse_race_result = other.fall_horse_race_result;
     sheep_festival_invitation_event_state = other.sheep_festival_invitation_event_state;
     sheep_festival_player_entry_selected = other.sheep_festival_player_entry_selected;
-    sheep_festival_active = other.sheep_festival_active;
+    sheep_festival_phase = other.sheep_festival_phase;
     sheep_festival_result = other.sheep_festival_result;
-    pumpkin_festival_may_treat_visit_state = other.pumpkin_festival_may_treat_visit_state;
-    pumpkin_festival_stu_treat_visit_state = other.pumpkin_festival_stu_treat_visit_state;
-    pumpkin_festival_popuri_treat_visit_state = other.pumpkin_festival_popuri_treat_visit_state;
+    pumpkin_festival_may_treat_visit_event_state = other.pumpkin_festival_may_treat_visit_event_state;
+    pumpkin_festival_stu_treat_visit_event_state = other.pumpkin_festival_stu_treat_visit_event_state;
+    pumpkin_festival_popuri_treat_visit_event_state = other.pumpkin_festival_popuri_treat_visit_event_state;
     pumpkin_festival_farmhouse_spouse_event_state = other.pumpkin_festival_farmhouse_spouse_event_state;
 
     winter_thanksgiving_popuri_visit_event_state = other.winter_thanksgiving_popuri_visit_event_state;
@@ -422,17 +422,17 @@ GameEventState::GameEventState(GameEventState const & other)
         other.winter_thanksgiving_farmhouse_spouse_gift_event_state;
     daily_event_guard_state = other.daily_event_guard_state;
 
-    festival_starry_night_host_index = other.festival_starry_night_host_index;
+    starry_night_host = other.starry_night_host;
     starry_night_popuri_invitation_handled = other.starry_night_popuri_invitation_handled;
     starry_night_ann_invitation_handled = other.starry_night_ann_invitation_handled;
     starry_night_elli_invitation_handled = other.starry_night_elli_invitation_handled;
     starry_night_karen_invitation_handled = other.starry_night_karen_invitation_handled;
     starry_night_mary_invitation_handled = other.starry_night_mary_invitation_handled;
-    starry_night_popuri_event_state = other.starry_night_popuri_event_state;
-    starry_night_ann_event_state = other.starry_night_ann_event_state;
-    starry_night_elli_event_state = other.starry_night_elli_event_state;
-    starry_night_karen_event_state = other.starry_night_karen_event_state;
-    starry_night_mary_event_state = other.starry_night_mary_event_state;
+    starry_night_popuri_household_event_state = other.starry_night_popuri_household_event_state;
+    starry_night_ann_household_event_state = other.starry_night_ann_household_event_state;
+    starry_night_elli_household_event_state = other.starry_night_elli_household_event_state;
+    starry_night_karen_household_event_state = other.starry_night_karen_household_event_state;
+    starry_night_mary_household_event_state = other.starry_night_mary_household_event_state;
     starry_night_farmhouse_spouse_event_state = other.starry_night_farmhouse_spouse_event_state;
 
     thomas_stocking_delivery_event_state = other.thomas_stocking_delivery_event_state;
@@ -577,7 +577,7 @@ GameEventState::GameEventState(GameEventState const & other)
     mary_and_gray_rival_wedding_routing_state = other.mary_and_gray_rival_wedding_routing_state;
     elli_and_doctor_rival_wedding_routing_state = other.elli_and_doctor_rival_wedding_routing_state;
     ann_and_cliff_rival_wedding_routing_state = other.ann_and_cliff_rival_wedding_routing_state;
-    festival_moon_viewing_partner_index = other.festival_moon_viewing_partner_index;
+    moon_viewing_festival_partner = other.moon_viewing_festival_partner;
     wedding_anniversaries_elapsed = other.wedding_anniversaries_elapsed;
 }
 

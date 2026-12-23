@@ -21,7 +21,7 @@ void EventScript_1226_FestivalEvent_HarvestFestival_Dialogue_Elli(void)
     {
         ShowTalkHeartIndicator(ENTITY_ELLI);
     }
-    if (VarGet(VAR_HARVEST_FESTIVAL_CONTRIBUTED_INGREDIENT_ACCEPTED) == TRUE)
+    if (VarGet(VAR_HARVEST_FESTIVAL_INGREDIENT_ACCEPTED) == TRUE)
     {
         SetTalkPortrait(TALK_PORTRAIT_ELLI_ANGRY);
         ShowTalkMessage(gText_FestivalEvent_HarvestFestival_Dialogue_Elli_CommentsAfterAcceptedPlayerContribution);
