@@ -69,7 +69,7 @@ void EventScript_0864_FamilyEvent_HarvestGoddess_ChildFirstSteps(void)
     SetEntityFacing(ENTITY_CHILD, FACING_DOWN);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildFirstSteps_ChildRespondsAfterStanding);
     CloseTalkWindow();
     OpenTalkWindow();

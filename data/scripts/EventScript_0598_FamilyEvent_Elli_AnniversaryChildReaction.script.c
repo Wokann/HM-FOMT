@@ -13,7 +13,7 @@ void EventScript_0598_FamilyEvent_Elli_AnniversaryChildReaction(void)
             SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_CHILD);
-            SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
             ShowTalkMessage(gText_FamilyEvent_Elli_AnniversaryChildReaction);
             CloseTalkWindow();
             MarkNpcSpokenTo(ENTITY_CHILD);

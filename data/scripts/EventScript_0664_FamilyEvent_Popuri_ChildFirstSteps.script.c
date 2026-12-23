@@ -37,7 +37,7 @@ void EventScript_0664_FamilyEvent_Popuri_ChildFirstSteps(void)
     CloseTalkWindow();
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     ShowTalkMessage(gText_FamilyEvent_Popuri_ChildFirstSteps_ChildBabblesBeforeWalking);
     CloseTalkWindow();
     SetEntityFacing(ENTITY_PLAYER, FACING_LEFT);

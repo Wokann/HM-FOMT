@@ -42,7 +42,7 @@ void EventScript_0866_FamilyEvent_HarvestGoddess_ChildInjury(void)
     WaitFrames(60);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
-    SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
     ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildInjury_ChildCriesFromBedFall);
     CloseTalkWindow();
     WaitFrames(60);
@@ -94,7 +94,7 @@ void EventScript_0866_FamilyEvent_HarvestGoddess_ChildInjury(void)
     WaitFrames(60);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_ChildInjury_ChildRespondsAfterHealing);
     CloseTalkWindow();
     OpenTalkWindow();

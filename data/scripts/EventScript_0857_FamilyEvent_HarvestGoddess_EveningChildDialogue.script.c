@@ -13,7 +13,7 @@ void EventScript_0857_FamilyEvent_HarvestGoddess_EveningChildDialogue(void)
             SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_CHILD);
-            SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
             ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_EveningChildDialogue_ChildResponse);
             CloseTalkWindow();
             MarkNpcSpokenTo(ENTITY_CHILD);

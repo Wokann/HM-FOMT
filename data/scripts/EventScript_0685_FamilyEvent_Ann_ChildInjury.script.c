@@ -46,7 +46,7 @@ void EventScript_0685_FamilyEvent_Ann_ChildInjury(void)
     CloseTalkWindow();
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
-    SetTalkPortrait(TALK_PORTRAIT_BABY_CRYING);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_CRYING);
     ShowTalkMessage(gText_FamilyEvent_Ann_ChildInjury_ChildCriesAfterFall);
     CloseTalkWindow();
     OpenTalkWindow();
@@ -129,7 +129,7 @@ void EventScript_0685_FamilyEvent_Ann_ChildInjury(void)
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_CHILD);
-            SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
             ShowTalkMessage(gText_FamilyEvent_Ann_ChildInjury_ChildCallsPlayerDa);
             CloseTalkWindow();
             MarkNpcSpokenTo(ENTITY_ANN);

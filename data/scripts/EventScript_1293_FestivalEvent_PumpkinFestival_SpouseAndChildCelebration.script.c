@@ -171,7 +171,7 @@ void EventScript_1293_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration(vo
             }
             OpenTalkWindow();
             SetTalkNameplateCharacter(ENTITY_CHILD);
-            SetTalkPortrait(TALK_PORTRAIT_BABY_NORMAL);
+            SetTalkPortrait(TALK_PORTRAIT_CHILD_NORMAL);
             ShowTalkMessage(gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles);
             CloseTalkWindow();
             MarkNpcSpokenTo(ENTITY_CHILD);

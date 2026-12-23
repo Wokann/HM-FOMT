@@ -9,7 +9,7 @@ void EventScript_0671_FamilyEvent_Elli_ChildFirstSteps_FollowupChildDialogue(voi
     SetEntityFacing(ENTITY_CHILD, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_CHILD);
-    SetTalkPortrait(TALK_PORTRAIT_BABY_HAPPY);
+    SetTalkPortrait(TALK_PORTRAIT_CHILD_HAPPY);
     ShowTalkMessage(gText_FamilyEvent_Elli_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerDaDa);
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_CHILD);
