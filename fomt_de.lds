@@ -35,10 +35,7 @@ SECTIONS
         src/interrupt_table.o(.bss COMMON);
     } > IWRAM
 
-    . = 0x08000000;
-
     .text :
-    ALIGN(4)
     {
         src/crt0.o(.text);
         src/main.o(.text);
@@ -388,10 +385,9 @@ SECTIONS
         src/game_menu_command_queue.o(.text);
         src/game_menu_lifetimes.o(.text);
         src/farming_tutorial_map_lifetimes.o(.text);
-    } > ROM = 0xFF
+    } > ROM
 
     .rodata :
-    ALIGN(4)
     {
         src/scene.o(.rodata);
         src/intro_scene_lifetimes.o(.rodata);
@@ -665,17 +661,28 @@ SECTIONS
         src/game_menu_panels.o(.rodata);
         src/game_menu.o(.rodata);
         src/main_menu_widget.o(.rodata);
+        . = ALIGN(4);
+    } > ROM = 0x00
+
+    font_data_extend :
+    ALIGN(4)
+    {
         graphics/others/font/special_glyphs.o(.rodata);
+    } > ROM = 0x00
+
+    map_data :
+    ALIGN(4)
+    {
         src/map_terrain.o(.rodata);
+    } > ROM = 0x00
+
+    sound_data :
+    ALIGN(4)
+    {
         src/m4a.o(.rodata);
         data/sound_data.o(.rodata);
         _M4aNumMusicPlayers = ABSOLUTE((gMusicPlayerTableEnd - gMusicPlayerTable) / 12);
         _M4aNumSongs = ABSOLUTE((gSongTableEnd - gSongTable) / 8);
-    } > ROM = 0
-
-    song_data :
-    ALIGN(4)
-    {
         sound/songs/midi/bgm_spring.o(.rodata);
         sound/songs/midi/bgm_summer.o(.rodata);
         sound/songs/midi/bgm_autumn.o(.rodata);
@@ -820,7 +827,7 @@ SECTIONS
         sound/songs/midi/audio_208.o(.rodata);
         sound/songs/midi/audio_209.o(.rodata);
         sound/songs/midi/audio_210.o(.rodata);
-    } > ROM = 0
+    } > ROM = 0x00
 
     gfx_data :
     ALIGN(4)
