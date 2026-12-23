@@ -17,14 +17,29 @@
 #include "new_game_ui.hh"
 #include "utility/fixed_str.hh"
 
-#if defined(UNIFY_REGIONS)
-// Input columns address the keyboard. Glyph slots address the packed OBJ cells.
+// The cursor advances in columns, while the glyph table stores character codes.
 enum {
-    BIRTHDAY_BLANK_GLYPH = -1,
     BIRTHDAY_FIRST_SEASON = 10,
 #if defined(LANGUAGE_JP)
     BIRTHDAY_SEASON_STEP = 1,
     BIRTHDAY_SEASON_CODES = 1,
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
+    BIRTHDAY_SEASON_STEP = 4,
+    BIRTHDAY_SEASON_CODES = 6,
+#endif
+    BIRTHDAY_SUMMER_GLYPH = BIRTHDAY_FIRST_SEASON + SEASON_SUMMER * BIRTHDAY_SEASON_CODES,
+    BIRTHDAY_FALL_GLYPH = BIRTHDAY_FIRST_SEASON + SEASON_FALL * BIRTHDAY_SEASON_CODES,
+    BIRTHDAY_WINTER_GLYPH = BIRTHDAY_FIRST_SEASON + SEASON_WINTER * BIRTHDAY_SEASON_CODES,
+    BIRTHDAY_SUMMER_COLUMN = SEASON_SUMMER * BIRTHDAY_SEASON_STEP,
+    BIRTHDAY_FALL_COLUMN = SEASON_FALL * BIRTHDAY_SEASON_STEP,
+    BIRTHDAY_WINTER_COLUMN = SEASON_WINTER * BIRTHDAY_SEASON_STEP,
+};
+
+#if defined(UNIFY_REGIONS)
+// Input columns address the keyboard. Glyph slots address the packed OBJ cells.
+enum {
+    BIRTHDAY_BLANK_GLYPH = -1,
+#if defined(LANGUAGE_JP)
     BIRTHDAY_SEASON_CELLS = 1,
     BIRTHDAY_FIRST_SEASON_X = 18,
     BIRTHDAY_SEASON_SPACING = 34,
@@ -33,8 +48,6 @@ enum {
     BIRTHDAY_CAPTION_CELLS = 3,
     BIRTHDAY_CAPTION_PRIORITY = 1,
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-    BIRTHDAY_SEASON_STEP = 4,
-    BIRTHDAY_SEASON_CODES = 6,
     BIRTHDAY_SEASON_CELLS = 3,
     BIRTHDAY_FIRST_SEASON_X = 0,
     BIRTHDAY_SEASON_SPACING = 64,
@@ -62,12 +75,23 @@ enum {
 #define BIRTHDAY_BLANK_GLYPH static_cast<i32>(ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - 1)
 #elif defined(REGION_US) || defined(REGION_EU)
 // The English table reuses the first space in the six-slot "Fall  " field.
-enum { BIRTHDAY_BLANK_GLYPH = 26 };
+enum { BIRTHDAY_BLANK_GLYPH = BIRTHDAY_FALL_GLYPH + 4 };
 #endif
 
-#if !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+#if !defined(UNIFY_REGIONS) && defined(REGION_JP)
+// The day suffix reuses the last character of the birthday caption.
+enum {
+    BIRTHDAY_CAPTION_START = BIRTHDAY_FIRST_SEASON + NUM_SEASONS,
+    BIRTHDAY_DAY_LABEL = BIRTHDAY_CAPTION_START + 2,
+    BIRTHDAY_MONTH_LABEL = BIRTHDAY_CAPTION_START + 3,
+    BIRTHDAY_PLACEHOLDER = BIRTHDAY_MONTH_LABEL + 2,
+};
+#elif !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
 // Digits, four six-slot seasons and the underscore precede the caption.
-enum { BIRTHDAY_CAPTION_START = 10 + NUM_SEASONS * 6 + 1 };
+enum {
+    BIRTHDAY_PLACEHOLDER = BIRTHDAY_FIRST_SEASON + NUM_SEASONS * BIRTHDAY_SEASON_CODES,
+    BIRTHDAY_CAPTION_START = BIRTHDAY_PLACEHOLDER + 1,
+};
 #endif
 
 #pragma interface "new_game_birthday_input.hh"
