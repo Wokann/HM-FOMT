@@ -3083,7 +3083,7 @@ int ScriptEngine::OnCall(int id)
         engine->stack.Pop();
         if (engine->scene != nullptr)
             engine->scene->TextVariableSetString(text_slot, Product(product_id).GetName());
-        return SCRIPT_CONTINUE;
+        break;
     }
     // Only the tutorial scene handles these calls.
     case ScriptCall::SetTutorialFieldPlot:
