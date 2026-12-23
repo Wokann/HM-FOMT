@@ -410,10 +410,10 @@ void LinkWordProtocol::UpdateConnect(u32 input)
 {
     if (input == 1)
         CancelTransfer();
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
-        } else if (Unk_44()) {
+        } else if (WasTransferCanceled()) {
             result = 1;
             next_state = &gLinkWordProtocolFinished;
         } else {
@@ -429,8 +429,8 @@ void LinkWordProtocol::StartMetadata()
 
 void LinkWordProtocol::UpdateMetadata(u32 input)
 {
-    if (Unk_40()) {
-        if (Unk_48())
+    if (IsTransferComplete()) {
+        if (HasTransferError())
             next_state = &gLinkWordProtocolRetry;
         else
             next_state = &gLinkWordProtocolRecordCheck;
@@ -440,7 +440,7 @@ void LinkWordProtocol::UpdateMetadata(u32 input)
 void LinkWordProtocol::StartRecordCheck()
 {
     save_ids->received_partner_save_id = GetReceivedWord();
-    if (Unk_50())
+    if (AcceptLocalRecordCheck())
         ExchangeWord(0, 0);
     else
         ExchangeWord(1, 0);
@@ -448,11 +448,11 @@ void LinkWordProtocol::StartRecordCheck()
 
 void LinkWordProtocol::UpdateRecordCheck(u32 input)
 {
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
-        } else if (Unk_54()) {
-            if (Unk_58()) {
+        } else if (DidPartnerAcceptRecord()) {
+            if (NeedsPartnerChangeConfirmation()) {
                 next_state = &gLinkWordProtocolConfirmation;
             } else {
                 accepted = true;
@@ -495,16 +495,16 @@ void LinkWordProtocol::UpdateDecision(u32 input)
 {
     if (input == 1)
         CancelTransfer();
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
-        } else if (Unk_44()) {
+        } else if (WasTransferCanceled()) {
             result = 1;
             next_state = &gLinkWordProtocolFinished;
         } else if (!accepted) {
             result = 1;
             next_state = &gLinkWordProtocolFinished;
-        } else if (!Unk_5C()) {
+        } else if (!DidPartnerAcceptTransfer()) {
             result = 2;
             next_state = &gLinkWordProtocolFinished;
         } else {
@@ -520,8 +520,8 @@ void LinkWordProtocol::StartPayload()
 
 void LinkWordProtocol::UpdatePayload(u32 input)
 {
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkWordProtocolRetry;
         } else {
             result = 0;
@@ -617,10 +617,10 @@ void LinkBlockProtocol::UpdateConnect(u32 input)
 {
     if (input == 1)
         CancelTransfer();
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
-        } else if (Unk_44()) {
+        } else if (WasTransferCanceled()) {
             result = 1;
             next_state = &gLinkBlockProtocolFinished;
         } else {
@@ -636,8 +636,8 @@ void LinkBlockProtocol::StartMetadata()
 
 void LinkBlockProtocol::UpdateMetadata(u32 input)
 {
-    if (Unk_40()) {
-        if (Unk_48())
+    if (IsTransferComplete()) {
+        if (HasTransferError())
             next_state = &gLinkBlockProtocolRetry;
         else
             next_state = &gLinkBlockProtocolRecordCheck;
@@ -647,7 +647,7 @@ void LinkBlockProtocol::UpdateMetadata(u32 input)
 void LinkBlockProtocol::StartRecordCheck()
 {
     save_ids->received_partner_save_id = received_record[0];
-    if (Unk_50())
+    if (AcceptLocalRecordCheck())
         ExchangeWord(0, 0);
     else
         ExchangeWord(1, 0);
@@ -655,11 +655,11 @@ void LinkBlockProtocol::StartRecordCheck()
 
 void LinkBlockProtocol::UpdateRecordCheck(u32 input)
 {
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
-        } else if (Unk_54()) {
-            if (Unk_58()) {
+        } else if (DidPartnerAcceptRecord()) {
+            if (NeedsPartnerChangeConfirmation()) {
                 next_state = &gLinkBlockProtocolConfirmation;
             } else {
                 accepted = true;
@@ -702,16 +702,16 @@ void LinkBlockProtocol::UpdateDecision(u32 input)
 {
     if (input == 1)
         CancelTransfer();
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
-        } else if (Unk_44()) {
+        } else if (WasTransferCanceled()) {
             result = 1;
             next_state = &gLinkBlockProtocolFinished;
         } else if (!accepted) {
             result = 1;
             next_state = &gLinkBlockProtocolFinished;
-        } else if (!Unk_5C()) {
+        } else if (!DidPartnerAcceptTransfer()) {
             result = 2;
             next_state = &gLinkBlockProtocolFinished;
         } else {
@@ -727,8 +727,8 @@ void LinkBlockProtocol::StartPayload()
 
 void LinkBlockProtocol::UpdatePayload(u32 input)
 {
-    if (Unk_40()) {
-        if (Unk_48()) {
+    if (IsTransferComplete()) {
+        if (HasTransferError()) {
             next_state = &gLinkBlockProtocolRetry;
         } else {
             result = 0;
