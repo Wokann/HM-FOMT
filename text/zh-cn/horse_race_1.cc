@@ -40,5 +40,5 @@ char const gText_AnimalFestival_LivestockContestantNames[ANIMAL_FESTIVAL_LIVESTO
     "法克特利　　",
     "玛德莲　　　",
     "牛仔　　　　",
-    "猫蝮蛇　　　"
+    "猫蝮蛇　　　",
 };

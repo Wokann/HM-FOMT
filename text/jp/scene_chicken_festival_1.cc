@@ -23,7 +23,7 @@ char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAM
     "コテツ",
     "ライライ",
     "コッケ",
-    "スイート"
+    "スイート",
 };
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement[] =

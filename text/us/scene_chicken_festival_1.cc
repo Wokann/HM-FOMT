@@ -23,7 +23,7 @@ char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAM
     "Cash",
     "Lioin",
     "Lance",
-    "Spike"
+    "Spike",
 };
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement[] =

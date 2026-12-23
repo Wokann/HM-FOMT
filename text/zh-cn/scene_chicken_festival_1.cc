@@ -23,7 +23,7 @@ char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAM
     "小铁",
     "莱莱",
     "咯咯",
-    "甜心"
+    "甜心",
 };
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement[] =

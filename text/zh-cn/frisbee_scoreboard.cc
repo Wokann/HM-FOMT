@@ -36,7 +36,7 @@ char const gText_FrisbeeScoreboard_ContestantNames
 };
 
 u16 const gFrisbeeScoreboardCharacterCodes[20] = {
-    "０１２３４５６７８９．ｍ位"
+    "０１２３４５６７８９．ｍ位",
 };
 
 char const gText_Frisbee_TournamentScoreboard[] =

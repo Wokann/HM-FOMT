@@ -40,5 +40,5 @@ char const gText_AnimalFestival_LivestockContestantNames[ANIMAL_FESTIVAL_LIVESTO
     "ファクトリー",
     "マドレーヌ　",
     "カウボーイ　",
-    "ネコマムシ　"
+    "ネコマムシ　",
 };
