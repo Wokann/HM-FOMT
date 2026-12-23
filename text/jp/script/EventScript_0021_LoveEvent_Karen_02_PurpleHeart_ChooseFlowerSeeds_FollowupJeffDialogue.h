@@ -1,7 +1,7 @@
 const char gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupJeff_FavorableChoice[] =
     "やっとケンカが終わって\r\n"
     "くれたよ…{Press}\p"
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "ありがとう。{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupJeff_UnfavorableChoice[] =

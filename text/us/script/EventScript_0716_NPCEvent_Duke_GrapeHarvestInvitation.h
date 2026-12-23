@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Duke_GrapeHarvestInvitation_DukeInvitesPlayerToGrapeHarvest[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Tomorrow we're harvesting \r\n"
     "Wine Grapes. {Press}\r\n"
     "Do you want to help out?{Press}";

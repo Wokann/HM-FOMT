@@ -2,7 +2,7 @@ const char gText_LoveEvent_Ann_Nickname_AnnIntroducesNicknameChoice[] =
     "そうだ！わたし、ずっと考えて\r\n"
     "たんだ。結婚したら今までと\r\n"
     "ちがう呼び方で、{Press}\r\n"
-    "{Player}くんの事、\r\n"
+    "{PlayerName}くんの事、\r\n"
     "呼びたいなって{Press}\p"
     "なんて呼んだらいいと思う？{Press}";
 
@@ -19,11 +19,11 @@ const char gText_LoveEvent_Ann_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Ann_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnConfirmsSelectedNickname[] =
     "わかった、それじゃ、\r\n"
-    "よろしく、{NickName}♡{Press}";
+    "よろしく、{PlayerNickname}♡{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnRejectsUnsuitableNickname[] =
     "えっ。\r\n"
@@ -31,11 +31,11 @@ const char gText_LoveEvent_Ann_Nickname_AnnRejectsUnsuitableNickname[] =
 
 const char gText_LoveEvent_Ann_Nickname_AnnConfirmsCustomNickname[] =
     "リョウカイ。\r\n"
-    "今日から{NickName}って\r\n"
+    "今日から{PlayerNickname}って\r\n"
     "よぶことにするよ♡{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnAsksToContinueInnWork[] =
-    "{NickName}、相談があるん\r\n"
+    "{PlayerNickname}、相談があるん\r\n"
     "だけど…結婚しても、父さんの\r\n"
     "ところで手伝いたいのよ。{Press}\p"
     "手伝いにいってもいい？{Press}";
@@ -47,7 +47,7 @@ const char gText_LoveEvent_Ann_Nickname_ChoiceDeclineInnWork[] =
     "いいえ";
 
 const char gText_LoveEvent_Ann_Nickname_AnnThanksPlayerForPermission[] =
-    "{NickName}、ありがとう。{Press}";
+    "{PlayerNickname}、ありがとう。{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnAnticipatesNewLife[] =
     "さぁ、\r\n"

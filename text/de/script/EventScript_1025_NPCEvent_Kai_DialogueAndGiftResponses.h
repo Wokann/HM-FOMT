@@ -80,7 +80,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BlueFeatherComment[] =
     "es brauchen!{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FMarriedToPopuriFirstConversationGreeting[] =
-    "Hi, {Player}.{Press}";
+    "Hi, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FMarriedToPopuriRepeatConversationPlansVisit[] =
     "Wie geht es Popuri?\r\n"
@@ -171,7 +171,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100
 #else
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeSharedFriendshipAnyFirstConversationWelcome[] =
 #endif
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "Willkommen.{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100RepeatConversationFewCustomers[] =
@@ -181,7 +181,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendshipAbove100FirstConversationWarmWelcome[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "Willkommen.{Press}";
 #endif
 

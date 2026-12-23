@@ -56,7 +56,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriCannotLeave
     "either...Oh, I give up!!{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriLeavesWithoutGivingGift[] =
-    "...{NickName}'s asleep.\r\n"
+    "...{PlayerNickname}'s asleep.\r\n"
     "I can't wait to see the \r\n"
     "look on his face!{Press}";
 
@@ -71,7 +71,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliCannotLeaveGi
     "to give it to him later. {Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliLeavesWithoutGivingGift[] =
-    "I wonder if {NickName}\r\n"
+    "I wonder if {PlayerNickname}\r\n"
     "even knows that today is \r\n"
     "the Winter Thanksgiving{Press}\r\n"
     "Festival?{Press}\p"
@@ -87,7 +87,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_HarvestGoddessCan
     "to all this effort...!{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_HarvestGoddessLeavesGiftInSleepingPlayersRucksack[] =
-    "{Player}, I brought \r\n"
+    "{PlayerName}, I brought \r\n"
     "something nice for you!\r\n"
     "Wake up!{Press}\p"
     "He's sleeping like a log!\r\n"

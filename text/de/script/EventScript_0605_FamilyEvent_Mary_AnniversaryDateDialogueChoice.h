@@ -24,11 +24,11 @@ const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_CorrectAnniversa
     "Natürlich! Ich wusste, du \r\n"
     "würdest daran denken! \r\n"
     "Du bist so aufmerksam,{Press}\p"
-    "{NickName}.{Press}\p"
+    "{PlayerNickname}.{Press}\p"
     "Hier ist dein Geschenk!{Press}";
 
 const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Hier bitte, {NickName}.{Press}";
+    "Hier bitte, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "Ich möchte dir etwas \r\n"

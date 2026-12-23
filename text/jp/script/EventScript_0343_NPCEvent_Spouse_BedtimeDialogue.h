@@ -27,7 +27,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_TomorrowsAnotherDay[] =
     "明日も一緒にがんばろうね。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameGoodNight[] =
-    "{NickName}♡\r\n"
+    "{PlayerNickname}♡\r\n"
     "おやすみなさい♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ICantWaitUntilMorningSleeping[] =
@@ -43,7 +43,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ICantStandThisAnyMore[] =
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_IStayedUpLateWaitingFor[] =
     "ポプリ、\r\n"
-    "{NickName}が来るまで、\r\n"
+    "{PlayerNickname}が来るまで、\r\n"
     "がんばって起きてたのよ。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedNowThough[] =
@@ -59,7 +59,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_LookMyHandsAreAlreadyWarm[] =
     "でしょ。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_YouLookBeatHardDayOn[] =
-    "{NickName}、\r\n"
+    "{PlayerNickname}、\r\n"
     "今日もおつかれさまでした♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_TheBestThingForAHard[] =
@@ -73,7 +73,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_PopuriAtLeast60000_FirstConvers
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ArenYouTiredIMGoing[] =
     "もう、どうしたの？\r\n"
     "ポプリもすぐ寝るから、\r\n"
-    "{NickName}もはやく寝て♡{Press}";
+    "{PlayerNickname}もはやく寝て♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_HahIFeelSoDepressed[] =
     "あ～あ。\r\n"
@@ -87,7 +87,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_YawnImSoTiredToday[] =
     "今日は、はやく寝ようかな…{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_YouShouldGetToSleepNow[] =
-    "{NickName}も、\r\n"
+    "{PlayerNickname}も、\r\n"
     "早く寝た方がいいんじゃない？\r\n"
     "また、ねぼうするわよ。{Press}";
 
@@ -133,7 +133,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_DontWorryIWontGoAnywhere[] =
     "だいじょうぶよ、{Press}\r\n"
-    "{NickName}が寝ている間に、\r\n"
+    "{PlayerNickname}が寝ている間に、\r\n"
     "どこかに行ってしまうなんて事\r\n"
     "ないから。{Press}";
 
@@ -154,9 +154,9 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ILikeStayingUpLateAt[] =
     "まま、よく寝てしまってたな。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_IWishWeCouldWakeUp[] =
-    "{NickName}もいっしょに\r\n"
+    "{PlayerNickname}もいっしょに\r\n"
     "起きててほしいけど、{Press}\r\n"
-    "{NickName}は、\r\n"
+    "{PlayerNickname}は、\r\n"
     "毎日いそがしいんだよね♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_SorryButImTiredAndDont[] =
@@ -187,7 +187,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_HurryUpAndGoToSleep[] =
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickName[] =
     "おやすみなさい、\r\n"
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "おつかれさまでした♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoToBedBeforeMe[] =

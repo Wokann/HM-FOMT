@@ -23,7 +23,7 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Karen_ThanksForAskin
     "なら、おっけいよ。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Karen_HiTherePlayerDoYouWant[] =
-    "あら、{NickName}。\r\n"
+    "あら、{PlayerNickname}。\r\n"
     "花火、いっしょに見ましょう\r\n"
     "か。{Press}\p"
     "時間だいじょうぶなんでしょ？{Press}";

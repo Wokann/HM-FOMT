@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackGreetsPlayer[] =
-    "Hi, {Player}.{Press}";
+    "Hi, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_ZackGreetsPopuri[] =
     "Hi, Popuri.{Press}";
@@ -8,7 +8,7 @@ const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriGreetsZack[] =
     "Hallo, Zack.\"{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriGreetsPlayer[] =
-    "Hello, {Player}.{Press}";
+    "Hello, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Popuri_PlansLilliaBirthdayGift_PopuriAsksAboutPackageArrival[] =
     "Sind die Pakete angekommen?{Press}";

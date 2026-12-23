@@ -92,10 +92,10 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_LinkMilestoneGourmetIntr
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornFirstConversation[] =
     "Willkommen! Oh, du bist es,\r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornRepeatConversation[] =
-    "Wie geht es {Baby}?\r\n"
+    "Wie geht es {ChildName}?\r\n"
     "Zu seinem nächsten \r\n"
     "Geburtstag schenke ich {Press}\r\n"
     "ihm jede Menge!{Press}";
@@ -117,7 +117,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnRivalSpouseRepeatConv
     "er scheint es auch zu sein!{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightFirstConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Wie läuft es auf der Farm?{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightRepeatConversation[] =
@@ -141,7 +141,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipR
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipFirstConversation[] =
     "Wolltest du eine \r\n"
-    "Pause machen, {Player}?{Press}";
+    "Pause machen, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipRepeatConversation[] =
     "Ich kann nie in\r\n"
@@ -176,8 +176,8 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitLowFrie
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipFirstConversation[] =
     "Ein Jahr vergeht hier\r\n"
     "ziemlich schnell, oder,\r\n"
-    "{Player}....?{Press}";
+    "{PlayerName}....?{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipRepeatConversation[] =
     "Vermisst du nicht manch-\r\n"
-    "mal jemanden, {Player}?{Press}";
+    "mal jemanden, {PlayerName}?{Press}";

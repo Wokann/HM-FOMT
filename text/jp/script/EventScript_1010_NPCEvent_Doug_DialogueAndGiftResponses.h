@@ -84,10 +84,10 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_LinkMilestoneGourmetIntr
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornFirstConversation[] =
     "いらっしゃい。\r\n"
-    "なんだ、{Player}か。{Press}";
+    "なんだ、{PlayerName}か。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornRepeatConversation[] =
-    "{Baby}はどうしてる？\r\n"
+    "{ChildName}はどうしてる？\r\n"
     "今度、オモチャをいっぱい買っ\r\n"
     "ていってやるからな。{Press}\p"
     "早く喜ぶ顔がみたいもんだ。{Press}";
@@ -109,7 +109,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnRivalSpouseRepeatConv
     "天国でよろこんでいるだろう。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightFirstConversation[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "どうしたい？{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightRepeatConversation[] =
@@ -126,14 +126,14 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenLowFriendshipRepe
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipFirstConversation[] =
     "おお、よく来たな。\r\n"
-    "{Player}。{Press}";
+    "{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipRepeatConversation[] =
     "たっぷり食って、仕事がんばれ\r\n"
     "よ。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipFirstConversation[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "休みにきたのか？{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipRepeatConversation[] =
@@ -166,10 +166,10 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitLowFrie
     "あいつ１人じゃ心配だな…{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipFirstConversation[] =
-    "よう…{Player}…\r\n"
+    "よう…{PlayerName}…\r\n"
     "１年がたつのは、はやいもんだ\r\n"
     "な。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipRepeatConversation[] =
-    "{Player}にはもう一度、\r\n"
+    "{PlayerName}にはもう一度、\r\n"
     "会いたい人っているか？{Press}";

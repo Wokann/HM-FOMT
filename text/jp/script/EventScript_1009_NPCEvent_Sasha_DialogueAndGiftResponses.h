@@ -80,11 +80,11 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_CommentsOnBlueFeather[]
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
     "いらっしゃい、\r\n"
-    "{Player}さん。{Press}\p"
+    "{PlayerName}さん。{Press}\p"
     "カレンとの生活はどうだい？{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
-    "{Baby}はどうしてる？\r\n"
+    "{ChildName}はどうしてる？\r\n"
     "あの子、カレンにそっくりでか\r\n"
     "わいいんだよ。{Press}\p"
     "ああ、\r\n"
@@ -147,14 +147,14 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEve
     "なってるんだよねぇ。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipFirstConversation[] =
-    "おや、{Player}さん。\r\n"
+    "おや、{PlayerName}さん。\r\n"
     "きぐうだね。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipRepeatConversation[] =
     "ヨーデル牧場にはムギさんとメ\r\n"
     "イちゃんしかいないから、いろ\r\n"
     "いろ大変なんだよ。{Press}\p"
-    "{Player}さんもさ、\r\n"
+    "{PlayerName}さんもさ、\r\n"
     "ヒマを見つけて顔出してあげて\r\n"
     "ね。{Press}";
 

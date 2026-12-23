@@ -1,11 +1,11 @@
 const char gText_FamilyEvent_Karen_ChildInjury_KarenWakesPlayerForEmergency[] =
-    "{NickName}, wach auf!\r\n"
+    "{PlayerNickname}, wach auf!\r\n"
     "Bitte, komm schon!{Press}";
 
 const char gText_FamilyEvent_Karen_ChildInjury_KarenExplainsChildFellFromBed[] =
     "Als ich heute \r\n"
     "aufgewacht bin,\r\n"
-    "war {Baby} aus dem{Press}\r\n"
+    "war {ChildName} aus dem{Press}\r\n"
     "Bett gefallen und hat\r\n"
     "sich wehgetan.\r\n"
     "Was können wir tun?!...{Press}";
@@ -22,7 +22,7 @@ const char gText_FamilyEvent_Karen_ChildInjury_ChoiceTakeChildToClinic[] =
 const char gText_FamilyEvent_Karen_ChildInjury_KarenRebukesPlayerForIgnoringInjury[] =
     "Was!?\r\n"
     "Hast du keine Angst um\r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_FamilyEvent_Karen_ChildInjury_KarenTakesChildToClinicAlone[] =
     "Nein, ich gehe jetzt in \r\n"
@@ -44,7 +44,7 @@ const char gText_FamilyEvent_Karen_ChildInjury_DoctorWarnsParentsToBeCareful[] =
 
 const char gText_FamilyEvent_Karen_ChildInjury_KarenApologizesToChild[] =
     "Ich verstehe. Tut\r\n"
-    "mir leid, {Baby}.{Press}";
+    "mir leid, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Karen_ChildInjury_ChildCallsPlayerDa[] =
     "Da-!{Press}";

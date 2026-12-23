@@ -1,5 +1,5 @@
 const char gText_AchievementEvent_Fishing_CaughtEveryFishSpeciesZackCongratulations_ZackPraisesPlayerForCatchingEveryFishSpecies[] =
-    "Hi there, {Player}!\r\n"
+    "Hi there, {PlayerName}!\r\n"
     "I heard that you fished \r\n"
     "all kids of fish!{Press}\p"
     "That's great! I knew you \r\n"

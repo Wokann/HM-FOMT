@@ -4,7 +4,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Carter
     "实在让人羡慕啊。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestGoddessWeddingVow[] =
-    "{Player}亲，\r\n"
+    "{PlayerName}亲，\r\n"
     "我爱你哦。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestSpriteWeddingBlessing[] =
@@ -16,7 +16,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Harves
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_NicknameChoicePrompt[] =
     "那么，要怎么称呼\r\n"
-    "{Player}亲呢？{Press}";
+    "{PlayerName}亲呢？{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ChoicePlayerName[] =
     "直接叫名字";
@@ -32,21 +32,21 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Choice
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsPlainNameChoice[] =
     "不要。比起直接叫名字，\r\n"
-    "叫{Player}亲更可爱。{Press}";
+    "叫{PlayerName}亲更可爱。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname[] =
     "于是乎，\r\n"
-    "就决定叫{Player}亲了。{Press}";
+    "就决定叫{PlayerName}亲了。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsHoneyChoice[] =
     "挺普通的呢。\r\n"
     "比起亲爱的，\r\n"
-    "{Player}亲不是更可爱嘛。{Press}";
+    "{PlayerName}亲不是更可爱嘛。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsDarlingChoice[] =
     "感觉挺让人害羞的呢。\r\n"
     "比起达令，\r\n"
-    "{Player}亲不是更好嘛。{Press}";
+    "{PlayerName}亲不是更好嘛。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RequestsCustomNickname[] =
     "哎？\r\n"
@@ -55,7 +55,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Reques
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsCustomNickname[] =
     "差点意思呢。\r\n"
-    "还是{Player}亲更好。{Press}";
+    "还是{PlayerName}亲更好。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ExplainsDivineDutiesAndAbsence[] =
     "对了对了，忘了说了……{Press}\p"

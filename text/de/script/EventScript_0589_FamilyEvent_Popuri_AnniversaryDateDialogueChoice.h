@@ -27,7 +27,7 @@ const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_CorrectAnniver
     "Du bist super!{Press}";
 
 const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Hier bitte, {NickName}.{Press}";
+    "Hier bitte, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "Ich hatte so viel Spaß!\r\n"

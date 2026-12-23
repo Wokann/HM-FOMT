@@ -1,10 +1,10 @@
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_HiPlayer[] =
-    "啊，{Player}君！\r\n"
+    "啊，{PlayerName}君！\r\n"
     "{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_KarenWasAfraidYouWouldntCome[] =
     "卡莲一直在等你哦。\r\n"
-    "一直说希望{Player}君\r\n"
+    "一直说希望{PlayerName}君\r\n"
     "能来。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_WhatDoYouMeanKarenWas[] =
@@ -18,7 +18,7 @@ const char gText_FestivalEvent_StarryNight_WithKarenFamily_KarenDismissesHerEmba
     "没什么啦。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_AllISaidWasThatMaybe[] =
-    "我只是说{Player}君\r\n"
+    "我只是说{PlayerName}君\r\n"
     "是一个人住的，\r\n"
     "所以说不定会来啦！{Press}";
 

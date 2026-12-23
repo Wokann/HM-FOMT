@@ -12,7 +12,7 @@ const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiAsksForConfirmation[] =
     "是吧？{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiWelcomesPlayer[] =
-    "哦，这不是{Player}吗。\r\n"
+    "哦，这不是{PlayerName}吗。\r\n"
     "欢迎光临。{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GrayGreetsPlayer[] =
@@ -51,7 +51,7 @@ const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GraySaysGoodbyeToKai[] =
     "再见啦。{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_GraySaysGoodbyeToPlayer[] =
-    "{Player}也再见。{Press}";
+    "{PlayerName}也再见。{Press}";
 
 const char gText_NPCEvent_GrayAndKai_KaiCooksForGray_KaiPraisesGrayToPlayer[] =
     "格雷是个好家伙啊。\r\n"

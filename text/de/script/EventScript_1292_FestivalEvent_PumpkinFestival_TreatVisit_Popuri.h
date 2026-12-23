@@ -9,7 +9,7 @@ const char gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriAsksForCa
 
 const char gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_PopuriThanksPlayerForCandy[] =
     "Vielen Dank, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_TreatVisit_Popuri_AreYouTryingToTrickMe[] =
     "Versuchst du, \r\n"

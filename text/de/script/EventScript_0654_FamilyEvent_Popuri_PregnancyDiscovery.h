@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Popuri_PregnancyDiscovery_PopuriFeelsIllAndRequestsClinicVisit[] =
     "Ich fühle mich schlecht!\r\n"
-    "{NickName}, bringst du\r\n"
+    "{PlayerNickname}, bringst du\r\n"
     "mich in die Klinik?{Press}";
 
 const char gText_FamilyEvent_Popuri_PregnancyDiscovery_PopuriThanksPlayerAndLeavesForClinic[] =
@@ -27,7 +27,7 @@ const char gText_FamilyEvent_Popuri_PregnancyDiscovery_PopuriLooksForwardToTelli
     "Ich kann es nicht erwarten,\r\n"
     "es meiner Familie zu sagen!\r\n"
     "Gehen wir nach Hause,{Press}\r\n"
-    "{NickName}!{Press}";
+    "{PlayerNickname}!{Press}";
 
 const char gText_FamilyEvent_Popuri_PregnancyDiscovery_PlayerReflectsOnFatherhoodAndLoveForPopuri[] =
     "Ich fasse nicht, dass ich\r\n"

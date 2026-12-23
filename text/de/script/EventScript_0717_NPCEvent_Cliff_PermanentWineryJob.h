@@ -80,7 +80,7 @@ const char gText_NPCEvent_Cliff_PermanentWineryJob_CliffAcceptsPermanentJob[] =
 
 const char gText_NPCEvent_Cliff_PermanentWineryJob_CliffThanksPlayerForWineryOpportunity[] =
     "Das verdanken wir dir, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_Cliff_PermanentWineryJob_DukeSaysNoNeedToApologizeAndReturnsToWork[] =
 #ifdef BUGFIX
@@ -102,10 +102,10 @@ const char gText_NPCEvent_Cliff_PermanentWineryJob_DukeReturnsEveryoneToWork[] =
     "An die Arbeit, schätze ich!{Press}";
 
 const char gText_NPCEvent_Cliff_PermanentWineryJob_DukeThanksPlayerForInvitingCliff[] =
-    "Danke, {Player}, dass\r\n"
+    "Danke, {PlayerName}, dass\r\n"
     "du daran gedacht hast,\r\n"
     "Cliff einzuladen. {Press}\r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_Cliff_PermanentWineryJob_PlayerContinuesWineryWork[] =
     "Nun... Wieder an die Arbeit!{Press}";

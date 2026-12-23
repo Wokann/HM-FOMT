@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "早上好♡{NickName}。\r\n"
+    "早上好♡{PlayerNickname}。\r\n"
     "珀布莉从早上开始就很兴奋——{Press}\p"
     "你知道今天是什么日子吗？{Press}";
 
@@ -34,6 +34,6 @@ const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_HandsOccupiedD
 
 const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse[] =
     "等……等一下呀。\r\n"
-    "并不是{NickName}的生日哦？{Press}\p"
+    "并不是{PlayerNickname}的生日哦？{Press}\p"
     "……真是的，\r\n"
-    "{NickName}这个笨蛋！{Press}";
+    "{PlayerNickname}这个笨蛋！{Press}";

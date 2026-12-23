@@ -20,7 +20,7 @@ const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_ItsYourBirthday
     "エリィの誕生日";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_AreYouBecomingSenileAlreadyI[] =
     "こんなにわかいうちから、\r\n"
@@ -28,7 +28,7 @@ const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_AreYouBecomingS
     "きたわ…{Press}\p"
     "よりによって、自分の誕生日だ\r\n"
     "なんて…いい？今日は、\r\n"
-    "{Baby}の誕生日よ。{Press}";
+    "{ChildName}の誕生日よ。{Press}";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
     "後であやまっておこう…{Press}";

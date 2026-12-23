@@ -54,7 +54,7 @@ const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_MyBirthdayGe
     "birthday!{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_StopFoolingMeIKnowYou[] =

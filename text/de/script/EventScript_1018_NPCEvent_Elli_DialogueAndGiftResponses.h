@@ -33,7 +33,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedAccessoryOrCosm
     "Ein schönes Geschenk. Danke.{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
-    "Danke, {NickName}. \r\n"
+    "Danke, {PlayerNickname}. \r\n"
     "Gut, dass ich dich \r\n"
     "geheiratet habe! {Press}";
 
@@ -42,7 +42,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseSpecialFa
     "Danke!  Du bist toll! {Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
-    "Danke, {NickName}. \r\n"
+    "Danke, {PlayerNickname}. \r\n"
     "Ich liebe es! {Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
@@ -210,7 +210,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancySta
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage1RepeatConversation[] =
     "Warum gibst du ihm nicht\r\n"
-    "seinen Namen, {NickName}?\r\n"
+    "seinen Namen, {PlayerNickname}?\r\n"
     "Oder geht es zu schnell?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage2FirstConversation[] =
@@ -248,7 +248,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewborn
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewbornRepeatConversation[] =
     "Großmutter freut sich\r\n"
-    "auch über {Baby}!{Press}";
+    "auch über {ChildName}!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildGrowingFirstConversation[] =
     "Ich weiß, dass jeder\r\n"
@@ -283,7 +283,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalking
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterFirstConversation[] =
     "Guten Morgen!{Press}\p"
-    "{Baby} will mit\r\n"
+    "{ChildName} will mit\r\n"
     "dir reden, schau!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterRepeatConversation[] =
@@ -347,7 +347,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOra
     "Werd nicht krank...{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
-    "Guten Morgen, {NickName}!{Press}";
+    "Guten Morgen, {PlayerNickname}!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation[] =
     "Ein neuer Tag, 100 \r\n"
@@ -361,7 +361,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRed
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation[] =
     "Was denkst du, was\r\n"
     "du da machst, \r\n"
-    "{NickName}...?!{Press}";
+    "{PlayerNickname}...?!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyFirstConversation[] =
     "Keine Sorge, das Baby\r\n"
@@ -375,13 +375,13 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregna
     "nicht arbeiten?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthFirstConversation[] =
-    "Hi, {NickName}.\r\n"
-    "Benimmt sich {Baby} \r\n"
+    "Hi, {PlayerNickname}.\r\n"
+    "Benimmt sich {ChildName} \r\n"
     "ohne mich?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthRepeatConversation[] =
     "Schließlich müssen wir\r\n"
-    "für {Baby} \r\n"
+    "für {ChildName} \r\n"
     "auch arbeiten!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicBelowGreenHeartFirstConversation[] =
@@ -421,7 +421,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrange
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartFirstConversation[] =
     "Geht es dir schlecht, \r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartRepeatConversation[] =
     "Bist du ok?{Press}\p"
@@ -430,7 +430,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHea
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation[] =
     "Geht es dir schlecht, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship0To24RepeatConversation[] =
     "Wenn du denkst, dass \r\n"
@@ -486,7 +486,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtL
     "interessant.{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99FirstConversation[] =
-    "Hallo, {Player}.{Press}";
+    "Hallo, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99RepeatConversation[] =
     "Wie geht es dir?\r\n"
@@ -495,13 +495,13 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriend
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation[] =
     "Du siehst so froh aus, \r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Ich muss lächeln, wenn\r\n"
     "ich dich nur ansehe!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199RepeatConversation[] =
     "Grüß deine Frau von\r\n"
-    "mir, {Player}.{Press}";
+    "mir, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200FirstConversation[] =
     "Wie laufen die Dinge\r\n"
@@ -532,7 +532,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlackHear
     "frag den Doktor.{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedPurpleOrBlueHeartFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Was gibt es?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicPurpleHeartRepeatConversation[] =
@@ -560,23 +560,23 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicGreenHear
     "genug, ihr zu helfen. {Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Hast du dich an das\r\n"
     "Farmleben gewöhnt?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartRepeatConversation[] =
     "Warum bist du in diese \r\n"
     "Stadt gekommen, \r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "Ich bin neugierig. {Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartFirstConversation[] =
-    "Hallo, {Player}!\r\n"
+    "Hallo, {PlayerName}!\r\n"
     "Fühlst du dich schlecht?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartRepeatConversation[] =
     "Schön, dich zu sehen, \r\n"
-    "{Player}, aber ich\r\n"
+    "{PlayerName}, aber ich\r\n"
     "sorge mich, wenn du kommst!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartFirstConversation[] =
@@ -590,7 +590,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartR
     "Krankenschwester zu sein!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9FirstConversation[] =
-    "Guten Morgen, {Player}.\r\n"
+    "Guten Morgen, {PlayerName}.\r\n"
     "Heute ist die Klinik ge-\r\n"
     "schlossen, also sehe ich{Press}\r\n"
     "nach Großmutter.{Press}";
@@ -604,7 +604,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "sie wohl besprechen?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9FirstConversation[] =
-    "Guten Morgen, {Player}.\r\n"
+    "Guten Morgen, {PlayerName}.\r\n"
     "Ich glaube, der Doktor\r\n"
     "hat jetzt Zeit für dich.{Press}";
 
@@ -646,7 +646,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "Sie ermüden mich!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19FirstConversation[] =
-    "Hallo, {Player}!\r\n"
+    "Hallo, {PlayerName}!\r\n"
     "Die Klinik ist heute zu!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19RepeatConversation[] =
@@ -657,7 +657,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19FirstConversation[] =
     "Guten Morgen,\r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19RepeatConversation[] =
     "Du bist ziemlich \r\n"
@@ -665,7 +665,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "morgens so verschlafen.{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19FirstConversation[] =
-    "Guten Abend, {Player}.\r\n"
+    "Guten Abend, {PlayerName}.\r\n"
     "Ich habe mich so ge- \r\n"
     "freut, Großmutter und{Press}\r\n"
     "Stu zu sehen!{Press}";
@@ -675,7 +675,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "emsiger Tag in der Klinik!{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19FirstConversation[] =
-    "Guten Abend, {Player}.\r\n"
+    "Guten Abend, {PlayerName}.\r\n"
     "Hart gearbeitet heute?{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19RepeatConversation[] =

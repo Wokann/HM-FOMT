@@ -52,11 +52,11 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ProtestsCoverStory[] =
     "等……等等………{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_GreetsPlayer[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "欢迎光临。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_WelcomesConvenientTaster[] =
-    "{Player}君！！\r\n"
+    "{PlayerName}君！！\r\n"
     "你来的正好！\r\n"
     "今天就多看看吧。{Press}";
 
@@ -66,7 +66,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_WelcomesConvenientTaster[]
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_SuggestsPlayerTasteDish[] =
     "卡莲，\r\n"
-    "刚好{Player}君来了。{Press}\r\n"
+    "刚好{PlayerName}君来了。{Press}\r\n"
     "不如让他尝尝\r\n"
     "你刚才做的菜如何？{Press}";
 
@@ -77,11 +77,11 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayerTasting[] 
     "我……我们没关系的。\r\n"
     "我们不是随时都吃得到吗？{Press}\r\n"
     "卡莲你就当是新娘修行，\r\n"
-    "给{Player}君尝尝如何？{Press}";
+    "给{PlayerName}君尝尝如何？{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksPlayerToTasteDish[] =
     "是……是吗？\r\n"
-    "那么，{Player}君。\r\n"
+    "那么，{PlayerName}君。\r\n"
     "你愿意尝尝我做的菜吗？{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_ChoiceTasteDish[] =
@@ -106,18 +106,18 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_QuestionsSashasRelief[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_DeflectsQuestion[] =
     "没……没什么。好啦，\r\n"
-    "赶快让{Player}君吃吧。{Press}";
+    "赶快让{PlayerName}君吃吧。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_LeadsPlayerToDiningRoom[] =
     "好……好吧。\r\n"
-    "{Player}君，到里面来。{Press}";
+    "{PlayerName}君，到里面来。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ApologizesToPlayer[] =
     "对不住了，\r\n"
-    "{Player}君……{Press}";
+    "{PlayerName}君……{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayer[] =
-    "没事的，{Player}君的话\r\n"
+    "没事的，{PlayerName}君的话\r\n"
     "一定能顺利度过难关的。{Press}\p"
     "没问题的，一定……{Press}";
 
@@ -129,14 +129,14 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_UrgesPlayerToEat[] =
     "怎么了呀？赶快吃呀。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_NoticesPlayerCollapse[] =
-    "呀，{Player}君。\r\n"
+    "呀，{PlayerName}君。\r\n"
     "振作点……{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_SeesPlayerRecovering[] =
     "啊，醒过来了！{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_ExplainsPlayerFainted[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "你还好吗？{Press}\r\n"
     "你在卡莲家里倒下了啊。\r\n"
     "暂时休息一阵比较好哦。{Press}";
@@ -148,7 +148,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AssumesPlayerWasSick[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_AsksIfKarenKnowsCause[] =
     "卡莲，\r\n"
-    "你难道不知道{Player}君\r\n"
+    "你难道不知道{PlayerName}君\r\n"
     "为什么会倒下吗？{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_RealizesPlayerWasNotSick[] =
@@ -163,7 +163,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksDoctorsMeaning[] =
     "真奇怪……算了，不管了。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_PromisesBetterDishNextTime[] =
-    "{Player}君。\r\n"
+    "{PlayerName}君。\r\n"
     "我下次会给你做\r\n"
     "消除疲劳的菜的。{Press}\r\n"
     "好好期待吧。{Press}";
@@ -178,7 +178,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_AsksPlayerToReconsider[] =
     "就尝尝看嘛……{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_AppealsToPlayer[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "你对我们就没有怜悯之心的吗？{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_DecidesParentsWillTasteFirst[] =

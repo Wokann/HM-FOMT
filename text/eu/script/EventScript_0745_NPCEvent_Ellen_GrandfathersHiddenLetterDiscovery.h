@@ -2,7 +2,7 @@ const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_ElliGreetsPlay
     "Hi, <playname>!{Press}";
 
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_StuGreetsPlayerEnthusiastically[] =
-    "Yay!! It's {Player}!{Press}";
+    "Yay!! It's {PlayerName}!{Press}";
 
 const char gText_NPCEvent_Ellen_GrandfathersHiddenLetterDiscovery_EllenInvitesPlayerToStay[] =
     "Thanks for coming. Stick\r\n"

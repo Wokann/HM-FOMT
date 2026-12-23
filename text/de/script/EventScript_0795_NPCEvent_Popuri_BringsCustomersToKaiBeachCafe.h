@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiGreetsPlayerByName[] =
-    "Hey, {Player}. \r\n"
+    "Hey, {PlayerName}. \r\n"
     "Willkommen. {Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiNotesCafeIsUsuallyEmpty[] =
@@ -42,7 +42,7 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysPopuriInvi
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAsksPlayerToHelpCook[] =
     "Für so viele kann ich \r\n"
     "nicht allein kochen, \r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Hilfst du mir aus?{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiExhaustedAfterServingCrowd[] =
@@ -66,7 +66,7 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiConcludesFewCu
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiThanksPlayerForHelping[] =
     "Vielen Dank für deine \r\n"
-    "heutige Hilfe, {Player}.{Press}";
+    "heutige Hilfe, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_PlayerReturnsHomeExhausted[] =
     "Ich bin auch fertig!\r\n"

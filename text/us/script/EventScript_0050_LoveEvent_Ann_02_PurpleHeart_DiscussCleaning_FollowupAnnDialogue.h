@@ -4,4 +4,4 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_LikeCleaningResponse_FollowupAnnCo
 const char gText_LoveEvent_Ann_02_PurpleHeart_HateCleaningResponse_FollowupAnnAsksAboutChores[] =
     "Are you doing all your\r\n"
     "chores like you should, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";

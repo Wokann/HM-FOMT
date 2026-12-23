@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Elli_02_PurpleHeart_ElliAsksIfPlayerNeedsHelp[] =
-    "{Player}, is something \r\n"
+    "{PlayerName}, is something \r\n"
     "the matter? {Press}";
 
 const char gText_LoveEvent_Elli_02_PurpleHeart_ElliAcceptsPlayersReassurance[] =

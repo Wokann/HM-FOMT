@@ -17,13 +17,13 @@ const char gText_LoveEvent_Mary_01_BlackHeart_MaryAsksIfPlayerIsNew[] =
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryRecognizesNewFarmer[] =
     "ああ！\r\n"
     "あの牧場にきた人ね！\r\n"
-    "ふ～ん、{Player}くんって{Press}\r\n"
+    "ふ～ん、{PlayerName}くんって{Press}\r\n"
     "言うんだ。\r\n"
     "わたしの名前はマリーよ。\r\n"
     "よろしくね。{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryWelcomesPlayerToLibrary[] =
-    "あっ、{Player}くん。\r\n"
+    "あっ、{PlayerName}くん。\r\n"
     "来てくれたのね。{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryAppreciatesLibraryVisitor[] =
@@ -53,7 +53,7 @@ const char gText_LoveEvent_Mary_01_BlackHeart_MaryExplainsSheIsWritingNovel[] =
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryAcceptsPlayersHelp[] =
     "読みたい本があったら、\r\n"
     "いつでも来てね。{Press}\p"
-    "{Player}くんに\r\n"
+    "{PlayerName}くんに\r\n"
     "役立つ本がきっとあるから。{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryAcceptsCautiousAdvice[] =

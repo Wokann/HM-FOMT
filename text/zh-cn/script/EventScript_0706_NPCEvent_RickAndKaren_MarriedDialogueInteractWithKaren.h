@@ -11,6 +11,6 @@ const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithKaren_RickExpr
     "我是真心这么想的。{Press}";
 
 const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithKaren_KarenAsksRickNotToEmbarrassHerBeforePlayer[] =
-    "不要在{Player}君\r\n"
+    "不要在{PlayerName}君\r\n"
     "面前说这些啦。\r\n"
     "很不好意思哎……{Press}";

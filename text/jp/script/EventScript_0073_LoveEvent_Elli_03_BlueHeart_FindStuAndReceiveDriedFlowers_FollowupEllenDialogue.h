@@ -2,5 +2,5 @@ const char gText_LoveEvent_Elli_03_BlueHeart_RefusalResponse_FollowupEllenReliev
     "ユウが帰ってきてよかったわ。{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_HelpResponse_FollowupEllenPraisesPlayer[] =
-    "{Player}、ありがとう。\r\n"
+    "{PlayerName}、ありがとう。\r\n"
     "あんたは、やさしい子だね。{Press}";

@@ -14,7 +14,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_TriesToStopArgument[] =
     "别为了爸爸的事吵架呀～{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_AsksPlayerToMediate[] =
-    "{Player}君～\r\n"
+    "{PlayerName}君～\r\n"
     "你来的正是时候呀～{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_ExplainsFamilyArgument[] =
@@ -22,7 +22,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_ExplainsFamilyArgument[]
     "珀布莉他们呢，\r\n"
     "因为我家那位的事吵起来啦～{Press}\p"
     "我怎么说他们都不听～{Press}\p"
-    "{Player}君也来\r\n"
+    "{PlayerName}君也来\r\n"
     "说点什么吧～{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_PraisesFathersJourney[] =
@@ -52,31 +52,31 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_ChoiceSympathizeWithLillia[] =
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_CelebratesPlayerSupport[] =
     "你看～\r\n"
-    "{Player}先生也说了，\r\n"
+    "{PlayerName}先生也说了，\r\n"
     "珀布莉是对的！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ObjectsToPlayerInterference[] =
-    "{Player}！\r\n"
+    "{PlayerName}！\r\n"
     "能请你不要对别人家的事情\r\n"
     "插嘴吗？{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_DefendsPlayer[] =
     "就算被人戳穿了事实，\r\n"
-    "也别拿{Player}先生\r\n"
+    "也别拿{PlayerName}先生\r\n"
     "出气呀！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ReconsidersAnger[] =
     "………珀布莉……{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ThanksPlayerForSupport[] =
-    "谢谢你，{Player}先生。{Press}\p"
+    "谢谢你，{PlayerName}先生。{Press}\p"
     "能站在珀布莉这边……\r\n"
     "我很开心哦。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_ThanksPlayerForEndingArgument[] =
     "哈啊～\r\n"
     "终于吵完了～{Press}\p"
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "谢谢你哦～{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_SilentAfterPopuriSupport[] =
@@ -88,23 +88,23 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_HurtByRickSupport[] =
     "为什么～！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_CelebratesPlayerSupport[] =
-    "你看，在{Player}看来\r\n"
+    "你看，在{PlayerName}看来\r\n"
     "也是爸爸不对啊。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ConcedesRicksPoint[] =
     "唔～～～珀布莉，\r\n"
-    "真是看错{Player}先生了！{Press}";
+    "真是看错{PlayerName}先生了！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_DefendsPlayer[] =
     "喂！珀布莉！\r\n"
-    "不许说{Player}的坏话。{Press}";
+    "不许说{PlayerName}的坏话。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ReactsToRicksDefense[] =
     "什么嘛！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_NotesArgumentShiftedToPlayer[] =
     "啊～这次又因为\r\n"
-    "{Player}君的事情\r\n"
+    "{PlayerName}君的事情\r\n"
     "吵起来啦～{Press}\p"
     "到底要持续到什么时候呀～{Press}";
 

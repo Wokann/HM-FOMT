@@ -2,7 +2,7 @@ const char gText_NPCEvent_Basil_LetterAdvice_BasilPacesWhileWorried[] =
     "Hmm....{Press}";
 
 const char gText_NPCEvent_Basil_LetterAdvice_BasilGreetsPlayerAndIntroducesDilemma[] =
-    "Hallo, {Player}. \r\n"
+    "Hallo, {PlayerName}. \r\n"
     "Ich habe gerade über \r\n"
     "ein Problem nachgedacht...{Press}";
 

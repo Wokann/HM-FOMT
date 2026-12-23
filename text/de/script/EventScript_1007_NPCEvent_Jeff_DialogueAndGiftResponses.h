@@ -85,7 +85,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GrapeHarvestJobJeffRespo
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyTalkingFlowerDialogue[] =
     "Ich habe gehört, dass es\r\n"
-    "auf der {Place2} Farm\r\n"
+    "auf der {LinkPartnerFarmName} Farm\r\n"
     "eine sprechende Blume  {Press}\p"
     "und andere seltene \r\n"
     "Pflanzen gibt. {Press}\p"
@@ -94,12 +94,12 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GameCubeLinkForgetMeNotV
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
     "Willkommen im Laden,\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Wie läuft die Farm?{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
     "Ahh...Ich würde\r\n"
-    "{Baby} gerne sehen!{Press}\p"
+    "{ChildName} gerne sehen!{Press}\p"
     "Vielleicht nehme ich einen \r\n"
     "Tag frei und sehe \r\n"
     "ihn mir an!{Press}";
@@ -133,13 +133,13 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomMediu
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipFirstConversation[] =
     "Wenn das nicht\r\n"
-    "{Player} ist!\r\n"
+    "{PlayerName} ist!\r\n"
     "Nimm dir Zeit.{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipRepeatConversation[] =
     "Ich mag dich, weil\r\n"
     "du immer bar bezahlst,\r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation[] =
     "Willkommen!{Press}\p"
@@ -168,7 +168,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketMediumFriends
     "Leute nicht...{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "Was macht die Farm?{Press}\p"
     "Du siehst jeden Tag \r\n"
     "mehr wie ein Farmer aus!{Press}";

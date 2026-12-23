@@ -34,7 +34,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithoutC
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithoutChild[] =
     "今日は星夜祭っていうじゃ\r\n"
     "ない？{Press}\p"
-    "{Player}ちゃん、\r\n"
+    "{PlayerName}ちゃん、\r\n"
     "ゴチソウ作っといたわよ。\r\n"
     "一緒に食べましょ。{Press}";
 
@@ -74,7 +74,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithChil
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithChild[] =
     "今日は星夜祭っていうじゃ\r\n"
     "ない？{Press}\p"
-    "{Player}ちゃん、\r\n"
+    "{PlayerName}ちゃん、\r\n"
     "ゴチソウ作っといたわよ。\r\n"
     "みんなで一緒に食べましょ。{Press}";
 
@@ -110,7 +110,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ThisIsPerfectStarV
     "後で見に行きましょう。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_WantToGoToTheMountaintop[] =
-    "{Player}ちゃん、\r\n"
+    "{PlayerName}ちゃん、\r\n"
     "星を見に山頂に行きましょ。\r\n"
     "わたしが連れていって{Press}\p"
     "あげるわ。{Press}";
@@ -185,7 +185,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessEnjo
 
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessWishesForHoliday[] =
     "いつまでも、\r\n"
-    "{Player}ちゃんと\r\n"
+    "{PlayerName}ちゃんと\r\n"
     "こうしていたいけど、{Press}\p"
     "女神の仕事って大変\r\n"
     "なのよねぇ。\r\n"

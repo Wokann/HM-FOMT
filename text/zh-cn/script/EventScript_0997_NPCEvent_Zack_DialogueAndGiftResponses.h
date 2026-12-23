@@ -6,7 +6,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_IntroductionAndShippingP
     "请多指教啊。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BirthdayGiftResponse[] =
-    "哦哦，{Player}！\r\n"
+    "哦哦，{PlayerName}！\r\n"
     "你知道我的生日啊？\r\n"
     "我很感激啊～！{Press}";
 
@@ -101,7 +101,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendship
     "要多多出货啊。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation_RevealsUnrequitedLove[] =
-    "只跟{Player}你说啊。\r\n"
+    "只跟{PlayerName}你说啊。\r\n"
     "……我其实心里已经\r\n"
     "有个认定的人了。{Press}\p"
     "不过嘛……她已经结婚了。\r\n"
@@ -112,7 +112,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshi
     "我担心到不行啊。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorDaytimeLowFriendshipConversation[] =
-    "哦哦，{Player}。\r\n"
+    "哦哦，{PlayerName}。\r\n"
     "别太勉强啊。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting[] =
@@ -124,13 +124,13 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowF
     "明天也拜托啦～{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "工作结束了吗？{Press}\p"
     "嗯～\r\n"
     "每天都有在努力呢。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "我把出货的石头拿给赛巴拉了。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipRepeatConversation_RecommendsProcessedOre[] =
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipR
     "做成商品会比较好卖哦～{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts[] =
-    "我说，{Player}。{Press}\p"
+    "我说，{PlayerName}。{Press}\p"
     "女人如果突然收到礼物的话，\r\n"
     "果然会感到困扰的吧？{Press}";
 
@@ -157,7 +157,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatC
     "……６……咦？？{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "我正在工作呢！{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting[] =
@@ -165,6 +165,6 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipme
     "真的都靠你啦。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeatConversation_PraisesPlayerAsFarmer[] =
-    "{Player}，你是不是\r\n"
+    "{PlayerName}，你是不是\r\n"
     "还蛮适合牧场工作的啊？{Press}\p"
     "这是在夸你哦～{Press}";

@@ -23,7 +23,7 @@ const char gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_DoctorGreetsPlayer[]
 
 const char gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliGreetsPlayer[] =
     "你好，\r\n"
-    "{Player}君。{Press}";
+    "{PlayerName}君。{Press}";
 
 const char gText_NPCEvent_Elli_StudiesMedicineForEllensLegs_ElliExplainsStudyingMedicineToHealEllen[] =
     "咦，你问我在干嘛？\r\n"

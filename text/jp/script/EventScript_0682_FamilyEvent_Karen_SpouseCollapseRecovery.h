@@ -3,6 +3,6 @@ const char gText_FamilyEvent_Karen_SpouseCollapseRecovery_KarenFeelsAshamedByUne
     "のに…自分がなさけない。{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseCollapseRecovery_KarenPlansToRestForNight[] =
-    "今日は、{NickName}に\r\n"
+    "今日は、{PlayerNickname}に\r\n"
     "あまえて、休んでおきます。\r\n"
     "お休みなさい。{Press}";

@@ -27,7 +27,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_TomorrowsAnotherDay[] =
     "明天也要一起加油呀。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameGoodNight[] =
-    "{NickName}♡\r\n"
+    "{PlayerNickname}♡\r\n"
     "晚安♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ICantWaitUntilMorningSleeping[] =
@@ -43,7 +43,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ICantStandThisAnyMore[] =
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_IStayedUpLateWaitingFor[] =
     "珀布莉，\r\n"
-    "在{NickName}回来以前\r\n"
+    "在{PlayerNickname}回来以前\r\n"
     "都努力醒着哦。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ImGoingToBedNowThough[] =
@@ -58,7 +58,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_LookMyHandsAreAlreadyWarm[] =
     "你看，手也暖和起来了吧。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_YouLookBeatHardDayOn[] =
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "今天也辛苦了♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_TheBestThingForAHard[] =
@@ -72,7 +72,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_PopuriAtLeast60000_FirstConvers
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ArenYouTiredIMGoing[] =
     "真是的，怎么了呀？\r\n"
     "珀布莉马上也会睡的，\r\n"
-    "{NickName}也快点睡吧♡{Press}";
+    "{PlayerNickname}也快点睡吧♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_HahIFeelSoDepressed[] =
     "啊～啊。\r\n"
@@ -86,7 +86,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_YawnImSoTiredToday[] =
     "今天能不能早点睡呢……{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_YouShouldGetToSleepNow[] =
-    "{NickName}也\r\n"
+    "{PlayerNickname}也\r\n"
     "早点睡比较好吧？\r\n"
     "又会睡过头的哦。{Press}";
 
@@ -129,7 +129,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_Shared_MaryAndElli40000To49999_
     "晚安。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_DontWorryIWontGoAnywhere[] =
-    "没事的，我不会在{NickName}\r\n"
+    "没事的，我不会在{PlayerNickname}\r\n"
     "睡觉时跑到哪里去的。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_YouSureLookTiredGoTo[] =
@@ -149,9 +149,9 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_ILikeStayingUpLateAt[] =
     "然后就那样睡着过去。{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_IWishWeCouldWakeUp[] =
-    "虽然想和{NickName}\r\n"
+    "虽然想和{PlayerNickname}\r\n"
     "一起醒着，{Press}\r\n"
-    "但{NickName}看起来\r\n"
+    "但{PlayerNickname}看起来\r\n"
     "每天都很忙呢♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_SorryButImTiredAndDont[] =
@@ -180,7 +180,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_HurryUpAndGoToSleep[] =
     "不赶快睡可不行吧♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickName[] =
-    "晚安，{NickName}。\r\n"
+    "晚安，{PlayerNickname}。\r\n"
     "你辛苦了♡{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoToBedBeforeMe[] =

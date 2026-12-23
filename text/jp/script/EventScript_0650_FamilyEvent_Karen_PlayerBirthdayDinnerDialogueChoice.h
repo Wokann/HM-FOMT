@@ -50,11 +50,11 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "ははははっ、やだぁ。\r\n"
     "わたしの誕生日と自分の誕生日\r\n"
     "をまちがえるなんて。{Press}\p"
-    "{NickName}っておかしい\r\n"
+    "{PlayerNickname}っておかしい\r\n"
     "ヤツ！！{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_WellWeWillCelebrateOurFamily[] =
@@ -68,7 +68,7 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "ははははっ、やだぁ。\r\n"
     "子どもの誕生日と自分の誕生日\r\n"
     "をまちがえるなんて。{Press}\p"
-    "{NickName}って\r\n"
+    "{PlayerNickname}って\r\n"
     "おかしいヤツ！{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

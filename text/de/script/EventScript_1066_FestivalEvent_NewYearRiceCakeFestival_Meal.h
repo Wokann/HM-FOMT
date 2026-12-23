@@ -8,11 +8,11 @@ const char gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasOffersLeftover
     "Nehmen wir alle etwas \r\n"
     "mit nach Hause. \r\n"
     "Bedien dich, {Press}\r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_FestivalEvent_NewYearRiceCakeFestival_Meal_ThomasNotesNoInventorySpace[] =
     "Dein Rucksack sieht\r\n"
-    "voll aus, {Player}. \r\n"
+    "voll aus, {PlayerName}. \r\n"
     "Zu schade! {Press}";
 
 const char gText_FestivalEvent_NewYearRiceCakeFestival_Meal_PlayerLeavesWithoutLeftoverRiceCakes[] =

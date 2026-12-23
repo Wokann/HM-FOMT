@@ -64,7 +64,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "好吧，加油吧。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownDaytimeFirstConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "要买红酒的话，\r\n"
     "就去我家里吧。{Press}";
 
@@ -84,12 +84,12 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownEveningAfte
     "但很了解酒。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayLateAfternoonAfterCliffWineryEmployment[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "休息日里全家出门玩，\r\n"
     "可是很棒的哦。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursFirstConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "有在努力工作吗？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursRepeatConversation[] =
@@ -98,12 +98,12 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursRe
     "不过旅馆只在晚上卖酒嘛。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayEveningConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "咋了？\r\n"
     "今天我不喝酒啊。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownAfter22Conversation[] =
-    "哟，{Player}。{Press}";
+    "哟，{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery2FFirstConversation[] =
     "怎么了？这种时间跑来。\r\n"
@@ -148,7 +148,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayAfterCliffJob
     "有时候也挺不错的。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferFirstConversation[] =
-    "哟，{Player}\r\n"
+    "哟，{PlayerName}\r\n"
     "也是来吃饭的吗？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferRepeatConversation[] =
@@ -168,7 +168,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayAfterCliff
     "很有型的家伙啊。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferFirstConversation[] =
-    "哦哦，{Player}！\r\n"
+    "哦哦，{PlayerName}！\r\n"
     "工作已经结束了吗？{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferRepeatConversation[] =
@@ -179,7 +179,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeClif
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPermanentEmploymentFirstConversation[] =
     "自从克里夫来帮忙后，\r\n"
     "工作比以前轻松多了。{Press}\p"
-    "真的要感谢{Player}啊。{Press}";
+    "真的要感谢{PlayerName}啊。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPermanentEmploymentRepeatConversation[] =
     "克里夫也很感谢你啊。{Press}\p"
@@ -187,7 +187,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPe
     "他大概早就离开这个镇子了。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarBeforeCliffPermanentEmploymentFirstConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "咋了，怎么跑仓库来了？{Press}\p"
     "要买红酒的话，\r\n"
     "就去我家里吧。{Press}";
@@ -201,7 +201,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarBeforeCliffP
     "份工作的吧。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchGeneralFirstConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "卡特出乎意料的靠谱啊。{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchGeneralRepeatConversation[] =

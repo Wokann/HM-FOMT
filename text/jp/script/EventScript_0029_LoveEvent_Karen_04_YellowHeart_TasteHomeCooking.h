@@ -55,11 +55,11 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ProtestsCoverStory[] =
     "ちょ…ちょっと………{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_GreetsPlayer[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_WelcomesConvenientTaster[] =
-    "{Player}くん！！\r\n"
+    "{PlayerName}くん！！\r\n"
     "いいところに来てくれたよ！\r\n"
     "今日はゆっくりしていってね。{Press}";
 
@@ -69,7 +69,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_WelcomesConvenientTaster[]
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_SuggestsPlayerTasteDish[] =
     "カレン、せっかく\r\n"
-    "{Player}くんが来て\r\n"
+    "{PlayerName}くんが来て\r\n"
     "くれたんだ。{Press}\r\n"
     "さっき作った料理を\r\n"
     "食べさせてあげたらどうだい？{Press}";
@@ -82,12 +82,12 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayerTasting[] 
     "いつでも食べられるじゃ\r\n"
     "ないか。{Press}\r\n"
     "カレンも花嫁修行と思って\r\n"
-    "{Player}くんに\r\n"
+    "{PlayerName}くんに\r\n"
     "食べてもらったらどうだい？{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksPlayerToTasteDish[] =
     "そ…そう？\r\n"
-    "じゃあ、{Player}くん。\r\n"
+    "じゃあ、{PlayerName}くん。\r\n"
     "あたしの料理、食べてくれる？{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_ChoiceTasteDish[] =
@@ -112,19 +112,19 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_QuestionsSashasRelief[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_DeflectsQuestion[] =
     "な…何でもないよ。ほら、\r\n"
-    "さっさと{Player}くんに\r\n"
+    "さっさと{PlayerName}くんに\r\n"
     "食べさせてやんなよ。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_LeadsPlayerToDiningRoom[] =
-    "う…うん。{Player}くん、\r\n"
+    "う…うん。{PlayerName}くん、\r\n"
     "奥に来て。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ApologizesToPlayer[] =
     "ごめんよ…\r\n"
-    "{Player}くん…{Press}";
+    "{PlayerName}くん…{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayer[] =
-    "なぁに、{Player}くん\r\n"
+    "なぁに、{PlayerName}くん\r\n"
     "だったら、うまく乗りきって\r\n"
     "くれるって。{Press}\p"
     "大丈夫だよ。きっと…{Press}";
@@ -137,14 +137,14 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_UrgesPlayerToEat[] =
     "どうしたのよ？早く食べて。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_NoticesPlayerCollapse[] =
-    "きゃあ、{Player}くん。\r\n"
+    "きゃあ、{PlayerName}くん。\r\n"
     "しっかりして…{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_SeesPlayerRecovering[] =
     "あっ、気がついた！{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_ExplainsPlayerFainted[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "大丈夫かい？\r\n"
     "キミはカレンの家で{Press}\r\n"
     "倒れてしまったんだよ。\r\n"
@@ -156,7 +156,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AssumesPlayerWasSick[] =
     "気がついてくれて。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_AsksIfKarenKnowsCause[] =
-    "カレン、{Player}くんが\r\n"
+    "カレン、{PlayerName}くんが\r\n"
     "何で倒れたか、\r\n"
     "わからないのかい？{Press}";
 
@@ -172,7 +172,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksDoctorsMeaning[] =
     "へんなの…まあ、いいわ。{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_PromisesBetterDishNextTime[] =
-    "{Player}くん。\r\n"
+    "{PlayerName}くん。\r\n"
     "今度、疲れが吹っ飛ぶような\r\n"
     "料理を作るからね。{Press}\r\n"
     "楽しみにしてて。{Press}";
@@ -187,7 +187,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_AsksPlayerToReconsider[] =
     "食べてやってよ…{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_AppealsToPlayer[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "わたしたちに対するあわれみの\r\n"
     "心っていうのがないの？{Press}";
 

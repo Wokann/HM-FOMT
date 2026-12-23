@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Elli_Nickname_ElliIntroducesNicknameChoice[] =
-    "これからわたし、{Player}\r\n"
+    "これからわたし、{PlayerName}\r\n"
     "くんのことどう呼んだら\r\n"
     "いいかしら？{Press}";
 
@@ -16,21 +16,21 @@ const char gText_LoveEvent_Elli_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Elli_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname[] =
     "ふふふ、わかったわ。\r\n"
-    "{NickName}♡、ね。{Press}";
+    "{PlayerNickname}♡、ね。{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname[] =
     "なにか、いいよびかたないの？{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2[] =
     "うん、それじゃ\r\n"
-    "{NickName}ね♡{Press}";
+    "{PlayerNickname}ね♡{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork[] =
-    "{NickName}、\r\n"
+    "{PlayerNickname}、\r\n"
     "おばあちゃんの足の事も\r\n"
     "あるし、{Press}\p"
     "結婚しても、これまで通り\r\n"
@@ -38,7 +38,7 @@ const char gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork[] =
     "いいでしょ？{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliThanksPlayerForPermission[] =
-    "{NickName}、ありがとう。{Press}";
+    "{PlayerNickname}、ありがとう。{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliAnticipatesNewLife[] =
     "さぁ、\r\n"

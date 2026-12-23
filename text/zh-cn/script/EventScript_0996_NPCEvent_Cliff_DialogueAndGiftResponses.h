@@ -119,7 +119,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrI
     "会积极地活着的！{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobSingleFirstConversation_EnjoysWork[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "果园的工作，\r\n"
     "我也挺熟练了啊。{Press}";
 
@@ -128,7 +128,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobSingl
     "………大家都在问同样的事呢。{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralFirstConversation_GreetsPlayer[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "怎么样了？{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralRepeatConversation_AsksAboutMarriedLife[] =
@@ -206,13 +206,13 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeI
     "………………………{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation[] =
-    "啊，{Player}。{Press}\p"
+    "啊，{PlayerName}。{Press}\p"
     "我已经没钱了，所以……\r\n"
     "可能没法继续待在镇子上了。{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpFirstConversation[] =
     "果园那边，我有在努力哦。\r\n"
-    "都是多亏了{Player}。{Press}";
+    "都是多亏了{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpRepeatConversation[] =
     "卡特先生说了，能找到工作，\r\n"

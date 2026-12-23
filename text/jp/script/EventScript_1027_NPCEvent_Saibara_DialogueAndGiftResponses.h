@@ -120,7 +120,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownMorningCommentsOn
 #endif
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownAfternoonGoingShopping[] =
-    "おお、{Player}か。\r\n"
+    "おお、{PlayerName}か。\r\n"
 // A trailing space exceeds the 28-column row and overwrites its first glyph.
 #ifdef BUGFIX
     "わしは今から買い物なのだよ。{Press}";
@@ -149,7 +149,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriends
     "何の用があると言うんだ。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies[] =
-    "おお、{Player}。\r\n"
+    "おお、{PlayerName}。\r\n"
     "わしは、夕食の材料を買いにき\r\n"
     "たのだ。{Press}";
 
@@ -161,7 +161,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriend
     "わい。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageLowFriendshipFirstConversationAsksAboutWine[] =
-    "{Player}は、\r\n"
+    "{PlayerName}は、\r\n"
     "ここの酒をのんだことがあるか\r\n"
     "な？{Press}\p"
     "まだなら一度、\r\n"
@@ -173,7 +173,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriage
     "おとらない味であったぞ…{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer[] =
-    "おお、{Player}。\r\n"
+    "おお、{PlayerName}。\r\n"
     "今日は気持ちのいい夜だ。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipRepeatConversationReflectsOnAge[] =
@@ -194,7 +194,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfte
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking[] =
     "うぉっほん。\r\n"
-    "{Player}も山のぼりかな。{Press}\p"
+    "{PlayerName}も山のぼりかな。{Press}\p"
     "わしは木曜日には店を閉め、い\r\n"
     "つも山にのぼっておるのだ。{Press}";
 

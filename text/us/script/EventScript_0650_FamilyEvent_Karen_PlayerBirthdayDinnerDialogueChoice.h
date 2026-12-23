@@ -49,10 +49,10 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "Ha ha ha! I can't \r\n"
     "believe you mixed up our \r\n"
     "birthdays! You sure are {Press}\r\n"
-    "cute, {NickName}.{Press}";
+    "cute, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayLetsHaveAGlass_2[] =
@@ -71,7 +71,7 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "Ha ha ha! I can't \r\n"
     "believe you mixed up your \r\n"
     "birthday with {Press}\r\n"
-    "{Baby}'s! {Press}\p"
+    "{ChildName}'s! {Press}\p"
     "You sure are cute!{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

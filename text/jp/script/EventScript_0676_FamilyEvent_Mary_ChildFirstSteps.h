@@ -3,7 +3,7 @@ const char gText_FamilyEvent_Mary_ChildFirstSteps_MaryRevealsSurprise[] =
     "することがあったの。{Press}";
 
 const char gText_FamilyEvent_Mary_ChildFirstSteps_MaryEncouragesChildToShowPlayer[] =
-    "{Baby}ちゃん。\r\n"
+    "{ChildName}ちゃん。\r\n"
     "パパに見せてあげて。{Press}";
 
 const char gText_FamilyEvent_Mary_ChildFirstSteps_ChildBabblesBeforeWalking[] =

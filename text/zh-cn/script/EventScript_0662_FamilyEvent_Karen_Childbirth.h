@@ -38,10 +38,10 @@ const char gText_FamilyEvent_Karen_Childbirth_KarenMarvelsAtBecomingMotherAndReq
     "你想好了吗？{Press}";
 
 const char gText_FamilyEvent_Karen_Childbirth_KarenApprovesBabyName[] =
-    "{Baby}吗。那个名字，\r\n"
+    "{ChildName}吗。那个名字，\r\n"
     "你从什么时候开始想的？{Press}";
 
 const char gText_FamilyEvent_Karen_Childbirth_PlayerCelebratesFatherhoodAndBaby[] =
     "从今天开始我也当爸爸了！\r\n"
-    "{Baby}，多谢你能健康地\r\n"
+    "{ChildName}，多谢你能健康地\r\n"
     "来到这个世界！{Press}";

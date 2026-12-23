@@ -1,10 +1,10 @@
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_HiPlayer[] =
-    "あ、{Player}くん！\r\n"
+    "あ、{PlayerName}くん！\r\n"
     "{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_KarenWasAfraidYouWouldntCome[] =
     "カレンが待ってたのよ。\r\n"
-    "{Player}くんが来たらな\r\n"
+    "{PlayerName}くんが来たらな\r\n"
     "って。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_WhatDoYouMeanKarenWas[] =
@@ -18,7 +18,7 @@ const char gText_FestivalEvent_StarryNight_WithKarenFamily_KarenDismissesHerEmba
     "何でもないわよ。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithKarenFamily_AllISaidWasThatMaybe[] =
-    "{Player}くんは\r\n"
+    "{PlayerName}くんは\r\n"
     "１人ぐらしだから、\r\n"
     "来るかもって言っただけよ！{Press}";
 

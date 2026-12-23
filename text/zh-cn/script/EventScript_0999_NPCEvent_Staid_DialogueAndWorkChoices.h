@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_Introduction[] =
     "欢迎耶……\r\n"
-    "你叫{Player}耶？{Press}\p"
+    "你叫{PlayerName}耶？{Press}\p"
     "我叫做卓卡克耶。\r\n"
     "请多指教耶。{Press}";
 
@@ -88,12 +88,12 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksPlayersTeaPreference[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}是喜欢工作呢，\r\n"
+    "{PlayerName}是喜欢工作呢，\r\n"
     "还是喜欢茶会呢？{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationInvitesPlayerToTeaParty[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}也期待茶会的\r\n"
+    "{PlayerName}也期待茶会的\r\n"
     "到来耶？{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationExplainsInvitingFriends[] =
@@ -110,7 +110,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship101To150R
     "一起办才行耶。{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_SpringFriendship151PlusRepeatConversationLooksForwardToPlayersAttendance[] =
-    "{Player}要来的话，\r\n"
+    "{PlayerName}要来的话，\r\n"
     "那我就休假然后举办茶会耶！{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship000To050FirstConversationAsksIfPlayerNeedsWorkHelp[] =
@@ -125,7 +125,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship101To1
     "有什么我可以帮忙的耶？{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectedPlayersVisit[] =
-    "正想说{Player}也\r\n"
+    "正想说{PlayerName}也\r\n"
     "差不多要来了耶！{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLikesWorkButFeelsTired[] =
@@ -139,7 +139,7 @@ const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship101To1
     "可不能拒绝耶。{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationLooksForwardToFarmWork[] =
-    "好期待去{Player}的\r\n"
+    "好期待去{PlayerName}的\r\n"
     "牧场耶！{Press}";
 
 const char gText_NPCEvent_Staid_DialogueAndWorkChoices_InteractionPrompt[] =

@@ -57,7 +57,7 @@ const char gText_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice_WellMaybeIS
     "doch wenigstens an DEINEN!{Press}";
 
 const char gText_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 const char gText_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice_NowYoureAYearOlderAnd[] =
     "Du bist jetzt ein Jahr\r\n"

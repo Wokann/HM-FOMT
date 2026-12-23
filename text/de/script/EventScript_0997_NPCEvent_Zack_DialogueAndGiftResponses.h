@@ -130,7 +130,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshi
     "Macht mir Sorgen!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorDaytimeLowFriendshipConversation[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Arbeite nicht so hart!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting[] =
@@ -144,12 +144,12 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowF
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell[] =
     "Fertig für heute, \r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "Du scheinst ein harter \r\n"
     "Arbeiter zu sein. Weiter so!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Ich habe das Erz für dich\r\n"
     "zu Saibara gesandt!{Press}";
 
@@ -159,7 +159,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipR
     "verarbeitet.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts[] =
-    "Hey, {Player},\r\n"
+    "Hey, {PlayerName},\r\n"
     "Meinst du, Mädchen mögen\r\n"
     "Überraschungsgeschenke...?{Press}";
 
@@ -170,7 +170,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendship
 #ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell_2[] =
     "Fertig für heute, \r\n"
-    "{Player}? {Press}\p"
+    "{PlayerName}? {Press}\p"
     "Du scheinst ein harter \r\n"
     "Arbeiter zu sein. Weiter so!{Press}";
 #endif
@@ -189,7 +189,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatC
     "andere Zeug holen...?{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking[] =
-    "{Player},\r\n"
+    "{PlayerName},\r\n"
     "Ich arbeite jetzt!{Press}";
 
 #ifdef UNIFY_REGIONS
@@ -202,4 +202,4 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipme
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeatConversation_PraisesPlayerAsFarmer[] =
     "Das Farmleben scheint\r\n"
     "dir ganz gut zu \r\n"
-    "bekommen, {Player}!{Press}";
+    "bekommen, {PlayerName}!{Press}";

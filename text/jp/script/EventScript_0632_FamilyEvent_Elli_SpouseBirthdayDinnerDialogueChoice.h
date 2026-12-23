@@ -57,7 +57,7 @@ const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
 
 
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_ChoiceBabyBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_NoMatterHowManyBirthdaysI[] =
     "何度も誕生日をむかえる\r\n"

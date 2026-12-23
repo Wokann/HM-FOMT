@@ -27,7 +27,7 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_ICantBeli
     "du deinen eigenen {Press}\p"
     "Geburtstag vergisst!\r\n"
     "Iss das und geh früh \r\n"
-    "ins Bett, {NickName}.{Press}";
+    "ins Bett, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_IdBetterApologizeLater[] =
     "Ich entschuldige mich \r\n"
@@ -63,7 +63,7 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYou
 #endif
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_LetsAlwaysBeTogether[] =

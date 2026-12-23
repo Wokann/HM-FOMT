@@ -4,7 +4,7 @@ const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MarySearchesF
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryGreetsPlayer[] =
     "哎呀？\r\n"
-    "{Player}君，你好。{Press}";
+    "{PlayerName}君，你好。{Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryAsksAboutPlayersMarriedLife[] =
     "习惯婚后生活了吗？\r\n"
@@ -32,7 +32,7 @@ const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryExplainsS
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryEndsConversationAndReturnsHome[] =
     "啊……抱歉把你叫住。\r\n"
     "我该回去了……{Press}\p"
-    "{Player}君也要\r\n"
+    "{PlayerName}君也要\r\n"
     "努力工作啊。{Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryDefendsHelpingBasilsResearch[] =

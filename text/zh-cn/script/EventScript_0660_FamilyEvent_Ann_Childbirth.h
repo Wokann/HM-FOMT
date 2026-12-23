@@ -38,13 +38,13 @@ const char gText_FamilyEvent_Ann_Childbirth_AnnJokesBabyLooksLikeMonkey[] =
     "好厉害！真的像猴子一样呢！\r\n"
     "好可爱——！！{Press}\p"
     "名字要叫什么？\r\n"
-    "由{NickName}来决定哦。{Press}";
+    "由{PlayerNickname}来决定哦。{Press}";
 
 const char gText_FamilyEvent_Ann_Childbirth_AnnApprovesBabyName[] =
-    "{Baby}？像{NickName}\r\n"
+    "{ChildName}？像{PlayerNickname}\r\n"
     "会想出的名字呢。{Press}";
 
 const char gText_FamilyEvent_Ann_Childbirth_PlayerReflectsOnFatherhoodAndLoveForAnn[] =
     "从今天开始我也当爸爸了！\r\n"
-    "{Baby}，多谢你能健康地\r\n"
+    "{ChildName}，多谢你能健康地\r\n"
     "来到这个世界！{Press}";

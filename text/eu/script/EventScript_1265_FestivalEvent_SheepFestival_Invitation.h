@@ -5,7 +5,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_NoSheepAvailable[] =
     "pregnant, sick, or shorn \r\n"
     "can compete. {Press}\p"
     "I hope to see an entry from\r\n"
-    "{Place1} next year. {Press}\r\n"
+    "{FarmName} next year. {Press}\r\n"
     "Hope to see you tomorrow!{Press}";
 
 const char gText_FestivalEvent_SheepFestival_Invitation_OnlyLambsAvailable[] =
@@ -15,14 +15,14 @@ const char gText_FestivalEvent_SheepFestival_Invitation_OnlyLambsAvailable[] =
     "pregnant, sick, or shorn \r\n"
     "can compete. {Press}\p"
     "I hope to see a Sheep from\r\n"
-    "{Place1} next year. {Press}\r\n"
+    "{FarmName} next year. {Press}\r\n"
     "It's fun; I hope you come!{Press}";
 
 const char gText_FestivalEvent_SheepFestival_Invitation_EligibleSheepInvitation[] =
     "The Sheep Festival is \r\n"
     "tomorrow at Rose Square.{Press}\p"
     "Do you want to enter a \r\n"
-    "Sheep from {Place1}?{Press}";
+    "Sheep from {FarmName}?{Press}";
 
 const char gText_FestivalEvent_SheepFestival_Invitation_AcceptEntryChoice[] =
     "Sure!";

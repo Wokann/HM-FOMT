@@ -85,7 +85,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_BlueFeatherAsksAboutPl
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyReport[] =
     "Hast du mal vom\r\n"
     "Vergissmeinnicht-Tal gehört?{Press}\p"
-    "Ich höre, {Passerby1}\r\n"
+    "Ich höre, {LinkPartnerPlayerName}\r\n"
     "dort drüben kann gut mit \r\n"
     "Pferden umgehen.{Press}";
 
@@ -169,7 +169,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendsh
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipRepeatConversationEncouragesFriendships[] =
     "Finde hier viele Freunde, \r\n"
-    "{Player}. \r\n"
+    "{PlayerName}. \r\n"
     "Du wirst es nicht bereuen.{Press}";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MothersHillMiddleLowFriendshipFirstConversationInvitesPlayerToHotSpring[] =

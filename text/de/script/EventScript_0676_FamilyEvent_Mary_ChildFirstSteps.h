@@ -5,7 +5,7 @@ const char gText_FamilyEvent_Mary_ChildFirstSteps_MaryRevealsSurprise[] =
 
 const char gText_FamilyEvent_Mary_ChildFirstSteps_MaryEncouragesChildToShowPlayer[] =
     "Zeig es Papa, \r\n"
-    "{Baby}.{Press}";
+    "{ChildName}.{Press}";
 
 const char gText_FamilyEvent_Mary_ChildFirstSteps_ChildBabblesBeforeWalking[] =
     "Ga-ga.{Press}";

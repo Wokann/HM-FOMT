@@ -18,28 +18,28 @@ const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_YourBirthday[] =
     "兰的生日";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_HowCanYouForgetYourOwn[] =
     "唔。今天呢，\r\n"
     "可是我们宝贝的不得了的\r\n"
-    "小{Baby}的生日呀！{Press}\p"
+    "小{ChildName}的生日呀！{Press}\p"
     "你居然忘了！{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
     "之后去道歉吧……{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_AreYouSureYoureNotWorking[] =
-    "{NickName}，你没事吧？\r\n"
+    "{PlayerNickname}，你没事吧？\r\n"
     "你有点工作过头了啊。\r\n"
     "来，吃点吧。{Press}\p"
     "我说，你其实是知道的吧？\r\n"
-    "是{Baby}的生日这件事。{Press}";
+    "是{ChildName}的生日这件事。{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_OfCourseYouWouldRememberBaby[] =
     "对啊。\r\n"
     "是我们宝贝的\r\n"
-    "小{Baby}的生日嘛。{Press}\r\n"
+    "小{ChildName}的生日嘛。{Press}\r\n"
     "不可能会忘掉呢。{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_AYearGoesSoQuicklyI[] =

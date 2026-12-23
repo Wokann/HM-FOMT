@@ -18,11 +18,11 @@ const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YourBirthday[
     "Your birthday.";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday.";
+    "{ChildName}'s birthday.";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS[] =
     "You're kidding...right?\r\n"
-    "It's {Baby}'s \r\n"
+    "It's {ChildName}'s \r\n"
     "birthday, you idiot!{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =

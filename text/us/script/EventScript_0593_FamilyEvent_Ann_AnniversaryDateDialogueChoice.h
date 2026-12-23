@@ -27,7 +27,7 @@ const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_CorrectAnniversar
     "for you!{Press}";
 
 const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Here you are, {NickName}.{Press}";
+    "Here you are, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "I'm going to give you a \r\n"

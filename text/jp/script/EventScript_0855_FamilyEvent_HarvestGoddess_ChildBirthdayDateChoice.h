@@ -8,7 +8,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceStillW
     "いいえ";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_DateQuestion[] =
-    "{Player}ちゃん。\r\n"
+    "{PlayerName}ちゃん。\r\n"
     "今日は何の日か知ってる？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoicePlayerBirthday[] =
@@ -18,10 +18,10 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceHarves
     "女神様の誕生日";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceChildBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectPlayerBirthdayResponse[] =
-    "{Player}ちゃんの\r\n"
+    "{PlayerName}ちゃんの\r\n"
     "誕生日？あっそう、\r\n"
     "じゃねー。{Press}";
 
@@ -39,7 +39,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_CorrectChild
     "のよ。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_HarvestGoddessWondersIfChildWillFly[] =
-    "{Baby}ちゃんって、\r\n"
+    "{ChildName}ちゃんって、\r\n"
     "大きくなったらわたしみたいに\r\n"
     "飛べるのかしら？{Press}";
 

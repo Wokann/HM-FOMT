@@ -22,14 +22,14 @@ const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_YourBirthday
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_SorryTryAgainItsYourOwn[] =
     "ブー、はずれ。今日は\r\n"
-    "{NickName}の誕生日でした。\r\n"
+    "{PlayerNickname}の誕生日でした。\r\n"
     "ホントに覚えてないの？{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_IdBetterApologizeLater[] =
     "後であやまっておこう…{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_ThatsRightYoureGettingOlderNow[] =
-    "そうそう。もう{NickName}も\r\n"
+    "そうそう。もう{PlayerNickname}も\r\n"
     "大人なんだから、ピシッと\r\n"
     "がんばってよ。{Press}";
 
@@ -49,12 +49,12 @@ const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_MyBirthdayGe
     "じ·ぶ·んの誕生日でしょ！{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_StopFoolingMeIKnowYou[] =
     "なにをトボけた事を言ってん\r\n"
-    "の、今日は{NickName}の\r\n"
+    "の、今日は{PlayerNickname}の\r\n"
     "誕生日じゃない。{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

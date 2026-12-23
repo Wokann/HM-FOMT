@@ -22,7 +22,7 @@ const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_YourBirthday
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_SorryTryAgainItsYourOwn[] =
     "噗——错误。\r\n"
-    "今天是{NickName}的生日。\r\n"
+    "今天是{PlayerNickname}的生日。\r\n"
     "你真的不记得了？{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_IdBetterApologizeLater[] =
@@ -30,7 +30,7 @@ const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_IdBetterApol
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_ThatsRightYoureGettingOlderNow[] =
     "没错没错。\r\n"
-    "{NickName}也已经是大人了，\r\n"
+    "{PlayerNickname}也已经是大人了，\r\n"
     "要打起精神好好努力哦。{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_SorryAllMyFoodIsThe[] =
@@ -48,11 +48,11 @@ const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_MyBirthdayGe
     "今天是你·自·己的生日吧！{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_StopFoolingMeIKnowYou[] =
     "你在说什么傻话呢，\r\n"
-    "今天不是{NickName}\r\n"
+    "今天不是{PlayerNickname}\r\n"
     "的生日嘛。{Press}";
 
 const char gText_FamilyEvent_Ann_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

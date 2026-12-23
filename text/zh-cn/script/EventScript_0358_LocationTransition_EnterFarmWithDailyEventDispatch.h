@@ -5,8 +5,8 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlo
     "积雪太多了，出不了门。{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing[] =
-    "{NickName}，你要去哪里？{Press}";
+    "{PlayerNickname}，你要去哪里？{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_PlayerWhereAreYouGoing[] =
-    "{Player}亲，\r\n"
+    "{PlayerName}亲，\r\n"
     "你要去哪里？{Press}";

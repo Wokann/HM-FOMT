@@ -4,5 +4,5 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_AllTheCowsHer
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Rick_YoureEnteringACowFromPlace1[] =
     "Du lässt eine Kuh von\r\n"
-    "{Place1} teilnehmen?\r\n"
+    "{FarmName} teilnehmen?\r\n"
     "Ich hoffe, du gewinnst!{Press}";

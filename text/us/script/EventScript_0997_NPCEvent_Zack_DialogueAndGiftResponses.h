@@ -128,7 +128,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshi
     "It worries me!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorDaytimeLowFriendshipConversation[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Don't work too hard, now!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting[] =
@@ -142,12 +142,12 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowF
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell[] =
     "Done for today, \r\n"
-    "{Player}? {Press}\p"
+    "{PlayerName}? {Press}\p"
     "You seem to be a \r\n"
     "hard worker. Keep at it!{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "I shipped that Ore\r\n"
     "off to Saibara for you!{Press}";
 
@@ -157,7 +157,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipR
     "something first, see.{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts[] =
-    "Hey, {Player},\r\n"
+    "Hey, {PlayerName},\r\n"
     "Do you think girls like\r\n"
     "getting surprise gifts...?{Press}";
 
@@ -179,12 +179,12 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatC
     "other thing first...?{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking[] =
-    "{Player},\r\n"
+    "{PlayerName},\r\n"
     "I'm working now!{Press}";
 
 #ifndef BUGFIX
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeatConversation_UntranslatedJapaneseLeadIn[] =
-    "{Player}、\r\n"
+    "{PlayerName}、\r\n"
     "けっこう牧場がにあってんじゃ\r\n"
     "ねぇか？{Press}\p"
     "これでも、ほめてんだぜ～。{Press}";
@@ -200,4 +200,4 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipme
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeatConversation_PraisesPlayerAsFarmer[] =
     "The farming life seems\r\n"
     "to suit you pretty well,\r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";

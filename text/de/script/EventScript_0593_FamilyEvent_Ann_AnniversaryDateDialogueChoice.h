@@ -29,7 +29,7 @@ const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_CorrectAnniversar
     "Geschenk für dich!{Press}";
 
 const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Hier bitte, {NickName}.{Press}";
+    "Hier bitte, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
 #if defined(BUGFIX)

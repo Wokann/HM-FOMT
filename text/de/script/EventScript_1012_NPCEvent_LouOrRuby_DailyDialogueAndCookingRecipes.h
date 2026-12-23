@@ -65,23 +65,23 @@ const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeLinkI
     "Im Vergissmeinnicht-Tal,\r\n"
     "wo ich lebe, gibt es \r\n"
     "jemanden mit Namen{Press}\r\n"
-    "{Passerby1}. Er ist\r\n"
+    "{LinkPartnerPlayerName}. Er ist\r\n"
     "ein Meisterangler.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardOffersHandyRecipe[] =
-    "{Player}, kochst\r\n"
+    "{PlayerName}, kochst\r\n"
     "du gerne?{Press}\p"
     "Hier ist ein praktisches\r\n"
     "Rezept für dich.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardSuggestsRecipe[] =
-    "{Player}, kochst\r\n"
+    "{PlayerName}, kochst\r\n"
     "du gerne?{Press}\p"
     "Ich denke, du wirst dieses \r\n"
     "Rezept mögen.{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardEncouragesTryingRecipe[] =
-    "{Player}, kochst\r\n"
+    "{PlayerName}, kochst\r\n"
     "du gerne?{Press}\p"
     "Versuch dieses Rezept.{Press}";
 
@@ -203,7 +203,7 @@ const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFrien
     "Ich liebe Essen!...{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Wie geht es dir?{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipRepeatConversation[] =
@@ -212,7 +212,7 @@ const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFr
     "Sind alle so nett zu mir!{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipFirstConversation[] =
-    "{Player},\r\n"
+    "{PlayerName},\r\n"
     "hast du jemals vom Vergiss-\r\n"
     "meinnicht-Tal gehört?{Press}";
 

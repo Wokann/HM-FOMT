@@ -50,7 +50,7 @@ const char gText_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice_WellMaybeIS
     "自己的生日至少要记好哦。{Press}";
 
 const char gText_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice_NowYoureAYearOlderAnd[] =
     "又长了一岁，\r\n"

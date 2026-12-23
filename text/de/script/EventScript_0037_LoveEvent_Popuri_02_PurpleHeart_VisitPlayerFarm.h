@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_AsksForFarmTour[] =
     "Guten Morgen, \r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Heute wollte ich mir \r\n"
     "deine Farm ansehen. Zeigst\r\n"
     "du mir alles?{Press}";

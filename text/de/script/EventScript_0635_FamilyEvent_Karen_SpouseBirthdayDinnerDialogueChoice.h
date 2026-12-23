@@ -38,7 +38,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_HaHaHaICan
     "Ha ha ha! Unglaublich, dass\r\n"
     "du unsere Geburtstage \r\n"
     "verwechselt hast! Du bist{Press}\r\n"
-    "süß , {NickName}.{Press}";
+    "süß , {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe[] =
     "Das ist richtig!\r\n"
@@ -59,7 +59,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IHadSoMuch
 #endif
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaughsAtWrongBirthdayAnswer[] =
@@ -67,7 +67,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaugh
     "unsere Geburtstage \r\n"
     "verwechselt hast!{Press}\r\n"
     "Du bist wirklich \r\n"
-    "süß , {NickName}.{Press}";
+    "süß , {PlayerNickname}.{Press}";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe_2[] =
@@ -83,7 +83,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WellWeWill
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IKnowYouLoveBabyBut[] =
     "Ich weiß, du liebst \r\n"
-    "{Baby}, aber \r\n"
+    "{ChildName}, aber \r\n"
     "denk auch an mich, OK?{Press}\p"
     "Es ist mein Geburtstag!{Press}";
 

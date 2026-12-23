@@ -1,5 +1,5 @@
 const char gText_FarmEvent_Foal_OfferToPlayer_Barley_RequestIntroduction[] =
-    "嗨，{Player}。\r\n"
+    "嗨，{PlayerName}。\r\n"
     "我感觉你挺不错的，\r\n"
     "想拜托你一件事……{Press}";
 

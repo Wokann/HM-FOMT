@@ -2,7 +2,7 @@ const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliFeelsIllAndRequestsClin
     "わたし、何かの病気にかかった\r\n"
     "のかしら？\r\n"
     "ひどく気分が悪いの…{Press}\p"
-    "{NickName}、心細いから\r\n"
+    "{PlayerNickname}、心細いから\r\n"
     "病院までいっしょに来て\r\n"
     "くれる？{Press}";
 
@@ -31,7 +31,7 @@ const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliMarvelsAtBeingPregnant[
 
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliLooksForwardToTellingEllen[] =
     "おばあちゃんたちにも知らせ\r\n"
-    "なきゃ♡{NickName}、帰り\r\n"
+    "なきゃ♡{PlayerNickname}、帰り\r\n"
     "ましょう。{Press}";
 
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_PlayerReflectsOnFatherhoodAndLoveForElli[] =

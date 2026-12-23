@@ -16,7 +16,7 @@ const char gText_FamilyEvent_Elli_Childbirth_ElliFirstLaborCry[] =
     "好疼——{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_ElliCallsForPlayerDuringLabor[] =
-    "{NickName}——！{Press}";
+    "{PlayerNickname}——！{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_EllenWishesEllisMotherCouldSeeBirth[] =
     "哎呀，好可爱……\r\n"
@@ -30,15 +30,15 @@ const char gText_FamilyEvent_Elli_Childbirth_ElliReflectsOnExperiencingHerOwnChi
     "虽然至今为止已经见过\r\n"
     "许多小宝宝了，\r\n"
     "但还是自己的孩子最可爱呢。{Press}\p"
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "给这孩子取个名字吧。{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_ElliApprovesBabyName[] =
-    "{Baby}…\r\n"
-    "小{Baby}。\r\n"
+    "{ChildName}…\r\n"
+    "小{ChildName}。\r\n"
     "呵呵，真可爱呢。{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_PlayerReflectsOnFatherhoodAndLoveForElli[] =
     "从今天开始我也当爸爸了！\r\n"
-    "{Baby}，多谢你能健康地\r\n"
+    "{ChildName}，多谢你能健康地\r\n"
     "来到这个世界！{Press}";

@@ -8,4 +8,4 @@ const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_IHeardYouW
 
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Gray_DontSweatItPlayer[] =
     "Komm mal nicht ins \r\n"
-    "Schwitzen, {Player}.{Press}";
+    "Schwitzen, {PlayerName}.{Press}";

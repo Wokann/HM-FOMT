@@ -63,7 +63,7 @@ const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
     "wie ein Stein...{Press}";
 
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_CorrectsMistakenBirthdayAnswer_2[] =

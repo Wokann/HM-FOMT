@@ -1,6 +1,6 @@
 const char gText_FestivalEvent_NewYearsDayFestivalDialogue_Manna[] =
     "晚上好，\r\n"
-    "{Player}。\r\n"
+    "{PlayerName}。\r\n"
     "你也喜欢年糕吗？\r\n"
     "我呢，\r\n"
     "也喜欢年糕哦。\r\n"

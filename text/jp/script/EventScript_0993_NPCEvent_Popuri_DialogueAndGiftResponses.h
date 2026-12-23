@@ -3,13 +3,13 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriIntroducesHersel
     "わたし、ポプリって言うの。\r\n"
     "あなたは？{Press}\p"
     "ふーん。\r\n"
-    "{Player}さんて言うんだ。\r\n"
+    "{PlayerName}さんて言うんだ。\r\n"
     "…よろしくね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
     "えー、これ誕生日プレゼント？\r\n"
     "ポプリ、うれしー。\r\n"
-    "ありがとう、{NickName}♡{Press}";
+    "ありがとう、{PlayerNickname}♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse[] =
     "えーうれしぃ－！\r\n"
@@ -38,8 +38,8 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryOrCo
     "うわ！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
-    "ありがとー、{NickName}。\r\n"
-    "ポプリ、{NickName}と結婚し\r\n"
+    "ありがとー、{PlayerNickname}。\r\n"
+    "ポプリ、{PlayerNickname}と結婚し\r\n"
     "てよかったな♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse[] =
@@ -49,7 +49,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecial
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
     "わー、ありがとー。\r\n"
-    "{NickName}♡\r\n"
+    "{PlayerNickname}♡\r\n"
     "ポプリ、これ大好きなの。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
@@ -57,14 +57,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavorit
     "ポプリ、これ大好きなの！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
-    "ありがとー、{NickName}♡\r\n"
+    "ありがとー、{PlayerNickname}♡\r\n"
     "ポプリ、うれしー。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
     "わぁ、ありがとう！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
-    "ありがとー、{NickName}\r\n"
+    "ありがとー、{PlayerNickname}\r\n"
     "ポプリ、うれしー。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
@@ -74,14 +74,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseDislikedGi
     "んー？\r\n"
     "ポプリ、これ嫌いだよ。{Press}\p"
     "これ、\r\n"
-    "{NickName}のごはんね。{Press}";
+    "{PlayerNickname}のごはんね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse[] =
     "ポプリ、これ、いやっ！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse[] =
     "ぷーっ！\r\n"
-    "{NickName}のバカッ！{Press}\p"
+    "{PlayerNickname}のバカッ！{Press}\p"
     "こんなの、自分ですてなさいよ\r\n"
     "ーっ。{Press}";
 
@@ -112,7 +112,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryG
     "これ…ポプリに？\r\n"
     "やったぁ、ありがと！{Press}\p"
     "ポプリ、うれしー！\r\n"
-    "{NickName}、大好き♡{Press}";
+    "{PlayerNickname}、大好き♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse[] =
     "えっ、これ…\r\n"
@@ -132,7 +132,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGi
     "よね？{Press}\p"
     "やったぁ、ありがと！\r\n"
     "ポプリ、うれしー！\r\n"
-    "{NickName}、大好き♡{Press}";
+    "{PlayerNickname}、大好き♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse[] =
     "うわぁ、\r\n"
@@ -153,7 +153,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePerfumeGif
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePerfumeGiftResponse[] =
     "この香水なら、前にカイからも\r\n"
     "らったわよ。{Press}\p"
-    "{Player}さんも、ちゃんと\r\n"
+    "{PlayerName}さんも、ちゃんと\r\n"
     "好きな人にあげてね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse[] =
@@ -177,7 +177,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingWith
     "わぁ、ありがとう。\r\n"
     "でも、いいの？{Press}\p"
     "ポプリ、冬の感謝祭で\r\n"
-    "{Player}さんに、\r\n"
+    "{PlayerName}さんに、\r\n"
     "何もあげてなかったのに。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse[] =
@@ -187,7 +187,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfte
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriAcceptsBlueFeatherProposalAndAsksToGoToFarmhouse[] =
     "あっ…ちょっと待って、\r\n"
-    "{Player}さんの家に行こ。{Press}";
+    "{PlayerName}さんの家に行こ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherAfterMarriageToKai[] =
     "きゃ、びっくりした。\r\n"
@@ -196,11 +196,11 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeath
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherProposal[] =
     "ううん。ポプリは\r\n"
-    "{Player}さんのこと、\r\n"
+    "{PlayerName}さんのこと、\r\n"
     "そういうんじゃないの。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriInvitesPlayerToStarryNightFestival[] =
-    "あ、{Player}さん。\r\n"
+    "あ、{PlayerName}さん。\r\n"
     "ね、明日は星夜祭でしょ？{Press}\p"
     "よかったら、ポプリのお家に来\r\n"
     "てね。{Press}";
@@ -216,7 +216,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriConfirmsAccepted
     "るから楽しみにしててね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRespondsToDeclinedStarryNightInvitation[] =
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "いそがしいもんね。\r\n"
     "しょうがないか…{Press}";
 
@@ -265,7 +265,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyS
     "……………………………………{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentRepeatConversation[] =
-    "{NickName}！！！\r\n"
+    "{PlayerNickname}！！！\r\n"
     "明日だって！\r\n"
     "産まれるのぉー！{Press}\p"
     "今日、病院に行ったら、エリィ\r\n"
@@ -276,7 +276,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornSta
     "えへへへ、かわいー。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageRepeatConversation[] =
-    "{Baby}ちゃんって、\r\n"
+    "{ChildName}ちゃんって、\r\n"
     "ぜーったいかわいいよねぇ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageFirstConversation[] =
@@ -285,8 +285,8 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStag
     "さらにかわいー。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageRepeatConversation[] =
-    "ねぇ、{NickName}の小さいころ、\r\n"
-    "きっと{Baby}みたいな顔\r\n"
+    "ねぇ、{PlayerNickname}の小さいころ、\r\n"
+    "きっと{ChildName}みたいな顔\r\n"
     "だったんだろうね。{Press}\p"
     "だって、そっくりだもん。{Press}";
 
@@ -296,14 +296,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalking
     "かわいー♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageRepeatConversation[] =
-    "{Baby}ちゃんのためだっ\r\n"
+    "{ChildName}ちゃんのためだっ\r\n"
     "たら、なんでも出来るわー♡{Press}\p"
     "ね、\r\n"
-    "{NickName}もそうでしょー？{Press}";
+    "{PlayerNickname}もそうでしょー？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageFirstConversation[] =
     "すっごーい、\r\n"
-    "{Baby}ちゃん♡{Press}\p"
+    "{ChildName}ちゃん♡{Press}\p"
     "もう立って歩いてるなんて、\r\n"
     "ぜったいすごいよー。\r\n"
     "ねぇ、そう思うよねぇ。{Press}";
@@ -320,8 +320,8 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChild
     "パパとママ、どっちが好きー？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageRepeatConversation[] =
-    "{NickName}は、\r\n"
-    "ポプリと{Baby}、\r\n"
+    "{PlayerNickname}は、\r\n"
+    "ポプリと{ChildName}、\r\n"
     "どっちが好きー？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence[] =
@@ -332,7 +332,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseB
     "ポプリ、お家に帰りたーい。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation[] =
-    "おはよう、{NickName}。{Press}";
+    "おはよう、{PlayerNickname}。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation[] =
     "もっと話しかけてくれないと\r\n"
@@ -343,7 +343,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseG
     "お家に帰っちゃダメ？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation[] =
-    "{NickName}って、\r\n"
+    "{PlayerNickname}って、\r\n"
     "お家にあんまりいないのね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation[] =
@@ -365,10 +365,10 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseY
     "目玉焼きが得意なんだ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation[] =
-    "おはよう、{NickName}♡{Press}";
+    "おはよう、{PlayerNickname}♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation[] =
-    "{Dog}のサンポ行って来\r\n"
+    "{DogName}のサンポ行って来\r\n"
     "ようか？{Press}\p"
     "あ、牧場が広いからしなくてい\r\n"
     "いか。{Press}";
@@ -384,7 +384,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseO
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
     "おはよう♡\r\n"
-    "ねぇねぇ、{NickName}！{Press}\p"
+    "ねぇねぇ、{PlayerNickname}！{Press}\p"
     "ポプリのユメ見た？\r\n"
     "ねぇってば！{Press}";
 
@@ -393,7 +393,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
     "あ、でもムリしちゃダメよ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation[] =
-    "{NickName}って、\r\n"
+    "{PlayerNickname}って、\r\n"
     "ポプリが作った料理、おいしそ\r\n"
     "うに食べるよねー♡{Press}\p"
     "一口でパクッて。{Press}";
@@ -405,7 +405,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
     "カレンがかわいそー。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyFirstConversation[] =
-    "{NickName}、いらっしゃい。{Press}\p"
+    "{PlayerNickname}、いらっしゃい。{Press}\p"
     "お母さんがね、ポプリの顔つき\r\n"
     "がやさしくなってきたっていう\r\n"
     "のよ？{Press}\p"
@@ -419,14 +419,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoul
     "ら。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthFirstConversation[] =
-    "{NickName}、いらっしゃい。\r\n"
-    "{Baby}ちゃんの様子はど\r\n"
+    "{PlayerNickname}、いらっしゃい。\r\n"
+    "{ChildName}ちゃんの様子はど\r\n"
     "うだった？{Press}\p"
     "ママがいないから泣いてなかっ\r\n"
     "た？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthRepeatConversation[] =
-    "ときどき、{Baby}ちゃん\r\n"
+    "ときどき、{ChildName}ちゃん\r\n"
     "の様子を見てあげてね。パパ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmBelowGreenHeartRepeatConversation[] =
@@ -439,19 +439,19 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartRepeatConversation[] =
     "もぉ、ジャマしないでって言っ\r\n"
     "てるじゃない！\r\n"
-    "{NickName}のバカー！{Press}";
+    "{PlayerNickname}のバカー！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartFirstConversation[] =
-    "あっ、{NickName}。\r\n"
+    "あっ、{PlayerNickname}。\r\n"
     "どうしたの？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartRepeatConversation[] =
     "ポプリはがんばって仕事してる\r\n"
     "よ。\r\n"
-    "{NickName}もがんばってね。{Press}";
+    "{PlayerNickname}もがんばってね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartFirstConversation[] =
-    "{NickName}、\r\n"
+    "{PlayerNickname}、\r\n"
     "いらっしゃいませ～。\r\n"
     "えへへへへ…{Press}";
 
@@ -460,16 +460,16 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
     "かはずかしいなぁ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartFirstConversation[] =
-    "いらっしゃい、{NickName}。\r\n"
+    "いらっしゃい、{PlayerNickname}。\r\n"
     "ねぇ、ポプリがんばってるよ！\r\n"
     "えらい？　ねぇ、えらい？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartRepeatConversation[] =
-    "{NickName}も来てくれたし、\r\n"
+    "{PlayerNickname}も来てくれたし、\r\n"
     "がんばって仕事するぞ～♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayFirstConversation[] =
-    "あれ、{Player}さん。\r\n"
+    "あれ、{PlayerName}さん。\r\n"
     "今日は養鶏場、お休みよ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayRepeatConversation[] =
@@ -488,7 +488,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "ぁ…{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation[] =
-    "あ、{Player}さん。\r\n"
+    "あ、{PlayerName}さん。\r\n"
     "元気でやってる？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship000To024RepeatConversation[] =
@@ -497,7 +497,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "感じちゃうな。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049FirstConversation[] =
-    "あっ、{Player}さん。\r\n"
+    "あっ、{PlayerName}さん。\r\n"
     "牧場、\r\n"
     "相変わらず大変そうだね。{Press}";
 
@@ -508,7 +508,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "いかなぁ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074FirstConversation[] =
-    "やっほ、{Player}さん！\r\n"
+    "やっほ、{PlayerName}さん！\r\n"
     "どう、調子は？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074RepeatConversation[] =
@@ -520,18 +520,18 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "んだもん。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation[] =
-    "{Player}さん、牧場どお？\r\n"
+    "{PlayerName}さん、牧場どお？\r\n"
     "変わりない？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship075To099RepeatConversation[] =
-    "{Player}さんはいいなぁ。\r\n"
+    "{PlayerName}さんはいいなぁ。\r\n"
     "ずっと、動物たちといっしょに\r\n"
     "いられて。{Press}\p"
     "ポプリ、たまにさみしくなっち\r\n"
     "ゃうの。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149FirstConversation[] =
-    "あ、{Player}さん。\r\n"
+    "あ、{PlayerName}さん。\r\n"
     "がんばってるみたいだね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149RepeatConversation[] =
@@ -540,7 +540,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "が前よりも大好きよ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199FirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "１年たつたびに大人になってい\r\n"
     "ってる。{Press}\p"
     "当たり前か…{Press}";
@@ -552,7 +552,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "なんでだろー。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusFirstConversation[] =
-    "ああ、{Player}さん。\r\n"
+    "ああ、{PlayerName}さん。\r\n"
     "…なんだか、夏しかここに来ら\r\n"
     "れないって、さみしいな。{Press}";
 
@@ -567,7 +567,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "ね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation[] =
-    "あ、{Player}さん。\r\n"
+    "あ、{PlayerName}さん。\r\n"
     "牧場、\r\n"
     "相変わらず大変そうだね。{Press}";
 
@@ -578,7 +578,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "なきゃダメじゃない。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation[] =
-    "{Player}さんって、\r\n"
+    "{PlayerName}さんって、\r\n"
     "とっても奥さんを大事にしてそ\r\n"
     "うね。{Press}\p"
     "うらやましいなぁ～。{Press}";
@@ -595,9 +595,9 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversat
     "めの花嫁姿が見られないよ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWondersWhatFatherWouldThinkOfPlayer[] =
-    "あっ、{Player}さんは、\r\n"
+    "あっ、{PlayerName}さんは、\r\n"
     "父さんを見た事無いんだよね？{Press}\p"
-    "父さん、{Player}さんを\r\n"
+    "父さん、{PlayerName}さんを\r\n"
     "見てどう思うかな？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartFirstConversation[] =
@@ -615,7 +615,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartRe
     "今の話、ないしょよ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartFirstConversation[] =
-    "{Player}さんって、\r\n"
+    "{PlayerName}さんって、\r\n"
     "お兄ちゃんとちがって、やさし\r\n"
     "いよね。{Press}";
 
@@ -625,7 +625,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepe
     "…また、話聞いてね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartFirstConversation[] =
-    "{Player}さんが住んでいた\r\n"
+    "{PlayerName}さんが住んでいた\r\n"
     "所って、どんなところなの？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRepeatConversation[] =
@@ -633,35 +633,35 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRep
     "たいんだ。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartFirstConversation[] =
-    "{Player}さんって、\r\n"
+    "{PlayerName}さんって、\r\n"
     "えらいよね。だって、１人で牧\r\n"
     "場のお仕事しているんだもん。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartRepeatConversation[] =
-    "お兄ちゃん、{Player}さん\r\n"
+    "お兄ちゃん、{PlayerName}さん\r\n"
     "の事、ほめてたよ。\r\n"
     "ポプリもそんけいしちゃうな。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartFirstConversation[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "ポプリのこと、どう思ってる？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartRepeatConversation[] =
     "ポプリは、みんなから子どもだ\r\n"
     "って言われるの。{Press}\p"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "そう思ってるんでしょ？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation[] =
-    "あ、{Player}さん！{Press}\p"
-    "…{Player}さんって、\r\n"
+    "あ、{PlayerName}さん！{Press}\p"
+    "…{PlayerName}さんって、\r\n"
     "ポプリの事、ちゃんと大人あつ\r\n"
     "かいしてくれるよね。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartRepeatConversation[] =
     "ポプリ、今まではとにかく\r\n"
     "かっこいい人が好きだったけど{Press}\p"
-    "{Player}さんみたいに\r\n"
+    "{PlayerName}さんみたいに\r\n"
     "しずかな人の方がステキだと思\r\n"
     "うようになったのよ♡{Press}";
 

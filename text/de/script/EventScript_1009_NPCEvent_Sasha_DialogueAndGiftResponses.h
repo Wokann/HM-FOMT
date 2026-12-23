@@ -48,7 +48,7 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_CosmeticGiftResponse[] 
     "Wie wunderbar!\r\n"
     "Du weißt, wie man das\r\n"
     "Herz eines Mädchens {Press}\r\n"
-    "erobert, {Player}.{Press}\p"
+    "erobert, {PlayerName}.{Press}\p"
     "Ich wette, die Mädchen \r\n"
     "laufen dir nach, oder?{Press}";
 
@@ -82,11 +82,11 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_CommentsOnBlueFeather[]
     "Ich habe es immer noch.{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
-    "Willkommen, {Player}.{Press}\p"
+    "Willkommen, {PlayerName}.{Press}\p"
     "Wie ist es mit Karen?{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
-    "Wie geht es {Baby}?\r\n"
+    "Wie geht es {ChildName}?\r\n"
     "Er sieht genau aus\r\n"
     "wie seine Mutter...{Press}\p"
     "Ich kann es nicht erwar- \r\n"
@@ -140,7 +140,7 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_SupermarketHighFriendsh
     "Ich mag deine Besuche!{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownDaytimeConversation[] =
-    "Hallo, {Player}.\r\n"
+    "Hallo, {PlayerName}.\r\n"
     "Schönes Wetter, oder?{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEveningConversation[] =
@@ -149,7 +149,7 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEve
     "Mein Tag fliegt dahin!{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipFirstConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Dich hier zu treffen!{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipRepeatConversation[] =

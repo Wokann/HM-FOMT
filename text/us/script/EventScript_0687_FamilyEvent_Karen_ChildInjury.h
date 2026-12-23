@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Karen_ChildInjury_KarenWakesPlayerForEmergency[] =
-    "{NickName}, wake up!\r\n"
+    "{PlayerNickname}, wake up!\r\n"
     "Please, now!{Press}";
 
 const char gText_FamilyEvent_Karen_ChildInjury_KarenExplainsChildFellFromBed[] =
     "When I woke up this morning,\r\n"
-    "{Baby} had fallen \r\n"
+    "{ChildName} had fallen \r\n"
     "out of bed and gotten hurt.{Press}\r\n"
     "What should we do?!...{Press}";
 
@@ -20,7 +20,7 @@ const char gText_FamilyEvent_Karen_ChildInjury_ChoiceTakeChildToClinic[] =
 const char gText_FamilyEvent_Karen_ChildInjury_KarenRebukesPlayerForIgnoringInjury[] =
     "What!?\r\n"
     "Aren't you worried about\r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_FamilyEvent_Karen_ChildInjury_KarenTakesChildToClinicAlone[] =
     "No, I'm going to the Clinic\r\n"
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Karen_ChildInjury_DoctorWarnsParentsToBeCareful[] =
 
 const char gText_FamilyEvent_Karen_ChildInjury_KarenApologizesToChild[] =
     "I understand. \r\n"
-    "I'm sorry, {Baby}.{Press}";
+    "I'm sorry, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Karen_ChildInjury_ChildCallsPlayerDa[] =
     "Da-!{Press}";

@@ -19,7 +19,7 @@ const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_YourBirthday[] =
     "Dein Geburtstag.";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag.";
+    "{ChildName}s Geburtstag.";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_HowCanYouForgetYourOwn[] =
     "Wie kannst du den\r\n"
@@ -36,12 +36,12 @@ const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_AreYouSureYoureN
     "nicht zu viel arbeitest?{Press}\p"
     "Ich hoffe du leidest nicht\r\n"
     "an Gedächtnisschwund...{Press}\p"
-    "Es ist {Baby}s \r\n"
+    "Es ist {ChildName}s \r\n"
     "Geburtstag!{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_OfCourseYouWouldRememberBaby[] =
     "Natürlich denkst du\r\n"
-    "an {Baby}s\r\n"
+    "an {ChildName}s\r\n"
     "Geburtstag!{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_AYearGoesSoQuicklyI[] =

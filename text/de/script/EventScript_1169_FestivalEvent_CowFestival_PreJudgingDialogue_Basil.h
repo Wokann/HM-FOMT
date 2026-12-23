@@ -5,4 +5,4 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Basil_GoodGirlILov
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Basil_IThinkYourCowHasA[] =
     "Deine Kuh hat einen \r\n"
-    "schönen Kopf, {Player}.{Press}";
+    "schönen Kopf, {PlayerName}.{Press}";

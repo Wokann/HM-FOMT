@@ -19,7 +19,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceHarves
     "Dein Geburtstag";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceChildBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectPlayerBirthdayResponse[] =
     "Dein Geburtstag? \r\n"
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_CorrectChild
     "Spezialgericht gekocht.{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_HarvestGoddessWondersIfChildWillFly[] =
-    "Ob {Baby} wohl auch\r\n"
+    "Ob {ChildName} wohl auch\r\n"
     "so fliegen kann wie ich,\r\n"
     "wenn er älter wird...?{Press}";
 

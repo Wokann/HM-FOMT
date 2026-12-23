@@ -3,7 +3,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction[] =
     "はじめて見る人ね～。{Press}\p"
     "ああ、\r\n"
     "あなたがトーマスさんが言って\r\n"
-    "た{Player}さんね～。{Press}\p"
+    "た{PlayerName}さんね～。{Press}\p"
     "わたし、リリアって言います。\r\n"
     "よろしくね～。{Press}";
 
@@ -125,12 +125,12 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosu
     "もしエサを買いに来たなら～、\r\n"
     "自分で作るようにしたほうがい\r\n"
     "いわよ～。{Press}\p"
-    "{Player}くんの牧場、水車\r\n"
+    "{PlayerName}くんの牧場、水車\r\n"
     "小屋があったでしょ～。\r\n"
     "あれで作るのよ～。{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthFirstConversation[] =
-    "{Baby}ちゃんは元気？\r\n"
+    "{ChildName}ちゃんは元気？\r\n"
     "大きくなっただろうな～。\r\n"
     "今度、会いに行くわね～。{Press}";
 
@@ -144,7 +144,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendsh
     "こんにちは～。\r\n"
     "わたし、体がよわくって、あん\r\n"
     "まり外に出ないから～、{Press}\p"
-    "{Player}くんと会う機会が\r\n"
+    "{PlayerName}くんと会う機会が\r\n"
     "ないわねぇ。{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversation[] =
@@ -170,7 +170,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_TownOutdoorFreshAirCon
     "外、気持ちいいわねぇ。{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipFirstConversation[] =
-    "あ、{Player}くんかぁ。\r\n"
+    "あ、{PlayerName}くんかぁ。\r\n"
     "どこか悪いのー？{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipRepeatConversation[] =
@@ -184,5 +184,5 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipFi
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipRepeatConversation[] =
     "わたし、生まれ変わったら\r\n"
-    "{Player}くんみたいに元気\r\n"
+    "{PlayerName}くんみたいに元気\r\n"
     "になりたいなぁ。{Press}";

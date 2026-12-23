@@ -18,26 +18,26 @@ const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YourBirthday[
     "ポプリの誕生日";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS[] =
     "えー、何言ってるの～\r\n"
-    "今日は{Baby}の誕生日\r\n"
+    "今日は{ChildName}の誕生日\r\n"
     "でしょ？{Press}\p"
-    "もうっ、{NickName}のバカ！{Press}";
+    "もうっ、{PlayerNickname}のバカ！{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
     "後であやまっておこう…{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_OfCourseItIsWhatYou[] =
     "そうなのぉ。…えっ？\r\n"
-    "{Baby}はまだこんなもの\r\n"
+    "{ChildName}はまだこんなもの\r\n"
     "食べられないだろうって？{Press}\p"
     "だいじょうぶ、\r\n"
     "その分ポプリが食べるから。{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HeSeemsToBeGettingBigger[] =
-    "{Baby}は男の子だから、\r\n"
+    "{ChildName}は男の子だから、\r\n"
     "どんどん、どんどん大きく\r\n"
     "なってほしいね。{Press}";
 

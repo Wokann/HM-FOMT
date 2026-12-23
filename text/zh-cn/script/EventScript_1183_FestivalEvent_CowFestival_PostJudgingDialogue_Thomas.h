@@ -8,6 +8,6 @@ const char gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_PraisesPla
     "也能昂首挺胸了。{Press}";
 
 const char gText_FestivalEvent_CowFestival_PostJudgingDialogue_Thomas_IThoughtYouShouldHaveWon[] =
-    "呀，{Player}君。\r\n"
+    "呀，{PlayerName}君。\r\n"
     "真可惜呢。别灰心，\r\n"
     "明年也来参加吧。。{Press}";

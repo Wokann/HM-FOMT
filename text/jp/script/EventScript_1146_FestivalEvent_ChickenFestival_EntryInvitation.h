@@ -2,7 +2,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailab
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}も\r\n"
+    "{PlayerName}も\r\n"
     "参加してほしいんだけど…\r\n"
     "鶏がいないんじゃ{Press}\r\n"
     "しょうがないか。{Press}";
@@ -11,7 +11,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAva
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}も\r\n"
+    "{PlayerName}も\r\n"
     "参加してほしいんだけど…\r\n"
     "ヒヨコじゃだめだね…{Press}";
 
@@ -19,7 +19,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChick
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}も\r\n"
+    "{PlayerName}も\r\n"
     "エントリーするかい？{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken[] =
@@ -36,7 +36,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExis
     "やぁ、明日広場で\r\n"
     "鶏祭りがあるんだ。\r\n"
     "１番強い鶏を決めるんだよ。{Press}\p"
-    "{Player}も\r\n"
+    "{PlayerName}も\r\n"
     "参加してほしいんだけど…\r\n"
     "参加できそうな鶏がいないね…{Press}";
 

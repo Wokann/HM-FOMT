@@ -5,7 +5,7 @@ const char gText_FestivalEvent_CookingFestival_Results_WeWillNowAnnounceTheWinne
     "Gewonnen hat......{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Results_Player[] =
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Results_Doug[] =
     "Doug!{Press}";

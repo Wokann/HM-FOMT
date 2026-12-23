@@ -24,7 +24,7 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuReluctantlyAgreesToCl
     "beg like that...OK. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliGreetsPlayerAndRequestsHelp[] =
-    "Ah, {Player}. \r\n"
+    "Ah, {PlayerName}. \r\n"
     "Good timing. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliAsksPlayerToAccompanyStu[] =
@@ -59,10 +59,10 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuApologizesToElli[] =
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliRemindsStuToThankPlayer[] =
     "Don't forget to thank\r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuThanksPlayer[] =
-    "Thank you, {Player}. {Press}";
+    "Thank you, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscortStuHome[] =
     "Will you take Stu back to \r\n"

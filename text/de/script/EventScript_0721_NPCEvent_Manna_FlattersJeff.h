@@ -2,11 +2,11 @@ const char gText_NPCEvent_Manna_FlattersJeff_JeffGreetsPlayerAtCounter[] =
     "Willkommen. {Press}";
 
 const char gText_NPCEvent_Manna_FlattersJeff_MannaGreetsPlayer[] =
-    "Oh, hi {Player}. {Press}";
+    "Oh, hi {PlayerName}. {Press}";
 
 const char gText_NPCEvent_Manna_FlattersJeff_MannaExplainsShoppingAndDinnerErrand[] =
     "Bist du zum Einkaufen \r\n"
-    "hergekommen, {Player}?\r\n"
+    "hergekommen, {PlayerName}?\r\n"
     "Ich wollte mit Sasha \r\n"
     "plaudern, aber wo ich\r\n"
     "einmal hier bin, kaufe ich\r\n"

@@ -24,11 +24,11 @@ const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_CorrectAnniversa
     "那么……今后仍然永远\r\n"
     "都要继续受你关照。{Press}\p"
     "我有个礼物要送给\r\n"
-    "{NickName}。\r\n"
+    "{PlayerNickname}。\r\n"
     "你愿意收下吗？{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "给，{NickName}。{Press}";
+    "给，{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "我要给你礼物，\r\n"

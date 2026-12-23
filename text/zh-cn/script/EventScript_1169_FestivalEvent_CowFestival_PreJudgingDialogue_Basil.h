@@ -4,5 +4,5 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Basil_GoodGirlILov
     "大自然果然很棒啊——！{Press}";
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Basil_IThinkYourCowHasA[] =
-    "{Player}君和这头牛，\r\n"
+    "{PlayerName}君和这头牛，\r\n"
     "都有着很棒的面孔啊。{Press}";

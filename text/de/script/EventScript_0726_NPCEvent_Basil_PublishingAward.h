@@ -13,12 +13,12 @@ const char gText_NPCEvent_Basil_PublishingAward_BasilThanksFamilyAndFriends[] =
     "euch allen. {Press}";
 
 const char gText_NPCEvent_Basil_PublishingAward_BasilWelcomesPlayer[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Komm herein. {Press}";
 
 const char gText_NPCEvent_Basil_PublishingAward_MaryAnnouncesBasilsBookAward[] =
     "Hör dir das an, \r\n"
-    "{Player}.\r\n"
+    "{PlayerName}.\r\n"
     "Eines von den Büchern{Press}\r\n"
     "meines Vaters hat einen\r\n"
     "begehrten Preis gewonnen!{Press}";

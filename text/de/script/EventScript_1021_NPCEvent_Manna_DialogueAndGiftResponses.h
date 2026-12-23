@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction[] =
     "Oh, ein neues Gesicht in\r\n"
     "der Gegend, oder? Oh, \r\n"
-    "bist du {Player}? \r\n"
+    "bist du {PlayerName}? \r\n"
     "Thomas hat dich erwähnt.\r\n"
     "Oh, tut mir Leid! \r\n"
     "Ich heiße Manna.\r\n"
@@ -205,7 +205,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather[]
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue[] =
     "Hör dir das an, \r\n"
-    "{Player}.\r\n"
+    "{PlayerName}.\r\n"
     "In letzter Zeit schreibt  \r\n"
     "mir meine Tochter von\r\n"
     "selber einmal die Woche! {Press}\p"
@@ -215,7 +215,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDi
     "wenn man Freunde hat!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation[] =
-    "Hi, {Player},\r\n"
+    "Hi, {PlayerName},\r\n"
     "wie geht es dir?\r\n"
     "Wie gefällt dir das\r\n"
     "Farmleben?\r\n"
@@ -265,7 +265,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningCon
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation[] =
     "Du bist früh auf,\r\n"
-    "{Player}.  Ich \r\n"
+    "{PlayerName}.  Ich \r\n"
     "schätze, man kann nicht\r\n"
     "lange schlafen, wenn man\r\n"
     "allein eine Farm führt! \r\n"
@@ -278,7 +278,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversati
     "immer!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Du bist noch hier?\r\n"
     "Du arbeitest zu hart, \r\n"
     "genau wie Ellens \r\n"
@@ -289,7 +289,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversat
     "Das arme Mädchen!...\r\n"
     "Stu ist auch oft allein.\r\n"
     "Armes Kind! Meinst du\r\n"
-    "nicht, {Player}?{Press}";
+    "nicht, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation[] =
     "Ich weiß, ich habe nicht \r\n"
@@ -312,7 +312,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "Wie mutig!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation[] =
-    "Hi, {Player}!\r\n"
+    "Hi, {PlayerName}!\r\n"
     "Hast du viel mit Kai\r\n"
     "gesprochen? Er kam\r\n"
     "als Teenager zum ersten \r\n"
@@ -339,7 +339,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "wenn sie zu stolz sind!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Was macht das Farmleben?\r\n"
     "Wo wir von Farmen reden,\r\n"
     "das Mädchen von der \r\n"
@@ -377,7 +377,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "bedeuten würde!?…{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Wie läuft die Farm?\r\n";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory[] =
@@ -415,7 +415,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation[] =
     "Und wie geht es dir\r\n"
-    "heute, {Player}?\r\n"
+    "heute, {PlayerName}?\r\n"
     "Ich habe mich gerade \r\n"
     "mit Anna unterhalten. \r\n"
     "Sie hat früher da gelebt,\r\n"
@@ -459,7 +459,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstCo
     "gehört habe…{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation[] =
-    "Hallo, {Player}.\r\n"
+    "Hallo, {PlayerName}.\r\n"
     "In letzter Zeit neuen \r\n"
     "tollen Tratsch gehört?{Press}";
 
@@ -484,7 +484,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGo
     "Was macht eine Frau da?!{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation[] =
-    "Hallo, {Player}.\r\n"
+    "Hallo, {PlayerName}.\r\n"
     "Seit Cliff zu uns kommt,\r\n"
     "essen wir am Samstag \r\n"
     "alle im Gasthof, bevor wir\r\n"

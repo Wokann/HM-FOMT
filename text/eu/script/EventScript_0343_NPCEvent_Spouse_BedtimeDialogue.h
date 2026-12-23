@@ -44,7 +44,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_TomorrowsAnotherDay[] =
     "Tomorrow's another day!{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_NickNameGoodNight[] =
-    "{NickName}, \r\n"
+    "{PlayerNickname}, \r\n"
     "good night.{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_ICantWaitUntilMorningSleeping[] =
@@ -77,7 +77,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_LookMyHandsAreAlreadyWarm[] =
 const char gText_NPCEvent_Spouse_BedtimeDialogue_YouLookBeatHardDayOn[] =
     "You look beat!\r\n"
     "Hard day on the farm, \r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_TheBestThingForAHard[] =
     "The best thing for a hard\r\n"
@@ -213,7 +213,7 @@ const char gText_NPCEvent_Spouse_BedtimeDialogue_HurryUpAndGoToSleep[] =
     "sleep, already!{Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoodNightNickName[] =
-    "Good night, {NickName}. {Press}";
+    "Good night, {PlayerNickname}. {Press}";
 
 const char gText_NPCEvent_Spouse_BedtimeDialogue_GoToBedBeforeMe[] =
     "I'll stay up, so you go to \r\n"

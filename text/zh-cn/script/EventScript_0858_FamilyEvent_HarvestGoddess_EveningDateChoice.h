@@ -8,7 +8,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceStillWorking
     "没有";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_DateQuestion[] =
-    "{Player}亲，\r\n"
+    "{PlayerName}亲，\r\n"
     "你知道今天是什么日子吗？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceWeddingAnniversary[] =
@@ -29,14 +29,14 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_PlayerRegretsIncor
     "之后去道歉吧……{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_IncorrectPlayerBirthdayResponse[] =
-    "{Player}亲的生日？\r\n"
+    "{PlayerName}亲的生日？\r\n"
     "啊，是吗。\r\n"
     "再见啦——{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_CorrectHarvestGoddessBirthdayResponse[] =
     "没错哦，\r\n"
     "是我的生日哦。{Press}\p"
-    "{Player}亲一声不吭的，\r\n"
+    "{PlayerName}亲一声不吭的，\r\n"
     "我还以为你忘了呢。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_HarvestGoddessDiscussesFutureChild[] =
@@ -47,14 +47,14 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_PlayerReflectsOnCe
     "看来今天可以睡个好觉……{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceChildBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_HarvestGoddessJokesAboutHerAge[] =
     "我多少岁了呢？\r\n"
     "已经忘掉啦——{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_IncorrectChildBirthdayResponse[] =
-    "{Baby}的生日？\r\n"
+    "{ChildName}的生日？\r\n"
     "啊，是吗。\r\n"
     "再见啦——{Press}";
 

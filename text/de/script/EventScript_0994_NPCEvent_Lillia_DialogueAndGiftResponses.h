@@ -2,7 +2,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction[] =
     "Hi, ich habe dich hier\r\n"
     "noch nicht gesehen!{Press}\p"
     "Ah... Ich weiß,\r\n"
-    "du bist, {Player}? \r\n"
+    "du bist, {PlayerName}? \r\n"
     "Thomas hat dich erwähnt.{Press}\p"
     "Ich bin Lillia. Nett,\r\n"
     "dich kennen zu lernen!{Press}";
@@ -122,7 +122,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosu
     "kannst du Futter mahlen.{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthFirstConversation[] =
-    "Wie geht es {Baby}?\r\n"
+    "Wie geht es {ChildName}?\r\n"
     "Ich wette, er ist schon\r\n"
     "groß geworden!{Press}";
 
@@ -163,7 +163,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_TownOutdoorFreshAirCon
     "gut, oder nicht?{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipFirstConversation[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "Wie geht es dir heute?{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipRepeatConversation[] =
@@ -181,4 +181,4 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipFi
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipRepeatConversation[] =
     "Wenn ich wiedergeboren\r\n"
     "werde, dann hoffentlich so\r\n"
-    "gesund wie du, {Player}!{Press}";
+    "gesund wie du, {PlayerName}!{Press}";

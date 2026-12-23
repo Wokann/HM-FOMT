@@ -1,6 +1,6 @@
 const char gText_RivalMarriageEvent_RickAndKaren_05_Wedding_AttendanceChoice_CarterInvitesPlayerToWedding[] =
     "嗨，\r\n"
-    "这不是{Player}君吗。{Press}\p"
+    "这不是{PlayerName}君吗。{Press}\p"
     "今天是卡莲和里克的婚礼。{Press}\p"
     "为了祝他们能幸福，\r\n"
     "一起喝到早上如何？{Press}";

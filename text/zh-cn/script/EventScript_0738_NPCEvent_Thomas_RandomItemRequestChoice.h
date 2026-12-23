@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasAsksPlayerForHelp[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "我把你当成男子汉，\r\n"
     "有件事要拜托你。{Press}";
 
@@ -68,7 +68,7 @@ const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ChoiceDeclineRequest[] 
 
 const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasThanksPlayerAndSchedulesSevenPmPickup[] =
     "你愿意帮我吗！\r\n"
-    "不愧是{Player}君！{Press}\p"
+    "不愧是{PlayerName}君！{Press}\p"
     "我有事要外出，\r\n"
     "今天傍晚以前都回不来。{Press}\p"
     "我下午７点左右会来拿，\r\n"

@@ -42,11 +42,11 @@ const char gText_FamilyEvent_Mary_Childbirth_MaryMarvelsAtNewLifeAndRequestsName
     "呐，要怎么办？{Press}";
 
 const char gText_FamilyEvent_Mary_Childbirth_MaryApprovesBabyName[] =
-    "{Baby}………果然，\r\n"
+    "{ChildName}………果然，\r\n"
     "母亲生下孩子，\r\n"
     "父亲来取名字，很棒呢。{Press}";
 
 const char gText_FamilyEvent_Mary_Childbirth_PlayerReflectsOnFatherhoodAndLoveForMary[] =
     "从今天开始我也当爸爸了！\r\n"
-    "{Baby}，多谢你能健康地\r\n"
+    "{ChildName}，多谢你能健康地\r\n"
     "来到这个世界！{Press}";

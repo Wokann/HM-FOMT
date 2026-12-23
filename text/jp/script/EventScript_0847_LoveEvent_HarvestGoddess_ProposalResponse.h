@@ -1,5 +1,5 @@
 const char gText_LoveEvent_HarvestGoddess_ProposalResponse_AcceptsProposal[] =
-    "あらぁ、{Player}ちゃん。\r\n"
+    "あらぁ、{PlayerName}ちゃん。\r\n"
     "おっけー、結婚しましょ。\r\n"
     "じゃねー。{Press}";
 

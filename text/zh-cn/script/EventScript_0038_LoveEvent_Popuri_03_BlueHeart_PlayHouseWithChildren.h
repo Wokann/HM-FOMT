@@ -32,7 +32,7 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_UnsureHowToHelp[] =
     "头……头疼了呢……{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_AsksPlayerForHelp[] =
-    "{Player}君！\r\n"
+    "{PlayerName}君！\r\n"
     "你来的正好！{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Popuri_ExplainsChildrenNeedFatherRole[] =
@@ -42,7 +42,7 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_Popuri_ExplainsChildrenNeedFather
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_AsksPlayerToSubstitute[] =
     "是……是这样的。\r\n"
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "如果可以的话，{Press}\r\n"
     "你能和小珀布莉一起\r\n"
     "陪他们玩吗？{Press}";
@@ -61,7 +61,7 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_ThanksPlayerForHelping[] =
     "你一定会这么回答的。{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Popuri_PraisesPlayerKindness[] =
-    "{Player}先生人真好呢。\r\n"
+    "{PlayerName}先生人真好呢。\r\n"
     "谢谢你。{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_May_CheersPlayerJoined[] =

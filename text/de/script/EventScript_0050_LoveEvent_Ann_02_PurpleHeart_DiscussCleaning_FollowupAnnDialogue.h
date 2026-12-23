@@ -5,4 +5,4 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_LikeCleaningResponse_FollowupAnnCo
 const char gText_LoveEvent_Ann_02_PurpleHeart_HateCleaningResponse_FollowupAnnAsksAboutChores[] =
     "Machst du alle Dinge,\r\n"
     "die du machen solltest, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";

@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Mary_Nickname_MaryIntroducesNicknameChoice[] =
-    "わたし、今まで{Player}\r\n"
-    "くんの事は、{Player}くん\r\n"
+    "わたし、今まで{PlayerName}\r\n"
+    "くんの事は、{PlayerName}くん\r\n"
     "って言っていたでしょう？{Press}\p"
     "でも結婚後は、これじゃ\r\n"
     "おかしいと思うの。{Press}\p"
@@ -20,10 +20,10 @@ const char gText_LoveEvent_Mary_Nickname_ChoiceCustomNickname[] =
     "その他";
 
 const char gText_LoveEvent_Mary_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryConfirmsSelectedNickname[] =
-    "……………{NickName}♡\r\n"
+    "……………{PlayerNickname}♡\r\n"
     "うん、いい感じ！{Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryRequestsAnotherNickname[] =
@@ -33,7 +33,7 @@ const char gText_LoveEvent_Mary_Nickname_MaryRequestsAnotherNickname[] =
 const char gText_LoveEvent_Mary_Nickname_MaryConfirmsCustomNickname[] =
     "うん、それ気に入ったわ\r\n"
     "よろしくね。\r\n"
-    "{NickName}♡{Press}";
+    "{PlayerNickname}♡{Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryAsksToContinueLibraryWork[] =
     "あ、そうそう。結婚しても、\r\n"
@@ -41,7 +41,7 @@ const char gText_LoveEvent_Mary_Nickname_MaryAsksToContinueLibraryWork[] =
     "から。いいでしょ？{Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryThanksPlayerForPermission[] =
-    "{NickName}、ありがとう。{Press}";
+    "{PlayerNickname}、ありがとう。{Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryAnticipatesNewLife[] =
     "さぁ、\r\n"

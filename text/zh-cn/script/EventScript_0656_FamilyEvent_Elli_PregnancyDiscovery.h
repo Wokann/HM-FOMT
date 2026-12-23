@@ -1,7 +1,7 @@
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliFeelsIllAndRequestsClinicVisit[] =
     "我是不是生什么病了？\r\n"
     "感觉十分不舒服……{Press}\p"
-    "{NickName}，我不太放心，\r\n"
+    "{PlayerNickname}，我不太放心，\r\n"
     "能陪我去医院吗？{Press}";
 
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliThanksPlayerForConcern[] =
@@ -28,7 +28,7 @@ const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliMarvelsAtBeingPregnant[
 
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliLooksForwardToTellingEllen[] =
     "也得让奶奶他们知道才行♡\r\n"
-    "{NickName}，回去吧。{Press}";
+    "{PlayerNickname}，回去吧。{Press}";
 
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_PlayerReflectsOnFatherhoodAndLoveForElli[] =
     "很快就要当爸爸了吗……\r\n"

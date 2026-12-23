@@ -75,7 +75,7 @@ const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_YouReallyDi
 #ifdef BUGFIX
 // Match the post-birth choices to the existing response branches.
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_ChoiceBabyBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 #endif
 
 const char gText_FamilyEvent_Elli_SpouseBirthdayDinnerDialogueChoice_NoMatterHowManyBirthdaysI[] =

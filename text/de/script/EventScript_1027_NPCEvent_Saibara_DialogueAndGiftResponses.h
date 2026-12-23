@@ -142,7 +142,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriends
     "möchtest du nun?{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies[] =
-    "Tut mir Leid, {Player},\r\n"
+    "Tut mir Leid, {PlayerName},\r\n"
     "aber ich gehe jetzt \r\n"
     "fürs Abendessen einkaufen!{Press}";
 
@@ -165,7 +165,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriage
     "besser ist. {Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Ein schöner Abend \r\n"
     "heute, was?{Press}";
 
@@ -187,7 +187,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfte
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking[] =
     "Magst du auch Berg- \r\n"
-    "steigen, {Player}?{Press}\p"
+    "steigen, {PlayerName}?{Press}\p"
     "Donnerstags schließe ich\r\n"
     "den Laden und gehe \r\n"
     "bergsteigen.{Press}";

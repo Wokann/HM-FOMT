@@ -7,6 +7,6 @@ const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Thomas_Congratu
     "你养出了很棒的羊呢。{Press}";
 
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Thomas_ItsTooBadAboutThisYear[] =
-    "呀，{Player}君。\r\n"
+    "呀，{PlayerName}君。\r\n"
     "真遗憾呢。别泄气，\r\n"
     "明年继续参加吧。{Press}";

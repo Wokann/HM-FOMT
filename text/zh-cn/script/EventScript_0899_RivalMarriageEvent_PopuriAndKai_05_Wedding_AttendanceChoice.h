@@ -24,7 +24,7 @@ const char gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice_Kai
 
 const char gText_RivalMarriageEvent_PopuriAndKai_05_Wedding_AttendanceChoice_CarterInvitesPlayerToCelebrateWedding[] =
     "嗨，\r\n"
-    "这不是{Player}君吗。{Press}\p"
+    "这不是{PlayerName}君吗。{Press}\p"
     "今天是珀布莉和凯的婚礼。{Press}\p"
     "为了祝他们能幸福，\r\n"
     "一起喝到早上如何？{Press}";

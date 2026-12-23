@@ -58,7 +58,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ProtestsCoverStory[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_GreetsPlayer[] =
     "Oh, hallo, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_WelcomesConvenientTaster[] =
     "Du kommst gerade\r\n"
@@ -71,7 +71,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_WelcomesConvenientTaster[]
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_SuggestsPlayerTasteDish[] =
     "Karen, wo \r\n"
-    "{Player} hier ist, \r\n"
+    "{PlayerName} hier ist, \r\n"
     "warum lässt du ihn nicht {Press}\r\n"
     "dein Gericht probieren?{Press}";
 
@@ -82,13 +82,13 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayerTasting[] 
     "Oh, keine Sorge!\r\n"
     "Wir können dein leckeres \r\n"
     "Essen jederzeit probieren!{Press}\r\n"
-    "Warum nicht {Player}\r\n"
+    "Warum nicht {PlayerName}\r\n"
     "den Vortritt lassen?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksPlayerToTasteDish[] =
     "Wenn du es sagst...\r\n"
     "Möchtest du gerne mein\r\n"
-    "Essen kosten, {Player}?{Press}";
+    "Essen kosten, {PlayerName}?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_ChoiceTasteDish[] =
     "Essen.";
@@ -112,18 +112,18 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_QuestionsSashasRelief[] =
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_DeflectsQuestion[] =
     "Oh, nur so, Kleines...\r\n"
     "Gehen wir und hören, \r\n"
-    "was {Player} sagt! {Press}";
+    "was {PlayerName} sagt! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_LeadsPlayerToDiningRoom[] =
     "Komm mit mir rein, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ApologizesToPlayer[] =
     "Tut mir Leid, \r\n"
-    "{Player}...{Press}";
+    "{PlayerName}...{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayer[] =
-    "Ich wette, {Player}\r\n"
+    "Ich wette, {PlayerName}\r\n"
     "kann für uns einspringen! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_PresentsDish[] =
@@ -135,14 +135,14 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_UrgesPlayerToEat[] =
     "Na los, probier es mal!{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_NoticesPlayerCollapse[] =
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "Was ist los?! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_SeesPlayerRecovering[] =
     "Er kommt wieder! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_ExplainsPlayerFainted[] =
-    "Bist du ok, {Player}?\r\n"
+    "Bist du ok, {PlayerName}?\r\n"
     "Du bist in Karens Haus\r\n"
     "umgefallen. Ruh dich aus.{Press}";
 
@@ -154,7 +154,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AssumesPlayerWasSick[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_AsksIfKarenKnowsCause[] =
     "Karen, weißt du, warum \r\n"
-    "{Player} \r\n"
+    "{PlayerName} \r\n"
     "ohnmächtig wurde?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_RealizesPlayerWasNotSick[] =
@@ -187,7 +187,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_AsksPlayerToReconsider[] =
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_AppealsToPlayer[] =
     "Kammst du das nicht  \r\n"
     "einmal für uns \r\n"
-    "tun, {Player}.{Press}";
+    "tun, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_DecidesParentsWillTasteFirst[] =
     "Ab jetzt lasse ich\r\n"

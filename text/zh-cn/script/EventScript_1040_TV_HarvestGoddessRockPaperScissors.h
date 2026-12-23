@@ -1,11 +1,11 @@
 const char gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction[] =
-    "虽然想和{Player}亲\r\n"
+    "虽然想和{PlayerName}亲\r\n"
     "猜拳……\r\n"
     "但今天已经玩腻了，\r\n"
     "再见啦——{Press}";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_Instructions[] =
-    "和{Player}亲\r\n"
+    "和{PlayerName}亲\r\n"
     "猜拳节目～！　　\r\n"
     "\r\n"
     "那么，和我猜拳吧。{Press}";
@@ -26,47 +26,47 @@ const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
     "布";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "石头　　　　　　　　　　石头\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "石头　　　　　　　　　　剪子\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "石头　　　　　　　　　　　布\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "剪子　　　　　　　　　　石头\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "剪子　　　　　　　　　　剪子\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "剪子　　　　　　　　　　　布\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "布　　　　　　　　　　　石头\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "布　　　　　　　　　　　剪子\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "布　　　　　　　　　　　　布\r\n"
     "　　　　　　　　　　女神大人{Press}\p";
 

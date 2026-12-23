@@ -1,9 +1,9 @@
 const char gText_NPCEvent_Anna_CookingClass_AnnaWelcomesStudents[] =
-    "哎呀，{Player}。\r\n"
+    "哎呀，{PlayerName}。\r\n"
     "欢迎光临。{Press}";
 
 const char gText_NPCEvent_Anna_CookingClass_MannaGreetsPlayer[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你好呀。{Press}";
 
 const char gText_NPCEvent_Anna_CookingClass_AnnaOpensClass[] =
@@ -100,7 +100,7 @@ const char gText_NPCEvent_Anna_CookingClass_MannaAcceptsClassEnding[] =
     "{Press}";
 
 const char gText_NPCEvent_Anna_CookingClass_AnnaApologizesToPlayer[] =
-    "也对不住{Player}了呢。{Press}";
+    "也对不住{PlayerName}了呢。{Press}";
 
 const char gText_NPCEvent_Anna_CookingClass_AnnaTeachesIceCream[] =
     "那么呢，\r\n"

@@ -24,7 +24,7 @@ const char gText_LoveEvent_Ann_03_BlueHeart_AnnReportsStomachPain[] =
     "肚子好痛……{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougAsksPlayerForHelp[] =
-    "喂，{Player}！\r\n"
+    "喂，{PlayerName}！\r\n"
     "来帮我一把！{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougAsksWhatToDo[] =
@@ -40,14 +40,14 @@ const char gText_LoveEvent_Ann_03_BlueHeart_ChoicePanicWithoutAnswer[] =
 const char gText_LoveEvent_Ann_03_BlueHeart_DougAcceptsClinicAdvice[] =
     "哦……哦！对……对啊。\r\n"
     "那赶快带兰去医院吧。{Press}\r\n"
-    "{Player}，来帮把手！{Press}";
+    "{PlayerName}，来帮把手！{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougCriticizesPlayersPanic[] =
     "别……别说这种没出息的话啊！\r\n"
     "唔……嗯……\r\n"
     "啊……多……多特！{Press}\r\n"
     "带她去多特那里就行了。\r\n"
-    "{Player}，来帮忙！{Press}";
+    "{PlayerName}，来帮忙！{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougChecksOnAnnAtClinic[] =
     "喂，兰。\r\n"
@@ -114,14 +114,14 @@ const char gText_LoveEvent_Ann_03_BlueHeart_AnnFeelsRecovered[] =
 const char gText_LoveEvent_Ann_03_BlueHeart_AnnThanksPlayerForHelping[] =
     "……谢谢你。\r\n"
     "我很开心哦。{Press}\p"
-    "{Player}君拼命地\r\n"
+    "{PlayerName}君拼命地\r\n"
     "把我送到医院……{Press}\p"
     "啊，对了。稍等我一下。{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_AnnOffersBrokenMusicBox[] =
     "虽然已经坏掉了，\r\n"
     "但这是我的宝物。\r\n"
-    "{Player}君，{Press}\r\n"
+    "{PlayerName}君，{Press}\r\n"
     "你能收下吗？\r\n"
     "没、没有什么特别的意思哦。\r\n"
     "只……只是礼物而已。{Press}";
@@ -133,4 +133,4 @@ const char gText_LoveEvent_Ann_03_BlueHeart_AnnAsksPlayerToTreasureGift[] =
 const char gText_LoveEvent_Ann_03_BlueHeart_AnnThanksPlayerAndLeaves[] =
     "……谢谢你。\r\n"
     "那我回店里帮忙了哦。{Press}\r\n"
-    "再见啦，{Player}君。{Press}";
+    "再见啦，{PlayerName}君。{Press}";

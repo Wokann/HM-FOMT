@@ -59,7 +59,7 @@ const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_ChoicePlaye
 #endif
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_ChoiceChildBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_HarvestGoddessCelebratesPlayerMaturity[] =
     "Nun bist du ein\r\n"
@@ -68,7 +68,7 @@ const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_HarvestGodd
     "du wie ein Baby aussiehst.{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_IncorrectChildBirthdayResponse[] =
-    "{Baby}s Geburtstag?\r\n"
+    "{ChildName}s Geburtstag?\r\n"
     "Hmm...\r\n"
     "Tschüss dann.{Press}";
 

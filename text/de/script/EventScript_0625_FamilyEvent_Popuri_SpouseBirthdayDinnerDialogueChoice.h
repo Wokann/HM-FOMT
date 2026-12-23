@@ -69,7 +69,7 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IHadSoMuc
     "wie ein Stein...{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday_2[] =
@@ -97,7 +97,7 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ILookMore
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherAre[] =
     "Was bist du bloß \r\n"
     "für ein Vater!?{Press}\p"
-    "Wie kannst du {Baby}s\r\n"
+    "Wie kannst du {ChildName}s\r\n"
     "und meinen Geburtstag \r\n"
     "vergessen?! {Press}";
 

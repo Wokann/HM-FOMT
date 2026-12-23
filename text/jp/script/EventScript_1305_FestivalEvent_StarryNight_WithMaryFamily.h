@@ -15,7 +15,7 @@ const char gText_FestivalEvent_StarryNight_WithMaryFamily_MaryInvitedYouEhIHope[
     "じゃないか。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithMaryFamily_MaryStopsBasilBoringPlayer[] =
-    "そんな話、{Player}さん\r\n"
+    "そんな話、{PlayerName}さん\r\n"
     "にはたいくつよ。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithMaryFamily_InThatCaseIWantTo[] =

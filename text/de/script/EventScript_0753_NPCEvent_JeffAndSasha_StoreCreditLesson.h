@@ -23,7 +23,7 @@ const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_SashaExplainsUnpaidCred
     "wir haben nie Geld!{Press}\p"
     "Die einzige Person in\r\n"
     "dieser Stadt, die wirklich\r\n"
-    "bezahlt, ist {Player}!{Press}";
+    "bezahlt, ist {PlayerName}!{Press}";
 
 const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_JeffTrustsCustomersPromisesToPay[] =
     "Aber die anderen\r\n"
@@ -49,7 +49,7 @@ const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_JeffPromisesToRequirePa
 const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_SashaNoticesCustomerAndAsksPlayerToWatch[] =
     "Sieht aus, als käme \r\n"
     "jemand. Komm hierher, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_DukeGreetsJeff[] =
     "Hi, Jeff!{Press}";

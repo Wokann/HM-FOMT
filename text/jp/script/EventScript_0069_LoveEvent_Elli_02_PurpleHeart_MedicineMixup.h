@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Elli_02_PurpleHeart_ElliAsksIfPlayerNeedsHelp[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "どうしたの？\r\n"
     "どこか具合でも悪いの。{Press}";
 

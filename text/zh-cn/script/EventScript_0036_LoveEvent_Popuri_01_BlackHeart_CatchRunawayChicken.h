@@ -18,11 +18,11 @@ const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_AsksIfPlayerIsNew[] =
 
 const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_RecognizesNewFarmer[] =
     "去了那个牧场的人就是你对吧。{Press}\p"
-    "是叫{Player}先生呀～\r\n"
+    "是叫{PlayerName}先生呀～\r\n"
     "请多指教哦。{Press}";
 
 const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ExplainsChickenEscaped[] =
-    "啊，{Player}先生。\r\n"
+    "啊，{PlayerName}先生。\r\n"
     "稍微没盯紧，\r\n"
     "咕咕就逃掉了。{Press}";
 
@@ -32,7 +32,7 @@ const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ThanksPlayerAgain[] =
     "所以很难抓住哦。{Press}";
 
 const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_AsksIfPlayerLikesChickens[] =
-    "{Player}先生喜欢鸡吗？{Press}";
+    "{PlayerName}先生喜欢鸡吗？{Press}";
 
 const char gText_LoveEvent_Popuri_01_BlackHeart_ChoiceLikesChickens[] =
     "喜欢";

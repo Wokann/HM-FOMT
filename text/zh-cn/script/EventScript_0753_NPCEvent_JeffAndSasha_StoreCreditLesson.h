@@ -21,7 +21,7 @@ const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_SashaExplainsUnpaidCred
     "老公，你明不明白呀？\r\n"
     "让人赊账，就收不到钱了啊？{Press}\p"
     "现在会正常付款的\r\n"
-    "不就只有{Player}了吗！{Press}";
+    "不就只有{PlayerName}了吗！{Press}";
 
 const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_JeffTrustsCustomersPromisesToPay[] =
     "我明白的啦。\r\n"
@@ -49,7 +49,7 @@ const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_JeffPromisesToRequirePa
 
 const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_SashaNoticesCustomerAndAsksPlayerToWatch[] =
     "啊，好像有人来了。\r\n"
-    "{Player}，来这边。{Press}";
+    "{PlayerName}，来这边。{Press}";
 
 const char gText_NPCEvent_JeffAndSasha_StoreCreditLesson_DukeGreetsJeff[] =
     "哟，杰夫。{Press}";

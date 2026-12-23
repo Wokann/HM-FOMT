@@ -4,7 +4,7 @@ const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ThisIsFromMeIHo
     "吃掉它吧。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_GiftVisit_Elli_ThisIsForTheCookiesYou[] =
-    "{Player}君。这个，\r\n"
+    "{PlayerName}君。这个，\r\n"
     "是春天收到的曲奇的回礼哦。\r\n"
     "吃掉它吧。{Press}";
 

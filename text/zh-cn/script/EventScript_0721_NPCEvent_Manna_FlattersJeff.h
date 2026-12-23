@@ -4,15 +4,15 @@ const char gText_NPCEvent_Manna_FlattersJeff_JeffGreetsPlayerAtCounter[] =
 
 const char gText_NPCEvent_Manna_FlattersJeff_MannaGreetsPlayer[] =
     "哎呀，\r\n"
-    "这不是{Player}吗？{Press}";
+    "这不是{PlayerName}吗？{Press}";
 
 const char gText_NPCEvent_Manna_FlattersJeff_MannaExplainsShoppingAndDinnerErrand[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你也是来买东西的吗？\r\n"
     "你问我吗？\r\n"
     "我是来跟莎夏聊聊天，\r\n"
     "顺便买点东西。\r\n"
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你是来买什么东西呀？\r\n"
     "哦，还没决定好呀。\r\n"
     "我是来买晚餐要用的东西。{Press}";

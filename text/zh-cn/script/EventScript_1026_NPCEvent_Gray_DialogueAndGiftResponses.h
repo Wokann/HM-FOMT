@@ -93,7 +93,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalE
     "你也这么想吧？{Press}";
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "图书馆里不是有一个女孩子吗？\r\n"
     "你对她怎么看？{Press}";
 

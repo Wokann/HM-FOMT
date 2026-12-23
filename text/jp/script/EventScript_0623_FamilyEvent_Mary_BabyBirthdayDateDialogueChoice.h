@@ -17,13 +17,13 @@ const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_ItsYourBirthday
     "マリーの誕生日";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_VeryFunnySometimesIThinkYou[] =
     "おもしろい事言うのね。\r\n"
     "あなた見ているとあきないわ。\r\n"
     "ホントに小説の主人公みたい。{Press}\p"
-    "さっ、{Baby}のお誕生日\r\n"
+    "さっ、{ChildName}のお誕生日\r\n"
     "しましょ。{Press}";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
@@ -31,14 +31,14 @@ const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_IdBetterApologi
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_WhatAreYouTalkingAboutI[] =
     "ちっ…ちがうー！！\r\n"
-    "{NickName}っ、しっかり\r\n"
+    "{PlayerNickname}っ、しっかり\r\n"
     "してー。{Press}\p"
-    "今日は、{Baby}の誕生日\r\n"
+    "今日は、{ChildName}の誕生日\r\n"
     "なんだから。{Press}";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_YoureAGraetFatherNickNameThanks[] =
     "父親はそうでなくちゃ。\r\n"
-    "さ、{Baby}の誕生日\r\n"
+    "さ、{ChildName}の誕生日\r\n"
     "しましょ。{Press}";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_ItsNoFunHavingYourBirthday[] =

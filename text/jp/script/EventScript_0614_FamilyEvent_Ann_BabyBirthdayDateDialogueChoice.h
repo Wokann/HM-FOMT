@@ -18,11 +18,11 @@ const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_YourBirthday[] =
     "ランの誕生日";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_HowCanYouForgetYourOwn[] =
     "ムッ。今日はね、わたしたちの\r\n"
-    "大事な大事な{Baby}\r\n"
+    "大事な大事な{ChildName}\r\n"
     "ちゃんの誕生日だよ！{Press}\p"
     "忘れてたなぁ！{Press}";
 
@@ -30,16 +30,16 @@ const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_IdBetterApologiz
     "後であやまっておこう…{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_AreYouSureYoureNotWorking[] =
-    "{NickName}、だいじょうぶ？\r\n"
+    "{PlayerNickname}、だいじょうぶ？\r\n"
     "仕事のしすぎだよ。ほら、\r\n"
     "これ食べて。{Press}\p"
     "ねぇ、ホントは分かって\r\n"
-    "いるんでしょ？{Baby}の\r\n"
+    "いるんでしょ？{ChildName}の\r\n"
     "誕生日だって。{Press}";
 
 const char gText_FamilyEvent_Ann_BabyBirthdayDateDialogueChoice_OfCourseYouWouldRememberBaby[] =
     "そうよね。\r\n"
-    "大事な{Baby}ちゃんの\r\n"
+    "大事な{ChildName}ちゃんの\r\n"
     "誕生日だもん。{Press}\r\n"
     "わすれるわけないよね。{Press}";
 

@@ -13,7 +13,7 @@ const char gText_FestivalEvent_StarryNight_WithMaryFamily_MaryInvitedYouEhIHope[
 
 const char gText_FestivalEvent_StarryNight_WithMaryFamily_MaryStopsBasilBoringPlayer[] =
     "Papa! Langweile \r\n"
-    "{Player} nicht!{Press}";
+    "{PlayerName} nicht!{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithMaryFamily_InThatCaseIWantTo[] =
     "Dann möchte ich etwas \r\n"

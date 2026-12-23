@@ -4,9 +4,9 @@ const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_JustLookin
 
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_CongratulationsIBetThatSheepOf[] =
     "恭喜你。\r\n"
-    "{Player}的羊的话，\r\n"
+    "{PlayerName}的羊的话，\r\n"
     "感觉能织出好毛衣呢。{Press}";
 
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_Anna_AndIThoughtYourSheepWas[] =
-    "我还觉得{Player}的羊\r\n"
+    "我还觉得{PlayerName}的羊\r\n"
     "是最好的呢。{Press}";

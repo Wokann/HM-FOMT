@@ -72,18 +72,18 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GrapeHarvestJobJeffRespo
     "现在也是。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyTalkingFlowerDialogue[] =
-    "听说在{Place2}牧场里\r\n"
+    "听说在{LinkPartnerFarmName}牧场里\r\n"
     "有会说人话的花，\r\n"
     "能制作稀有的农作物哦。{Press}\p"
     "我的店里有那种花的话就好了。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
-    "{Player}君，欢迎啊。\r\n"
+    "{PlayerName}君，欢迎啊。\r\n"
     "牧场的状况如何？{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
     "啊～\r\n"
-    "好想去见小{Baby}啊。{Press}\p"
+    "好想去见小{ChildName}啊。{Press}\p"
     "都想翘班去见他了。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomAfterClosing[] =
@@ -109,11 +109,11 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomMediu
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipFirstConversation[] =
     "嗨，\r\n"
-    "这不是{Player}君吗？\r\n"
+    "这不是{PlayerName}君吗？\r\n"
     "慢慢看吧。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipRepeatConversation[] =
-    "{Player}君会\r\n"
+    "{PlayerName}君会\r\n"
     "当场付清我家货物的钱，{Press}\r\n"
     "我很开心啊。{Press}";
 
@@ -140,7 +140,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketMediumFriends
     "没关系……我没事……{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation[] =
-    "嗨，{Player}君。\r\n"
+    "嗨，{PlayerName}君。\r\n"
     "牧场怎么样了？{Press}\p"
     "我想应该已经很\r\n"
     "像模像样了吧。{Press}";

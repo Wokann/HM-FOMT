@@ -29,10 +29,10 @@ const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_CorrectAnniversa
     "vergisst es, aber du bist so{Press}\r\n"
     "toll, du überraschst \r\n"
     "mich immer wieder!{Press}\p"
-    "Ich liebe dich, {NickName}!{Press}";
+    "Ich liebe dich, {PlayerNickname}!{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Hier bitte, {NickName}.{Press}";
+    "Hier bitte, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
 #if defined(BUGFIX)

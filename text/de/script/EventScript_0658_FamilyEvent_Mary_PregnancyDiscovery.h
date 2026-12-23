@@ -3,7 +3,7 @@ const char gText_FamilyEvent_Mary_PregnancyDiscovery_MaryFeelsIllAndSuspectsOver
     "gelesen habe...?{Press}\p"
     "Ich fühle mich auf\r\n"
     "einmal so schlecht.{Press}\p"
-    "{NickName}, bringst du \r\n"
+    "{PlayerNickname}, bringst du \r\n"
     "mich in die Klinik?{Press}";
 
 const char gText_FamilyEvent_Mary_PregnancyDiscovery_MaryThanksPlayerForConcern[] =

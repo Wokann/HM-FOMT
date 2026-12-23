@@ -2,4 +2,4 @@ const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley_Enjo
     "鸡节很有趣呀。{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Barley_AsksWhetherPlayersChickenIsStrong[] =
-    "{Player}的鸡厉害吗？{Press}";
+    "{PlayerName}的鸡厉害吗？{Press}";

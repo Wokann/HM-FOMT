@@ -8,7 +8,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceStillW
     "没有";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_DateQuestion[] =
-    "{Player}亲，\r\n"
+    "{PlayerName}亲，\r\n"
     "你知道今天是什么日子吗？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoicePlayerBirthday[] =
@@ -18,10 +18,10 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceHarves
     "女神大人的生日";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_ChoiceChildBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_IncorrectPlayerBirthdayResponse[] =
-    "{Player}亲的生日？\r\n"
+    "{PlayerName}亲的生日？\r\n"
     "啊，是吗。\r\n"
     "再见啦——{Press}";
 
@@ -38,7 +38,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_CorrectChild
     "这顿饭，是我做的哦。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_HarvestGoddessWondersIfChildWillFly[] =
-    "小{Baby}长大以后，\r\n"
+    "小{ChildName}长大以后，\r\n"
     "能像我一样飞起来吗？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildBirthdayDateChoice_PlayerReflectsOnCelebration[] =

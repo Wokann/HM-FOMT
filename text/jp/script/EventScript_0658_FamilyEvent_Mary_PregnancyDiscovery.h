@@ -1,7 +1,7 @@
 const char gText_FamilyEvent_Mary_PregnancyDiscovery_MaryFeelsIllAndSuspectsOverreading[] =
     "うーん…本を読みすぎたの\r\n"
     "かしら…気分が悪いわ…{Press}\p"
-    "{NickName}、いっしょに\r\n"
+    "{PlayerNickname}、いっしょに\r\n"
     "病院まで行ってくれる？{Press}";
 
 const char gText_FamilyEvent_Mary_PregnancyDiscovery_MaryThanksPlayerForConcern[] =
@@ -32,7 +32,7 @@ const char gText_FamilyEvent_Mary_PregnancyDiscovery_MaryLooksForwardToTellingPa
     "パパやママにも知らせなきゃ♡\r\n"
     "赤ちゃんが出来た事を\r\n"
     "知ったら、よろこぶだろうな。{Press}\p"
-    "{NickName}、かえろう。{Press}";
+    "{PlayerNickname}、かえろう。{Press}";
 
 const char gText_FamilyEvent_Mary_PregnancyDiscovery_PlayerReflectsOnFatherhoodAndLoveForMary[] =
     "もうすぐ、お父さんか…\r\n"

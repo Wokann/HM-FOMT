@@ -49,10 +49,10 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "哈哈哈哈，讨厌啦。\r\n"
     "居然把我的生日\r\n"
     "和自己的生日记混。{Press}\p"
-    "{NickName}你太奇怪了！{Press}";
+    "{PlayerNickname}你太奇怪了！{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_WellWeWillCelebrateOurFamily[] =
     "不过……我其实更想\r\n"
@@ -64,7 +64,7 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "哈哈哈哈，讨厌啦。\r\n"
     "居然把孩子的生日\r\n"
     "和自己的生日记混。{Press}\p"
-    "{NickName}你太奇怪了！{Press}";
+    "{PlayerNickname}你太奇怪了！{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =
     "要早点结束工作哦。\r\n"

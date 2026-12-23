@@ -20,7 +20,7 @@ const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisExplainsDifficultyW
     "的话也不好开口……{Press}";
 
 const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAsksWhatToWriteToAja[] =
-    "然后，因为听说{Player}\r\n"
+    "然后，因为听说{PlayerName}\r\n"
     "你是恋爱结婚的……{Press}\p"
     "就想来找恋爱经验丰富的\r\n"
     "你商量一下。{Press}\p"
@@ -38,11 +38,11 @@ const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisAgreesSimpleHonesty
     "也不是办法呢。{Press}";
 
 const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisThanksPlayerAndDecidesToConfess[] =
-    "多亏{Player}，\r\n"
+    "多亏{PlayerName}，\r\n"
     "我现在想通了。\r\n"
     "我会尝试着将我的想法{Press}\r\n"
     "全都坦率地写出来。{Press}\p"
-    "{Player}，非常感谢。{Press}";
+    "{PlayerName}，非常感谢。{Press}";
 
 const char gText_NPCEvent_Harris_AjaLetterAdviceChoice_HarrisApologizesAndLeavesAfterAdviceRefusal[] =
     "…………这样啊……\r\n"

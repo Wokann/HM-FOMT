@@ -1,6 +1,6 @@
 const char gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupPopuri_SupportPopuri[] =
     "Thanks for taking my side, \r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupPopuri_SupportRick[] =
     "I can't believe you took\r\n"
@@ -8,5 +8,5 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupP
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupPopuri_SympathizeWithLillia[] =
     "Sorry for worrying you,\r\n"
-    "{Player}. {Press}\r\n"
+    "{PlayerName}. {Press}\r\n"
     "Everything's OK now. {Press}";

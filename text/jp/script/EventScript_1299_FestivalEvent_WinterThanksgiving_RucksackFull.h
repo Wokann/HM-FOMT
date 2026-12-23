@@ -22,7 +22,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_MaryCannotLeaveGi
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_MaryLeavesWithoutGivingGift[] =
     "んー、はやく起きないかな。\r\n"
-    "{NickName}、よろこんで\r\n"
+    "{PlayerNickname}、よろこんで\r\n"
     "くれるかな。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_AnnSearchesSleepingPlayersRucksack[] =
@@ -50,7 +50,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriCannotLeave
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_PopuriLeavesWithoutGivingGift[] =
     "………寝てるみたいね。\r\n"
-    "{NickName}、起きたら\r\n"
+    "{PlayerNickname}、起きたら\r\n"
     "どんな顔するのかな？{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliSearchesSleepingPlayersRucksack[] =
@@ -62,7 +62,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliCannotLeaveGi
     "わたせるかしら？{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_ElliLeavesWithoutGivingGift[] =
-    "{NickName}は、今日が\r\n"
+    "{PlayerNickname}は、今日が\r\n"
     "冬の感謝祭だって事、分かって\r\n"
     "いるのかしら。{Press}\p"
     "そうだ、もうリュックの中に\r\n"
@@ -80,7 +80,7 @@ const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_HarvestGoddessCan
     "じゃね～、キラキラキラ。{Press}";
 
 const char gText_FestivalEvent_WinterThanksgiving_RucksackFull_HarvestGoddessLeavesGiftInSleepingPlayersRucksack[] =
-    "{Player}ちゃん、いいもの\r\n"
+    "{PlayerName}ちゃん、いいもの\r\n"
     "持ってきたわよ～。\r\n"
     "起きなさ～い。{Press}\p"
     "…ぜんぜん起きないわねー…\r\n"

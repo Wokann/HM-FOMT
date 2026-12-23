@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Ann_ChildInjury_AnnWakesPlayerForEmergency[] =
-    "{NickName}, wach auf!\r\n"
+    "{PlayerNickname}, wach auf!\r\n"
     "Ein Notfall!{Press}";
 
 const char gText_FamilyEvent_Ann_ChildInjury_AnnExplainsChildFellFromBed[] =
     "Als ich heute aufgewacht bin,\r\n"
-    "war {Baby} aus dem \r\n"
+    "war {ChildName} aus dem \r\n"
     "Bett gefallen und hat{Press}\r\n"
     "sich verletzt.\r\n"
     "Wir müssen ihm helfen!...{Press}";
@@ -26,7 +26,7 @@ const char gText_FamilyEvent_Ann_ChildInjury_AnnTakesChildToClinicAlone[] =
     "Wie spät es auch ist,\r\n"
     "ich gehe mit ihm in\r\n"
     "die Klinik!{Press}\p"
-    "Komm, {Baby}!{Press}";
+    "Komm, {ChildName}!{Press}";
 
 const char gText_FamilyEvent_Ann_ChildInjury_DoctorDiagnosesMinorScratch[] =
     "Keine Angst, es ist nur \r\n"
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Ann_ChildInjury_DoctorWarnsParentsToBeCareful[] =
 
 const char gText_FamilyEvent_Ann_ChildInjury_AnnApologizesToChild[] =
     "Ich verstehe. Tut\r\n"
-    "mir leid, {Baby}.{Press}";
+    "mir leid, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Ann_ChildInjury_ChildCallsPlayerDa[] =
     "Da-!{Press}";

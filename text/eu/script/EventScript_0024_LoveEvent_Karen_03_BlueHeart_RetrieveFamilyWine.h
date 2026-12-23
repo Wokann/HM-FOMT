@@ -20,7 +20,7 @@ const char gText_LoveEvent_Karen_03_BlueHeart_Jeff_HappyForKaren[] =
     "happy about it, Karen. {Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Karen_GreetsPlayer[] =
-    "Oh, hey, {Player}.{Press}";
+    "Oh, hey, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Karen_ExplainsRetrievalRequest[] =
     "Listen to this! My dad \r\n"
@@ -36,7 +36,7 @@ const char gText_LoveEvent_Karen_03_BlueHeart_Duke_PraisesJeffIdea[] =
     "tell you about it. {Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Jeff_AsksPlayerToAccompanyKaren[] =
-    "{Player}, \r\n"
+    "{PlayerName}, \r\n"
     "why don't you go with Karen\r\n"
     "to pick it up? {Press}";
 

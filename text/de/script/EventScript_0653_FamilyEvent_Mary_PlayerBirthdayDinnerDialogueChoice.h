@@ -37,7 +37,7 @@ const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_WereYouPret
     "hättest du es vergessen,\r\n"
     "um mich zu testen?{Press}\p"
     "Du hast manchmal \r\n"
-    "Ideen, {NickName}! {Press}";
+    "Ideen, {PlayerNickname}! {Press}";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_ItsNoFunHavingYourBirthday[] =
     "Es macht keinen Spaß,\r\n"
@@ -55,18 +55,18 @@ const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_ICantBeliev
     "Geburtstag verwechselt hast!{Press}\r\n"
     "Manchmal frage ich mich, \r\n"
     "was in deinem Kopf vorgeht, \r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_HaveYouForgottenYourOwnBirthday[] =
     "Hast du deinen eigenen\r\n"
     "Geburtstag etwa genauso \r\n"
-    "vergessen wie {Baby}s?{Press}\r\n"
+    "vergessen wie {ChildName}s?{Press}\r\n"
     "Nächstes Jahr denkst du\r\n"
     "besser dran, oder ich werde\r\n"
-    "echt sauer, {NickName}! {Press}";
+    "echt sauer, {PlayerNickname}! {Press}";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =
     "Beeil dich und werde fertig.\r\n"

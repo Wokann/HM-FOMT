@@ -17,7 +17,7 @@ const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAbo
     "habe ich sein Testament{Press}\r\n"
     "gefunden. {Press}\p"
     "Er sagte darin \"Ich \r\n"
-    "überlasse {Player} \r\n"
+    "überlasse {PlayerName} \r\n"
     "meine Farm.\"{Press}\p"
     "Also passe ich so lange \r\n"
     "auf die Farm auf, \r\n"
@@ -25,7 +25,7 @@ const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAbo
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WhatYouSayYourePlayer[] =
     "Was? Du sagst, du\r\n"
-    "bist {Player}?{Press}";
+    "bist {PlayerName}?{Press}";
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WillYouTellMeHowYou[] =
     "Erzählst du mir, wie \r\n"

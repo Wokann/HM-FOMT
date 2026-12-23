@@ -74,11 +74,11 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_CommentsOnBlueFeather[]
     "我现在都还收藏着呢。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
-    "欢迎，{Player}。{Press}\p"
+    "欢迎，{PlayerName}。{Press}\p"
     "和卡莲生活得怎么样？{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
-    "{Baby}还好吗？\r\n"
+    "{ChildName}还好吗？\r\n"
     "那孩子和卡莲一模一样，\r\n"
     "很可爱哦。{Press}\p"
     "啊啊，有点想去见他了呢。{Press}";
@@ -138,13 +138,13 @@ const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_NorthOrSouthSideTownEve
     "都已经这个时候了。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipFirstConversation[] =
-    "哎呀，{Player}。\r\n"
+    "哎呀，{PlayerName}。\r\n"
     "真巧呢。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchLowFriendshipRepeatConversation[] =
     "约德尔牧场里只有穆奇先生和小\r\n"
     "梅在，挺辛苦的。{Press}\p"
-    "{Player}你有空的时候\r\n"
+    "{PlayerName}你有空的时候\r\n"
     "就去看望一下他们吧。{Press}";
 
 const char gText_NPCEvent_Sasha_DialogueAndGiftResponses_YodelRanchHighFriendshipFirstConversation[] =

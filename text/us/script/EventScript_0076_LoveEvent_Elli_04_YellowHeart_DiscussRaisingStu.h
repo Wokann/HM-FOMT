@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Elli_04_YellowHeart_ElliGreetsPlayerAtBeach[] =
-    "Hi there, {Player}. {Press}";
+    "Hi there, {PlayerName}. {Press}";
 
 const char gText_LoveEvent_Elli_04_YellowHeart_ElliAsksIfVisitIsSurprising[] =
     "Are you surprised to see me \r\n"
@@ -39,7 +39,7 @@ const char gText_LoveEvent_Elli_04_YellowHeart_ElliAcceptsNeedForMoreDiscipline[
     "Ahh...I'm going home now.{Press}";
 
 const char gText_LoveEvent_Elli_04_YellowHeart_ElliThanksPlayerForReassurance[] =
-    "Thanks, {Player}!\r\n"
+    "Thanks, {PlayerName}!\r\n"
     "If you say so, then I can \r\n"
     "be confident I'm doing{Press}\r\n"
     "a good job. {Press}";

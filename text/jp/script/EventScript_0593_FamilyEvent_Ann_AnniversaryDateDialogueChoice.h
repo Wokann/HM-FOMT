@@ -23,7 +23,7 @@ const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_IncorrectSpouseBi
 const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
     "そうなのよ！\r\n"
     "気づいてくれたんだ♡{Press}\p"
-    "{NickName}、これからも\r\n"
+    "{PlayerNickname}、これからも\r\n"
     "よろしくお願いします。{Press}\p"
     "あ、そうそう、日ごろのお礼に\r\n"
     "プレゼントを用意したんだ！{Press}";
@@ -40,5 +40,5 @@ const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_IncorrectPlayerBi
     "結婚記念日くらい、おぼえて\r\n"
     "てよ！{Press}\p"
     "プレゼント用意したのに…\r\n"
-    "{NickName}がそういうつもり\r\n"
+    "{PlayerNickname}がそういうつもり\r\n"
     "ならあげない！{Press}";

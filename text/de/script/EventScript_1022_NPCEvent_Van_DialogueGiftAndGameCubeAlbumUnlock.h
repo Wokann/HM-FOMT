@@ -58,7 +58,7 @@ const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_CommentsOnBlueF
 
 const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_GameCubeLinkIntroductionDialogue[] =
     "Hast du von der Farm{Press}\p"
-    "{Place2} drüben im\r\n"
+    "{LinkPartnerFarmName} drüben im\r\n"
     "Vergissmeinnicht-Tal gehört?{Press}\p"
     "Ich höre, sie machen \r\n"
     "ungeheuren Gewinn!  Ob\r\n"

@@ -16,7 +16,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Jeff_FeignsStomachPain[] =
     "开始胃疼起来了……{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_GreetsPlayer[] =
-    "啊，{Player}君。{Press}";
+    "啊，{PlayerName}君。{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_ExplainsSeedDispute[] =
     "听我说呀。\r\n"
@@ -34,7 +34,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Jeff_EmbarrassedByArgument[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_AsksPlayerToChooseSeeds[] =
     "对了！到底要选哪边，\r\n"
-    "就问问{Player}君\r\n"
+    "就问问{PlayerName}君\r\n"
     "觉得哪边比较好吧。{Press}\p"
     "妈妈你也没有意见吧？{Press}";
 
@@ -46,7 +46,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_AgreesToPlayerDecision[] =
     "那就决定这样了！{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_PresentsSeedChoice[] =
-    "那么，{Player}君。\r\n"
+    "那么，{PlayerName}君。\r\n"
     "事情就是这样了，\r\n"
     "你觉得哪一种比较好？{Press}";
 
@@ -58,7 +58,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_ChoicePinkCatSeeds[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_PraisesMoonDropChoice[] =
     "啊，果然！\r\n"
-    "{Player}君也这么想吧？{Press}";
+    "{PlayerName}君也这么想吧？{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_ConcedesPinkCatChoice[] =
     "我知道啦。\r\n"
@@ -66,13 +66,13 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_ConcedesPinkCatChoice[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_ThanksPlayer[] =
     "太好啦——！\r\n"
-    "谢谢你，{Player}君！！{Press}";
+    "谢谢你，{PlayerName}君！！{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_HesitatesOverChoice[] =
     "哎～～～{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_InvokesPlayerOpinion[] =
-    "{Player}君也这么说，\r\n"
+    "{PlayerName}君也这么说，\r\n"
     "你就放弃吧。{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_Relents[] =

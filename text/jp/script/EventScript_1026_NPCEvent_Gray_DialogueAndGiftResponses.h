@@ -98,7 +98,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalE
     "あんたもそう思うだろ？{Press}";
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "図書館に女の子いるだろ？\r\n"
     "あの子、どう思う？{Press}";
 

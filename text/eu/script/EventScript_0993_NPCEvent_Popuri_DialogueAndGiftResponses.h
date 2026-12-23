@@ -30,7 +30,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryOrCo
     "she’s be so surprised!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
-    "Thanks, {NickName}!\r\n"
+    "Thanks, {PlayerNickname}!\r\n"
     "I'm so glad I married you!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse[] =
@@ -38,14 +38,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecial
     "Thank you so much!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
-    "Thanks, {NickName}.\r\n"
+    "Thanks, {PlayerNickname}.\r\n"
     "You're the greatest!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
     "Thanks! I love it!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
-    "Thank you, {NickName}.\r\n"
+    "Thank you, {PlayerNickname}.\r\n"
     "I'm so happy...{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
@@ -99,7 +99,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryG
     "Thank you so much!\r\n"
     "I love it!{Press}\p"
     "You're the best, \r\n"
-    "{NickName}!{Press}";
+    "{PlayerNickname}!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse[] =
     "You're giving this to\r\n"
@@ -116,7 +116,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGi
     "You're giving this to me?\r\n"
     "I love it! Thank you\r\n"
     "so much!{Press}\p"
-    "You're great, {NickName}.{Press}";
+    "You're great, {PlayerNickname}.{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse[] =
@@ -251,7 +251,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyS
     "............................{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentRepeatConversation[] =
-    "{NickName}!!!\r\n"
+    "{PlayerNickname}!!!\r\n"
     "Elli at the Clinic said\r\n"
     "the baby would be born{Press}\r\n"
     "tomorrow! I'm so excited!!{Press}";
@@ -260,7 +260,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornSta
     "Ahhh....He's so cuuute!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageRepeatConversation[] =
-    "{Baby} is so \r\n"
+    "{ChildName} is so \r\n"
     "adorable...{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageFirstConversation[] =
@@ -271,7 +271,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStag
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageRepeatConversation[] =
     "When you were a baby,\r\n"
     "I bet you looked just \r\n"
-    "{Baby} now!{Press}\p"
+    "{ChildName} now!{Press}\p"
     "I think he takes after you!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageFirstConversation[] =
@@ -281,11 +281,11 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalking
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageRepeatConversation[] =
     "I'd do anything for\r\n"
-    "{Baby}....Don't\r\n"
-    "you agree, {NickName}?{Press}";
+    "{ChildName}....Don't\r\n"
+    "you agree, {PlayerNickname}?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageFirstConversation[] =
-    "{Baby} can already\r\n"
+    "{ChildName} can already\r\n"
     "walk! He's so advanced for\r\n"
     "his age, don't you think?{Press}";
 
@@ -301,7 +301,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChild
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageRepeatConversation[] =
     "Who do you like more,\r\n"
-    "me or {Baby}?{Press}";
+    "me or {ChildName}?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence[] =
     "............................{Press}";
@@ -312,7 +312,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseB
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation[] =
     "Good morning,\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation[] =
     "I get bored if you \r\n"
@@ -325,7 +325,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseG
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation[] =
     "You don't spend very much\r\n"
     "time at home lately, \r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation[] =
     "Good morning!\r\n"
@@ -347,11 +347,11 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseY
     "fried eggs!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation[] =
-    "Good morning, {NickName}!{Press}";
+    "Good morning, {PlayerNickname}!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation[] =
     "Should we walk\r\n"
-    "{Dog}?{Press}\p"
+    "{DogName}?{Press}\p"
     "Well, I guess the farm is\r\n"
     "so big we don't have to!{Press}";
 
@@ -368,7 +368,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseO
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
     "Good morning!{Press}\p"
     "Did you dream of me,\r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation[] =
     "Work hard, but not\r\n"
@@ -377,7 +377,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation[] =
     "I love watching you \r\n"
     "enjoy the food I make you,\r\n"
-    "{NickName}.{Press}\p"
+    "{PlayerNickname}.{Press}\p"
     "You just gobble it up!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation[] =
@@ -386,7 +386,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
     "Poor Karen!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyFirstConversation[] =
-    "Welcome, {NickName}.{Press}\p"
+    "Welcome, {PlayerNickname}.{Press}\p"
     "My mom says my face \r\n"
     "looks softer these days.{Press}\p"
     "I guess it's true what they\r\n"
@@ -400,13 +400,13 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoul
     "you know!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthFirstConversation[] =
-    "Hi, {NickName}!\r\n"
-    "How is {Baby}?{Press}\p"
+    "Hi, {PlayerNickname}!\r\n"
+    "How is {ChildName}?{Press}\p"
     "Is he lonely without me?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthRepeatConversation[] =
     "Take good care of \r\n"
-    "{Baby} now!{Press}";
+    "{ChildName} now!{Press}";
 
 #ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence_2[] =
@@ -426,10 +426,10 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
     "I keep telling you to\r\n"
     "stop distracting me!{Press}\p"
     "You're impossible \r\n"
-    "sometimes, {NickName}.{Press}";
+    "sometimes, {PlayerNickname}.{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartFirstConversation[] =
-    "Hi, {NickName}.\r\n"
+    "Hi, {PlayerNickname}.\r\n"
     "What's up?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartRepeatConversation[] =
@@ -438,7 +438,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
     "work, too!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartFirstConversation[] =
-    "Welcome, {NickName}!\r\n"
+    "Welcome, {PlayerNickname}!\r\n"
     "Hee-hee...{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartRepeatConversation[] =
@@ -447,16 +447,16 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
     "up at the store!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartFirstConversation[] =
-    "Welcome, {NickName}!\r\n"
+    "Welcome, {PlayerNickname}!\r\n"
     "See how hard I'm \r\n"
     "working?!...{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartRepeatConversation[] =
     "I’m working very hard\r\n"
-    "for you, {NickName}!{Press}";
+    "for you, {PlayerNickname}!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "The Poultry Farm is closed\r\n"
     "today. Sorry.{Press}";
 
@@ -477,7 +477,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "too...{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "How are you today?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship000To024RepeatConversation[] =
@@ -487,7 +487,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049FirstConversation[] =
     "You look like you're \r\n"
-    "busy as ever, {Player}.{Press}";
+    "busy as ever, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049RepeatConversation[] =
     "It's like it's always \r\n"
@@ -495,7 +495,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "Kai. Do I look tan to you?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074FirstConversation[] =
-    "Howdy, {Player}!\r\n"
+    "Howdy, {PlayerName}!\r\n"
     "How are you faring?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074RepeatConversation[] =
@@ -511,20 +511,20 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation[] =
 #ifdef UNIFY_REGIONS
     "How is your farm,\r\n"
-    "{Player}?\r\n"
+    "{PlayerName}?\r\n"
     "Is everything the same?{Press}";
 #else
     "How is your farm,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 #endif
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship075To099RepeatConversation[] =
     "I wish I were still \r\n"
     "surrounded by animals like\r\n"
-    "you are, {Player}.{Press}";
+    "you are, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149FirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "I hear you're doing a good\r\n"
     "job on your farm.{Press}";
 
@@ -536,7 +536,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199FirstConversation[] =
     "You seem more grown up\r\n"
-    "every year, {Player}.{Press}\p"
+    "every year, {PlayerName}.{Press}\p"
     "I guess that's natural,\r\n"
     "though...{Press}";
 
@@ -548,7 +548,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "I wonder why...?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "I wish I could come here\r\n"
     "for more than just {Press}\r\n"
     "Summers, sometimes!{Press}";
@@ -561,7 +561,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
 
 #ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation_2[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "How are you doing?{Press}";
 #endif
 
@@ -571,7 +571,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation[] =
     "Still toiling away at \r\n"
-    "the farm, {Player}?{Press}";
+    "the farm, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199RepeatConversation[] =
     "What are you doing here?\r\n"
@@ -582,7 +582,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
 #ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation_2[] =
     "How is farm life treating\r\n"
-    "you, {Player}?{Press}";
+    "you, {PlayerName}?{Press}";
 #endif
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation[] =
@@ -601,7 +601,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversat
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWondersWhatFatherWouldThinkOfPlayer[] =
     "You've never met my father,\r\n"
-    "have you, {Player}?{Press}\p"
+    "have you, {PlayerName}?{Press}\p"
     "I wonder what he would \r\n"
     "think of you...?{Press}";
 
@@ -631,7 +631,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepe
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartFirstConversation[] =
     "What is it like where\r\n"
-    "you live, {Player}?{Press}";
+    "you live, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRepeatConversation[] =
     "I want to visit\r\n"
@@ -658,7 +658,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartRe
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation[] =
     "You had better treat\r\n"
     "me like an adult, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartRepeatConversation[] =
     "I used to like only \r\n"

@@ -16,5 +16,5 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Mary_ThatsAGoodIdeaL
     "じゃあ、いっしょに見ようか。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Mary_SoYoureHereTooLetsWatch[] =
-    "{NickName}も来てたのね。\r\n"
+    "{PlayerNickname}も来てたのね。\r\n"
     "いっしょに見ましょう。{Press}";

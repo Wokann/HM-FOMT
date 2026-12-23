@@ -5,4 +5,4 @@ const char gText_FamilyEvent_Karen_SpouseCollapseRecovery_KarenFeelsAshamedByUne
 const char gText_FamilyEvent_Karen_SpouseCollapseRecovery_KarenPlansToRestForNight[] =
     "I think I'm going to hit the\r\n"
     "sack early tonight, \r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";

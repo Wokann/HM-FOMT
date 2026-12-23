@@ -18,26 +18,26 @@ const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YourBirthday[
     "珀布莉的生日";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_YoureKiddingRightItsBabyS[] =
     "哎——你在说什么呢～\r\n"
-    "今天是{Baby}的生日\r\n"
+    "今天是{ChildName}的生日\r\n"
     "才对吧？{Press}\p"
-    "真是的，{NickName}大笨蛋！{Press}";
+    "真是的，{PlayerNickname}大笨蛋！{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
     "之后去道歉吧……{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_OfCourseItIsWhatYou[] =
     "是的哦。……哎？\r\n"
-    "{Baby}还吃不了\r\n"
+    "{ChildName}还吃不了\r\n"
     "这种东西？{Press}\p"
     "没事的，那部分\r\n"
     "珀布莉会吃掉的。{Press}";
 
 const char gText_FamilyEvent_Popuri_BabyBirthdayDateDialogueChoice_HeSeemsToBeGettingBigger[] =
-    "{Baby}是男孩子，\r\n"
+    "{ChildName}是男孩子，\r\n"
     "所以希望能不断地\r\n"
     "不断地长大呢。{Press}";
 

@@ -8,7 +8,7 @@ const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_ChoiceStill
     "いいえ";
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_DateQuestion[] =
-    "{Player}ちゃん。\r\n"
+    "{PlayerName}ちゃん。\r\n"
     "今日は何の日か知ってる？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_ChoiceWeddingAnniversary[] =
@@ -46,7 +46,7 @@ const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_IncorrectHa
 
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_ChoiceChildBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_HarvestGoddessCelebratesPlayerMaturity[] =
     "これで、また一つ大人になった\r\n"
@@ -54,7 +54,7 @@ const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_HarvestGodd
     "まだまだ子供だけど。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_PlayerBirthdayDateChoice_IncorrectChildBirthdayResponse[] =
-    "{Baby}の誕生日？\r\n"
+    "{ChildName}の誕生日？\r\n"
     "あっそう、\r\n"
     "じゃねー。{Press}";
 

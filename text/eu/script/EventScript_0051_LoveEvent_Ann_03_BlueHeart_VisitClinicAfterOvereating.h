@@ -24,7 +24,7 @@ const char gText_LoveEvent_Ann_03_BlueHeart_AnnReportsStomachPain[] =
     "My...stomach...hurts...{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougAsksPlayerForHelp[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Help me out here!{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougAsksWhatToDo[] =
@@ -40,14 +40,14 @@ const char gText_LoveEvent_Ann_03_BlueHeart_ChoicePanicWithoutAnswer[] =
 const char gText_LoveEvent_Ann_03_BlueHeart_DougAcceptsClinicAdvice[] =
     "You're right! \r\n"
     "Let's take here there now!{Press}\r\n"
-    "Help us, {Player}!{Press}";
+    "Help us, {PlayerName}!{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougCriticizesPlayersPanic[] =
     "How can you panic at a \r\n"
     "time like this...!?{Press}\r\n"
     "I know! Let's bring her to \r\n"
     "the Doctor!\r\n"
-    "{Player}, help us!{Press}";
+    "{PlayerName}, help us!{Press}";
 
 const char gText_LoveEvent_Ann_03_BlueHeart_DougChecksOnAnnAtClinic[] =
     "Ann, are you OK? {Press}";
@@ -111,7 +111,7 @@ const char gText_LoveEvent_Ann_03_BlueHeart_AnnFeelsRecovered[] =
 
 const char gText_LoveEvent_Ann_03_BlueHeart_AnnThanksPlayerForHelping[] =
     "Thanks for helping me, \r\n"
-    "{Player}. {Press}\p"
+    "{PlayerName}. {Press}\p"
     "It was great how you took\r\n"
     "care of me... {Press}\p"
     "Wait one second...{Press}";
@@ -132,4 +132,4 @@ const char gText_LoveEvent_Ann_03_BlueHeart_AnnThanksPlayerAndLeaves[] =
     "I've got to get back to \r\n"
     "the store now. {Press}\r\n"
     "See you around, \r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";

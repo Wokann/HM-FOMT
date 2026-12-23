@@ -7,7 +7,7 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_IAlwaysLo
 
 const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou[] =
     "Ich wette auf dich, \r\n"
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "Ich zähle darauf, dass{Press}\r\n"
     "du mir Glück bringst. {Press}\p"
     "Ich weiß nie, auf wen \r\n"

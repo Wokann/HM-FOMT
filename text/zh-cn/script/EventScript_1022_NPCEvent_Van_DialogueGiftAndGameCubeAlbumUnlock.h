@@ -55,7 +55,7 @@ const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_CommentsOnBlueF
 
 const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_GameCubeLinkIntroductionDialogue[] =
     "忘忧谷里有一个叫\r\n"
-    "{Place2}的牧场，\r\n"
+    "{LinkPartnerFarmName}的牧场，\r\n"
     "听说赚的非常多哦。{Press}\p"
     "不过我总觉得，他们肯定在背地\r\n"
     "里干着什么见不得人的勾当。{Press}";
@@ -93,6 +93,6 @@ const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FHighFriend
     "那是一片平静的土地哦。{Press}";
 
 const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FHighFriendshipRepeatConversation[] =
-    "{Player}也去忘忧谷一趟\r\n"
+    "{PlayerName}也去忘忧谷一趟\r\n"
     "看看比较好哦。{Press}\p"
     "你一定会喜欢的。{Press}";

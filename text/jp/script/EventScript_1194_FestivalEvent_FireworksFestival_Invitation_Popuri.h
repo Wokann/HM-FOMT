@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerICantWaitFor[] =
-    "あ、{Player}さん。\r\n"
+    "あ、{PlayerName}さん。\r\n"
     "花火楽しみだねぇ。\r\n"
     "はやく始まらないかな。{Press}";
 
@@ -17,5 +17,5 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Popuri_OKThanksForAs
     "あ、始まるんじゃないかな？{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerTheFireworksAreStarting[] =
-    "あ、{NickName}♡\r\n"
+    "あ、{PlayerNickname}♡\r\n"
     "花火、始まるよ。{Press}";

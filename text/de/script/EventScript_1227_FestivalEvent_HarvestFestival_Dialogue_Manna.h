@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_HarvestFestival_Dialogue_Manna_PlayerDoYouHaveAnyWater[] =
-    "{Player}, \r\n"
+    "{PlayerName}, \r\n"
     "hast du etwas Wasser?{Press}";
 
 const char gText_FestivalEvent_HarvestFestival_Dialogue_Manna_ItWasAnnaWhoPutIn[] =

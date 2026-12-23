@@ -5,7 +5,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_Introduction[] =
     "哎～这样啊。\r\n"
     "还没自我介绍呢。{Press}\p"
     "我叫艾丽哦。\r\n"
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "请多指教了呢。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
@@ -33,7 +33,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedAccessoryOrCosm
     "谢谢。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
-    "谢谢你，{NickName}。\r\n"
+    "谢谢你，{PlayerNickname}。\r\n"
     "能和你结婚，\r\n"
     "真是幸福♡{Press}";
 
@@ -42,7 +42,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseSpecialFa
     "谢谢，我很开心。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
-    "谢谢，{NickName}。\r\n"
+    "谢谢，{PlayerNickname}。\r\n"
     "我最喜欢这个了。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
@@ -83,7 +83,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFavorableAni
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_NonPlayerSpouseFavorableAnimalResponse[] =
     "真可爱呢。\r\n"
-    "{Player}君也喜欢吗？{Press}";
+    "{PlayerName}君也喜欢吗？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseUnfavorableAnimalResponse[] =
     "呀！\r\n"
@@ -156,7 +156,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SpringThanksgivingAfterP
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_BlueFeatherProposalAccepted[] =
     "哎，我还没有做好心理准备……{Press}\p"
     "总之，先去\r\n"
-    "{Player}君家里吧。{Press}";
+    "{PlayerName}君家里吧。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseCommentsOnBlueFeather[] =
     "哎呀，你接下来要去求婚吗？\r\n"
@@ -182,7 +182,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationAcc
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_StarryNightInvitationDeclined[] =
     "也是呢。\r\n"
-    "{Player}君这边很忙呢。{Press}\r\n"
+    "{PlayerName}君这边很忙呢。{Press}\r\n"
     "我知道啦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseStarryNightEveReminder[] =
@@ -195,7 +195,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancySta
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage1RepeatConversation[] =
     "呐，\r\n"
-    "名字由{NickName}来取吧♡\r\n"
+    "名字由{PlayerNickname}来取吧♡\r\n"
     "是不是太心急了呢？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpousePregnancyStage2FirstConversation[] =
@@ -225,7 +225,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewborn
     "「我有弟弟了！」。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildNewbornRepeatConversation[] =
-    "奶奶也很喜欢{Baby}。{Press}";
+    "奶奶也很喜欢{ChildName}。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildGrowingFirstConversation[] =
     "果然，小宝宝很可爱呢。{Press}";
@@ -255,8 +255,8 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalking
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterFirstConversation[] =
     "早上好。{Press}\p"
-    "小{Baby}想和\r\n"
-    "{NickName}说话哦。{Press}";
+    "小{ChildName}想和\r\n"
+    "{PlayerNickname}说话哦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseChildWalkingLaterRepeatConversation[] =
     "啊～啊，如果从现在开始就会讲\r\n"
@@ -310,7 +310,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseOra
     "别吃坏肚子啊。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
-    "早上好，{NickName}♡{Press}";
+    "早上好，{PlayerNickname}♡{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningRepeatConversation[] =
     "今天也要努力工作啊♡{Press}";
@@ -321,7 +321,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRed
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation[] =
     "到底怎么了？\r\n"
-    "你好奇怪啊，{NickName}。{Press}";
+    "你好奇怪啊，{PlayerNickname}。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyFirstConversation[] =
     "不用那么担心，\r\n"
@@ -329,16 +329,16 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregna
     "而且还有多特在呢……{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicPregnancyRepeatConversation[] =
-    "{NickName}就不要担心，\r\n"
+    "{PlayerNickname}就不要担心，\r\n"
     "去工作吧♡{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthFirstConversation[] =
-    "啊，{NickName}。\r\n"
-    "小{Baby}在家里\r\n"
+    "啊，{PlayerNickname}。\r\n"
+    "小{ChildName}在家里\r\n"
     "有没有乖乖的呀？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicAfterChildbirthRepeatConversation[] =
-    "为了小{Baby}，\r\n"
+    "为了小{ChildName}，\r\n"
     "也要努力工作啊。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicBelowGreenHeartFirstConversation[] =
@@ -365,7 +365,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicYellow
     "就马上让多特来诊断一下哦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrangeHeartFirstConversation[] =
-    "{NickName}，怎么了？\r\n"
+    "{PlayerNickname}，怎么了？\r\n"
     "哎，因为我做的饭，\r\n"
     "肚子痛起来了？{Press}";
 
@@ -375,16 +375,16 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicOrange
     "要来一份特大注射哦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartFirstConversation[] =
-    "{NickName}，身体不舒服吗？{Press}";
+    "{PlayerNickname}，身体不舒服吗？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerSpouseClinicRedHeartRepeatConversation[] =
     "不用担心？{Press}\p"
     "太好啦～我还怕\r\n"
-    "{NickName}是不是生了病，\r\n"
+    "{PlayerNickname}是不是生了病，\r\n"
     "提心吊胆的呢。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseSharedFriendship0To24Or50To149FirstConversation[] =
-    "哎呀，{Player}先生。\r\n"
+    "哎呀，{PlayerName}先生。\r\n"
     "身体不舒服吗？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendship0To24RepeatConversation[] =
@@ -433,7 +433,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_RivalSpouseFriendshipAtL
     "那样的感觉。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99FirstConversation[] =
-    "{Player}君，你好。{Press}";
+    "{PlayerName}君，你好。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship0To99RepeatConversation[] =
     "身体状况如何？\r\n"
@@ -441,16 +441,16 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriend
     "就到多特这里来吧。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199FirstConversation[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "你好像很幸福呢。{Press}\p"
     "看着你就不由得会心一笑。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendship100To199RepeatConversation[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "替我向你夫人问好哦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200FirstConversation[] =
-    "这不是{Player}君嘛，\r\n"
+    "这不是{PlayerName}君嘛，\r\n"
     "和夫人关系还好吗？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_PlayerMarriedOtherFriendshipAtLeast200RepeatConversation[] =
@@ -475,7 +475,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicBlackHear
     "诊断的话就找多特。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicSharedPurpleOrBlueHeartFirstConversation[] =
-    "哎呀，{Player}君。\r\n"
+    "哎呀，{PlayerName}君。\r\n"
     "今天怎么样了？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicPurpleHeartRepeatConversation[] =
@@ -496,20 +496,20 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicGreenHear
     "所以在这里学习。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartFirstConversation[] =
-    "啊，{Player}君。\r\n"
+    "啊，{PlayerName}君。\r\n"
     "你似乎渐渐习惯牧场生活了呢。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicYellowHeartRepeatConversation[] =
-    "{Player}君\r\n"
+    "{PlayerName}君\r\n"
     "为什么会来到这个小镇呢？{Press}\p"
     "我还没听你说过呢。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartFirstConversation[] =
-    "啊……{Player}君！\r\n"
+    "啊……{PlayerName}君！\r\n"
     "怎么了？哪里不舒服吗？{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicOrangeHeartRepeatConversation[] =
-    "虽然能和{Player}君见面\r\n"
+    "虽然能和{PlayerName}君见面\r\n"
     "很让我开心，但在医院的话\r\n"
     "就有些担心了♡{Press}";
 
@@ -523,7 +523,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_UnmarriedClinicRedHeartR
     "我真的能做到吗……{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesday6To9FirstConversation[] =
-    "早上好，{Player}先生。\r\n"
+    "早上好，{PlayerName}先生。\r\n"
     "今天医院休息，\r\n"
     "所以我回老家了。{Press}";
 
@@ -536,7 +536,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "到底有什么好聊的呢。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9FirstConversation[] =
-    "早上好，{Player}先生。\r\n"
+    "早上好，{PlayerName}先生。\r\n"
     "多特的话应该就在房间里哦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDay6To9RepeatConversationPart1[] =
@@ -561,7 +561,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseWednesdayOutside6To19RepeatConversation[] =
     "明天开始继续加油吧。\r\n"
-    "{Player}君也明天见。{Press}";
+    "{PlayerName}君也明天见。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FRivalSpouseOtherDayOutside6To19FirstConversation[] =
     "这个房间，\r\n"
@@ -576,7 +576,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "……总感觉有些犯困。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19FirstConversation[] =
-    "哎呀，{Player}君！\r\n"
+    "哎呀，{PlayerName}君！\r\n"
     "今天医院休息哦。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesday6To13Or16To19RepeatConversation[] =
@@ -586,7 +586,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19FirstConversation[] =
     "哎呀，早上好，\r\n"
-    "{Player}君。{Press}";
+    "{PlayerName}君。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDay6To13Or16To19RepeatConversation[] =
     "一大早就很有精神呢。\r\n"
@@ -594,7 +594,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalWednesdayOutside6To19FirstConversation[] =
     "晚上好，\r\n"
-    "{Player}君。{Press}\p"
+    "{PlayerName}君。{Press}\p"
     "今天能跟奶奶和优见面，\r\n"
     "真开心啊——{Press}";
 
@@ -603,7 +603,7 @@ const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrCli
     "又要努力去帮多特的忙了。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19FirstConversation[] =
-    "晚上好，{Player}君。{Press}\r\n"
+    "晚上好，{PlayerName}君。{Press}\r\n"
     "今天工作也辛苦你了。{Press}";
 
 const char gText_NPCEvent_Elli_DialogueAndGiftResponses_SharedNorthSideTownOrClinic2FNonRivalOtherDayOutside6To19RepeatConversation[] =

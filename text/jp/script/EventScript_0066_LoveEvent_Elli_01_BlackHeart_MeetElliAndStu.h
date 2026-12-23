@@ -31,7 +31,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliAsksIfPlayerIsNew[] =
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRecognizesNewFarmer[] =
     "あっ、ごめんなさい。\r\n"
     "あなたが、あの牧場にきた\r\n"
-    "{Player}くんね。{Press}\p"
+    "{PlayerName}くんね。{Press}\p"
     "あなたのことは、\r\n"
     "この町のウワサになってる\r\n"
     "わよ。{Press}";
@@ -42,7 +42,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliIntroducesHerselfAndClinic[] =
     "よろしくね。{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliAsksIfPlayerFeelsUnwell[] =
-    "あら、{Player}くん\r\n"
+    "あら、{PlayerName}くん\r\n"
     "診察にきたの？{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRecommendsRegularCheckups[] =
@@ -56,7 +56,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliChangesSubject[] =
     "ところで…{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRevealsStuIsHiding[] =
-    "{Player}くんの\r\n"
+    "{PlayerName}くんの\r\n"
     "後ろにかくれてないで\r\n"
     "出てきなさい！{Press}";
 
@@ -103,7 +103,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_StuLikesPlayerAndInvitesPlay[] =
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliSaysNotToHumorStu[] =
     "ユウったら…\r\n"
-    "{Player}くんも、\r\n"
+    "{PlayerName}くんも、\r\n"
     "あの子の肩を持たないでよ。{Press}\p"
     "調子にのって、\r\n"
     "もっとイタズラするに\r\n"

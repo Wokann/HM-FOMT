@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk[] =
-    "啊啊，{Player}君。\r\n"
+    "啊啊，{PlayerName}君。\r\n"
     "你也每天喝牛奶比较好哦。{Press}";
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorAsksCowContestConfidence[] =

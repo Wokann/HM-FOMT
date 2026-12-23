@@ -15,7 +15,7 @@ const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraEmbarrassedlyExpl
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraNoticesPlayerListening[] =
     "…………\r\n"
-    "这不是{Player}吗。\r\n"
+    "这不是{PlayerName}吗。\r\n"
     "什么时候开始在这里的？{Press}";
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_StuRevealsPlayerWasPresent[] =

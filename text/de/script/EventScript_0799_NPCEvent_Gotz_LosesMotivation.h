@@ -3,7 +3,7 @@ const char gText_NPCEvent_Gotz_LosesMotivation_GotzLamentsLossOfMotivation[] =
     "Lust mehr zu arbeiten...{Press}";
 
 const char gText_NPCEvent_Gotz_LosesMotivation_GotzApologizesForStartlingPlayer[] =
-    "Oh, {Player}, \r\n"
+    "Oh, {PlayerName}, \r\n"
     "tut mir leid, ich habe \r\n"
     "dich nicht gesehen. {Press}";
 

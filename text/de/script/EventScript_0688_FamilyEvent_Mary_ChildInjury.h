@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Mary_ChildInjury_MaryWakesPlayerForEmergency[] =
-    "{NickName}, wach auf!\r\n"
+    "{PlayerNickname}, wach auf!\r\n"
     "Schnell! Wach auf!{Press}";
 
 const char gText_FamilyEvent_Mary_ChildInjury_MaryExplainsChildFellFromBed[] =
     "Als ich heute aufgewacht bin,\r\n"
-    "war {Baby} aus dem \r\n"
+    "war {ChildName} aus dem \r\n"
     "Bett gefallen und hat{Press}\r\n"
     "sich wehgetan.{Press}\p"
     "Was können wir tun?!...{Press}";
@@ -24,8 +24,8 @@ const char gText_FamilyEvent_Mary_ChildInjury_MaryWarnsInjuryCouldBeSerious[] =
 
 const char gText_FamilyEvent_Mary_ChildInjury_MaryTakesChildToClinicAlone[] =
     "Ich bringe ihn selber in\r\n"
-    "die Klinik, {NickName}.\r\n"
-    "Komm, {Baby}.{Press}";
+    "die Klinik, {PlayerNickname}.\r\n"
+    "Komm, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Mary_ChildInjury_DoctorDiagnosesMinorScratch[] =
     "Keine Angst, es ist nur \r\n"

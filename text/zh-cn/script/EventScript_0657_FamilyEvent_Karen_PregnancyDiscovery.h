@@ -1,7 +1,7 @@
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenMistakesNauseaForHangoverAndRequestsClinicVisit[] =
     "啊～好难受～\r\n"
     "是不是昨天喝太多了呢……{Press}\p"
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "能陪我去医院吗？{Press}";
 
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenThanksPlayerForConcern[] =
@@ -32,7 +32,7 @@ const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenAnticipatesJeffsReact
     "得告诉爸爸妈妈才行♡\r\n"
     "爸爸听说以后，\r\n"
     "说不定会喜极而泣呢。{Press}\p"
-    "{NickName}，回去吧。{Press}";
+    "{PlayerNickname}，回去吧。{Press}";
 
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_PlayerReflectsOnFatherhood[] =
     "很快就要当爸爸了吗……\r\n"

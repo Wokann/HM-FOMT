@@ -1,5 +1,5 @@
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstOfferingOnGoddessBirthdayGreeting[] =
-    "あらぁ、{Player}ちゃん\r\n"
+    "あらぁ、{PlayerName}ちゃん\r\n"
     "じゃなーい。{Press}\p"
     "どうして名前を知っているのか\r\n"
     "って？\r\n"
@@ -9,7 +9,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstOff
     "お供えしてくれてありがとう。{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstRegularOfferingGreeting[] =
-    "あらぁ、{Player}ちゃん\r\n"
+    "あらぁ、{PlayerName}ちゃん\r\n"
     "じゃなーい。{Press}\p"
     "どうして名前を知っているのか\r\n"
     "って？\r\n"
@@ -19,14 +19,14 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstReg
     "ありがとう。{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatOfferingOnGoddessBirthdayGreeting[] =
-    "あらぁ、{Player}ちゃん\r\n"
+    "あらぁ、{PlayerName}ちゃん\r\n"
     "じゃなーい。\r\n"
     "また来てくれたのね。{Press}\p"
     "わたしの誕生日にもお供え\r\n"
     "してくれてありがとう。{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatRegularOfferingGreeting[] =
-    "あらぁ、{Player}ちゃん\r\n"
+    "あらぁ、{PlayerName}ちゃん\r\n"
     "じゃなーい。\r\n"
     "また来てくれたのね。{Press}\p"
     "お供え、いただいていくわ。\r\n"
@@ -300,7 +300,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkDecl
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsPowerBerryReward[] =
     "で、{Press}\p"
     "こんなに何度も来てくれたら、\r\n"
-    "わたしも{Player}ちゃんに\r\n"
+    "わたしも{PlayerName}ちゃんに\r\n"
     "お礼しなくちゃね。{Press}\p"
     "というわけで『力の木の実』を\r\n"
     "あげちゃいましょう。{Press}";
@@ -312,14 +312,14 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_IWontBeG
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsMatchmakingWishOffer[] =
     "で、{Press}\p"
     "こんなに何度も来てくれたら、\r\n"
-    "わたしも{Player}ちゃんに\r\n"
+    "わたしも{PlayerName}ちゃんに\r\n"
     "お礼しなくちゃね。{Press}\p"
-    "{Player}ちゃんって、\r\n"
+    "{PlayerName}ちゃんって、\r\n"
     "好きな子いるの？{Press}";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYouAreAlready[] =
     "って思ったら、\r\n"
-    "{Player}ちゃんもう結婚\r\n"
+    "{PlayerName}ちゃんもう結婚\r\n"
     "してたんだったね。{Press}\p"
     "んじゃこれあげる。\r\n"
     "{Press}";
@@ -438,7 +438,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_IllMakeK
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThisIsSoGreatThanksA[] =
     "いやーん。ありがとー。\r\n"
     "うれしー。{Press}\p"
-    "じゃあ{Player}ちゃんには\r\n"
+    "じゃあ{PlayerName}ちゃんには\r\n"
     "これをあげちゃう。{Press}";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ReallyYouDontLikeAnyOf[] =
@@ -449,7 +449,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ReallyYo
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTenOfferingWhiteGrassReward[] =
     "で、{Press}\p"
     "こんなに何度も来てくれたら、\r\n"
-    "わたしも{Player}ちゃんに\r\n"
+    "わたしも{PlayerName}ちゃんに\r\n"
     "お礼しなくちゃね。{Press}\p"
     "というわけで『白い草』を\r\n"
     "あげちゃいましょう。{Press}";

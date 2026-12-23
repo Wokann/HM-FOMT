@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_OpeningQuestion[] =
     "おはよう。\r\n"
-    "{NickName}が起きるのを\r\n"
+    "{PlayerNickname}が起きるのを\r\n"
     "まってたのよ♡{Press}\p"
     "ねぇ、今日が何の日か\r\n"
     "わかってる？{Press}";
@@ -26,11 +26,11 @@ const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_CorrectAnnivers
     "おぼえててくれたんだ♡\r\n"
     "わたしたちにとって一番大事な\r\n"
     "日だもの。忘れるわけないか。{Press}\p"
-    "ああ、そうそう、{NickName}に\r\n"
+    "ああ、そうそう、{PlayerNickname}に\r\n"
     "プレゼントがあるんだ。{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "はい、{NickName}。{Press}";
+    "はい、{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "プレゼントあげるから、\r\n"

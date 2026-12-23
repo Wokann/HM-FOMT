@@ -6,7 +6,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_AnnHummingWhileCleaning[] =
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnStartledByPlayer[] =
     "あ～～～！\r\n"
     "ビックリした～～～！！！{Press}\p"
-    "もう、{Player}くん、\r\n"
+    "もう、{PlayerName}くん、\r\n"
     "おどかさないでよ。{Press}";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnReassuresPlayer[] =
@@ -20,7 +20,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_AnnAsksOpinionAboutCleaning[] =
     "するの大好きなんだ～。{Press}\p"
     "おそうじしてると、気分まで\r\n"
     "キレイになっていくしね。{Press}\p"
-    "{Player}くんは、\r\n"
+    "{PlayerName}くんは、\r\n"
     "おそうじ好き？{Press}";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_ChoiceEnjoyCleaning[] =
@@ -30,7 +30,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_ChoiceDislikeCleaning[] =
     "そうじが嫌い";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnApprovesSharedInterest[] =
-    "{Player}くんは、\r\n"
+    "{PlayerName}くんは、\r\n"
     "キレイ好きだろうと\r\n"
     "思ってたんだぁ。{Press}\p"
     "えらいなぁ～。\r\n"

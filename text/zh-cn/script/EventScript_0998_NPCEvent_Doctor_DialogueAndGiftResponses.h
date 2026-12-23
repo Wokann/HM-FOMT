@@ -89,7 +89,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_GameCubeLinkForgetMeNo
     "但他的本事是超一流的。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicFirstConversation[] =
-    "嗨，{Player}君。\r\n"
+    "嗨，{PlayerName}君。\r\n"
     "婚后生活如何啊？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicRepeatConversation[] =
@@ -106,7 +106,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1Clini
     "虽然要收钱就是了。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicFirstConversation[] =
-    "嗨，{Player}君。\r\n"
+    "嗨，{PlayerName}君。\r\n"
     "你的身体还好吗？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicRepeatConversation[] =

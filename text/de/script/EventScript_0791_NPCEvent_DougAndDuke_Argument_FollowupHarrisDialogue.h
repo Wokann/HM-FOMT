@@ -6,7 +6,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue_StoppedFig
     "Wenn die beiden sich \r\n"
     "streiten, kann nicht einmal\r\n"
     "ich sie allein stoppen. {Press}\p"
-    "Danke, {Player}. {Press}";
+    "Danke, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupHarrisDialogue_NotIntervened_FirstTalk_HarrisDecidesToIntervene[] =
     "Ich sollte das beenden. {Press}";

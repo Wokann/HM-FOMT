@@ -5,7 +5,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupDougDialogue_StoppedFight
     "Ich werde wohl alt...{Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupDougDialogue_StoppedFight_DougApologizesToPlayer[] =
-    "Sorry, {Player}. {Press}";
+    "Sorry, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupDougDialogue_NotIntervened_DougBlamesDuke[] =
     "Hmmpf! Alles deine Schuld!{Press}";

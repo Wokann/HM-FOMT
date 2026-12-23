@@ -30,7 +30,7 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IdBetterA
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatItsMyBirthdayTodayYou[] =
     "えーっ？？？今日、\r\n"
     "ポプリの誕生日だよ？もうっ、\r\n"
-    "{NickName}のバカッ！{Press}";
+    "{PlayerNickname}のバカッ！{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday[] =
     "覚えてくれてたんだ！そんな\r\n"
@@ -49,12 +49,12 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IHadSoMuc
     "今日はよくねむれそうだ…{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherAre[] =
     "もう、ひどいパパでちゅねー。\r\n"
-    "{Baby}の誕生日\r\n"
+    "{ChildName}の誕生日\r\n"
     "だって。{Press}\p"
     "今日はママの誕生日なのにね。{Press}";
 

@@ -69,20 +69,20 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "Antrag gemacht.{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FFirstConversation[] =
-    "Oh, {Player}. \r\n"
-    "Wie geht es {Baby}?\r\n"
+    "Oh, {PlayerName}. \r\n"
+    "Wie geht es {ChildName}?\r\n"
     "Ich kann nicht erwarten,{Press}\r\n"
     "ihn zu sehen!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FRepeatConversation[] =
     "Kannst du das glauben?{Press}\p"
     "Basil will doch \r\n"
-    "{Baby} mit auf den\r\n"
+    "{ChildName} mit auf den\r\n"
     "Berg nehmen und ihn {Press}\r\n"
     "zum Botaniker erziehen!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation[] =
-    "Hallo, {Player}. {Press}\p"
+    "Hallo, {PlayerName}. {Press}\p"
     "Hast du Basils \r\n"
     "Bücher gelesen? In der \r\n"
     "Bibliothek gibt es viele.{Press}";
@@ -95,7 +95,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshi
     "es wäre umgekehrt!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
-    "Hallo, {Player}. \r\n"
+    "Hallo, {PlayerName}. \r\n"
     "Ich habe gerade daran \r\n"
     "gedacht, als Basil einen {Press}\r\n"
     "Schmetterling von einer \r\n"
@@ -107,12 +107,12 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendsh
     "Männer!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation[] =
-    "Guten Morgen, {Player}.\r\n"
+    "Guten Morgen, {PlayerName}.\r\n"
     "Wieder ein harter Tag.{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation[] =
     "Irgendwie beneide ich\r\n"
-    "dich, {Player}.{Press}\p"
+    "dich, {PlayerName}.{Press}\p"
     "Siehst du... Ich \r\n"
     "langweile mich, wenn \r\n"
     "ich nichts tue!{Press}";
@@ -147,7 +147,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDa
     "Er redet nur über Pflanzen!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation[] =
-    "Hallo, {Player}. \r\n"
+    "Hallo, {PlayerName}. \r\n"
     "Schön, dich so gesund \r\n"
     "und glücklich zu sehen!{Press}";
 

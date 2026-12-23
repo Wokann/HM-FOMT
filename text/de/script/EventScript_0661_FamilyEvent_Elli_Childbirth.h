@@ -16,7 +16,7 @@ const char gText_FamilyEvent_Elli_Childbirth_ElliFirstLaborCry[] =
     "Es tut so weh...!!{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_ElliCallsForPlayerDuringLabor[] =
-    "{NickName}-!{Press}";
+    "{PlayerNickname}-!{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_EllenWishesEllisMotherCouldSeeBirth[] =
     "Ich wünschte, Ellis Mutter\r\n"
@@ -33,12 +33,12 @@ const char gText_FamilyEvent_Elli_Childbirth_ElliReflectsOnExperiencingHerOwnChi
     "Baby ist am schönsten!{Press}\p"
     "Hast du einen schönen\r\n"
     "Namen für ihn,\r\n"
-    "{NickName}?{Press}";
+    "{PlayerNickname}?{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_ElliApprovesBabyName[] =
-    "{Baby}...\r\n"
+    "{ChildName}...\r\n"
     "Der passt gut!{Press}";
 
 const char gText_FamilyEvent_Elli_Childbirth_PlayerReflectsOnFatherhoodAndLoveForElli[] =
     "Ich bin Vater! Ich\r\n"
-    "liebe dich, {Baby}.{Press}";
+    "liebe dich, {ChildName}.{Press}";

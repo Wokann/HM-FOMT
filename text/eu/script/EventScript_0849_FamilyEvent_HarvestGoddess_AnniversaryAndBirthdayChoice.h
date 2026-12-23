@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_OpeningQuestion[] =
-    "{Player}, \r\n"
+    "{PlayerName}, \r\n"
     "Do you know what day it \r\n"
     "is today? {Press}";
 

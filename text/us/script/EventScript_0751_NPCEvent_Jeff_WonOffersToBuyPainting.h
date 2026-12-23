@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Jeff_WonOffersToBuyPainting_JeffGreetsPlayer[] =
-    "Hello, {Player}. {Press}";
+    "Hello, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_Jeff_WonOffersToBuyPainting_SashaGreetsPlayer[] =
     "Hi, how are you? {Press}";

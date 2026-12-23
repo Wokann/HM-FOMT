@@ -28,7 +28,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliAsksIfPlayerIsNew[] =
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRecognizesNewFarmer[] =
     "啊，不好意思。\r\n"
     "你就是去了那个牧场的\r\n"
-    "{Player}君对吧。{Press}\p"
+    "{PlayerName}君对吧。{Press}\p"
     "你的事情已经在镇上传开了哦。{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliIntroducesHerselfAndClinic[] =
@@ -37,7 +37,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliIntroducesHerselfAndClinic[] =
     "请多指教哦。{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliAsksIfPlayerFeelsUnwell[] =
-    "哎呀，{Player}君。\r\n"
+    "哎呀，{PlayerName}君。\r\n"
     "是来诊察的吗？{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRecommendsRegularCheckups[] =
@@ -50,7 +50,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliChangesSubject[] =
     "话说回来……{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRevealsStuIsHiding[] =
-    "别躲在{Player}君身后，\r\n"
+    "别躲在{PlayerName}君身后，\r\n"
     "快给我出来！{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_StuAsksElliNotToBeAngry[] =
@@ -91,7 +91,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_StuLikesPlayerAndInvitesPlay[] =
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliSaysNotToHumorStu[] =
     "优可真是的……\r\n"
-    "{Player}君也是，\r\n"
+    "{PlayerName}君也是，\r\n"
     "别替他说话呀。{Press}\p"
     "让他得意的话，\r\n"
     "之后肯定会更爱恶作剧的……{Press}";

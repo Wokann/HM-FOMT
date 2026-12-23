@@ -162,7 +162,7 @@ const char gText_FestivalEvent_CookingFestival_Judging_MrGourmetHasTastedEveryth
     "Entscheidung.{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_FinallyPlayer[] =
-    "Schließlich, {Player}!{Press}";
+    "Schließlich, {PlayerName}!{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_GourmetBeginsPlayerEvaluation[] =
     "Mann...das ist...{Press}";

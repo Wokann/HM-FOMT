@@ -14,7 +14,7 @@ const char gText_LoveEvent_Karen_01_BlackHeart_Karen_IntroducesHerself[] =
     "Wie geht es dir. {Press}";
 
 const char gText_LoveEvent_Karen_01_BlackHeart_Karen_GreetsReturningPlayer[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Willst du einkaufen?{Press}";
 
 const char gText_LoveEvent_Karen_01_BlackHeart_Karen_InvitesPlayerToShop[] =

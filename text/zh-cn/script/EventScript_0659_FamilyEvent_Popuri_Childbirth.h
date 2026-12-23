@@ -16,7 +16,7 @@ const char gText_FamilyEvent_Popuri_Childbirth_PopuriFirstLaborCry[] =
     "好疼～{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_PopuriCallsForPlayersHelp[] =
-    "{NickName}——{Press}";
+    "{PlayerNickname}——{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_DoctorRemarksOnWomensStrength[] =
     "女人……真是坚强的生物啊……{Press}";
@@ -34,14 +34,14 @@ const char gText_FamilyEvent_Popuri_Childbirth_ElliAnnouncesHealthyBabyBoy[] =
 
 const char gText_FamilyEvent_Popuri_Childbirth_PopuriSaysBabyResemblesPlayer[] =
     "哇——\r\n"
-    "和{NickName}一模一样呢。\r\n"
+    "和{PlayerNickname}一模一样呢。\r\n"
     "名字……已经定好了吗？{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_PopuriApprovesBabyNameAndWelcomesChild[] =
     "唔哇，好开心呀。\r\n"
-    "小{Baby}，我是妈妈哦♡{Press}";
+    "小{ChildName}，我是妈妈哦♡{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_PlayerReflectsOnFatherhoodAndLoveForPopuri[] =
     "从今天开始我也当爸爸了！\r\n"
-    "{Baby}，多谢你能健康地\r\n"
+    "{ChildName}，多谢你能健康地\r\n"
     "来到这个世界！{Press}";

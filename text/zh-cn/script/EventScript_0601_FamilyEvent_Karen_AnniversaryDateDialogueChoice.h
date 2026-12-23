@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_OpeningQuestion[] =
     "早上好。\r\n"
-    "我一直在等{NickName}你\r\n"
+    "我一直在等{PlayerNickname}你\r\n"
     "起床呢♡{Press}\p"
     "呐，你知道今天是什么日子吗？{Press}";
 
@@ -25,10 +25,10 @@ const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_CorrectAnnivers
     "这是对我们来说最重要的日子，\r\n"
     "也不可能忘掉呢。{Press}\p"
     "啊，对了对了，\r\n"
-    "我有礼物要送给{NickName}。{Press}";
+    "我有礼物要送给{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "给，{NickName}。{Press}";
+    "给，{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "我要给你礼物，\r\n"

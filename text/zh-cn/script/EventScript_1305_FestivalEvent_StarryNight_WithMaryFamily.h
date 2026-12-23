@@ -14,7 +14,7 @@ const char gText_FestivalEvent_StarryNight_WithMaryFamily_MaryInvitedYouEhIHope[
 
 const char gText_FestivalEvent_StarryNight_WithMaryFamily_MaryStopsBasilBoringPlayer[] =
     "那种话题，\r\n"
-    "对{Player}太无聊啦。{Press}";
+    "对{PlayerName}太无聊啦。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithMaryFamily_InThatCaseIWantTo[] =
     "对了，\r\n"

@@ -49,10 +49,10 @@ const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
     "看来今天可以睡个好觉……{Press}";
 
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherDoesn[] =
-    "{Baby}的生日！？\r\n"
+    "{ChildName}的生日！？\r\n"
     "怎么会！哪有爸爸会\r\n"
     "忘记孩子的生日的！{Press}\p"
     "今天，今天明明是我的生日！{Press}";

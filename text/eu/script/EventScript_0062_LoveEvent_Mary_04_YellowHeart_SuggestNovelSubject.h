@@ -5,7 +5,7 @@ const char gText_LoveEvent_Mary_04_YellowHeart_AnnaUnsureWhatTroublesMary[] =
     "I don’t know…{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_BasilGreetsPlayer[] =
-    "Hi there, {Player}. {Press}";
+    "Hi there, {PlayerName}. {Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_AnnaDirectsPlayerToMary[] =
     "If you came to see Mary, \r\n"
@@ -89,7 +89,7 @@ const char gText_LoveEvent_Mary_04_YellowHeart_MaryHasNotChosenSubject[] =
 const char gText_LoveEvent_Mary_04_YellowHeart_AnnaAsksPlayerForSubjectIdea[] =
     "Hmmm...\r\n"
     "Do you have any ideas, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_ChoiceNoSubjectIdea[] =
     "I can't think of anything.";
@@ -142,7 +142,7 @@ const char gText_LoveEvent_Mary_04_YellowHeart_MaryNoticesLateHour[] =
 const char gText_LoveEvent_Mary_04_YellowHeart_MaryHasEnoughFarmStoryMaterial[] =
     "Now I have enough material\r\n"
     "for my novel. Thank you, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_BasilWelcomesStoryAboutHisWork[] =
     "Something about my job! \r\n"

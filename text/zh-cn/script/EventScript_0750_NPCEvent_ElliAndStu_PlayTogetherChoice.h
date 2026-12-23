@@ -12,7 +12,7 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenAgreesToReadStory[]
     "嗯，好啊。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliGreetsPlayer[] =
-    "哎呀，{Player}君。{Press}";
+    "哎呀，{PlayerName}君。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuGreetsPlayerAsOlderSibling[] =
     "啊，哥哥！{Press}";
@@ -27,7 +27,7 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuInvitesPlayerToPlay[]
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliSaysPlayerMayBeBusy[] =
     "优，不行哦。\r\n"
-    "{Player}哥哥还要工作的。{Press}";
+    "{PlayerName}哥哥还要工作的。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuPleadsWithPlayerToPlay[] =
     "哥哥，来玩嘛～{Press}";
@@ -50,14 +50,14 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAsksToKeepPlaying[] =
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliEndsPlaytime[] =
     "优，玩够了吧？\r\n"
-    "{Player}哥哥\r\n"
+    "{PlayerName}哥哥\r\n"
     "还有牧场的工作要做呢。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuReluctantlyAgrees[] =
     "……嗯，我知道了。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenPromptsStuToThankPlayer[] =
-    "记得跟{Player}\r\n"
+    "记得跟{PlayerName}\r\n"
     "说声谢谢。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuThanksPlayer[] =
@@ -74,7 +74,7 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuCriesAfterRefusal[] =
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliReassuresStuAfterRefusal[] =
     "这也是没办法的呀！\r\n"
-    "{Player}哥哥\r\n"
+    "{PlayerName}哥哥\r\n"
     "还有牧场的工作要做呢。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAcceptsRefusal[] =

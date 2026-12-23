@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_Introduction[] =
     "初次见面耶。\r\n"
-    "你叫{Player}耶？{Press}\p"
+    "你叫{PlayerName}耶？{Press}\p"
     "我叫谢夫涅耶。\r\n"
     "请多指教耶。{Press}";
 
@@ -99,11 +99,11 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship051To100Fi
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}喜欢茶会吗？{Press}";
+    "{PlayerName}喜欢茶会吗？{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}能来参加的话，\r\n"
+    "{PlayerName}能来参加的话，\r\n"
     "我每天都想办耶！{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLikesSpringForTeaParties[] =
@@ -130,23 +130,23 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To10
     "很高兴你能来耶。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited[] =
-    "哇，是{Player}耶～{Press}";
+    "哇，是{PlayerName}耶～{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationFeelsHappyAroundPlayer[] =
-    "我正想着{Player}\r\n"
+    "我正想着{PlayerName}\r\n"
     "是不是该来了～呢耶～！{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLovesCooking[] =
     "我喜欢烹饪耶。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationAsksIfPlayerLikesCooking[] =
-    "{Player}会做菜吗？{Press}";
+    "{PlayerName}会做菜吗？{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationChoosesWhatToCook[] =
     "我在思考今天要做什么菜耶。{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationOffersCookingHelp[] =
-    "我想帮{Player}的忙耶～{Press}";
+    "我想帮{PlayerName}的忙耶～{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_InteractionPrompt[] =
     "有什么事耶？{Press}";

@@ -1,11 +1,11 @@
 const char gText_LoveEvent_Ann_04_YellowHeart_DougWelcomesPlayer[] =
-    "哦哦，{Player}。\r\n"
+    "哦哦，{PlayerName}。\r\n"
     "欢迎。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougIntroducesPrivateQuestion[] =
     "你来的正好。\r\n"
     "我有些话想跟\r\n"
-    "{Player}你说。{Press}";
+    "{PlayerName}你说。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougExplainsConcernForAnn[] =
     "其实，我是想说兰的事。\r\n"
@@ -42,12 +42,12 @@ const char gText_LoveEvent_Ann_04_YellowHeart_DougCelebratesPlayersFeelings[] =
     "听到这个我就放心了！{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnWelcomesPlayer[] =
-    "啊，{Player}君。\r\n"
+    "啊，{PlayerName}君。\r\n"
     "欢迎光临～{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougCallsAnnOver[] =
     "兰，\r\n"
-    "你坐在{Player}旁边。{Press}";
+    "你坐在{PlayerName}旁边。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnAsksWhatIsWrong[] =
     "哎，倒是无所谓……\r\n"
@@ -58,7 +58,7 @@ const char gText_LoveEvent_Ann_04_YellowHeart_DougInsistsAnnComeCloser[] =
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougAsksAnnsFeelingsForPlayer[] =
     "……咳咳。\r\n"
-    "兰，你对{Player}\r\n"
+    "兰，你对{PlayerName}\r\n"
     "是怎么想的？{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnReactsInSurprise[] =

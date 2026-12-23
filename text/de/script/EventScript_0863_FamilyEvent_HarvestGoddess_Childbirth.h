@@ -18,6 +18,6 @@ const char gText_FamilyEvent_HarvestGoddess_Childbirth_HarvestGoddessAcceptsChil
 const char gText_FamilyEvent_HarvestGoddess_Childbirth_PlayerCelebratesBecomingFather[] =
     "Ich bin Vater!\r\n"
     "Warte du nur, \r\n"
-    "{Baby}! {Press}\p"
+    "{ChildName}! {Press}\p"
     "Wir werden viel Spaß \r\n"
     "zusammen haben!{Press}";

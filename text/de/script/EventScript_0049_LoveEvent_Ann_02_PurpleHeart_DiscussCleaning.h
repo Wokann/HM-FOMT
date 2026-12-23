@@ -3,7 +3,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_AnnHummingWhileCleaning[] =
     "la la la...{Press}";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnStartledByPlayer[] =
-    "Oh, {Player}!\r\n"
+    "Oh, {PlayerName}!\r\n"
     "Du hast mich erschreckt! \r\n"
     "Schleich dich nicht so an!{Press}";
 
@@ -18,7 +18,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_AnnAsksOpinionAboutCleaning[] =
     "Ich sehe gerne, wenn\r\n"
     "alles sauber ist. {Press}\p"
     "Machst du gerne sauber,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_ChoiceEnjoyCleaning[] =
     "Ja, gerne.";

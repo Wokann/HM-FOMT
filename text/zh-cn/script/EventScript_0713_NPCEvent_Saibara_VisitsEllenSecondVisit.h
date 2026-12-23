@@ -45,7 +45,7 @@ const char gText_NPCEvent_Saibara_VisitsEllenSecondVisit_SaibaraAwkwardlyPrepare
 
 const char gText_NPCEvent_Saibara_VisitsEllenSecondVisit_SaibaraNoticesPlayer[] =
     "什、什么啊。\r\n"
-    "这不是{Player}吗？\r\n"
+    "这不是{PlayerName}吗？\r\n"
     "有、有什么事吗？{Press}";
 
 const char gText_NPCEvent_Saibara_VisitsEllenSecondVisit_StuRemindsSaibaraThisIsHisHome[] =

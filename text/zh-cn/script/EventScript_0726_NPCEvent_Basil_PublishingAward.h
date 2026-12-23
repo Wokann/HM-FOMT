@@ -15,11 +15,11 @@ const char gText_NPCEvent_Basil_PublishingAward_BasilThanksFamilyAndFriends[] =
     "谢谢。{Press}";
 
 const char gText_NPCEvent_Basil_PublishingAward_BasilWelcomesPlayer[] =
-    "哎呀，{Player}君。\r\n"
+    "哎呀，{PlayerName}君。\r\n"
     "欢迎啊。{Press}";
 
 const char gText_NPCEvent_Basil_PublishingAward_MaryAnnouncesBasilsBookAward[] =
-    "{Player}君，你听我说哦。\r\n"
+    "{PlayerName}君，你听我说哦。\r\n"
     "爸爸他不是在写书吗？{Press}\p"
     "爸爸的书在城里广受好评，\r\n"
     "还得了奖呢！{Press}";

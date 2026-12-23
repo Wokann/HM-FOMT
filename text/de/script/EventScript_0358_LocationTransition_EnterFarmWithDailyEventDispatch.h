@@ -7,9 +7,9 @@ const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_SnowstormBlo
     "um rauszugehen.{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_NickNameWhereAreYouGoing[] =
-    "{NickName},\r\n"
+    "{PlayerNickname},\r\n"
     "Wo willst du denn hin?{Press}";
 
 const char gText_LocationTransition_EnterFarmWithDailyEventDispatch_PlayerWhereAreYouGoing[] =
-    "{Player},\r\n"
+    "{PlayerName},\r\n"
     "Wo willst du denn hin?{Press}";

@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Mary_ChildInjury_MaryWakesPlayerForEmergency[] =
-    "{NickName}，快起来！！\r\n"
+    "{PlayerNickname}，快起来！！\r\n"
     "我说，快起来呀！{Press}";
 
 const char gText_FamilyEvent_Mary_ChildInjury_MaryExplainsChildFellFromBed[] =
     "今天早上起来的时候，\r\n"
-    "我一不小心让小{Baby}\r\n"
+    "我一不小心让小{ChildName}\r\n"
     "从床上掉下去，受了伤。{Press}\r\n"
     "呐，该怎么办呀。{Press}";
 
@@ -22,9 +22,9 @@ const char gText_FamilyEvent_Mary_ChildInjury_MaryWarnsInjuryCouldBeSerious[] =
     "也一样会痛的哦？{Press}";
 
 const char gText_FamilyEvent_Mary_ChildInjury_MaryTakesChildToClinicAlone[] =
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "我去医院给他看看。\r\n"
-    "{Baby}，走吧。{Press}";
+    "{ChildName}，走吧。{Press}";
 
 const char gText_FamilyEvent_Mary_ChildInjury_DoctorDiagnosesMinorScratch[] =
     "没事的，只是擦伤而已。\r\n"
@@ -42,7 +42,7 @@ const char gText_FamilyEvent_Mary_ChildInjury_DoctorWarnsParentsToBeCareful[] =
 const char gText_FamilyEvent_Mary_ChildInjury_MaryPromisesToBeMoreCareful[] =
     "嗯。\r\n"
     "我今后会注意的，\r\n"
-    "{Baby}。{Press}";
+    "{ChildName}。{Press}";
 
 const char gText_FamilyEvent_Mary_ChildInjury_ChildCallsPlayerDa[] =
     "哒。{Press}";

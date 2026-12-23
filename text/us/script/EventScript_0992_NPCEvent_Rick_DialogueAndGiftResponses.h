@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAndFamilyToNewFarmer[] =
     "So you're the new guy at\r\n"
     "the farm, eh?{Press}\p"
-    "{Player}'s not a \r\n"
+    "{PlayerName}'s not a \r\n"
     "bad name, I suppose...{Press}\p"
     "My name's Rick. I live\r\n"
     "here with my mom and \r\n"
@@ -59,7 +59,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickCongratulatesPlayerO
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_GameCubeLinkedFarmRumor[] =
     "I heard that \r\n"
-    "{Place2} has lots \r\n"
+    "{LinkPartnerFarmName} has lots \r\n"
     "of animals. Keep up{Press}\p"
     "the good work!{Press}";
 
@@ -146,7 +146,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownEvening
     "isn't it?{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation[] =
-    "Hey, {Player}.\r\n"
+    "Hey, {PlayerName}.\r\n"
     "My mom asked me to do some\r\n"
     "shopping. {Press}";
 

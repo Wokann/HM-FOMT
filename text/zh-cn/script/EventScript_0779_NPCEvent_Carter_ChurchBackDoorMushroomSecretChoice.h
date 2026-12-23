@@ -18,7 +18,7 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterWorrie
     "那么，就开动吧。{Press}";
 
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAsksWhyPlayerFollowed[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你为什么在这里？{Press}";
 
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_PlayerSaysDoorWasOpen[] =
@@ -49,7 +49,7 @@ const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterExplai
     "所以才保密着。{Press}";
 
 const char gText_NPCEvent_Carter_ChurchBackDoorMushroomSecretChoice_CarterAsksPlayerToKeepMushroomSpotSecret[] =
-    "{Player}，{Press}\p"
+    "{PlayerName}，{Press}\p"
     "拜托你了，\r\n"
     "可以请你帮我保密吗？{Press}\p";
 

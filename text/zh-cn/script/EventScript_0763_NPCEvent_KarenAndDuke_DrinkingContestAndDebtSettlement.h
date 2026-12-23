@@ -1,5 +1,5 @@
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenGreetsPlayerAsJudgeArrives[] =
-    "啊，{Player}君。\r\n"
+    "啊，{PlayerName}君。\r\n"
     "你来得正好。{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenExplainsDukesSupermarketDebtAndContest[] =
@@ -15,7 +15,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeExpl
     "很有趣对吧？{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenAsksPlayerToJudgeContest[] =
-    "所以，想要请{Player}君\r\n"
+    "所以，想要请{PlayerName}君\r\n"
     "作为比赛的见证人。\r\n"
     "可以吗？{Press}";
 
@@ -28,7 +28,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_ChoiceAc
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenObjectsToRefusalAndInvitesPlayerToWatch[] =
     "什么嘛！\r\n"
     "我可是认真的哦？{Press}\p"
-    "算了！{Player}君\r\n"
+    "算了！{PlayerName}君\r\n"
     "就在那边看着吧！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterRefusal[] =
@@ -38,7 +38,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAcce
     "来呀！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenThanksPlayerForAcceptingToJudge[] =
-    "不愧是{Player}君，\r\n"
+    "不愧是{PlayerName}君，\r\n"
     "真好说话～！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance[] =
@@ -59,7 +59,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenLea
     "会一赤性把账结清儿吧？{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DougAsksPlayerToEscortDukeHome[] =
-    "喂，{Player}。\r\n"
+    "喂，{PlayerName}。\r\n"
     "不好意思，\r\n"
     "可以帮我把狄克送回家吗？{Press}\p"
     "也不能让他就这样\r\n"
@@ -91,7 +91,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeComp
     "你叫那么大声干什么啊！{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaSaysPlayerReportedDrinkingContest[] =
-    "我听{Player}说了！\r\n"
+    "我听{PlayerName}说了！\r\n"
     "你和小卡莲比赛喝酒了？{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeAsksWhetherHeWon[] =
@@ -135,14 +135,14 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeRelu
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaOrdersDukeToThankPlayer[] =
     "还·有·呀，{Press}\p"
-    "要跟{Player}道谢！\r\n"
+    "要跟{PlayerName}道谢！\r\n"
     "是人家把昏倒的你搬回来的。{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeThanksAndApologizesToPlayer[] =
-    "{Player}，不好意思啊。{Press}";
+    "{PlayerName}，不好意思啊。{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaApologizesForDukesBehavior[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "真不好意思。\r\n"
     "为了这个笨蛋给你添麻烦了。{Press}";
 

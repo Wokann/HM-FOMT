@@ -18,7 +18,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Jeff_FeignsStomachPain[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_GreetsPlayer[] =
     "Oh, hallo, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_ExplainsSeedDispute[] =
     "Meine Kusine ist\r\n"
@@ -39,7 +39,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Jeff_EmbarrassedByArgument[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_AsksPlayerToChooseSeeds[] =
     "Genau! Also lassen \r\n"
-    "wir {Player} für \r\n"
+    "wir {PlayerName} für \r\n"
     "uns entscheiden, ok?{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_AgreesToPlayerDecision[] =
@@ -51,7 +51,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_AgreesToPlayerDecision[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_PresentsSeedChoice[] =
     "Es hängt von dir ab, \r\n"
-    "{Player}. \r\n"
+    "{PlayerName}. \r\n"
     "Wofür stimmst du?{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_ChoiceMoonDropSeeds[] =
@@ -62,7 +62,7 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_ChoicePinkCatSeeds[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_PraisesMoonDropChoice[] =
     "Ich wusste, du hast Ge-\r\n"
-    "schmack, {Player}!{Press}";
+    "schmack, {PlayerName}!{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_ConcedesPinkCatChoice[] =
     "Ok. Ich gebe auf. \r\n"
@@ -71,13 +71,13 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_ConcedesPinkCatChoice[] =
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_ThanksPlayer[] =
     "Ha! \r\n"
-    "Danke, {Player}!{Press}";
+    "Danke, {PlayerName}!{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Karen_HesitatesOverChoice[] =
     "Hmm...{Press}";
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_Sasha_InvokesPlayerOpinion[] =
-    "{Player} findet \r\n"
+    "{PlayerName} findet \r\n"
     "das auch, also kannst \r\n"
     "du auch aufgeben! {Press}";
 

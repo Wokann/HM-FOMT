@@ -17,12 +17,12 @@ const char gText_LoveEvent_Popuri_Nickname_ChoiceCustomNickname[] =
     "Andere";
 
 const char gText_LoveEvent_Popuri_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Popuri_Nickname_PopuriConfirmsSelectedNickname[] =
     "OK, abgemacht!\r\n"
     "Ab jetzt nenne ich \r\n"
-    "dich {NickName}!{Press}";
+    "dich {PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Popuri_Nickname_PopuriRequestsAnotherNickname[] =
     "Was?\r\n"
@@ -33,11 +33,11 @@ const char gText_LoveEvent_Popuri_Nickname_PopuriRequestsAnotherNickname[] =
 const char gText_LoveEvent_Popuri_Nickname_PopuriConfirmsCustomNickname[] =
     "OK. \r\n"
     "Ab jetzt nenne ich dich\r\n"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_LoveEvent_Popuri_Nickname_PopuriAsksToContinuePoultryFarmWork[] =
     "Kann ich dich etwas fragen, \r\n"
-    "{NickName}?{Press}\r\n"
+    "{PlayerNickname}?{Press}\r\n"
     "Ich würde immer noch{Press}\r\n"
     "gerne meiner Mutter helfen. \r\n"
     "Ist das in Ordnung?{Press}";
@@ -49,7 +49,7 @@ const char gText_LoveEvent_Popuri_Nickname_ChoiceDeclinePoultryFarmWork[] =
     "Nein.";
 
 const char gText_LoveEvent_Popuri_Nickname_PopuriThanksPlayerForPermission[] =
-    "Danke, {NickName}.{Press}";
+    "Danke, {PlayerNickname}.{Press}";
 
 const char gText_LoveEvent_Popuri_Nickname_AnticipatesNewLife[] =
     "Morgen ist der erste Tag\r\n"

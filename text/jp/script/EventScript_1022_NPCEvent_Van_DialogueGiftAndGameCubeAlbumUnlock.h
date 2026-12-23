@@ -59,7 +59,7 @@ const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_CommentsOnBlueF
 
 const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_GameCubeLinkIntroductionDialogue[] =
     "わすれ谷に\r\n"
-    "{Place2}っていう牧場が\r\n"
+    "{LinkPartnerFarmName}っていう牧場が\r\n"
     "あるんですが、えらく稼いでい{Press}\r\n"
     "るらしいんですよ。{Press}\p"
     "きっと裏であくどいことをやっ\r\n"
@@ -101,7 +101,7 @@ const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FHighFriend
     "静かでいい土地ですよ。{Press}";
 
 const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_Inn2FHighFriendshipRepeatConversation[] =
-    "{Player}さんも、一度、\r\n"
+    "{PlayerName}さんも、一度、\r\n"
     "わすれ谷に行ってみるといいで\r\n"
     "すよ。{Press}\p"
     "きっと、気に入りますから。{Press}";

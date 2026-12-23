@@ -4,6 +4,6 @@ const char gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Gray_NoPlayerEntr
     "Auf wen kann ich setzen...{Press}";
 
 const char gText_FestivalEvent_FallHorseRace_SpectatorDialogue_Gray_SupportsPlayerEntry[] =
-    "Rennst du, {Player}?\r\n"
+    "Rennst du, {PlayerName}?\r\n"
     "Super! Dann setze\r\n"
     "ich auf dich! {Press}";

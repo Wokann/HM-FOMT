@@ -18,10 +18,10 @@ const char gText_LoveEvent_Karen_Nickname_ChoiceCustomNickname[] =
     "Andere";
 
 const char gText_LoveEvent_Karen_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Karen_Nickname_KarenConfirmsSelectedNickname[] =
-    "{NickName}...\r\n"
+    "{PlayerNickname}...\r\n"
     "Wie gefällt er dir?{Press}";
 
 const char gText_LoveEvent_Karen_Nickname_KarenRejectsUnsuitableNickname[] =
@@ -32,11 +32,11 @@ const char gText_LoveEvent_Karen_Nickname_KarenRejectsUnsuitableNickname[] =
 
 const char gText_LoveEvent_Karen_Nickname_KarenConfirmsCustomNickname[] =
     "OK, dann also \r\n"
-    "{NickName} \r\n"
+    "{PlayerNickname} \r\n"
     "von jetzt an.  {Press}";
 
 const char gText_LoveEvent_Karen_Nickname_KarenAsksToContinueStoreWork[] =
-    "{NickName}...\r\n"
+    "{PlayerNickname}...\r\n"
     "Da ist etwas, was ich\r\n"
     "dich fragen wollte...{Press}\r\n"
     "Obwohl wir verheiratet \r\n"
@@ -51,7 +51,7 @@ const char gText_LoveEvent_Karen_Nickname_ChoiceDeclineStoreWork[] =
     "Nein";
 
 const char gText_LoveEvent_Karen_Nickname_KarenThanksPlayerForPermission[] =
-    "Danke, {NickName}!{Press}";
+    "Danke, {PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Karen_Nickname_KarenAnticipatesNewLife[] =
     "Morgen ist der erste Tag\r\n"

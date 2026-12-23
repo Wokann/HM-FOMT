@@ -1,15 +1,15 @@
 const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_NickNameWhereAreYouGoing[] =
-    "{NickName},\r\n"
+    "{PlayerNickname},\r\n"
     "where are you going{Press}?";
 
 
 const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_PlayerWhereAreYouGoing[] =
-    "{Player},\r\n"
+    "{PlayerName},\r\n"
     "where are you going{Press}?";
 
 const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantLeaveBabyAlone[] =
     "You can't take your eye's \r\n"
-    "off of{Baby}.{Press}";
+    "off of{ChildName}.{Press}";
 
 const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_ChoiceTakeBath[] =
     "Take a bath?";

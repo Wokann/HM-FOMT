@@ -41,10 +41,10 @@ const char gText_FamilyEvent_Ann_Childbirth_AnnJokesBabyLooksLikeMonkey[] =
     "Wie soll er heißen?{Press}";
 
 const char gText_FamilyEvent_Ann_Childbirth_AnnApprovesBabyName[] =
-    "{Baby}?\r\n"
+    "{ChildName}?\r\n"
     "Ich finde, das ist \r\n"
     "ein schöner Name!{Press}";
 
 const char gText_FamilyEvent_Ann_Childbirth_PlayerReflectsOnFatherhoodAndLoveForAnn[] =
     "Ich bin Vater! Ich\r\n"
-    "liebe dich, {Baby}.{Press}";
+    "liebe dich, {ChildName}.{Press}";

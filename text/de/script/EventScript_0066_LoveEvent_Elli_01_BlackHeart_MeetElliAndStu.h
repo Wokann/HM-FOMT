@@ -42,7 +42,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliIntroducesHerselfAndClinic[] =
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliAsksIfPlayerFeelsUnwell[] =
     "Fühlst du dich unwohl,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliRecommendsRegularCheckups[] =
     "Wirklich? Es ist\r\n"
@@ -85,7 +85,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_ElliWarnsStuNotToPrankHer[] =
 
 const char gText_LoveEvent_Elli_01_BlackHeart_StuAsksPlayerToTakeHisSide[] =
     "Du verstehst mich oder\r\n"
-    "nicht, {Player}?\r\n"
+    "nicht, {PlayerName}?\r\n"
     "Du bist ein Junge.{Press}";
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ChoiceAgreeWithStu[] =
@@ -100,7 +100,7 @@ const char gText_LoveEvent_Elli_01_BlackHeart_StuLikesPlayerAndInvitesPlay[] =
 
 const char gText_LoveEvent_Elli_01_BlackHeart_ElliSaysNotToHumorStu[] =
     "Du musst ihm nicht zu-\r\n"
-    "stimmen, {Player}.{Press}\p"
+    "stimmen, {PlayerName}.{Press}\p"
     "Er wird dich nur \r\n"
     "vereimern. {Press}";
 

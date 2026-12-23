@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Elli_03_BlueHeart_EllenThanksPlayerForVisiting[] =
-    "{Player}。\r\n"
+    "{PlayerName}。\r\n"
     "よく、きたわね。{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliWelcomesPlayerHome[] =
@@ -27,7 +27,7 @@ const char gText_LoveEvent_Elli_03_BlueHeart_EllenRegretsUnableToSearch[] =
     "連れもどせるんだけどねぇ…{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_EllenAsksPlayerToFindStu[] =
-    "そうだわ！{Player}、\r\n"
+    "そうだわ！{PlayerName}、\r\n"
     "ユウを連れもどしてくれない？{Press}\p"
     "たぶん、あの子のことだから\r\n"
     "教会前にいると思うのよ。{Press}";
@@ -84,11 +84,11 @@ const char gText_LoveEvent_Elli_03_BlueHeart_StuApologizesAfterReturning[] =
 
 const char gText_LoveEvent_Elli_03_BlueHeart_EllenThanksPlayerAfterStusReturn[] =
     "はぁ…よかったよ。\r\n"
-    "{Player}、ありがとう。{Press}";
+    "{PlayerName}、ありがとう。{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliThanksPlayerAndIntroducesGift[] =
     "ありがとう、\r\n"
-    "{Player}くん。\r\n"
+    "{PlayerName}くん。\r\n"
     "あ、そうだ！{Press}";
 
 const char gText_LoveEvent_Elli_03_BlueHeart_ElliHandsDriedFlowersToPlayer[] =

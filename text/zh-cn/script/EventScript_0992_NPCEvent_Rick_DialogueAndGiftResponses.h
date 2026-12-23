@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAndFamilyToNewFarmer[] =
     "你就是那个来到牧场的人吧？{Press}\p"
     "哎～\r\n"
-    "你叫{Player}啊。{Press}\p"
+    "你叫{PlayerName}啊。{Press}\p"
     "我叫里克，和我妈妈还有妹妹\r\n"
     "珀布莉一起住在这个镇子上。{Press}\r\n"
     "请多指教。{Press}";
@@ -54,16 +54,16 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickCongratulatesPlayerO
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_GameCubeLinkedFarmRumor[] =
     "我听说……\r\n"
-    "{Place2}牧场里\r\n"
+    "{LinkPartnerFarmName}牧场里\r\n"
     "有很多动物啊。{Press}\p"
-    "{Player}也要加油啊。{Press}";
+    "{PlayerName}也要加油啊。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksHowKarenIsAfterHerMarriageToPlayer[] =
     "嗨，卡莲她还好吗？{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToVisitKarenAtPlayersFarm[] =
     "我之后会去\r\n"
-    "{Player}你家里做客的。\r\n"
+    "{PlayerName}你家里做客的。\r\n"
     "代我向她问声好吧。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickInvitesPlayerToPoultryFarmStore[] =
@@ -139,7 +139,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownEvening
     "哟，天已经彻底暗下来啦。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation[] =
-    "嗨，{Player}。\r\n"
+    "嗨，{PlayerName}。\r\n"
     "我妈妈托我来买东西。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeRepeatConversation[] =
@@ -151,7 +151,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpous
     "肯定每天都在说任性话吧。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriRepeatConversation[] =
-    "{Player}那边的话，\r\n"
+    "{PlayerName}那边的话，\r\n"
     "只要想去就可以去见面呢。{Press}\p"
     "要是跟凯这种家伙结了婚，\r\n"
     "说不定就再也见不到了！{Press}";
@@ -237,6 +237,6 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithFirstConve
     "告知养鸡场的工具状况的日子。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithRepeatConversation[] =
-    "{Player}也是开牧场的，\r\n"
+    "{PlayerName}也是开牧场的，\r\n"
     "所以应该也有受到\r\n"
     "赛巴拉先生的关照吧？{Press}";

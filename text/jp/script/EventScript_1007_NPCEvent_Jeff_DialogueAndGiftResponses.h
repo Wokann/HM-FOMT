@@ -78,19 +78,19 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GrapeHarvestJobJeffRespo
     "苦手なんだよ…今でも。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyTalkingFlowerDialogue[] =
-    "{Place2}牧場には、\r\n"
+    "{LinkPartnerFarmName}牧場には、\r\n"
     "人の言葉をしゃべる花があって\r\n"
     "珍しい作物を作るらしいよ。{Press}\p"
     "ボクの店にもそんな花があれば\r\n"
     "いいのになぁ。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "いらっしゃい。\r\n"
     "牧場の方はどうだい？{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
-    "あ～、{Baby}ちゃんに\r\n"
+    "あ～、{ChildName}ちゃんに\r\n"
     "会いたいなぁ。{Press}\p"
     "仕事をスッポかしても会いたい\r\n"
     "ぐらいだよ。{Press}";
@@ -120,11 +120,11 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomMediu
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipFirstConversation[] =
     "やぁ、\r\n"
-    "{Player}くんじゃないか。\r\n"
+    "{PlayerName}くんじゃないか。\r\n"
     "ゆっくりしていってよ。{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipRepeatConversation[] =
-    "{Player}くんは、\r\n"
+    "{PlayerName}くんは、\r\n"
     "うちの品物の代金をその場では\r\n"
     "らってくれるから、{Press}\r\n"
     "とってもうれしいんだ。{Press}";
@@ -154,7 +154,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketMediumFriends
     "へいきだから…{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "どうだい、牧場は？{Press}\p"
     "もうずいぶん「らしく」なって\r\n"
     "きたとは思っていたんだけど。{Press}";

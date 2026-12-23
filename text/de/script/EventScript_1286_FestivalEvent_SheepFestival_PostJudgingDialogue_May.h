@@ -8,8 +8,8 @@ const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_IWantedToEn
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_ImSoGladYouWonPlayer[] =
     "Ich freue mich, dass du\r\n"
     "gewonnen hast\r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_FestivalEvent_SheepFestival_PostJudgingDialogue_May_DontFeelBadPlayer[] =
     "Ärgere dich nicht,\r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";

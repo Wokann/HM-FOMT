@@ -70,19 +70,19 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "to propose to me...{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FFirstConversation[] =
-    "Oh, {Player}. \r\n"
-    "How is {Baby}? \r\n"
+    "Oh, {PlayerName}. \r\n"
+    "How is {ChildName}? \r\n"
     "I can't wait to meet him!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FRepeatConversation[] =
     "Can you believe it?{Press}\p"
     "Basil wants to take \r\n"
-    "{Baby} to the \r\n"
+    "{ChildName} to the \r\n"
     "mountains to make a {Press}\r\n"
     "botanist out of him!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation[] =
-    "Hello, {Player}. {Press}\p"
+    "Hello, {PlayerName}. {Press}\p"
 // Correct read and the possessive Basil's in the library question.
 #ifdef BUGFIX
     "Have you read Basil's \r\n"
@@ -101,7 +101,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshi
     "the other way around!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
-    "Hello, {Player}. \r\n"
+    "Hello, {PlayerName}. \r\n"
     "I was just remembering the \r\n"
     "time when Basil chased a {Press}\r\n"
     "butterfly off a cliff!{Press}";
@@ -112,12 +112,12 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendsh
     "Men!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation[] =
-    "Good morning, {Player}. \r\n"
+    "Good morning, {PlayerName}. \r\n"
     "Another tough day, huh?{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation[] =
     "I kind of envy you,\r\n"
-    "{Player}. {Press}\p"
+    "{PlayerName}. {Press}\p"
     "You see...I get bored with \r\n"
     "nothing to do!{Press}";
 
@@ -150,7 +150,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDa
     "He only talks about plants!{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation[] =
-    "Hello, {Player}. \r\n"
+    "Hello, {PlayerName}. \r\n"
     "I'm happy to see you \r\n"
     "looking happy and healthy!{Press}";
 

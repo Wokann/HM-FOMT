@@ -10,7 +10,7 @@ const char gText_FestivalEvent_StarryNight_WithAnnFamily_YouCanComeOverAnyTime[]
 const char gText_FestivalEvent_StarryNight_WithAnnFamily_DadIfYouKeepTalkingLike[] =
     "又开始犯病了。{Press}\p"
     "老说那种话的话，\r\n"
-    "{Player}君说不定\r\n"
+    "{PlayerName}君说不定\r\n"
     "可就不再来了哦！{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithAnnFamily_SpendingStarryNightFestivalWithAnns[] =

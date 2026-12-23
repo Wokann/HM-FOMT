@@ -27,6 +27,6 @@ const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_Harri
     "einen Freund hat.{Press}\p"
     "Jetzt weiß ich, dass\r\n"
     "ich keine Chance habe. Danke\r\n"
-    "noch mal, {Player}. {Press}\r\n"
+    "noch mal, {PlayerName}. {Press}\r\n"
     "Vergiss nicht, deine Türen\r\n"
     "nachts zu schließen. {Press}";

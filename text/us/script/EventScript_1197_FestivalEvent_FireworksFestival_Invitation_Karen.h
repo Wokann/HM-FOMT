@@ -24,7 +24,7 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Karen_ThanksForAskin
     "I'd love to watch with you.{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Karen_HiTherePlayerDoYouWant[] =
-    "Hi there, {Player}. \r\n"
+    "Hi there, {PlayerName}. \r\n"
     "Do you want to watch \r\n"
     "together? {Press}\p"
     "You're alone, right? {Press}";

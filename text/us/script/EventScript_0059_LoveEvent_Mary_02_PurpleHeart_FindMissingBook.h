@@ -4,7 +4,7 @@ const char gText_LoveEvent_Mary_02_PurpleHeart_MarySearchesForMissingBook[] =
     "Now where did it go...?{Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryStartledByPlayer[] =
-    "Oh, {Player}!\r\n"
+    "Oh, {PlayerName}!\r\n"
     "You scared me!{Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryWelcomesPlayer[] =
@@ -23,7 +23,7 @@ const char gText_LoveEvent_Mary_02_PurpleHeart_MaryExplainsBookIsMissing[] =
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryAsksPlayerToHelpSearch[] =
     "Terribly sorry to ask, but \r\n"
     "will you help me find it, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_ChoiceHelpFindBook[] =
     "I'd be glad to.";
@@ -37,13 +37,13 @@ const char gText_LoveEvent_Mary_02_PurpleHeart_MaryThanksPlayerForHelping[] =
     "It's this kind of book...{Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryAssignsSearchArea[] =
-    "OK, {Player}, \r\n"
+    "OK, {PlayerName}, \r\n"
     "you look over there. {Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryReportsBookNotFound[] =
     "It's not around here...\r\n"
     "Have you found it yet,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryAsksPlayerToKeepSearching[] =
     "Will you mind looking\r\n"
@@ -57,7 +57,7 @@ const char gText_LoveEvent_Mary_02_PurpleHeart_MaryFindsMissingBook[] =
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryCanResumeWriting[] =
     "Well, I can continue \r\n"
     "writing! I'm indebted \r\n"
-    "to you, {Player}! {Press}";
+    "to you, {PlayerName}! {Press}";
 
 const char gText_LoveEvent_Mary_02_PurpleHeart_MaryApologizesForRequest[] =
     "I'm sorry to ask such \r\n"

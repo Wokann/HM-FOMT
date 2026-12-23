@@ -15,7 +15,7 @@ const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraEmbarrassedlyExpl
     "du weißt schon...{Press}";
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraNoticesPlayerListening[] =
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "Wie lange stehst du {Press}\r\n"
     "hier schon!?{Press}";
 

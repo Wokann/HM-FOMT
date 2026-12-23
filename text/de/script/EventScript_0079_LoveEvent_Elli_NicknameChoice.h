@@ -16,11 +16,11 @@ const char gText_LoveEvent_Elli_Nickname_ChoiceCustomNickname[] =
     "Andere";
 
 const char gText_LoveEvent_Elli_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname[] =
     "OK, dann also \r\n"
-    "{NickName}. {Press}";
+    "{PlayerNickname}. {Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname[] =
     "Ich frage mich, ob es\r\n"
@@ -30,11 +30,11 @@ const char gText_LoveEvent_Elli_Nickname_ElliRequestsAnotherNickname[] =
 #ifdef UNIFY_REGIONS
 const char gText_LoveEvent_Elli_Nickname_ElliConfirmsNickname_2[] =
     "OK, dann also \r\n"
-    "{NickName}. {Press}";
+    "{PlayerNickname}. {Press}";
 #endif
 
 const char gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork[] =
-    "{NickName}, \r\n"
+    "{PlayerNickname}, \r\n"
     "Ich würde gern in der\r\n"
     "Klinik weiterarbeiten. {Press}\r\n"
     "Besonders wegen \r\n"
@@ -42,7 +42,7 @@ const char gText_LoveEvent_Elli_Nickname_ElliAsksToContinueClinicWork[] =
     "Das ist doch ok, oder?{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliThanksPlayerForPermission[] =
-    "Danke, {NickName}!{Press}";
+    "Danke, {PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Elli_Nickname_ElliAnticipatesNewLife[] =
     "Morgen ist der erste Tag\r\n"

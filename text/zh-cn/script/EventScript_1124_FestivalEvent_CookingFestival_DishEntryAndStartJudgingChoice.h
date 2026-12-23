@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_HaveYouBroughtADishPlayer[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "你带做的菜来了吗？{Press}";
 
 const char gText_FestivalEvent_CookingFestival_DishEntryAndStartJudgingChoice_IHave[] =

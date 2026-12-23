@@ -97,7 +97,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalE
     "will in die Großstadt!{Press}";
 
 const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl[] =
-    "Hey, {Player}, was\r\n"
+    "Hey, {PlayerName}, was\r\n"
     "hältst du von dem Mädchen\r\n"
     "aus der Bibliothek?{Press}";
 

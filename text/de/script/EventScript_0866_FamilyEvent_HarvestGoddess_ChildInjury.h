@@ -10,7 +10,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildInjury_ChildCriesFromBedFall[] 
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessDiagnosesBedFallInjury[] =
     "Oh je! \r\n"
-    "Ich sehe, dass {Baby}\r\n"
+    "Ich sehe, dass {ChildName}\r\n"
     "aus dem Bett gefallen ist!{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessOffersToHealChild[] =
@@ -29,7 +29,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildInjury_ChildRespondsAfterHealin
     "Ga-Ga!{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessDepartsAfterHealing[] =
-    "Weil {Baby}s\r\n"
+    "Weil {ChildName}s\r\n"
     "Wehwehchen geheilt ist,\r\n"
     "gehe ich wieder. Tschüss.{Press}";
 

@@ -48,16 +48,16 @@ const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_ICantBeliev
     "自分の誕生日と、わたしの\r\n"
     "誕生日をまちがうなんて、\r\n"
     "おかしい。{Press}\p"
-    "やっぱり{NickName}って、\r\n"
+    "やっぱり{PlayerNickname}って、\r\n"
     "おかしいね。{Press}";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_HaveYouForgottenYourOwnBirthday[] =
     "自分の誕生日を忘れたの？\r\n"
-    "{NickName}がいるから、\r\n"
-    "{Baby}がここにいる{Press}\r\n"
+    "{PlayerNickname}がいるから、\r\n"
+    "{ChildName}がここにいる{Press}\r\n"
     "のよ。{Press}\p"
     "今度変なこと言ったら、おこる\r\n"
     "からね。{Press}";

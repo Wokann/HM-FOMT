@@ -21,7 +21,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_YourBirthday
     "兰的生日";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ItMayNotMatterToYou[] =
-    "……对{NickName}来说，\r\n"
+    "……对{PlayerNickname}来说，\r\n"
     "这可能不是那么重要的事。{Press}\p"
     "虽然没什么大不了的，\r\n"
     "但今天是我的生日……{Press}";
@@ -30,7 +30,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IdBetterApol
     "之后去道歉吧……{Press}";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday[] =
-    "{NickName}，你没事吧？\r\n"
+    "{PlayerNickname}，你没事吧？\r\n"
     "你有点工作过头了啊。\r\n"
     "来，吃点吧。{Press}\p"
     "我说，你其实是知道的吧？\r\n"
@@ -52,7 +52,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFu
     "看来今天可以睡个好觉……{Press}";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ItDoesntTakeMuchToRemember[] =
     "至少把自己老婆和\r\n"

@@ -17,7 +17,7 @@ const char gText_NPCEvent_Cliff_CollapsesInSnow_AnnCallsDougForHelp[] =
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_DoctorThanksPlayerForFindingCliffBeforeTooLate[] =
     "太好了。\r\n"
-    "多亏{Player}君发现了他。{Press}";
+    "多亏{PlayerName}君发现了他。{Press}";
 
 const char gText_NPCEvent_Cliff_CollapsesInSnow_CarterRelievedCliffIsSafeAndAsksCause[] =
     "真是太好了……\r\n"

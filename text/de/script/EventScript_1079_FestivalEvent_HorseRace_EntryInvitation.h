@@ -28,7 +28,7 @@ const char gText_FestivalEvent_HorseRace_EntryInvitation_YoungHorse[] =
 #endif
 
 const char gText_FestivalEvent_HorseRace_EntryInvitation_ThomasAsksPlayerToEnterAdultHorse[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Machst du morgen bei\r\n"
     "den Pferderennen auf dem{Press}\r\n"
     "Rosenplatz mit?{Press}";
@@ -41,7 +41,7 @@ const char gText_FestivalEvent_HorseRace_EntryInvitation_ChoiceDeclineEntry[] =
 
 const char gText_FestivalEvent_HorseRace_EntryInvitation_ThomasAcceptsHorseRaceEntry[] =
     "Dann bring \r\n"
-    "{Horse} um \r\n"
+    "{HorseName} um \r\n"
     "10 Uhr zum Rosenplatz.{Press}";
 
 const char gText_FestivalEvent_HorseRace_EntryInvitation_ThomasSuggestsSpectatingAndBettingAfterDecline[] =

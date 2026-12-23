@@ -6,7 +6,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_AnnHummingWhileCleaning[] =
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnStartledByPlayer[] =
     "啊～～～！\r\n"
     "吓我一跳～～～！！！{Press}\p"
-    "真是的，{Player}君，\r\n"
+    "真是的，{PlayerName}君，\r\n"
     "别吓唬人呀。{Press}";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnReassuresPlayer[] =
@@ -19,7 +19,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_AnnAsksOpinionAboutCleaning[] =
     "我最喜欢扫除了～{Press}\p"
     "只要扫除干净，\r\n"
     "心情也会变得清净下来呢。{Press}\p"
-    "{Player}君喜欢扫除吗？{Press}";
+    "{PlayerName}君喜欢扫除吗？{Press}";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_ChoiceEnjoyCleaning[] =
     "喜欢扫除";
@@ -28,7 +28,7 @@ const char gText_LoveEvent_Ann_02_PurpleHeart_ChoiceDislikeCleaning[] =
     "讨厌扫除";
 
 const char gText_LoveEvent_Ann_02_PurpleHeart_AnnApprovesSharedInterest[] =
-    "我就觉得{Player}君\r\n"
+    "我就觉得{PlayerName}君\r\n"
     "一定会喜欢干净的。{Press}\p"
     "真了不起啊～\r\n"
     "我爸爸讨厌扫除，\r\n"

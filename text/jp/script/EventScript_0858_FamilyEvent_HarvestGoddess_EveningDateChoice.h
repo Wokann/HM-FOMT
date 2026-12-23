@@ -8,7 +8,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceStillWorking
     "いいえ";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_DateQuestion[] =
-    "{Player}ちゃん。\r\n"
+    "{PlayerName}ちゃん。\r\n"
     "今日は何の日か知ってる？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceWeddingAnniversary[] =
@@ -29,14 +29,14 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_PlayerRegretsIncor
     "後であやまっておこう…{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_IncorrectPlayerBirthdayResponse[] =
-    "{Player}ちゃんの\r\n"
+    "{PlayerName}ちゃんの\r\n"
     "誕生日？あっそう、\r\n"
     "じゃねー。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_CorrectHarvestGoddessBirthdayResponse[] =
     "そうよ。わたしの誕生日\r\n"
     "なのよ。{Press}\p"
-    "{Player}ちゃんが\r\n"
+    "{PlayerName}ちゃんが\r\n"
     "だまってるから、\r\n"
     "わすれたと思ったわ。{Press}";
 
@@ -48,7 +48,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_PlayerReflectsOnCe
     "今日はよくねむれそうだ…{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceChildBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_HarvestGoddessJokesAboutHerAge[] =
@@ -57,7 +57,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_HarvestGoddessJoke
     "わすれちゃったー。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_IncorrectChildBirthdayResponse[] =
-    "{Baby}の誕生日？\r\n"
+    "{ChildName}の誕生日？\r\n"
     "あっそう、\r\n"
     "じゃねー。{Press}";
 

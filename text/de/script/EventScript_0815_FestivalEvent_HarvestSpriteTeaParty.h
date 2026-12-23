@@ -14,7 +14,7 @@ const char gText_FestivalEvent_HarvestSpriteTeaParty_StaidAnnouncesTeaPartyEnded
 
 const char gText_FestivalEvent_HarvestSpriteTeaParty_BoldCallsPlayerTheirGuest[] =
     "Du bist unser Gast, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_FestivalEvent_HarvestSpriteTeaParty_AquaPresentsRelaxTeaLeaves[] =
     "Also haben wir ein\r\n"

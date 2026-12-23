@@ -99,7 +99,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_GameCubeLinkForgetMeNo
     "are first rate. {Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicFirstConversation[] =
-    "So, {Player}, \r\n"
+    "So, {PlayerName}, \r\n"
     "how is married life?{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicRepeatConversation[] =
@@ -119,7 +119,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1Clini
     "worth it!{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicFirstConversation[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "I hope you're well?{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicRepeatConversation[] =

@@ -55,7 +55,7 @@ const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_CommentsOnBlueF
 
 const char gText_NPCEvent_Van_DialogueGiftAndGameCubeAlbumUnlock_GameCubeLinkIntroductionDialogue[] =
     "Have you heard of the farm{Press}\p"
-    "{Place2} over at\r\n"
+    "{LinkPartnerFarmName} over at\r\n"
     "Forget-me-not Valley?{Press}\p"
     "I hear they're making a \r\n"
     "huge profit! I wonder if \r\n"

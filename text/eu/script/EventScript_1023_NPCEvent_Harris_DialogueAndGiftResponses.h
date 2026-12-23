@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction[] =
     "Hello, there! You must be \r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "My name's Harris, and I'm\r\n"
     "the constable of this town.{Press}\p"
     "It's very safe and peaceful\r\n"
@@ -86,7 +86,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
     "You get home now, too, \r\n"
-    "{Player}. Wild dogs \r\n"
+    "{PlayerName}. Wild dogs \r\n"
     "come out at night. {Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation[] =
@@ -101,7 +101,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunn
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation[] =
     "Has anything been troubling\r\n"
-    "you, {Player}?{Press}";
+    "you, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100RepeatConversation[] =
     "This is such a \r\n"
@@ -128,7 +128,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatC
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation[] =
     "Are you taking the day off, \r\n"
-    "too, {Player}?{Press}\p"
+    "too, {PlayerName}?{Press}\p"
     "Everybody needs a break\r\n"
     "now and then!{Press}";
 
@@ -155,9 +155,9 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatCo
 // Replace the untranslated line-break marker with the actual CR/LF control.
 #ifdef BUGFIX
     "You'd better get home now,\r\n"
-    "{Player}. Wild dogs \r\n"
+    "{PlayerName}. Wild dogs \r\n"
 #else
-    "You'd better get home now,ret>{Player}. Wild dogs \r\n"
+    "You'd better get home now,ret>{PlayerName}. Wild dogs \r\n"
 #endif
     "come out at night. {Press}";
 #endif

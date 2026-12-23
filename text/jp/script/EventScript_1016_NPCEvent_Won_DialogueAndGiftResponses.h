@@ -83,7 +83,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipUpTo10
     "何でもそろてるあるよ。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To200FirstConversation[] =
-    "どしたね、{Player}。\r\n"
+    "どしたね、{PlayerName}。\r\n"
     "突っ立ってないで、何か買うあ\r\n"
     "る。{Press}";
 
@@ -93,11 +93,11 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To2
     "人が好きある。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200FirstConversation[] =
-    "おお、{Player}！\r\n"
+    "おお、{PlayerName}！\r\n"
     "よく来たある。\r\n"
     "ゆっくりしていくよろし。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200RepeatConversation[] =
     "お客、ぜんぜん来ないね。\r\n"
     "来てくれるの、\r\n"
-    "{Player}だけね。{Press}";
+    "{PlayerName}だけね。{Press}";

@@ -20,7 +20,7 @@ const char gText_LoveEvent_Karen_03_BlueHeart_Jeff_HappyForKaren[] =
     "做这个真是做对了啊。{Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Karen_GreetsPlayer[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "欢迎光临。{Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Karen_ExplainsRetrievalRequest[] =
@@ -37,7 +37,7 @@ const char gText_LoveEvent_Karen_03_BlueHeart_Duke_PraisesJeffIdea[] =
     "那么，要不要去拿回来？{Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Jeff_AsksPlayerToAccompanyKaren[] =
-    "对了！{Player}君，\r\n"
+    "对了！{PlayerName}君，\r\n"
     "你能陪卡莲一起去\r\n"
     "把红酒给取回来吗？{Press}";
 
@@ -121,7 +121,7 @@ const char gText_LoveEvent_Karen_03_BlueHeart_Karen_GivesReward[] =
     "就当作今天的谢礼。{Press}";
 
 const char gText_LoveEvent_Karen_03_BlueHeart_Karen_ThanksPlayerSincerely[] =
-    "{Player}君能来，\r\n"
+    "{PlayerName}君能来，\r\n"
     "真是帮了大忙了。\r\n"
     "谢谢。{Press}";
 

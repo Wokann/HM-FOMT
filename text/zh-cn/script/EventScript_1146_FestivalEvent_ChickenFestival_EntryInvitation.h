@@ -1,21 +1,21 @@
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_NoChickensAvailable[] =
     "嗨，明天在广场有鸡节大赛。\r\n"
     "要决出最强的鸡来。{Press}\p"
-    "虽然希望{Player}\r\n"
+    "虽然希望{PlayerName}\r\n"
     "也参加……\r\n"
     "不过没有鸡就没办法了。{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_OnlyBabyChicksAvailable[] =
     "嗨，明天在广场有鸡节大赛。\r\n"
     "要决出最强的鸡来。{Press}\p"
-    "虽然希望{Player}\r\n"
+    "虽然希望{PlayerName}\r\n"
     "也参加……\r\n"
     "不过小鸡是不行的呢……{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_HealthyAdultChickenAvailableEntryPrompt[] =
     "嗨，明天在广场有鸡节大赛。\r\n"
     "要决出最强的鸡来。{Press}\p"
-    "{Player}也要参赛吗？{Press}";
+    "{PlayerName}也要参赛吗？{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_ChoiceEnterChicken[] =
     "参赛";
@@ -29,7 +29,7 @@ const char gText_FestivalEvent_ChickenFestival_EntryInvitation_WillYouSelectWhic
 const char gText_FestivalEvent_ChickenFestival_EntryInvitation_AdultChickensExistButNoneAreHealthy[] =
     "嗨，明天在广场有鸡节大赛。\r\n"
     "要决出最强的鸡来。{Press}\p"
-    "虽然希望{Player}\r\n"
+    "虽然希望{PlayerName}\r\n"
     "也参加……\r\n"
     "不过没有能参加的鸡呢……{Press}";
 

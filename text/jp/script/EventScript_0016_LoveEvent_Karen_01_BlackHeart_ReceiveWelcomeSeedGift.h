@@ -10,12 +10,12 @@ const char gText_LoveEvent_Karen_01_BlackHeart_Karen_IntroducesHerself[] =
     "今度、牧場に来たって人が\r\n"
     "いるって聞いたけど、\r\n"
     "あなただったのね。{Press}\p"
-    "ふーん、{Player}くんって\r\n"
+    "ふーん、{PlayerName}くんって\r\n"
     "言うんだ。\r\n"
     "わたしはカレン。よろしくね。{Press}";
 
 const char gText_LoveEvent_Karen_01_BlackHeart_Karen_GreetsReturningPlayer[] =
-    "あっ、{Player}くん\r\n"
+    "あっ、{PlayerName}くん\r\n"
     "じゃない。\r\n"
     "買い物にきたの？{Press}";
 

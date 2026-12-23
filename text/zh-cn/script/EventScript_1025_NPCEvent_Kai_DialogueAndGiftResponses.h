@@ -67,7 +67,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BlueFeatherComment[] =
     "嘿——你原来有那种对象啊。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FMarriedToPopuriFirstConversationGreeting[] =
-    "哟，{Player}。{Press}";
+    "哟，{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FMarriedToPopuriRepeatConversationPlansVisit[] =
     "珀布莉还好吗？\r\n"
@@ -144,7 +144,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachSundayRepeatC
     "时候也过来看看呢。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100FirstConversationWelcome[] =
-    "哦，这不是{Player}嘛。\r\n"
+    "哦，这不是{PlayerName}嘛。\r\n"
     "欢迎。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100RepeatConversationFewCustomers[] =
@@ -154,7 +154,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendship0To100
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendshipAbove100FirstConversationWarmWelcome[] =
     "哟，欢迎。\r\n"
-    "{Player}。{Press}";
+    "{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_BeachCafeFriendshipAbove100RepeatConversationInvitesPlayerToRelax[] =
     "不急的话，\r\n"

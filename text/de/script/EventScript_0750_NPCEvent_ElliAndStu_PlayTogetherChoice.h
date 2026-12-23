@@ -12,10 +12,10 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenAgreesToReadStory[]
     "Wenn du möchtest. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliGreetsPlayer[] =
-    "Hi, {Player}.{Press}";
+    "Hi, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuGreetsPlayerAsOlderSibling[] =
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_EllenExplainsStuLooksUpToPlayerAsOlderSibling[] =
     "Stu mag dich sehr \r\n"
@@ -28,7 +28,7 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuInvitesPlayerToPlay[]
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliSaysPlayerMayBeBusy[] =
     "Nein, Stu. Ich bin sicher,\r\n"
-    "{Player} hat \r\n"
+    "{PlayerName} hat \r\n"
     "genug zu tun. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuPleadsWithPlayerToPlay[] =
@@ -51,7 +51,7 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAsksToKeepPlaying[] =
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliEndsPlaytime[] =
     "Ich denke, es reicht, Stu.\r\n"
-    "{Player} hat andere\r\n"
+    "{PlayerName} hat andere\r\n"
     "Sachen zu tun. {Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuReluctantlyAgrees[] =
@@ -75,7 +75,7 @@ const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuCriesAfterRefusal[] =
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_ElliReassuresStuAfterRefusal[] =
     "Weine nicht. Es ist nicht \r\n"
-    "{Player}s Schuld!{Press}";
+    "{PlayerName}s Schuld!{Press}";
 
 const char gText_NPCEvent_ElliAndStu_PlayTogetherChoice_StuAcceptsRefusal[] =
     "Aber...Aber...OK.{Press}";

@@ -2,4 +2,4 @@ const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_ILik
     "Ich möchte von hier zusehen.{Press}";
 
 const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Thomas_GoodLuckPlayer[] =
-    "Viel Glück, {Player}.{Press}";
+    "Viel Glück, {PlayerName}.{Press}";

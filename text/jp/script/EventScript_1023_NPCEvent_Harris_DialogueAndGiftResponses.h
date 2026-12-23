@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction[] =
     "や、どうも。\r\n"
-    "{Player}さんですね？{Press}\p"
+    "{PlayerName}さんですね？{Press}\p"
     "ボクは、この町で警官をしてい\r\n"
     "るハリスというものです。{Press}\p"
     "この町はへいわですので安心し\r\n"
@@ -63,7 +63,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_PerfumeGiftResponse[] 
     "だろうなぁ…{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRice[] =
-    "{Player}さんのお仕事も、\r\n"
+    "{PlayerName}さんのお仕事も、\r\n"
     "おいそがしくて時間がとれない\r\n"
     "でしょうからかんたんに作れる{Press}\r\n"
     "料理を教えましょう。{Press}\p"
@@ -82,7 +82,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRic
     "ますよ。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_CommentsOnBlueFeather[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "結婚するんですか。\r\n"
     "いいなぁ…{Press}\p"
     "ボクも、早く結婚したいです。{Press}";
@@ -93,7 +93,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
     "たです。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
-    "さぁ、{Player}さんも\r\n"
+    "さぁ、{PlayerName}さんも\r\n"
     "はやく帰って下さい。夜には野\r\n"
     "犬などが出て来ますから。{Press}";
 
@@ -109,7 +109,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunn
     "ダメですよ、あぶないなぁ。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation[] =
-    "やぁ、{Player}さん。\r\n"
+    "やぁ、{PlayerName}さん。\r\n"
     "何か変わったことはありません\r\n"
     "でしたか？{Press}";
 
@@ -139,7 +139,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatC
     "ね。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation[] =
-    "やぁ、{Player}さんも\r\n"
+    "やぁ、{PlayerName}さんも\r\n"
     "休けいですか？{Press}\p"
     "やっぱり、ちょっとこの時間は\r\n"
     "ボーっとしてしまいますよね。{Press}";

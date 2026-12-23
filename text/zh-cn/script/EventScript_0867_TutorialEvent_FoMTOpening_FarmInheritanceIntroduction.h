@@ -14,13 +14,13 @@ const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAbo
     "我在整理各种东西时，\r\n"
     "在书架上找到了老爷爷的遗书。{Press}\p"
     "遗书上写着「牧场就交给\r\n"
-    "{Player}了」。{Press}\p"
+    "{PlayerName}了」。{Press}\p"
     "所以直到这个人出现以前，\r\n"
     "这片土地都由我来代管。{Press}";
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WhatYouSayYourePlayer[] =
     "咦，　　　　　　　　　　　\r\n"
-    "你就是{Player}君吗？{Press}";
+    "你就是{PlayerName}君吗？{Press}";
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WillYouTellMeHowYou[] =
     "这样啊…　　　　　　　　　　\r\n"

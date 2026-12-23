@@ -42,17 +42,17 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_IHadSoMuc
     "看来今天可以睡个好觉……{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYouConfuseMyBirthday[] =
-    "今日是{NickName}的生日啊。\r\n"
+    "今日是{PlayerNickname}的生日啊。\r\n"
     "居然和珀布莉的生日搞混！\r\n"
     "好过分——{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_WhatAreYouTalkingAboutHow[] =
     "哎哎？　　　　　　　　　　　\r\n"
     "嗯……珀布莉不明白\r\n"
-    "{NickName}在想些什么……{Press}\p"
+    "{PlayerNickname}在想些什么……{Press}\p"
     "今天是你自己的生日哦？{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

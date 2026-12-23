@@ -42,10 +42,10 @@ const char gText_FamilyEvent_Mary_Childbirth_MaryMarvelsAtNewLifeAndRequestsName
     "Hast du eine Idee?{Press}";
 
 const char gText_FamilyEvent_Mary_Childbirth_MaryApprovesBabyName[] =
-    "{Baby}......\r\n"
+    "{ChildName}......\r\n"
     "Ich finde, der passt \r\n"
     "perfekt zu ihm!{Press}";
 
 const char gText_FamilyEvent_Mary_Childbirth_PlayerReflectsOnFatherhoodAndLoveForMary[] =
     "Jetzt bin ich ein Vater! Ich\r\n"
-    "liebe dich, {Baby}.{Press}";
+    "liebe dich, {ChildName}.{Press}";

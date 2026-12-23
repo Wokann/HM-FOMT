@@ -117,11 +117,11 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyHighFr
     "也会发芽哦。{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FFirstConversation[] =
-    "呀，{Player}君。\r\n"
-    "{Baby}最近好吗？{Press}";
+    "呀，{PlayerName}君。\r\n"
+    "{ChildName}最近好吗？{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FRepeatConversation[] =
-    "好想赶快带{Baby}\r\n"
+    "好想赶快带{ChildName}\r\n"
     "一起去爬山啊。\r\n"
     "是个好点子吧？{Press}";
 
@@ -136,7 +136,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FLowFriendsh
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
     "你在种植农作物和花朵吗？{Press}\p"
-    "真想像{Player}君一样，\r\n"
+    "真想像{PlayerName}君一样，\r\n"
     "有一块自己的农田啊！{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FHighFriendshipRepeatConversation[] =
@@ -147,7 +147,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeFir
     "今天天气真棒啊！{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeRepeatConversation[] =
-    "呀，{Player}。\r\n"
+    "呀，{PlayerName}。\r\n"
     "工作结束了吗？{Press}\r\n"
     "这可不行啊，如果连一丁点「随\r\n"
     "便一点」、「差不多就好」的思\r\n"
@@ -182,7 +182,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_Inn1FLowFriendshipRepea
     "所以饭和酒都很美味啊。{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_Inn1FHighFriendshipFirstConversation[] =
-    "{Player}君喝酒吗？\r\n"
+    "{PlayerName}君喝酒吗？\r\n"
     "玛丽她不怎么喝。{Press}\p"
     "不过她其实很能喝的。{Press}";
 

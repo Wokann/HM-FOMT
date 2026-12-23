@@ -39,10 +39,10 @@ const char gText_FamilyEvent_Karen_Childbirth_KarenMarvelsAtBecomingMotherAndReq
     "Namen ausgesucht?{Press}";
 
 const char gText_FamilyEvent_Karen_Childbirth_KarenApprovesBabyName[] =
-    "{Baby}?\r\n"
+    "{ChildName}?\r\n"
     "Wie lange hast du\r\n"
     "darüber nachgedacht?{Press}";
 
 const char gText_FamilyEvent_Karen_Childbirth_PlayerCelebratesFatherhoodAndBaby[] =
     "Jetzt bin ich Vater! Ich\r\n"
-    "liebe dich, {Baby}.{Press}";
+    "liebe dich, {ChildName}.{Press}";

@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_BirthdayGiftAcknowledgement[] =
     "やぁ。忘れていたよ、\r\n"
-    "{Player}くん！\r\n"
+    "{PlayerName}くん！\r\n"
     "今日、わたしの誕生日なんだ。{Press}\p"
     "いいプレゼントをありがとう。{Press}";
 
@@ -25,7 +25,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_DislikedGiftResponse[]
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_HatedGiftResponse[] =
     "はっはぁ、これはどうしたもの\r\n"
-    "かね。{Player}くんは\r\n"
+    "かね。{PlayerName}くんは\r\n"
     "わたしをためしているのかね。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_FavorableAnimalResponse[] =
@@ -70,10 +70,10 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_CommentsOnBlueFeather[
     "くよ。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeForgetMeNotValleyIntroduction[] =
-    "{Player}くんは、\r\n"
+    "{PlayerName}くんは、\r\n"
     "わすれ谷って知っているかい？{Press}\p"
     "ウワサで聞いたんだけど、そこ\r\n"
-    "に住んでる{Passerby1}って\r\n"
+    "に住んでる{LinkPartnerPlayerName}って\r\n"
     "人が人気者らしいんだよ。{Press}\p"
     "どんな人か、一度見てみたいも\r\n"
     "んだねぇ。{Press}";
@@ -95,7 +95,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownAfter16Co
     "うれしいかぎりだ。{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown13To16SunnyConversationPart1[] =
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "おつかれだね。キミも土日くら\r\n"
     "い休めばいいのに…{Press}";
 
@@ -116,12 +116,12 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown10To13Con
     "もエレンも大好物なんでね。{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownBefore10Conversation[] =
-    "やあ、{Player}くん。\r\n"
+    "やあ、{PlayerName}くん。\r\n"
     "今から買い物に行くんだよ。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipUpTo100FirstConversation[] =
     "やぁぁ、\r\n"
-    "{Player}くんじゃないか。{Press}\p"
+    "{PlayerName}くんじゃないか。{Press}\p"
     "どうだい、牧場の方は。\r\n"
     "上手くいっているかい？{Press}";
 
@@ -132,7 +132,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "来るもんじゃない。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendship101To200FirstConversation[] =
-    "おおお、{Player}くん！\r\n"
+    "おおお、{PlayerName}くん！\r\n"
     "どうだい、牧場の方は。\r\n"
     "そろそろなれたかい？{Press}";
 
@@ -144,7 +144,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200FirstConversation[] =
     "やぁ、やぁ、\r\n"
-    "{Player}くん！{Press}\p"
+    "{PlayerName}くん！{Press}\p"
     "なかなか牧場の方もがんばって\r\n"
     "いると聞くけど、そうなのかい\r\n"
     "？{Press}";
@@ -152,12 +152,12 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200RepeatConversation[] =
     "ほぉぉ、何を聞いてもよく分か\r\n"
     "らないが、わたしたちの生活は{Press}\r\n"
-    "{Player}くんのような人に\r\n"
+    "{PlayerName}くんのような人に\r\n"
     "かかっているんだから、いつで\r\n"
     "も感謝しているんだよ。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100FirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "キミも、ここで休けいかい？{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100RepeatConversation[] =
@@ -166,7 +166,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUp
     "いるんだろう。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipAbove100FirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "どうだい、この町にもなれたか\r\n"
     "い？{Press}";
 

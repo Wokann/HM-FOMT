@@ -46,15 +46,15 @@ const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_IHadSoMuchF
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_ICantBelieveYouMixUp[] =
     "居然把自己的生日和我的生日\r\n"
     "搞混，真是奇怪。{Press}\p"
-    "果然{NickName}很怪呢。{Press}";
+    "果然{PlayerNickname}很怪呢。{Press}";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Mary_PlayerBirthdayDinnerDialogueChoice_HaveYouForgottenYourOwnBirthday[] =
     "你把自己的生日给忘了吗？\r\n"
-    "正因为有{NickName}在，\r\n"
-    "{Baby}才会在这的啊。{Press}\p"
+    "正因为有{PlayerNickname}在，\r\n"
+    "{ChildName}才会在这的啊。{Press}\p"
     "再说奇怪的话，\r\n"
     "我可就生气了哦。{Press}";
 

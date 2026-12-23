@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery_GiftDelivery[] =
-    "Here you are, {NickName}.{Press}";
+    "Here you are, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder[] =
     "I'm going to give you a \r\n"

@@ -1,6 +1,6 @@
 const char gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsBasicControls[] =
     "Guten Morgen, \r\n"
-    "{Player}. {Press}\p"
+    "{PlayerName}. {Press}\p"
     "Du kennst das Farmleben \r\n"
     "noch nicht, deshalb \r\n"
     "erkläre ich das Wichtigste.{Press}\p"

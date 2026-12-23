@@ -54,10 +54,10 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "du unsere Geburtstage \r\n"
     "verwechselt hast! {Press}\r\n"
     "Du bist wirklich \r\n"
-    "süß , {NickName}.{Press}";
+    "süß , {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HappyBirthdayLetsHaveAGlass_2[] =
@@ -77,13 +77,13 @@ const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlay
     "du unsere Geburtstage \r\n"
     "verwechselt hast!{Press}\r\n"
     "Du bist wirklich \r\n"
-    "süß , {NickName}.{Press}";
+    "süß , {PlayerNickname}.{Press}";
 #endif
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_TeasesPlayerForConfusingPlayerAndChildBirthdays[] =
     "Ha ha ha! Unglaublich, dass \r\n"
     "du deinen Geburtstag mit {Press}\r\n"
-    "{Baby}s verwechselt\r\n"
+    "{ChildName}s verwechselt\r\n"
     "hast! Du bist echt witzig!{Press}";
 
 const char gText_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

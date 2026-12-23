@@ -9,7 +9,7 @@ const char gText_FamilyEvent_HarvestGoddess_ChildInjury_ChildCriesFromBedFall[] 
     "哇呜～～～{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessDiagnosesBedFallInjury[] =
-    "哎呀哎呀，小{Baby}\r\n"
+    "哎呀哎呀，小{ChildName}\r\n"
     "似乎从床上掉下去受了伤呢。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessOffersToHealChild[] =
@@ -21,13 +21,13 @@ const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessCastsHeali
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessConfirmsChildHealed[] =
     "已经不疼了吧，\r\n"
-    "小{Baby}。{Press}";
+    "小{ChildName}。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_ChildRespondsAfterHealing[] =
     "哒！{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_ChildInjury_HarvestGoddessDepartsAfterHealing[] =
-    "小{Baby}的伤\r\n"
+    "小{ChildName}的伤\r\n"
     "已经治好了，我要走了哦。\r\n"
     "再见啦——{Press}";
 

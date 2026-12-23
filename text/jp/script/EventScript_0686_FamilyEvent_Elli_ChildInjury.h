@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Elli_ChildInjury_ElliWakesPlayerForEmergency[] =
-    "{NickName}、ねぇ、起きて。\r\n"
+    "{PlayerNickname}、ねぇ、起きて。\r\n"
     "お願い。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildInjury_ElliExplainsChildFellFromBed[] =
-    "今朝起きたら、{Baby}が\r\n"
+    "今朝起きたら、{ChildName}が\r\n"
     "ベッドから落ちてケガしたの…{Press}\p"
     "ドクターに見てもらった方が\r\n"
     "いいかしら。{Press}";
@@ -24,7 +24,7 @@ const char gText_FamilyEvent_Elli_ChildInjury_ElliWarnsInjuryCouldBeSerious[] =
 const char gText_FamilyEvent_Elli_ChildInjury_ElliInsistsOnDoctorExamination[] =
     "わたし…ドクターにたのんで、\r\n"
     "この子見てもらってくるわ。\r\n"
-    "{Baby}、いきましょう。{Press}";
+    "{ChildName}、いきましょう。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildInjury_DoctorDiagnosesMinorScratch[] =
     "大丈夫だ、かすり傷だよ。\r\n"
@@ -41,7 +41,7 @@ const char gText_FamilyEvent_Elli_ChildInjury_DoctorWarnsParentsToBeCareful[] =
 
 const char gText_FamilyEvent_Elli_ChildInjury_ElliApologizesToChild[] =
     "はい、わかりました。\r\n"
-    "ごめんなさい。{Baby}。{Press}";
+    "ごめんなさい。{ChildName}。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildInjury_ChildCallsPlayerDa[] =
     "だぁ。{Press}";

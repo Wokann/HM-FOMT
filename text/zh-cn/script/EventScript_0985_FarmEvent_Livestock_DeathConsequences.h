@@ -1,6 +1,6 @@
 const char gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayer[] =
     "我明明相信，\r\n"
-    "是{Player}的话\r\n"
+    "是{PlayerName}的话\r\n"
     "一定会好好养育的……{Press}\p"
     "今后拜托你认真一点啊！{Press}";
 

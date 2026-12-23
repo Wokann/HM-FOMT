@@ -1,5 +1,5 @@
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenGreetsPlayerAsJudgeArrives[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Du kommst gerade richtig.{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenExplainsDukesSupermarketDebtAndContest[] =
@@ -50,7 +50,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_SharedDu
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenThanksPlayerForAcceptingToJudge[] =
     "Ich wusste, wir können \r\n"
     "auf dich zählen,\r\n"
-    "{Player}. Danke!{Press}";
+    "{PlayerName}. Danke!{Press}";
 
 #if defined(UNIFY_REGIONS)
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenStartsContestAfterAcceptance[] =
@@ -73,7 +73,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_KarenLea
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DougAsksPlayerToEscortDukeHome[] =
     "Tut mir leid, dass ich das\r\n"
-    "frage, {Player}, aber\r\n"
+    "frage, {PlayerName}, aber\r\n"
     "bringst du Duke heim?{Press}\p"
     "Ich denke, er schafft\r\n"
     "es nicht allein. {Press}";
@@ -102,7 +102,7 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeComp
     "Bitte nicht schreien...{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaSaysPlayerReportedDrinkingContest[] =
-    "Ich habe von {Player}\r\n"
+    "Ich habe von {PlayerName}\r\n"
     "gehört, dass du einen \r\n"
     "Trinkwettbewerb mit Karen{Press}\r\n"
     "gemacht hast!{Press}";
@@ -151,17 +151,17 @@ const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeRelu
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaOrdersDukeToThankPlayer[] =
     "Bedank dich auch bei\r\n"
-    "{Player}, dass er\r\n"
+    "{PlayerName}, dass er\r\n"
     "er dich hergebracht hat!{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeThanksAndApologizesToPlayer[] =
-    "Danke, {Player}.\r\n"
+    "Danke, {PlayerName}.\r\n"
     "Tut mir leid...{Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_MannaApologizesForDukesBehavior[] =
     "Ich entschuldige mich\r\n"
     "für meinen Mann, \r\n"
-    "{Player}. Er ist{Press}\r\n"
+    "{PlayerName}. Er ist{Press}\r\n"
     "wirklich ein Trottel. {Press}";
 
 const char gText_NPCEvent_KarenAndDuke_DrinkingContestAndDebtSettlement_DukeObjectsToBeingCalledAnIdiot[] =

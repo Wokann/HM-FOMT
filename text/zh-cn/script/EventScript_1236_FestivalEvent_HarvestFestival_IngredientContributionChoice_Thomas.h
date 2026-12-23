@@ -4,7 +4,7 @@ const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thom
     "能不能拿点食物来呢？{Press}";
 
 const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_AsksWhetherPlayerBroughtIngredient[] =
-    "嗨，{Player}君。\r\n"
+    "嗨，{PlayerName}君。\r\n"
     "你带放锅里的食材了吗？{Press}";
 
 const char gText_FestivalEvent_HarvestFestival_IngredientContributionChoice_Thomas_ConfirmContributionChoice[] =

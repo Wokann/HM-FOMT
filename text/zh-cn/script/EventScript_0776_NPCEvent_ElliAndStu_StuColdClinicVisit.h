@@ -23,7 +23,7 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuReluctantlyAgreesToCl
     "嗯，知道了。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliGreetsPlayerAndRequestsHelp[] =
-    "啊，{Player}君。\r\n"
+    "啊，{PlayerName}君。\r\n"
     "你来得刚刚好。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliAsksPlayerToAccompanyStu[] =
@@ -60,12 +60,12 @@ const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuApologizesToElli[] =
     "姐姐。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_ElliRemindsStuToThankPlayer[] =
-    "来，跟{Player}哥哥\r\n"
+    "来，跟{PlayerName}哥哥\r\n"
     "说声谢谢哟。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_StuThanksPlayer[] =
     "哥哥，谢谢你。{Press}";
 
 const char gText_NPCEvent_ElliAndStu_StuColdClinicVisit_DoctorAsksPlayerToEscortStuHome[] =
-    "{Player}君，慎重起见，\r\n"
+    "{PlayerName}君，慎重起见，\r\n"
     "可以帮我送优回家吗？{Press}";

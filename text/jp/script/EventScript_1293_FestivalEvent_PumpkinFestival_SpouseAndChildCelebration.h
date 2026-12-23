@@ -2,15 +2,15 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIn
     "今日は、かぼちゃ祭りよ。\r\n"
     "だから家でもお菓子を用意した\r\n"
     "んだ。{Press}\p"
-    "{Baby}ちゃんと、\r\n"
-    "{NickName}に食べてもらい\r\n"
+    "{ChildName}ちゃんと、\r\n"
+    "{PlayerNickname}に食べてもらい\r\n"
     "たくってがんばったんだ。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithWalkingChild[] =
     "わーい、今日は、かぼちゃ\r\n"
     "祭りだよ。{Press}\p"
-    "ポプリ、{Baby}と\r\n"
-    "{NickName}のためにがん\r\n"
+    "ポプリ、{ChildName}と\r\n"
+    "{PlayerNickname}のためにがん\r\n"
     "ばってお菓子を作ったよ。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithWalkingChild[] =
@@ -29,8 +29,8 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInt
     "今日は、かぼちゃ祭りよ。\r\n"
     "おばあちゃんに手伝って\r\n"
     "もらってお菓子を作ったの。{Press}\p"
-    "{Baby}ちゃんと、\r\n"
-    "{NickName}に食べてもらい\r\n"
+    "{ChildName}ちゃんと、\r\n"
+    "{PlayerNickname}に食べてもらい\r\n"
     "たくってがんばったの。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =

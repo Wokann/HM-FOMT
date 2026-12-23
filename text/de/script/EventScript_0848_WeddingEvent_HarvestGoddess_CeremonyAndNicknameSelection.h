@@ -5,7 +5,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Carter
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestGoddessWeddingVow[] =
     "Ich liebe dich, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestSpriteWeddingBlessing[] =
     "Ich glaube, ihr werdet \r\n"
@@ -17,7 +17,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Harves
     "wie ich dich nennen soll.{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_NicknameChoicePrompt[] =
-    "Also, {Player}, wie\r\n"
+    "Also, {PlayerName}, wie\r\n"
     "willst du genannt werden?{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ChoicePlayerName[] =
@@ -33,28 +33,28 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Choice
     "Andere";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsPlainNameChoice[] =
-    "{Player} ist \r\n"
+    "{PlayerName} ist \r\n"
     "eigentlich auch\r\n"
     "ein schöner Name.{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname[] =
     "Also, ab jetzt nenne ich\r\n"
-    "dich {Player}. {Press}";
+    "dich {PlayerName}. {Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsHoneyChoice[] =
     "Das macht keinen Spaß!\r\n"
     "Ich glaube, ich nenne dich\r\n"
-    "stattdessen {Player}.{Press}";
+    "stattdessen {PlayerName}.{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsDarlingChoice[] =
     "Das zu sagen, macht mich\r\n"
     "aber verlegen! Ich denke\r\n"
-    "{Player} ist besser.{Press}";
+    "{PlayerName} ist besser.{Press}";
 
 #ifndef UNIFY_REGIONS
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname_2[] =
     "Also, ab jetzt nenne ich \r\n"
-    "dich {Player}.{Press}";
+    "dich {PlayerName}.{Press}";
 #endif
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RequestsCustomNickname[] =
@@ -65,7 +65,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Reject
     "Irgendwie finde ich nicht,\r\n"
     "dass das zu dir passt.\r\n"
     "Wie wäre es stattdessen{Press}\r\n"
-    "mit {Player}?{Press}";
+    "mit {PlayerName}?{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ExplainsDivineDutiesAndAbsence[] =
     "Ich habe vergessen zu\r\n"

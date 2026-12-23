@@ -129,12 +129,12 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyHighFr
     "it'll bloom!{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FFirstConversation[] =
-    "Hi, {Player}. \r\n"
-    "How is {Baby}?{Press}";
+    "Hi, {PlayerName}. \r\n"
+    "How is {ChildName}?{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FRepeatConversation[] =
     "I can't wait to bring\r\n"
-    "{Baby} hiking!\r\n"
+    "{ChildName} hiking!\r\n"
     "Do you think he'll like it?{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation[] =
@@ -163,7 +163,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeFir
     "have today!{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeRepeatConversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Are you done for the day?{Press}\p"
     "Don't try to do everything\r\n"
     "too perfectly, or you\r\n"

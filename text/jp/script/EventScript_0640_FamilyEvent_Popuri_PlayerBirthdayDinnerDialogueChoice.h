@@ -42,17 +42,17 @@ const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_IHadSoMuc
     "今日はよくねむれそうだ…{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_HowCanYouConfuseMyBirthday[] =
-    "今日は{NickName}の誕生日\r\n"
+    "今日は{PlayerNickname}の誕生日\r\n"
     "だよ。ポプリの誕生日とまち\r\n"
     "がえるなんて！ひどーい。{Press}";
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Popuri_PlayerBirthdayDinnerDialogueChoice_WhatAreYouTalkingAboutHow[] =
     "ええ？　　　　　　　　　　　\r\n"
-    "んー…ポプリ{NickName}が何\r\n"
+    "んー…ポプリ{PlayerNickname}が何\r\n"
     "を考えているのか分かんない…{Press}\p"
     "今日は、自分の誕生日\r\n"
     "なんだよ？{Press}";

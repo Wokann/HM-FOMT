@@ -8,4 +8,4 @@ const char gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai_IWasW
 const char gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Kai_YoureCompetingTooIllBeWatching[] =
     "Machst du auch mit?\r\n"
     "Ich beobachte dich \r\n"
-    "und {Dog}. {Press}";
+    "und {DogName}. {Press}";

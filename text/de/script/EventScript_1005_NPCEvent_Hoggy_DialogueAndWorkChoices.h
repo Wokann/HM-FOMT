@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Introduction[] =
     "Äh...Hallo, budum...\r\n"
-    "Du bist {Player}?{Press}\p"
+    "Du bist {PlayerName}?{Press}\p"
     "Ich bin Hoggy. \r\n"
     "Freut mich, budum.{Press}";
 
@@ -129,7 +129,7 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
     "für mich gebracht, budum?{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksWhatPlayerBrought[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "Was hast du heute\r\n"
     "für mich, budum?{Press}";
 
@@ -147,11 +147,11 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationSaysPlayerKnowsHisTaste[] =
     "Du weißt, was ich\r\n"
-    "gerne esse, {Player}.{Press}";
+    "gerne esse, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationOffersToWorkHardForPlayer[] =
     "Wenn es für dich ist,\r\n"
-    "{Player}, würde ich\r\n"
+    "{PlayerName}, würde ich\r\n"
     "sogar mit leerem {Press}\r\n"
     "Magen arbeiten!{Press}";
 

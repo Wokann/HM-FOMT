@@ -83,7 +83,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_BlueFeatherAdviceAboutPr
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GameCubeLinkEquipmentQualityReport[] =
     "听传闻说啊，\r\n"
-    "{Place2}牧场的设备\r\n"
+    "{LinkPartnerFarmName}牧场的设备\r\n"
     "好像很厉害哦。{Press}\p"
     "真想见一次呀。{Press}";
 
@@ -108,7 +108,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseClosedHoursRepe
     "有什么事啊？{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipFirstConversationGreeting[] =
-    "怎么，是{Player}啊。\r\n"
+    "怎么，是{PlayerName}啊。\r\n"
     "不，抱歉啊。\r\n"
     "我这话没什么别的意思。{Press}";
 
@@ -157,7 +157,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshi
     "所以要来镇上露露脸啊。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipFirstConversationEncouragesPlayer[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "有在努力工作吗？{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipRepeatConversationEncouragesFarmExpansion[] =
@@ -165,7 +165,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendsh
     "把牧场越做越大吧。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventFirstConversationEnjoysSummit[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "你也喜欢这里吗？{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationRecallsLostFamily[] =
@@ -175,10 +175,10 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPa
     "雪时千万不要这样。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationWarnsPlayerToBeCareful[] =
-    "{Player}也要小心啊。{Press}";
+    "{PlayerName}也要小心啊。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventFirstConversationGreeting[] =
-    "嗯……啊，{Player}吗。{Press}";
+    "嗯……啊，{PlayerName}吗。{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventRepeatConversationWarnsAboutNightfall[] =
     "不快点下山的话，\r\n"

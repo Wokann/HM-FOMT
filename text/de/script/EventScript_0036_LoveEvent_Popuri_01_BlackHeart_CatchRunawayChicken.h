@@ -20,7 +20,7 @@ const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_AsksIfPlayerIsNew[] =
 const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_RecognizesNewFarmer[] =
     "Ah, du bist der Neue \r\n"
     "Mann auf der Farm, oder?{Press}\p"
-    "{Player} ist dein\r\n"
+    "{PlayerName} ist dein\r\n"
     "Name? Schön, dich \r\n"
     "kennen zu lernen! {Press}";
 
@@ -35,7 +35,7 @@ const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_ThanksPlayerAgain[] =
 
 const char gText_LoveEvent_Popuri_01_BlackHeart_Popuri_AsksIfPlayerLikesChickens[] =
     "Magst du Hühner, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Popuri_01_BlackHeart_ChoiceLikesChickens[] =
     "Ja.";

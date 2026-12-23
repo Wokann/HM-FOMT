@@ -23,7 +23,7 @@ const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_IncorrectSpouseBi
 const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
     "是啊！\r\n"
     "你发现啦♡{Press}\p"
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "今后也请多关照了。{Press}\p"
     "啊，对了对了，\r\n"
     "为了答谢你平日的关照，\r\n"
@@ -40,5 +40,5 @@ const char gText_FamilyEvent_Ann_AnniversaryDateDialogueChoice_IncorrectPlayerBi
     "哈啊～～～\r\n"
     "至少把结婚纪念日记住呀！{Press}\p"
     "我还给你准备礼物了呢……\r\n"
-    "{NickName}这样的话，\r\n"
+    "{PlayerNickname}这样的话，\r\n"
     "那就不给你了！{Press}";

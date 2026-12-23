@@ -15,7 +15,7 @@ const char gText_FamilyEvent_Popuri_Childbirth_PopuriFirstLaborCry[] =
     "Es tut so weh!!...{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_PopuriCallsForPlayersHelp[] =
-    "{NickName}-!{Press}";
+    "{PlayerNickname}-!{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_DoctorRemarksOnWomensStrength[] =
     "Frauen sind wirklich\r\n"
@@ -32,15 +32,15 @@ const char gText_FamilyEvent_Popuri_Childbirth_ElliAnnouncesHealthyBabyBoy[] =
 
 const char gText_FamilyEvent_Popuri_Childbirth_PopuriSaysBabyResemblesPlayer[] =
     "Er sieht genau aus\r\n"
-    "wie du, {NickName}!{Press}\p"
+    "wie du, {PlayerNickname}!{Press}\p"
     "Warum gibst du ihm\r\n"
     "nicht einen Namen?{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_PopuriApprovesBabyNameAndWelcomesChild[] =
     "Ich bin so froh!\r\n"
     "Willkommen im Leben, \r\n"
-    "{Baby}!{Press}";
+    "{ChildName}!{Press}";
 
 const char gText_FamilyEvent_Popuri_Childbirth_PlayerReflectsOnFatherhoodAndLoveForPopuri[] =
     "Ich bin Vater! Ich\r\n"
-    "liebe dich, {Baby}.{Press}";
+    "liebe dich, {ChildName}.{Press}";

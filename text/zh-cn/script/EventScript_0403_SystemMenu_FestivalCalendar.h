@@ -1,5 +1,5 @@
 const char gText_SystemMenu_FestivalCalendar_GoldenLumberWarning[] =
-    "喂，{Player}！\r\n"
+    "喂，{PlayerName}！\r\n"
     "别把黄金材料戳在牧场里啊！{Press}";
 
 const char gText_SystemMenu_FestivalCalendar_NewYearFestivalListing[] =

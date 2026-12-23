@@ -59,7 +59,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_PlayerReflectsOnCe
     " wie ein Stein...{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_ChoiceChildBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_CorrectHarvestGoddessBirthdayResponse_2[] =
@@ -74,7 +74,7 @@ const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_HarvestGoddessJoke
     "Ich habe es vergessen!{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_EveningDateChoice_IncorrectChildBirthdayResponse[] =
-    "{Baby}s Geburtstag\r\n"
+    "{ChildName}s Geburtstag\r\n"
     "Hmm...\r\n"
     "Tschüss dann.{Press}";
 

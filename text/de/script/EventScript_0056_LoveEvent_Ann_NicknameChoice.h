@@ -3,7 +3,7 @@ const char gText_LoveEvent_Ann_Nickname_AnnIntroducesNicknameChoice[] =
     "immer einen süßen \r\n"
     "Kosenamen geben. {Press}\r\n"
     "Wie soll ich dich nennen, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_ChoiceUsePlayerName[] =
     "Mein Name";
@@ -18,11 +18,11 @@ const char gText_LoveEvent_Ann_Nickname_ChoiceCustomNickname[] =
     "Andere";
 
 const char gText_LoveEvent_Ann_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnConfirmsSelectedNickname[] =
     "Es ist abgemacht.\r\n"
-    "{NickName}!{Press}";
+    "{PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnRejectsUnsuitableNickname[] =
     "Kannst du dir nicht \r\n"
@@ -32,7 +32,7 @@ const char gText_LoveEvent_Ann_Nickname_AnnRejectsUnsuitableNickname[] =
 const char gText_LoveEvent_Ann_Nickname_AnnConfirmsCustomNickname[] =
     "Gute Idee! Ab jetzt \r\n"
     "nenne ich dich \r\n"
-    "{NickName}!{Press}";
+    "{PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnAsksToContinueInnWork[] =
     "Da ist etwas, was ich\r\n"
@@ -49,7 +49,7 @@ const char gText_LoveEvent_Ann_Nickname_ChoiceDeclineInnWork[] =
     "Nein";
 
 const char gText_LoveEvent_Ann_Nickname_AnnThanksPlayerForPermission[] =
-    "Danke, {NickName}!{Press}";
+    "Danke, {PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnAnticipatesNewLife[] =
     "Morgen ist der erste Tag\r\n"

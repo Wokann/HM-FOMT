@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Elli_04_YellowHeart_ElliGreetsPlayerAtBeach[] =
-    "怎么，是{Player}君啊。{Press}";
+    "怎么，是{PlayerName}君啊。{Press}";
 
 const char gText_LoveEvent_Elli_04_YellowHeart_ElliAsksIfVisitIsSurprising[] =
     "哎，很少见到我来海边？{Press}\p"
@@ -42,4 +42,4 @@ const char gText_LoveEvent_Elli_04_YellowHeart_ElliThanksPlayerForReassurance[] 
     "谢谢你。你能这么说，\r\n"
     "让我又有自信了。{Press}\p"
     "好了，我就回去陪优玩吧。\r\n"
-    "再见啦，{Player}君。{Press}";
+    "再见啦，{PlayerName}君。{Press}";

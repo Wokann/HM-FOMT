@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Ann_04_YellowHeart_DougWelcomesPlayer[] =
-    "Willkommen, {Player}.{Press}";
+    "Willkommen, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougIntroducesPrivateQuestion[] =
     "Schön, dass \r\n"
@@ -44,12 +44,12 @@ const char gText_LoveEvent_Ann_04_YellowHeart_DougCelebratesPlayersFeelings[] =
     "Ich hatte Angst...{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnWelcomesPlayer[] =
-    "Oh, {Player}. \r\n"
+    "Oh, {PlayerName}. \r\n"
     "Willkommen. {Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougCallsAnnOver[] =
     "Ann, setz dich hier \r\n"
-    "neben {Player}. {Press}";
+    "neben {PlayerName}. {Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnAsksWhatIsWrong[] =
     "Warum? Gibt es ein \r\n"
@@ -61,7 +61,7 @@ const char gText_LoveEvent_Ann_04_YellowHeart_DougInsistsAnnComeCloser[] =
 const char gText_LoveEvent_Ann_04_YellowHeart_DougAsksAnnsFeelingsForPlayer[] =
     "Hust...\r\n"
     "Ann...Was denkst du \r\n"
-    "über {Player}?{Press}";
+    "über {PlayerName}?{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnReactsInSurprise[] =
     "Was...?{Press}";

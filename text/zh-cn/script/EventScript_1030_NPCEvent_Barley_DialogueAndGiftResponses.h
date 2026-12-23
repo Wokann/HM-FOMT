@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_Introduction[] =
     "嚯～\r\n"
-    "你就是{Player}吗。{Press}\p"
+    "你就是{PlayerName}吗。{Press}\p"
     "我的名字叫穆奇，\r\n"
     "请多关照喽。{Press}";
 
@@ -77,7 +77,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_BlueFeatherAsksAboutPl
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyReport[] =
     "你知道名叫忘忧谷的地方吗？{Press}\p"
-    "那里开牧场的{Passerby1}，\r\n"
+    "那里开牧场的{LinkPartnerPlayerName}，\r\n"
     "似乎十分疼爱自己的马。{Press}";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_TownMondayMorningGoingToVisitThomas[] =
@@ -151,7 +151,7 @@ const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendsh
     "之后三人聚一聚吧。{Press}";
 
 const char gText_NPCEvent_Barley_DialogueAndGiftResponses_MayorHouseHighFriendshipRepeatConversationEncouragesFriendships[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "要多多交朋友，\r\n"
     "和大家搞好关系啊。{Press}";
 

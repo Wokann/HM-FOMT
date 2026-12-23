@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_OpeningQuestion[] =
     "Good morning,\r\n"
-    "{NickName}. Sleep well? \r\n"
+    "{PlayerNickname}. Sleep well? \r\n"
     "Do you know what today is?{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_SpouseBirthdayChoice[] =
@@ -29,7 +29,7 @@ const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_CorrectAnnivers
     "Here's a present!{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Here you are, {NickName}.{Press}";
+    "Here you are, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Karen_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "I'm going to give you a \r\n"

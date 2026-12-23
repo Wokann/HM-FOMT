@@ -84,7 +84,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GrapeHarvestJobJeffRespo
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyTalkingFlowerDialogue[] =
     "I hear that at the \r\n"
-    "{Place2} farm \r\n"
+    "{LinkPartnerFarmName} farm \r\n"
     "they have a flower that {Press}\p"
     "can talk, and other rare\r\n"
     "crops. {Press}\p"
@@ -93,12 +93,12 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_GameCubeLinkForgetMeNotV
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornFirstConversation[] =
     "Welcome to the store,\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "How goes life on the farm?{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_KarenChildBornRepeatConversation[] =
     "Ahh...I'd love to meet\r\n"
-    "{Baby}!{Press}\p"
+    "{ChildName}!{Press}\p"
     "Maybe I'll skip work one \r\n"
     "day to go down and see him!{Press}";
 
@@ -130,13 +130,13 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomMediu
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipFirstConversation[] =
     "Well, if it isn't\r\n"
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "Take your time, now.{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketBackRoomHighFriendshipRepeatConversation[] =
     "I like you because\r\n"
     "you always pay cash,\r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketLowFriendshipFirstConversation[] =
     "Welcome!{Press}\p"
@@ -163,7 +163,7 @@ const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketMediumFriends
     "people we really don't...{Press}";
 
 const char gText_NPCEvent_Jeff_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation[] =
-    "Ah, {Player}.\r\n"
+    "Ah, {PlayerName}.\r\n"
     "How is the farm coming?{Press}\p"
     "You look more and more \r\n"
     "like a farmer everyday!{Press}";

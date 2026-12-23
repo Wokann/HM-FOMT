@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction[] =
     "あらら、はじめて見る人よね？\r\n"
     "もしかして…\r\n"
-    "{Player}さん？\r\n"
+    "{PlayerName}さん？\r\n"
     "ああ、やっぱり！\r\n"
     "トーマスさんから、今度新しい\r\n"
     "住人が来るからって聞いて名前\r\n"
@@ -228,7 +228,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather[]
     "ゃべらないわよね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue[] =
-    "{Player}さん、聞いてよ。\r\n"
+    "{PlayerName}さん、聞いてよ。\r\n"
     "うちのむすめが週に一回、自分\r\n"
     "から連絡をくれるようになった\r\n"
     "のよ。\r\n"
@@ -240,7 +240,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDi
     "よね。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "どう？牧場の方は………\r\n"
     "ととと…\r\n"
@@ -291,13 +291,13 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningCon
     "ないわ。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation[] =
-    "ああら、{Player}さん、\r\n"
+    "ああら、{PlayerName}さん、\r\n"
     "はやいのね。\r\n"
     "牧場をしていると、うっかり朝\r\n"
     "寝ぼうもできないわね。\r\n"
     "えええ？\r\n"
     "たまにしてしまうですって！？\r\n"
-    "{Player}さんくらいよ、\r\n"
+    "{PlayerName}さんくらいよ、\r\n"
     "そんな…　ううん、でも、それ\r\n"
     "でいいと思うわ。\r\n"
     "あんまり気負いすぎても上手く\r\n"
@@ -305,7 +305,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversati
     "の。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "まだいたの？\r\n"
     "そうそう気負いすぎと言えば、\r\n"
     "エレンさん家のマゴのエリィち\r\n"
@@ -319,13 +319,13 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversat
     "かわいそうな子！ユウもよく１\r\n"
     "人でないてるのよ。\r\n"
     "あの子だってかわいそう…\r\n"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "そう思うでしょ？{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation[] =
     "あら、どうも。\r\n"
     "あまり話したこともない\r\n"
-    "{Player}さんにこんな話を\r\n"
+    "{PlayerName}さんにこんな話を\r\n"
     "するのも何だけど、わたしのむ\r\n"
     "すめがね、この町を出ていっち\r\n"
     "ゃったのよ。\r\n"
@@ -345,14 +345,14 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "およめに行ったのならともかく\r\n"
     "………\r\n"
     "そういえば、\r\n"
-    "{Player}さんも、\r\n"
+    "{PlayerName}さんも、\r\n"
     "１人でここに来たのよねぇ。\r\n"
     "ねぇ、いったいどうしてなの…{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation[] =
-    "あらぁ、{Player}さん！\r\n"
+    "あらぁ、{PlayerName}さん！\r\n"
     "そうだわ、\r\n"
-    "ねぇ、{Player}さんって、\r\n"
+    "ねぇ、{PlayerName}さんって、\r\n"
     "カイとはよく話したりするの？\r\n"
     "カイがこの町にやってきたのは\r\n"
     "まだカイが１０代のころだった\r\n"
@@ -379,7 +379,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "は持ってるからねぇ。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "どう牧場の方は？\r\n"
     "牧場と言えば、ヨーデル牧場の\r\n"
     "むすめさんもウチのむすめとい\r\n"
@@ -418,12 +418,12 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "ものねぇ！{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory[] =
-    "あら、{Player}さん。\r\n"
+    "あら、{PlayerName}さん。\r\n"
     "どう牧場の方は？\r\n";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory[] =
     "そうそう、そういえば、\r\n"
-    "{Player}さんはロッドの事\r\n"
+    "{PlayerName}さんはロッドの事\r\n"
     "を知らないのよね。\r\n"
     "リリアのだんななんだけど、出\r\n"
     "荷業者のザクをこの町に連てき\r\n"
@@ -455,7 +455,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "しないようにしてるの。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "今ね、アンナと話してたところ\r\n"
     "なの。アンナがここに来る前に\r\n"
@@ -498,7 +498,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstCo
     "こんな話を聞いたことが…{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation[] =
-    "あら、{Player}さん、\r\n"
+    "あら、{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "なにかおもしろい話、ある\r\n"
     "かしら？{Press}";
@@ -526,7 +526,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGo
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation[] =
     "こんにちは、\r\n"
-    "{Player}さん。\r\n"
+    "{PlayerName}さん。\r\n"
     "クリフが来るようになってから\r\n"
     "土曜は宿屋でみんないっしょに\r\n"
     "食事をすることにしたのよ。\r\n"

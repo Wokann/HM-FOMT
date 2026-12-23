@@ -5,10 +5,10 @@ const char gText_LoveEvent_Mary_04_YellowHeart_AnnaUnsureWhatTroublesMary[] =
     "嗯……真的是……{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_BasilGreetsPlayer[] =
-    "嗨，{Player}君。{Press}";
+    "嗨，{PlayerName}君。{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_AnnaDirectsPlayerToMary[] =
-    "{Player}，你好。{Press}\p"
+    "{PlayerName}，你好。{Press}\p"
     "如果是来见玛丽的，\r\n"
     "现在还是不要去为好。{Press}";
 
@@ -29,7 +29,7 @@ const char gText_LoveEvent_Mary_04_YellowHeart_BasilSuggestsPlayerCanRelateToMar
     "说不定能让玛丽说点什么……{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_BasilAsksPlayerToTalkWithMary[] =
-    "对了！{Player}君，\r\n"
+    "对了！{PlayerName}君，\r\n"
     "你能不能稍稍试探一下，{Press}\r\n"
     "看看玛丽是因为什么而\r\n"
     "心情不好的呢？{Press}";
@@ -82,7 +82,7 @@ const char gText_LoveEvent_Mary_04_YellowHeart_MaryHasNotChosenSubject[] =
 
 const char gText_LoveEvent_Mary_04_YellowHeart_AnnaAsksPlayerForSubjectIdea[] =
     "这样啊……\r\n"
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你能想到什么题材吗？{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_ChoiceNoSubjectIdea[] =
@@ -131,7 +131,7 @@ const char gText_LoveEvent_Mary_04_YellowHeart_MaryNoticesLateHour[] =
 const char gText_LoveEvent_Mary_04_YellowHeart_MaryHasEnoughFarmStoryMaterial[] =
     "不过，感觉这下\r\n"
     "能写出好小说了。{Press}\p"
-    "为了帮忙的{Player}君，\r\n"
+    "为了帮忙的{PlayerName}君，\r\n"
     "我也会加油的。{Press}";
 
 const char gText_LoveEvent_Mary_04_YellowHeart_BasilWelcomesStoryAboutHisWork[] =

@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift_Announcement[] =
-    "Guten Morgen, {NickName}.\r\n"
+    "Guten Morgen, {PlayerNickname}.\r\n"
     "Heute ist unser 50. \r\n"
     "Hochzeitstag!{Press}\p"
     "Ich habe ein \r\n"

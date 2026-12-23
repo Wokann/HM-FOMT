@@ -1,5 +1,5 @@
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstOfferingOnGoddessBirthdayGreeting[] =
-    "Wenn das nicht {Player}\r\n"
+    "Wenn das nicht {PlayerName}\r\n"
     "ist. {Press}\p"
     "Woher ich deinen Namen weiß?\r\n"
     "Sagen wir einfach, ich \r\n"
@@ -8,7 +8,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstOff
     "Geburtstagsgeschenk. {Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstRegularOfferingGreeting[] =
-    "Wenn das nicht {Player}\r\n"
+    "Wenn das nicht {PlayerName}\r\n"
     "ist. {Press}\p"
     "Woher ich deinen Namen weiß?\r\n"
     "Sagen wir einfach, ich \r\n"
@@ -16,7 +16,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstReg
     "Danke für dein Geschenk. {Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatOfferingOnGoddessBirthdayGreeting[] =
-    "Wenn das nicht {Player}\r\n"
+    "Wenn das nicht {PlayerName}\r\n"
     "ist. {Press}\p"
     "Du bist wiedergekommen.\r\n"
     "Danke für dein \r\n"
@@ -24,7 +24,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatOf
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatRegularOfferingGreeting[] =
     "Wenn das nicht \r\n"
-    "{Player} ist.{Press}\p"
+    "{PlayerName} ist.{Press}\p"
     "Du bist wiedergekommen.\r\n"
     "Danke für dein Geschenk.{Press}\p";
 

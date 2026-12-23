@@ -34,7 +34,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_HaHaHaICan
     "ははははっ、やだぁ。\r\n"
     "自分の誕生日とわたしの誕生日\r\n"
     "をまちがえるなんて、{Press}\p"
-    "{NickName}って変なヤツ！{Press}";
+    "{PlayerNickname}って変なヤツ！{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe[] =
     "そうよ、あたり！！\r\n"
@@ -52,14 +52,14 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IHadSoMuch
     "今日はよくねむれそうだ…{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaughsAtWrongBirthdayAnswer[] =
     "ははははっ、やだぁ。\r\n"
     "自分の誕生日とわたしの誕生日\r\n"
     "をまちがえるなんて。{Press}\p"
-    "{NickName}って変なヤツ！{Press}";
+    "{PlayerNickname}って変なヤツ！{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WellWeWillCelebrateOurFamily[] =
     "でも…本当に３人の記念日は、\r\n"

@@ -82,10 +82,10 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_LinkMilestoneGourmetIntr
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornFirstConversation[] =
     "欢迎光临。\r\n"
-    "什么啊，是{Player}吗。{Press}";
+    "什么啊，是{PlayerName}吗。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnPlayerSpouseChildBornRepeatConversation[] =
-    "{Baby}最近还好吗？\r\n"
+    "{ChildName}最近还好吗？\r\n"
     "下次我会买很多玩具过去的。{Press}\p"
     "好想快点看到那孩子开心的\r\n"
     "表情啊。{Press}";
@@ -105,7 +105,7 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_AnnRivalSpouseRepeatConv
     "她在天上也会感到欣慰吧。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightFirstConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "怎么了？{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnClosedLateNightRepeatConversation[] =
@@ -122,14 +122,14 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenLowFriendshipRepe
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipFirstConversation[] =
     "哦哦，你来啦。\r\n"
-    "{Player}。{Press}";
+    "{PlayerName}。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenMediumFriendshipRepeatConversation[] =
     "多吃点，\r\n"
     "然后加油工作啊。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipFirstConversation[] =
-    "哟，{Player}。\r\n"
+    "哟，{PlayerName}。\r\n"
     "是来休息的吗？{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_InnOpenHighFriendshipRepeatConversation[] =
@@ -162,9 +162,9 @@ const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitLowFrie
     "有点担心她啊……{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipFirstConversation[] =
-    "哟……{Player}……\r\n"
+    "哟……{PlayerName}……\r\n"
     "一年过得好快啊。{Press}";
 
 const char gText_NPCEvent_Doug_DialogueAndGiftResponses_MothersHillSummitHighFriendshipRepeatConversation[] =
-    "{Player}你有\r\n"
+    "{PlayerName}你有\r\n"
     "想再见一面的人吗？{Press}";

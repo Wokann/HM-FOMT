@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_Introduction[] =
     "Ich habe dich noch \r\n"
     "nie gesehen, budum. {Press}\p"
-    "Du bist {Player}?\r\n"
+    "Du bist {PlayerName}?\r\n"
     "Ich bin Aqua. Schön,\r\n"
     "dich kennen zu lernen.{Press}";
 
@@ -128,12 +128,12 @@ const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship051To10
     "Willkommen, budum.{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited[] =
-    "Ah, {Player}\r\n"
+    "Ah, {PlayerName}\r\n"
     "ist da!{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationSaysPlayerUnderstandsHisStyle[] =
     "Nur du verstehst\r\n"
-    "meinen Stil, {Player}!{Press}";
+    "meinen Stil, {PlayerName}!{Press}";
 
 const char gText_NPCEvent_Aqua_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLikesTidiness[] =
     "Ich mag es, wenn die \r\n"

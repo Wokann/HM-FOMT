@@ -1,8 +1,8 @@
 const char gText_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift_Announcement[] =
     "おはようっっっ、\r\n"
-    "{NickName}。今日で５０回目\r\n"
+    "{PlayerNickname}。今日で５０回目\r\n"
     "の結婚記念日だよ！{Press}\p"
-    "今日は{NickName}にすっごい\r\n"
+    "今日は{PlayerNickname}にすっごい\r\n"
     "プレゼントがあるんだ～。\r\n"
     "お山に別荘買ったんだ！{Press}\p"
     "えっ…お金はどうしたって？\r\n"

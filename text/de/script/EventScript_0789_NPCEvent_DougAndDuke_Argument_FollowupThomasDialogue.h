@@ -6,7 +6,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFig
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_RepeatTalk_ThomasThanksPlayer[] =
     "Danke, dass du die Dinge \r\n"
-    "geregelt hast, {Player}.{Press}";
+    "geregelt hast, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_FirstTalk_ThomasWondersWhatCausedFight[] =
     "Warum sie wohl \r\n"

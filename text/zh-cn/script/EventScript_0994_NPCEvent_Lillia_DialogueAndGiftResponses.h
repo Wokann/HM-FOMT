@@ -2,7 +2,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_Introduction[] =
     "哎呀，\r\n"
     "是初次见面的人呢～{Press}\p"
     "啊，你就是托马斯先生提到的\r\n"
-    "{Player}呀～{Press}\p"
+    "{PlayerName}呀～{Press}\p"
     "我叫做莉莉娅。\r\n"
     "请多指教哦～{Press}";
 
@@ -110,12 +110,12 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosu
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmSundayClosureRepeatConversation[] =
     "如果是来买饲料的话～\r\n"
     "不如自己做比较好哦～{Press}\p"
-    "{Player}君的牧场里\r\n"
+    "{PlayerName}君的牧场里\r\n"
     "有水车小屋对吧～\r\n"
     "可以用它来制作哟～{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PopuriAfterChildbirthFirstConversation[] =
-    "小{Baby}过得好吗？\r\n"
+    "小{ChildName}过得好吗？\r\n"
     "应该已经长大了吧～\r\n"
     "我之后去见一见他哦～{Press}";
 
@@ -129,7 +129,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendsh
     "我的身体比较虚弱，\r\n"
     "不太能去外面～{Press}\p"
     "所以没什么机会\r\n"
-    "见到{Player}君呢。{Press}";
+    "见到{PlayerName}君呢。{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_PoultryFarmLowFriendshipRepeatConversation[] =
     "我家那位现在出门在外呢～\r\n"
@@ -153,7 +153,7 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_TownOutdoorFreshAirCon
     "外面一定很舒服吧。{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipFirstConversation[] =
-    "啊，是{Player}君呀。\r\n"
+    "啊，是{PlayerName}君呀。\r\n"
     "身体哪里不舒服吗～？{Press}";
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicLowFriendshipRepeatConversation[] =
@@ -167,5 +167,5 @@ const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipFi
 
 const char gText_NPCEvent_Lillia_DialogueAndGiftResponses_ClinicHighFriendshipRepeatConversation[] =
     "我如果重生的话，\r\n"
-    "想要变成跟{Player}君\r\n"
+    "想要变成跟{PlayerName}君\r\n"
     "一样有活力的人呢。{Press}";

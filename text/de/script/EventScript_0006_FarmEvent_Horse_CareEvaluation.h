@@ -1,5 +1,5 @@
 const char gText_FarmEvent_Horse_CareEvaluation_Barley_ArrivesToInspectHorse[] =
-    "Hi,{Player}.\r\n"
+    "Hi,{PlayerName}.\r\n"
     "Ich möchte nach\r\n"
     "{Var1} sehen.{Press}\r\n"
     "Ich wette, es ist \r\n"
@@ -24,7 +24,7 @@ const char gText_FarmEvent_Horse_CareEvaluation_Barley_AwardsHorseOwnership[] =
 
 const char gText_FarmEvent_Horse_CareEvaluation_Barley_ReclaimsNeglectedHorse[] =
     "Tut mir Leid,\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Anscheinend hast du\r\n"
     "dich nicht so gut \r\n"
     "gekümmert um {Press}\r\n"

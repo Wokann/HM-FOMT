@@ -3,7 +3,7 @@ const char gText_FamilyEvent_Ann_ChildFirstSteps_AnnRevealsSurprise[] =
     "会让你吓一跳哦。{Press}";
 
 const char gText_FamilyEvent_Ann_ChildFirstSteps_AnnCallsChildToShowPlayer[] =
-    "小{Baby}～\r\n"
+    "小{ChildName}～\r\n"
     "让爸爸看一下。{Press}";
 
 const char gText_FamilyEvent_Ann_ChildFirstSteps_ChildBabblesBeforeWalking[] =

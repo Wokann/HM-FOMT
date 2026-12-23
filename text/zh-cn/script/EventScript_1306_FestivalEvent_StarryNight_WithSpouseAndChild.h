@@ -29,7 +29,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithoutC
 
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithoutChild[] =
     "今天不是星夜祭吗？{Press}\p"
-    "我给{Player}亲\r\n"
+    "我给{PlayerName}亲\r\n"
     "做了大餐哦。\r\n"
     "一起来吃吧。{Press}";
 
@@ -64,7 +64,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ElliDinnerWithChil
 
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessDinnerWithChild[] =
     "今天不是星夜祭吗？{Press}\p"
-    "我给{Player}亲\r\n"
+    "我给{PlayerName}亲\r\n"
     "做了大餐哦。\r\n"
     "所有人一起来吃吧。{Press}";
 
@@ -98,7 +98,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_ThisIsPerfectStarV
     "之后过去看看吧。{Press}";
 
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_WantToGoToTheMountaintop[] =
-    "{Player}亲，\r\n"
+    "{PlayerName}亲，\r\n"
     "去山顶看星星吧。{Press}\p"
     "我来带你上去。{Press}";
 
@@ -165,7 +165,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessEnjo
 
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessWishesForHoliday[] =
     "虽然很想一直这样\r\n"
-    "跟{Player}亲待下去，{Press}\p"
+    "跟{PlayerName}亲待下去，{Press}\p"
     "但女神的工作很辛苦呢。\r\n"
     "哈啊～真想休息啊。{Press}";
 

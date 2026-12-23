@@ -19,12 +19,12 @@ const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_EllenConfirmsLegendaryWhite
 
 const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_BasilLearnsFlowerBloomsOnMothersHillSummit[] =
     "Wo hast du sie gefunden, \r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "Auf der Bergspitze?\r\n"
     "Da blüht sie also!{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_EllenThanksPlayerAndPromisesToTreasureFlower[] =
-    "Danke, {Player}. \r\n"
+    "Danke, {PlayerName}. \r\n"
     "Ich hüte sie. {Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_NarrationEllenIsVeryHappy[] =

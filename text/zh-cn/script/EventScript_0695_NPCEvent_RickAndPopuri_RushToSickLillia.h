@@ -1,5 +1,5 @@
 const char gText_NPCEvent_RickAndPopuri_RushToSickLillia_LilliaClosesStoreDueToIllness[] =
-    "{Player}君……\r\n"
+    "{PlayerName}君……\r\n"
     "我今天身体状况不是很好～{Press}\p"
     "所以，今天店里就休息啦～\r\n"
     "抱歉哟～{Press}";

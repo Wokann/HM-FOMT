@@ -3,12 +3,12 @@ const char gText_LoveEvent_Ann_01_BlackHeart_AnnWelcomesPlayer[] =
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksIfPlayerIsNew[] =
     "是头一回见的客人呀？\r\n"
-    "……啊，{Player}君？\r\n"
-    "是{Player}君对吧？{Press}";
+    "……啊，{PlayerName}君？\r\n"
+    "是{PlayerName}君对吧？{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnRecognizesNewFarmer[] =
     "果然！有一位叫\r\n"
-    "{Player}的人过来，\r\n"
+    "{PlayerName}的人过来，\r\n"
     "镇长先生已经说过了～{Press}\p"
     "初次见面，我叫兰。\r\n"
     "这边这位是我的爸爸哦。{Press}";
@@ -18,7 +18,7 @@ const char gText_LoveEvent_Ann_01_BlackHeart_DougIntroducesHimself[] =
     "请多指教了。{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksWhyPlayerVisited[] =
-    "啊，{Player}君！\r\n"
+    "啊，{PlayerName}君！\r\n"
     "你是来吃饭的吗？{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksPlayerToWait[] =
@@ -63,13 +63,13 @@ const char gText_LoveEvent_Ann_01_BlackHeart_DougServesMeal[] =
     "趁热吃吧。{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnPassesMealToPlayer[] =
-    "{Player}君，请用。{Press}";
+    "{PlayerName}君，请用。{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_DougAsksHowMealTastes[] =
     "味道怎么样？{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksIfPlayerLikesMeal[] =
-    "{Player}君，好吃吗？{Press}";
+    "{PlayerName}君，好吃吗？{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_DougInvitesPlayerToReturn[] =
     "是吗！\r\n"

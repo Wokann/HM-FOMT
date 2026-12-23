@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction[] =
     "呀，你好。\r\n"
-    "你是{Player}对吧？{Press}\p"
+    "你是{PlayerName}对吧？{Press}\p"
     "我是这个镇上的警察，\r\n"
     "名叫哈里斯。{Press}\p"
     "这个镇上很和平，\r\n"
@@ -57,7 +57,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_PerfumeGiftResponse[] 
     "的人吧……{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRice[] =
-    "{Player}的工作应该\r\n"
+    "{PlayerName}的工作应该\r\n"
     "也很忙，没什么时间吧。\r\n"
     "我就教你一道简单的菜吧。{Press}\p"
     "那么……\r\n"
@@ -73,7 +73,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_RecipeTeachingFriedRic
     "会更加美味哦。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_CommentsOnBlueFeather[] =
-    "{Player}，结婚了呀。\r\n"
+    "{PlayerName}，结婚了呀。\r\n"
     "真好啊……{Press}\p"
     "我也想早点结婚。{Press}";
 
@@ -82,7 +82,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
     "什么也没发生，真是太好了。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
-    "好了，{Player}也\r\n"
+    "好了，{PlayerName}也\r\n"
     "赶快回去吧。因为夜里会有野狗\r\n"
     "之类的东西出现的。{Press}";
 
@@ -97,7 +97,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunn
     "那可不行，很危险的。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation[] =
-    "呀，{Player}。\r\n"
+    "呀，{PlayerName}。\r\n"
     "有没有遇见什么不对劲的事呢？{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100RepeatConversation[] =
@@ -123,7 +123,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatC
     "我这样是不是有点奇怪啊。{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation[] =
-    "呀，{Player}\r\n"
+    "呀，{PlayerName}\r\n"
     "也在休息吗？{Press}\p"
     "这个时间果然会想发呆呢。{Press}";
 

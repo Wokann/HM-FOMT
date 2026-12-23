@@ -4,7 +4,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Carter
     "よ。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestGoddessWeddingVow[] =
-    "{Player}ちゃん、\r\n"
+    "{PlayerName}ちゃん、\r\n"
     "愛してるわよ。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestSpriteWeddingBlessing[] =
@@ -16,7 +16,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Harves
     "を変えてほしい？{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_NicknameChoicePrompt[] =
-    "じゃあ、{Player}ちゃんの\r\n"
+    "じゃあ、{PlayerName}ちゃんの\r\n"
     "ことなんて呼べばいい？{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ChoicePlayerName[] =
@@ -33,21 +33,21 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Choice
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsPlainNameChoice[] =
     "いや。よびすてより\r\n"
-    "{Player}ちゃんの方が\r\n"
+    "{PlayerName}ちゃんの方が\r\n"
     "カワイイじゃない。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ConfirmsDefaultNickname[] =
     "ってわけで、\r\n"
-    "{Player}ちゃんに決定。{Press}";
+    "{PlayerName}ちゃんに決定。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsHoneyChoice[] =
     "ありきたりよね。\r\n"
-    "あなたより{Player}ちゃん\r\n"
+    "あなたより{PlayerName}ちゃん\r\n"
     "の方がカワイイじゃない。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsDarlingChoice[] =
     "なんか恥ずかしいわね。\r\n"
-    "ダーリンより{Player}\r\n"
+    "ダーリンより{PlayerName}\r\n"
     "ちゃんの方がいいじゃない。{Press}";
 
 
@@ -58,7 +58,7 @@ const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_Reques
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_RejectsCustomNickname[] =
     "ヒネリがたりないわね。\r\n"
-    "{Player}ちゃんの方が\r\n"
+    "{PlayerName}ちゃんの方が\r\n"
     "いいわ。{Press}";
 
 const char gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_ExplainsDivineDutiesAndAbsence[] =

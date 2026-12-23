@@ -22,6 +22,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Karen_ThanksForAskin
     "那么，ＯＫ哦。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Karen_HiTherePlayerDoYouWant[] =
-    "哎呀，{NickName}。\r\n"
+    "哎呀，{PlayerNickname}。\r\n"
     "要不要一起看烟花呢？{Press}\p"
     "你有时间的吧？{Press}";

@@ -3,7 +3,7 @@ const char gText_LoveEvent_Ann_Proposal_AnnSuggestsTalkingPrivately[] =
     "会比较容易说话呢。{Press}";
 
 const char gText_LoveEvent_Ann_Proposal_AnnAcceptsProposal[] =
-    "……{Player}君。\r\n"
+    "……{PlayerName}君。\r\n"
     "……真的？\r\n"
     "真的选我这样的女孩子就好吗？{Press}\p"
     "我非～～～常开心！！{Press}";

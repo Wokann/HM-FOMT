@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_Introduction[] =
     "唔唔！可疑的家伙！{Press}\p"
     "……似乎并不是耶。\r\n"
-    "你叫{Player}耶？\r\n"
+    "你叫{PlayerName}耶？\r\n"
     "我叫波尔多耶。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring[] =
@@ -81,12 +81,12 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship051To100Fi
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTea[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}当然也\r\n"
+    "{PlayerName}当然也\r\n"
     "喜欢茶会吧？{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationPromisesDailyTeaPartiesIfPlayerAttends[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}能来参加的话，\r\n"
+    "{PlayerName}能来参加的话，\r\n"
     "每天都想办耶！{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationRejectsTeaPartyInterference[] =
@@ -111,11 +111,11 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship051To10
     "欢迎你耶。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationPromisesToRescuePlayer[] =
-    "{Player}遇到危险的话，\r\n"
+    "{PlayerName}遇到危险的话，\r\n"
     "我会马上去救你耶！{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectedPlayersVisit[] =
-    "我就感觉{Player}\r\n"
+    "我就感觉{PlayerName}\r\n"
     "差不多要来了耶！{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationWarnsAgainstStrangers[] =
@@ -128,7 +128,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship101To15
     "下次就委托我当保镖耶。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationReassuresPlayerOfSafety[] =
-    "{Player}有我跟着，\r\n"
+    "{PlayerName}有我跟着，\r\n"
     "可以放心的耶。{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_InteractionPrompt[] =

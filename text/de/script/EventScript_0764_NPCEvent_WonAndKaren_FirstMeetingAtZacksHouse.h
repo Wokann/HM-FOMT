@@ -54,7 +54,7 @@ const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonInvitesKarenTo
     "Gute Idee!{Press}";
 
 const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonOrdersPlayerOutOfWay[] =
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "Aus dem Weg!{Press}";
 
 const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonCallsPlayerAnObstructionToBusiness[] =

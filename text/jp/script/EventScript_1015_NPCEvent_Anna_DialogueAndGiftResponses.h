@@ -73,13 +73,13 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "よかったなぁ…{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FFirstConversation[] =
-    "あら、{Player}さん。\r\n"
-    "{Baby}ちゃんは元気？\r\n"
+    "あら、{PlayerName}さん。\r\n"
+    "{ChildName}ちゃんは元気？\r\n"
     "早く会いたいわぁ。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FRepeatConversation[] =
     "パパにも困ったものだわ。{Press}\p"
-    "{Baby}ちゃんを\r\n"
+    "{ChildName}ちゃんを\r\n"
     "山に連れて行くんだってハリき\r\n"
     "ってるの。{Press}\p"
     "将来、植物学者にするつもりな\r\n"
@@ -87,7 +87,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation[] =
     "こんにちは、\r\n"
-    "{Player}さん。{Press}\p"
+    "{PlayerName}さん。{Press}\p"
     "そうそう、パパの書いた本はも\r\n"
     "う読んだ？図書館にたくさんお\r\n"
     "いてあるのよ。{Press}";
@@ -102,7 +102,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshi
     "いね。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
-    "あ…{Player}さん！\r\n"
+    "あ…{PlayerName}さん！\r\n"
     "今ね、昔の事を思い出していた\r\n"
     "の。{Press}\p"
     "いっしょに山へ行った時に、パ\r\n"
@@ -117,12 +117,12 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendsh
     "よく考えたら、勝手な人よね。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation[] =
-    "あら…{Player}さん、\r\n"
+    "あら…{PlayerName}さん、\r\n"
     "おはよう。\r\n"
     "今日もお仕事でしょ、大変ね。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation[] =
-    "わたし、{Player}さんが\r\n"
+    "わたし、{PlayerName}さんが\r\n"
     "うらやましいの。{Press}\p"
     "今日は何しようかしら…って、\r\n"
     "時間をつぶすことばかりを毎朝\r\n"
@@ -158,7 +158,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDa
     "植物の話しかしないんだもの。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation[] =
-    "あら！{Player}さん、\r\n"
+    "あら！{PlayerName}さん、\r\n"
     "こんにちは。\r\n"
     "お元気そうで、なによりだわ。{Press}";
 

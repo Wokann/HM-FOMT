@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_Introduction[] =
     "……………………………………\r\n"
-    "你叫{Player}耶？{Press}\p"
+    "你叫{PlayerName}耶？{Press}\p"
     "我叫做迪米特耶……{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring[] =
@@ -77,11 +77,11 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty[] =
     "春天是茶会的季节耶……\r\n"
-    "{Player}也期待茶会耶？{Press}";
+    "{PlayerName}也期待茶会耶？{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春天是茶会的季节耶……\r\n"
-    "{Player}能参加茶会的话，\r\n"
+    "{PlayerName}能参加茶会的话，\r\n"
     "我会很开心的耶。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_LowFriendshipRepeatConversationSilentPause[] =
@@ -107,20 +107,20 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To1
     "……欢迎你耶……{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksPlayerNotToBullyHim[] =
-    "{Player}不会欺负我耶？{Press}";
+    "{PlayerName}不会欺负我耶？{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationOffersPlayerAFavor[] =
-    "如果是{Player}的请求，\r\n"
+    "如果是{PlayerName}的请求，\r\n"
     "我会听的耶。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To100RepeatConversationTiredFromWork[] =
     "……工作……好累耶……{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationTrustsPlayer[] =
-    "{Player}的话能安心耶……{Press}";
+    "{PlayerName}的话能安心耶……{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationPraisesPlayersKindness[] =
-    "{Player}很体贴耶。{Press}";
+    "{PlayerName}很体贴耶。{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_InteractionPrompt[] =
     "有什么事耶？{Press}";

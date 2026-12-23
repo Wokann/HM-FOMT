@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift_Announcement[] =
-    "早上好♡{NickName}。\r\n"
+    "早上好♡{PlayerNickname}。\r\n"
     "今天是第５０次的结婚纪念日\r\n"
     "哦！{Press}\p"
     "珀布莉有个礼物要给你。\r\n"

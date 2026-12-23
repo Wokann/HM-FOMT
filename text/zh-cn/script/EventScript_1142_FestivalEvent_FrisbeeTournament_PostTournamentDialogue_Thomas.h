@@ -1,10 +1,10 @@
 const char gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas_BetterLuckNextTimeDogWas[] =
     "哎呀，真遗憾呢。\r\n"
-    "不过，我觉得{Dog}\r\n"
+    "不过，我觉得{DogName}\r\n"
     "也已经很努力了。{Press}";
 
 const char gText_FestivalEvent_FrisbeeTournament_PostTournamentDialogue_Thomas_CongratulationsPlayerIThoughtYoudWin[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "恭喜你！{Press}\p"
     "我就知道你会赢的。{Press}";
 

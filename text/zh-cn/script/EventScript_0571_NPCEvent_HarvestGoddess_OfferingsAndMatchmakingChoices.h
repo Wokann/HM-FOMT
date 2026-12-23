@@ -1,6 +1,6 @@
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstOfferingOnGoddessBirthdayGreeting[] =
     "哎呀，\r\n"
-    "这不是{Player}亲嘛——{Press}\p"
+    "这不是{PlayerName}亲嘛——{Press}\p"
     "你问我为什么知道你的名字？\r\n"
     "因为是我。{Press}\p"
     "也只能这么回答你呢。{Press}\p"
@@ -9,7 +9,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstOff
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstRegularOfferingGreeting[] =
     "哎呀，\r\n"
-    "这不是{Player}亲嘛——{Press}\p"
+    "这不是{PlayerName}亲嘛——{Press}\p"
     "你问我为什么知道你的名字？\r\n"
     "因为是我。{Press}\p"
     "也只能这么回答你呢。\r\n"
@@ -18,13 +18,13 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_FirstReg
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatOfferingOnGoddessBirthdayGreeting[] =
     "哎呀，\r\n"
-    "这不是{Player}亲嘛——\r\n"
+    "这不是{PlayerName}亲嘛——\r\n"
     "你又过来啦。{Press}\p"
     "谢谢你在我的生日带来供品。{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RepeatRegularOfferingGreeting[] =
     "哎呀，\r\n"
-    "这不是{Player}亲嘛——\r\n"
+    "这不是{PlayerName}亲嘛——\r\n"
     "你又过来啦。{Press}\p"
     "供品，我就收下咯。\r\n"
     "谢谢。{Press}\p";
@@ -295,7 +295,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkDecl
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsPowerBerryReward[] =
     "那么，{Press}\p"
     "既然来见了我这么多次，\r\n"
-    "我也必须给{Player}亲\r\n"
+    "我也必须给{PlayerName}亲\r\n"
     "一点回礼呢。{Press}\p"
     "所以，就给你『力之果实』吧。{Press}";
 
@@ -306,13 +306,13 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_IWontBeG
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsMatchmakingWishOffer[] =
     "那么，{Press}\p"
     "既然来见了我这么多次，\r\n"
-    "我也必须给{Player}亲\r\n"
+    "我也必须给{PlayerName}亲\r\n"
     "一点回礼呢。{Press}\p"
     "你现在有心仪的对象吗？{Press}";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_OhISeeYouAreAlready[] =
     "本想这么说，\r\n"
-    "但{Player}亲已经\r\n"
+    "但{PlayerName}亲已经\r\n"
     "结婚了呢。{Press}\p"
     "那就给你这个。\r\n"
     "{Press}";
@@ -426,7 +426,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThisIsSo
     "哎呀——谢谢你——\r\n"
     "我好开心——{Press}\p"
     "那么，就把这个给\r\n"
-    "{Player}亲。{Press}";
+    "{PlayerName}亲。{Press}";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ReallyYouDontLikeAnyOf[] =
     "咦？没有喜欢的人吗？\r\n"
@@ -436,7 +436,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ReallyYo
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTenOfferingWhiteGrassReward[] =
     "那么，{Press}\p"
     "既然来见了我这么多次，\r\n"
-    "我也必须给{Player}亲\r\n"
+    "我也必须给{PlayerName}亲\r\n"
     "一点回礼呢。{Press}\p"
     "所以，就给你『白色草』吧。{Press}";
 

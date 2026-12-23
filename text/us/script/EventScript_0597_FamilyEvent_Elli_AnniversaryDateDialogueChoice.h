@@ -26,10 +26,10 @@ const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_CorrectAnniversa
     "I was afraid you'd forget,\r\n"
     "but you are so wonderful {Press}\r\n"
     "you always surprise me!{Press}\p"
-    "I love you, {NickName}!{Press}";
+    "I love you, {PlayerNickname}!{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Here you are, {NickName}.{Press}";
+    "Here you are, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "I'm going to give you a \r\n"

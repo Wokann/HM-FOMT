@@ -6,11 +6,11 @@ const char gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasOffersLeftov
     "结果荞麦粉还剩下不少。\r\n"
     "这么丢掉就太浪费了呢。{Press}\p"
     "大家分分带回去吧。\r\n"
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "不用介意，拿回去吧。{Press}";
 
 const char gText_FestivalEvent_NewYearsEve_NoodleFestivalMeal_ThomasNotesNoInventorySpace[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "背包似乎满了呢。\r\n"
     "那就没办法了……{Press}";
 

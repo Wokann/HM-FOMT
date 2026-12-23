@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_GiftDelivery[] =
-    "Hier bitte, {NickName}.\r\n"
+    "Hier bitte, {PlayerNickname}.\r\n"
     "Von mir für dich...{Press}";
 
 const char gText_FamilyEvent_Popuri_AnniversaryDeferredGiftDelivery_HandsOccupiedReminder[] =

@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Karen_ChildFirstSteps_KarenRevealsSurprise[] =
-    "{NickName}！！\r\n"
-    "{Baby}不得了了！{Press}";
+    "{PlayerNickname}！！\r\n"
+    "{ChildName}不得了了！{Press}";
 
 const char gText_FamilyEvent_Karen_ChildFirstSteps_KarenCallsChildToShowPlayer[] =
-    "{Baby}君，过来{Press}";
+    "{ChildName}君，过来{Press}";
 
 const char gText_FamilyEvent_Karen_ChildFirstSteps_ChildBabblesBeforeWalking[] =
     "哒。{Press}";

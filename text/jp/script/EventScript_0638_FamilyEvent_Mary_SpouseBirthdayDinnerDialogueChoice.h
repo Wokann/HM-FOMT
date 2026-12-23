@@ -50,11 +50,11 @@ const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchF
     "今日はよくねむれそうだ…{Press}";
 
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Mary_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherDoesn[] =
-    "{Baby}の誕生日！？\r\n"
+    "{ChildName}の誕生日！？\r\n"
     "そんなぁ！パパは、子どもの\r\n"
     "誕生日を忘れた事なんて{Press}\r\n"
     "なかったわ！{Press}\p"

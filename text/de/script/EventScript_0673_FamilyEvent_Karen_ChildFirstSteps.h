@@ -4,7 +4,7 @@ const char gText_FamilyEvent_Karen_ChildFirstSteps_KarenRevealsSurprise[] =
 const char gText_FamilyEvent_Karen_ChildFirstSteps_KarenCallsChildToShowPlayer[] =
     "Komm her und zeig\r\n"
     "uns, was du kannst, \r\n"
-    "{Baby}.{Press}";
+    "{ChildName}.{Press}";
 
 const char gText_FamilyEvent_Karen_ChildFirstSteps_ChildBabblesBeforeWalking[] =
     "Ga-ga.{Press}";

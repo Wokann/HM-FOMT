@@ -4,4 +4,4 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_UnfavorableChoice[] =
     "真没办法。毕竟是我说\r\n"
-    "让{Player}君来选的。{Press}";
+    "让{PlayerName}君来选的。{Press}";

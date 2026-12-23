@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_Introduction[] =
     "Hallo!  Du musst \r\n"
-    "{Player} sein.{Press}\p"
+    "{PlayerName} sein.{Press}\p"
     "Ich heiße Harris, ich bin \r\n"
     "der Polizist in der Stadt.{Press}\p"
     "Es ist sehr friedlich und\r\n"
@@ -88,7 +88,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18FirstCon
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation[] =
     "Geh du auch heim, \r\n"
-    "{Player}.  Nachts \r\n"
+    "{PlayerName}.  Nachts \r\n"
     "kommen die wilden Hunde. {Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunnyFirstConversation[] =
@@ -103,7 +103,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18NonSunn
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100FirstConversation[] =
     "Hat dich irgendwas \r\n"
-    "gestört, {Player}?{Press}";
+    "gestört, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorBefore18SunnyFriendship0To100RepeatConversation[] =
     "Dies ist so eine \r\n"
@@ -131,7 +131,7 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_YodelRanchHouseRepeatC
 
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_InnFirstConversation[] =
     "Machst du auch eine \r\n"
-    "Pause, {Player}?{Press}\p"
+    "Pause, {PlayerName}?{Press}\p"
     "Jeder braucht mal\r\n"
     "eine Pause!{Press}";
 
@@ -157,6 +157,6 @@ const char gText_NPCEvent_Harris_DialogueAndGiftResponses_SharedOutdoorBefore18S
 #ifndef UNIFY_REGIONS
 const char gText_NPCEvent_Harris_DialogueAndGiftResponses_OutdoorAfter18RepeatConversation_2[] =
     "Geh besser nach Hause, \r\n"
-    "{Player}. Nachts\r\n"
+    "{PlayerName}. Nachts\r\n"
     "kommen die wilden Hunde.{Press}";
 #endif

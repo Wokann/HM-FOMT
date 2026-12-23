@@ -213,7 +213,7 @@ const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessEnjo
 const char gText_FestivalEvent_StarryNight_WithSpouseAndChild_HarvestGoddessWishesForHoliday[] =
     "Am liebsten würde ich\r\n"
     "immer mir dir hier bleiben,\r\n"
-    "{Player}.{Press}\p"
+    "{PlayerName}.{Press}\p"
     "Aber die Erntegöttin hat\r\n"
     "immer etwas zu tun.{Press}\p"
     "Ich brauche Urlaub! {Press}";

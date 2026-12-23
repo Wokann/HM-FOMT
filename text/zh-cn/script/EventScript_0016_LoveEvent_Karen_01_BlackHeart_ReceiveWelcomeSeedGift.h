@@ -9,11 +9,11 @@ const char gText_LoveEvent_Karen_01_BlackHeart_Karen_AsksIfPlayerIsTourist[] =
 const char gText_LoveEvent_Karen_01_BlackHeart_Karen_IntroducesHerself[] =
     "我听说这阵子有个人去了牧场，\r\n"
     "就是你对吧。{Press}\p"
-    "哼嗯，是叫{Player}君呀。\r\n"
+    "哼嗯，是叫{PlayerName}君呀。\r\n"
     "我叫卡莲，请多指教。{Press}";
 
 const char gText_LoveEvent_Karen_01_BlackHeart_Karen_GreetsReturningPlayer[] =
-    "啊，这不是{Player}君吗。\r\n"
+    "啊，这不是{PlayerName}君吗。\r\n"
     "是来买东西的吗？{Press}";
 
 const char gText_LoveEvent_Karen_01_BlackHeart_Karen_InvitesPlayerToShop[] =

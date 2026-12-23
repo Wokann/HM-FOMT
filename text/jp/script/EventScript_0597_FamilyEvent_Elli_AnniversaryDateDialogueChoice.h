@@ -25,12 +25,12 @@ const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_CorrectAnniversa
     "そうよ。忘れたかと思ったわ。\r\n"
     "それじゃ、改めて…これからも\r\n"
     "末永くよろしくお願いします。{Press}\p"
-    "わたしから{NickName}に\r\n"
+    "わたしから{PlayerNickname}に\r\n"
     "プレゼントがあるの。\r\n"
     "受け取ってくれるかな。{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "はい、{NickName}。{Press}";
+    "はい、{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Elli_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "プレゼントあげるから、\r\n"

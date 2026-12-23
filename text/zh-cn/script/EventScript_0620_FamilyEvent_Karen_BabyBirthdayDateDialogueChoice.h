@@ -19,24 +19,24 @@ const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_YourBirthday[]
     "卡莲的生日";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_ICantBelieveYouWouldConfuse[] =
     "哈哈哈哈，讨厌啦。\r\n"
     "居然把孩子的生日\r\n"
     "和自己的生日记混。{Press}\p"
-    "{NickName}你太奇怪了！{Press}";
+    "{PlayerNickname}你太奇怪了！{Press}";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
     "之后去道歉吧……{Press}";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_ThanksForThinkingAboutMeBut[] =
     "明明有比我更可爱的孩子在嘛。\r\n"
-    "这样{Baby}\r\n"
+    "这样{ChildName}\r\n"
     "不是很可怜吗。{Press}{Press}";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_BabyIsLuckyToHaveSuch[] =
-    "{Baby}君，\r\n"
+    "{ChildName}君，\r\n"
     "太好了呢。\r\n"
     "爸爸有好好记住哦♡{Press}";
 

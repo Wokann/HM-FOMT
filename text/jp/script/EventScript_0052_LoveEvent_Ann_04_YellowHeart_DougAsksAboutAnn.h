@@ -1,10 +1,10 @@
 const char gText_LoveEvent_Ann_04_YellowHeart_DougWelcomesPlayer[] =
-    "おお、{Player}\r\n"
+    "おお、{PlayerName}\r\n"
     "いらっしゃい。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougIntroducesPrivateQuestion[] =
     "ちょうどいいや。\r\n"
-    "{Player}に\r\n"
+    "{PlayerName}に\r\n"
     "話があるんだよ。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougExplainsConcernForAnn[] =
@@ -45,11 +45,11 @@ const char gText_LoveEvent_Ann_04_YellowHeart_DougCelebratesPlayersFeelings[] =
     "それを聞いて安心したぜ！{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnWelcomesPlayer[] =
-    "あっ、{Player}くん。\r\n"
+    "あっ、{PlayerName}くん。\r\n"
     "いらっしゃ～い。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougCallsAnnOver[] =
-    "ラン、ちょっと{Player}の\r\n"
+    "ラン、ちょっと{PlayerName}の\r\n"
     "横に座れ。{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnAsksWhatIsWrong[] =
@@ -61,7 +61,7 @@ const char gText_LoveEvent_Ann_04_YellowHeart_DougInsistsAnnComeCloser[] =
 
 const char gText_LoveEvent_Ann_04_YellowHeart_DougAsksAnnsFeelingsForPlayer[] =
     "…ゴホン。\r\n"
-    "ラン、{Player}のこと\r\n"
+    "ラン、{PlayerName}のこと\r\n"
     "どう思ってるんだ？{Press}";
 
 const char gText_LoveEvent_Ann_04_YellowHeart_AnnReactsInSurprise[] =

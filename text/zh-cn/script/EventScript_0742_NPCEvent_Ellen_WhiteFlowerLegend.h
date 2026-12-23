@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenGreetsPlayer[] =
-    "{Player}，欢迎。{Press}";
+    "{PlayerName}，欢迎。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_EllenExpectsBasilToVisit[] =
     "过一会儿巴吉尔先生要来哦。{Press}";
@@ -12,12 +12,12 @@ const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilThanksEllenForHelpingHisR
     "今天就拜托你咯。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilGreetsPlayer[] =
-    "哟，{Player}君。{Press}";
+    "哟，{PlayerName}君。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilInvitesPlayerToHearRarePlantStory[] =
     "我今天是来听爱莲夫人\r\n"
     "讲珍稀植物的传闻的。{Press}\p"
-    "{Player}君也要一起听吗？{Press}";
+    "{PlayerName}君也要一起听吗？{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilChecksPlayerIsReady[] =
     "这样啊。{Press}";
@@ -46,7 +46,7 @@ const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilResolvesToFindWhiteFlower
     "真想要看一眼呢……{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerLegend_BasilAsksPlayerToBringFlowerToEllen[] =
-    "{Player}君，{Press}\p"
+    "{PlayerName}君，{Press}\p"
     "如果找到那种花，\r\n"
     "可以拿来给爱莲夫人吗？{Press}\p"
     "当然，我也会去找的。{Press}";

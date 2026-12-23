@@ -17,6 +17,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Ann_OfCourseSitDownT
     "好啊，一起看吧。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Ann_OhHiPlayerWeMightAs[] =
-    "这不是{NickName}嘛。\r\n"
+    "这不是{PlayerNickname}嘛。\r\n"
     "好啦好啦，要开始了哦。\r\n"
     "在这里一起看吧！{Press}";

@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_Introduction[] =
     "Ah, du bist also\r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "Mein Name ist Ellen.\r\n"
     "Sehr verbunden...{Press}";
 
@@ -89,10 +89,10 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_GameCubeLinkForgetMeNot
     "von dieser Person, die \r\n"
     "im Vergissmeinnicht-Tal {Press}\r\n"
     "lebt, wie hieß sie...? {Press}\p"
-    "Oh ja, {Passerby1}!{Press}\p"
+    "Oh ja, {LinkPartnerPlayerName}!{Press}\p"
     "Ich habe gehört,\r\n"
-    "{Passerby1}s Kind \r\n"
-    "{Passerby2} wäre so{Press}\r\n"
+    "{LinkPartnerPlayerName}s Kind \r\n"
+    "{LinkPartnerChildName} wäre so{Press}\r\n"
     "ein süßer Fratz!{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_ElliDoctorRivalSpouseFirstConversation[] =
@@ -107,12 +107,12 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_ElliDoctorRivalSpouseRe
     "dass sie geheiratet haben!{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornFirstConversation[] =
-    "Oh, {Player}.\r\n"
+    "Oh, {PlayerName}.\r\n"
     "Willkommen.{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornRepeatConversation[] =
     "Und wie geht es\r\n"
-    "{Baby}?{Press}\p"
+    "{ChildName}?{Press}\p"
     "Wenn meine Beine nur\r\n"
     "mitmachten, könnte ich\r\n"
     "euch besuchen!{Press}";

@@ -15,12 +15,12 @@ const char gText_LoveEvent_Mary_01_BlackHeart_MaryAsksIfPlayerIsNew[] =
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryRecognizesNewFarmer[] =
     "Oh, du bist der Neue\r\n"
     "auf der Farm...!{Press}\r\n"
-    "Du bist, {Player}?\r\n"
+    "Du bist, {PlayerName}?\r\n"
     "Ich bin Mary. Schön,\r\n"
     "dich kennen zu lernen.{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryWelcomesPlayerToLibrary[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Willkommen in \r\n"
     "der Bibliothek.{Press}";
 

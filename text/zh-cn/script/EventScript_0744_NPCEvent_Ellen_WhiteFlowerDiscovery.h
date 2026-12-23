@@ -18,13 +18,13 @@ const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_EllenConfirmsLegendaryWhite
     "这就是月下美人呀……{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_BasilLearnsFlowerBloomsOnMothersHillSummit[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "这是在哪里找到的呢？{Press}\p"
     "咦，山顶？是吗，\r\n"
     "原来在那种地方呀。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_EllenThanksPlayerAndPromisesToTreasureFlower[] =
-    "谢谢你，{Player}。\r\n"
+    "谢谢你，{PlayerName}。\r\n"
     "我会好好珍惜的。{Press}";
 
 const char gText_NPCEvent_Ellen_WhiteFlowerDiscovery_NarrationEllenIsVeryHappy[] =

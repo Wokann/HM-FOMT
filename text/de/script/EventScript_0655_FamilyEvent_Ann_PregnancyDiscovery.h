@@ -1,7 +1,7 @@
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnFeelsUnwellAtFarmhouse[] =
     "Ich fühle mich auf einmal\r\n"
     "so schlecht...{Press}\p"
-    "{NickName}, kommst du \r\n"
+    "{PlayerNickname}, kommst du \r\n"
     "mit mir in die Klinik?{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnThanksPlayerForConcern[] =
@@ -27,13 +27,13 @@ const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnAcknowledgesPregnancy[] =
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnMarvelsAtHavingBaby[] =
     "Ein Baby! \r\n"
     "Kannst du das fassen, {Press}\p"
-    "{NickName}?!{Press}";
+    "{PlayerNickname}?!{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnLooksForwardToTellingDoug[] =
     "Dass muss ich \r\n"
     "meinem Vater erzählen!\r\n"
     "Gehen wir nach Hause,{Press}\p"
-    "{NickName}.{Press}";
+    "{PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnReflectsOnBecomingMother[] =
     "Ich fasse nicht, dass ich\r\n"

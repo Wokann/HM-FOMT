@@ -19,13 +19,13 @@ const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_YourBirthday[]
     "カレンの誕生日";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_ICantBelieveYouWouldConfuse[] =
     "ははははっ、やだぁ。\r\n"
     "子どもの誕生日と自分の誕生日\r\n"
     "をまちがえるなんて。{Press}\p"
-    "{NickName}っておかしい\r\n"
+    "{PlayerNickname}っておかしい\r\n"
     "ヤツ！{Press}";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
@@ -33,11 +33,11 @@ const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_IdBetterApolog
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_ThanksForThinkingAboutMeBut[] =
     "わたしより、かわいい子がいる\r\n"
-    "でしょ。{Baby}が、\r\n"
+    "でしょ。{ChildName}が、\r\n"
     "かわいそうじゃない。{Press}{Press}";
 
 const char gText_FamilyEvent_Karen_BabyBirthdayDateDialogueChoice_BabyIsLuckyToHaveSuch[] =
-    "{Baby}くん、\r\n"
+    "{ChildName}くん、\r\n"
     "よかったねぇ。パパ、ちゃんと\r\n"
     "覚えていたわよ♡{Press}";
 

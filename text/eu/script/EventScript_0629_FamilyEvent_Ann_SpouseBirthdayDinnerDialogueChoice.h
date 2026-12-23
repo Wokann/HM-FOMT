@@ -32,14 +32,14 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IdBetterApol
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday[] =
 #if defined(BUGFIX)
 // JP offers food and reassurance instead of blaming the player.
-    "{NickName}, are you OK?\r\n"
+    "{PlayerNickname}, are you OK?\r\n"
     "You're working too hard.\r\n"
     "Here, eat this.{Press}\p"
     "You do remember that\r\n"
     "it's my birthday, right?{Press}";
 #else
     "Are you feeling OK, \r\n"
-    "{NickName}? {Press}\p"
+    "{PlayerNickname}? {Press}\p"
     "If you're not sick, you've\r\n"
     "no excuse for forgetting\r\n"
     "my birthday!{Press}";
@@ -62,7 +62,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFu
     "I'll sleep like a log...{Press}";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ItDoesntTakeMuchToRemember[] =

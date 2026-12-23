@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_BirthdayGiftAcknowledgement[] =
     "呀。我都忘记了，\r\n"
-    "{Player}君！\r\n"
+    "{PlayerName}君！\r\n"
     "今天是我的生日来着。{Press}\p"
     "给我这么好的礼物，\r\n"
     "谢谢你。{Press}";
@@ -25,7 +25,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_DislikedGiftResponse[]
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_HatedGiftResponse[] =
     "哈哈，这是怎么回事呢。\r\n"
-    "{Player}君是在\r\n"
+    "{PlayerName}君是在\r\n"
     "试探我吗。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_FavorableAnimalResponse[] =
@@ -63,10 +63,10 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_CommentsOnBlueFeather[
     "哎呀，你一定能顺利的。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeForgetMeNotValleyIntroduction[] =
-    "{Player}君\r\n"
+    "{PlayerName}君\r\n"
     "知道忘忧谷吗？{Press}\p"
     "听传闻说，在那里居住的\r\n"
-    "叫{Passerby1}的人\r\n"
+    "叫{LinkPartnerPlayerName}的人\r\n"
     "很受欢迎啊。{Press}\p"
     "真想见一次，\r\n"
     "了解一下是怎样的人呢。{Press}";
@@ -86,7 +86,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownAfter16Co
     "作为镇长不能更开心了。{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown13To16SunnyConversationPart1[] =
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "辛苦了呢。你至少在\r\n"
     "周末可以休息一下吧……{Press}";
 
@@ -104,12 +104,12 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown10To13Con
     "还是爱莲都最喜欢了。{Press}\p";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownBefore10Conversation[] =
-    "呀，{Player}君。\r\n"
+    "呀，{PlayerName}君。\r\n"
     "我正要去买东西呢。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipUpTo100FirstConversation[] =
     "呀——\r\n"
-    "这不是{Player}君吗。{Press}\p"
+    "这不是{PlayerName}君吗。{Press}\p"
     "牧场那边怎么样，\r\n"
     "还顺利吗？{Press}";
 
@@ -120,7 +120,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "没办法一下子做好的。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendship101To200FirstConversation[] =
-    "哦哦哦，{Player}君！\r\n"
+    "哦哦哦，{PlayerName}君！\r\n"
     "牧场那边怎么样，\r\n"
     "差不多开始熟悉起来了吧？{Press}";
 
@@ -132,18 +132,18 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200FirstConversation[] =
     "呀，呀，\r\n"
-    "{Player}君！{Press}\p"
+    "{PlayerName}君！{Press}\p"
     "听说你牧场那边挺努力的，\r\n"
     "是那样吗？{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200RepeatConversation[] =
     "嚯——虽然听再多也没法完全明\r\n"
     "白，但我们的生活都是靠着{Press}\r\n"
-    "{Player}君这样的人，\r\n"
+    "{PlayerName}君这样的人，\r\n"
     "所以我一直很感谢你啊。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100FirstConversation[] =
-    "呀，{Player}君。\r\n"
+    "呀，{PlayerName}君。\r\n"
     "你也来这休息吗？{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100RepeatConversation[] =
@@ -151,7 +151,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUp
     "动物们也一定很高兴吧。{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipAbove100FirstConversation[] =
-    "呀，{Player}君。\r\n"
+    "呀，{PlayerName}君。\r\n"
     "怎样，已经熟悉这个镇子了吗？{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipAbove100RepeatConversation[] =

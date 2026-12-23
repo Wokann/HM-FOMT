@@ -18,7 +18,7 @@ const char gText_NPCEvent_Jeff_BloodTypeCorrection_JeffFallsSilent[] =
     "………{Press}";
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorAsksPlayerWhatIsWrong[] =
-    "なんだ、{Player}くんか。\r\n"
+    "なんだ、{PlayerName}くんか。\r\n"
     "どうしたんだい？{Press}";
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorApologizesPlayerOverheard[] =

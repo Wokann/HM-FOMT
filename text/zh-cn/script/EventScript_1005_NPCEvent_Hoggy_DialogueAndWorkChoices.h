@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_Introduction[] =
     "嗯啊？……初次见面耶。\r\n"
-    "你叫{Player}耶？{Press}\p"
+    "你叫{PlayerName}耶？{Press}\p"
     "我叫古里迪耶。\r\n"
     "请多指教耶。{Press}";
 
@@ -80,11 +80,11 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerLikesTeaPartyTreats[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}喜欢茶会吗？{Press}";
+    "{PlayerName}喜欢茶会吗？{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}能来参加的话，\r\n"
+    "{PlayerName}能来参加的话，\r\n"
     "每天办茶会也不错耶！{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationLovesTeaPartySweets[] =
@@ -109,12 +109,12 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
     "你有带什么食物来吗？{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationAsksWhatPlayerBrought[] =
-    "哇，是{Player}耶～\r\n"
+    "哇，是{PlayerName}耶～\r\n"
     "今天要给我什么耶？{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectsFoodFromPlayer[] =
     "只要我肚子饿了，\r\n"
-    "{Player}就会过来耶～{Press}";
+    "{PlayerName}就会过来耶～{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationLovesEating[] =
     "我喜欢吃东西耶……{Press}";
@@ -123,10 +123,10 @@ const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship051To1
     "不吃的话就没有力气耶……{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationSaysPlayerKnowsHisTaste[] =
-    "{Player}很清楚我的喜好。{Press}";
+    "{PlayerName}很清楚我的喜好。{Press}";
 
 const char gText_NPCEvent_Hoggy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationOffersToWorkHardForPlayer[] =
-    "为了{Player}的话，\r\n"
+    "为了{PlayerName}的话，\r\n"
     "即使肚子稍微有点饿，\r\n"
     "我也会加油的耶。{Press}";
 

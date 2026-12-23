@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLillia_ArgumentResolved[] =
-    "{Player}くん～。\r\n"
+    "{PlayerName}くん～。\r\n"
     "ケンカを止めてくれて\r\n"
     "ありがと～。{Press}";
 

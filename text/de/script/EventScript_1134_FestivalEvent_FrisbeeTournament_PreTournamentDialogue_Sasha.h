@@ -5,4 +5,4 @@ const char gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_ICa
     "Ich will auch einen Hund!{Press}";
 
 const char gText_FestivalEvent_FrisbeeTournament_PreTournamentDialogue_Sasha_GoodLuckPlayer[] =
-    "Viel Glück, {Player}!{Press}";
+    "Viel Glück, {PlayerName}!{Press}";

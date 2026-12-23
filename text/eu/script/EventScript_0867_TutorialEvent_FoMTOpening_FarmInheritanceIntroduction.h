@@ -15,14 +15,14 @@ const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAbo
     "When I was cleaning out his\r\n"
     "place I found his will. {Press}\p"
     "In it, he said \"I'm leaving\r\n"
-    "my farm to {Player}.\"{Press}\p"
+    "my farm to {PlayerName}.\"{Press}\p"
     "So, until whoever that is \r\n"
     "shows up, I'm taking care\r\n"
     "of the farm. {Press}";
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WhatYouSayYourePlayer[] =
     "What? You say \r\n"
-    "you're {Player}? {Press}";
+    "you're {PlayerName}? {Press}";
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WillYouTellMeHowYou[] =
     "Will you tell me how you\r\n"

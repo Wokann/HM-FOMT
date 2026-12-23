@@ -3,4 +3,4 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_ThereAreSoM
 
 const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_HorseIsGoingToRunToo[] =
     "哥哥，\r\n"
-    "{Horse}会去跑的吧？{Press}";
+    "{HorseName}会去跑的吧？{Press}";

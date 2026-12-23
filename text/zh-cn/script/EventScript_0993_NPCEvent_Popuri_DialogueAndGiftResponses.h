@@ -3,13 +3,13 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriIntroducesHersel
     "我叫做珀布莉。\r\n"
     "你呢？{Press}\p"
     "嗯～\r\n"
-    "是叫{Player}先生呀。\r\n"
+    "是叫{PlayerName}先生呀。\r\n"
     "……请多指教哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
     "哇——这是生日礼物吗？\r\n"
     "珀布莉好开心——\r\n"
-    "谢谢你，{NickName}♡{Press}";
+    "谢谢你，{PlayerNickname}♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse[] =
     "哇——好开心——！\r\n"
@@ -36,8 +36,8 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedAccessoryOrCo
     "一定会吓一跳吧！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
-    "谢谢你——{NickName}。\r\n"
-    "珀布莉能跟{NickName}结婚\r\n"
+    "谢谢你——{PlayerNickname}。\r\n"
+    "珀布莉能跟{PlayerNickname}结婚\r\n"
     "真是太好了♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse[] =
@@ -47,7 +47,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseSpecial
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
     "哇——谢谢——\r\n"
-    "{NickName}♡\r\n"
+    "{PlayerNickname}♡\r\n"
     "珀布莉最喜欢这个了。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
@@ -55,14 +55,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseFavorit
     "珀布莉最喜欢这个了！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
-    "谢谢——{NickName}♡\r\n"
+    "谢谢——{PlayerNickname}♡\r\n"
     "珀布莉好开心——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
     "哇，谢谢！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNeutralGiftResponse[] =
-    "谢谢——{NickName}。\r\n"
+    "谢谢——{PlayerNickname}。\r\n"
     "珀布莉好开心——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseNeutralGiftResponse[] =
@@ -72,14 +72,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseDislikedGi
     "嗯——？\r\n"
     "珀布莉，不喜欢这个啊。{Press}\p"
     "这个，是\r\n"
-    "{NickName}的饭呢。{Press}";
+    "{PlayerNickname}的饭呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse[] =
     "珀布莉，讨厌这个！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseHatedGiftResponse[] =
     "卟——！\r\n"
-    "{NickName}这个笨蛋！{Press}\p"
+    "{PlayerNickname}这个笨蛋！{Press}\p"
     "这种东西你自己丢掉啦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_NonPlayerSpouseHatedGiftResponse[] =
@@ -109,7 +109,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseAccessoryG
     "这个……是给珀布莉的？\r\n"
     "太好了，谢谢！{Press}\p"
     "珀布莉好开心——！\r\n"
-    "最喜欢{NickName}了♡{Press}";
+    "最喜欢{PlayerNickname}了♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticGiftResponse[] =
     "咦，这个……\r\n"
@@ -127,7 +127,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseCosmeticGi
     "这个是要给珀布莉的吧？{Press}\p"
     "太好了，谢谢！\r\n"
     "珀布莉好开心——！\r\n"
-    "最喜欢{NickName}了♡{Press}";
+    "最喜欢{PlayerNickname}了♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse[] =
     "哇，\r\n"
@@ -148,7 +148,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePerfumeGif
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePerfumeGiftResponse[] =
     "这个香水，\r\n"
     "之前凯有给过我哦。{Press}\p"
-    "{Player}先生也要\r\n"
+    "{PlayerName}先生也要\r\n"
     "交给喜欢的人哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPerfumeGiftResponse[] =
@@ -171,7 +171,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingWith
     "不过真的可以吗？{Press}\p"
     "珀布莉在冬之感恩节的时候，\r\n"
     "什么都没有给\r\n"
-    "{Player}先生呀。{Press}";
+    "{PlayerName}先生呀。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfterPriorWinterGiftResponse[] =
     "咦，要给珀布莉吗？\r\n"
@@ -180,7 +180,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_SpringThanksgivingAfte
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriAcceptsBlueFeatherProposalAndAsksToGoToFarmhouse[] =
     "啊……等一下，\r\n"
-    "去{Player}家里吧？{Press}";
+    "去{PlayerName}家里吧？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherAfterMarriageToKai[] =
     "呀，吓我一跳。\r\n"
@@ -189,11 +189,11 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeath
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRejectsBlueFeatherProposal[] =
     "不，珀布莉\r\n"
-    "对{Player}先生，\r\n"
+    "对{PlayerName}先生，\r\n"
     "不是那种感情哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriInvitesPlayerToStarryNightFestival[] =
-    "啊，{Player}先生。\r\n"
+    "啊，{PlayerName}先生。\r\n"
     "那个，明天是星夜祭对吧？{Press}\p"
     "如果方便的话，\r\n"
     "就来珀布莉家吧。{Press}";
@@ -210,7 +210,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriConfirmsAccepted
     "好好期待吧。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PopuriRespondsToDeclinedStarryNightInvitation[] =
-    "毕竟{Player}先生\r\n"
+    "毕竟{PlayerName}先生\r\n"
     "是很忙的呢。\r\n"
     "也没办法吧……{Press}";
 
@@ -256,7 +256,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyS
     "……………………………………{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePregnancyStage04BirthImminentRepeatConversation[] =
-    "{NickName}！！！\r\n"
+    "{PlayerNickname}！！！\r\n"
     "说是明天！\r\n"
     "明天就要出生了！{Press}\p"
     "今天去医院的时候，\r\n"
@@ -266,7 +266,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornSta
     "哎嘿嘿嘿，好可爱——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseNewbornStageRepeatConversation[] =
-    "小{Baby}一～定\r\n"
+    "小{ChildName}一～定\r\n"
     "会很可爱的。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageFirstConversation[] =
@@ -274,9 +274,9 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStag
     "长大之后，会变得更可爱——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseInfantStageRepeatConversation[] =
-    "呐，{NickName}小时候，\r\n"
+    "呐，{PlayerNickname}小时候，\r\n"
     "长得应该也和\r\n"
-    "{Baby}现在一样吧。{Press}\p"
+    "{ChildName}现在一样吧。{Press}\p"
     "毕竟你们那么像。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageFirstConversation[] =
@@ -284,12 +284,12 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalking
     "好可爱——♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePreWalkingChildStageRepeatConversation[] =
-    "只要是为了小{Baby}，\r\n"
+    "只要是为了小{ChildName}，\r\n"
     "我什么都能做到——♡{Press}\p"
-    "{NickName}也一样吧——？{Press}";
+    "{PlayerNickname}也一样吧——？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseWalkingChildStageFirstConversation[] =
-    "小{Baby}好厉害——♡{Press}\p"
+    "小{ChildName}好厉害——♡{Press}\p"
     "已经会站起来走路了，\r\n"
     "绝对很厉害呀——\r\n"
     "呐，你也这么觉得吧。{Press}";
@@ -305,8 +305,8 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChild
     "喜欢哪一边呢～？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseOlderChildStageRepeatConversation[] =
-    "珀布莉跟{Baby}，\r\n"
-    "{NickName}喜欢哪一边呢？{Press}";
+    "珀布莉跟{ChildName}，\r\n"
+    "{PlayerNickname}喜欢哪一边呢？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseBelowGreenHeartFirstConversationAngrySilence[] =
     "………………………{Press}";
@@ -316,7 +316,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseB
     "珀布莉，想回家——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningFirstConversation[] =
-    "早安，{NickName}。{Press}";
+    "早安，{PlayerNickname}。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartMorningRepeatConversation[] =
     "不多跟我说说话的话，\r\n"
@@ -327,7 +327,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseG
     "可不可以稍微多回回家呢？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseGreenHeartAfternoonRepeatConversation[] =
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "都不常在家里呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartMorningFirstConversation[] =
@@ -347,10 +347,10 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseY
     "珀布莉很会做荷包蛋。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation[] =
-    "早安，{NickName}♡{Press}";
+    "早安，{PlayerNickname}♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningRepeatConversation[] =
-    "要不要带{Dog}去散步呢？{Press}\p"
+    "要不要带{DogName}去散步呢？{Press}\p"
     "啊，不过牧场这么大，\r\n"
     "好像也不用去。{Press}";
 
@@ -364,7 +364,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseO
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
     "早安♡\r\n"
-    "那个那个，{NickName}！{Press}\p"
+    "那个那个，{PlayerNickname}！{Press}\p"
     "有没有梦到珀布莉？\r\n"
     "有没有嘛！{Press}";
 
@@ -374,7 +374,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation[] =
     "看来珀布莉做的菜，\r\n"
-    "很合{NickName}的胃口呢～♡{Press}\p"
+    "很合{PlayerNickname}的胃口呢～♡{Press}\p"
     "吃起来狼吞虎咽的。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation[] =
@@ -384,7 +384,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseFarmhouseR
     "真同情卡莲——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmDuringPregnancyFirstConversation[] =
-    "{NickName}，欢迎啊。{Press}\p"
+    "{PlayerNickname}，欢迎啊。{Press}\p"
     "妈妈她呢，说珀布莉的表情\r\n"
     "看起来变得温柔了哦。{Press}\p"
     "果然生了孩子以后，\r\n"
@@ -395,14 +395,14 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoul
     "我会在不勉强的范围内工作的。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthFirstConversation[] =
-    "{NickName}，欢迎。\r\n"
-    "小{Baby}还好吗？{Press}\p"
+    "{PlayerNickname}，欢迎。\r\n"
+    "小{ChildName}还好吗？{Press}\p"
     "有没有因为妈妈不在\r\n"
     "而哭出来呢？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpouseVisitsPoultryFarmAfterChildbirthRepeatConversation[] =
     "偶尔也要来看看\r\n"
-    "小{Baby}哦，\r\n"
+    "小{ChildName}哦，\r\n"
     "孩子他爸。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmBelowGreenHeartRepeatConversation[] =
@@ -415,18 +415,18 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmGreenHeartRepeatConversation[] =
     "真是的，\r\n"
     "不是说别来打扰吗！\r\n"
-    "{NickName}这个笨蛋——！{Press}";
+    "{PlayerNickname}这个笨蛋——！{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartFirstConversation[] =
-    "啊，{NickName}。\r\n"
+    "啊，{PlayerNickname}。\r\n"
     "怎么了？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmYellowHeartRepeatConversation[] =
     "珀布莉正在努力工作哦。\r\n"
-    "{NickName}也加油哦。{Press}";
+    "{PlayerNickname}也加油哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmOrangeHeartFirstConversation[] =
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "欢迎光临～\r\n"
     "哎嘿嘿嘿嘿……{Press}";
 
@@ -435,17 +435,17 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFar
     "不知怎的感觉有些不好意思啊。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartFirstConversation[] =
-    "欢迎光临，{NickName}。\r\n"
+    "欢迎光临，{PlayerNickname}。\r\n"
     "呐，珀布莉有在努力哦！\r\n"
     "很了不起吧？{Press}\r\n"
     "呐，是不是很了不起？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerSpousePoultryFarmRedHeartRepeatConversation[] =
-    "{NickName}都来了，\r\n"
+    "{PlayerNickname}都来了，\r\n"
     "要好好努力工作咯～♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayFirstConversation[] =
-    "咦，{Player}先生。\r\n"
+    "咦，{PlayerName}先生。\r\n"
     "今天养鸡场休息哟。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmSundayRepeatConversation[] =
@@ -463,7 +463,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "说起来，凯也会休假……{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedGeneralGreetingFirstConversation[] =
-    "啊，{Player}先生。\r\n"
+    "啊，{PlayerName}先生。\r\n"
     "过得怎么样？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship000To024RepeatConversation[] =
@@ -472,7 +472,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "镇上的人们呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship025To049FirstConversation[] =
-    "啊，{Player}先生。\r\n"
+    "啊，{PlayerName}先生。\r\n"
     "牧场似乎还是\r\n"
     "一如既往的辛苦呢。{Press}";
 
@@ -483,7 +483,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "晒得更黑了呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074FirstConversation[] =
-    "呀嚯，{Player}先生！\r\n"
+    "呀嚯，{PlayerName}先生！\r\n"
     "最近怎么样？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship050To074RepeatConversation[] =
@@ -493,16 +493,16 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "感觉他会到处去搭讪女孩子。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmSharedFarmProgressFirstConversation[] =
-    "{Player}先生，牧场那边\r\n"
+    "{PlayerName}先生，牧场那边\r\n"
     "怎么样？和往常一样吗？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship075To099RepeatConversation[] =
-    "真羡慕{Player}先生啊。\r\n"
+    "真羡慕{PlayerName}先生啊。\r\n"
     "能够一直跟动物生活在一起。{Press}\p"
     "珀布莉有时候觉得蛮孤单的。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149FirstConversation[] =
-    "啊，{Player}先生。\r\n"
+    "啊，{PlayerName}先生。\r\n"
     "看起来在努力工作呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship100To149RepeatConversation[] =
@@ -511,7 +511,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "这个镇子了哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship150To199FirstConversation[] =
-    "{Player}先生，\r\n"
+    "{PlayerName}先生，\r\n"
     "一年不见感觉变成熟了。{Press}\p"
     "也是理所当然的吧……{Press}";
 
@@ -522,7 +522,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarm
     "为什么呢——{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_RivalSpousePoultryFarmFriendship200PlusFirstConversation[] =
-    "啊啊，{Player}先生。\r\n"
+    "啊啊，{PlayerName}先生。\r\n"
     "……只有夏天能来，\r\n"
     "总觉得有点寂寞啊。{Press}";
 
@@ -535,7 +535,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "替我向你夫人问声好哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship100To199FirstConversation[] =
-    "啊，{Player}先生。\r\n"
+    "啊，{PlayerName}先生。\r\n"
     "牧场似乎还是\r\n"
     "一如既往的辛苦呢。{Press}";
 
@@ -545,7 +545,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCand
     "身边才行嘛。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PlayerMarriedOtherCandidatePoultryFarmFriendship200PlusRepeatConversation[] =
-    "{Player}先生，\r\n"
+    "{PlayerName}先生，\r\n"
     "看起来十分珍惜妻子呢。{Press}\p"
     "真羡慕呀～{Press}";
 
@@ -560,10 +560,10 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversat
     "嫁出去的样子了啊。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_FianceeRepeatConversationWondersWhatFatherWouldThinkOfPlayer[] =
-    "啊，{Player}先生\r\n"
+    "啊，{PlayerName}先生\r\n"
     "还没有见过爸爸吧？{Press}\p"
     "不知道爸爸见到\r\n"
-    "{Player}先生，\r\n"
+    "{PlayerName}先生，\r\n"
     "会有什么感觉呢？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlackHeartFirstConversation[] =
@@ -581,7 +581,7 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedPurpleHeartRe
     "刚刚说的话，要保密哟。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartFirstConversation[] =
-    "{Player}先生跟哥哥\r\n"
+    "{PlayerName}先生跟哥哥\r\n"
     "不一样，很温柔呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepeatConversation[] =
@@ -589,40 +589,40 @@ const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedBlueHeartRepe
     "……有空要再听我说哦。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartFirstConversation[] =
-    "{Player}先生住的地方，\r\n"
+    "{PlayerName}先生住的地方，\r\n"
     "是什么样子的呢？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedGreenHeartRepeatConversation[] =
     "珀布莉想去很多地方看看呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartFirstConversation[] =
-    "{Player}先生很厉害吧，\r\n"
+    "{PlayerName}先生很厉害吧，\r\n"
     "毕竟能一个人经营牧场。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedYellowHeartRepeatConversation[] =
     "哥哥称赞过\r\n"
-    "{Player}先生哟。\r\n"
+    "{PlayerName}先生哟。\r\n"
     "珀布莉也很尊敬你呢。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartFirstConversation[] =
-    "{Player}先生对珀布莉\r\n"
+    "{PlayerName}先生对珀布莉\r\n"
     "是怎么想的呢？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedOrangeHeartRepeatConversation[] =
     "珀布莉总是被大家说\r\n"
     "像个小孩子一样。{Press}\p"
-    "{Player}先生也这么想吧？{Press}";
+    "{PlayerName}先生也这么想吧？{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartFirstConversation[] =
-    "啊，{Player}先生！{Press}\p"
-    "……{Player}先生，\r\n"
+    "啊，{PlayerName}先生！{Press}\p"
+    "……{PlayerName}先生，\r\n"
     "会把珀布莉当作大人来对待吧。{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_UnmarriedRedHeartRepeatConversation[] =
     "珀布莉一直以来都只喜欢\r\n"
     "会出风头的人，{Press}\p"
     "但现在觉得，\r\n"
-    "像{Player}先生一样\r\n"
+    "像{PlayerName}先生一样\r\n"
     "内敛的人也很棒呢♡{Press}";
 
 const char gText_NPCEvent_Popuri_DialogueAndGiftResponses_PoultryFarmBedroomFirstConversation[] =

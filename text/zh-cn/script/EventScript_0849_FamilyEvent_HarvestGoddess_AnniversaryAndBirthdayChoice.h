@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_OpeningQuestion[] =
-    "{Player}亲，\r\n"
+    "{PlayerName}亲，\r\n"
     "你知道今天是什么日子吗？{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_HarvestGoddessBirthdayChoice[] =
@@ -18,7 +18,7 @@ const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_Incorre
 
 const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_CorrectAnniversaryResponse[] =
     "不可能会忘记的呢。\r\n"
-    "对了对了，我给{Player}亲\r\n"
+    "对了对了，我给{PlayerName}亲\r\n"
     "准备了礼物哦。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_ImmediateGiftDelivery[] =
@@ -29,6 +29,6 @@ const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_HandsOc
     "先把手上东西收起来哦。{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_IncorrectPlayerBirthdayResponse[] =
-    "{Player}亲的生日？\r\n"
+    "{PlayerName}亲的生日？\r\n"
     "啊，是吗。\r\n"
     "再见啦——{Press}";

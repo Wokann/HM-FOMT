@@ -3,6 +3,6 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_ThereAreSoM
     "hübsche Pferde. {Press}";
 
 const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_May_HorseIsGoingToRunToo[] =
-    "{Horse} \r\n"
+    "{HorseName} \r\n"
     "geht auch an den \r\n"
     "Start, oder?{Press}";

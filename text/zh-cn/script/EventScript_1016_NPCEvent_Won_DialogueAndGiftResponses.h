@@ -79,7 +79,7 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipUpTo10
     "什么都有阿鲁哦。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To200FirstConversation[] =
-    "怎么了呢，{Player}。\r\n"
+    "怎么了呢，{PlayerName}。\r\n"
     "别傻站在那里，\r\n"
     "买点东西阿鲁。{Press}";
 
@@ -89,11 +89,11 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To2
     "付款的人阿鲁。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200FirstConversation[] =
-    "哦哦，{Player}！\r\n"
+    "哦哦，{PlayerName}！\r\n"
     "你来啦阿鲁。\r\n"
     "慢慢看就行。{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200RepeatConversation[] =
     "几乎没有客人来呢。\r\n"
     "会来的人只有\r\n"
-    "{Player}呢。{Press}";
+    "{PlayerName}呢。{Press}";

@@ -75,7 +75,7 @@ char const gText_Frisbee_DogNoLongerWantsToPlay[] ALIGN(4) =
 char const gText_Frisbee_FoundItem[] ALIGN(4) =
     "\p"
     "You found a\r\n"
-    "{Player}{Press}";
+    "{PlayerName}{Press}";
 
 char const gText_Frisbee_FoundNothing[] ALIGN(4) =
     "\p"

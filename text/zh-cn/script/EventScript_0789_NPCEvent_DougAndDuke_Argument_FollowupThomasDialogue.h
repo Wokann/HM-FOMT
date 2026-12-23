@@ -3,7 +3,7 @@ const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFig
     "毕竟我也想开心地用餐。{Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_StoppedFight_RepeatTalk_ThomasThanksPlayer[] =
-    "多亏{Player}君，\r\n"
+    "多亏{PlayerName}君，\r\n"
     "看来好好吃一顿饭了。{Press}";
 
 const char gText_NPCEvent_DougAndDuke_Argument_FollowupThomasDialogue_NotIntervened_FirstTalk_ThomasWondersWhatCausedFight[] =

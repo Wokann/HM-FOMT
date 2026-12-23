@@ -4,7 +4,7 @@ const char gText_FamilyEvent_Elli_ChildFirstSteps_ElliRevealsSurprise[] =
 
 const char gText_FamilyEvent_Elli_ChildFirstSteps_ElliCallsChildToShowPlayer[] =
     "Come here, \r\n"
-    "{Baby}.{Press}";
+    "{ChildName}.{Press}";
 
 const char gText_FamilyEvent_Elli_ChildFirstSteps_ChildCallsPlayerBeforeWalking[] =
     "Da-da.{Press}";

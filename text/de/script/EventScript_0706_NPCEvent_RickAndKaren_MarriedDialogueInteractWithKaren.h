@@ -10,5 +10,5 @@ const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithKaren_RickExpr
 
 const char gText_NPCEvent_RickAndKaren_MarriedDialogueInteractWithKaren_KarenAsksRickNotToEmbarrassHerBeforePlayer[] =
     "Hör auf, mich vor\r\n"
-    "{Player} verlegen\r\n"
+    "{PlayerName} verlegen\r\n"
     " zu machen!{Press}";

@@ -19,7 +19,7 @@ const char gText_NPCEvent_Jeff_BloodTypeCorrection_JeffFallsSilent[] =
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorAsksPlayerWhatIsWrong[] =
     "Was ist los, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Jeff_BloodTypeCorrection_DoctorApologizesPlayerOverheard[] =
     "Hast du uns aus dem\r\n"

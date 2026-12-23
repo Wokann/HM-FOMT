@@ -4,7 +4,7 @@ const char gText_LoveEvent_Ann_01_BlackHeart_AnnWelcomesPlayer[] =
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksIfPlayerIsNew[] =
     "Ich denke nicht, dass ich\r\n"
     "dich schon mal gesehen habe.\r\n"
-    "Du bist, {Player}?{Press}";
+    "Du bist, {PlayerName}?{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnRecognizesNewFarmer[] =
     "Ich wusste es! Der\r\n"
@@ -18,7 +18,7 @@ const char gText_LoveEvent_Ann_01_BlackHeart_DougIntroducesHimself[] =
     "Hi. Ich bin Doug. {Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksWhyPlayerVisited[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Willst du etwas essen?{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksPlayerToWait[] =
@@ -63,14 +63,14 @@ const char gText_LoveEvent_Ann_01_BlackHeart_DougServesMeal[] =
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnPassesMealToPlayer[] =
     "Bitte sehr, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_DougAsksHowMealTastes[] =
     "Wie schmeckt es dir?{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnAsksIfPlayerLikesMeal[] =
     "Magst du es, \r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_DougInvitesPlayerToReturn[] =
     "Nimm dir ruhig noch\r\n"
@@ -93,7 +93,7 @@ const char gText_LoveEvent_Ann_01_BlackHeart_DougSaysFarmWorkNeedsFood[] =
     "ordentlich zuschlägst! {Press}\p"
     "Ich habe entschieden,\r\n"
     "dass ich dich mag, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Ann_01_BlackHeart_AnnWaivesPayment[] =
     "Du musst nicht bezahlen.\r\n"

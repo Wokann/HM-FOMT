@@ -18,13 +18,13 @@ const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_ItsYourBirthday
     "It's your birthday.";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday.";
+    "{ChildName}'s birthday.";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_VeryFunnySometimesIThinkYou[] =
     "Very funny. Sometimes I \r\n"
     "think you really are like a \r\n"
     "character in a novel.{Press}\p"
-    "It's {Baby}'s\r\n"
+    "It's {ChildName}'s\r\n"
     "birthday, of course.{Press}";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
@@ -35,13 +35,13 @@ const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_WhatAreYouTalki
     "What are you talking about!?\r\n"
     "I can't believe you've \r\n"
     "forgotten it's{Press}\r\n"
-    "{Baby}'s birthday!{Press}";
+    "{ChildName}'s birthday!{Press}";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_YoureAGraetFatherNickNameThanks[] =
     "You're a graet father,\r\n"
-    "{NickName}. {Press}\p"
+    "{PlayerNickname}. {Press}\p"
     "Thanks for remembering \r\n"
-    "{Baby}'s birthday.{Press}";
+    "{ChildName}'s birthday.{Press}";
 
 const char gText_FamilyEvent_Mary_BabyBirthdayDateDialogueChoice_ItsNoFunHavingYourBirthday[] =
     "It's no fun having your \r\n"

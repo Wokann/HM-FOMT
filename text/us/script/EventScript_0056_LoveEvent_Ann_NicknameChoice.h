@@ -2,7 +2,7 @@ const char gText_LoveEvent_Ann_Nickname_AnnIntroducesNicknameChoice[] =
     "I always imagined calling my\r\n"
     "husband a cute nickname. {Press}\r\n"
     "What should I call you, \r\n"
-    "{Player}? {Press}";
+    "{PlayerName}? {Press}";
 
 const char gText_LoveEvent_Ann_Nickname_ChoiceUsePlayerName[] =
     "Just my name";
@@ -17,11 +17,11 @@ const char gText_LoveEvent_Ann_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Ann_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnConfirmsSelectedNickname[] =
     "It's set, then.\r\n"
-    "{NickName}, it is!{Press}";
+    "{PlayerNickname}, it is!{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnRejectsUnsuitableNickname[] =
     "Can't you think of \r\n"
@@ -31,10 +31,10 @@ const char gText_LoveEvent_Ann_Nickname_AnnRejectsUnsuitableNickname[] =
 const char gText_LoveEvent_Ann_Nickname_AnnConfirmsCustomNickname[] =
     "Good idea! From now on, \r\n"
     "I'll call you \r\n"
-    "{NickName}!{Press}";
+    "{PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnAsksToContinueInnWork[] =
-    "{NickName}...\r\n"
+    "{PlayerNickname}...\r\n"
     "There's something I want\r\n"
     "to ask you...{Press}\r\n"
     "Although we're married now,\r\n"
@@ -49,7 +49,7 @@ const char gText_LoveEvent_Ann_Nickname_ChoiceDeclineInnWork[] =
     "No";
 
 const char gText_LoveEvent_Ann_Nickname_AnnThanksPlayerForPermission[] =
-    "Thanks, {NickName}!{Press}";
+    "Thanks, {PlayerNickname}!{Press}";
 
 const char gText_LoveEvent_Ann_Nickname_AnnAnticipatesNewLife[] =
     "Tomorrow is the first day\r\n"

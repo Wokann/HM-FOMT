@@ -3,13 +3,13 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_Introduction[] =
     "我听说最近有新人来牧场了，\r\n"
     "就是你对吧。{Press}\p"
     "哼嗯～\r\n"
-    "是叫{Player}君啊。\r\n"
+    "是叫{PlayerName}君啊。\r\n"
     "我叫卡莲，请多指教哦。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseBirthdayGiftResponse[] =
     "哎，生日礼物吗？\r\n"
     "哇，好开心！\r\n"
-    "最喜欢{NickName}了♡{Press}";
+    "最喜欢{PlayerNickname}了♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseBirthdayGiftResponse[] =
     "呜哇，真的吗？\r\n"
@@ -23,7 +23,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseAccessoryOr
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseAccessoryOrCosmeticBirthdayGiftResponse[] =
     "咦，真的可以吗？{Press}\p"
-    "没想到会从{Player}先生\r\n"
+    "没想到会从{PlayerName}先生\r\n"
     "这里收到礼物呢！{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryOrCosmeticBirthdayGiftResponse[] =
@@ -33,7 +33,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryOrCos
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSpecialFavoriteGiftResponse[] =
     "呜哇，真的吗？\r\n"
-    "跟{NickName}结婚\r\n"
+    "跟{PlayerNickname}结婚\r\n"
     "真是太好了♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseSpecialFavoriteGiftResponse[] =
@@ -43,7 +43,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseSpecialF
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFavoriteGiftResponse[] =
     "哇～谢谢。\r\n"
-    "{NickName}真的很体贴呢。{Press}";
+    "{PlayerNickname}真的很体贴呢。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseFavoriteGiftResponse[] =
     "呜哇，\r\n"
@@ -51,7 +51,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseFavorite
     "我非常喜欢这个哦。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseLikedGiftResponse[] =
-    "谢、谢谢，{NickName}。\r\n"
+    "谢、谢谢，{PlayerNickname}。\r\n"
     "我非常开心哦。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseLikedGiftResponse[] =
@@ -62,7 +62,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NeutralGiftThanks[] =
     "谢谢。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseDislikedGiftResponse[] =
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "你不知道我讨厌这个吗？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseDislikedGiftResponse[] =
@@ -93,12 +93,12 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_NonPlayerSpouseUnfavora
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseAccessoryGiftResponse[] =
     "咦，送给我？为什么？\r\n"
-    "{NickName}可真是的，\r\n"
+    "{PlayerNickname}可真是的，\r\n"
     "这么突然。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseAccessoryGiftResponse[] =
     "咦，可以吗？\r\n"
-    "{Player}先生……\r\n"
+    "{PlayerName}先生……\r\n"
     "谢谢……{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryGiftResponse[] =
@@ -108,11 +108,11 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedAccessoryGiftR
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseCosmeticGiftResponse[] =
     "咦，送给我？为什么？\r\n"
-    "{NickName}可真是的……{Press}\p"
+    "{PlayerNickname}可真是的……{Press}\p"
     "谢谢。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseCosmeticGiftResponse[] =
-    "{Player}先生……\r\n"
+    "{PlayerName}先生……\r\n"
     "谢谢……{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedCosmeticGiftResponse[] =
@@ -161,7 +161,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SpringThanksgivingAfter
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_ProposalAcceptedResponse[] =
     "等……等一下……\r\n"
     "这里不太适合，\r\n"
-    "我们去{Player}君家里吧。{Press}";
+    "我们去{PlayerName}君家里吧。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseBlueFeatherResponse[] =
     "嘿，终于想要结婚啦。\r\n"
@@ -172,7 +172,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_IneligibleBlueFeatherRe
     "我还完全没有那种打算。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_StarryNightInvitationPrompt[] =
-    "我说，{Player}君！\r\n"
+    "我说，{PlayerName}君！\r\n"
     "你知道明天是星夜祭吧？{Press}\p"
     "下午６点会在我家举办派对，\r\n"
     "如果可以的话就过来吧。{Press}";
@@ -224,7 +224,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePr
     "所以艾丽跟多特好像都会过来。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhousePregnancyBirthImminentRepeatConversation[] =
-    "{NickName}明天\r\n"
+    "{PlayerNickname}明天\r\n"
     "也要留在家里哦。\r\n"
     "今天也要早点回来呀♡{Press}";
 
@@ -234,7 +234,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseCh
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildNewbornRepeatConversation[] =
     "这孩子老是在晚上哭，\r\n"
     "搞得人完全睡眠不足。{Press}\p"
-    "看到{NickName}睡得这么熟，\r\n"
+    "看到{PlayerNickname}睡得这么熟，\r\n"
     "都想叫醒你了。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildGrowingFirstConversation[] =
@@ -250,7 +250,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseCh
     "小孩会越长越大呢。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildBeforeFirstStepsRepeatConversation[] =
-    "现在小{Baby}在\r\n"
+    "现在小{ChildName}在\r\n"
     "练习站起来走路哟。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingEarlyFirstConversation[] =
@@ -260,7 +260,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseCh
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingEarlyRepeatConversation[] =
     "稍微不注意的话，\r\n"
     "就不知会跑去哪里……{Press}\p"
-    "小{Baby}\r\n"
+    "小{ChildName}\r\n"
     "一～直都在活动啊。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingLaterFirstConversation[] =
@@ -273,7 +273,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseCh
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseChildWalkingLaterRepeatConversation[] =
     "看来我越来越习惯\r\n"
     "自己身为母亲这件事了。{Press}\p"
-    "……有{Baby}在，\r\n"
+    "……有{ChildName}在，\r\n"
     "真的太好了。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseBelowGreenHeartFirstConversation[] =
@@ -311,7 +311,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseYe
     "我现在在想做什么菜好。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseYellowHeartAfternoonRepeatConversation[] =
-    "不过，其实{NickName}更\r\n"
+    "不过，其实{PlayerNickname}更\r\n"
     "擅长做菜吧？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseOrangeHeartMorningFirstConversation[] =
@@ -331,7 +331,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseOr
     "做菜也很幸福哦。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartMorningFirstConversation[] =
-    "早安，{NickName}♡\r\n"
+    "早安，{PlayerNickname}♡\r\n"
     "啊～\r\n"
     "今天也是个清爽的早晨啊。{Press}";
 
@@ -341,7 +341,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRe
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonFirstConversation[] =
     "我现在呢，\r\n"
-    "正在给{NickName}\r\n"
+    "正在给{PlayerNickname}\r\n"
     "考虑菜单呢♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRedHeartAfternoonRepeatConversation[] =
@@ -349,7 +349,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseFarmhouseRe
     "嗯～真烦恼啊♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketPregnancyFirstConversation[] =
-    "啊，{NickName}。\r\n"
+    "啊，{PlayerNickname}。\r\n"
     "欢迎。{Press}\p"
     "我知道肚子里有宝宝，\r\n"
     "所以不会勉强的。{Press}";
@@ -359,14 +359,14 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarket
     "我没事的，放心吧♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketAfterChildbirthFirstConversation[] =
-    "{NickName}，\r\n"
+    "{PlayerNickname}，\r\n"
     "欢迎。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketAfterChildbirthRepeatConversation[] =
-    "小{Baby}\r\n"
+    "小{ChildName}\r\n"
     "有没有乖乖的呢？{Press}\p"
     "回家以后记得\r\n"
-    "告诉{Baby}，\r\n"
+    "告诉{ChildName}，\r\n"
     "妈妈很快就回家哟。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketBelowGreenHeartFirstConversation[] =
@@ -377,7 +377,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarket
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketGreenHeartFirstConversation[] =
     "欢迎。\r\n"
-    "什么啊，是{NickName}吗。{Press}";
+    "什么啊，是{PlayerNickname}吗。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketGreenHeartRepeatConversation[] =
     "我很忙，所以别管我啊。\r\n"
@@ -385,7 +385,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarket
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketYellowHeartFirstConversation[] =
     "欢迎。\r\n"
-    "啊，{NickName}。\r\n"
+    "啊，{PlayerNickname}。\r\n"
     "怎么了？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketYellowHeartRepeatConversation[] =
@@ -396,14 +396,14 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarket
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketOrangeHeartFirstConversation[] =
     "欢迎光临。\r\n"
-    "{NickName}，怎么了？{Press}";
+    "{PlayerNickname}，怎么了？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketOrangeHeartRepeatConversation[] =
     "是来看我的吗？\r\n"
     "没事的，我在好好帮忙哦。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketRedHeartFirstConversation[] =
-    "嗨，{NickName}。\r\n"
+    "嗨，{PlayerNickname}。\r\n"
     "慢慢看吧。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarketRedHeartRepeatConversation[] =
@@ -412,11 +412,11 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerSpouseSupermarket
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseFirstConversation[] =
     "哎呀你好，\r\n"
-    "{Player}先生。{Press}\p"
+    "{PlayerName}先生。{Press}\p"
     "我星期天都会在老家帮忙的。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpousePlayerSingleSunnyRepeatConversation[] =
-    "{Player}先生\r\n"
+    "{PlayerName}先生\r\n"
     "为什么不结婚呢？{Press}\p"
     "有妻子的话，牧场那边\r\n"
     "也会轻松一些的吧？{Press}";
@@ -429,29 +429,29 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_RivalSpouseRainyRepeatC
     "会让人担心家里的鸡呢……{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipFirstConversation[] =
-    "你好，{Player}君。{Press}";
+    "你好，{PlayerName}君。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherLowFriendshipRepeatConversation[] =
     "怎么了？\r\n"
     "有什么事吗？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherMediumFriendshipFirstConversation[] =
-    "嗨，{Player}君。{Press}";
+    "嗨，{PlayerName}君。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherMediumFriendshipRepeatConversation[] =
     "看起来还是那么忙呢。\r\n"
     "身体状况还好吗？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherHighFriendshipFirstConversation[] =
-    "这不是{Player}君吗。\r\n"
+    "这不是{PlayerName}君吗。\r\n"
     "最近还好吗？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerMarriedOtherHighFriendshipRepeatConversation[] =
-    "{Player}君很厉害呢。\r\n"
+    "{PlayerName}君很厉害呢。\r\n"
     "经营牧场很不容易的哦。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerFianceSupermarketFirstConversation[] =
-    "啊，{Player}君。\r\n"
+    "啊，{PlayerName}君。\r\n"
     "怎么了？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PlayerFianceSupermarketRepeatConversation[] =
@@ -491,7 +491,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketGre
     "真让人头疼啊。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketYellowHeartFirstConversation[] =
-    "啊，{Player}君！\r\n"
+    "啊，{PlayerName}君！\r\n"
     "最近状况如何？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketYellowHeartRepeatConversation[] =
@@ -508,7 +508,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketOra
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketRedHeartFirstConversation[] =
     "回过神来才发现，\r\n"
     "最近总是在想着\r\n"
-    "{Player}君的事呢♡{Press}";
+    "{PlayerName}君的事呢♡{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedSupermarketRedHeartRepeatConversation[] =
     "开玩笑的。\r\n"
@@ -532,7 +532,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedNorthSideTownE
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedMineralBeachFirstConversation[] =
     "晚上好。\r\n"
-    "{Player}君喜欢海吗？{Press}";
+    "{PlayerName}君喜欢海吗？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedMineralBeachRepeatConversation[] =
     "我喜欢晚上的海。\r\n"
@@ -563,7 +563,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_UnmarriedGotzHouseRepea
     "我跟樵夫叔叔也很合得来。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownLowFriendshipFirstConversation[] =
-    "你好，{Player}先生。{Press}\p"
+    "你好，{PlayerName}先生。{Press}\p"
     "养鸡场的工作很辛苦呢。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownLowFriendshipRepeatConversation[] =
@@ -573,7 +573,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownLowFriends
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownMediumFriendshipFirstConversation[] =
     "哎呀，你好。\r\n"
-    "{Player}先生。{Press}";
+    "{PlayerName}先生。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownMediumFriendshipRepeatConversation[] =
     "可以听我说吗？{Press}\p"
@@ -582,16 +582,16 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownMediumFrie
     "就会把我丢在一边。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownHighFriendshipFirstConversation[] =
-    "{Player}先生，\r\n"
+    "{PlayerName}先生，\r\n"
     "最近还好吗？{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_SouthSideTownHighFriendshipRepeatConversation[] =
-    "像{Player}先生\r\n"
+    "像{PlayerName}先生\r\n"
     "这样的人做丈夫的话，\r\n"
     "想必会很可靠吧。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseMorningFirstConversation[] =
-    "早上好，{Player}先生。{Press}";
+    "早上好，{PlayerName}先生。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseMorningRepeatConversation[] =
     "在养鸡场帮忙之后，\r\n"
@@ -599,7 +599,7 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseMorning
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseAfternoonFirstConversation[] =
     "你好，\r\n"
-    "{Player}先生。{Press}";
+    "{PlayerName}先生。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseAfternoonRepeatConversation[] =
     "我现在每天都在吃蛋类的菜哦。\r\n"
@@ -608,13 +608,13 @@ const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseAfterno
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseEveningFirstConversation[] =
     "晚上好，\r\n"
-    "{Player}先生。{Press}";
+    "{PlayerName}先生。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseEveningRepeatConversation[] =
-    "{Player}先生\r\n"
+    "{PlayerName}先生\r\n"
     "也要早点回家，\r\n"
     "不然明天会很辛苦的。{Press}";
 
 const char gText_NPCEvent_Karen_DialogueAndGiftResponses_PoultryFarmHouseSecondFloorConversation[] =
-    "{Player}先生，\r\n"
+    "{PlayerName}先生，\r\n"
     "路上小心啊。{Press}";

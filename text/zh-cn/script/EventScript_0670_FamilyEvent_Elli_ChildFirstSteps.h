@@ -1,9 +1,9 @@
 const char gText_FamilyEvent_Elli_ChildFirstSteps_ElliRevealsSurprise[] =
-    "呵呵，{NickName}。\r\n"
+    "呵呵，{PlayerNickname}。\r\n"
     "我想让你看看这个。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildFirstSteps_ElliCallsChildToShowPlayer[] =
-    "小{Baby}。\r\n"
+    "小{ChildName}。\r\n"
     "过来～{Press}";
 
 const char gText_FamilyEvent_Elli_ChildFirstSteps_ChildCallsPlayerBeforeWalking[] =

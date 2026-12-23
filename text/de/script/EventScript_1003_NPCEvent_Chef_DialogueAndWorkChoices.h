@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_Introduction[] =
     "Hallo...\r\n"
-    "Du bist{Player}?{Press}\p"
+    "Du bist{PlayerName}?{Press}\p"
     "Ich bin Chef, budum.\r\n"
     "Willkommen, budum.{Press}";
 
@@ -158,7 +158,7 @@ const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship051To10
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship101To150FirstConversationHappyPlayerVisited[] =
     "Oh, es ist \r\n"
-    "{Player}, budum!{Press}";
+    "{PlayerName}, budum!{Press}";
 
 const char gText_NPCEvent_Chef_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationFeelsHappyAroundPlayer[] =
     "Ich weiß nicht warum,\r\n"

@@ -94,7 +94,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_BlueFeatherAdviceAboutPr
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GameCubeLinkEquipmentQualityReport[] =
     "Ich höre, dass die\r\n"
     "Möbel dort auf der  \r\n"
-    "{Place2} alle{Press}\r\n"
+    "{LinkPartnerFarmName} alle{Press}\r\n"
     "erste Klasse sind. Du \r\n"
     "solltest sie dir ansehen.{Press}";
 
@@ -119,7 +119,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseClosedHoursRepe
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipFirstConversationGreeting[] =
     "Was willst du, {Press}\p"
-    "{Player}?\r\n"
+    "{PlayerName}?\r\n"
     "Mach dir nichts draus, \r\n"
     "ich bin immer so. {Press}";
 
@@ -180,14 +180,14 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshi
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipFirstConversationEncouragesPlayer[] =
     "Arbeitest du gut,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipRepeatConversationEncouragesFarmExpansion[] =
     "Sieh zu, dass du die \r\n"
     "Farm ausbaust!{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventFirstConversationEnjoysSummit[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Du magst es hier?{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationRecallsLostFamily[] =
@@ -202,7 +202,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPa
     "Sei du auch vorsichtig!{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventFirstConversationGreeting[] =
-    "Oh, du bist's,{Player}.{Press}";
+    "Oh, du bist's,{PlayerName}.{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventRepeatConversationWarnsAboutNightfall[] =
     "Wenn du nicht bald den \r\n"

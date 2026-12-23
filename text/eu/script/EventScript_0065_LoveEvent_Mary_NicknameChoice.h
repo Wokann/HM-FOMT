@@ -18,10 +18,10 @@ const char gText_LoveEvent_Mary_Nickname_ChoiceCustomNickname[] =
     "Other";
 
 const char gText_LoveEvent_Mary_Nickname_PlayerNameNicknameValue[] =
-    "{Player}";
+    "{PlayerName}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryConfirmsSelectedNickname[] =
-    ".......{NickName}.\r\n"
+    ".......{PlayerNickname}.\r\n"
     "I like the sound of it!{Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryRequestsAnotherNickname[] =
@@ -30,7 +30,7 @@ const char gText_LoveEvent_Mary_Nickname_MaryRequestsAnotherNickname[] =
 
 const char gText_LoveEvent_Mary_Nickname_MaryConfirmsCustomNickname[] =
     "I like the sound of that!\r\n"
-    "{NickName}, it is!{Press}";
+    "{PlayerNickname}, it is!{Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryAsksToContinueLibraryWork[] =
     "You don't mind if I continue\r\n"
@@ -38,7 +38,7 @@ const char gText_LoveEvent_Mary_Nickname_MaryAsksToContinueLibraryWork[] =
     "do you? {Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryThanksPlayerForPermission[] =
-    "Thanks, {NickName}. {Press}";
+    "Thanks, {PlayerNickname}. {Press}";
 
 const char gText_LoveEvent_Mary_Nickname_MaryAnticipatesNewLife[] =
     "Tomorrow is the first day\r\n"

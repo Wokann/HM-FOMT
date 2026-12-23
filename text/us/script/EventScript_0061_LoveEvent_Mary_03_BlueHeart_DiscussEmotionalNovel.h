@@ -5,7 +5,7 @@ const char gText_LoveEvent_Mary_03_BlueHeart_MaryMovedToTearsByNovel[] =
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryGreetsPlayer[] =
     "Ah, hello, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryEmbarrassedPlayerSawHerCry[] =
     "I hope you didn't see me\r\n"
@@ -67,4 +67,4 @@ const char gText_LoveEvent_Mary_03_BlueHeart_MaryExplainsPlayersResponseToNovel[
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryReturnsToLibraryWithoutGift[] =
     "I have to get back now...\r\n"
-    "Bye, {Player}!{Press}";
+    "Bye, {PlayerName}!{Press}";

@@ -2,7 +2,7 @@ const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenMistakesNauseaForHang
     "I feel kind of nauseous...\r\n"
     "I wonder if I drank too much\r\n"
     "last night?{Press}\p"
-    "{NickName}, will you\r\n"
+    "{PlayerNickname}, will you\r\n"
     "take me to the Clinic?{Press}";
 
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenThanksPlayerForConcern[] =

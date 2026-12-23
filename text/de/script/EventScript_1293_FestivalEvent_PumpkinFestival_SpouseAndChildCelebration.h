@@ -2,7 +2,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIn
     "Heute ist das Kürbis- \r\n"
     "festival, also habe ich\r\n"
     "Leckereien für {Press}\r\n"
-    "{Baby}\r\n"
+    "{ChildName}\r\n"
     "und dich gemacht. {Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithWalkingChild[] =
@@ -10,7 +10,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriI
     "festival. {Press}\p"
     "Ich habe eine Menge\r\n"
     "Süßigkeiten für\r\n"
-    "{Baby}{Press}\r\n"
+    "{ChildName}{Press}\r\n"
     "und dich gemacht.{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithWalkingChild[] =
@@ -29,7 +29,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInt
     "festival, darum haben Oma\r\n"
     "und ich eine Menge {Press}\r\n"
     "Leckereien für dich und\r\n"
-    "{Baby} gemacht.{Press}";
+    "{ChildName} gemacht.{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =
     "Ga-ga!{Press}";
@@ -64,7 +64,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerW
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithoutWalkingChild[] =
     "Heute ist das Kürbis- \r\n"
     "festival, also habe ich\r\n"
-    "Süßes für {Baby}{Press}\r\n"
+    "Süßes für {ChildName}{Press}\r\n"
     "und dich gemacht. Ich\r\n"
     "hoffe, sie schmecken...{Press}";
 
@@ -72,7 +72,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriI
     "Heute ist das Kürbis- \r\n"
     "festival. {Press}\p"
     "Ich habe eine Menge\r\n"
-    "Süßigkeiten für {Baby}\r\n"
+    "Süßigkeiten für {ChildName}\r\n"
     "und dich gemacht. {Press}\r\n"
     "Esst alles auf!{Press}";
 

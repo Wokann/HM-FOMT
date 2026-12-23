@@ -94,7 +94,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_GameCubeLinkForgetMeNo
     "は超一流なんだ。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicFirstConversation[] =
-    "やあ、{Player}くん。\r\n"
+    "やあ、{PlayerName}くん。\r\n"
     "結婚生活はどうだい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_ElliPlayerSpouseClinicRepeatConversation[] =
@@ -111,7 +111,7 @@ const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_BeforeRivalEvent1Clini
     "お金は取るけどね。{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicFirstConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "体の方は大丈夫かい？{Press}";
 
 const char gText_NPCEvent_Doctor_DialogueAndGiftResponses_AfterRivalEvent1ClinicRepeatConversation[] =

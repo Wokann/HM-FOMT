@@ -14,7 +14,7 @@ const char gText_FestivalEvent_FallHorseRace_Invitation_HorseTooYoung[] =
     "hast, mach mit.{Press}";
 
 const char gText_FestivalEvent_FallHorseRace_Invitation_EligibleAdultHorseInvitation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Morgen sind die Pferderennen\r\n"
     "auf dem Rosenplatz. {Press}\p"
     "Bist du dabei?{Press}";
@@ -27,7 +27,7 @@ const char gText_FestivalEvent_FallHorseRace_Invitation_DeclineEntryChoice[] =
 
 const char gText_FestivalEvent_FallHorseRace_Invitation_ThomasTakesHorseForEntry[] =
     "Wenn das so ist, nehme\r\n"
-    "ich {Horse} nun mit.\r\n"
+    "ich {HorseName} nun mit.\r\n"
     "Sei morgen um 10 Uhr hier!{Press}";
 
 const char gText_FestivalEvent_FallHorseRace_Invitation_ThomasEncouragesAttendanceAfterDecline[] =

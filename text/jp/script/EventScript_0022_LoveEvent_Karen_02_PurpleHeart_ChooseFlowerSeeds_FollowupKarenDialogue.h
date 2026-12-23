@@ -4,6 +4,6 @@ const char gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_
 
 const char gText_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupKaren_UnfavorableChoice[] =
     "しかたないわ。\r\n"
-    "{Player}くんに選んでって\r\n"
+    "{PlayerName}くんに選んでって\r\n"
     "言ったのは、{Press}\r\n"
     "わたしなんだもの。{Press}";

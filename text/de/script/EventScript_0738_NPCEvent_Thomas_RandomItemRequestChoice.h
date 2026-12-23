@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasAsksPlayerForHelp[] =
-    "{Player}, ich hoffe,\r\n"
+    "{PlayerName}, ich hoffe,\r\n"
     "du kannst mir helfen.{Press}";
 
 const char gText_NPCEvent_Thomas_RandomItemRequestChoice_ThomasExplainsBoastingMatchWithNeighboringMayor[] =

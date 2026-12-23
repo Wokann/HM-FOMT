@@ -19,12 +19,12 @@ const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_ItsYourBirthday
     "It's your birthday.";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday.";
+    "{ChildName}'s birthday.";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_AreYouBecomingSenileAlreadyI[] =
     "Are you becoming senile \r\n"
     "already...? I hope not!{Press}\p"
-    "It's {Baby}'s\r\n"
+    "It's {ChildName}'s\r\n"
     "birthday, silly!{Press}";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
@@ -39,7 +39,7 @@ const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_ImFlatteredYour
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_OfCourseYouRememberBabyS[] =
     "Of course you remember\r\n"
-    "{Baby}'s birthday!\r\n"
+    "{ChildName}'s birthday!\r\n"
     "Who could forget their own{Press}\r\n"
     "son's birthday!{Press}";
 

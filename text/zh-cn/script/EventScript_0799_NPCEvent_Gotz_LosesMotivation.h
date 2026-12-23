@@ -3,7 +3,7 @@ const char gText_NPCEvent_Gotz_LosesMotivation_GotzLamentsLossOfMotivation[] =
     "完全没有干劲～！！{Press}";
 
 const char gText_NPCEvent_Gotz_LosesMotivation_GotzApologizesForStartlingPlayer[] =
-    "怎么，是{Player}啊……\r\n"
+    "怎么，是{PlayerName}啊……\r\n"
     "看来好像吓到你了。{Press}\p"
     "抱歉。{Press}";
 

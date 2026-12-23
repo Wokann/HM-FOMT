@@ -1,6 +1,6 @@
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnFeelsUnwellAtFarmhouse[] =
     "うう～、気持ち悪いよ～。\r\n"
-    "{NickName}、病院まで\r\n"
+    "{PlayerNickname}、病院まで\r\n"
     "いっしょに行ってくれない？{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnThanksPlayerForConcern[] =
@@ -24,12 +24,12 @@ const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnAcknowledgesPregnancy[] =
     "うん。{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnMarvelsAtHavingBaby[] =
-    "{NickName}、赤ちゃん\r\n"
+    "{PlayerNickname}、赤ちゃん\r\n"
     "だって。わたし、うれしい！{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnLooksForwardToTellingDoug[] =
     "父さんにも知らせなきゃ♡\r\n"
-    "かえろっ、{NickName}。{Press}";
+    "かえろっ、{PlayerNickname}。{Press}";
 
 const char gText_FamilyEvent_Ann_PregnancyDiscovery_AnnReflectsOnBecomingMother[] =
     "もうすぐ、お父さんか…\r\n"

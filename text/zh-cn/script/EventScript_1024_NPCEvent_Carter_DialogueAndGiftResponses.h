@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction[] =
     "哦呀，\r\n"
-    "你是{Player}君对吧？{Press}\p"
+    "你是{PlayerName}君对吧？{Press}\p"
     "我从托马斯先生那里听说过你的\r\n"
     "事。{Press}\p"
     "我的名字叫卡特，\r\n"
@@ -73,7 +73,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_CommentsOnBlueFeather[
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkGeneralUpdateDialogue[] =
     "我偶然听说，\r\n"
-    "{Place2}牧场的那对夫妻\r\n"
+    "{LinkPartnerFarmName}牧场的那对夫妻\r\n"
     "感情好得让人羡慕呢。{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobAdvicePrompt[] =
@@ -120,7 +120,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFr
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation[] =
     "你好，\r\n"
-    "{Player}君。{Press}\p"
+    "{PlayerName}君。{Press}\p"
     "今天天气这么好，\r\n"
     "真是太好了呢。{Press}";
 
@@ -131,13 +131,13 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13Su
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyFirstConversation[] =
     "……啊啊，\r\n"
-    "{Player}君吗。\r\n"
+    "{PlayerName}君吗。\r\n"
     "今天下雨了呢。{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13NonSunnyRepeatConversation[] =
     "孩子们……\r\n"
     "看来还是不会来了呢。{Press}\p"
-    "{Player}君也早点回家……\r\n"
+    "{PlayerName}君也早点回家……\r\n"
     "防止感冒比较好哦。{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_StorytellingPrompt[] =
@@ -293,7 +293,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonAft
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentFirstConversation[] =
     "名叫克里夫的青年几乎每天都会\r\n"
     "来到教堂，说想要赎罪。{Press}\r\n"
-    "{Player}君你\r\n"
+    "{PlayerName}君你\r\n"
     "知道这件事吗？{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_ChurchLateAfternoonBeforeCliffEmploymentRepeatConversation[] =

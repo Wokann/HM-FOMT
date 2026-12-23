@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_Introduction[] =
     "Schön, dich\r\n"
     "kennen zu lernen!\r\n"
-    "Du bist {Player}?{Press}\p"
+    "Du bist {PlayerName}?{Press}\p"
     "Ich bin Nappy. \r\n"
     "Wie geht es dir, budum.{Press}";
 
@@ -142,7 +142,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To1
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationHappyPlayerVisited[] =
     "Heyyyy! Es ist\r\n"
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "Ich hatte gehofft, dass {Press}\r\n"
     "du kommen kannst!{Press}";
 

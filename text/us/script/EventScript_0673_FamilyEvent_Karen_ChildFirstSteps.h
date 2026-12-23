@@ -1,11 +1,11 @@
 const char gText_FamilyEvent_Karen_ChildFirstSteps_KarenRevealsSurprise[] =
-    "{NickName}!\r\n"
+    "{PlayerNickname}!\r\n"
     "Take a look at this.{Press}";
 
 const char gText_FamilyEvent_Karen_ChildFirstSteps_KarenCallsChildToShowPlayer[] =
     "Come here and show\r\n"
     "us what you can do, \r\n"
-    "{Baby}.{Press}";
+    "{ChildName}.{Press}";
 
 const char gText_FamilyEvent_Karen_ChildFirstSteps_ChildBabblesBeforeWalking[] =
     "Goo-goo.{Press}";

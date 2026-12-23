@@ -1,5 +1,5 @@
 const char gText_LocationInteraction_InspectPlayerCottageSign_CottageSign[] =
-    "{Player}的别墅\r\n"
+    "{PlayerName}的别墅\r\n"
     "{Press}";
 
 const char gText_LocationInteraction_InspectPlayerCottageSign_EmptyLotSign[] =

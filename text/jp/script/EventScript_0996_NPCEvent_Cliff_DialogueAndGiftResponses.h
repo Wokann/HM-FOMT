@@ -128,7 +128,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrI
     "だ！{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobSingleFirstConversation_EnjoysWork[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "果樹園の仕事も、なかなかいい\r\n"
     "もんだな。{Press}";
 
@@ -138,7 +138,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobSingl
     "だな。{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralFirstConversation_GreetsPlayer[] =
-    "よぉ、{Player}。\r\n"
+    "よぉ、{PlayerName}。\r\n"
     "どうしたんだ？{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralRepeatConversation_AsksAboutMarriedLife[] =
@@ -223,14 +223,14 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeI
     "………………………{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation[] =
-    "あ、{Player}。{Press}\p"
+    "あ、{PlayerName}。{Press}\p"
     "オレ、金がなくなってきたから\r\n"
     "…もう、町にいられなくなるか\r\n"
     "もしれないよ。{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpFirstConversation[] =
     "果樹園、がんばってるよ。\r\n"
-    "{Player}のおかげだ。{Press}";
+    "{PlayerName}のおかげだ。{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpRepeatConversation[] =
     "カーターさんが、仕事が見つか\r\n"

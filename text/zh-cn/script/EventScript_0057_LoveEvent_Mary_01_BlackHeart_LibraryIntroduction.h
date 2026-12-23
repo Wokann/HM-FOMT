@@ -17,12 +17,12 @@ const char gText_LoveEvent_Mary_01_BlackHeart_MaryAsksIfPlayerIsNew[] =
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryRecognizesNewFarmer[] =
     "啊啊！\r\n"
     "你是去了那个牧场的人呀！\r\n"
-    "嗯～是叫{Player}君呀。{Press}\r\n"
+    "嗯～是叫{PlayerName}君呀。{Press}\r\n"
     "我的名字叫玛丽哦。\r\n"
     "请多指教。{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryWelcomesPlayerToLibrary[] =
-    "啊，{Player}君。\r\n"
+    "啊，{PlayerName}君。\r\n"
     "你来了呢。{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryAppreciatesLibraryVisitor[] =
@@ -49,7 +49,7 @@ const char gText_LoveEvent_Mary_01_BlackHeart_MaryExplainsSheIsWritingNovel[] =
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryAcceptsPlayersHelp[] =
     "如果有想看的书的话，\r\n"
     "随时可以过来哦。{Press}\p"
-    "一定会有能为{Player}君\r\n"
+    "一定会有能为{PlayerName}君\r\n"
     "派上用场的书的。{Press}";
 
 const char gText_LoveEvent_Mary_01_BlackHeart_MaryAcceptsCautiousAdvice[] =

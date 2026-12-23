@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_Introduction[] =
-    "Du bist {Player}?{Press}\p"
+    "Du bist {PlayerName}?{Press}\p"
     "Ich bin Timid...budum...{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_TeaPartyUnavailableOutsideSpring[] =
@@ -144,11 +144,11 @@ const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship051To1
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship101To150RepeatConversationTrustsPlayer[] =
     "Ich vertraue dir, \r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationPraisesPlayersKindness[] =
     "Du bist so nett, \r\n"
-    "{Player}.{Press}";
+    "{PlayerName}.{Press}";
 
 const char gText_NPCEvent_Timid_DialogueAndWorkChoices_InteractionPrompt[] =
     "Möchtest du etwas?{Press}";

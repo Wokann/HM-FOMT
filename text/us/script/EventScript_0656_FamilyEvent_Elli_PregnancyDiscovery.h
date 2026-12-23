@@ -2,7 +2,7 @@ const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliFeelsIllAndRequestsClin
     "I think I might have \r\n"
     "come down with something...{Press}\p"
     "I feel sick to my stomach.{Press}\p"
-    "{NickName}, will you take\r\n"
+    "{PlayerNickname}, will you take\r\n"
     "me to the Clinic?{Press}";
 
 const char gText_FamilyEvent_Elli_PregnancyDiscovery_ElliThanksPlayerForConcern[] =

@@ -1,7 +1,7 @@
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenMistakesNauseaForHangoverAndRequestsClinicVisit[] =
     "あ～きもちわるぅ～\r\n"
     "昨日、飲みすぎたのかなぁ…{Press}\p"
-    "{NickName}、いっしょに\r\n"
+    "{PlayerNickname}、いっしょに\r\n"
     "病院まで行ってくれない？{Press}";
 
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenThanksPlayerForConcern[] =
@@ -34,7 +34,7 @@ const char gText_FamilyEvent_Karen_PregnancyDiscovery_KarenAnticipatesJeffsReact
     "父さんたちにも知らせなきゃ♡\r\n"
     "父さんが聞いたら、うれしくて\r\n"
     "泣きだすかもね。{Press}\p"
-    "{NickName}、かえろっか。{Press}";
+    "{PlayerNickname}、かえろっか。{Press}";
 
 const char gText_FamilyEvent_Karen_PregnancyDiscovery_PlayerReflectsOnFatherhood[] =
     "もうすぐ、お父さんか…\r\n"

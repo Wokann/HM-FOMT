@@ -1,5 +1,5 @@
 const char gText_FarmEvent_Livestock_DeathConsequences_RickChastisesPlayer[] =
-    "{Player}なら\r\n"
+    "{PlayerName}なら\r\n"
     "ちゃんと育ててくれると\r\n"
     "信じてたのに…{Press}\p"
     "これからは、\r\n"

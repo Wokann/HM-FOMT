@@ -106,7 +106,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownMorningCommentsOn
     "今天天气不错，真是太好了。{Press} ";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownAfternoonGoingShopping[] =
-    "哦哦，{Player}吗。\r\n"
+    "哦哦，{PlayerName}吗。\r\n"
     "老夫正要去买东西呢。{Press} ";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_TownEveningGoingToInn[] =
@@ -128,7 +128,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriends
     "找老夫有什么事啊。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies[] =
-    "哦哦，{Player}。\r\n"
+    "哦哦，{PlayerName}。\r\n"
     "老夫来买晚餐食材的。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipRepeatConversationRecallsShoppingAfterWifesDeath[] =
@@ -137,7 +137,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriend
     "不过现在已经完全习惯了。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageLowFriendshipFirstConversationAsksAboutWine[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "喝过这里的酒吗？{Press}\p"
     "如果还没有，\r\n"
     "就找机会试试看吧。。{Press}";
@@ -148,7 +148,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriage
     "也一点都不差……{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer[] =
-    "哦哦，{Player}。\r\n"
+    "哦哦，{PlayerName}。\r\n"
     "今天真是个舒适的夜晚啊。{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipRepeatConversationReflectsOnAge[] =
@@ -168,7 +168,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfte
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking[] =
     "嗯哼，\r\n"
-    "{Player}也是来爬山的吗。{Press}\p"
+    "{PlayerName}也是来爬山的吗。{Press}\p"
     "老夫每到星期四都会关闭店面，\r\n"
     "前去爬山。{Press}";
 

@@ -19,11 +19,11 @@ const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_Harri
 
 const char gText_NPCEvent_Harris_AjaLetterRejection_FollowupHarrisDialogue_HarrisThanksPlayerForHelpingHimMoveOn[] =
     "请不用那么在意。{Press}\p"
-    "我很感谢{Player}。{Press}\p"
+    "我很感谢{PlayerName}。{Press}\p"
     "因为多亏写了那封信，\r\n"
     "我才能得知这个结果。{Press}\p"
     "我已经决定放弃追安洁小姐了。{Press}\p"
     "因为你给过我建议，\r\n"
     "所以我来告诉\r\n"
-    "{Player}你一声。{Press}\p"
+    "{PlayerName}你一声。{Press}\p"
     "那么，要注意关好门窗哦……{Press}";

@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriRevealsSurprise[] =
-    "呐呐，{NickName}。\r\n"
+    "呐呐，{PlayerNickname}。\r\n"
     "发生很厉害的事情了哦。{Press}";
 
 const char gText_FamilyEvent_Popuri_ChildFirstSteps_PopuriCallsChildToShowPlayer[] =
     "嘿嘿～\r\n"
-    "小{Baby}～\r\n"
+    "小{ChildName}～\r\n"
     "过来～{Press}";
 
 const char gText_FamilyEvent_Popuri_ChildFirstSteps_ChildBabblesBeforeWalking[] =

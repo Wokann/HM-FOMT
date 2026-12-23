@@ -40,10 +40,10 @@ const char gText_FamilyEvent_Karen_Childbirth_KarenMarvelsAtBecomingMotherAndReq
     "考えてくれた？{Press}";
 
 const char gText_FamilyEvent_Karen_Childbirth_KarenApprovesBabyName[] =
-    "{Baby}かぁ。その名前、\r\n"
+    "{ChildName}かぁ。その名前、\r\n"
     "いつから考えてたの？{Press}";
 
 const char gText_FamilyEvent_Karen_Childbirth_PlayerCelebratesFatherhoodAndBaby[] =
     "今日からボクもお父さんだ！\r\n"
-    "{Baby}、元気に生まれて\r\n"
+    "{ChildName}、元気に生まれて\r\n"
     "きてくれてありがとう！{Press}";

@@ -55,7 +55,7 @@ const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonInvitesKarenTo
     "当然可以阿鲁。{Press}";
 
 const char gText_NPCEvent_WonAndKaren_FirstMeetingAtZacksHouse_WonOrdersPlayerOutOfWay[] =
-    "{Player}！\r\n"
+    "{PlayerName}！\r\n"
     "你挡道了阿鲁，\r\n"
     "让一下阿鲁！{Press}";
 

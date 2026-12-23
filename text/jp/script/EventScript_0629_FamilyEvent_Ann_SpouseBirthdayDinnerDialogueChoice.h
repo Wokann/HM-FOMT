@@ -21,7 +21,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_YourBirthday
     "ランの誕生日";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ItMayNotMatterToYou[] =
-    "…{NickName}にとっては、\r\n"
+    "…{PlayerNickname}にとっては、\r\n"
     "そんなに大切な事じゃなかった\r\n"
     "かも。{Press}\p"
     "大した事じゃないんだけど、\r\n"
@@ -31,7 +31,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IdBetterApol
     "後であやまっておこう…{Press}";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday[] =
-    "{NickName}、だいじょうぶ？\r\n"
+    "{PlayerNickname}、だいじょうぶ？\r\n"
     "仕事のしすぎだよ。ほら、\r\n"
     "これ食べて。{Press}\p"
     "ねぇ、ホントは分かっているん\r\n"
@@ -58,7 +58,7 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFu
     "今日はよくねむれそうだ…{Press}";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}の誕生日";
+    "{ChildName}の誕生日";
 
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_ItDoesntTakeMuchToRemember[] =

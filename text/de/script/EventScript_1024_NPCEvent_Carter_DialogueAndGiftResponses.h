@@ -1,5 +1,5 @@
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_Introduction[] =
-    "Bist du {Player}?{Press}\p"
+    "Bist du {PlayerName}?{Press}\p"
     "Ich habe von dir gehört.\r\n"
     "Von Thomas natürlich. \r\n"
     "Ich bin Carter. \r\n"
@@ -81,7 +81,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_CommentsOnBlueFeather[
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_GameCubeLinkGeneralUpdateDialogue[] =
     "Ich habe gehört, dass \r\n"
     "das Paar auf der \r\n"
-    "{Place2} sich sehr\r\n"
+    "{LinkPartnerFarmName} sich sehr\r\n"
     "gut versteht. {Press}\p"
     "So sagt man zumindest.{Press}";
 
@@ -130,7 +130,7 @@ const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownMorningFr
     "anfreundest, helfen sie dir.{Press}";
 
 const char gText_NPCEvent_Carter_DialogueAndGiftResponses_NorthSideTownAfter13SunnyFirstConversation[] =
-    "Hallo, {Player}. {Press}\p"
+    "Hallo, {PlayerName}. {Press}\p"
     "Welch wunderschöner\r\n"
     "Tag uns beschert ist. {Press}";
 

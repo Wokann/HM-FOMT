@@ -23,7 +23,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_DislikedGiftResponse[]
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_HatedGiftResponse[] =
     "Versuchst du, mich\r\n"
     "richtig wütend zu \r\n"
-    "machen, {Player}?{Press}";
+    "machen, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_FavorableAnimalResponse[] =
     "Ich schätze, wenn man auf\r\n"
@@ -62,7 +62,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_GameCubeForgetMeNotVal
     "Hast du vom Vergissmein-\r\n"
     "nicht-Tal gehört?{Press}\p"
     "Ich hörte, da ist jemand \r\n"
-    "namens {Passerby1},\r\n"
+    "namens {LinkPartnerPlayerName},\r\n"
     "der sehr berühmt ist. {Press}\p"
     "Ich würde ihn gerne treffen.{Press}";
 
@@ -85,7 +85,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownAfter16Co
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown13To16SunnyConversationPart1[] =
     "Wenigstens am Wochen- \r\n"
     "ende solltest du dich aus-\r\n"
-    "ruhen, {Player}!{Press}";
+    "ruhen, {PlayerName}!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown13To16SunnyConversationPart2[] =
     "Ich wette, dass du das\r\n"
@@ -105,12 +105,12 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTown10To13Con
     "hof ist der Beste!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_NorthSideTownBefore10Conversation[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Ich gehe einkaufen!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipUpTo100FirstConversation[] =
     "Wenn das nicht \r\n"
-    "{Player} ist. {Press}\p"
+    "{PlayerName} ist. {Press}\p"
     "Wie gefällt dir das \r\n"
     "Farmleben?{Press}";
 
@@ -121,7 +121,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "schließlich nicht leicht!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendship101To200FirstConversation[] =
-    "Hi, {Player}!\r\n"
+    "Hi, {PlayerName}!\r\n"
     "Weißt du schon, wie\r\n"
     "das Farmleben läuft?{Press}";
 
@@ -131,7 +131,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "verwaltet als Farmen!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSupermarketOrMayorHouseFriendshipAbove200FirstConversation[] =
-    "Hi, {Player}!\r\n"
+    "Hi, {PlayerName}!\r\n"
     "Ich höre, du machst das\r\n"
     "sehr gut mit der Farm!{Press}";
 
@@ -142,7 +142,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_SharedEllenHouseSuperm
     "meinen Dank dafür!{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUpTo100FirstConversation[] =
-    "Hey, {Player}. \r\n"
+    "Hey, {PlayerName}. \r\n"
     "Bist du auch für eine \r\n"
     "Pause hergekommen?{Press}";
 
@@ -151,7 +151,7 @@ const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipUp
     "sind die Tiere froh, was?{Press}";
 
 const char gText_NPCEvent_Thomas_DialogueAndGiftResponses_RoseSquareFriendshipAbove100FirstConversation[] =
-    "Hallo, {Player}.\r\n"
+    "Hallo, {PlayerName}.\r\n"
     "Magst du unsere Stadt \r\n"
     "inzwischen leiden?{Press}";
 

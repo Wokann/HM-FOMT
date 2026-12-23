@@ -3,7 +3,7 @@ const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MarySearchesF
     "richtige Gras ist?...{Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryGreetsPlayer[] =
-    "Oh! Hi, {Player}. {Press}";
+    "Oh! Hi, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_Mary_GathersGrassForBasilsResearchChoice_MaryAsksAboutPlayersMarriedLife[] =
     "Magst du das Eheleben?\r\n"

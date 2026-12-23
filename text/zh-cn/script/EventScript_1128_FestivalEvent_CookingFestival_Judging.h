@@ -147,7 +147,7 @@ const char gText_FestivalEvent_CookingFestival_Judging_MrGourmetHasTastedEveryth
     "然后决出冠军。{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_FinallyPlayer[] =
-    "最后是{Player}选手！{Press}";
+    "最后是{PlayerName}选手！{Press}";
 
 const char gText_FestivalEvent_CookingFestival_Judging_GourmetBeginsPlayerEvaluation[] =
     "这……这是……{Press}";

@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerICantWaitFor[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "I can't wait for the \r\n"
     "fireworks to start!{Press}";
 
@@ -17,5 +17,5 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Popuri_OKThanksForAs
     "Look! They're starting!{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Popuri_HiPlayerTheFireworksAreStarting[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "The fireworks are starting!{Press}";

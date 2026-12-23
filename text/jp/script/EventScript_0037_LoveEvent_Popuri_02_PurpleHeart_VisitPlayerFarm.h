@@ -1,5 +1,5 @@
 const char gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_AsksForFarmTour[] =
-    "{Player}さん、\r\n"
+    "{PlayerName}さん、\r\n"
     "おはようございます。{Press}\p"
     "ポプリ、今日は\r\n"
     "牧場を見学しにきたの。\r\n"
@@ -12,14 +12,14 @@ const char gText_LoveEvent_Popuri_02_PurpleHeart_ChoiceGiveFarmTour[] =
     "いいよ";
 
 const char gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_HurtByRefusal[] =
-    "{Player}さんなら案内して\r\n"
+    "{PlayerName}さんなら案内して\r\n"
     "くれると思ったのに…{Press}\p"
     "もう、いいもん。\r\n"
     "ポプリ、帰る！{Press}";
 
 const char gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_ThanksForAcceptance[] =
     "えっ、いいの？やった～。\r\n"
-    "じゃ、{Player}さん。\r\n"
+    "じゃ、{PlayerName}さん。\r\n"
     "よろしくお願いします。{Press}";
 
 const char gText_LoveEvent_Popuri_02_PurpleHeart_Popuri_VisitsLivestockArea[] =

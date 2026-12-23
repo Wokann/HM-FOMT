@@ -11,7 +11,7 @@ const char gText_FestivalEvent_FallHorseRace_Invitation_HorseTooYoung[] =
     "的话，我还想让你也参赛的……{Press}";
 
 const char gText_FestivalEvent_FallHorseRace_Invitation_EligibleAdultHorseInvitation[] =
-    "嗨，{Player}君。\r\n"
+    "嗨，{PlayerName}君。\r\n"
     "明天要在广场举办赛马会哦。{Press}\p"
     "你也要参加赛马吗？{Press}";
 
@@ -23,7 +23,7 @@ const char gText_FestivalEvent_FallHorseRace_Invitation_DeclineEntryChoice[] =
 
 const char gText_FestivalEvent_FallHorseRace_Invitation_ThomasTakesHorseForEntry[] =
     "那么，\r\n"
-    "我就把{Horse}带走了。\r\n"
+    "我就把{HorseName}带走了。\r\n"
     "赛马在早上１０点开始哦。{Press}";
 
 const char gText_FestivalEvent_FallHorseRace_Invitation_ThomasEncouragesAttendanceAfterDecline[] =

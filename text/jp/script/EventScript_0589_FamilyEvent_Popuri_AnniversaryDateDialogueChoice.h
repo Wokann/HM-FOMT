@@ -1,5 +1,5 @@
 const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_OpeningQuestion[] =
-    "おはよう♡、{NickName}。\r\n"
+    "おはよう♡、{PlayerNickname}。\r\n"
     "ポプリ、朝からウキウキして\r\n"
     "るんだー。{Press}\p"
     "今日、何の日かわかる？{Press}";
@@ -38,6 +38,6 @@ const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_HandsOccupiedD
 
 const char gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_IncorrectPlayerBirthdayResponse[] =
     "ちょ…ちょっとまってよ。\r\n"
-    "{NickName}の誕生日じゃない\r\n"
+    "{PlayerNickname}の誕生日じゃない\r\n"
     "よ？{Press}\p"
-    "…もう、{NickName}のバカ！{Press}";
+    "…もう、{PlayerNickname}のバカ！{Press}";

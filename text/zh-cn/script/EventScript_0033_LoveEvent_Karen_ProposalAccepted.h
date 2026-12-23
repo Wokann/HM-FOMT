@@ -6,7 +6,7 @@ const char gText_LoveEvent_Karen_Proposal_Karen_AcceptsBlueFeather[] =
     "从以前开始，我就经常听爸爸妈\r\n"
     "妈讲婚礼的事情，十分憧憬呢。{Press}\p"
     "而且，还是被\r\n"
-    "{Player}君求婚……{Press}\p"
+    "{PlayerName}君求婚……{Press}\p"
     "回答？\r\n"
     "那种事还用说吗。\r\n"
     "我的回答是ＯＫ！{Press}";

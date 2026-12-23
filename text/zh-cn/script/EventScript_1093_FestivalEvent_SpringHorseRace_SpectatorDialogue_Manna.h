@@ -9,7 +9,7 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_IAlwaysLo
     "不过输了还是会有点不甘心呢。{Press}";
 
 const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingToBetOnYou[] =
-    "哎呀，{Player}！\r\n"
+    "哎呀，{PlayerName}！\r\n"
     "你会参赛对吧！\r\n"
     "我当然会买你的马券的！\r\n"
     "要加油呀！\r\n"
@@ -17,4 +17,4 @@ const char gText_FestivalEvent_SpringHorseRace_SpectatorDialogue_Manna_ImGoingTo
     "场的话，就清楚该买哪匹马了。\r\n"
     "啊，不是的。\r\n"
     "我当然是因为期待\r\n"
-    "{Player}才买的啦。{Press}";
+    "{PlayerName}才买的啦。{Press}";

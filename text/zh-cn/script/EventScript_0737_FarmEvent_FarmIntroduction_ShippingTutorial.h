@@ -1,5 +1,5 @@
 const char gText_FarmEvent_FarmIntroduction_ShippingTutorial_ThomasExplainsBasicControls[] =
-    "呀。{Player}君，\r\n"
+    "呀。{PlayerName}君，\r\n"
     "早上好。{Press}\p"
     "你应该是第一次过牧场生活，\r\n"
     "所以我来讲解一下基础的事情。{Press}\p"

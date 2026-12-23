@@ -35,7 +35,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_HaHaHaICan
     "Ha ha ha! I can't \r\n"
     "believe you mixed up our \r\n"
     "birthdays! You sure are {Press}\r\n"
-    "cute, {NickName}.{Press}";
+    "cute, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe[] =
     "That's right!\r\n"
@@ -52,7 +52,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IHadSoMuch
     "I'll sleep like a log...{Press}";
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_ThatsRightYoullCelebrateWithMe_2[] =
@@ -66,7 +66,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_KarenLaugh
     "Ha ha ha! I can't \r\n"
     "believe you mixed up our \r\n"
     "birthdays! You sure are {Press}\r\n"
-    "cute, {NickName}.{Press}";
+    "cute, {PlayerNickname}.{Press}";
 #endif
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WellWeWillCelebrateOurFamily[] =
@@ -76,7 +76,7 @@ const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_WellWeWill
 
 const char gText_FamilyEvent_Karen_SpouseBirthdayDinnerDialogueChoice_IKnowYouLoveBabyBut[] =
     "I know you love \r\n"
-    "{Baby}, but \r\n"
+    "{ChildName}, but \r\n"
     "remember me, too, OK?{Press}\p"
     "It's my birthday!{Press}";
 

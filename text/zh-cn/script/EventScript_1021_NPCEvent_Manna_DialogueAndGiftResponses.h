@@ -1,7 +1,7 @@
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Introduction[] =
     "哎呀呀，跟你是第一次见面吧？\r\n"
     "难道说……\r\n"
-    "你是{Player}吗？\r\n"
+    "你是{PlayerName}吗？\r\n"
     "啊啊，果然是你！\r\n"
     "我听托马斯先生说过之后会有新\r\n"
     "的居民要来，所以问过了你的名\r\n"
@@ -198,7 +198,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_CommentsOnBlueFeather[]
     "完全不说话呢。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDialogue[] =
-    "{Player}，听我说啊。\r\n"
+    "{PlayerName}，听我说啊。\r\n"
     "我女儿现在每周会主动联系我一\r\n"
     "次了。\r\n"
     "以前都是我强行联系她呢。\r\n"
@@ -207,7 +207,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_GameCubeLinkAjaUpdateDi
     "果然，还是要有朋友呢。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownAfternoonConversation[] =
-    "哎呀，{Player}，\r\n"
+    "哎呀，{PlayerName}，\r\n"
     "你好。\r\n"
     "怎样？牧场那边…………\r\n"
     "哦哦哦……\r\n"
@@ -249,20 +249,20 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_NorthSideTownEveningCon
     "有呢。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FFirstConversation[] =
-    "哎～呀，{Player}，\r\n"
+    "哎～呀，{PlayerName}，\r\n"
     "你真早呢。\r\n"
     "经营牧场的话，连不小心睡过头\r\n"
     "都不行呢。\r\n"
     "哎哎哎？\r\n"
     "偶尔确实会睡过头！？\r\n"
-    "我还以为{Player}\r\n"
+    "我还以为{PlayerName}\r\n"
     "一定不会那样……不过，\r\n"
     "但是呢，我觉得这样也挺好的。\r\n"
     "我觉得如果太勉强自己的话，\r\n"
     "有时候反而会不顺利呢。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversation[] =
-    "哎呀，{Player}，\r\n"
+    "哎呀，{PlayerName}，\r\n"
     "你还在这里呀？\r\n"
     "对了对了，说起太过拼命，那就\r\n"
     "要提到爱莲家的孙女，小艾丽。\r\n"
@@ -273,12 +273,12 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery2FRepeatConversat
     "真是让人心疼的孩子！优也经常\r\n"
     "躲起来一个人哭哦。\r\n"
     "优这孩子也挺可怜的……\r\n"
-    "{Player}也这么想吧？{Press}";
+    "{PlayerName}也这么想吧？{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendship0To100FirstConversation[] =
     "哎呀，你好。\r\n"
     "虽然跟没怎么说过话的\r\n"
-    "{Player}说这些有点突然，\r\n"
+    "{PlayerName}说这些有点突然，\r\n"
     "但我女儿她呢，离开了这个镇子\r\n"
     "哦。\r\n"
     "从那以后呢，狄克他……啊，就\r\n"
@@ -292,14 +292,14 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "寂寞还是没法那么轻易就消除掉\r\n"
     "呀。\r\n"
     "要是因为嫁人而离开倒还好……\r\n"
-    "说起来，{Player}\r\n"
+    "说起来，{PlayerName}\r\n"
     "也是一个人来到这里的呢。\r\n"
     "呐，到底是为什么呢……{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendshipAbove100FirstConversation[] =
-    "哎呀，{Player}！\r\n"
+    "哎呀，{PlayerName}！\r\n"
     "对了，\r\n"
-    "呐，{Player}你呢，\r\n"
+    "呐，{PlayerName}你呢，\r\n"
     "平时会经常和凯聊天吗？\r\n"
     "凯第一次来这个镇上，还是在他\r\n"
     "十多岁时，他找哥茨……啊，这\r\n"
@@ -322,7 +322,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FMorningFriendsh
     "心呢。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendship0To100GreetingBeforeJoannaEstrangementStory[] =
-    "哎呀，{Player}。\r\n"
+    "哎呀，{PlayerName}。\r\n"
     "牧场那边怎么样？\r\n"
     "说到牧场，约德尔牧场他们家的\r\n"
     "女儿也在很久以前离开镇子了。\r\n"
@@ -350,12 +350,12 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "怜了嘛！{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100GreetingBeforeRodAbsenceStory[] =
-    "哎呀，{Player}。\r\n"
+    "哎呀，{PlayerName}。\r\n"
     "牧场那边怎么样？\r\n";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendshipAbove100RodAbsenceStory[] =
     "对了对了，说起来，\r\n"
-    "还没告诉过{Player}\r\n"
+    "还没告诉过{PlayerName}\r\n"
     "洛德的事情呢。\r\n"
     "他是莉莉娅的丈夫，把出货商扎\r\n"
     "克带到这个镇子的就是洛德。他\r\n"
@@ -381,7 +381,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_Winery1FEveningFriendsh
     "毕竟我不想引发什么风波嘛。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_BasilHouseFirstConversation[] =
-    "哎呀，{Player}，\r\n"
+    "哎呀，{PlayerName}，\r\n"
     "你好。\r\n"
     "刚才呢，我在和安娜聊天。安娜\r\n"
     "在来这里之前住的地方，刚好离\r\n"
@@ -421,7 +421,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipFirstCo
     "这样一件事……{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_RoseSquareGossipRepeatConversation[] =
-    "哎呀，{Player}，\r\n"
+    "哎呀，{PlayerName}，\r\n"
     "你好。\r\n"
     "你有没有听说什么有意思的话题\r\n"
     "呀？{Press}";
@@ -442,7 +442,7 @@ const char gText_NPCEvent_Manna_DialogueAndGiftResponses_SupermarketDukeCreditGo
     "真是的，干脆让他去城里算了。{Press}";
 
 const char gText_NPCEvent_Manna_DialogueAndGiftResponses_InnCliffEmploymentFirstConversation[] =
-    "你好，{Player}。\r\n"
+    "你好，{PlayerName}。\r\n"
     "自从克里夫来了以后，我们星期\r\n"
     "六都会一起去旅馆吃饭。\r\n"
     "吃完饭之后还会去教堂哦。\r\n"

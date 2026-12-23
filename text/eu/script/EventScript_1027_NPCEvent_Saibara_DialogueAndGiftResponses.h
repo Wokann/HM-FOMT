@@ -137,7 +137,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketLowFriends
     "do you want now?{Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversationShopsForSupplies[] =
-    "Sorry, {Player},\r\n"
+    "Sorry, {PlayerName},\r\n"
     "but I'm off to buy \r\n"
     "ingredients for supper!{Press}";
 
@@ -159,7 +159,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriage
     "one tasted better. {Press}";
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_InnBeforeGrayMarriageHighFriendshipFirstConversationGreetsPlayer[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "A nice evening we have \r\n"
     "tonight, eh?{Press}";
 
@@ -181,7 +181,7 @@ const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitAfte
 
 const char gText_NPCEvent_Saibara_DialogueAndGiftResponses_MothersHillSummitBeforeMaryGrayMarriageFirstConversationAsksIfPlayerLikesHiking[] =
     "You like mountain climbing, \r\n"
-    "too, {Player}?{Press}\p"
+    "too, {PlayerName}?{Press}\p"
     "I always close the store \r\n"
     "to go hiking on Thursdays.{Press}";
 

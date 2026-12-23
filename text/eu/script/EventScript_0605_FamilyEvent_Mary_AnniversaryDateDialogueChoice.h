@@ -22,11 +22,11 @@ const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_IncorrectSpouseB
 const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_CorrectAnniversaryResponse[] =
     "Of course! I knew \r\n"
     "you'd remember! You're so\r\n"
-    "considerate, {NickName}.{Press}\p"
+    "considerate, {PlayerNickname}.{Press}\p"
     "Here's a present for you!{Press}";
 
 const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_ImmediateGiftDelivery[] =
-    "Here you are, {NickName}.{Press}";
+    "Here you are, {PlayerNickname}.{Press}";
 
 const char gText_FamilyEvent_Mary_AnniversaryDateDialogueChoice_HandsOccupiedDeferredGiftPrompt[] =
     "I'm going to give you a \r\n"

@@ -63,6 +63,6 @@ const char gText_NPCEvent_Zack_VisitsSickLillia_LilliaTellsZackToTakeCare[] =
     "{Press}";
 
 const char gText_NPCEvent_Zack_VisitsSickLillia_ZackGreetsPlayerWhileLeaving[] =
-    "哟……{Player}，\r\n"
+    "哟……{PlayerName}，\r\n"
     "你还好吗……\r\n"
     "拜拜……唉……{Press}";

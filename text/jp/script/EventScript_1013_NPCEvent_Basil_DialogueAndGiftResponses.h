@@ -130,11 +130,11 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse2FRainyHighFr
     "出たっていうんだからね。{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FFirstConversation[] =
-    "やあ、{Player}くん。\r\n"
-    "{Baby}は元気かい？{Press}";
+    "やあ、{PlayerName}くん。\r\n"
+    "{ChildName}は元気かい？{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_AnnChildBornBasilHouse1FRepeatConversation[] =
-    "早く、{Baby}を連れて\r\n"
+    "早く、{ChildName}を連れて\r\n"
     "山に行きたいなぁ。\r\n"
     "いい考えだろ？{Press}";
 
@@ -151,7 +151,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FLowFriendsh
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
     "作物や花を育てているかい？{Press}\p"
-    "{Player}くんのように、\r\n"
+    "{PlayerName}くんのように、\r\n"
     "わたしも畑がほしいものだな\r\n"
     "ぁ！{Press}";
 
@@ -164,7 +164,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeFir
     "今日の天気はすばらしいな！{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_NorthSideTownDaytimeRepeatConversation[] =
-    "やぁ、{Player}くん。\r\n"
+    "やぁ、{PlayerName}くん。\r\n"
     "仕事は終わったかい？{Press}\r\n"
     "ダメだよ、何事も「テキトウ」\r\n"
     "で「イイカゲン」じゃないと疲\r\n"
@@ -202,7 +202,7 @@ const char gText_NPCEvent_Basil_DialogueAndGiftResponses_Inn1FLowFriendshipRepea
     "んやお酒がおいしいんだよ。{Press}";
 
 const char gText_NPCEvent_Basil_DialogueAndGiftResponses_Inn1FHighFriendshipFirstConversation[] =
-    "{Player}くんはお酒をのむ\r\n"
+    "{PlayerName}くんはお酒をのむ\r\n"
     "のかい？\r\n"
     "マリーはあまりのまないんだ。{Press}\p"
     "彼女、本当は強いんだけどね。{Press}";

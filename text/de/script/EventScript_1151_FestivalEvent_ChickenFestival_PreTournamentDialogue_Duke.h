@@ -1,5 +1,5 @@
 const char gText_FestivalEvent_ChickenFestival_PreTournamentDialogue_Duke_HiTherePlayerItsAnElimination[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "Es ist ein Turnier mit \r\n"
     "Ausscheiden. {Press}";
 

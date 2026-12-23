@@ -56,7 +56,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ProtestsCoverStory[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_GreetsPlayer[] =
     "Oh, hello there, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_WelcomesConvenientTaster[] =
     "You've come at just the\r\n"
@@ -69,7 +69,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_WelcomesConvenientTaster[]
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_SuggestsPlayerTasteDish[] =
     "Karen, now that \r\n"
-    "{Player} is here, \r\n"
+    "{PlayerName} is here, \r\n"
     "why not let him try {Press}\r\n"
     "your new dish?{Press}";
 
@@ -80,13 +80,13 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayerTasting[] 
     "Don't worry about us!\r\n"
     "We can eat your fabulous \r\n"
     "cooking any time!{Press}\r\n"
-    "Why not give {Player}\r\n"
+    "Why not give {PlayerName}\r\n"
     "a special treat?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksPlayerToTasteDish[] =
     "Well, if you say so...\r\n"
     "Would you like to try my \r\n"
-    "cooking, {Player}?{Press}";
+    "cooking, {PlayerName}?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_ChoiceTasteDish[] =
     "Sure.";
@@ -110,18 +110,18 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_QuestionsSashasRelief[] =
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_DeflectsQuestion[] =
     "Oh, nothing, honey...\r\n"
     "Let's hurry and hear what \r\n"
-    "{Player} says! {Press}";
+    "{PlayerName} says! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_LeadsPlayerToDiningRoom[] =
     "Come in back with me, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_ApologizesToPlayer[] =
     "I'm sorry, \r\n"
-    "{Player}...{Press}";
+    "{PlayerName}...{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_EncouragesPlayer[] =
-    "I bet {Player}\r\n"
+    "I bet {PlayerName}\r\n"
     "can pull through for us! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_PresentsDish[] =
@@ -133,14 +133,14 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_UrgesPlayerToEat[] =
     "Hurry up and take a bite!{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_NoticesPlayerCollapse[] =
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "What's wrong?! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_SeesPlayerRecovering[] =
     "He's coming around! {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_ExplainsPlayerFainted[] =
-    "Are you OK, {Player}?\r\n"
+    "Are you OK, {PlayerName}?\r\n"
     "You fainted in Karen's \r\n"
     "house. Just rest here. {Press}";
 
@@ -151,7 +151,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AssumesPlayerWasSick[] =
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Doctor_AsksIfKarenKnowsCause[] =
     "Karen, do you know why \r\n"
-    "{Player} fainted?{Press}";
+    "{PlayerName} fainted?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_RealizesPlayerWasNotSick[] =
     "You mean he wasn't sick? {Press}";
@@ -165,7 +165,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Karen_AsksDoctorsMeaning[] =
     "What could you mean...?{Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_PromisesBetterDishNextTime[] =
-    "{Player}, next time\r\n"
+    "{PlayerName}, next time\r\n"
     "I'll fix you something that\r\n"
     "will help you get well.{Press}\r\n"
     "I bet you can't wait!{Press}";
@@ -181,7 +181,7 @@ const char gText_LoveEvent_Karen_04_YellowHeart_Jeff_AsksPlayerToReconsider[] =
 const char gText_LoveEvent_Karen_04_YellowHeart_Sasha_AppealsToPlayer[] =
     "Don’t you have a\r\n"
     "heart to do it for us,\r\n"
-    "{Player}? {Press}";
+    "{PlayerName}? {Press}";
 
 const char gText_LoveEvent_Karen_04_YellowHeart_Karen_DecidesParentsWillTasteFirst[] =
     "From now on, I'm definitely\r\n"

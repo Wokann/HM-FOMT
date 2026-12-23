@@ -8,7 +8,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_IntroductionAndShippingP
     "よろしくな。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BirthdayGiftResponse[] =
-    "おおっ、{Player}！\r\n"
+    "おおっ、{PlayerName}！\r\n"
     "オレの誕生日、知ってたのか？\r\n"
     "オレはカンゲキだぜ～！{Press}";
 
@@ -112,7 +112,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketLowFriendship
     "くれよ。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshipFirstConversation_RevealsUnrequitedLove[] =
-    "{Player}だけには、\r\n"
+    "{PlayerName}だけには、\r\n"
     "言うんだけどな。…オレ、心に\r\n"
     "きめた人がいるんだよ。{Press}\p"
     "ま…結婚しちゃってるんだけど\r\n"
@@ -125,7 +125,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_SupermarketHighFriendshi
     "オレ、心配でたまんねぇんだ。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorDaytimeLowFriendshipConversation[] =
-    "おおう、{Player}。\r\n"
+    "おおう、{PlayerName}。\r\n"
     "ムリしないようになー。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_DaytimeShipmentGreeting[] =
@@ -137,13 +137,13 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningLowF
     "また明日もたのんだぜ～。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_OutdoorOrFarmEveningHighFriendshipFarewell[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "仕事、終わったのかぁ？{Press}\p"
     "ほ～ん、\r\n"
     "毎日ガンバってるなぁ。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipFirstConversation_ExplainsOreShipment[] =
-    "よう、{Player}。\r\n"
+    "よう、{PlayerName}。\r\n"
     "出荷された石ころをサイバラさ\r\n"
     "んに持ってきたんだよ。{Press}";
 
@@ -152,7 +152,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithLowFriendshipR
     "方がよく売れるからな～。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_BlacksmithHighFriendshipFirstConversation_AsksAboutSurpriseGifts[] =
-    "なぁ、{Player}。{Press}\p"
+    "なぁ、{PlayerName}。{Press}\p"
     "女の人ってのは、きゅうに何か\r\n"
     "プレゼントされると、やっぱ、\r\n"
     "こまるよなぁ？{Press}";
@@ -172,7 +172,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatC
     "あぁれ？？{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmLowFriendshipRepeatConversation_RemindsPlayerHeIsWorking[] =
-    "{Player}、\r\n"
+    "{PlayerName}、\r\n"
     "オレは仕事中だってぇの！{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipmentGreeting[] =
@@ -180,7 +180,7 @@ const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipShipme
     "たよりにしてんぜ、ホントに。{Press}";
 
 const char gText_NPCEvent_Zack_DialogueAndGiftResponses_FarmHighFriendshipRepeatConversation_PraisesPlayerAsFarmer[] =
-    "{Player}、\r\n"
+    "{PlayerName}、\r\n"
     "けっこう牧場がにあってんじゃ\r\n"
     "ねぇか？{Press}\p"
     "これでも、ほめてんだぜ～。{Press}";

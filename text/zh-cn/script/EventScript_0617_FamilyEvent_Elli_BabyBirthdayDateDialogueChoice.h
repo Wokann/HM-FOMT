@@ -19,14 +19,14 @@ const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_ItsYourBirthday
     "艾丽的生日";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_AreYouBecomingSenileAlreadyI[] =
     "这么年轻就开始健忘了？\r\n"
     "让人有点担心啊……{Press}\p"
     "而且还偏偏是自己的生日……\r\n"
     "听好了哦？今天，\r\n"
-    "是{Baby}的生日啊。{Press}";
+    "是{ChildName}的生日啊。{Press}";
 
 const char gText_FamilyEvent_Elli_BabyBirthdayDateDialogueChoice_IdBetterApologizeLater[] =
     "之后去道歉吧……{Press}";

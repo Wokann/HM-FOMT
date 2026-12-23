@@ -91,7 +91,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_BlueFeatherAdviceAboutPr
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GameCubeLinkEquipmentQualityReport[] =
     "I hear that the equipment\r\n"
     "they got up there at \r\n"
-    "{Place2} is all{Press}\r\n"
+    "{LinkPartnerFarmName} is all{Press}\r\n"
     "first rate. You should go \r\n"
     "take a look.{Press}";
 
@@ -116,7 +116,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseClosedHoursRepe
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_GotzHouseOpenLowFriendshipFirstConversationGreeting[] =
     "What do you want, {Press}\p"
-    "{Player}?\r\n"
+    "{PlayerName}?\r\n"
     "Don't mind me, I'm rude to \r\n"
     "everyone. {Press}";
 
@@ -176,14 +176,14 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorLowFriendshi
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipFirstConversationEncouragesPlayer[] =
     "Keeping up the good work,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_TownInteriorHighFriendshipRepeatConversationEncouragesFarmExpansion[] =
     "You just keep on \r\n"
     "expanding the farm!{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventFirstConversationEnjoysSummit[] =
-    "Hi, {Player}. \r\n"
+    "Hi, {PlayerName}. \r\n"
     "You like it here, too?{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPatrolEventRepeatConversationRecallsLostFamily[] =
@@ -197,7 +197,7 @@ const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitAfterPa
     "You be careful too, now!{Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventFirstConversationGreeting[] =
-    "Oh, it's you, {Player}. {Press}";
+    "Oh, it's you, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_Gotz_DialogueAndGiftResponses_MothersHillSummitBeforePatrolEventRepeatConversationWarnsAboutNightfall[] =
     "If you don't get off the \r\n"

@@ -17,6 +17,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Ann_OfCourseSitDownT
     "gleich los!{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Ann_OhHiPlayerWeMightAs[] =
-    "Oh, hi {Player}!\r\n"
+    "Oh, hi {PlayerName}!\r\n"
     "Wir können das Feuer-\r\n"
     "werk auch zusammen ansehen!{Press}";

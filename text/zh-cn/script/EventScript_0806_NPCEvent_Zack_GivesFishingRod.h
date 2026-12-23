@@ -5,7 +5,7 @@ const char gText_NPCEvent_Zack_GivesFishingRod_ZackPondersUnusedFishingRod[] =
 
 const char gText_NPCEvent_Zack_GivesFishingRod_ZackGreetsPlayerAtRightTime[] =
     "哦！\r\n"
-    "这不是{Player}吗？{Press}\p"
+    "这不是{PlayerName}吗？{Press}\p"
     "来得正好。\r\n"
     "我正有点伤脑筋。{Press}";
 

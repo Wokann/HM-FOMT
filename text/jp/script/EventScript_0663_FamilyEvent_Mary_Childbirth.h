@@ -43,11 +43,11 @@ const char gText_FamilyEvent_Mary_Childbirth_MaryMarvelsAtNewLifeAndRequestsName
     "たんだ。ねぇ、どうしよう？{Press}";
 
 const char gText_FamilyEvent_Mary_Childbirth_MaryApprovesBabyName[] =
-    "{Baby}………やっぱり、\r\n"
+    "{ChildName}………やっぱり、\r\n"
     "母親が産んだ子の名前を父親が\r\n"
     "決めるのって、いいよね。{Press}";
 
 const char gText_FamilyEvent_Mary_Childbirth_PlayerReflectsOnFatherhoodAndLoveForMary[] =
     "今日からボクもお父さんだ！\r\n"
-    "{Baby}、元気に生まれて\r\n"
+    "{ChildName}、元気に生まれて\r\n"
     "きてくれてありがとう！{Press}";

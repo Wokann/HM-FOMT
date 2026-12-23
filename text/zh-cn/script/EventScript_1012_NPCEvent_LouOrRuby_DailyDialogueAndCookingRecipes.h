@@ -73,23 +73,23 @@ const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_CommentsOnBlu
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeLinkIntroductionDialogue[] =
     "我住的忘忧谷里有一位\r\n"
-    "叫{Passerby1}的先生，{Press}\p"
+    "叫{LinkPartnerPlayerName}的先生，{Press}\p"
     "他很会钓鱼哦。\r\n"
     "绝对会吓你一跳。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardOffersHandyRecipe[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你喜欢烹饪吗？{Press}\p"
     "对了，\r\n"
     "我教你个有意思的菜吧。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardSuggestsRecipe[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你喜欢烹饪吗？{Press}\p"
     "对了，这道菜你觉得如何？{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_GameCubeRecipeRewardEncouragesTryingRecipe[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你喜欢烹饪吗？{Press}\p"
     "有这么一道菜哦。{Press}";
 
@@ -203,7 +203,7 @@ const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FLowFrien
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipFirstConversation[] =
     "哎呀～\r\n"
-    "{Player}。\r\n"
+    "{PlayerName}。\r\n"
     "过得好吗？{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFriendshipRepeatConversation[] =
@@ -211,7 +211,7 @@ const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FMediumFr
     "大家总是很亲切呢。{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipFirstConversation[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你知道忘忧谷吗？{Press}";
 
 const char gText_NPCEvent_LouOrRuby_DailyDialogueAndCookingRecipes_Inn2FHighFriendshipRepeatConversation[] =

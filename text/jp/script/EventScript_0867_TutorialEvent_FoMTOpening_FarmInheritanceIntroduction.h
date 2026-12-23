@@ -16,7 +16,7 @@ const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAbo
     "わたしがいろいろと整理をして\r\n"
     "いたんだけど、本棚からじい\r\n"
     "さんの遺書が見つかったんだ。{Press}\p"
-    "遺書には、「{Player}に\r\n"
+    "遺書には、「{PlayerName}に\r\n"
     "牧場を任せる」と書いて\r\n"
     "あったんだ。{Press}\p"
     "その人が現れるまで、\r\n"
@@ -25,7 +25,7 @@ const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_HeDiedAbo
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WhatYouSayYourePlayer[] =
     "えっ、　　　　　　　　　　　\r\n"
-    "キミが{Player}くんかい？{Press}";
+    "キミが{PlayerName}くんかい？{Press}";
 
 const char gText_TutorialEvent_FoMTOpening_FarmInheritanceIntroduction_WillYouTellMeHowYou[] =
     "そうか…　　　　　　　　　　\r\n"

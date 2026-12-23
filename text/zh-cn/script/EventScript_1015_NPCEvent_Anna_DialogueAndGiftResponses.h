@@ -68,19 +68,19 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "我也想要被这样求婚啊……{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FFirstConversation[] =
-    "哎呀，{Player}。\r\n"
-    "小{Baby}还好吗？\r\n"
+    "哎呀，{PlayerName}。\r\n"
+    "小{ChildName}还好吗？\r\n"
     "好想快点见面啊。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_MaryChildBornBasilHouse1FRepeatConversation[] =
     "孩子他爸也真是的。{Press}\p"
-    "一直说要带小{Baby}\r\n"
+    "一直说要带小{ChildName}\r\n"
     "一起上山。{Press}\p"
     "这是打算要把那孩子培养\r\n"
     "成植物学家啊。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshipFirstConversation[] =
-    "你好，{Player}。{Press}\p"
+    "你好，{PlayerName}。{Press}\p"
     "对了，孩子他爸写的书\r\n"
     "你读过了吗？\r\n"
     "在图书馆有很多哟。{Press}";
@@ -95,7 +95,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FLowFriendshi
     "你也读读看吧。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendshipFirstConversation[] =
-    "啊……{Player}！\r\n"
+    "啊……{PlayerName}！\r\n"
     "我刚才呢，\r\n"
     "回想起了以前的事情。{Press}\p"
     "有次跟孩子他爸一起\r\n"
@@ -109,12 +109,12 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse1FHighFriendsh
     "仔细想想，他还真是任性呢。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyFirstConversation[] =
-    "哎呀……{Player}，\r\n"
+    "哎呀……{PlayerName}，\r\n"
     "早安。\r\n"
     "今天也要工作吧，辛苦了。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_BasilHouse2FSunnyRepeatConversation[] =
-    "我很羡慕{Player}。{Press}\p"
+    "我很羡慕{PlayerName}。{Press}\p"
     "「今天要做些什么呢……」这样\r\n"
     "每天早上都在考虑要如何消磨时\r\n"
     "间，也挺空虚的呢。{Press}";
@@ -147,7 +147,7 @@ const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownNonMondayDa
     "因为他只会说关于植物的事。{Press}";
 
 const char gText_NPCEvent_Anna_DialogueAndGiftResponses_NorthSideTownMondayDaytimeConversation[] =
-    "哎呀！{Player}，你好。\r\n"
+    "哎呀！{PlayerName}，你好。\r\n"
     "看起来很有精神，\r\n"
     "是再好不过了。{Press}";
 

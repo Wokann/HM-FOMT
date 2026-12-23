@@ -16,7 +16,7 @@ const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraEmbarrassedlyExpl
 
 const char gText_NPCEvent_Saibara_VisitsEllenFirstVisit_SaibaraNoticesPlayerListening[] =
     ".......\r\n"
-    "{Player}!\r\n"
+    "{PlayerName}!\r\n"
     "How long have you been {Press}\r\n"
     "standing there!?{Press}";
 

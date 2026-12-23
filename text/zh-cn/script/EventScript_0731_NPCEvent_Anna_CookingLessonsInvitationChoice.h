@@ -11,11 +11,11 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaReactsToRecip
     "{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaWelcomesPlayer[] =
-    "哎呀，{Player}。\r\n"
+    "哎呀，{PlayerName}。\r\n"
     "欢迎光临。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaGreetsPlayer[] =
-    "{Player}，\r\n"
+    "{PlayerName}，\r\n"
     "你好呀。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaExplainsCookingLesson[] =
@@ -29,7 +29,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaRespondsToMann
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaInvitesPlayerToLearnCooking[] =
     "对了！\r\n"
-    "{Player}也会下厨对吧？{Press}\p"
+    "{PlayerName}也会下厨对吧？{Press}\p"
     "要不要跟安娜学习\r\n"
     "点心的制作方法？{Press}";
 
@@ -85,7 +85,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaAgreesToContin
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaConfirmsPlayerWillAttend[] =
     "太好了！\r\n"
-    "{Player}，一起来学吧。{Press}";
+    "{PlayerName}，一起来学吧。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaCriticizesPlayerForDeclining[] =
     "哎哎～\r\n"
@@ -93,7 +93,7 @@ const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_MannaCriticizesPla
     "男人也得会做菜才行。{Press}";
 
 const char gText_NPCEvent_Anna_CookingLessonsInvitationChoice_AnnaDefendsPlayersBusySchedule[] =
-    "{Player}也挺忙的，\r\n"
+    "{PlayerName}也挺忙的，\r\n"
     "不可能有那个闲工夫吧。{Press}\p"
     "玛娜的话，\r\n"
     "我随时都可以教你哦。{Press}";

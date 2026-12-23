@@ -18,6 +18,6 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Ann_OfCourseSitDownT
     "いいよ、いっしょに見よう。{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Ann_OhHiPlayerWeMightAs[] =
-    "{NickName}じゃない。\r\n"
+    "{PlayerNickname}じゃない。\r\n"
     "ほらほら、始まっちゃうよ。\r\n"
     "ここでいっしょに見よっ！{Press}";

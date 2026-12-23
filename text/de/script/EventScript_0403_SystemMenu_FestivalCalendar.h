@@ -1,5 +1,5 @@
 const char gText_SystemMenu_FestivalCalendar_GoldenLumberWarning[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Verwende kein Goldenes\r\n"
     "Nutzholz auf deiner Farm!{Press}";
 

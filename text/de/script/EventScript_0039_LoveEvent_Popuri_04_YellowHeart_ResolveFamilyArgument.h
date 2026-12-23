@@ -19,7 +19,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_TriesToStopArgument[] =
     "euren Vater! {Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_AsksPlayerToMediate[] =
-    "{Player}, du \r\n"
+    "{PlayerName}, du \r\n"
     "kommst gerade \r\n"
     "rechtzeitig. {Press}";
 
@@ -62,17 +62,17 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_ChoiceSympathizeWithLillia[] =
     "Arme Lillia.";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_CelebratesPlayerSupport[] =
-    "Sogar {Player}\r\n"
+    "Sogar {PlayerName}\r\n"
     "gibt mir Recht. {Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ObjectsToPlayerInterference[] =
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "Misch dich nicht in \r\n"
     "Sachen anderer Leute ein!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_DefendsPlayer[] =
     "Werde nicht sauer, nur \r\n"
-    "weil {Player} dir \r\n"
+    "weil {PlayerName} dir \r\n"
     "nicht zustimmt!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ReconsidersAnger[] =
@@ -80,12 +80,12 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ReconsidersAnger[] =
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ThanksPlayerForSupport[] =
     "Danke, dass du mir \r\n"
-    "zustimmst, {Player}.{Press}";
+    "zustimmst, {PlayerName}.{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_ThanksPlayerForEndingArgument[] =
     "Ich bin froh, dass der \r\n"
     "Streit vorbei ist! Danke, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_SilentAfterPopuriSupport[] =
     ".............{Press}";
@@ -96,24 +96,24 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_HurtByRickSupport[] =
     "das sagen!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_CelebratesPlayerSupport[] =
-    "Sogar {Player}\r\n"
+    "Sogar {PlayerName}\r\n"
     "denkt, Vater hat Unrecht!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ConcedesRicksPoint[] =
     "Mmm...\r\n"
     "Anscheinend habe ich dir \r\n"
-    "Unrecht getan, {Player}!{Press}";
+    "Unrecht getan, {PlayerName}!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_DefendsPlayer[] =
     "Popuri! Sei nicht fies\r\n"
-    "zu {Player}!{Press}";
+    "zu {PlayerName}!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ReactsToRicksDefense[] =
     "Was!{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_NotesArgumentShiftedToPlayer[] =
     "Jetzt streiten sie über\r\n"
-    "{Player}!...{Press}\p"
+    "{PlayerName}!...{Press}\p"
     "Hören sie jemals auf...?{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ApologizesToLillia[] =

@@ -9,7 +9,7 @@ const char gText_FamilyEvent_HarvestGoddess_Childbirth_HarvestGoddessAnnouncesCh
     "Will you name it for me?{Press}";
 
 const char gText_FamilyEvent_HarvestGoddess_Childbirth_HarvestGoddessAcceptsChildNameAndReturnsToDuties[] =
-    "{Baby}...\r\n"
+    "{ChildName}...\r\n"
     "That's a good name. {Press}\p"
     "Please look after him. \r\n"
     "I have to get back to being\r\n"
@@ -18,6 +18,6 @@ const char gText_FamilyEvent_HarvestGoddess_Childbirth_HarvestGoddessAcceptsChil
 const char gText_FamilyEvent_HarvestGoddess_Childbirth_PlayerCelebratesBecomingFather[] =
     "I'm a father now!\r\n"
     "Just you wait, \r\n"
-    "{Baby}! {Press}\p"
+    "{ChildName}! {Press}\p"
     "We're going to have \r\n"
     "lots of fun!{Press}";

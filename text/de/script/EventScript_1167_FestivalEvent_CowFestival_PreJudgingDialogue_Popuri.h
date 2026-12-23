@@ -4,4 +4,4 @@ const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri_NoPlayerEnt
 
 const char gText_FestivalEvent_CowFestival_PreJudgingDialogue_Popuri_EncouragesPlayerEntry[] =
     "Ich hoffe, du gewinnst, \r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";

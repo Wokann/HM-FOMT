@@ -1,5 +1,5 @@
 const char gText_FarmEvent_Foal_MoveIntoStable_Barley_ReprimandsHorseName[] =
-    "Hi, {Player}.\r\n"
+    "Hi, {PlayerName}.\r\n"
     "Das nennst du Farm?\r\n"
     "Ohne ein einziges Pferd?{Press}";
 
@@ -19,4 +19,4 @@ const char gText_FarmEvent_Foal_MoveIntoStable_Barley_MovesFoalToStable[] =
 
 const char gText_FarmEvent_Foal_MoveIntoStable_Barley_HorseCareReminder[] =
     "Pass gut auf\r\n"
-    "{Horse} auf.{Press}";
+    "{HorseName} auf.{Press}";

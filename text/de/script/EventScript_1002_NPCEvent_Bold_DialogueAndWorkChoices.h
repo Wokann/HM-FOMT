@@ -144,7 +144,7 @@ const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship101To15
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationExpectedPlayersVisit[] =
     "Ich habe gewusst, dass\r\n"
-    "du kommst, {Player}.{Press}";
+    "du kommst, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Bold_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationWarnsAgainstStrangers[] =
     "Fahr nicht bei Fremden\r\n"

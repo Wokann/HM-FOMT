@@ -18,7 +18,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_TriesToStopArgument[] =
     "しないで～。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_AsksPlayerToMediate[] =
-    "{Player}く～ん。\r\n"
+    "{PlayerName}く～ん。\r\n"
     "ちょうどいいところに\r\n"
     "来てくれたわぁ～。{Press}";
 
@@ -28,7 +28,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_ExplainsFamilyArgument[]
     "のことでケンカしてるのよ～。{Press}\p"
     "わたしの言うことなんて\r\n"
     "聞いてくれないのよ～。{Press}\p"
-    "{Player}くんから\r\n"
+    "{PlayerName}くんから\r\n"
     "何か言ってやって～。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_PraisesFathersJourney[] =
@@ -60,18 +60,18 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_ChoiceSympathizeWithLillia[] =
     "リリアさんが困ってる";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_CelebratesPlayerSupport[] =
-    "ほ～ら、{Player}さんも\r\n"
+    "ほ～ら、{PlayerName}さんも\r\n"
     "ポプリが正しい！って\r\n"
     "言ってるわよ。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ObjectsToPlayerInterference[] =
-    "{Player}！\r\n"
+    "{PlayerName}！\r\n"
     "人の家庭のことに口出し\r\n"
     "しないでくれるかな？{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_DefendsPlayer[] =
     "本当のことを言われた\r\n"
-    "からって、{Player}さんに\r\n"
+    "からって、{PlayerName}さんに\r\n"
     "八つ当たりしないで！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ReconsidersAnger[] =
@@ -79,7 +79,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_ReconsidersAnger[] =
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ThanksPlayerForSupport[] =
     "ありがとう、\r\n"
-    "{Player}さん。{Press}\p"
+    "{PlayerName}さん。{Press}\p"
     "ポプリの味方をしてくれて…\r\n"
     "うれしかったよ。{Press}";
 
@@ -87,7 +87,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_ThanksPlayerForEndingArg
     "はぁ～。\r\n"
     "やっと、ケンカが終わって\r\n"
     "くれたわ～。{Press}\p"
-    "{Player}くん、\r\n"
+    "{PlayerName}くん、\r\n"
     "ありがとうね～。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_SilentAfterPopuriSupport[] =
@@ -99,17 +99,17 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_HurtByRickSupport[] =
     "どうして～！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_CelebratesPlayerSupport[] =
-    "ほら、{Player}からみても\r\n"
+    "ほら、{PlayerName}からみても\r\n"
     "父さんが悪いって\r\n"
     "見えるんだよ。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ConcedesRicksPoint[] =
     "む～～～。\r\n"
-    "ポプリ、{Player}さんの\r\n"
+    "ポプリ、{PlayerName}さんの\r\n"
     "こと見そこなったわ！{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Rick_DefendsPlayer[] =
-    "こら！ポプリ！{Player}の\r\n"
+    "こら！ポプリ！{PlayerName}の\r\n"
     "ことを悪く言うんじゃないよ。{Press}";
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ReactsToRicksDefense[] =
@@ -117,7 +117,7 @@ const char gText_LoveEvent_Popuri_04_YellowHeart_Popuri_ReactsToRicksDefense[] =
 
 const char gText_LoveEvent_Popuri_04_YellowHeart_Lillia_NotesArgumentShiftedToPlayer[] =
     "あ～、今度は\r\n"
-    "{Player}くんのことで\r\n"
+    "{PlayerName}くんのことで\r\n"
     "ケンカになっちゃった～。{Press}\p"
     "いつまで続くのかしら～。{Press}";
 

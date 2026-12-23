@@ -5,7 +5,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_NoSheepAvailable[] =
     "das nicht trächtig oder ge-\r\n"
     "schoren ist, kann mitmachen.{Press}\p"
     "Ich hoffe, nächstes Jahr ein\r\n"
-    "Schaf von {Place1} \r\n"
+    "Schaf von {FarmName} \r\n"
     "zu sehen. {Press}\r\n"
     "Hoffe, ich sehe dich morgen!{Press}";
 
@@ -16,7 +16,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_OnlyLambsAvailable[] =
     "das nicht trächtig oder ge-\r\n"
     "schoren ist, kann mitmachen.{Press}\p"
     "Ich hoffe, nächstes Jahr ein\r\n"
-    "Schaf von {Place1} \r\n"
+    "Schaf von {FarmName} \r\n"
     "zu sehen. {Press}\r\n"
     "Es macht Spaß! \r\n"
     "Ich hoffe, du kommst!{Press}";
@@ -25,7 +25,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_EligibleSheepInvitation[
     "Das Schaffestival ist \r\n"
     "morgen auf dem Rosenplatz.{Press}\p"
     "Willst du ein Schaf von \r\n"
-    "{Place1} mitmachen \r\n"
+    "{FarmName} mitmachen \r\n"
     "lassen?{Press}";
 
 const char gText_FestivalEvent_SheepFestival_Invitation_AcceptEntryChoice[] =

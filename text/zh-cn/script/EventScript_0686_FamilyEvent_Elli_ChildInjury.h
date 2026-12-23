@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Elli_ChildInjury_ElliWakesPlayerForEmergency[] =
-    "{NickName}，呐，快起来。\r\n"
+    "{PlayerNickname}，呐，快起来。\r\n"
     "拜托了。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildInjury_ElliExplainsChildFellFromBed[] =
     "我今早起床时，\r\n"
-    "让{Baby}从床上\r\n"
+    "让{ChildName}从床上\r\n"
     "掉下去，受了伤……{Press}\p"
     "是不是去找多特看看比较好啊。{Press}";
 
@@ -24,7 +24,7 @@ const char gText_FamilyEvent_Elli_ChildInjury_ElliWarnsInjuryCouldBeSerious[] =
 const char gText_FamilyEvent_Elli_ChildInjury_ElliInsistsOnDoctorExamination[] =
     "我……去拜托多特\r\n"
     "给这孩子看看哦。\r\n"
-    "{Baby}，我们走吧。{Press}";
+    "{ChildName}，我们走吧。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildInjury_DoctorDiagnosesMinorScratch[] =
     "没事的，只是擦伤而已。\r\n"
@@ -40,7 +40,7 @@ const char gText_FamilyEvent_Elli_ChildInjury_DoctorWarnsParentsToBeCareful[] =
 
 const char gText_FamilyEvent_Elli_ChildInjury_ElliApologizesToChild[] =
     "好的，我知道了。\r\n"
-    "对不起啦，{Baby}。{Press}";
+    "对不起啦，{ChildName}。{Press}";
 
 const char gText_FamilyEvent_Elli_ChildInjury_ChildCallsPlayerDa[] =
     "哒。{Press}";

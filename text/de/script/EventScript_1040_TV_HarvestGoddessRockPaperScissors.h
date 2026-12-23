@@ -8,7 +8,7 @@ const char gText_TV_HarvestGoddessRockPaperScissors_UnavailableIntroduction[] =
 const char gText_TV_HarvestGoddessRockPaperScissors_Instructions[] =
     "Dies ist eine \r\n"
     "Schere-Stein-Papier Show!\r\n"
-    "Spielen wir, {Player}!{Press}";
+    "Spielen wir, {PlayerName}!{Press}";
 
 #ifdef UNIFY_REGIONS
 const char gText_TV_HarvestGoddessRockPaperScissors_NewRoundCountdown[] =
@@ -39,47 +39,47 @@ const char gText_TV_HarvestGoddessRockPaperScissors_ChoicePaper[] =
     "Papier";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessRockDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Stein        Stein\r\n"
     "            Erntegöttin{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessScissorsWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Stein        Schere\r\n"
     "            Erntegöttin{Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerRockGoddessPaperLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Stein        Papier\r\n"
     "            Erntegöttin {Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessRockLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Schere        Stein\r\n"
     "            Erntegöttin {Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessScissorsDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Schere        Schere\r\n"
     "            Erntegöttin {Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerScissorsGoddessPaperWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Schere        Papier\r\n"
     "            Erntegöttin {Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessRockWin[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Papier        Stein\r\n"
     "            Erntegöttin {Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessScissorsLoss[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Papier        Schere\r\n"
     "            Erntegöttin {Press}\p";
 
 const char gText_TV_HarvestGoddessRockPaperScissors_PlayerPaperGoddessPaperDraw[] =
-    "{Player}\r\n"
+    "{PlayerName}\r\n"
     "Papier        Papier\r\n"
     "            Erntegöttin {Press}\p";
 

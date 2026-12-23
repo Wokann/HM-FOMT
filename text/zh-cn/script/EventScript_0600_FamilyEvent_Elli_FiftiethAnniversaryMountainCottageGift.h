@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Elli_FiftiethAnniversaryMountainCottageGift_Announcement[] =
-    "早上好，{NickName}。\r\n"
+    "早上好，{PlayerNickname}。\r\n"
     "你知道今天是什么日子吗？\r\n"
     "是结婚纪念日哦。{Press}\p"
     "而且还是第５０次的……\r\n"
     "我今天有礼物要给\r\n"
-    "{NickName}哦。{Press}\p"
+    "{PlayerNickname}哦。{Press}\p"
     "你猜是什么？{Press}\p"
     "我给你买了别墅哦。\r\n"
     "哎……钱从哪来的？\r\n"

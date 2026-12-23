@@ -68,7 +68,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_CommentsOnBlueFeather[] 
     "Heh heh...Good luck!{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownDaytimeFirstConversation[] =
-    "Howdy, {Player}. \r\n"
+    "Howdy, {PlayerName}. \r\n"
     "If you want to buy wine,\r\n"
     "go to the house.{Press}";
 
@@ -95,7 +95,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayLat
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursFirstConversation[] =
     "How are you doing\r\n"
-    "at the farm, {Player}?{Press}";
+    "at the farm, {PlayerName}?{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursRepeatConversation[] =
     "On days like this I want to\r\n"
@@ -106,11 +106,11 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownWorkHoursRe
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownSaturdayEveningConversation[] =
     "How's it going, \r\n"
-    "{Player}? I haven't \r\n"
+    "{PlayerName}? I haven't \r\n"
     "had any drinks today!{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_NorthSideTownAfter22Conversation[] =
-    "Hi, {Player}. {Press}";
+    "Hi, {PlayerName}. {Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_Winery2FFirstConversation[] =
     "What are you doing here \r\n"
@@ -159,7 +159,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayAfterCliffJob
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferFirstConversation[] =
     "Did you come to eat, too,\r\n"
-    "{Player}?{Press}";
+    "{PlayerName}?{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnSaturdayBeforeCliffJobOfferRepeatConversation[] =
     "Sometimes I just don't\r\n"
@@ -181,7 +181,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayAfterCliff
     "but he's one cool customer!{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferFirstConversation[] =
-    "Hey there, {Player}!\r\n"
+    "Hey there, {PlayerName}!\r\n"
     "Done with work?{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeCliffJobOfferRepeatConversation[] =
@@ -193,7 +193,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_InnNonSaturdayBeforeClif
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPermanentEmploymentFirstConversation[] =
     "My job is a lot easier, \r\n"
     "now that Cliff is helping.{Press}\p"
-    "Thanks a lot, {Player}.{Press}";
+    "Thanks a lot, {PlayerName}.{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarAfterCliffPermanentEmploymentRepeatConversation[] =
     "Cliff is grateful to you, \r\n"
@@ -214,7 +214,7 @@ const char gText_NPCEvent_Duke_DialogueAndGiftResponses_WineryCellarBeforeCliffP
     "Wine is alive too, you see.{Press}";
 
 const char gText_NPCEvent_Duke_DialogueAndGiftResponses_ChurchGeneralFirstConversation[] =
-    "You know, {Player},\r\n"
+    "You know, {PlayerName},\r\n"
     "I think both you and Carter\r\n"
     "are real good guys!{Press}";
 

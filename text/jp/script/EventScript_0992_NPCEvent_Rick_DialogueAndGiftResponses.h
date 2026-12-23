@@ -2,7 +2,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickIntroducesHimselfAnd
     "キミが牧場にきたっていう人だ\r\n"
     "ね？{Press}\p"
     "へぇ～、\r\n"
-    "{Player}っていうのか。{Press}\p"
+    "{PlayerName}っていうのか。{Press}\p"
     "オレはリック。この町で母さん\r\n"
     "と妹のポプリと住んでるんだ。\r\n"
     "よろしくな。{Press}";
@@ -57,15 +57,15 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickCongratulatesPlayerO
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_GameCubeLinkedFarmRumor[] =
     "ウワサで聞いたんだけど…\r\n"
-    "{Place2}牧場には動物が\r\n"
+    "{LinkPartnerFarmName}牧場には動物が\r\n"
     "たくさんいるって話しだぞ。{Press}\p"
-    "{Player}もがんばれよ。{Press}";
+    "{PlayerName}もがんばれよ。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksHowKarenIsAfterHerMarriageToPlayer[] =
     "やぁ、カレンは元気かい？{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksToVisitKarenAtPlayersFarm[] =
-    "今度、{Player}の家に遊び\r\n"
+    "今度、{PlayerName}の家に遊び\r\n"
     "に行くよ。\r\n"
     "よろしく言っておいてくれ。{Press}";
 
@@ -152,7 +152,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownEvening
     "すっかり辺りが暗くなったな。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickNorthSideTownDaytimeFirstConversation[] =
-    "やぁ、{Player}。\r\n"
+    "やぁ、{PlayerName}。\r\n"
     "母さんにたのまれて、買い物に\r\n"
     "やって来たんだ。{Press}";
 
@@ -167,7 +167,7 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpous
     "だろうな。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickAsksAboutPlayerSpousePopuriRepeatConversation[] =
-    "{Player}の所なら、\r\n"
+    "{PlayerName}の所なら、\r\n"
     "好きなときに会いに行けるから\r\n"
     "ね。{Press}\p"
     "カイなんかと結婚したら、もう\r\n"
@@ -267,6 +267,6 @@ const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithFirstConve
     "だ。{Press}";
 
 const char gText_NPCEvent_Rick_DialogueAndGiftResponses_RickBlacksmithRepeatConversation[] =
-    "{Player}のところも牧場だ\r\n"
+    "{PlayerName}のところも牧場だ\r\n"
     "から、サイバラさんにはお世話\r\n"
     "になっているんじゃないか？{Press}";

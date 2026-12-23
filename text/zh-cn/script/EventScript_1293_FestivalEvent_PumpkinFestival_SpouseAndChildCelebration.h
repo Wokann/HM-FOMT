@@ -1,13 +1,13 @@
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_KarenIntroductionWithWalkingChild[] =
     "今天是南瓜节哦。\r\n"
     "所以家里准备了点心。{Press}\p"
-    "为了给小{Baby}和\r\n"
-    "{NickName}吃，我努力过了。{Press}";
+    "为了给小{ChildName}和\r\n"
+    "{PlayerNickname}吃，我努力过了。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PopuriIntroductionWithWalkingChild[] =
     "哇——今天是南瓜节哦。{Press}\p"
-    "珀布莉，为了{Baby}和\r\n"
-    "{NickName}努力做了点心哦。{Press}";
+    "珀布莉，为了{ChildName}和\r\n"
+    "{PlayerNickname}努力做了点心哦。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_AnnIntroductionWithWalkingChild[] =
     "呐，今天是南瓜节哦。{Press}\p"
@@ -21,8 +21,8 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryInt
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliIntroductionWithWalkingChild[] =
     "今天是南瓜节哦。\r\n"
     "我做了奶奶亲传的点心。{Press}\p"
-    "为了让小{Baby}和\r\n"
-    "{NickName}吃，我努力过了。{Press}";
+    "为了让小{ChildName}和\r\n"
+    "{PlayerNickname}吃，我努力过了。{Press}";
 
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ChildBabbles[] =
     "哒！！{Press}";

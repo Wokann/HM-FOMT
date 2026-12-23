@@ -35,7 +35,7 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_UnsureHowToHelp[] =
     "Now what'll I do...?{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_AsksPlayerForHelp[] =
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "Perfect timing! {Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Popuri_ExplainsChildrenNeedFatherRole[] =
@@ -60,11 +60,11 @@ const char gText_LoveEvent_Popuri_03_BlueHeart_ChoiceDeclineForWork[] =
 const char gText_LoveEvent_Popuri_03_BlueHeart_Carter_ThanksPlayerForHelping[] =
     "Thanks! I knew I could\r\n"
     "count on you, \r\n"
-    "{Player}!{Press}";
+    "{PlayerName}!{Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_Popuri_PraisesPlayerKindness[] =
     "You're such a nice guy,\r\n"
-    "{Player}. {Press}";
+    "{PlayerName}. {Press}";
 
 const char gText_LoveEvent_Popuri_03_BlueHeart_May_CheersPlayerJoined[] =
     "Great!{Press}";

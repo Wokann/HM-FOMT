@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_Introduction[] =
     "哦呀……\r\n"
-    "你就是{Player}吧？\r\n"
+    "你就是{PlayerName}吧？\r\n"
     "我是爱莲，请多关照。{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_IntroductionExplainsImpairedLegs[] =
@@ -79,11 +79,11 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_CommentsOnBlueFeather[]
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_GameCubeLinkForgetMeNotValleyDescendantDialogue[] =
     "这是我从别人那里听来的事。\r\n"
     "在一个叫忘忧谷的地方，\r\n"
-    "有一个叫{Passerby1}的人，{Press}\r\n"
+    "有一个叫{LinkPartnerPlayerName}的人，{Press}\r\n"
     "他的儿子，呃……\r\n"
     "叫什么来着？{Press}\p"
     "对了对了，\r\n"
-    "是叫{Passerby2}，\r\n"
+    "是叫{LinkPartnerChildName}，\r\n"
     "有这么一个孩子。{Press}\r\n"
     "听说那孩子非常可爱哦。\r\n"
     "真想有机会见见看呢。{Press}";
@@ -100,11 +100,11 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_ElliDoctorRivalSpouseRe
     "我很开心。{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornFirstConversation[] =
-    "哎呀，{Player}。\r\n"
+    "哎呀，{PlayerName}。\r\n"
     "欢迎。{Press}";
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_PlayerChildBornRepeatConversation[] =
-    "小{Baby}还好吗？\r\n"
+    "小{ChildName}还好吗？\r\n"
     "等我脚好了，\r\n"
     "就能随时见面了……{Press}";
 
@@ -146,6 +146,6 @@ const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_WinterFirstConversation
 
 const char gText_NPCEvent_Ellen_DialogueAndGiftResponses_WinterRepeatConversation[] =
     "冬天的牧场感觉很寂静呢。{Press}\p"
-    "我是没见过{Player}\r\n"
+    "我是没见过{PlayerName}\r\n"
     "的牧场啦，不过感觉牛和鸡\r\n"
     "也会很期待春天的到来吧。{Press}";

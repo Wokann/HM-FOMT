@@ -1,6 +1,6 @@
 const char gText_FestivalEvent_NewYearsDayFestivalDialogue_Thomas[] =
     "Du bist also auch da, \r\n"
-    "{Player}?{Press}\p"
+    "{PlayerName}?{Press}\p"
     "Ich verpasse nie eine \r\n"
     "Gelegenheit, Reiskuchen \r\n"
     "zu essen! {Press}\p"

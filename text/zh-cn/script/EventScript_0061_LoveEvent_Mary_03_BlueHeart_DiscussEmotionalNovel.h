@@ -4,7 +4,7 @@ const char gText_LoveEvent_Mary_03_BlueHeart_MaryMovedToTearsByNovel[] =
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryGreetsPlayer[] =
     "啊啊……（啜泣）……\r\n"
-    "{Player}君。{Press}";
+    "{PlayerName}君。{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryEmbarrassedPlayerSawHerCry[] =
     "你问我被谁弄哭了？{Press}";
@@ -22,7 +22,7 @@ const char gText_LoveEvent_Mary_03_BlueHeart_MaryExplainsReadingOutdoors[] =
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryAsksIfPlayerEverCries[] =
     "多谢你为我担心。\r\n"
-    "{Player}君有在读书时\r\n"
+    "{PlayerName}君有在读书时\r\n"
     "被感动哭过吗？{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_ChoiceSometimesCry[] =
@@ -35,18 +35,18 @@ const char gText_LoveEvent_Mary_03_BlueHeart_MaryAppreciatesEmotionalReaders[] =
     "能那样沉浸在书中，\r\n"
     "是很棒的事情哦。{Press}\p"
     "啊，对了。这本书就给\r\n"
-    "{Player}君了。{Press}";
+    "{PlayerName}君了。{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryFinishedReadingNovel[] =
     "没事啦。\r\n"
     "我已经看完了……{Press}\r\n"
     "而且，我希望尽可能让\r\n"
-    "{Player}君\r\n"
+    "{PlayerName}君\r\n"
     "也体会到这份感动。{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryOffersNovelToPlayer[] =
     "我觉得，既然是能为读书\r\n"
-    "而感动的{Player}君，\r\n"
+    "而感动的{PlayerName}君，\r\n"
     "给你也是没关系的。{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryHandsNovelToPlayer[] =
@@ -59,11 +59,11 @@ const char gText_LoveEvent_Mary_03_BlueHeart_MaryReturnsToLibraryAfterGift[] =
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryExplainsPlayersResponseToNovel[] =
     "……是吗。\r\n"
-    "{Player}君还没有遇见\r\n"
+    "{PlayerName}君还没有遇见\r\n"
     "能打从心底感动的书呢。{Press}\r\n"
     "如果哪天能遇见那种书就好了。{Press}";
 
 const char gText_LoveEvent_Mary_03_BlueHeart_MaryReturnsToLibraryWithoutGift[] =
     "那么，我该回去了……\r\n"
-    "{Player}君，\r\n"
+    "{PlayerName}君，\r\n"
     "再见啦。{Press}";

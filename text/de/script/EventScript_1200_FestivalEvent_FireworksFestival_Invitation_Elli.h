@@ -1,6 +1,6 @@
 const char gText_FestivalEvent_FireworksFestival_Invitation_Elli_GoodEveningPlayerImGladI[] =
     "Guten Abend, \r\n"
-    "{Player}. \r\n"
+    "{PlayerName}. \r\n"
     "Gut, dass ich pünktlich bin!{Press}";
 
 const char gText_FestivalEvent_FireworksFestival_Invitation_Elli_InviteToTheFireworks[] =
@@ -19,4 +19,4 @@ const char gText_FestivalEvent_FireworksFestival_Invitation_Elli_IdLoveToThanksF
 const char gText_FestivalEvent_FireworksFestival_Invitation_Elli_YouDidntTellMeYouWere[] =
     "Du hast mir nicht gesagt, \r\n"
     "dass du auch kommen \r\n"
-    "würdest, {NickName}.{Press}";
+    "würdest, {PlayerNickname}.{Press}";

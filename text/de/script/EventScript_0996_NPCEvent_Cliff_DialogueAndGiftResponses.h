@@ -145,7 +145,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobSingl
     "möchte...{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralFirstConversation_GreetsPlayer[] =
-    "Hey, {Player}!\r\n"
+    "Hey, {PlayerName}!\r\n"
     "Wie geht es dir?{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnGeneralRepeatConversation_AsksAboutMarriedLife[] =
@@ -230,7 +230,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeI
     ".......................{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeInvitationRepeatConversation[] =
-    "Hey, {Player}.{Press}\p"
+    "Hey, {PlayerName}.{Press}\p"
     "Das Geld, das ich mitge-\r\n"
     "bracht habe, ist fast alle,\r\n"
     "ich muss vielleicht gehen!{Press}";
@@ -238,7 +238,7 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_FirstAutumnBeforeGrapeI
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpFirstConversation[] =
     "Mein Job auf dem Weingut\r\n"
     "läuft super! \r\n"
-    "Danke, {Player}!{Press}";
+    "Danke, {PlayerName}!{Press}";
 
 const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PermanentWineryJobAfterPlayerHelpRepeatConversation[] =
     "Carter sagt, mein neuer\r\n"

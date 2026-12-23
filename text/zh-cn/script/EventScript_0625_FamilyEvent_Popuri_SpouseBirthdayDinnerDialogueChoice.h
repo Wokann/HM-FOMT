@@ -30,7 +30,7 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IdBetterA
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatItsMyBirthdayTodayYou[] =
     "哎——？？？今天是珀布莉的\r\n"
     "生日哦？真是的，\r\n"
-    "{NickName}这个笨蛋！{Press}";
+    "{PlayerNickname}这个笨蛋！{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_ThanksPlayerForRememberingBirthday[] =
     "你还记得呀！\r\n"
@@ -49,11 +49,11 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IHadSoMuc
     "看来今天可以睡个好觉……{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}的生日";
+    "{ChildName}的生日";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherAre[] =
     "真是的，爸爸好过分呢——\r\n"
-    "居然说是{Baby}的生日。{Press}\p"
+    "居然说是{ChildName}的生日。{Press}\p"
     "今天明明是妈妈的生日呢。{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

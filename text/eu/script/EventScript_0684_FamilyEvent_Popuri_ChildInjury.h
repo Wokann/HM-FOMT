@@ -1,10 +1,10 @@
 const char gText_FamilyEvent_Popuri_ChildInjury_PopuriWakesPlayerForEmergency[] =
-    "{NickName}, wake up!\r\n"
+    "{PlayerNickname}, wake up!\r\n"
     "You have to wake up!{Press}";
 
 const char gText_FamilyEvent_Popuri_ChildInjury_PopuriExplainsChildFellFromBed[] =
     "When I woke up this morning,\r\n"
-    "{Baby}had fallen \r\n"
+    "{ChildName}had fallen \r\n"
     "out of bed and hurt himself.{Press}";
 
 const char gText_FamilyEvent_Popuri_ChildInjury_ChildCriesAfterFall[] =
@@ -18,11 +18,11 @@ const char gText_FamilyEvent_Popuri_ChildInjury_ChoiceTakeChildToClinic[] =
 
 const char gText_FamilyEvent_Popuri_ChildInjury_PopuriRejectsIgnoringInjury[] =
     "What are you talking about!?\r\n"
-    "{Baby}'s injured,\r\n"
+    "{ChildName}'s injured,\r\n"
     "Don't you see!?{Press}";
 
 const char gText_FamilyEvent_Popuri_ChildInjury_PopuriTakesChildToClinicAlone[] =
-    "I'm taking {Baby}\r\n"
+    "I'm taking {ChildName}\r\n"
     "to the Doctor now, even if\r\n"
     "I have to kick him out{Press}\r\n"
     "of bed!{Press}";
@@ -41,7 +41,7 @@ const char gText_FamilyEvent_Popuri_ChildInjury_DoctorWarnsParentsToBeCareful[] 
 
 const char gText_FamilyEvent_Popuri_ChildInjury_PopuriApologizesToChild[] =
     "I understand. \r\n"
-    "I'm sorry, {Baby}.{Press}";
+    "I'm sorry, {ChildName}.{Press}";
 
 const char gText_FamilyEvent_Popuri_ChildInjury_ChildCallsPlayerDa[] =
     "Da-!{Press}";

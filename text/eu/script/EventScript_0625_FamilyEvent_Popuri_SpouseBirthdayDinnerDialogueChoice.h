@@ -59,14 +59,14 @@ const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_IHadSoMuc
     "I'll sleep like a log...{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}'s birthday";
+    "{ChildName}'s birthday";
 
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_WhatKindOfAFatherAre[] =
     "What kind of a father \r\n"
     "are you!? {Press}\p"
     "How can you forget both\r\n"
-    "{Baby}'s birthday\r\n"
+    "{ChildName}'s birthday\r\n"
     "and mine!?{Press}";
 
 const char gText_FamilyEvent_Popuri_SpouseBirthdayDinnerDialogueChoice_HurryUpAndFinishTodayIs[] =

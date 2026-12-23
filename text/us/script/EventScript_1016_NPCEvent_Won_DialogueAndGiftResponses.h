@@ -89,10 +89,10 @@ const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendship101To2
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200FirstConversation[] =
     "Thanks for coming,\r\n"
-    "{Player}! \r\n"
+    "{PlayerName}! \r\n"
     "Take your time!{Press}";
 
 const char gText_NPCEvent_Won_DialogueAndGiftResponses_ZackHouseFriendshipAbove200RepeatConversation[] =
     "Where are all the \r\n"
     "customers? Everyone ignores\r\n"
-    "me but you, {Player}!{Press}";
+    "me but you, {PlayerName}!{Press}";

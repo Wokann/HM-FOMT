@@ -1,6 +1,6 @@
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_Introduction[] =
     "初次见面耶。\r\n"
-    "你叫{Player}耶？{Press}\p"
+    "你叫{PlayerName}耶？{Press}\p"
     "我叫做纳皮耶。\r\n"
     "请多指教耶。{Press}";
 
@@ -84,12 +84,12 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship051To100F
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship101To150FirstConversationAsksIfPlayerAnticipatesTeaParty[] =
     "春天是茶会的季节耶。\r\n"
-    "{Player}喜欢茶会吗？{Press}";
+    "{PlayerName}喜欢茶会吗？{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship151PlusFirstConversationHappyPlayerWillAttendTeaParty[] =
     "春天是茶会的季节耶。\r\n"
     "每天办茶会的话，\r\n"
-    "{Player}也会每天来玩耶？{Press}";
+    "{PlayerName}也会每天来玩耶？{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_SpringFriendship000To050RepeatConversationAnticipatesTeaParty[] =
     "春天能想到的只有茶会耶。{Press}";
@@ -117,7 +117,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To1
     "要来和我一起玩耶？{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusFirstConversationHappyPlayerVisited[] =
-    "哇～是{Player}耶。\r\n"
+    "哇～是{PlayerName}耶。\r\n"
     "我就知道你会来耶～{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship000To050RepeatConversationDislikesUnfriendlyPeople[] =
@@ -132,7 +132,7 @@ const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship101To1
     "好期待耶！{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_NonSpringFriendship151PlusRepeatConversationCallsPlayerFavoritePlayPartner[] =
-    "跟{Player}一起玩的时候\r\n"
+    "跟{PlayerName}一起玩的时候\r\n"
     "是最开心的耶～{Press}";
 
 const char gText_NPCEvent_Nappy_DialogueAndWorkChoices_InteractionPrompt[] =

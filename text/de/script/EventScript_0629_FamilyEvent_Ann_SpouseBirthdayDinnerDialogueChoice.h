@@ -34,13 +34,13 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAbout
 #if defined(BUGFIX)
 // JP offers food and reassurance instead of blaming the player.
     "Geht es dir gut,\r\n"
-    "{NickName}? Du arbeitest\r\n"
+    "{PlayerNickname}? Du arbeitest\r\n"
     "zu viel. Hier, iss das.{Press}\p"
     "Du weißt doch, dass heute\r\n"
     "mein Geburtstag ist, oder?{Press}";
 #else
     "Geht es dir gut, \r\n"
-    "{NickName}?{Press}\p"
+    "{PlayerNickname}?{Press}\p"
     "Wenn du nicht krank bist,\r\n"
     "gibt es keine Entschuldigung\r\n"
     "daf r, dass du meinen {Press}\r\n"
@@ -77,20 +77,20 @@ const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_IHadSoMuchFu
     "wie ein Stein...{Press}";
 
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_BabySBirthday[] =
-    "{Baby}s Geburtstag";
+    "{ChildName}s Geburtstag";
 
 #ifndef UNIFY_REGIONS
 const char gText_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice_WorriesAboutOverworkAndRemindsBirthday_2[] =
 #if defined(BUGFIX)
 // JP offers food and reassurance instead of blaming the player.
     "Geht es dir gut,\r\n"
-    "{NickName}? Du arbeitest\r\n"
+    "{PlayerNickname}? Du arbeitest\r\n"
     "zu viel. Hier, iss das.{Press}\p"
     "Du weißt doch, dass heute\r\n"
     "mein Geburtstag ist, oder?{Press}";
 #else
     "Geht es dir gut, \r\n"
-    "{NickName}?{Press}\p"
+    "{PlayerNickname}?{Press}\p"
     "Wenn du nicht krank bist,\r\n"
     "gibt es keine\r\n"
     "Entschuldigung,{Press}\r\n"
