@@ -274,7 +274,6 @@ extern u8 const gMapTutorialChickenCoopTilemapLayer1Lz[];
 extern u8 const gMapTutorialBarnTilemapLayer0Lz[];
 extern u8 const gMapTutorialBarnTilemapLayer1Lz[];
 
-// Each resource label names its payload, not an EU-only archive header.
 MapData const gMapData[MAP_DATA_COUNT] = {
 #include "generated/maps/layouts.inc"
 };

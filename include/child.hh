@@ -6,7 +6,6 @@
 #include "unknown_types.hh"
 
 // The child is an actual Npc subclass at save-image +0x1CD8.
-// Birthday, age and walking state agree with Mary variables 48/49, 46 and 47.
 struct Child : public Npc
 {
     Child();
