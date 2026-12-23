@@ -2,7 +2,7 @@
 #include "constants/songs.h"
 #include "record_player.hh"
 
-// Album 1 through Album 15 select audio sequence IDs 18 through 32.
+// Indexed by the article ID relative to ITEM_ARTICLE_ALBUM_1.
 static u8 const sRecordPlayerAlbumAudioSequenceIds[] = {
     AUDIO_RECORD_SPRING_SONG,
     AUDIO_RECORD_TOWN_SPIRIT,

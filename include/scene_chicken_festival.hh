@@ -23,7 +23,7 @@ struct ChickenFestivalPaletteSlot : ObjPaletteCollectionEntry {
 #pragma interface "scene_chicken_festival.hh"
 
 // Copied into the minigame's participant records. The old ARM ABI rounds
-// FixedStr<12> to 16 bytes; year and affection are scalar byte fields.
+// FixedStr<12> to 16 bytes.
 struct ChickenFestivalEntrant {
     ChickenFestivalEntrant();
     FixedStr<12> name;

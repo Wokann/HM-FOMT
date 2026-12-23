@@ -21,7 +21,7 @@ struct PACKED GameCubeLinkOutgoingPacket {
 };
 
 struct PACKED GameCubeLinkIncomingPacket {
-    // Decoded into the three 16-byte SRAM name fields at record +14/+24/+34.
+    // These names decode into the three 16-byte partner name fields in the save.
     u8 farm_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 player_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
     u8 child_name[GAMECUBE_LINK_ENCODED_NAME_SIZE];
