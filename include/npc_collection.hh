@@ -116,8 +116,8 @@ struct NpcCollection
     bool HasRequiredVillagerFriendship() const;
     void ApplyDroppedItemFriendshipPenalty(Location const & location, GameEventState const & events);
 
-    u32 GetUnk03_2() const;
-    void SetUnk03_2(u32 value);
+    u32 GetZackEmptyBinAdviceCycle() const;
+    void SetZackEmptyBinAdviceCycle(u32 value);
 
     // Paid inn orders contribute to Ann's daily love update.
     u32 GetPaidInnOrderCount() const;
@@ -148,7 +148,7 @@ struct NpcCollection
     /* +002 */ bool library_second_floor_visited_today : 1;
     /* +002 */ u32 average_friendship_bonus_stage : 3;
     /* +003 */ bool has_child : 1;
-    /* +003 */ u32 unk_03_2 : 3;
+    /* +003 */ u32 zack_empty_bin_advice_cycle : 3;
     /* +003 */ u32 : 3;
     /* +004 */ Child child;
     /* +02C */ WeddingDate wedding_date;

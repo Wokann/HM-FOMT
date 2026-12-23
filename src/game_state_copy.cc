@@ -588,7 +588,7 @@ NpcCollection::NpcCollection(NpcCollection const & other)
       library_second_floor_visited_today(other.library_second_floor_visited_today),
       average_friendship_bonus_stage(other.average_friendship_bonus_stage),
       has_child(other.has_child),
-      unk_03_2(other.unk_03_2),
+      zack_empty_bin_advice_cycle(other.zack_empty_bin_advice_cycle),
       child(other.child),
       wedding_date(other.wedding_date),
       locations(other.locations),
