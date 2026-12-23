@@ -110,11 +110,11 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnWineryW
     "要不要去见见他们女儿……\r\n"
     "为什么呢？{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkFirstConversation_EnjoysAnnsDeliveries[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries[] =
     "兰总是会给我带慰问品过来呢。\r\n"
     "我一直很期待这件事！{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkRepeatConversation_PraisesOwnWorkAndPlans[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard[] =
     "我会好好工作的！\r\n"
     "会积极地活着的！{Press}";
 

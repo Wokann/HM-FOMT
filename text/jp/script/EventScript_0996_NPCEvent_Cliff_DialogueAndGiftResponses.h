@@ -117,12 +117,12 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnWineryW
     "てみないか…って、よく言って\r\n"
     "来るんだよ。どうしてかな？{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkFirstConversation_EnjoysAnnsDeliveries[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries[] =
     "ランがいつも、さしいれを持っ\r\n"
     "てきてくれるんだよ。\r\n"
     "それが、楽しみでさ！{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkRepeatConversation_PraisesOwnWorkAndPlans[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard[] =
     "オレ、しっかり働くよ！\r\n"
     "ちゃんと前を見て生きていくん\r\n"
     "だ！{Press}";

@@ -121,12 +121,12 @@ const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_PlayerMarriedAnnWineryW
     "me to meet their daughter.\r\n"
     "I wonder why...{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkFirstConversation_EnjoysAnnsDeliveries[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries[] =
     "Ann always makes \r\n"
     "deliveries. She's fun to \r\n"
     "talk to!{Press}";
 
-const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkRepeatConversation_PraisesOwnWorkAndPlans[] =
+const char gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard[] =
     "I'm a great worker, \r\n"
     "you know! I got great \r\n"
     "plans, too!{Press}";

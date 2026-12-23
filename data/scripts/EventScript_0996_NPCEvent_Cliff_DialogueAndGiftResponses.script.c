@@ -553,12 +553,12 @@ void EventScript_0996_NPCEvent_Cliff_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_CLIFF) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_HAPPY);
-                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkFirstConversation_EnjoysAnnsDeliveries);
+                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FFirstConversation_EnjoysAnnsDeliveries);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_CLIFF_ANGRY);
-                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseWineryWorkRepeatConversation_PraisesOwnWorkAndPlans);
+                                            ShowTalkMessage(gText_NPCEvent_Cliff_DialogueAndGiftResponses_RivalSpouseNorthTownOrInn2FRepeatConversation_ResolvesToWorkHard);
                                         }
                                     }
                                     else
