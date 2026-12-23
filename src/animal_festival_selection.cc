@@ -324,41 +324,25 @@ static inline void DrawFestivalRow(FestivalAnimalSelectionCore * core, Livestock
             u16 const * label = labels + condition;
             Fill2DGfxTilemapRect(condition_text, *label, CONDITION_WIDTH, 2, 0, 32);
         }
-#if MENU_DIGIT_WIDTH == 2
-        DrawDecimalTo2x2Tilemap(
+        DrawMenuDecimal(
             animal->GetAge() / 120, &core->scroll->rows[row][26], DIGIT_TILE, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-        DrawDecimalTo1x2Tilemap(
-            animal->GetAge() / 120, &core->scroll->rows[row][26], DIGIT_TILE, 0, 32);
-#endif
         Fill2DGfxTilemapRect(&core->scroll->rows[row][27], static_cast<u16>(age_tile), 2, 2, 0, 32);
-#if defined(LANGUAGE_JP)
         u32 total = animal->GetAge();
+#if defined(LANGUAGE_JP)
         GameDate date = core->save->clock.calendar.date;
         GameDate const birthday = (kind == FESTIVAL_ANIMAL_CHICKEN)
             ? date - total
             : BarnBirthDate(&date, total);
-
-        Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][21],
-            static_cast<u16>(season_tile + birthday.GetSeason() * SEASON_WIDTH * 2), SEASON_WIDTH, 2,
-            0, 32);
-        DrawDecimalTo2x2Tilemap(
-            birthday.GetDay() + 1, &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
-        Fill2DGfxTilemapRect(
-            &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
-    }
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-        u32 total = animal->GetAge();
         GameDate birthday = core->save->clock.calendar.date - total;
-        Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][17],
-            static_cast<u16>(season_tile + birthday.GetSeason() * SEASON_WIDTH * 2), SEASON_WIDTH, 2, 0,
-            32);
-        DrawDecimalTo1x2Tilemap(
+#endif
+        Fill2DGfxTilemapRect(&core->scroll->rows[row + 2][23 - SEASON_WIDTH],
+            static_cast<u16>(season_tile + birthday.GetSeason() * SEASON_WIDTH * 2), SEASON_WIDTH, 2, 0, 32);
+        DrawMenuDecimal(
             birthday.GetDay() + 1, &core->scroll->rows[row + 2][26], DIGIT_TILE, 0, 32);
         Fill2DGfxTilemapRect(
             &core->scroll->rows[row + 2][27], static_cast<u16>(day_tile), 2, 2, 0, 32);
     }
-#endif
 }
 
 static inline void ReleaseFestivalSelection(

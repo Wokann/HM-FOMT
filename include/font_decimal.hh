@@ -108,4 +108,10 @@ void DrawDecimalToTilemap(u32 value, u16 * right_tile, u32 base_tile,
 
 EXTERN_C_END
 
+#if MENU_DIGIT_WIDTH == 2
+#define DrawMenuDecimal DrawDecimalTo2x2Tilemap
+#elif MENU_DIGIT_WIDTH == 1
+#define DrawMenuDecimal DrawDecimalTo1x2Tilemap
+#endif
+
 #endif // FONT_DECIMAL_HH

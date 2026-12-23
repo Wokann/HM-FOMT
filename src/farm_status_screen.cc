@@ -248,11 +248,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.palette = gFarmStatusCreatureIcon11Palette;
     AppendReportRow(&sprites, icon);
     u32 balance = save_image->money_account.balance;
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(balance, &view->rows[row][22], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(balance, &view->rows[row][22], 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(balance, &view->rows[row][22], 0x120, 0, 32);
     Fill2DGfxTilemapRect(&view->rows[row][23], static_cast<u16>(gold_tile), 2, 2, 0, 32);
     row += 3;
 
@@ -384,23 +380,14 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.tiles = gAdultChickenIconTiles;
     icon.palette = gAdultChickenIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->farm.coop.CountChickens(), &view->rows[row][9], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->farm.coop.CountChickens(), &view->rows[row][9], 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(save_image->farm.coop.CountChickens(), &view->rows[row][9], 0x120, 0, 32);
     Fill2DGfxTilemapRect(&view->rows[row][10], static_cast<u16>(bird_tile), 2, 2, 0, 32);
     icon.x = 148;
     icon.tiles = gFarmStatusChickenCountIconTiles;
     icon.palette = gFarmStatusChickenCountIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->farm.coop.GetStoredBushelCount(),
+    DrawMenuDecimal(save_image->farm.coop.GetStoredBushelCount(),
         &view->rows[row][25], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->farm.coop.GetStoredBushelCount(),
-        &view->rows[row][25], 0x120, 0, 32);
-#endif
     Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(piece_tile), 2, 2, 0, 32);
     row += 3;
 
@@ -409,23 +396,14 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.tiles = gAdultCowIconTiles;
     icon.palette = gAdultCowIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->farm.barn.CountCows(), &view->rows[row][9], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->farm.barn.CountCows(), &view->rows[row][9], 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(save_image->farm.barn.CountCows(), &view->rows[row][9], 0x120, 0, 32);
     Fill2DGfxTilemapRect(&view->rows[row][10], static_cast<u16>(head_tile), 2, 2, 0, 32);
     icon.x = 148;
     icon.tiles = gFarmStatusCowCountIconTiles;
     icon.palette = gFarmStatusCowCountIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->farm.barn.GetStoredBushelCount(),
+    DrawMenuDecimal(save_image->farm.barn.GetStoredBushelCount(),
         &view->rows[row][25], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->farm.barn.GetStoredBushelCount(),
-        &view->rows[row][25], 0x120, 0, 32);
-#endif
     Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(piece_tile), 2, 2, 0, 32);
     row += 3;
 
@@ -434,11 +412,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.tiles = gAdultSheepIconTiles;
     icon.palette = gAdultSheepIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->farm.barn.CountSheeps(), &view->rows[row][9], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->farm.barn.CountSheeps(), &view->rows[row][9], 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(save_image->farm.barn.CountSheeps(), &view->rows[row][9], 0x120, 0, 32);
     Fill2DGfxTilemapRect(&view->rows[row][10], static_cast<u16>(head_tile), 2, 2, 0, 32);
     row += 3;
 
@@ -447,26 +421,16 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
     icon.tiles = gFarmStatusSheepCountIconTiles;
     icon.palette = gFarmStatusSheepCountIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->cooking_recipes.CountLearnedRecipes(),
+    DrawMenuDecimal(save_image->cooking_recipes.CountLearnedRecipes(),
         &view->rows[row][11], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->cooking_recipes.CountLearnedRecipes(),
-        &view->rows[row][11], 0x120, 0, 32);
-#endif
     Fill2DGfxTilemapRect(&view->rows[row][12], static_cast<u16>(sheet_tile), 2, 2, 0, 32);
     icon.y = row * 8;
     icon.x = 148;
     icon.tiles = gFarmStatusLearnedRecipeCountIconTiles;
     icon.palette = gFarmStatusLearnedRecipeCountIconPalette;
     AppendReportRow(&sprites, icon);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(save_image->farm.GetStoredLumberCount(),
+    DrawMenuDecimal(save_image->farm.GetStoredLumberCount(),
         &view->rows[row][25], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(save_image->farm.GetStoredLumberCount(),
-        &view->rows[row][25], 0x120, 0, 32);
-#endif
     Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(lumber_tile), 2, 2, 0, 32);
     row += 3;
     SetScrollBottomLimit(view, row * 8);
@@ -589,11 +553,7 @@ void FarmStatusAnimalPage::AddAnimalRow(u32 row, Livestock const & animal,
     Fill2DGfxTilemapRect(status, condition_tile, CONDITION_LABEL_WIDTH, 2, 0, 32);
 
     u32 years = animal.GetAge() / 120;
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(years, &state->rows[tile_row][26], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(years, &state->rows[tile_row][26], 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(years, &state->rows[tile_row][26], 0x120, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[tile_row][27], YEAR_TILE, 2, 2, 0, 32);
 
     // Count one extra day back when displaying a birthday before 06:00.
@@ -604,11 +564,7 @@ void FarmStatusAnimalPage::AddAnimalRow(u32 row, Livestock const & animal,
     Fill2DGfxTilemapRect(&state->rows[tile_row + 2][SEASON_COLUMN],
         static_cast<u16>(SEASON_TILE + birthday.GetSeason() * (SEASON_LABEL_WIDTH * 2)),
         SEASON_LABEL_WIDTH, 2, 0, 32);
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(birthday.GetDay() + 1, &state->rows[tile_row + 2][26], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(birthday.GetDay() + 1, &state->rows[tile_row + 2][26], 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(birthday.GetDay() + 1, &state->rows[tile_row + 2][26], 0x120, 0, 32);
     Fill2DGfxTilemapRect(&state->rows[tile_row + 2][27], DAY_TILE, 2, 2, 0, 32);
 }
 
@@ -896,13 +852,8 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
                 static_cast<u16>(watering_job_tile), 2, 2, 2, 32);
             Fill2DGfxTilemapRect(&view->rows[row + 4][REMAINING_COLUMN],
                 static_cast<u16>(remaining_tile), DAYS_REMAINING_WIDTH, 2, 0, 32);
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(sprite->GetWorkDaysLeft(),
+            DrawMenuDecimal(sprite->GetWorkDaysLeft(),
                 &view->rows[row + 4][DAYS_COLUMN], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(sprite->GetWorkDaysLeft(),
-                &view->rows[row + 4][DAYS_COLUMN], 0x120, 0, 32);
-#endif
             Fill2DGfxTilemapRect(&view->rows[row + 4][UNIT_COLUMN],
                 static_cast<u16>(day_tile), 2, 2, 0, 32);
             break;
@@ -911,13 +862,8 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
                 static_cast<u16>(harvest_job_tile), 2, 2, 2, 32);
             Fill2DGfxTilemapRect(&view->rows[row + 4][REMAINING_COLUMN],
                 static_cast<u16>(remaining_tile), DAYS_REMAINING_WIDTH, 2, 0, 32);
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(sprite->GetWorkDaysLeft(),
+            DrawMenuDecimal(sprite->GetWorkDaysLeft(),
                 &view->rows[row + 4][DAYS_COLUMN], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(sprite->GetWorkDaysLeft(),
-                &view->rows[row + 4][DAYS_COLUMN], 0x120, 0, 32);
-#endif
             Fill2DGfxTilemapRect(&view->rows[row + 4][UNIT_COLUMN],
                 static_cast<u16>(day_tile), 2, 2, 0, 32);
             break;
@@ -926,13 +872,8 @@ FarmStatusHarvestSpritesPage::FarmStatusHarvestSpritesPage(ScrollMenu * owner, G
                 static_cast<u16>(animals_job_tile), 2, 2, 2, 32);
             Fill2DGfxTilemapRect(&view->rows[row + 4][REMAINING_COLUMN],
                 static_cast<u16>(remaining_tile), DAYS_REMAINING_WIDTH, 2, 0, 32);
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(sprite->GetWorkDaysLeft(),
+            DrawMenuDecimal(sprite->GetWorkDaysLeft(),
                 &view->rows[row + 4][DAYS_COLUMN], 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(sprite->GetWorkDaysLeft(),
-                &view->rows[row + 4][DAYS_COLUMN], 0x120, 0, 32);
-#endif
             Fill2DGfxTilemapRect(&view->rows[row + 4][UNIT_COLUMN],
                 static_cast<u16>(day_tile), 2, 2, 0, 32);
             break;
@@ -958,11 +899,7 @@ static inline u32 UsesLargeEarningsScale(MoneyAccount const & account)
 
 static inline void DrawFarmStatusNumber(u32 value, u16 * right_tile)
 {
-#if MENU_DIGIT_WIDTH == 2
-    DrawDecimalTo2x2Tilemap(value, right_tile, 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-    DrawDecimalTo1x2Tilemap(value, right_tile, 0x120, 0, 32);
-#endif
+    DrawMenuDecimal(value, right_tile, 0x120, 0, 32);
 }
 
 FarmStatusEarningsPage::FarmStatusEarningsPage(ScrollMenu * owner, GameStateSaveImage * image)
@@ -1411,13 +1348,8 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
             else if (level == Farmer::ToolLevel::LEVEL_3 && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-#if MENU_DIGIT_WIDTH == 2
-                DrawDecimalTo2x2Tilemap((experience - GOLD_EXP) * 100 / (MYSTRILE_EXP - GOLD_EXP),
+                DrawMenuDecimal((experience - GOLD_EXP) * 100 / (MYSTRILE_EXP - GOLD_EXP),
                     digits, 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-                DrawDecimalTo1x2Tilemap((experience - GOLD_EXP) * 100 / (MYSTRILE_EXP - GOLD_EXP),
-                    digits, 0x120, 0, 32);
-#endif
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
         } else if (experience >= SILVER_EXP) {
@@ -1435,11 +1367,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
             else if (level == Farmer::ToolLevel::LEVEL_2 && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-#if MENU_DIGIT_WIDTH == 2
-                DrawDecimalTo2x2Tilemap((experience - SILVER_EXP) / 180, digits, 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-                DrawDecimalTo1x2Tilemap((experience - SILVER_EXP) / 180, digits, 0x120, 0, 32);
-#endif
+                DrawMenuDecimal((experience - SILVER_EXP) / 180, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
         } else if (experience >= COPPER_EXP) {
@@ -1457,11 +1385,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
             else if (level == Farmer::ToolLevel::LEVEL_1 && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-#if MENU_DIGIT_WIDTH == 2
-                DrawDecimalTo2x2Tilemap((experience - COPPER_EXP) / 120, digits, 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-                DrawDecimalTo1x2Tilemap((experience - COPPER_EXP) / 120, digits, 0x120, 0, 32);
-#endif
+                DrawMenuDecimal((experience - COPPER_EXP) / 120, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
         } else {
@@ -1475,11 +1399,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             DrawToolExperienceBar<true>(view, row, pixels, copper_bar, bar_palette);
             if (level == Farmer::ToolLevel::LEVEL_0 && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
-#if MENU_DIGIT_WIDTH == 2
-                DrawDecimalTo2x2Tilemap(experience / 60, digits, 0x120, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-                DrawDecimalTo1x2Tilemap(experience / 60, digits, 0x120, 0, 32);
-#endif
+                DrawMenuDecimal(experience / 60, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
             }
         }

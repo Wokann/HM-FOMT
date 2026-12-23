@@ -169,11 +169,7 @@ void SupermarketSceneCore::Run()
         entries.PushBack(icon);
         {
             u16 * tilemap = &scroll->rows[tile_row][25];
-#if MENU_DIGIT_WIDTH == 2
-            DrawDecimalTo2x2Tilemap(offer.price, tilemap, SeedPriceFirstTile, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-            DrawDecimalTo1x2Tilemap(offer.price, tilemap, SeedPriceFirstTile, 0, 32);
-#endif
+            DrawMenuDecimal(offer.price, tilemap, SeedPriceFirstTile, 0, 32);
         }
         u16 * tilemap = &scroll->rows[tile_row][26];
         Fill2DGfxTilemapRect(tilemap, 32, 2, 2, 0, 32);
@@ -427,11 +423,7 @@ void SupermarketPurchaseSceneCore::Run()
 
     {
         u16 * price_tile = &scroll->rows[tile_row][25];
-#if MENU_DIGIT_WIDTH == 2
-        DrawDecimalTo2x2Tilemap(offer.price, price_tile, SeedPriceFirstTile, 0, 32);
-#elif MENU_DIGIT_WIDTH == 1
-        DrawDecimalTo1x2Tilemap(offer.price, price_tile, SeedPriceFirstTile, 0, 32);
-#endif
+        DrawMenuDecimal(offer.price, price_tile, SeedPriceFirstTile, 0, 32);
     }
     Fill2DGfxTilemapRect(&scroll->rows[tile_row][26], 32, 2, 2, 0, 32);
     GetHardwareDisplayState(&state)->SetBlendControl(BLDCNT_TGT1_ALL);
