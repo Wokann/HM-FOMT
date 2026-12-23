@@ -307,6 +307,7 @@ template<u32 Portrait> static inline void CreateGameTalkWindow(GameSceneTalkWind
     InstallGameTalkWindow(owner,
         new UiStateOwner(0, 31, 0, Portrait, ObjTileCollection(), ObjPaletteCollection()));
 }
+
 void GameScene::OpenTalkWindow()
 {
     GameSceneState * current = state;
@@ -412,9 +413,9 @@ void GameScene::TalkShowHeartIndicator(u32 id)
     if (current->talk_window.Get() != nullptr &&
         current->save->display_options.show_portrait &&
         id != ENTITY_HARVEST_GODDESS) {
-        MarriageCandidate * girl = current->save->npcs.GetMarriageCandidate(id);
-        if (girl != nullptr) {
-            u32 love = girl->GetLove();
+        MarriageCandidate * candidate = current->save->npcs.GetMarriageCandidate(id);
+        if (candidate != nullptr) {
+            u32 love = candidate->GetLove();
             u32 heart;
             if (love >= LOVE_HEART_RED_MIN) heart = 6;
             else if (love >= LOVE_HEART_ORANGE_MIN) heart = 5;
