@@ -980,7 +980,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
         if (VarGet(VAR_HARVEST_GODDESS_OFFERING_REWARD_CYCLE) == 10 && VarGet(VAR_HARVEST_GODDESS_OFFERING_MADE_TODAY) != TRUE)
         {
-            if (VarGet(VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE) != EVENT_LIFECYCLE_COMPLETED)
+            if (VarGet(VAR_HARVEST_GODDESS_POWER_BERRY_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
             {
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsPowerBerryReward);
                 CloseTalkWindow();
@@ -990,11 +990,11 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_IWontBeGivingYouAny);
-                VarSet(VAR_HARVEST_GODDESS_TEN_OFFERINGS_POWER_BERRY_STATE, EVENT_LIFECYCLE_COMPLETED);
+                VarSet(VAR_HARVEST_GODDESS_POWER_BERRY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             }
             else
             {
-                if (VarGet(VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
+                if (VarGet(VAR_HARVEST_GODDESS_MATCHMAKING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
                 {
                     ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsMatchmakingWishOffer);
                     if (VarGet(VAR_KAREN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_MARY_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_ELLI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED || VarGet(VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)
@@ -1005,7 +1005,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                         SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                         ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);
-                        VarSet(VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_MATCHMAKING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                     }
                     else
                     {
@@ -1017,7 +1017,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                         switch (var_0)
                         {
                             case CHOICE_OPTION_1:
-                                VarSet(VAR_HARVEST_GODDESS_TEN_OFFERINGS_MATCHMAKING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                                VarSet(VAR_HARVEST_GODDESS_MATCHMAKING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ChooseRomanticInterest);
                                 var_0 = Show6TalkChoices(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Elli, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Mary, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Popuri, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Ann, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Karen, gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_HGoddess);
                                 switch (var_0)
@@ -1199,7 +1199,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                         SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
                                         ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ComeAgainAnyTime);
-                                        VarSet(VAR_HARVEST_GODDESS_CHOSEN_AS_FAVORITE_VALUE, HIDDEN_MARRIAGE_CANDIDATE_HARVEST_GODDESS);
+                                        VarSet(VAR_HIDDEN_MARRIAGE_CANDIDATE_PREFERENCE, HIDDEN_MARRIAGE_CANDIDATE_HARVEST_GODDESS);
                                         break;
                                 }
                                 break;

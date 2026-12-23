@@ -515,7 +515,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                 }
                 else
                 {
-                    if (VarGet(VAR_YEAR) == 1 && VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB) == FALSE && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+                    if (VarGet(VAR_YEAR) == 1 && VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CARTER) == FALSE && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                     {
                         SetTalkPortrait(TALK_PORTRAIT_CARTER_NORMAL);
                         ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobAdvicePrompt);
@@ -525,7 +525,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                             case CHOICE_OPTION_1:
                                 SetTalkPortrait(TALK_PORTRAIT_CARTER_HAPPY);
                                 ShowTalkMessage(gText_NPCEvent_Carter_DialogueAndGiftResponses_GrapeHarvestJobRecommendsCliff);
-                                VarSet(VAR_TOLD_CARTER_ABOUT_GRAPE_HARVEST_JOB, TRUE);
+                                VarSet(VAR_GRAPE_HARVEST_JOB_TOLD_CARTER, TRUE);
                                 break;
                             case CHOICE_OPTION_2:
                                 break;
@@ -694,7 +694,7 @@ void EventScript_1024_NPCEvent_Carter_DialogueAndGiftResponses(void)
                                         }
                                         else
                                         {
-                                            if (VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+                                            if (VarGet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
                                             {
                                                 if (WasNpcSpokenToJustNow(ENTITY_CARTER) == FALSE)
                                                 {

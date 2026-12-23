@@ -63,7 +63,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 VarSet(VAR_CLIFF_PERMANENT_WINERY_JOB_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangeMap(MAP_NORTH_SIDE_TOWN, X(348), Y(483));
-                if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+                if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
                 {
                     SetEntityPosition(ENTITY_CLIFF, X(329), Y(474), FACING_RIGHT);
                     SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
@@ -83,7 +83,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_DUKE);
-                if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+                if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                 {
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                     ShowTalkMessage(gText_NPCEvent_Cliff_PermanentWineryJob_KeepUpTheGoodWork);
@@ -121,7 +121,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 AddMoney(1000);
                 AddNpcFriendship(ENTITY_DUKE, 20);
                 AddNpcFriendship(ENTITY_MANNA, 20);
-                if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+                if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                 {
                     SetEntityPosition(ENTITY_PLAYER, X(232), Y(508), FACING_UP);
                     if (IsPlayerHoldingNothing() == TRUE)
@@ -187,7 +187,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
                 WaitFrames(60);
                 SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
                 WaitFrames(30);
-                if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+                if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                 {
                     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                     MoveEntityOffMap(ENTITY_DUKE);
@@ -265,7 +265,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
             CloseTalkWindow();
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(231), Y(484));
-            if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+            if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
             {
                 SetEntityPosition(ENTITY_CLIFF, X(330), Y(472), FACING_RIGHT);
                 SetEntityAnimation(ENTITY_CLIFF, ANIMATION_CLIFF_IDLE);
@@ -289,7 +289,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
             WaitForEntityMovement(ENTITY_PLAYER);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             SetEntityFacing(ENTITY_DUKE, FACING_LEFT);
-            if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+            if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
             {
                 SetEntityFacing(ENTITY_CLIFF, FACING_LEFT);
             }
@@ -298,7 +298,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
             WaitFrames(60);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
             WaitFrames(30);
-            if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+            if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
             {
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_DUKE_NORMAL);
@@ -341,7 +341,7 @@ void EventScript_0717_NPCEvent_Cliff_PermanentWineryJob(void)
     }
     MarkNpcSpokenTo(ENTITY_MANNA);
     MarkNpcSpokenTo(ENTITY_DUKE);
-    if (VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == TRUE)
+    if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == TRUE)
     {
         MarkNpcSpokenTo(ENTITY_CLIFF);
     }

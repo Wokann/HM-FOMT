@@ -16,7 +16,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     if (save.event_state.cliff_leaves_mineral_town_event_state == 2
-        || (!save.event_state.told_cliff_about_grape_harvest_job
+        || (!save.event_state.grape_harvest_job_told_cliff
             && (year > 1 || (year == 1 && season == SEASON_WINTER && day > DAY_28))))
         return 0;
     if (save.event_state.cliff_collapse_followup_event_state == 1)
@@ -24,9 +24,9 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
     if (IsNpcScheduleDateListed(season, day))
         return 4;
     if (year == 1 && season == SEASON_FALL && day == DAY_15
-        && save.event_state.told_cliff_about_grape_harvest_job)
+        && save.event_state.grape_harvest_job_told_cliff)
         return 2;
-    if (static_cast<u32>(save.event_state.told_cliff_about_grape_harvest_job) == 1
+    if (static_cast<u32>(save.event_state.grape_harvest_job_told_cliff) == 1
         && save.event_state.cliff_permanent_winery_job_event_state == 2) {
         if (weekday == DAY_OF_WEEK_SATURDAY)
             return 3;

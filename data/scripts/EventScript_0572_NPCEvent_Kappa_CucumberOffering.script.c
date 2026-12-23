@@ -30,15 +30,15 @@ void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_KAPPA);
     SetTalkPortrait(TALK_PORTRAIT_KAPPA_NORMAL);
-    if (VarGet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE) != EVENT_LIFECYCLE_COMPLETED)
+    if (VarGet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
     {
         ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOffering_SilentPause);
         CloseTalkWindow();
-        VarSet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE, EVENT_LIFECYCLE_COMPLETED);
+        VarSet(VAR_KAPPA_FIRST_CUCUMBER_OFFERING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     }
     else
     {
-        if (VarGet(VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE) == 10 && VarGet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE) != EVENT_LIFECYCLE_COMPLETED)
+        if (VarGet(VAR_KAPPA_CUCUMBER_OFFERING_REWARD_CYCLE) == 10 && VarGet(VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE) != EVENT_LIFECYCLE_COMPLETED)
         {
             ShowTalkMessage(gText_NPCEvent_Kappa_CucumberOffering_HereYouGoDontComeBack);
             CloseTalkWindow();
@@ -47,7 +47,7 @@ void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
             SetEntityAnimation(ENTITY_KAPPA, ANIMATION_KAPPA_IDLE);
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
             ObtainMysticBerry();
-            VarSet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE, EVENT_LIFECYCLE_COMPLETED);
+            VarSet(VAR_KAPPA_MYSTIC_BERRY_REWARD_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             VarSet(VAR_PLAYER_HAS_MYSTIC_BERRY, TRUE);
         }
         else

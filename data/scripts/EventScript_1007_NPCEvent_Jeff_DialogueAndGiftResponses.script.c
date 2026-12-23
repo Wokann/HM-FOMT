@@ -495,7 +495,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
             }
             else
             {
-                if (VarGet(VAR_YEAR) == 1 && VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE && VarGet(VAR_TOLD_CLIFF_ABOUT_GRAPE_HARVEST_JOB) == FALSE)
+                if (VarGet(VAR_YEAR) == 1 && VarGet(VAR_SEASON) == SEASON_FALL && VarGet(VAR_DAY) == DAY_14 && VarGet(VAR_DUKE_GRAPE_HARVEST_INVITATION_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_JEFF) == FALSE && VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE)
                 {
                     SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
                     ShowTalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_GrapeHarvestJobPrompt);
@@ -505,7 +505,7 @@ void EventScript_1007_NPCEvent_Jeff_DialogueAndGiftResponses(void)
                         case CHOICE_OPTION_1:
                             SetTalkPortrait(TALK_PORTRAIT_JEFF_AFRAID);
                             ShowTalkMessage(gText_NPCEvent_Jeff_DialogueAndGiftResponses_GrapeHarvestJobJeffResponse);
-                            VarSet(VAR_TOLD_JEFF_ABOUT_GRAPE_HARVEST_JOB, TRUE);
+                            VarSet(VAR_GRAPE_HARVEST_JOB_TOLD_JEFF, TRUE);
                             break;
                         case CHOICE_OPTION_2:
                             break;
