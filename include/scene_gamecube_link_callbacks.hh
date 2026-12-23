@@ -90,7 +90,7 @@ inline u32 GameCubeLinkUiCore::PollConfirmation()
     u32 result = 0;
     switch (dialogue_phase) {
     case 0:
-        if (ui.GetState() == 3) {
+        if (ui.GetState() == UI_WINDOW_READY) {
             dialogue_phase = 1;
             SetUiWindowPromptChoices(&ui, gText_LinkCommunication_ProceedQuestion,
                 gText_LinkCommunication_Yes, gText_LinkCommunication_No,
@@ -98,7 +98,7 @@ inline u32 GameCubeLinkUiCore::PollConfirmation()
         }
         break;
     case 1:
-        if (ui.GetState() == 3) {
+        if (ui.GetState() == UI_WINDOW_READY) {
             switch (ui.GetChoiceResult()) {
             case 1: result = 2; break;
             case 2: result = 3; break;
