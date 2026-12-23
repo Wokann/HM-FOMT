@@ -634,56 +634,56 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             ++days_since_pregnancy_event;
     }
 
-    if (popuri.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_POPURI)) {
-        if (farm.coop.CountChickens() == 8) {
+    if (popuri.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_POPURI)) {
+        if (farm.coop.CountChickens() == Coop::MAX_CAPACITY) {
             u32 affection = 0;
-            for (u32 slot = 0; slot < 8; ++slot) {
+            for (u32 slot = 0; slot < Coop::MAX_CAPACITY; ++slot) {
                 Chicken const * chicken = farm.coop.GetChicken(slot);
                 if (chicken != nullptr)
                     affection += chicken->GetAffection();
             }
-            affection /= 8;
-            while (popuri.GetLoveBonusStage() <= 4
-                && affection >= gPopuriLoveThresholds[popuri.GetLoveBonusStage()]) {
-                popuri.AddLove(2500);
+            affection /= Coop::MAX_CAPACITY;
+            while (popuri.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+                && affection >= gLoveBonusThresholdsAverageChickenAffection[popuri.GetLoveBonusStage()]) {
+                popuri.AddLove(LOVE_BONUS_PER_STAGE);
                 popuri.AdvanceLoveBonusStage();
             }
         }
     }
-    if (mary.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_MARY)) {
+    if (mary.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_MARY)) {
         u32 value = library_second_floor_visit_count;
-        while (mary.GetLoveBonusStage() <= 4
-            && value >= gMaryLoveThresholds[mary.GetLoveBonusStage()]) {
-            mary.AddLove(2500);
+        while (mary.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsLibrarySecondFloorVisits[mary.GetLoveBonusStage()]) {
+            mary.AddLove(LOVE_BONUS_PER_STAGE);
             mary.AdvanceLoveBonusStage();
         }
     }
-    if (karen.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_KAREN)) {
+    if (karen.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_KAREN)) {
         u32 value = supermarket_purchases;
-        while (karen.GetLoveBonusStage() <= 4
-            && value >= gKarenLoveThresholds[karen.GetLoveBonusStage()]) {
-            karen.AddLove(2500);
+        while (karen.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsSupermarketPurchases[karen.GetLoveBonusStage()]) {
+            karen.AddLove(LOVE_BONUS_PER_STAGE);
             karen.AdvanceLoveBonusStage();
         }
     }
-    if (elli.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_ELLI)) {
+    if (elli.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_ELLI)) {
         u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
-        while (elli.GetLoveBonusStage() <= 4
-            && value >= gElliLoveThresholds[elli.GetLoveBonusStage()]) {
-            elli.AddLove(2500);
+        while (elli.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsConsecutiveZeroFatigueDays[elli.GetLoveBonusStage()]) {
+            elli.AddLove(LOVE_BONUS_PER_STAGE);
             elli.AdvanceLoveBonusStage();
         }
     }
-    if (ann.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_ANN)) {
+    if (ann.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT && (!married || spouse == ENTITY_ANN)) {
         u32 value = paid_inn_order_count;
-        while (ann.GetLoveBonusStage() <= 4
-            && value >= gAnnLoveThresholds[ann.GetLoveBonusStage()]) {
-            ann.AddLove(2500);
+        while (ann.GetLoveBonusStage() < LOVE_BONUS_STAGE_COUNT
+            && value >= gLoveBonusThresholdsPaidInnOrders[ann.GetLoveBonusStage()]) {
+            ann.AddLove(LOVE_BONUS_PER_STAGE);
             ann.AdvanceLoveBonusStage();
         }
     }
 
-    if (average_friendship_bonus_stage <= 4) {
+    if (average_friendship_bonus_stage < LOVE_BONUS_STAGE_COUNT) {
         u32 friendship = 0;
         u32 count = 0;
         for (u32 id = 0; id <= ENTITY_TIMID; ++id) {
@@ -705,14 +705,14 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             }
         }
         u32 average = friendship / count;
-        while (average_friendship_bonus_stage <= 4
-            && average >= gAverageFriendshipLoveThresholds[average_friendship_bonus_stage]) {
-            if (!married || spouse == ENTITY_POPURI) popuri.AddLove(2500);
-            if (!married || spouse == ENTITY_MARY) mary.AddLove(2500);
-            if (!married || spouse == ENTITY_KAREN) karen.AddLove(2500);
-            if (!married || spouse == ENTITY_ELLI) elli.AddLove(2500);
-            if (!married || spouse == ENTITY_ANN) ann.AddLove(2500);
-            if (!married || spouse == ENTITY_HARVEST_GODDESS) harvest_goddess.AddLove(2500);
+        while (average_friendship_bonus_stage < LOVE_BONUS_STAGE_COUNT
+            && average >= gLoveBonusThresholdsAverageFriendship[average_friendship_bonus_stage]) {
+            if (!married || spouse == ENTITY_POPURI) popuri.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_MARY) mary.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_KAREN) karen.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_ELLI) elli.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_ANN) ann.AddLove(LOVE_BONUS_PER_STAGE);
+            if (!married || spouse == ENTITY_HARVEST_GODDESS) harvest_goddess.AddLove(LOVE_BONUS_PER_STAGE);
             ++average_friendship_bonus_stage;
         }
     }
