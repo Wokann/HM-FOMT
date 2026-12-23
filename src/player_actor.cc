@@ -386,7 +386,7 @@ PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
       action_state(PLAYER_ACTION_IDLE), action_timer(0), movement_mode(PLAYER_MOVE_STILL), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
       tool_charge_level(TOOL_CHARGE_IRON), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), action_had_effect(0), whistle_targets(0), holding_tool(false),
-      tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
+      tool_icon_override(PLAYER_TOOL_ICON_NO_OVERRIDE), action_move_speed_q16(0), held_graphic(),
       show_held_graphic(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
       presented_item_id(-1), presented_item_wrapped(false), interacting_animal_index(0),
       selected_animal_entity_id(WORLD_ENTITY_SLOT_COUNT), animal_push_timeout(0), animal_push_duration(0),
@@ -1391,7 +1391,7 @@ static inline u32 SelectPlayerActionAnimation(PlayerActor & player)
 {
     // Animation indices are group bases; actor facing is applied separately.
     u32 result = ANIMATION_PLAYER_IDLE_EMPTY_HANDED;
-    player.tool_icon_override = 0xFFFF;
+    player.tool_icon_override = PLAYER_TOOL_ICON_NO_OVERRIDE;
     switch (player.action_state) {
     case PLAYER_ACTION_IDLE:
         if (!IsHeldItemEmpty(&player.farmer->held_item)) {
@@ -2432,8 +2432,8 @@ void PlayerSpriteController::Update()
     EntitySpriteController::Update();
     PlayerActor * player = static_cast<PlayerActor *>(entity);
     u8 frame_changed = sprite.tiles_pending_upload;
-    if (player->tool_icon_override != 0xFFFF && frame_changed == 0)
-        player->tool_icon_override = 0xFFFF;
+    if (player->tool_icon_override != PLAYER_TOOL_ICON_NO_OVERRIDE && frame_changed == 0)
+        player->tool_icon_override = PLAYER_TOOL_ICON_NO_OVERRIDE;
     if (player->IsHoldingActorGraphic())
         held_actor_sprite.UpdateAnimation();
     for (u32 i = 0; i < PlayerSpriteSlots::CAPACITY; ++i)
@@ -2544,7 +2544,7 @@ void PlayerSpriteController::Draw(EntityDrawContext const & context)
             u32 palette = world->ClaimSpritePaletteResource(0);
             world->SetSpritePaletteColors(group.palettes.data->colors, palette, 1);
         }
-        if (player->tool_icon_override != 0xFFFF) {
+        if (player->tool_icon_override != PLAYER_TOOL_ICON_NO_OVERRIDE) {
             IndexedResourceGroupResult const & group = ResolveIndexedResourceGroup(world->GetObjectIconArchive(), player->tool_icon_override);
             u32 palette = world->ClaimSpritePaletteResource(2);
             world->SetSpritePaletteColors(group.palettes.data->colors, palette, 1);
@@ -2618,16 +2618,16 @@ void FarmingTutorialPlayer::UpdateAction()
             i32 y = GetQ16Y() >> 16;
             switch (static_cast<i32>(GetFacing())) {
             case FACING_DOWN:
-                y += 20;
+                y += PLAYER_ITEM_DROP_DISTANCE;
                 break;
             case FACING_UP:
-                y -= 20;
+                y -= PLAYER_ITEM_DROP_DISTANCE;
                 break;
             case FACING_LEFT:
-                x -= 20;
+                x -= PLAYER_ITEM_DROP_DISTANCE;
                 break;
             case FACING_RIGHT:
-                x += 20;
+                x += PLAYER_ITEM_DROP_DISTANCE;
                 break;
             }
             Location location(GetMap(), x, y);
@@ -2703,7 +2703,7 @@ void FarmingTutorialPlayer::ShowHoldingTool(i32 tool_id)
         controller->resource_index = index;
     }
     action = ACTION_SHOW_TOOL;
-    show_tool_countdown = 20;
+    show_tool_countdown = SHOW_TOOL_FRAMES;
     skip_action_update = true;
     SetAnim((u16)GetActionAnimation());
     action_active = true;
@@ -2752,16 +2752,16 @@ void FarmingTutorialPlayer::ThrowHeldItem()
 {
     switch (static_cast<i32>(GetFacing())) {
     case FACING_LEFT:
-        graphic.SetVelocity(-0x1AAAA, 0, 0);
+        graphic.SetVelocity(-PLAYER_ITEM_THROW_SPEED_Q16, 0, 0);
         break;
     case FACING_RIGHT:
-        graphic.SetVelocity(0x1AAAA, 0, 0);
+        graphic.SetVelocity(PLAYER_ITEM_THROW_SPEED_Q16, 0, 0);
         break;
     case FACING_UP:
-        graphic.SetVelocity(0, -0x1AAAA, 0);
+        graphic.SetVelocity(0, -PLAYER_ITEM_THROW_SPEED_Q16, 0);
         break;
     case FACING_DOWN:
-        graphic.SetVelocity(0, 0x1AAAA, 0);
+        graphic.SetVelocity(0, PLAYER_ITEM_THROW_SPEED_Q16, 0);
         break;
     }
     action = ACTION_THROW_ITEM;
@@ -2784,7 +2784,7 @@ FarmingTutorialPlayerSpriteController::FarmingTutorialPlayerSpriteController(AAc
           ACTOR_SPRITE_PRIORITY_UNIFORM, true),
       resource_sprite(entity->game_object->GetObjectIconArchive(), 0, entity->GetGameObject(),
           2, 1, false),
-      resource_index(0xFFFF)
+      resource_index(NO_RESOURCE)
 {
 }
 
@@ -2838,7 +2838,7 @@ void FarmingTutorialPlayerSpriteController::Draw(EntityDrawContext const & conte
     }
 
     EntitySpriteController::Draw(context);
-    if (frame_changed && !graphic.IsVisible() && resource_index != 0xFFFF) {
+    if (frame_changed && !graphic.IsVisible() && resource_index != NO_RESOURCE) {
         IndexedResourceArchive * archive = world->GetObjectIconArchive();
         IndexedResourceGroupResult const & group = ResolveIndexedResourceGroup(archive, resource_index);
         u32 palette = world->ClaimSpritePaletteResource(2);
@@ -4179,16 +4179,16 @@ tile_ready:
             player->held_graphic.SetPosition(0, 0, 21 * 0x10000);
             switch (player->facing) {
             case FACING_LEFT:
-                player->held_graphic.SetVelocity(-0x1AAAA, 0, 0);
+                player->held_graphic.SetVelocity(-PLAYER_ITEM_THROW_SPEED_Q16, 0, 0);
                 break;
             case FACING_RIGHT:
-                player->held_graphic.SetVelocity(0x1AAAA, 0, 0);
+                player->held_graphic.SetVelocity(PLAYER_ITEM_THROW_SPEED_Q16, 0, 0);
                 break;
             case FACING_UP:
-                player->held_graphic.SetVelocity(0, -0x1AAAA, 0);
+                player->held_graphic.SetVelocity(0, -PLAYER_ITEM_THROW_SPEED_Q16, 0);
                 break;
             case FACING_DOWN:
-                player->held_graphic.SetVelocity(0, 0x1AAAA, 0);
+                player->held_graphic.SetVelocity(0, PLAYER_ITEM_THROW_SPEED_Q16, 0);
                 break;
             }
             GetGameWorld(*player)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_THROW_ITEM);
