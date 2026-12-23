@@ -1,6 +1,5 @@
 #include "scene_animal_care_minigame.hh"
 
-
 char const gText_HarvestSpriteMiniGame_AnimalHusbandry_ExplanationQuestion[] =
     "操作説明を聞くの？";
 

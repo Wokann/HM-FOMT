@@ -1,7 +1,6 @@
 #include "config.h"
 #include "scene_harvesting_minigame.hh"
 
-
 char const gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion[] =
     "Lernen, wie es geht?";
 
@@ -48,7 +47,6 @@ char const gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain[] =
 char const gText_HarvestSpriteMiniGame_Harvest_Start[] =
     "\p"
     "OK, fangen wir an!{Press}";
-
 
 char const gText_HarvestSpriteMiniGame_Harvest_ScorePrefix[] =
 #ifdef UNIFY_REGIONS

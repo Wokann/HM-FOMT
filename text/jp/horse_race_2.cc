@@ -1,8 +1,5 @@
 #include "horse_race.hh"
 
-// Static Horse Race text.  The text processor converts these UTF-8 strings
-// and named controls into the exact regional ROM bytes during the build.
-
 char const gText_HorseRace_BuyTicketDeclined[] =
     "買わないのかい？";
 

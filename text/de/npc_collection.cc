@@ -1,9 +1,6 @@
 #include "config.h"
 #include "npc_collection.hh"
 
-// Text storage selected by gCharacterNameEntries.  Each independent string is
-// compiler-aligned to four bytes; the linker places this object as one ROM region.
-
 char const gText_CharacterName_Lillia[] =
     "Lillia";
 

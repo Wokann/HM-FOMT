@@ -1,7 +1,6 @@
 #include "config.h"
 #include "scene_chicken_festival.hh"
 
-
 char const gText_HarvestSpriteMiniGame_ChickenFestival_UnderstandQuestion[] =
     "Do you understand?";
 

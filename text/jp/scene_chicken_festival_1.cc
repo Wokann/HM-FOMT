@@ -1,11 +1,8 @@
 #include "scene_chicken_festival.hh"
 
-// Default name used by ChickenFestivalEntrant, not an exception message.
 char const gText_ChickenFestival_EmptyEntrantName[] ALIGN(4) =
     "";
 
-// Direct-indexed chicken-festival contestant names. The fixed 13-byte rows
-// retain the original JP display-space padding.
 char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAME_COUNT][CHICKEN_FESTIVAL_CONTESTANT_NAME_WIDTH] ALIGN(1) = {
     "ここりターン",
     "こじろー",
@@ -28,7 +25,6 @@ char const gText_ChickenFestival_ContestantNames[CHICKEN_FESTIVAL_CONTESTANT_NAM
     "コッケ",
     "スイート"
 };
-
 
 char const gText_HarvestSpriteMiniGame_ChickenFestival_SemiFinalsAnnouncement[] =
     "\p"

@@ -1,8 +1,5 @@
 #include "fishing_results_data.hh"
 
-// Text storage selected by gFishingRecordNames.  Each independent string is
-// compiler-aligned to four bytes; the linker places this object as one ROM region.
-
 char const gText_FishingRecord_PirateFortune[] =
     "Pirate Fortune";
 

@@ -1,6 +1,5 @@
 #include "scene_harvesting_minigame.hh"
 
-
 char const gText_HarvestSpriteMiniGame_Harvest_ExplanationQuestion[] =
     "Wanna hear how to do it?";
 
@@ -45,7 +44,6 @@ char const gText_HarvestSpriteMiniGame_Harvest_UnderstandAgain[] =
 char const gText_HarvestSpriteMiniGame_Harvest_Start[] =
     "\p"
     "OK, let's start!{Press}";
-
 
 char const gText_HarvestSpriteMiniGame_Harvest_ScorePrefix[] =
 #ifdef UNIFY_REGIONS

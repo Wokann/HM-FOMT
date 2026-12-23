@@ -1,6 +1,5 @@
 #include "scene_watering_minigame.hh"
 
-
 char const gText_HarvestSpriteMiniGame_Watering_ExplanationQuestion[] =
     "Brauchst du eine Anleitung?";
 
@@ -53,7 +52,6 @@ char const gText_HarvestSpriteMiniGame_Watering_UnderstandAgain[] =
 char const gText_HarvestSpriteMiniGame_Watering_Start[] =
     "\p"
     "OK, fangen wir an! {Press}";
-
 
 char const gText_HarvestSpriteMiniGame_Watering_ScorePrefix[] =
     "\p"
