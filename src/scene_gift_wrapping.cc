@@ -1,5 +1,6 @@
 #include "config.h"
 #include "constants/animations.h"
+#include "constants/object_icons.h"
 #include "constants/songs.h"
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
@@ -71,7 +72,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
                 break;
             }
             if (item.IsWrapped())
-                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+                icon = ICON_WRAPPED_GIFT;
             right_panel->SetCellIcon(index, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
@@ -83,7 +84,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
         {
             u16 icon = GetHeldFood(held_item).GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+                icon = ICON_WRAPPED_GIFT;
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
@@ -91,7 +92,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
         {
             u16 icon = held_item->GetArticle().GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-                icon = GAME_MENU_ICON_WRAPPED_ITEM;
+                icon = ICON_WRAPPED_GIFT;
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
@@ -115,7 +116,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             break;
         }
         case HELD_ITEM_KIND_BASKET:
-            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
+            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, ICON_BASKET, 1);
             break;
         case HELD_ITEM_KIND_ACTOR_GRAPHIC:
             break;
@@ -284,13 +285,13 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
     if (selection == 9)
     {
         TryWrapHeldItem(held_item);
-        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_WRAPPED_ITEM, 1);
+        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, ICON_WRAPPED_GIFT, 1);
     }
     else
     {
         rucksack->GetItemAt(GetItemIndex(selection, 0)).TryWrap();
         GameMenuSpritePanel * panel = right_panel.value;
-        panel->SetCellIcon(GetItemIndex(selection, 0), &gCommonIndexedResourceArchive, GAME_MENU_ICON_WRAPPED_ITEM, 1);
+        panel->SetCellIcon(GetItemIndex(selection, 0), &gCommonIndexedResourceArchive, ICON_WRAPPED_GIFT, 1);
     }
     SubtractMoneyFromAccount(&save->money_account, 100);
     save->npcs.AddSupermarketPurchases(1);
