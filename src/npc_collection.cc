@@ -582,7 +582,7 @@ static inline void ResetHarvestSpriteForDay(HarvestSprite & sprite, u32 slot)
     sprite.SetLocation(location);
     // Preserve the native zero-initialized opaque argument to the state setter.
     u32 unk_data = 0;
-    sprite.method_0809E7C8(&unk_data);
+    sprite.SetAtHutState(&unk_data);
 }
 
 void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const & events,
@@ -660,7 +660,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             ++days_since_pregnancy_event;
     }
 
-    if (popuri.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_POPURI)) {
+    if (popuri.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_POPURI)) {
         if (farm.coop.CountChickens() == 8) {
             u32 affection = 0;
             for (u32 slot = 0; slot < 8; ++slot) {
@@ -669,43 +669,43 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
                     affection += chicken->GetAffection();
             }
             affection /= 8;
-            while (popuri.method_0809E4BC() <= 4
-                && affection >= gPopuriLoveThresholds[popuri.method_0809E4BC()]) {
+            while (popuri.GetLoveBonusStage() <= 4
+                && affection >= gPopuriLoveThresholds[popuri.GetLoveBonusStage()]) {
                 popuri.AddLove(2500);
-                popuri.method_0809E550();
+                popuri.AdvanceLoveBonusStage();
             }
         }
     }
-    if (mary.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_MARY)) {
+    if (mary.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_MARY)) {
         u32 value = library_second_floor_visit_count;
-        while (mary.method_0809E4BC() <= 4
-            && value >= gMaryLoveThresholds[mary.method_0809E4BC()]) {
+        while (mary.GetLoveBonusStage() <= 4
+            && value >= gMaryLoveThresholds[mary.GetLoveBonusStage()]) {
             mary.AddLove(2500);
-            mary.method_0809E550();
+            mary.AdvanceLoveBonusStage();
         }
     }
-    if (karen.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_KAREN)) {
+    if (karen.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_KAREN)) {
         u32 value = unk_00_6;
-        while (karen.method_0809E4BC() <= 4
-            && value >= gKarenLoveThresholds[karen.method_0809E4BC()]) {
+        while (karen.GetLoveBonusStage() <= 4
+            && value >= gKarenLoveThresholds[karen.GetLoveBonusStage()]) {
             karen.AddLove(2500);
-            karen.method_0809E550();
+            karen.AdvanceLoveBonusStage();
         }
     }
-    if (elli.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_ELLI)) {
+    if (elli.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_ELLI)) {
         u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
-        while (elli.method_0809E4BC() <= 4
-            && value >= gElliLoveThresholds[elli.method_0809E4BC()]) {
+        while (elli.GetLoveBonusStage() <= 4
+            && value >= gElliLoveThresholds[elli.GetLoveBonusStage()]) {
             elli.AddLove(2500);
-            elli.method_0809E550();
+            elli.AdvanceLoveBonusStage();
         }
     }
-    if (ann.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_ANN)) {
+    if (ann.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_ANN)) {
         u32 value = paid_inn_order_count;
-        while (ann.method_0809E4BC() <= 4
-            && value >= gAnnLoveThresholds[ann.method_0809E4BC()]) {
+        while (ann.GetLoveBonusStage() <= 4
+            && value >= gAnnLoveThresholds[ann.GetLoveBonusStage()]) {
             ann.AddLove(2500);
-            ann.method_0809E550();
+            ann.AdvanceLoveBonusStage();
         }
     }
 
