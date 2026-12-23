@@ -3,6 +3,7 @@
 #include "config.h"
 #include "horse_race.hh"
 #include "constants/animations.h"
+#include "constants/portraits.h"
 #include "constants/songs.h"
 
 extern AnimalFestivalRandomRangePair const gAnimalFestivalRandomRangePairs[] = {
@@ -228,8 +229,8 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
     money = balance;
     money_after_tickets = balance;
     medals = save->horse_race.medals;
-    if (medals > 99999)
-        medals = 99999;
+    if (medals > HORSE_RACE_MEDAL_LIMIT)
+        medals = HORSE_RACE_MEDAL_LIMIT;
     player_stamina_level = 0;
     payout_remaining = 0;
     total_tickets = 0;
@@ -240,8 +241,8 @@ HorseRaceCore::HorseRaceCore(GameStateSaveImage * image, bool player_competes)
         player_competes_this_round = false;
     pause_flags = 0;
     showing_controls = false;
-    phase = 0;
-    dialogue_state = 2;
+    phase = HORSE_RACE_PHASE_TICKET_FADE_IN;
+    dialogue_state = HORSE_RACE_DIALOGUE_CLOSED;
     player_horse = save->farm.GetHorse();
 }
 
@@ -252,7 +253,7 @@ SceneTransitionOwner HorseRaceCore::Run()
         REG_BASE + REG_OFFSET_BLDCNT, BLDCNT_TGT1_ALL);
     HardwareBlendOwner blend(new HardwareBlendObject(
         GetHardwareDisplayState(&this->state)));
-    ui_state->ShowPortrait(117);
+    ui_state->ShowPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
     for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
     {
         runners[index].contestant_name_id = save->horse_race.entries[index].contestant_name_id;
@@ -265,7 +266,7 @@ SceneTransitionOwner HorseRaceCore::Run()
     save->horse_race.race_cancelled = false;
     save->horse_race.player_horse_won = false;
     if (compete)
-        phase = 13;
+        phase = HORSE_RACE_PHASE_TRACK_FADE_IN;
     else
     {
         InitializeHorseRaceTicketGraphics(this);
@@ -278,20 +279,20 @@ SceneTransitionOwner HorseRaceCore::Run()
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
     }
-    while (phase != 13)
+    while (phase != HORSE_RACE_PHASE_TRACK_FADE_IN)
     {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&this->state);
         switch (phase)
         {
-        case 0:
+        case HORSE_RACE_PHASE_TICKET_FADE_IN:
             if (!blend.IsQueued())
             {
                 selected_ticket = 0;
                 ++phase;
             }
             break;
-        case 1:
+        case HORSE_RACE_PHASE_SELECT_TICKETS:
             if (!showing_controls)
             {
                 if (static_cast<u8>(GetHardwareHeldKeys(&this->state) & SELECT_BUTTON))
@@ -349,8 +350,8 @@ SceneTransitionOwner HorseRaceCore::Run()
             if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & B_BUTTON))
             {
                 music_2.Start(AUDIO_SFX_MENU_CANCEL);
-                dialogue_state = 0;
-                phase = 2;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
+                phase = HORSE_RACE_PHASE_CONFIRM_CANCEL;
             }
             else
             {
@@ -365,49 +366,49 @@ SceneTransitionOwner HorseRaceCore::Run()
                         total_tickets += runners[index].ticket_count;
                     if (total_tickets > 0)
                     {
-                        dialogue_state = 0;
-                        phase = 7;
+                        dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
+                        phase = HORSE_RACE_PHASE_CONFIRM_PURCHASE;
                     }
                     else
                     {
-                        dialogue_state = 0;
-                        phase = 2;
+                        dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
+                        phase = HORSE_RACE_PHASE_CONFIRM_CANCEL;
                     }
                 }
             }
             break;
-        case 2:
-        case 3:
-        case 4:
+        case HORSE_RACE_PHASE_CONFIRM_CANCEL:
+        case HORSE_RACE_PHASE_CANCEL_ACCEPTED:
+        case HORSE_RACE_PHASE_CANCEL_DECLINED:
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2)
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
                 if (dialogue_choice == 0)
-                    phase = 5;
+                    phase = HORSE_RACE_PHASE_START_CANCEL_FADE;
                 else
                 {
-                    phase = 1;
+                    phase = HORSE_RACE_PHASE_SELECT_TICKETS;
                     LoadHorseRaceTicketControls(this);
                 }
             }
             break;
-        case 7:
-        case 8:
-        case 9:
+        case HORSE_RACE_PHASE_CONFIRM_PURCHASE:
+        case HORSE_RACE_PHASE_PURCHASE_ACCEPTED:
+        case HORSE_RACE_PHASE_PURCHASE_DECLINED:
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2)
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
                 if (dialogue_choice == 0)
-                    phase = 10;
+                    phase = HORSE_RACE_PHASE_START_PURCHASE_FADE;
                 else
                 {
-                    phase = 1;
+                    phase = HORSE_RACE_PHASE_SELECT_TICKETS;
                     LoadHorseRaceTicketControls(this);
                 }
             }
             break;
-        case 5:
-        case 10:
+        case HORSE_RACE_PHASE_START_CANCEL_FADE:
+        case HORSE_RACE_PHASE_START_PURCHASE_FADE:
             {
                 HardwareBlendObject & fade = *blend.object;
                 i16 step = BLEND_STEP_NORMAL;
@@ -416,15 +417,15 @@ SceneTransitionOwner HorseRaceCore::Run()
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
             break;
-        case 11:
+        case HORSE_RACE_PHASE_PAY_FOR_TICKETS:
             if (!blend.IsQueued())
             {
-                SubtractMoneyFromAccount(&save->money_account, total_tickets * 50);
-                money -= total_tickets * 50;
-                phase = 13;
+                SubtractMoneyFromAccount(&save->money_account, total_tickets * HORSE_RACE_TICKET_PRICE);
+                money -= total_tickets * HORSE_RACE_TICKET_PRICE;
+                phase = HORSE_RACE_PHASE_TRACK_FADE_IN;
             }
             break;
-        case 6:
+        case HORSE_RACE_PHASE_WAIT_CANCEL_FADE:
             if (!blend.IsQueued())
             {
                 save->horse_race.race_cancelled = true;
@@ -455,73 +456,74 @@ SceneTransitionOwner HorseRaceCore::Run()
         fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
-    while (phase != 29)
+    while (phase != HORSE_RACE_PHASE_PAYOUT_FADE_IN)
     {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&this->state);
         bool toggle_pause = false;
-        if ((static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON)) && (pause_flags & 2))
+        if ((static_cast<u8>(GetHardwarePressedKeys(&this->state) & START_BUTTON))
+            && (pause_flags & HORSE_RACE_PAUSE_ENABLED))
             toggle_pause = true;
         if (toggle_pause)
         {
-            pause_flags ^= 1;
-            if (pause_flags & 1)
+            pause_flags ^= HORSE_RACE_PAUSED;
+            if (pause_flags & HORSE_RACE_PAUSED)
                 music_2.Start(AUDIO_SFX_ATTENTION_CHIME);
         }
-        if (pause_flags & 1)
+        if (pause_flags & HORSE_RACE_PAUSED)
         {
             RenderHorseRaceSprites(this);
             continue;
         }
         switch (phase)
         {
-        case 13:
+        case HORSE_RACE_PHASE_TRACK_FADE_IN:
             if (!blend.IsQueued())
             {
-                dialogue_state = 0;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
                 if (!player_competes_this_round)
                 {
                     HideUiWindowPortrait(ui_state.Get());
-                    phase = 22;
+                    phase = HORSE_RACE_PHASE_ANNOUNCE_START;
                 }
                 else
                 {
-                    ui_state->ShowPortrait(117);
+                    ui_state->ShowPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
                     ++phase;
                 }
             }
             break;
-        case 14:
-        case 15:
-        case 16:
-        case 17:
-        case 18:
-        case 19:
-        case 20:
-        case 21:
+        case HORSE_RACE_PHASE_OFFER_EXPLANATION:
+        case HORSE_RACE_PHASE_EXPLAIN_BASICS:
+        case HORSE_RACE_PHASE_EXPLAIN_GREEN_STAMINA:
+        case HORSE_RACE_PHASE_EXPLAIN_YELLOW_STAMINA:
+        case HORSE_RACE_PHASE_EXPLAIN_RED_STAMINA:
+        case HORSE_RACE_PHASE_EXPLAIN_RECOVERY:
+        case HORSE_RACE_PHASE_CONFIRM_EXPLANATION:
+        case HORSE_RACE_PHASE_READY_TO_RACE:
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2)
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
-                dialogue_state = 0;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
                 HideUiWindowPortrait(ui_state.Get());
                 ++phase;
             }
             break;
-        case 22:
+        case HORSE_RACE_PHASE_ANNOUNCE_START:
             text_variables.contestant_name_ids[0] = runners[0].contestant_name_id;
             text_variables.contestant_name_ids[1] = runners[1].contestant_name_id;
             text_variables.contestant_name_ids[2] = runners[2].contestant_name_id;
             text_variables.contestant_name_ids[3] = runners[3].contestant_name_id;
             text_variables.player_horse_name = player_horse->GetName();
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2)
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
                 ++phase;
                 timer = 120;
-                pause_flags |= 2;
+                pause_flags |= HORSE_RACE_PAUSE_ENABLED;
             }
             break;
-        case 23:
+        case HORSE_RACE_PHASE_COUNTDOWN:
             if (--timer <= 0)
             {
                 ResolveIndexedResourceHandle(&runner_sprite_1.resource, ANIMATION_HORSE_RACE_RUNNER_1_RUN);
@@ -536,7 +538,7 @@ SceneTransitionOwner HorseRaceCore::Run()
                 ++phase;
             }
             break;
-        case 24:
+        case HORSE_RACE_PHASE_RUNNING:
             if (UpdateHorseRaceRunners(this) >= HORSE_RACE_RUNNER_COUNT)
             {
                 timer = 120;
@@ -544,7 +546,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             }
             UpdateHorseRaceBackground(this);
             break;
-        case 25:
+        case HORSE_RACE_PHASE_FINISH_DELAY:
             if (--timer <= 0)
             {
                 if (player_competes_this_round == 1 && finishing_order[0] == HORSE_RACE_PLAYER_RUNNER_INDEX)
@@ -552,21 +554,21 @@ SceneTransitionOwner HorseRaceCore::Run()
                     save->horse_race.player_horse_won = true;
                     player_horse->SetFestivalWinner();
                 }
-                pause_flags &= ~2;
-                dialogue_state = 0;
+                pause_flags &= ~HORSE_RACE_PAUSE_ENABLED;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
                 ++phase;
             }
             break;
-        case 26:
+        case HORSE_RACE_PHASE_SHOW_RESULTS:
             text_variables.contestant_name_ids[0] = runners[finishing_order[0]].contestant_name_id;
             text_variables.contestant_name_ids[1] = runners[finishing_order[1]].contestant_name_id;
             text_variables.contestant_name_ids[2] = runners[finishing_order[2]].contestant_name_id;
             text_variables.contestant_name_ids[3] = runners[finishing_order[3]].contestant_name_id;
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2)
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
                 ++phase;
             break;
-        case 27:
+        case HORSE_RACE_PHASE_START_TRACK_FADE:
             {
                 HardwareBlendObject & fade = *blend.object;
                 i16 step = BLEND_STEP_NORMAL;
@@ -575,7 +577,7 @@ SceneTransitionOwner HorseRaceCore::Run()
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
             break;
-        case 28:
+        case HORSE_RACE_PHASE_WAIT_TRACK_FADE:
             if (!blend.IsQueued())
                 ++phase;
             break;
@@ -601,24 +603,24 @@ SceneTransitionOwner HorseRaceCore::Run()
         fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
-    while (phase != 36)
+    while (phase != HORSE_RACE_PHASE_DONE)
     {
         UpdateHardwareFrame(this);
         UpdateHardwareInput(&this->state);
         switch (phase)
         {
-        case 29:
+        case HORSE_RACE_PHASE_PAYOUT_FADE_IN:
             if (!blend.IsQueued())
             {
                 HideUiWindowPortrait(ui_state.Get());
-                dialogue_state = 0;
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
                 ++phase;
             }
             break;
-        case 30:
+        case HORSE_RACE_PHASE_ANNOUNCE_PAYOUT:
             text_variables.round_number = round + 1;
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2)
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED)
             {
                 payout_delay = 8;
                 total_tickets = 0;
@@ -626,15 +628,15 @@ SceneTransitionOwner HorseRaceCore::Run()
                 ++phase;
             }
             break;
-        case 31:
+        case HORSE_RACE_PHASE_AWARD_MEDALS:
             if (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON))
             {
                 payout_delay = 0;
                 if (timer == 0)
                 {
                     medals += payout_remaining;
-                    if (medals > 99999)
-                        medals = 99999;
+                    if (medals > HORSE_RACE_MEDAL_LIMIT)
+                        medals = HORSE_RACE_MEDAL_LIMIT;
                     payout_remaining = 0;
                     music_2.Start(AUDIO_SFX_HORSE_RACE_MEDAL_PAYOUT);
                 }
@@ -646,8 +648,8 @@ SceneTransitionOwner HorseRaceCore::Run()
                 music_2.Start(AUDIO_SFX_HORSE_RACE_MEDAL_PAYOUT);
                 --payout_remaining;
                 ++medals;
-                if (medals > 99999)
-                    medals = 99999;
+                if (medals > HORSE_RACE_MEDAL_LIMIT)
+                    medals = HORSE_RACE_MEDAL_LIMIT;
                 ++total_tickets;
                 if (total_tickets % 5 == 0 && payout_delay > 0)
                     --payout_delay;
@@ -660,21 +662,22 @@ SceneTransitionOwner HorseRaceCore::Run()
                 ++phase;
             }
             break;
-        case 32:
+        case HORSE_RACE_PHASE_PREPARE_EXCHANGE:
             // Preserve the native signed countdown branch, including its > 0 test.
             if (--timer > 0)
             {
-                ui_state->ShowPortrait(117);
-                dialogue_state = 0;
+                ui_state->ShowPortrait(TALK_PORTRAIT_THOMAS_NORMAL);
+                dialogue_state = HORSE_RACE_DIALOGUE_OPEN;
                 ++phase;
             }
             break;
-        case 33:
+        case HORSE_RACE_PHASE_EXPLAIN_EXCHANGE:
             UpdateHorseRaceDialogue(this);
-            if (dialogue_state == 2 && (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON)))
+            if (dialogue_state == HORSE_RACE_DIALOGUE_CLOSED
+                && (static_cast<u8>(GetHardwarePressedKeys(&this->state) & A_BUTTON)))
                 ++phase;
             break;
-        case 34:
+        case HORSE_RACE_PHASE_START_EXIT_FADE:
             {
                 HardwareBlendObject & fade = *blend.object;
                 i16 step = BLEND_STEP_NORMAL;
@@ -683,14 +686,14 @@ SceneTransitionOwner HorseRaceCore::Run()
             GetHardwareCommandList(&this->state)->Append(blend.object);
             ++phase;
             break;
-        case 35:
+        case HORSE_RACE_PHASE_WAIT_EXIT_FADE:
             if (!blend.IsQueued())
             {
                 ++phase;
                 AdvanceHorseRaceRound(&save->horse_race, 1);
             }
             break;
-        case 36:
+        case HORSE_RACE_PHASE_DONE:
             break;
         }
         BuildHorseRaceTicketGlyphs(this, true);
@@ -705,9 +708,9 @@ extern "C" i32 AdjustHorseRaceTicketQuantity(HorseRaceCore * core, i32 delta)
     for (i32 index = 0; index < HORSE_RACE_RUNNER_COUNT; ++index)
         if (index != core->selected_ticket)
             core->total_tickets += core->runners[index].ticket_count;
-    i32 maximum = (core->money - core->total_tickets * 50) / 50;
-    if (maximum > 99)
-        maximum = 99;
+    i32 maximum = (core->money - core->total_tickets * HORSE_RACE_TICKET_PRICE) / HORSE_RACE_TICKET_PRICE;
+    if (maximum > HORSE_RACE_TICKET_LIMIT)
+        maximum = HORSE_RACE_TICKET_LIMIT;
     i16 quantity = core->runners[core->selected_ticket].ticket_count;
     if (quantity == maximum && delta > 0)
         quantity = 0;
@@ -723,7 +726,7 @@ extern "C" i32 AdjustHorseRaceTicketQuantity(HorseRaceCore * core, i32 delta)
     }
     core->runners[core->selected_ticket].ticket_count = quantity;
     core->total_tickets += quantity;
-    core->money_after_tickets = core->money - core->total_tickets * 50;
+    core->money_after_tickets = core->money - core->total_tickets * HORSE_RACE_TICKET_PRICE;
     return quantity;
 }
 
@@ -739,69 +742,89 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
     switch (ui->Update(&state->input, sprites, display, commands, interrupts, music))
     {
     case UI_WINDOW_HIDDEN:
-        if (core->dialogue_state == 0)
+        if (core->dialogue_state == HORSE_RACE_DIALOGUE_OPEN)
         {
             OpenUiWindow(core->ui_state.Get());
-            core->dialogue_state = 3;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
         }
         else
-            core->dialogue_state = 2;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_CLOSED;
         break;
     case UI_WINDOW_OPENING:
     case UI_WINDOW_CLOSING:
         break;
     case UI_WINDOW_READY:
-        if (core->dialogue_state == 5)
+        if (core->dialogue_state == HORSE_RACE_DIALOGUE_WAIT_FOR_DISMISSAL)
         {
             CloseUiWindow(core->ui_state.Get());
-            core->dialogue_state = 1;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_CLOSING;
         }
-        else if (core->dialogue_state == 4)
+        else if (core->dialogue_state == HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE)
         {
             u32 choice = core->ui_state->GetChoiceResult();
-            core->dialogue_state = 3;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
             switch (core->phase)
             {
-            case 2:
-                if (choice == 1) { core->dialogue_choice = 0; core->phase = 3; }
-                else if (choice == 2) { core->dialogue_choice = 1; core->phase = 4; }
+            case HORSE_RACE_PHASE_CONFIRM_CANCEL:
+                if (choice == 1)
+                {
+                    core->dialogue_choice = 0;
+                    core->phase = HORSE_RACE_PHASE_CANCEL_ACCEPTED;
+                }
+                else if (choice == 2)
+                {
+                    core->dialogue_choice = 1;
+                    core->phase = HORSE_RACE_PHASE_CANCEL_DECLINED;
+                }
                 break;
-            case 7:
-                if (choice == 1) { core->dialogue_choice = 0; core->phase = 8; }
-                else if (choice == 2) { core->dialogue_choice = 1; core->phase = 9; }
+            case HORSE_RACE_PHASE_CONFIRM_PURCHASE:
+                if (choice == 1)
+                {
+                    core->dialogue_choice = 0;
+                    core->phase = HORSE_RACE_PHASE_PURCHASE_ACCEPTED;
+                }
+                else if (choice == 2)
+                {
+                    core->dialogue_choice = 1;
+                    core->phase = HORSE_RACE_PHASE_PURCHASE_DECLINED;
+                }
                 break;
-            case 14:
-                if (choice == 1) core->phase = 15;
-                else if (choice == 2) core->phase = 21;
+            case HORSE_RACE_PHASE_OFFER_EXPLANATION:
+                if (choice == 1)
+                    core->phase = HORSE_RACE_PHASE_EXPLAIN_BASICS;
+                else if (choice == 2)
+                    core->phase = HORSE_RACE_PHASE_READY_TO_RACE;
                 break;
-            case 20:
-                if (choice == 1) core->phase = 21;
-                else if (choice == 2) core->phase = 15;
+            case HORSE_RACE_PHASE_CONFIRM_EXPLANATION:
+                if (choice == 1)
+                    core->phase = HORSE_RACE_PHASE_READY_TO_RACE;
+                else if (choice == 2)
+                    core->phase = HORSE_RACE_PHASE_EXPLAIN_BASICS;
                 break;
             }
         }
-        else if (core->dialogue_state == 3)
+        else if (core->dialogue_state == HORSE_RACE_DIALOGUE_SHOW_MESSAGE)
         {
-            core->dialogue_state = 5;
+            core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_DISMISSAL;
             switch (core->phase)
             {
-            case 2:
+            case HORSE_RACE_PHASE_CONFIRM_CANCEL:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_BuyTicketDeclined,
                     gText_HorseRace_Yes, gText_HorseRace_No, &core->text_variables);
-                core->dialogue_state = 4;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 3:
+            case HORSE_RACE_PHASE_CANCEL_ACCEPTED:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ComeAgain, &core->text_variables);
                 break;
-            case 4:
+            case HORSE_RACE_PHASE_CANCEL_DECLINED:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TakeYourTime, &core->text_variables);
                 break;
-            case 7:
+            case HORSE_RACE_PHASE_CONFIRM_PURCHASE:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_TicketPurchaseConfirmation,
                     gText_HorseRace_Yes, gText_HorseRace_No, &core->text_variables);
-                core->dialogue_state = 4;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 8:
+            case HORSE_RACE_PHASE_PURCHASE_ACCEPTED:
                 if (!core->player_competes_this_round)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
                 else
@@ -811,61 +834,61 @@ extern "C" void UpdateHorseRaceDialogue(HorseRaceCore * core)
                     SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_TicketPurchaseApproval, &core->text_variables);
 #endif
                 break;
-            case 9:
+            case HORSE_RACE_PHASE_PURCHASE_DECLINED:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ChangeMind, &core->text_variables);
                 break;
-            case 14:
+            case HORSE_RACE_PHASE_OFFER_EXPLANATION:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_ExplanationQuestion,
                     gText_HorseRace_Yes, gText_HorseRace_No, &core->text_variables);
-                core->dialogue_state = 4;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 15:
+            case HORSE_RACE_PHASE_EXPLAIN_BASICS:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationBasics, &core->text_variables);
-                core->phase = 16;
-                core->dialogue_state = 3;
+                core->phase = HORSE_RACE_PHASE_EXPLAIN_GREEN_STAMINA;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
                 break;
-            case 16:
+            case HORSE_RACE_PHASE_EXPLAIN_GREEN_STAMINA:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationGreenStamina, &core->text_variables);
-                core->phase = 17;
-                core->dialogue_state = 3;
+                core->phase = HORSE_RACE_PHASE_EXPLAIN_YELLOW_STAMINA;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
                 break;
-            case 17:
+            case HORSE_RACE_PHASE_EXPLAIN_YELLOW_STAMINA:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationYellowStamina, &core->text_variables);
                 core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = 120;
-                core->phase = 18;
-                core->dialogue_state = 3;
+                core->phase = HORSE_RACE_PHASE_EXPLAIN_RED_STAMINA;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
                 break;
-            case 18:
+            case HORSE_RACE_PHASE_EXPLAIN_RED_STAMINA:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationRedStamina, &core->text_variables);
                 core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = 60;
-                core->phase = 19;
-                core->dialogue_state = 3;
+                core->phase = HORSE_RACE_PHASE_EXPLAIN_RECOVERY;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
                 break;
-            case 19:
+            case HORSE_RACE_PHASE_EXPLAIN_RECOVERY:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_ExplanationStaminaRecovery, &core->text_variables);
                 core->runners[HORSE_RACE_PLAYER_RUNNER_INDEX].stamina = HORSE_RACE_MAX_STAMINA;
-                core->phase = 20;
-                core->dialogue_state = 3;
+                core->phase = HORSE_RACE_PHASE_CONFIRM_EXPLANATION;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_SHOW_MESSAGE;
                 break;
-            case 20:
+            case HORSE_RACE_PHASE_CONFIRM_EXPLANATION:
                 ShowUiTwoChoicePrompt(core->ui_state.Get(), gText_HorseRace_ExplanationUnderstoodQuestion,
                     gText_HorseRace_ExplanationUnderstood, gText_HorseRace_ExplanationRepeat,
                     &core->text_variables);
-                core->dialogue_state = 4;
+                core->dialogue_state = HORSE_RACE_DIALOGUE_WAIT_FOR_CHOICE;
                 break;
-            case 21:
+            case HORSE_RACE_PHASE_READY_TO_RACE:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_StartRace, &core->text_variables);
                 break;
-            case 22:
+            case HORSE_RACE_PHASE_ANNOUNCE_START:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_RaceStartAnnouncement, &core->text_variables);
                 break;
-            case 26:
+            case HORSE_RACE_PHASE_SHOW_RESULTS:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_RaceResults, &core->text_variables);
                 break;
-            case 30:
+            case HORSE_RACE_PHASE_ANNOUNCE_PAYOUT:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_RacePayouts, &core->text_variables);
                 break;
-            case 33:
+            case HORSE_RACE_PHASE_EXPLAIN_EXCHANGE:
                 SetUiWindowTextWithVariables(core->ui_state.Get(), gText_HorseRace_MedalExchangeExplanation, &core->text_variables);
                 break;
             }
@@ -1462,7 +1485,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
     IndexedResourceSpriteParameters parameters;
     IndexedResourceGroupResult group(nullptr, 0, nullptr, 0, nullptr, 0, nullptr, 0);
     i32 index;
-    if (core->pause_flags & 1)
+    if (core->pause_flags & HORSE_RACE_PAUSED)
     {
         group = core->pause_banner_archive.GetGroupData(0);
         parameters.x = 64;
@@ -1490,7 +1513,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
                 group.sprites.Data(), group.sprites.Count(), &parameters);
         }
     }
-    if ((core->pause_flags & 1) == 0)
+    if ((core->pause_flags & HORSE_RACE_PAUSED) == 0)
     {
         core->runner_sprite_1.update_result = UpdateIndexedResourceHandle(&core->runner_sprite_1.resource);
         core->runner_sprite_2.update_result = UpdateIndexedResourceHandle(&core->runner_sprite_2.resource);
@@ -1511,7 +1534,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
             else
                 core->stamina_indicator.update_result = UpdateIndexedResourceHandle(&core->stamina_indicator.resource);
         }
-        if (core->phase == 24)
+        if (core->phase == HORSE_RACE_PHASE_RUNNING)
         {
             UpdateIndexedResourceHandle(&core->runner_effect_1.resource);
             UpdateIndexedResourceHandle(&core->runner_effect_2.resource);
@@ -1530,7 +1553,7 @@ extern "C" void RenderHorseRaceSprites(HorseRaceCore * core)
     }
     for (index = 3; index >= 0; --index)
     {
-        if (core->phase == 24)
+        if (core->phase == HORSE_RACE_PHASE_RUNNING)
         {
             HorseRaceSpriteState * overlay = nullptr;
             switch (index)
@@ -1726,7 +1749,7 @@ extern "C" void InitializeHorseRaceRunners(HorseRaceCore * core)
         runner->finishing_place = HORSE_RACE_UNPLACED;
         runner->boost_phase = HORSE_RACE_BOOST_IDLE;
         runner->ticket_count = 0;
-        if (core->phase == 0)
+        if (core->phase == HORSE_RACE_PHASE_TICKET_FADE_IN)
         {
             if (core->player_competes_this_round == 1 && index == HORSE_RACE_PLAYER_RUNNER_INDEX)
             {
