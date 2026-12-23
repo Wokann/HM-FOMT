@@ -2,6 +2,7 @@
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/events.h"
+#include "constants/object_icons.h"
 #include "constants/tools.h"
 #include "farm_status_graphics.h"
 #include "farm_status_screen.hh"
@@ -1137,12 +1138,10 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), gFarmStatusToolsTiles0B7,
         BG_VRAM_TILES[mystrile_bar], 9 * TILE_SIZE_4BPP);
 
-    // The order here is the farmer's experience array, with the hoe first.
-    enum { HOE, SICKLE, AXE, HAMMER, WATERING_CAN, FISHING_ROD };
     bool const has_rod = (save_image->event_state.zack_gives_fishing_rod_event_state
         == EVENT_LIFECYCLE_COMPLETED);
     i32 row = has_rod ? 3 : 4;
-    i32 const visible = has_rod ? FISHING_ROD + 1 : FISHING_ROD;
+    i32 const visible = has_rod ? Farmer::TOOL_SLOT_COUNT : Farmer::TOOL_SLOT_FISHING_ROD;
     // Keep the loop bound separate from the fishing rod selection in agbcp.
     i32 count = visible;
 
@@ -1153,64 +1152,64 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
         i32 icon_index = -1;
 
         switch (index) {
-        case SICKLE:
+        case Farmer::TOOL_SLOT_SICKLE:
             switch (level) {
-            case Farmer::ToolLevel::LEVEL_0: icon_index = 403; break;
-            case Farmer::ToolLevel::LEVEL_1: icon_index = 404; break;
-            case Farmer::ToolLevel::LEVEL_2: icon_index = 405; break;
-            case Farmer::ToolLevel::LEVEL_3: icon_index = 406; break;
-            case Farmer::ToolLevel::LEVEL_4: icon_index = 407; break;
-            case Farmer::ToolLevel::LEVEL_5: icon_index = 410; break;
+            case Farmer::ToolLevel::LEVEL_IRON: icon_index = ICON_TOOL_SICKLE_IRON; break;
+            case Farmer::ToolLevel::LEVEL_COPPER: icon_index = ICON_TOOL_SICKLE_COPPER; break;
+            case Farmer::ToolLevel::LEVEL_SILVER: icon_index = ICON_TOOL_SICKLE_SILVER; break;
+            case Farmer::ToolLevel::LEVEL_GOLD: icon_index = ICON_TOOL_SICKLE_GOLD; break;
+            case Farmer::ToolLevel::LEVEL_MYSTRILE: icon_index = ICON_TOOL_SICKLE_MYSTRILE; break;
+            case Farmer::ToolLevel::LEVEL_MYTHIC: icon_index = ICON_TOOL_SICKLE_MYTHIC; break;
             }
             break;
-        case AXE:
+        case Farmer::TOOL_SLOT_AXE:
             switch (level) {
-            case Farmer::ToolLevel::LEVEL_0: icon_index =  13; break;
-            case Farmer::ToolLevel::LEVEL_1: icon_index =  14; break;
-            case Farmer::ToolLevel::LEVEL_2: icon_index =  15; break;
-            case Farmer::ToolLevel::LEVEL_3: icon_index =  16; break;
-            case Farmer::ToolLevel::LEVEL_4: icon_index =  17; break;
-            case Farmer::ToolLevel::LEVEL_5: icon_index =  20; break;
+            case Farmer::ToolLevel::LEVEL_IRON: icon_index = ICON_TOOL_AXE_IRON; break;
+            case Farmer::ToolLevel::LEVEL_COPPER: icon_index = ICON_TOOL_AXE_COPPER; break;
+            case Farmer::ToolLevel::LEVEL_SILVER: icon_index = ICON_TOOL_AXE_SILVER; break;
+            case Farmer::ToolLevel::LEVEL_GOLD: icon_index = ICON_TOOL_AXE_GOLD; break;
+            case Farmer::ToolLevel::LEVEL_MYSTRILE: icon_index = ICON_TOOL_AXE_MYSTRILE; break;
+            case Farmer::ToolLevel::LEVEL_MYTHIC: icon_index = ICON_TOOL_AXE_MYTHIC; break;
             }
             break;
-        case WATERING_CAN:
+        case Farmer::TOOL_SLOT_WATERING_CAN:
             switch (level) {
-            case Farmer::ToolLevel::LEVEL_0: icon_index = 462; break;
-            case Farmer::ToolLevel::LEVEL_1: icon_index = 463; break;
-            case Farmer::ToolLevel::LEVEL_2: icon_index = 464; break;
-            case Farmer::ToolLevel::LEVEL_3: icon_index = 465; break;
-            case Farmer::ToolLevel::LEVEL_4: icon_index = 466; break;
-            case Farmer::ToolLevel::LEVEL_5: icon_index = 469; break;
+            case Farmer::ToolLevel::LEVEL_IRON: icon_index = ICON_TOOL_WATERING_CAN_IRON; break;
+            case Farmer::ToolLevel::LEVEL_COPPER: icon_index = ICON_TOOL_WATERING_CAN_COPPER; break;
+            case Farmer::ToolLevel::LEVEL_SILVER: icon_index = ICON_TOOL_WATERING_CAN_SILVER; break;
+            case Farmer::ToolLevel::LEVEL_GOLD: icon_index = ICON_TOOL_WATERING_CAN_GOLD; break;
+            case Farmer::ToolLevel::LEVEL_MYSTRILE: icon_index = ICON_TOOL_WATERING_CAN_MYSTRILE; break;
+            case Farmer::ToolLevel::LEVEL_MYTHIC: icon_index = ICON_TOOL_WATERING_CAN_MYTHIC; break;
             }
             break;
-        case HOE:
+        case Farmer::TOOL_SLOT_HOE:
             switch (level) {
-            case Farmer::ToolLevel::LEVEL_0: icon_index = 234; break;
-            case Farmer::ToolLevel::LEVEL_1: icon_index = 235; break;
-            case Farmer::ToolLevel::LEVEL_2: icon_index = 236; break;
-            case Farmer::ToolLevel::LEVEL_3: icon_index = 237; break;
-            case Farmer::ToolLevel::LEVEL_4: icon_index = 238; break;
-            case Farmer::ToolLevel::LEVEL_5: icon_index = 241; break;
+            case Farmer::ToolLevel::LEVEL_IRON: icon_index = ICON_TOOL_HOE_IRON; break;
+            case Farmer::ToolLevel::LEVEL_COPPER: icon_index = ICON_TOOL_HOE_COPPER; break;
+            case Farmer::ToolLevel::LEVEL_SILVER: icon_index = ICON_TOOL_HOE_SILVER; break;
+            case Farmer::ToolLevel::LEVEL_GOLD: icon_index = ICON_TOOL_HOE_GOLD; break;
+            case Farmer::ToolLevel::LEVEL_MYSTRILE: icon_index = ICON_TOOL_HOE_MYSTRILE; break;
+            case Farmer::ToolLevel::LEVEL_MYTHIC: icon_index = ICON_TOOL_HOE_MYTHIC; break;
             }
             break;
-        case HAMMER:
+        case Farmer::TOOL_SLOT_HAMMER:
             switch (level) {
-            case Farmer::ToolLevel::LEVEL_0: icon_index = 223; break;
-            case Farmer::ToolLevel::LEVEL_1: icon_index = 224; break;
-            case Farmer::ToolLevel::LEVEL_2: icon_index = 225; break;
-            case Farmer::ToolLevel::LEVEL_3: icon_index = 226; break;
-            case Farmer::ToolLevel::LEVEL_4: icon_index = 227; break;
-            case Farmer::ToolLevel::LEVEL_5: icon_index = 230; break;
+            case Farmer::ToolLevel::LEVEL_IRON: icon_index = ICON_TOOL_HAMMER_IRON; break;
+            case Farmer::ToolLevel::LEVEL_COPPER: icon_index = ICON_TOOL_HAMMER_COPPER; break;
+            case Farmer::ToolLevel::LEVEL_SILVER: icon_index = ICON_TOOL_HAMMER_SILVER; break;
+            case Farmer::ToolLevel::LEVEL_GOLD: icon_index = ICON_TOOL_HAMMER_GOLD; break;
+            case Farmer::ToolLevel::LEVEL_MYSTRILE: icon_index = ICON_TOOL_HAMMER_MYSTRILE; break;
+            case Farmer::ToolLevel::LEVEL_MYTHIC: icon_index = ICON_TOOL_HAMMER_MYTHIC; break;
             }
             break;
-        case FISHING_ROD:
+        case Farmer::TOOL_SLOT_FISHING_ROD:
             switch (level) {
-            case Farmer::ToolLevel::LEVEL_0: icon_index = 148; break;
-            case Farmer::ToolLevel::LEVEL_1: icon_index = 149; break;
-            case Farmer::ToolLevel::LEVEL_2: icon_index = 150; break;
-            case Farmer::ToolLevel::LEVEL_3: icon_index = 151; break;
-            case Farmer::ToolLevel::LEVEL_4: icon_index = 152; break;
-            case Farmer::ToolLevel::LEVEL_5: icon_index = 155; break;
+            case Farmer::ToolLevel::LEVEL_IRON: icon_index = ICON_TOOL_FISHING_ROD_IRON; break;
+            case Farmer::ToolLevel::LEVEL_COPPER: icon_index = ICON_TOOL_FISHING_ROD_COPPER; break;
+            case Farmer::ToolLevel::LEVEL_SILVER: icon_index = ICON_TOOL_FISHING_ROD_SILVER; break;
+            case Farmer::ToolLevel::LEVEL_GOLD: icon_index = ICON_TOOL_FISHING_ROD_GOLD; break;
+            case Farmer::ToolLevel::LEVEL_MYSTRILE: icon_index = ICON_TOOL_FISHING_ROD_MYSTRILE; break;
+            case Farmer::ToolLevel::LEVEL_MYTHIC: icon_index = ICON_TOOL_FISHING_ROD_MYTHIC; break;
             }
             break;
         }
@@ -1236,7 +1235,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             for (u32 tile = 0; tile < 15; ++tile)
                 Fill2DGfxTilemapRect(&view->rows[row][5 + tile],
                     static_cast<u16>(mystrile_bar + 8), 1, 1, static_cast<u16>(bar_palette), 32);
-            if (level < Farmer::ToolLevel::LEVEL_4 && !HasPendingToolUpgrade(tool))
+            if (level < Farmer::ToolLevel::LEVEL_MYSTRILE && !HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(offer_tile), 8, 2, 0, 32);
             else if (HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
@@ -1249,11 +1248,11 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             THUMB_REGISTER_SCOPE(5, pixels = (experience - GOLD_EXP) * 120 / (MYSTRILE_EXP - GOLD_EXP));
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, mystrile_bar, bar_palette);
-            if (level < Farmer::ToolLevel::LEVEL_3 && !HasPendingToolUpgrade(tool))
+            if (level < Farmer::ToolLevel::LEVEL_GOLD && !HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(offer_tile), 8, 2, 0, 32);
             else if (HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
-            else if (level == Farmer::ToolLevel::LEVEL_3 && !HasPendingToolUpgrade(tool)) {
+            else if (level == Farmer::ToolLevel::LEVEL_GOLD && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
                 DrawMenuDecimal((experience - GOLD_EXP) * 100 / (MYSTRILE_EXP - GOLD_EXP),
                     digits, 0x120, 0, 32);
@@ -1268,11 +1267,11 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             THUMB_REGISTER_SCOPE(2, pixels = (experience - SILVER_EXP) / 150);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, gold_bar, bar_palette);
-            if (level < Farmer::ToolLevel::LEVEL_2 && !HasPendingToolUpgrade(tool))
+            if (level < Farmer::ToolLevel::LEVEL_SILVER && !HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(offer_tile), 8, 2, 0, 32);
             else if (HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
-            else if (level == Farmer::ToolLevel::LEVEL_2 && !HasPendingToolUpgrade(tool)) {
+            else if (level == Farmer::ToolLevel::LEVEL_SILVER && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
                 DrawMenuDecimal((experience - SILVER_EXP) / 180, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
@@ -1286,11 +1285,11 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             THUMB_REGISTER_SCOPE(2, pixels = (experience - COPPER_EXP) / 100);
 #endif
             DrawToolExperienceBar<false>(view, row, pixels, silver_bar, bar_palette);
-            if (level < Farmer::ToolLevel::LEVEL_1 && !HasPendingToolUpgrade(tool))
+            if (level < Farmer::ToolLevel::LEVEL_COPPER && !HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(offer_tile), 8, 2, 0, 32);
             else if (HasPendingToolUpgrade(tool))
                 Fill2DGfxTilemapRect(&view->rows[row][21], static_cast<u16>(shop_tile), 6, 2, 0, 32);
-            else if (level == Farmer::ToolLevel::LEVEL_1 && !HasPendingToolUpgrade(tool)) {
+            else if (level == Farmer::ToolLevel::LEVEL_COPPER && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
                 DrawMenuDecimal((experience - COPPER_EXP) / 120, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
@@ -1304,7 +1303,7 @@ FarmStatusToolsPage::FarmStatusToolsPage(ScrollMenu * owner, GameStateSaveImage 
             THUMB_REGISTER_SCOPE(2, pixels = experience / 50);
 #endif
             DrawToolExperienceBar<true>(view, row, pixels, copper_bar, bar_palette);
-            if (level == Farmer::ToolLevel::LEVEL_0 && !HasPendingToolUpgrade(tool)) {
+            if (level == Farmer::ToolLevel::LEVEL_IRON && !HasPendingToolUpgrade(tool)) {
                 u16 * digits = &view->rows[row][25];
                 DrawMenuDecimal(experience / 60, digits, 0x120, 0, 32);
                 Fill2DGfxTilemapRect(&view->rows[row][26], static_cast<u16>(percent_tile), 2, 2, 0, 32);
