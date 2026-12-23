@@ -90,7 +90,6 @@ enum {
     WATERING_RESULT_BANNER_PALETTE = 9,
     WATERING_RESULT_ACTOR_PALETTE = 4,
     WATERING_SEEDLING_PALETTE = 5,
-    WATERING_ACTOR_SEQUENCE_BASE = 1068,
 };
 
 struct WateringMinigameCellPosition {
@@ -302,7 +301,7 @@ extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Watering_ScoreSummary[];
-extern u16 const gWateringSpriteMotionResourceIndices[10];
+extern u16 const gWateringSpriteAnimations[10];
 extern u16 const gWateringInstructionPortraits[7];
 
 extern u8 const gWateringMinigameBg2TilemapLz[];

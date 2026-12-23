@@ -228,7 +228,7 @@ extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultPrefix[];
 #endif
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreResultSuffix[];
 extern char const gText_HarvestSpriteMiniGame_Harvest_ScoreSummary[];
-extern u16 const gHarvestingSpriteAnimationOffsets[11];
+extern u16 const gHarvestingSpriteAnimations[11];
 extern u16 const gHarvestingInstructionPortraits[7];
 
 extern "C" void LoadHarvestingMinigameGraphics(HarvestSpriteHarvestingCore * core);

@@ -263,9 +263,8 @@ extern "C" void InitializeWateringMinigameDisplay(HarvestSpriteWateringCore * co
 
     core->sprite_5F0_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, 256);
     core->sprite_5F0_parameters = new IndexedResourceSpriteParameters;
-    const u32 first_sprite_animation = 1068;
     ResolveIndexedResourceHandle(core->sprite_5F0_handle.Get(),
-        first_sprite_animation + core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE);
+        ANIMATION_STAID_WORK_EFFECT + core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE);
     core->sprite_5F0_parameters->x = core->sprite_x;
     core->sprite_5F0_parameters->y = core->sprite_y;
     core->sprite_5F0_parameters->tile_offset = core->tiles.cell_effect.GetTileIndex();
@@ -1758,7 +1757,7 @@ extern "C" void ShowWateringMinigameResults(HarvestSpriteWateringCore * const co
     core->sprite_798_handle = new IndexedResourceHandle(core->actor_archive.Get(), 0, SPRITE_GAME_PLAYBACK_DELTA);
     core->sprite_798_parameters = new IndexedResourceSpriteParameters;
     ResolveIndexedResourceHandle(core->sprite_798_handle.Get(),
-        core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE + WATERING_ACTOR_SEQUENCE_BASE);
+        core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE + ANIMATION_STAID_WORK_EFFECT);
     core->sprite_798_parameters->x = 112;
     core->sprite_798_parameters->y = 133;
     {
@@ -2048,9 +2047,9 @@ void HarvestSpriteWateringCore::UpdateMotion()
 
 extern "C" u16 GetWateringSpriteResourceIndex(HarvestSpriteWateringCore * core)
 {
-    u16 const * table = gWateringSpriteMotionResourceIndices;
+    u16 const * table = gWateringSpriteAnimations;
     u16 value = table[core->motion_state];
-    return (u16)(core->sprite_variant * 0x54 + value);
+    return (u16)(core->sprite_variant * SPRITE_GAME_ANIMATION_STRIDE + value);
 }
 
 extern "C" u16 GetWateringInstructionPortrait(HarvestSpriteWateringCore * core)
@@ -2197,10 +2196,18 @@ HarvestSpriteInstructionPortraitOrder const gWateringInstructionPortraitOrder = 
 #include FOMT_TEXT_INCLUDE(scene_watering_minigame_2.cc)
 #endif
 
-u16 const gWateringSpriteMotionResourceIndices[10] = {
-        0x03E2, 0x03E3, 0x03E1, 0x03E0, 0x03E6,
-        0x03E7, 0x03E5, 0x03E4, 0x03F0, 0x03E1,
-    };
+u16 const gWateringSpriteAnimations[10] = {
+    ANIMATION_STAID_IDLE_LEFT,
+    ANIMATION_STAID_IDLE_RIGHT,
+    ANIMATION_STAID_IDLE_UP,
+    ANIMATION_STAID_IDLE,
+    ANIMATION_STAID_WALK_LEFT,
+    ANIMATION_STAID_WALK_RIGHT,
+    ANIMATION_STAID_WALK_UP,
+    ANIMATION_STAID_WALK,
+    ANIMATION_STAID_WORK,
+    ANIMATION_STAID_IDLE_UP,
+};
 
 u16 const gWateringInstructionPortraits[7] = {
     TALK_PORTRAIT_STAID_NORMAL,
