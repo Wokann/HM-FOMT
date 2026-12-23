@@ -656,7 +656,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             DeliverLetter(LETTER_SHOP_NEWS_MILKER);
         }
     }
-    if (GetSheepCount() >= 1 && PlayerOwnsTool(ITEM_TOOL_CLIPPER_OR_CLIPPERS) == FALSE)
+    if (GetSheepCount() >= 1 && PlayerOwnsTool(ITEM_TOOL_CLIPPERS) == FALSE)
     {
         if (IsLetterRead(LETTER_SHOP_NEWS_CLIPPERS) == FALSE)
         {
