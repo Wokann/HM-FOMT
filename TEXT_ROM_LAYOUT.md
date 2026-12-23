@@ -106,7 +106,7 @@ JP七个字符串现由src/game_scene_state.cc按物理顺序包含data/text/jp/
 | `0x080FAB08` | `gText_IntroScene_FatherName` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAB0C` | `gText_IntroScene_FatherFishingInvitation` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAB5C` | `gText_IntroScene_MotherCannotFindPlayer` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
-| `0x080FAB94` | `gText_IntroScene_PlayerResponseWhat` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
+| `0x080FAB94` | `gText_IntroScene_FatherReaction` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FABA4` | `gText_IntroScene_OldManName` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FABB0` | `gText_IntroScene_OldManFindsPlayer` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAC58` | `gText_IntroScene_MotherThanksOldMan` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
@@ -115,9 +115,9 @@ JP七个字符串现由src/game_scene_state.cc按物理顺序包含data/text/jp/
 | `0x080FAD50` | `gText_IntroScene_FatherAsksAboutStay` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAD6C` | `gText_IntroScene_OldManWelcomesFamily` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FADB4` | `gText_IntroScene_MotherTellsPlayerToPlay` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
-| `0x080FADF0` | `gText_IntroScene_UnknownName` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
-| `0x080FADF8` | `gText_IntroScene_UnknownCallsPlayer` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
-| `0x080FAE14` | `gText_IntroScene_UnknownFindsPlayer` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
+| `0x080FADF0` | `gText_IntroScene_CallerName` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
+| `0x080FADF8` | `gText_IntroScene_CallerCallsOut` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
+| `0x080FAE14` | `gText_IntroScene_CallerFindsPlayer` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAE1C` | `gText_IntroScene_GirlName` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAE24` | `gText_IntroScene_GirlThinksPlayerDead` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
 | `0x080FAE58` | `gText_IntroScene_GirlInvitesPlayerToPlay` | `data/text/jp/intro_story_scene.cc` | `src/intro_story_scene.cc` | `include/intro_story_scene.hh` |
@@ -4839,7 +4839,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080FAB08` | `gText_IntroScene_FatherName` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAB0C` | `gText_IntroScene_FatherFishingInvitation` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAB5C` | `gText_IntroScene_MotherCannotFindPlayer` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FAB94` | `gText_IntroScene_PlayerResponseWhat` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FAB94` | `gText_IntroScene_FatherReaction` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FABA4` | `gText_IntroScene_OldManName` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FABB0` | `gText_IntroScene_OldManFindsPlayer` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAC58` | `gText_IntroScene_MotherThanksOldMan` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
@@ -4848,9 +4848,9 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080FAD50` | `gText_IntroScene_FatherAsksAboutStay` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAD6C` | `gText_IntroScene_OldManWelcomesFamily` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FADB4` | `gText_IntroScene_MotherTellsPlayerToPlay` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FADF0` | `gText_IntroScene_UnknownName` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FADF8` | `gText_IntroScene_UnknownCallsPlayer` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FAE14` | `gText_IntroScene_UnknownFindsPlayer` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FADF0` | `gText_IntroScene_CallerName` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FADF8` | `gText_IntroScene_CallerCallsOut` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FAE14` | `gText_IntroScene_CallerFindsPlayer` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAE1C` | `gText_IntroScene_GirlName` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAE24` | `gText_IntroScene_GirlThinksPlayerDead` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FAE58` | `gText_IntroScene_GirlInvitesPlayerToPlay` | `data/text/jp/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
@@ -6660,7 +6660,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080FB27C` | `gText_IntroScene_FatherName` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB284` | `gText_IntroScene_FatherFishingInvitation` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB2D0` | `gText_IntroScene_MotherCannotFindPlayer` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FB2F4` | `gText_IntroScene_PlayerResponseWhat` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FB2F4` | `gText_IntroScene_FatherReaction` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB300` | `gText_IntroScene_OldManName` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB308` | `gText_IntroScene_OldManFindsPlayer` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB398` | `gText_IntroScene_MotherThanksOldMan` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
@@ -6669,9 +6669,9 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080FB46C` | `gText_IntroScene_FatherAsksAboutStay` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB484` | `gText_IntroScene_OldManWelcomesFamily` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB4D4` | `gText_IntroScene_MotherTellsPlayerToPlay` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FB51C` | `gText_IntroScene_UnknownName` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FB520` | `gText_IntroScene_UnknownCallsPlayer` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
-| `0x080FB534` | `gText_IntroScene_UnknownFindsPlayer` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FB51C` | `gText_IntroScene_CallerName` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FB520` | `gText_IntroScene_CallerCallsOut` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
+| `0x080FB534` | `gText_IntroScene_CallerFindsPlayer` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB53C` | `gText_IntroScene_GirlName` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB544` | `gText_IntroScene_GirlThinksPlayerDead` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |
 | `0x080FB578` | `gText_IntroScene_GirlInvitesPlayerToPlay` | `data/text/us/intro_scene_data_2.cc` | `src/intro_scene_data.o(.rodata)` |

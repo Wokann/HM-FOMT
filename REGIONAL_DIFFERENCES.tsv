@@ -2934,9 +2934,9 @@
 具名文本对象	gText_IntroScene_OldManRequestsLetter	JP / US=EU / DE	55	79	79	79
 具名文本对象	gText_IntroScene_OldManWaitsForLetter	JP / US=EU / DE	27	39	39	35
 具名文本对象	gText_IntroScene_OldManWelcomesFamily	JP / US=EU / DE	69	78	78	91
-具名文本对象	gText_IntroScene_PlayerResponseWhat	JP / US=EU / DE	13	11	11	10
-具名文本对象	gText_IntroScene_UnknownCallsPlayer	JP / US=EU=DE	25	20	20	20
-具名文本对象	gText_IntroScene_UnknownName	JP / US=EU=DE	7	4	4	4
+具名文本对象	gText_IntroScene_FatherReaction	JP / US=EU / DE	13	11	11	10
+具名文本对象	gText_IntroScene_CallerCallsOut	JP / US=EU=DE	25	20	20	20
+具名文本对象	gText_IntroScene_CallerName	JP / US=EU=DE	7	4	4	4
 具名文本对象	gText_ItemDiscard_CannotDiscard	JP / US=EU / DE	22	28	28	33
 具名文本对象	gText_ItemDiscard_Confirm	JP / US=EU / DE	21	17	17	11
 具名文本对象	gText_ItemDiscard_Cursed	JP / US=EU / DE	30	46	46	53
