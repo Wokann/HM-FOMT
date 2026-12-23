@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parent
 BASES = ('jp', 'us', 'eu', 'de')
 HEADER = ('来源文件', '变量名', *BASES)
-BASE_FILES = ('sram_image.cc', 'gamecube_link_save.cc', 'name_keyboard.h', 'intro_scene_factory.cc')
+BASE_FILES = ('sram_image.cc', 'gamecube_link_save.cc', 'name_keyboard.h')
 STRING = re.compile(r'"((?:\\.|[^"\\])*)"')
 DEFINITION = re.compile(r'\b(g\w+)\s*(?:\[[^\]]*\]\s*)*(?:ALIGN\(\d+\)\s*)?=\s*')
 COMMENT = re.compile(r'(?m)^[ \t]*(?://|#)[^\n]*|/\*.*?\*/', re.S)

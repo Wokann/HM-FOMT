@@ -39,7 +39,8 @@ EXTERN_C_END
 
 #include <new>
 
-#include FOMT_TEXT_INCLUDE(intro_scene.cc)
+char const gCppRuntimeError_IntroSceneStartup[] ALIGN(4) =
+    "Error";
 
 inline void IntroSceneUnpackedResources::Initialize(u8 const * source)
 {

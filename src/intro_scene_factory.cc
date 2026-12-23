@@ -4,8 +4,13 @@
 #include "new_game_name_entry.hh"
 #include "new_game_menu.hh"
 
-#if !defined(REGION_JP)
-#include FOMT_BASE_TEXT_INCLUDE(intro_scene_factory.cc)
+#if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+// The overseas factories are followed by two separate fallback strings.
+extern char const gUnk_IntroSceneFactoryError[] ALIGN(4) =
+    "Error";
+
+extern char const gUnk_IntroSceneFactoryFallbackNone[] ALIGN(4) =
+    "N/A ";
 #endif
 
 SceneOwner IntroNameEntryTransition::CreateScene()

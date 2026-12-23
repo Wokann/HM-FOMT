@@ -41,7 +41,9 @@ extern NewGameMenuLabelRow const gNewGameMenuLabels[6] = {
 #include <string.h>
 
 #include <new>
-#include FOMT_TEXT_INCLUDE(new_game_menu_3.cc)
+
+extern char const gCppRuntimeError_NewGameSave[] ALIGN(4) =
+    "Error";
 
 #pragma interface "new_game_menu.hh"
 inline NewGameLoadedSaveTransition::NewGameLoadedSaveTransition(GameStateSaveImageOwner & owner)

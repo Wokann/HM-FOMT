@@ -1,4 +1,3 @@
-
 #include "constants/animations.h"
 #include "constants/entities.h"
 #include "constants/events.h"
@@ -52,7 +51,8 @@ extern template ScheduleEntry const * std::__upper_bound<
 
 #include "fomt_scripts.h"
 
-#include FOMT_TEXT_INCLUDE(npc_entity.cc)
+extern "C" char const gCppRuntimeError_EntityUiFirst[] =
+    "Error";
 
 EC bool IsChildScheduleOutsideFarmhouse(GameStateSaveImage const * context, GameTime const & time)
 {
