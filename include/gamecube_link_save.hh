@@ -75,7 +75,7 @@ extern "C" {
 struct LinkCommunicationGameCode
 {
     u32 game_code;
-    u32 unk_04;
+    u32 unknown;
 };
 
 extern LinkCommunicationGameCode const gLinkCommunicationGameCodeA4N;

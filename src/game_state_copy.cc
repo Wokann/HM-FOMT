@@ -8,7 +8,7 @@ GameStateSaveImage::GameStateSaveImage(GameStateSaveImage const & other)
       owns_seaside_cottage(other.owns_seaside_cottage),
       obtained_mythic_tool(other.obtained_mythic_tool),
       offered_small_fish_at_beach(other.offered_small_fish_at_beach),
-      unk_5(other.unk_5),
+      save_flags_unknown(other.save_flags_unknown),
       sprite_harvesting_record(other.sprite_harvesting_record),
       sprite_animal_care_record(other.sprite_animal_care_record),
       sprite_watering_record(other.sprite_watering_record),
@@ -293,7 +293,7 @@ GameEventState::GameEventState(GameEventState const & other)
     collect_power_berry_event_state = other.collect_power_berry_event_state;
     kappa_mystic_berry_reward_state = other.kappa_mystic_berry_reward_state;
     kappa_daily_appearance_event_state = other.kappa_daily_appearance_event_state;
-    unk_3F_2 = other.unk_3F_2;
+    kappa_event_unknown = other.kappa_event_unknown;
     kappa_jewel_exchange_state = other.kappa_jewel_exchange_state;
     unknown_013 = other.unknown_013;
     unknown_slot_334 = other.unknown_slot_334;
@@ -335,8 +335,8 @@ GameEventState::GameEventState(GameEventState const & other)
         other.achievement_collected_every_spring_mine_item_state;
     achievement_collected_every_lake_mine_item_state = other.achievement_collected_every_lake_mine_item_state;
 
-    unk_49_2 = other.unk_49_2;
-    unk_49_4 = other.unk_49_4;
+    family_event_unknown_1 = other.family_event_unknown_1;
+    family_event_unknown_2 = other.family_event_unknown_2;
     harvest_goddess_anniversary_and_birthday_event_state =
         other.harvest_goddess_anniversary_and_birthday_event_state;
     harvest_goddess_fiftieth_anniversary_gift_event_state =
@@ -393,7 +393,7 @@ GameEventState::GameEventState(GameEventState const & other)
     harvest_festival_session_phase = other.harvest_festival_session_phase;
     unknown_022 = other.unknown_022;
     moon_viewing_festival_event_state = other.moon_viewing_festival_event_state;
-    unk_54_7 = other.unk_54_7;
+    festival_unknown = other.festival_unknown;
 
     fall_festival_horse_race_invitation_event_state = other.fall_festival_horse_race_invitation_event_state;
     fall_festival_horse_race_player_entry_selected = other.fall_festival_horse_race_player_entry_selected;

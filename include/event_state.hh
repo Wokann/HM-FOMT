@@ -253,7 +253,7 @@ struct GameEventState {
     u32 collect_power_berry_event_state : 2;
     u32 kappa_mystic_berry_reward_state : 2;
     u32 kappa_daily_appearance_event_state : 2;
-    u32 unk_3F_2 : 1;
+    u32 kappa_event_unknown : 1;
     u32 kappa_jewel_exchange_state : 2;
     u32 unknown_013 : 4;
     u32 unknown_slot_334 : 2;
@@ -294,8 +294,8 @@ struct GameEventState {
     u32 achievement_collected_every_spring_mine_item_state : 2;
     u32 achievement_collected_every_lake_mine_item_state : 2;
 
-    u32 unk_49_2 : 2;
-    u32 unk_49_4 : 2;
+    u32 family_event_unknown_1 : 2;
+    u32 family_event_unknown_2 : 2;
     u32 harvest_goddess_anniversary_and_birthday_event_state : 2;
     u32 harvest_goddess_fiftieth_anniversary_gift_event_state : 2;
     u32 harvest_goddess_child_birthday_event_state : 2;
@@ -350,7 +350,7 @@ struct GameEventState {
     u32 harvest_festival_session_phase : 1;
     u32 unknown_022 : 1;
     u32 moon_viewing_festival_event_state : 2;
-    bool unk_54_7 : 1;
+    bool festival_unknown : 1;
 
     u32 fall_festival_horse_race_invitation_event_state : 2;
     u32 fall_festival_horse_race_player_entry_selected : 1;

@@ -278,7 +278,7 @@ GameEventState::GameEventState()
     collect_power_berry_event_state = 0;
     kappa_mystic_berry_reward_state = 0;
     kappa_daily_appearance_event_state = 0;
-    unk_3F_2 = 0;
+    kappa_event_unknown = 0;
     kappa_jewel_exchange_state = 0;
     unknown_013 = 0;
     unknown_slot_334 = 0;
@@ -319,8 +319,8 @@ GameEventState::GameEventState()
     achievement_collected_every_spring_mine_item_state = 0;
     achievement_collected_every_lake_mine_item_state = 0;
 
-    unk_49_2 = 0;
-    unk_49_4 = 0;
+    family_event_unknown_1 = 0;
+    family_event_unknown_2 = 0;
     harvest_goddess_anniversary_and_birthday_event_state = 0;
     harvest_goddess_fiftieth_anniversary_gift_event_state = 0;
     harvest_goddess_child_birthday_event_state = 0;
@@ -375,7 +375,7 @@ GameEventState::GameEventState()
     harvest_festival_session_phase = 0;
     unknown_022 = 0;
     moon_viewing_festival_event_state = 0;
-    unk_54_7 = 0;
+    festival_unknown = 0;
 
     fall_festival_horse_race_invitation_event_state = 0;
     fall_festival_horse_race_player_entry_selected = 0;
