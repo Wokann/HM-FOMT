@@ -209,11 +209,9 @@ ALL_DEPS += $(REGION_TEXT_DEPS) $(SCRIPT_BUNDLE_DEP)
 # include users acquire a normal dependency on it in their compiler .d file.
 $(ALL_DEPS): | $(INTRO_SCENE_SIZE_HEADER) $(UI_GRAPHICS_SIZE_HEADER)
 
-# FoMTScript owns the complete packed RIFF script stream.  Its three headers remain
-# explicit inputs: callables and slot names live with the selected scripts,
-# while the C/C++-shared constant table lives in include/.
-# Use the same optional configuration for native code and FoMTScript.
+# Use the same optional configuration for native code and fomtscript.
 CONFIG_DEFINES = $(shell $(CPP) $(LOCALIZATION_FLAGS) -DLANGUAGE_$(LANGUAGE_CODE) -include include/localization.h -dM include/config.h | awk '$$2 == "BUGFIX" || $$2 == "UNIFY_REGIONS" || ($$2 == "CLOCK_24_HOUR" && $$3 == 1) { print "-D " $$2 }')
+# Repack the script stream when any of the three script headers changes.
 $(SCRIPT_BUNDLE_STAMP): $(BUILD_RULES) include/config.h include/localization.h $(FOMTSCRIPT) $(SCRIPT_SOURCES) $(SCRIPT_LIBRARY) $(SCRIPT_TABLE) $(SCRIPT_CONSTANTS) $(TEXT_CHARMAP)
 	@mkdir -p $(SCRIPT_OUTPUT_DIR)
 	@$(FOMTSCRIPT) bundle $(SCRIPT_SOURCE_DIR) -o $(SCRIPT_OUTPUT_DIR) --layout packed \
@@ -269,7 +267,7 @@ $(SYM): $(ELF)
 	    END { exit !found }' > $@
 
 # ELF
-$(ELF): $(ALL_OBJS) $(LDS)
+$(ELF): $(ALL_OBJS) $(LDS) tools/agbcc/lib/libgcc.a tools/agbcc/lib/libc.a
 	@echo "LD $(LDS) $(ALL_OBJS:$(BUILD_DIR)/%=%)"
 	@cd $(BUILD_DIR) && $(LD) -T $(LDS_LINK_PATH) -Map "$(abspath $(MAP))" -L../../tools/agbcc/lib -lgcc -lc $(ALL_OBJS:$(BUILD_DIR)/%=%) -o "$(abspath $@)"
 	@$(STRIP) -N .gcc2_compiled. $(ELF)
