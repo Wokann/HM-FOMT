@@ -1,9 +1,9 @@
-#include "farm_status_graphics.h"
 #include "config.h"
 #include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/events.h"
 #include "constants/tools.h"
+#include "farm_status_graphics.h"
 #include "farm_status_screen.hh"
 
 #include "animal.hh"
@@ -73,51 +73,51 @@ static inline FixedStr<22> FarmStatusTitle(GameStateSaveImage const & image)
     return title += gText_FarmStatus_OverviewTitle;
 }
 
+#if defined(UNIFY_REGIONS) || defined(REGION_JP)
+static char const * const sBirdUnit = gText_FarmStatus_CounterBirds;
+static char const * const sHeadUnit = gText_FarmStatus_CounterHeads;
+static char const * const sAnimalUnit = gText_FarmStatus_CounterAnimals;
+static char const * const sSheetUnit = gText_FarmStatus_CounterSheets;
+static char const * const sPieceUnit = gText_FarmStatus_CounterPieces;
+static char const * const sLumberUnit = gText_FarmStatus_CounterLongObjects;
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+static char const * const sBirdUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sHeadUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sAnimalUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sSheetUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sPieceUnit = gText_FarmStatus_CountFieldPadding;
+static char const * const sLumberUnit = gText_FarmStatus_CountFieldPadding;
+#endif
+
 FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSaveImage * image)
     : ScrollMenuPage(owner, image, 64, FarmStatusTitle(*image))
 {
     ScrollState * view = scroll.Get();
 
-#if defined(UNIFY_REGIONS) || defined(REGION_JP)
-    char const * const bird_unit = gText_FarmStatus_CounterBirds;
-    char const * const head_unit = gText_FarmStatus_CounterHeads;
-    char const * const animal_unit = gText_FarmStatus_CounterAnimals;
-    char const * const sheet_unit = gText_FarmStatus_CounterSheets;
-    char const * const piece_unit = gText_FarmStatus_CounterPieces;
-    char const * const lumber_unit = gText_FarmStatus_CounterLongObjects;
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    char const * const bird_unit = gText_FarmStatus_CountFieldPadding;
-    char const * const head_unit = gText_FarmStatus_CountFieldPadding;
-    char const * const animal_unit = gText_FarmStatus_CountFieldPadding;
-    char const * const sheet_unit = gText_FarmStatus_CountFieldPadding;
-    char const * const piece_unit = gText_FarmStatus_CountFieldPadding;
-    char const * const lumber_unit = gText_FarmStatus_CountFieldPadding;
-#endif
-
     // Keep the first counter buffer separate from its tile index in agbcp.
     UiTextTileBuffer<2> & birds = bird_count_label;
     i32 bird_tile = 0x38;
-    birds.DrawLabel(bird_unit);
+    birds.DrawLabel(sBirdUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), birds.TileData(),
         BG_VRAM_TILES[bird_tile], birds.TileBytes());
 
     i32 head_tile = 0x3C;
-    head_count_label.DrawLabel(head_unit);
+    head_count_label.DrawLabel(sHeadUnit);
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), head_count_label.TileData(),
         BG_VRAM_TILES[head_tile], head_count_label.TileBytes());
-    animal_count_label.DrawLabel(animal_unit);
+    animal_count_label.DrawLabel(sAnimalUnit);
     i32 animal_tile = 0x40;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), animal_count_label.TileData(),
         BG_VRAM_TILES[animal_tile], animal_count_label.TileBytes());
-    sheet_count_label.DrawLabel(sheet_unit);
+    sheet_count_label.DrawLabel(sSheetUnit);
     i32 sheet_tile = 0x44;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), sheet_count_label.TileData(),
         BG_VRAM_TILES[sheet_tile], sheet_count_label.TileBytes());
-    piece_count_label.DrawLabel(piece_unit);
+    piece_count_label.DrawLabel(sPieceUnit);
     i32 piece_tile = 0x48;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), piece_count_label.TileData(),
         BG_VRAM_TILES[piece_tile], piece_count_label.TileBytes());
-    lumber_count_label.DrawLabel(lumber_unit);
+    lumber_count_label.DrawLabel(sLumberUnit);
     i32 lumber_tile = 0x4C;
     InsertHardwareDmaTransfer(GetHardwareDmaQueue(&menu->state), lumber_count_label.TileData(),
         BG_VRAM_TILES[lumber_tile], lumber_count_label.TileBytes());
