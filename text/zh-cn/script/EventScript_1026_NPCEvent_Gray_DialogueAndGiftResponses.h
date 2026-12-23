@@ -75,63 +75,63 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_GrapeHarvestJobAdviceAcc
     "行却去搞什么打工的话，我会被\r\n"
     "爷爷骂死的。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryFirstConversationAsksAboutMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningPlayerMarriedToMaryFirstConversationAsksAboutMary[] =
     "玛丽她还好吗？{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryRepeatConversationSendsGreetings[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningPlayerMarriedToMaryRepeatConversationSendsGreetings[] =
     "替我向她问声好啊。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningBeforeMaryGrayRivalEvent01FirstConversationDislikesTown[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01FirstConversationDislikesCountryLife[] =
     "啊～啊，乡下真让人受不了。\r\n"
     "什么都没有。{Press}\p"
     "你待在这儿觉得开心吗？{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningBeforeMaryGrayRivalEvent01RepeatConversationBoredAtInn[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01RepeatConversationMissesCityLife[] =
     "啊～啊，真无聊啊。\r\n"
     "没什么事可做。{Press}\p"
     "真想回城市，\r\n"
     "你也这么想吧？{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent01CompletedFirstConversationAsksAboutBooks[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl[] =
     "哟，{Player}。\r\n"
     "图书馆里不是有一个女孩子吗？\r\n"
     "你对她怎么看？{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary[] =
     "我决定常去图书馆了。\r\n"
     "突然就很想读书了呢。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks[] =
     "我啊，以前从没有想到，\r\n"
     "书居然这么有意思。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels[] =
     "玛丽她呀，听说在写小说哦。\r\n"
     "很厉害吧。{Press}\p"
     "让我也觉得必须要努力才行了。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer[] =
     "哟，看起来你正在努力啊。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary[] =
     "你说我最近心情不错？\r\n"
     "总觉得，以前那些烦闷的感觉\r\n"
     "全都消失了。{Press}\p"
     "从今以后，我打算拼尽全力去干\r\n"
     "铁匠的工作。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationPraisesMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationWantsMarysApproval[] =
     "玛丽她，和其他的女孩子有点不\r\n"
     "一样对吧。\r\n"
     "该怎么说呢……{Press}\p"
     "我会想得到玛丽的认可。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationResolvesToTry[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationEnjoysWorkAndReading[] =
     "虽然现在能做的只有努力工作，\r\n"
     "以及读读书而已……{Press}\p"
     "不过，感觉还挺开心的啊。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryFirstConversationDiscussesBasilsStories[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstConversationDiscussesBasilsStories[] =
     "我每天都会从玛丽的爸爸那里听\r\n"
     "到有意思的事情。{Press}";
 
@@ -160,7 +160,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseFirstConversat
     "玛丽的爸爸妈妈，\r\n"
     "人都很好啊。{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationComparesSaibaraToMarysParents[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationNoticesSaibaraHasLessEnergy[] =
     "爷爷他……\r\n"
     "最近没什么精神啊。{Press}\p"
     "都不怎么朝我吼了……{Press}";

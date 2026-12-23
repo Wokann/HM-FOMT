@@ -80,65 +80,65 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_GrapeHarvestJobAdviceAcc
     "anderen Job hätte, würde \r\n"
     "Opa mir was erzählen!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryFirstConversationAsksAboutMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningPlayerMarriedToMaryFirstConversationAsksAboutMary[] =
     "Wie geht es Mary?{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryRepeatConversationSendsGreetings[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningPlayerMarriedToMaryRepeatConversationSendsGreetings[] =
     "Bestell ihr Grüße von mir.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningBeforeMaryGrayRivalEvent01FirstConversationDislikesTown[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01FirstConversationDislikesCountryLife[] =
     "Ich hasse es hier.\r\n"
     "Es gibt nichts zu tun.\r\n"
     "Findest du nicht?{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningBeforeMaryGrayRivalEvent01RepeatConversationBoredAtInn[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01RepeatConversationMissesCityLife[] =
     "Ich langweile mich so \r\n"
     "in dieser Stadt. Ich \r\n"
     "will in die Großstadt!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent01CompletedFirstConversationAsksAboutBooks[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl[] =
     "Hey, {Player}, was\r\n"
     "hältst du von dem Mädchen\r\n"
     "aus der Bibliothek?{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary[] =
     "Ich gehe momentan viel\r\n"
     "in die Bibliothek. Plötzlich\r\n"
     "lese ich gern.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks[] =
     "Ich wusste nicht, dass Bü-\r\n"
     "cher so viel Spaß machen!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels[] =
     "Wusstest du, dass Mary \r\n"
     "Romane schreibt! \r\n"
     "Faszinierend, oder? {Press}\p"
     "Ich hoffe, ich verfasse\r\n"
     "auch mal etwas.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer[] =
     "Verstehe, harte Arbeit. {Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary[] =
     "In letzter Zeit komme ich\r\n"
     "besser mit Opa aus. {Press}\p"
     "Ich mag meine Arbeit \r\n"
     "als Schmied mehr und mehr.{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationPraisesMary[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationWantsMarysApproval[] =
     "Mary ist anders als die \r\n"
     "anderen Mädchen. {Press}\p"
     "Ich will, dass sie mich mag!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationResolvesToTry[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationEnjoysWorkAndReading[] =
     "Ich kann nur mein Bestes\r\n"
     "geben, das Schmiedehand-\r\n"
     "werk zu lernen und viele{Press}\r\n"
     "Bücher lesen. {Press}\p"
     "Hoffentlich merkt sie es!{Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryFirstConversationDiscussesBasilsStories[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstConversationDiscussesBasilsStories[] =
     "Ich habe viele Geschich-\r\n"
     "ten von Marys Vater gehört.{Press}";
 
@@ -174,7 +174,7 @@ const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseFirstConversat
     "Marys Eltern sind beide\r\n"
     "so nett zu mir. {Press}";
 
-const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationComparesSaibaraToMarysParents[] =
+const char gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationNoticesSaibaraHasLessEnergy[] =
     "Mein Großvater hat in \r\n"
     "letzter Zeit nachgelassen.\r\n"
     "Er schreit mich nicht {Press}\r\n"

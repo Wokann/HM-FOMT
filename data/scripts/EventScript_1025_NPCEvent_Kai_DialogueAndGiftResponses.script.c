@@ -570,7 +570,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);
-                                            ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksInsults);
+                                            ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksBehavior);
                                         }
                                     }
                                     else
@@ -585,7 +585,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_KAI_SURPRISED);
-                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationPlansToConfrontRick);
+                                                ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationComplainsAboutRick);
                                             }
                                         }
                                         else
@@ -595,12 +595,12 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_KAI) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversationUneasyAboutPopularity);
+                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversationAcknowledgesPopurisFeelings);
+                                                    ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation);
                                                 }
                                             }
                                             else
@@ -630,7 +630,7 @@ void EventScript_1025_NPCEvent_Kai_DialogueAndGiftResponses(void)
                         if (VarGet(VAR_DAY_OF_WEEK) != DAY_OF_WEEK_SUNDAY)
                         {
                             SetTalkPortrait(TALK_PORTRAIT_KAI_BLUSHING);
-                            ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachWeekdayRemarksThatTimeMovesSlowly);
+                            ShowTalkMessage(gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly);
                         }
                         else
                         {

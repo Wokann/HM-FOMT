@@ -111,22 +111,22 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
     "Popuris Bruder ist \r\n"
     "so nervig!{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksInsults[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksBehavior[] =
     "Rick beschwert sich nur,\r\n"
     "und beleidigt mich!{Press}";
 
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedFirstConversationSigh[] =
     "Hmm...{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationPlansToConfrontRick[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationComplainsAboutRick[] =
     "Eines Tage gebe ich Rick,\r\n"
     "was er verdient!{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversationUneasyAboutPopularity[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
     "Es ist hart, wenn man so\r\n"
     "beliebt ist bei Mädchen?{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversationAcknowledgesPopurisFeelings[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
     "Sie mag mich auch...\r\n"
     "Was soll ich machen?{Press}";
 
@@ -151,7 +151,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NorthSideTownInvitesPlaye
     "nach Hause.  Du bist\r\n"
     "willkommen, weißt du.{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachWeekdayRemarksThatTimeMovesSlowly[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly[] =
     "Hier scheint die Zeit lang-\r\n"
     "samer zu vergehen, als\r\n"
     "dort, wo ich wohne!{Press}";

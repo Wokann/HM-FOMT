@@ -92,7 +92,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedFirstConversationComplainsAboutRick[] =
     "珀布莉她哥很烦人呢。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksInsults[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksBehavior[] =
     "里克那家伙，动不动就来找我抱\r\n"
     "怨。\r\n"
     "真让人受不了……{Press}";
@@ -100,15 +100,15 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedFirstConversationSigh[] =
     "唉……{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationPlansToConfrontRick[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationComplainsAboutRick[] =
     "你试试被里克那小子一天二十四\r\n"
     "小时唠叨看看。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversationUneasyAboutPopularity[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
     "真是累死人了。我看他根本就是\r\n"
     "喜欢我吧。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversationAcknowledgesPopurisFeelings[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
     "头疼了啊……\r\n"
     "他是认真的啊……{Press}";
 
@@ -130,7 +130,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NorthSideTownInvitesPlaye
     "有空来我店里坐坐啊。\r\n"
     "我会欢迎你的。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachWeekdayRemarksThatTimeMovesSlowly[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly[] =
     "感觉这个镇上，时间流逝的比我\r\n"
     "住的镇子更慢呢。{Press}";
 

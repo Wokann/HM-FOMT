@@ -101,7 +101,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
     "ポプリのアニキがうっとおしい\r\n"
     "んだよね。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksInsults[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent02CompletedRepeatConversationComplainsAboutRicksBehavior[] =
     "リックのやつ、ことあるごとに\r\n"
     "文句を言って来るんだよ。たま\r\n"
     "ったもんじゃないよ…{Press}";
@@ -109,16 +109,16 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent0
 const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedFirstConversationSigh[] =
     "はぁ…{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationPlansToConfrontRick[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent03CompletedRepeatConversationComplainsAboutRick[] =
     "リックのヤツに四六時中小言を\r\n"
     "言われてみろよ。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversationUneasyAboutPopularity[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageFirstConversation[] =
     "だるいんだよね。むこうがオレ\r\n"
     "のこと、好きなだけなんだぜ。\r\n"
     "きっと。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_Inn2FPopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversationAcknowledgesPopurisFeelings[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_PopuriKaiRivalEvent04CompletedBeforeMarriageRepeatConversation[] =
     "まいったよなぁ…\r\n"
     "本気なんだもんなぁ…{Press}";
 
@@ -141,7 +141,7 @@ const char gText_NPCEvent_Kai_DialogueAndGiftResponses_NorthSideTownInvitesPlaye
     "オレの店にも来てくれよ。\r\n"
     "歓迎するからさ。{Press}";
 
-const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachWeekdayRemarksThatTimeMovesSlowly[] =
+const char gText_NPCEvent_Kai_DialogueAndGiftResponses_MineralBeachNonSundayRemarksTimeMovesSlowly[] =
     "この町って、オレの住む町より\r\n"
     "時間がゆっくり流れている気が\r\n"
     "するんだよね。{Press}";

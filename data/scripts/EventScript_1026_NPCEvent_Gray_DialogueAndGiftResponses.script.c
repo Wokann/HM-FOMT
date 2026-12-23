@@ -526,12 +526,12 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                     if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryFirstConversationAsksAboutMary);
+                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningPlayerMarriedToMaryFirstConversationAsksAboutMary);
                                     }
                                     else
                                     {
                                         SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryRepeatConversationSendsGreetings);
+                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningPlayerMarriedToMaryRepeatConversationSendsGreetings);
                                     }
                                 }
                                 else
@@ -541,12 +541,12 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                         if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningBeforeMaryGrayRivalEvent01FirstConversationDislikesTown);
+                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01FirstConversationDislikesCountryLife);
                                         }
                                         else
                                         {
                                             SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningBeforeMaryGrayRivalEvent01RepeatConversationBoredAtInn);
+                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownBeforeMaryGrayRivalEvent01RepeatConversationMissesCityLife);
                                         }
                                     }
                                     else
@@ -556,12 +556,12 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                             if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-                                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent01CompletedFirstConversationAsksAboutBooks);
+                                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedFirstConversationAsksAboutLibraryGirl);
                                             }
                                             else
                                             {
                                                 SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-                                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary);
+                                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent01CompletedRepeatConversationVisitsLibrary);
                                             }
                                         }
                                         else
@@ -571,12 +571,12 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                                 if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-                                                    ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks);
+                                                    ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedFirstConversationDiscoversBooks);
                                                 }
                                                 else
                                                 {
                                                     SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-                                                    ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels);
+                                                    ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent02CompletedRepeatConversationDiscussesMarysNovels);
                                                 }
                                             }
                                             else
@@ -586,12 +586,12 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                                     if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_GRAY_NORMAL);
-                                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer);
+                                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedFirstConversationGreetsWorkingPlayer);
                                                     }
                                                     else
                                                     {
                                                         SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-                                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary);
+                                                        ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent03CompletedRepeatConversationGettingAlongWithMary);
                                                     }
                                                 }
                                                 else
@@ -601,12 +601,12 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                                         if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_GRAY_SURPRISED);
-                                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationPraisesMary);
+                                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageFirstConversationWantsMarysApproval);
                                                         }
                                                         else
                                                         {
                                                             SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-                                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationResolvesToTry);
+                                                            ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMaryGrayRivalEvent04CompletedBeforeMarriageRepeatConversationEnjoysWorkAndReading);
                                                         }
                                                     }
                                                     else
@@ -616,7 +616,7 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                                                             if (WasNpcSpokenToJustNow(ENTITY_GRAY) == FALSE)
                                                             {
                                                                 SetTalkPortrait(TALK_PORTRAIT_GRAY_HAPPY);
-                                                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMorningMarriedToMaryFirstConversationDiscussesBasilsStories);
+                                                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_TownMarriedToMaryFirstConversationDiscussesBasilsStories);
                                                             }
                                                             else
                                                             {
@@ -674,7 +674,7 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                             else
                             {
                                 SetTalkPortrait(TALK_PORTRAIT_GRAY_SHY);
-                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationComparesSaibaraToMarysParents);
+                                ShowTalkMessage(gText_NPCEvent_Gray_DialogueAndGiftResponses_BasilHouseRepeatConversationNoticesSaibaraHasLessEnergy);
                             }
                             break;
                         case MAP_BLACKSMITH:
