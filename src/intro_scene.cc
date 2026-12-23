@@ -1,5 +1,5 @@
 #include "config.h"
-#include "graphics/archives/intro_title_screen/layout.h"
+#include "graphics/intro_title_screen_layout.h"
 #include "hardware_blend_owner.hh"
 #include "new.hh"
 #include "intro_graphics.h"

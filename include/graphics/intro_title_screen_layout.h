@@ -37,4 +37,15 @@ enum {
     TITLE_COPYRIGHT_Y    = 144,
 };
 
+// The publisher line belongs to the cartridge, independently of the menu language.
+enum {
+#if defined(REGION_JP)
+    TITLE_COPYRIGHT_SPRITES = 6,
+#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+    TITLE_COPYRIGHT_SPRITES = 8,
+#endif
+};
+
+#define TITLE_COPYRIGHT_TILES (INCBIN_SIZE("graphics/archives/intro_title_screen/title_copyright.4bpp") / TILE_SIZE_4BPP)
+
 #endif
