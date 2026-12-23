@@ -143,7 +143,7 @@
 | US＝EU | `Got it. I'll harvest for 1 day, budum.` |
 | DE | `Verstanden. Ich ernte eine Woche für dich, budum.`——知道了，我为你收获一周。 |
 
-**依据：** 一天分支实际传入 `HARVEST_SPRITE_WORK_DAYS_ONE_DAY`，DE 只是错误共用一周的确认文本，工作时长本身没有变。
+**依据：** 一天分支实际传入 `HARVEST_SPRITE_WORK_ONE_DAY`，DE 只是错误共用一周的确认文本，工作时长本身没有变。
 
 [委托参数与文本调用](data/scripts/EventScript_1001_NPCEvent_Nappy_DialogueAndWorkChoices.script.c)
 

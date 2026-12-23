@@ -1412,7 +1412,7 @@ int ScriptEngine::OnCall(int id)
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
         HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
-        HarvestSprite::Task task = HarvestSprite::TASK_NONE;
+        HarvestSpriteTask task = HARVEST_SPRITE_TASK_NONE;
         if (character != nullptr)
             task = character->GetCurrentTask();
         engine->stack.Push(task);
@@ -1429,14 +1429,14 @@ int ScriptEngine::OnCall(int id)
         break;
     }
     case ScriptCall::GetHarvestSpriteTaskExperience: {
-        HarvestSprite::Task task = static_cast<HarvestSprite::Task>(engine->stack.Top());
+        HarvestSpriteTask task = static_cast<HarvestSpriteTask>(engine->stack.Top());
         engine->stack.Pop();
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
         HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
         i32 result = 0;
         if (character != nullptr)
-            result = character->GetTaskExp(task);
+            result = character->GetTaskExperience(task);
         engine->stack.Push(result);
         break;
     }
@@ -1451,18 +1451,18 @@ int ScriptEngine::OnCall(int id)
         break;
     }
     case ScriptCall::HasHarvestSpriteMinigameExperience: {
-        HarvestSprite::Task task = static_cast<HarvestSprite::Task>(engine->stack.Top());
+        HarvestSpriteTask task = static_cast<HarvestSpriteTask>(engine->stack.Top());
         engine->stack.Pop();
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
         HarvestSprite * character = engine->save->npcs.GetHarvestSpriteByCharacterId(character_id);
-        engine->stack.Push(character != nullptr && character->GetMinigameExp(task) != 0);
+        engine->stack.Push(character != nullptr && character->GetMinigameExperience(task) != 0);
         break;
     }
     case ScriptCall::StartHarvestSpriteTask: {
         i32 days = engine->stack.Top();
         engine->stack.Pop();
-        HarvestSprite::Task task = static_cast<HarvestSprite::Task>(engine->stack.Top());
+        HarvestSpriteTask task = static_cast<HarvestSpriteTask>(engine->stack.Top());
         engine->stack.Pop();
         u32 character_id = engine->stack.Top();
         engine->stack.Pop();
