@@ -919,7 +919,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             } else if (frame == 30) {
                 timers[2] = 1;
                 phase_flags[2] = 1;
-                music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                music_player_2.Start(AUDIO_SFX_ERROR);
             } else if (frame == 60) {
                 timers[2] = 0;
                 selection_index = 0;
@@ -1031,7 +1031,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                             chicken_graphics_dirty[slot] = 1;
                             timers[slot] = 1;
                             phase_flags[slot] = 1;
-                            music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                            music_player_2.Start(AUDIO_SFX_ERROR);
                         }
                         break;
                     }
@@ -1149,7 +1149,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                             chicken_graphics_dirty[slot] = 1;
                             timers[slot] = 1;
                             phase_flags[slot] = 1;
-                            music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                            music_player_2.Start(AUDIO_SFX_ERROR);
                         }
                         if (fed[slot]) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_ENTERING;
@@ -1887,7 +1887,7 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
                 ++core->feeding_mistakes;
                 core->chicken_graphics_dirty[index] = 1;
                 core->phase_flags[index] = 1;
-                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                core->music_player_2.Start(AUDIO_SFX_ERROR);
             }
             break;
         case ANIMAL_CARE_CHICKEN_REENTRY_DELAY:
@@ -1990,7 +1990,7 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
             ++core->feeding_mistakes;
             core->phase_flags[core->feed_slot_index] = 1;
             core->counters[core->feed_slot_index] = 0;
-            core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+            core->music_player_2.Start(AUDIO_SFX_ERROR);
         }
     } else if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_REQUESTED) {
         u32 feed_slot = core->feed_slot_index;

@@ -2,6 +2,7 @@
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/portraits.h"
+#include "constants/songs.h"
 #include "constants/tools.h"
 #include "hardware_blend_owner.hh"
 #include "decimal_text.hh"
@@ -298,16 +299,16 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
         case SELECT_ITEMS: {
             if (static_cast<u8>(GetHardwareRepeatedKeys(&state) & DPAD_UP)) {
                 cursor->MoveUp();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             } else if (static_cast<u8>(GetHardwareRepeatedKeys(&state) & DPAD_DOWN)) {
                 cursor->MoveDown();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             } else if (static_cast<u8>(GetHardwareRepeatedKeys(&state) & DPAD_RIGHT)) {
                 cursor->MoveRight();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             } else if (static_cast<u8>(GetHardwareRepeatedKeys(&state) & DPAD_LEFT)) {
                 cursor->MoveLeft();
-                music.Start(0xCB);
+                music.Start(AUDIO_SFX_MENU_CURSOR);
             } else {
                 bool switch_panel = false;
                 if (HardwareKeySnapshot::ShoulderBits(GetHardwareRepeatedKeys(&state), R_BUTTON)
@@ -315,7 +316,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                     switch_panel = true;
                 if (switch_panel) {
                     cursor->SwitchPanel();
-                    music.Start(0xCB);
+                    music.Start(AUDIO_SFX_MENU_CURSOR);
                 } else if (static_cast<u8>(GetHardwarePressedKeys(&state) & A_BUTTON)) {
                     if (!sprite->highlight_visible) {
                         i32 selection = cursor->selection;
@@ -328,7 +329,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                             if (!empty) {
                                 SetUiWindowText(&ui, gText_BlacksmithUpgrade_SelectTool);
                                 ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                music.Start(0xC7);
+                                music.Start(AUDIO_SFX_ERROR);
                                 phase = CLOSE_MESSAGE;
                             }
                         } else if (selection == 0) {
@@ -337,7 +338,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     if (IsCursedTool(held_tool->GetTool())) {
                                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_CursedTool);
                                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_ANGRY);
-                                        music.Start(0xC7);
+                                        music.Start(AUDIO_SFX_ERROR);
                                         phase = CLOSE_MESSAGE;
                                     } else {
                                         sprite->Show(cursor->selection, 0);
@@ -350,13 +351,13 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         }
                                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_SelectOre);
                                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                        music.Start(0xC5);
+                                        music.Start(AUDIO_SFX_MENU_CONFIRM);
                                         phase = CLOSE_MESSAGE;
                                     }
                                 } else {
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotUpgradeTool);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                    music.Start(0xC7);
+                                    music.Start(AUDIO_SFX_ERROR);
                                     phase = CLOSE_MESSAGE;
                                 }
                             }
@@ -367,7 +368,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                 if (IsCursedTool(rucksack->GetToolAt(GetItemIndex(slot, 0)).GetTool())) {
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_CursedTool);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                    music.Start(0xC7);
+                                    music.Start(AUDIO_SFX_ERROR);
                                     phase = CLOSE_MESSAGE;
                                 } else {
                                     sprite->Show(cursor->selection, 0);
@@ -380,13 +381,13 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     }
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_SelectOre);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                    music.Start(0xC5);
+                                    music.Start(AUDIO_SFX_MENU_CONFIRM);
                                     phase = CLOSE_MESSAGE;
                                 }
                             } else {
                                 SetUiWindowText(&ui, gText_BlacksmithUpgrade_CannotUpgradeTool);
                                 ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                music.Start(0xC7);
+                                music.Start(AUDIO_SFX_ERROR);
                                 phase = CLOSE_MESSAGE;
                             }
                         }
@@ -405,7 +406,7 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                 if (occupied) {
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_InvalidUpgradeOre);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                    music.Start(0xC7);
+                                    music.Start(AUDIO_SFX_ERROR);
                                     phase = CLOSE_MESSAGE;
                                 }
                             } else if (selection == 9) {
@@ -415,12 +416,12 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                         ore_sprite->Hide();
                                         ore_sprite->Show(cursor->selection, 0);
                                         ore_id = held_item->GetArticle().GetId();
-                                        music.Start(0xC5);
+                                        music.Start(AUDIO_SFX_MENU_CONFIRM);
                                         phase = CHECK_EXPERIENCE;
                                     } else {
                                         SetUiWindowText(&ui, gText_BlacksmithUpgrade_InvalidUpgradeOre);
                                         ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                        music.Start(0xC7);
+                                        music.Start(AUDIO_SFX_ERROR);
                                         phase = CLOSE_MESSAGE;
                                     }
                                 }
@@ -434,12 +435,12 @@ SceneTransitionOwner BlacksmithShopResultSceneCore::Run()
                                     ore_id = rucksack->GetItemAt(
                                         GetItemIndex(ore_sprite->GetHighlightedSlot(), 0))
                                         .GetArticle().GetId();
-                                    music.Start(0xC5);
+                                    music.Start(AUDIO_SFX_MENU_CONFIRM);
                                     phase = CHECK_EXPERIENCE;
                                 } else {
                                     SetUiWindowText(&ui, gText_BlacksmithUpgrade_InvalidUpgradeOre);
                                     ui.ShowPortrait(TALK_PORTRAIT_SAIBARA_NORMAL);
-                                    music.Start(0xC7);
+                                    music.Start(AUDIO_SFX_ERROR);
                                     phase = CLOSE_MESSAGE;
                                 }
                             }

@@ -174,7 +174,7 @@ void EventScript_1040_TV_HarvestGoddessRockPaperScissors(void)
                     ShowTalkMessage(gText_TV_HarvestGoddessRockPaperScissors_PlayAgainPrompt);
                     break;
                 case HARVEST_GODDESS_GAME_ROUND_LOSS:
-                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_INCORRECT_ANSWER);
+                    PlaySoundSequence(AUDIO_START, AUDIO_SFX_ERROR);
                     WaitFrames(30);
                     SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                     SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);

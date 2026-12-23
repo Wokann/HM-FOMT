@@ -1046,7 +1046,7 @@ bool PlayerActor::IsSelectedToolCursed() const
 void PlayerActor::CycleSelectedTool(bool front)
 {
     if (IsSelectedToolCursed()) {
-        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_INCORRECT_ANSWER);
+        GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ERROR);
         action_state = 0;
     } else {
         u32 cycles;

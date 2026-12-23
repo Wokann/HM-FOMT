@@ -233,9 +233,9 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
                 }
             }
             if (old_page != core->recipe_page)
-                core->music_player_2.Start(0xCA);
+                core->music_player_2.Start(AUDIO_SFX_PAGE_ADVANCE);
             else if (old_row != core->selected_recipe_row)
-                core->music_player_2.Start(0xCB);
+                core->music_player_2.Start(AUDIO_SFX_MENU_CURSOR);
             bool accept = static_cast<u8>(GetHardwarePressedKeys(&core->state) & A_BUTTON)
                 || static_cast<u8>(GetHardwarePressedKeys(&core->state) & START_BUTTON);
             if (accept) {
@@ -245,15 +245,15 @@ extern "C" i16 SelectStoredCookingRecipe(CookingSceneCore * core)
                 recipe_index += core->selected_recipe_row;
                 recipes.CopyRecipe(&recipe, recipe_index);
                 if (recipe.learned) {
-                    core->music_player_2.Start(0xC5);
+                    core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     core->stored_recipe = recipe;
                     result = 1;
                     phase = 3;
                 } else {
-                    core->music_player_2.Start(0xC7);
+                    core->music_player_2.Start(AUDIO_SFX_ERROR);
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
-                core->music_player_2.Start(0xC6);
+                core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
                 result = -1;
                 phase = 3;
             }
@@ -646,7 +646,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                     }
                     core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                 } else {
-                    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                    core->music_player_2.Start(AUDIO_SFX_ERROR);
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state) & B_BUTTON)) {
                 if (core->prepared_recipe.utensil_mask != 0) {
@@ -657,7 +657,7 @@ extern "C" i16 SelectCookingUtensils(CookingSceneCore * core)
                             core->prepared_recipe.utensil_mask = 0;
                         core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     } else {
-                        core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                        core->music_player_2.Start(AUDIO_SFX_ERROR);
                     }
                 } else {
                     core->music_player_2.Start(AUDIO_SFX_MENU_CANCEL);
@@ -980,16 +980,16 @@ clear_description:
                                             SelectMatchingCookingIngredients(core, item);
                                             core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                                         } else {
-                                            core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                                            core->music_player_2.Start(AUDIO_SFX_ERROR);
                                         }
                                     } else {
-                                        core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                                        core->music_player_2.Start(AUDIO_SFX_ERROR);
                                     }
                                 } else {
-                                    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                                    core->music_player_2.Start(AUDIO_SFX_ERROR);
                                 }
                             } else {
-                                core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                                core->music_player_2.Start(AUDIO_SFX_ERROR);
                             }
                         } else {
                             DeselectMatchingCookingIngredients(core, item);
@@ -1000,10 +1000,10 @@ clear_description:
                         SetUiWindowText(&core->ui, gText_Cooking_Recipe_PageBreak);
                         core->music_player_2.Start(AUDIO_SFX_MENU_CONFIRM);
                     } else {
-                        core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                        core->music_player_2.Start(AUDIO_SFX_ERROR);
                     }
                 } else {
-                    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                    core->music_player_2.Start(AUDIO_SFX_ERROR);
                 }
             } else if (static_cast<u8>(GetHardwarePressedKeys(&core->state)) & B_BUTTON) {
                 result = 2;
@@ -1034,7 +1034,7 @@ clear_description:
                 } else {
                     core->dialogue_id = 10;
                     core->dialogue_phase = 0;
-                    core->music_player_2.Start(AUDIO_SFX_INCORRECT_ANSWER);
+                    core->music_player_2.Start(AUDIO_SFX_ERROR);
                     state = 2;
                 }
             }
