@@ -16086,20 +16086,20 @@ C++／独立预期对照测试，四区合计 8,192 例，检查真实区域字�
 ## 玩家身份：真实成员接口与启动菜单调用
 
 沿存档摘要和童年故事的实际调用，将四个已有 C++ 地址名接口恢复
-为 `Farmer` 的真实成员：`GetName`、`GetSpouseNickname`、
-`GetBirthday`、`SetSpouseNickname`。仍归 `src/farmer.cc` 和同名
+为 `Farmer` 的真实成员：`GetName`、`GetNickname`、
+`GetBirthday`、`SetNickname`。仍归 `src/farmer.cc` 和同名
 `include/farmer.hh`，由编译器生成成员符号，不保留旧 C 式入口、
 `asm` 绑定、兼容包装或别名。原 `unk_00/unk_10/unk_20` 分别明确
-为 `name/spouse_nickname/birthday`，偏移仍为 `0/0x10/0x20`，
-新增编译期检查，玩家存储总长仍为 `0x98`。
+为 `name/nickname/birthday`，偏移仍为 `0/0x10/0x20`，
+玩家存储总长仍为 `0x98`。
 
 配偶称呼指配偶对玩家的称呼，不是配偶本名。判断依据包括已有
-Mary 原生审计、命名键盘的 `NAME_ENTRY_SPOUSE_NICKNAME` 分支及
+Mary 原生审计、命名键盘的 `NAME_ENTRY_PLAYER_NICKNAME` 分支及
 玩家记录的实际赋值；生日另由存档构造的 `birthday` 参数及日期
 消费者核对。称呼设置仍使用原 `FixedStr<12>`：最多十二个编码
-字节及终止零，不额外进行编码转换或在该层解析 `{Player}`。
+字节及终止零，不额外进行编码转换或在该层解析 `{PlayerName}`。
 
-| 区域 | `GetName`，4 字节 | `GetSpouseNickname`，4 字节 | `GetBirthday`，8 字节 | `SetSpouseNickname`，60 字节 |
+| 区域 | `GetName`，4 字节 | `GetNickname`，4 字节 | `GetBirthday`，8 字节 | `SetNickname`，60 字节 |
 | --- | --- | --- | --- | --- |
 | JP | `0x0800E4C0` | `0x0800E4C4` | `0x0800E4C8` | `0x0800E988` |
 | US | `0x0800E4E0` | `0x0800E4E4` | `0x0800E4E8` | `0x0800E9A8` |
@@ -16107,8 +16107,8 @@ Mary 原生审计、命名键盘的 `NAME_ENTRY_SPOUSE_NICKNAME` 分支及
 | DE | `0x0800E500` | `0x0800E504` | `0x0800E508` | `0x0800E9C8` |
 
 四版真实成员符号分别是 `GetName__C6Farmer`、
-`GetSpouseNickname__C6Farmer`、`GetBirthday__C6Farmer` 和
-`SetSpouseNickname__6FarmerPCc`。童年故事和游戏场景使用普通
+`GetNickname__C6Farmer`、`GetBirthday__C6Farmer` 和
+`SetNickname__6FarmerPCc`。童年故事和游戏场景使用普通
 成员调用，保留的原生菜单／变量处理代码直接引用这些实际符号。
 JP 共 17 处、海外每区 16 处外部调用均已核对，共 65 处；其中
 JP 八处原 `.byte` 调用补为真实 BL 重定位。检索先排除 Mary
