@@ -206,10 +206,10 @@ const struct IntroTitleScreenArchive
 #endif
         { .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-#if TITLE_HAS_SUBTITLE
+#if !defined(LANGUAGE_DE)
         { .x = 64, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-        { .x = 64, .size = ST_OAM_SIZE_1, .tile_index = 16 },
+#endif
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = 41, .y = -8, .tile_index = 20 },
 #elif defined(LANGUAGE_DE)
         { .y = -8, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
@@ -217,10 +217,10 @@ const struct IntroTitleScreenArchive
 #endif
         { .y = 1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = 1, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-#if TITLE_HAS_SUBTITLE
+#if !defined(LANGUAGE_DE)
         { .x = 64, .y = 1, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-        { .x = 64, .y = 1, .size = ST_OAM_SIZE_1, .tile_index = 16 },
+#endif
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = 41, .y = -7, .tile_index = 20 },
 #elif defined(LANGUAGE_DE)
         { .y = -7, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
@@ -228,10 +228,10 @@ const struct IntroTitleScreenArchive
 #endif
         { .y = 2, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2 },
         { .x = 32, .y = 2, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_2, .tile_index = 8 },
-#if TITLE_HAS_SUBTITLE
+#if !defined(LANGUAGE_DE)
         { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU)
-        { .x = 64, .y = 2, .size = ST_OAM_SIZE_1, .tile_index = 16 },
+#endif
+#if defined(LANGUAGE_US) || defined(LANGUAGE_EU)
         { .x = 41, .y = -6, .tile_index = 20 },
 #elif defined(LANGUAGE_DE)
         { .y = -6, .shape = ST_OAM_H_RECTANGLE, .size = ST_OAM_SIZE_1, .tile_index = 16 },
