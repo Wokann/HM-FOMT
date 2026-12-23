@@ -15,9 +15,17 @@ TERRAIN_TABLES := $(patsubst data/maps/%.json,$(MAP_BUILD)/generated/maps/%.inc,
 
 $(MAP_LAYOUT_TABLE): $(TERRAIN_DEFS)
 
+TERRAIN_REGION := $(or $(REGION_DIR),$(REGION))
+ifeq ($(REGION_DIR),jp)
+# Only the two barrels, not the column between them, respond to inspection.
+BARN_TERRAIN := $(MAP_BUILD)/generated/maps/barn/layouts/upgrade_1/terrain.inc
+$(BARN_TERRAIN): include/config.h include/localization.h
+$(BARN_TERRAIN): private TERRAIN_REGION = $(if $(filter BUGFIX,$(CONFIG_DEFINES)),us,jp)
+endif
+
 $(TERRAIN_TABLES): $(MAP_BUILD)/generated/maps/%.inc: data/maps/%.json $(MAP_LAYOUTS) $(MAPCOMPILER) map_file_rules.mk
 	@mkdir -p $(@D)
-	$(MAPCOMPILER) terrain $< $(or $(REGION_DIR),$(REGION)) > $@
+	$(MAPCOMPILER) terrain $< $(TERRAIN_REGION) > $@
 
 $(MAP_BUILD)/src/map_terrain.o $(MAP_BUILD)/src/map_terrain.d: $(TERRAIN_TABLES)
 

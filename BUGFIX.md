@@ -27,13 +27,13 @@
 | 分类 | 内容 | 条目数 |
 | --- | --- | ---: |
 | [流程控制、读取边界与联机](#category-control) | 循环终止、表读取边界、频道输入、协议和窗口状态。 | 8 |
-| [养成、经济与事件条件](#category-mechanics) | 实际恢复、价格、好感度、种植、矿层掉落及事件条件。 | 11 |
+| [养成、经济与事件条件](#category-mechanics) | 实际恢复、价格、好感度、种植、矿层掉落及事件条件。 | 12 |
 | [菜单选项、记录与显示](#category-interface) | 选项对应、图标、计数标签、帮助与操作提示。 | 34 |
 | [道具身份、名称与说明](#category-items) | 道具指针复用、物品名称、用途、配料与说明文字。 | 24 |
 | [剧情对话、人物与称呼](#category-dialogue) | 对话调用、人物身份、时间和剧情含义。 | 51 |
 | [指南结构、正文与玩法说明](#category-guides) | 标题、解锁边界、缺失介绍及指南规则。 | 35 |
 | [电视节目内容](#category-television) | 节目错序、成绩、机制提示和故事文字。 | 27 |
-| **合计** | | **190** |
+| **合计** | | **191** |
 
 <a id="category-control"></a>
 ## 流程控制、读取边界与联机
@@ -226,6 +226,7 @@ JP、US、EU 在春 19 日消息后结束该分支。
 | [杂货店咖喱粉货架报价错误](#curry-powder-price) | US、EU、DE | 已接入 |
 | [湖矿 B201–B250 的整十层选错岩石权重](#lake-mine-decade-rock-weights) | 四版 | 已接入 |
 | [日版牧草在冬季继续生长](#jp-winter-grass-growth) | JP | 已接入 |
+| [扩建牛棚两只木桶之间的空隙也能调查](#jp-barn-barrels) | JP | 已接入 |
 
 <a id="fish-prices"></a>
 ### 小鱼与大鱼出货价倒置
@@ -447,6 +448,25 @@ JP 秋 23 日农舍入门节目说牧草冬季埋在雪下，到春天才重新�
 JP 同时采用海外版的入冬重置和冬季停长逻辑。
 
 **相关文件：** [田地每日与换季更新](src/field.cc) · [JP 秋 23 日节目](data/scripts/EventScript_1044_TV_LifeOnTheFarm_Beginner.script.c) · [地区差异](REGIONAL_DIFFERENCES.md)
+
+<a id="jp-barn-barrels"></a>
+### 扩建牛棚两只木桶之间的空隙也能调查
+
+**受影响版本：** JP。
+
+**原版内容与差异：**
+
+扩建后，牛棚北墙的两只木桶各占 3×3 格。JP 将中间一列也设为属性 3，调查空隙时会显示「たる」（木桶）。US、EU、DE 将这三格设为属性 2，同样阻挡移动，但没有调查事件。
+
+**判断依据：**
+
+按从零开始的图块坐标，木桶图层在第 6 至 8 行分别占第 8 至 10 列和第 12 至 14 列。第 11 列的三个图块均为空。女孩版 JP、US 在这里也只阻挡移动。
+
+**修复方式：**
+
+JP 开启修复时复用 US 的扩建牛棚网格，仅改变索引 467、543、619。两只木桶的 18 格仍可调查，通行范围不变。
+
+**相关文件：** [牛棚地形](data/maps/barn/layouts/upgrade_1/terrain.json) · [木桶调查脚本](data/scripts/EventScript_0363_LocationInteraction_InspectTownAndFarmBuildingBarrel.script.c) · [地形生成规则](map_file_rules.mk)
 
 <a id="category-interface"></a>
 ## 菜单选项、记录与显示
