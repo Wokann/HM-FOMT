@@ -110,7 +110,7 @@ void BeginJoyBusHandshake(u32 mode)
 
     command.kind = JOY_BUS_COMMAND_RECEIVE;
     command.buffer = &gJoyBusContext->handshake_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
@@ -121,7 +121,7 @@ void QueueJoyBusSend(void const * buffer, u32 size)
     gJoyBusContext->active_operation = JOY_BUS_OPERATION_SEND;
     command.kind = JOY_BUS_COMMAND_SEND_HANDSHAKE_WORD;
     command.buffer = &gJoyBusContext->handshake_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_SEND;
@@ -142,7 +142,7 @@ void QueueJoyBusReceive(void * buffer, u32 size)
     gJoyBusContext->active_operation = JOY_BUS_OPERATION_RECEIVE;
     command.kind = JOY_BUS_COMMAND_SEND_HANDSHAKE_WORD;
     command.buffer = &gJoyBusContext->handshake_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_RECEIVE;
@@ -166,7 +166,7 @@ void QueueJoyBusTransfer(void const * outgoing, u32 outgoing_size,
     gJoyBusContext->active_operation = JOY_BUS_OPERATION_TRANSFER;
     command.kind = JOY_BUS_COMMAND_SEND_HANDSHAKE_WORD;
     command.buffer = &gJoyBusContext->handshake_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_RECEIVE;
@@ -201,17 +201,17 @@ void QueueJoyBusWordExchange(void)
     }
     command.kind = JOY_BUS_COMMAND_SEND_HANDSHAKE_WORD;
     command.buffer = &gJoyBusContext->handshake_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_RECEIVE;
     command.buffer = &gJoyBusContext->incoming_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_SEND;
     command.buffer = &gJoyBusContext->outgoing_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
@@ -269,17 +269,17 @@ void QueueJoyBusWordExchange(void)
     }
     command.kind = JOY_BUS_COMMAND_SEND_HANDSHAKE_WORD;
     command.buffer = &gJoyBusContext->handshake_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_RECEIVE;
     command.buffer = &gJoyBusContext->incoming_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
     command.kind = JOY_BUS_COMMAND_SEND;
     command.buffer = &gJoyBusContext->outgoing_word;
-    command.halfword_count = 2;
+    command.halfword_count = JOY_BUS_WORD_HALFWORDS;
     command.checksum = 0;
     EnqueueJoyBusCommand(&command);
 }
@@ -341,7 +341,7 @@ void HandleJoyBusInterrupt(void)
             HandleJoyBusResetSignal();
     }
     if (result != JOY_BUS_RESULT_OK) {
-        REG_JOYSTAT = 0;
+        REG_JOYSTAT = JOY_BUS_STATUS_IDLE;
         FinishJoyBusCommand(result);
     }
     REG_JOYCNT = events;
@@ -388,7 +388,7 @@ u32 HandleJoyBusReceivedPacket(u32 const * received)
         case JOY_BUS_WAIT_REMOTE_CODE:
             if (*(u32 const *)(void const *)packet != gJoyBusContext->remote_code)
                 return JOY_BUS_RESULT_GAME_CODE_MISMATCH;
-            REG_JOYSTAT = 0x30;
+            REG_JOYSTAT = JOY_BUS_STATUS_READY;
             ResetJoyBusCommandResult();
             break;
         }
@@ -549,7 +549,7 @@ void HandleJoyBusResetSignal(void)
     if (command->kind == JOY_BUS_COMMAND_HANDSHAKE && command->phase <= JOY_BUS_WAIT_REMOTE_CODE) {
         (void)REG_JOY_RECV;
         REG_JOY_TRANS = gJoyBusContext->local_code;
-        REG_JOYSTAT = 0x20;
+        REG_JOYSTAT = JOY_BUS_STATUS_LOCAL_CODE_SENT;
         ++command->phase;
     }
 }
@@ -615,11 +615,11 @@ void ConfigureJoyBusRegisters(u32 reset_serial, u32 set_status_flags)
         REG_RCNT = 0;
 #endif
     }
-    REG_RCNT = 0xC000;
+    REG_RCNT = JOY_BUS_RCNT_MODE;
     if (set_status_flags == 0)
-        REG_JOYSTAT = 0;
+        REG_JOYSTAT = JOY_BUS_STATUS_IDLE;
     else
-        REG_JOYSTAT = 0x30;
+        REG_JOYSTAT = JOY_BUS_STATUS_READY;
     (void)REG_JOY_RECV;
     REG_JOY_TRANS = 0;
     REG_JOYCNT = JOY_BUS_INTERRUPT_ENABLE | JOY_BUS_RESET_EVENT | JOY_BUS_RECEIVE_EVENT | JOY_BUS_SEND_EVENT;
