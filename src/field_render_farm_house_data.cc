@@ -147,7 +147,7 @@ FarmHouseTilePatchAnimationDescriptor const gLakeMineEntranceWaterTileAnimation 
     { 0x0000, &gLakeMineEntranceWaterAnimationFrames.header }, 10,
 };
 
-#include "data/maps/rose_square/festival_visuals.inc"
+#include "generated/maps/rose_square/scenes/festivals.inc"
 
 FarmHouseTilePatchAnimationDescriptor const gRoseSquareHarvestFestivalSoupAnimation = {
     { 0x0200, &gRoseSquareHarvestFestivalSoupFrames.header }, 12,
