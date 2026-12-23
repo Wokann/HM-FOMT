@@ -32,7 +32,12 @@ extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc1BehaviorTimings[] ALIG
 // The following physical ROM range is byte-identical in both revisions.
 // Keep address-derived names until a native caller establishes a semantic one.
 extern "C" u16 const gSouthTownRoamingNpc1BehaviorAnimations[] = {
-    0x071C, 0x0720, 0x0724, 0x072C, 0x0728, 0x0000,
+    ANIMATION_CHICKEN_IDLE,
+    ANIMATION_CHICKEN_WALK,
+    ANIMATION_CHICKEN_WAITING,
+    ANIMATION_CHICKEN_REST,
+    ANIMATION_CHICKEN_RETREAT,
+    0,
 };
 
 extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[] = {
@@ -53,8 +58,14 @@ extern "C" ActorBehaviorTiming const gSouthTownRoamingNpc2BehaviorTimings[] = {
 };
 
 extern "C" u16 const gSouthTownRoamingNpc2BehaviorAnimations[] = {
-    0x02AC, 0x02B0, 0x02B4, 0x02B8,
-    0x02BC, 0x02C0, 0x02C4, 0x0000,
+    ANIMATION_COW_IDLE,
+    ANIMATION_COW_WALK,
+    ANIMATION_COW_STATIONARY_2,
+    ANIMATION_COW_REST,
+    ANIMATION_COW_SLEEP,
+    ANIMATION_COW_STATIONARY_5,
+    ANIMATION_COW_RETREAT,
+    0,
 };
 
 extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[] = {
@@ -87,8 +98,20 @@ extern "C" ActorBehaviorTiming const gYodelRanchHouseRoamingNpcBehaviorTimings[]
 };
 
 extern "C" u16 const gYodelRanchHouseRoamingNpcBehaviorAnimations[] = {
-    0x0379, 0x037D, 0x0381, 0x0385, 0x0389, 0x038D, 0x0391,
-    0x0395, 0x0399, 0x039D, 0x03A1, 0x03A5, 0x03AA, 0x0000,
+    ANIMATION_YODEL_RANCH_DOG_IDLE,
+    ANIMATION_YODEL_RANCH_DOG_WALK,
+    ANIMATION_YODEL_RANCH_DOG_RUN,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_3,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_4,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_5,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_6,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_7,
+    ANIMATION_YODEL_RANCH_DOG_SLEEP,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_9,
+    ANIMATION_YODEL_RANCH_DOG_STATIONARY_10,
+    ANIMATION_YODEL_RANCH_DOG_MOVE_11,
+    ANIMATION_YODEL_RANCH_DOG_JUMP,
+    0,
 };
 
 extern "C" ActorBehaviorTiming const gInnSecondFloorRoamingNpcBehaviorTimings[] = {
@@ -98,7 +121,10 @@ extern "C" ActorBehaviorTiming const gInnSecondFloorRoamingNpcBehaviorTimings[] 
 };
 
 extern "C" u16 const gInnSecondFloorRoamingNpcBehaviorAnimations[] = {
-    0x0207, 0x020B, 0x020F, 0x0000,
+    ANIMATION_INN_SECOND_FLOOR_VISITOR_IDLE,
+    ANIMATION_INN_SECOND_FLOOR_VISITOR_WALK,
+    ANIMATION_INN_SECOND_FLOOR_VISITOR_STATIONARY_2,
+    0,
 };
 
 RoamingNpcActor::RoamingNpcActor(GameObject * game_object,
@@ -515,13 +541,13 @@ inline SouthTownRoamingNpc2::SouthTownRoamingNpc2(GameObject * game_object,
 
 inline YodelRanchHouseRoamingNpc::YodelRanchHouseRoamingNpc(GameObject * game_object,
     ActorLocation * saved_location)
-    : RoamingNpcActor(game_object, saved_location, 0x379, 12)
+    : RoamingNpcActor(game_object, saved_location, ANIMATION_YODEL_RANCH_DOG_IDLE, 12)
 {
 }
 
 inline InnSecondFloorRoamingNpc::InnSecondFloorRoamingNpc(GameObject * game_object,
     ActorLocation * saved_location)
-    : RoamingNpcActor(game_object, saved_location, 0x207, 10)
+    : RoamingNpcActor(game_object, saved_location, ANIMATION_INN_SECOND_FLOOR_VISITOR_IDLE, 10)
 {
 }
 
