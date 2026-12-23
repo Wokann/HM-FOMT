@@ -2,16 +2,16 @@
 #include "fomt_callables.h"
 #include "fomt_scripts.h"
 
-#include "EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm.h"
+#include "EventScript_0228_LocationTransition_EnterMothersHillMiddleWithWeatherCheck.h"
 
-void EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm(void)
+void EventScript_0228_LocationTransition_EnterMothersHillMiddleWithWeatherCheck(void)
 {
     if (GetEntityFacing(ENTITY_PLAYER) == FACING_DOWN)
     {
         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_TYPHOON)
         {
             OpenTalkWindow();
-            ShowTalkMessage(gText_LocationTransition_BlockMothersHillAccessDuringSnowstorm_TyphoonBlocksOutdoorTravel);
+            ShowTalkMessage(gText_LocationTransition_EnterMothersHillMiddleWithWeatherCheck_TyphoonBlocksOutdoorTravel);
             CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             if (IsPlayerHoldingNothing() == TRUE)
@@ -29,7 +29,7 @@ void EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm(v
         if (VarGet(VAR_WEATHER_TODAY) == WEATHER_SNOWSTORM)
         {
             OpenTalkWindow();
-            ShowTalkMessage(gText_LocationTransition_BlockMothersHillAccessDuringSnowstorm_SnowstormBlocksOutdoorTravel);
+            ShowTalkMessage(gText_LocationTransition_EnterMothersHillMiddleWithWeatherCheck_SnowstormBlocksOutdoorTravel);
             CloseTalkWindow();
             SetEntityFacing(ENTITY_PLAYER, FACING_UP);
             if (IsPlayerHoldingNothing() == TRUE)

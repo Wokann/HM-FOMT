@@ -11,7 +11,7 @@
         "1": {
             "blocksMovement": false,
             "water": false,
-            "step": "EventScript_0228_LocationTransition_BlockMothersHillAccessDuringSnowstorm",
+            "step": "EventScript_0228_LocationTransition_EnterMothersHillMiddleWithWeatherCheck",
             "interact": null
         },
         "2": {
