@@ -28,7 +28,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
         if (save.event_state.mary_spouse_collapse_event_state == 1)
             return 18;
         bool has_child = save.npcs.GetChild() != nullptr;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
+        if (IsNpcScheduleDateListed(season, day)
             || save.clock.weather_today == WEATHER_TYPHOON
             || save.clock.weather_today == WEATHER_SNOWSTORM) {
             if (has_child)
@@ -45,7 +45,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
         return 12;
     }
     if (save.npcs.mary.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 9;
         if (weekday == DAY_OF_WEEK_THURSDAY) {
             if (save.clock.weather_today == WEATHER_SUNNY)
@@ -59,7 +59,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
         && mary != nullptr && mary->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_mary_visit_event_state != 2)
         return 7;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 8;
     if (weekday == DAY_OF_WEEK_MONDAY) {
         if (save.clock.weather_today == WEATHER_SUNNY)

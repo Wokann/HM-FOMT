@@ -27,7 +27,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
         if (save->event_state.elli_spouse_collapse_event_state == 1)
             return 16;
         bool has_child = save->npcs.GetChild() != nullptr;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
+        if (IsNpcScheduleDateListed(season, day)
             || save->clock.weather_today == WEATHER_TYPHOON
             || save->clock.weather_today == WEATHER_SNOWSTORM) {
             if (has_child)
@@ -44,7 +44,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
         return 10;
     }
     if (save->npcs.elli.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 7;
         if (weekday == DAY_OF_WEEK_WEDNESDAY)
             return 4;
@@ -55,7 +55,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
         && elli != nullptr && elli->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save->event_state.winter_thanksgiving_elli_visit_event_state != 2)
         return 6;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 5;
     if (weekday == DAY_OF_WEEK_WEDNESDAY)
         return 2;

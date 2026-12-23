@@ -23,7 +23,7 @@ extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
     day = date.day;
     weekday = date.weekday;
 
-    if (IsNpcScheduleDateListed(season, day) << 0x18)
+    if (IsNpcScheduleDateListed(season, day))
         return 4;
 
     if (weekday == 3)

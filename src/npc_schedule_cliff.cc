@@ -21,7 +21,7 @@ extern "C" u32 SelectCliffSchedule(GameStateSaveImage const * context)
         return 0;
     if (save.event_state.cliff_collapse_followup_event_state == 1)
         return 5;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 4;
     if (year == 1 && season == SEASON_FALL && day == DAY_15
         && save.event_state.told_cliff_about_grape_harvest_job)

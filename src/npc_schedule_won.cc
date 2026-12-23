@@ -15,7 +15,7 @@ extern "C" u32 SelectWonSchedule(GameStateSaveImage const * context)
     season = date.season;
     day = date.day;
 
-    if (IsNpcScheduleDateListed(season, day) << 0x18)
+    if (IsNpcScheduleDateListed(season, day))
         return 2;
 
     if (std::min<u32>(200, save.clock.calendar.GetYear()) > 1)

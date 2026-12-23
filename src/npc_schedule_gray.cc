@@ -20,7 +20,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
     count = save.npcs.mary.GetRivalEventCount();
     if (count > 4)
     {
-        if ((u8)IsNpcScheduleDateListed(season, day))
+        if (IsNpcScheduleDateListed(season, day))
             return 9;
         if (weekday == 4)
         {
@@ -31,7 +31,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
         }
         return 5;
     }
-    if ((u8)IsNpcScheduleDateListed(season, day))
+    if (IsNpcScheduleDateListed(season, day))
         return 8;
     if (count != 0)
     {

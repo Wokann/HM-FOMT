@@ -29,7 +29,7 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
             return 18;
         u8 family_state = save.npcs.spouse_continues_family_work;
         bool has_child = save.npcs.GetChild() != nullptr;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
+        if (IsNpcScheduleDateListed(season, day)
             || save.clock.weather_today == WEATHER_TYPHOON
             || save.clock.weather_today == WEATHER_SNOWSTORM) {
             if (has_child) {
@@ -51,7 +51,7 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
         return 10;
     }
     if (save.npcs.ann.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 6;
         if (save.clock.weather_today == WEATHER_SUNNY)
             return 3;
@@ -62,7 +62,7 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
         && ann != nullptr && ann->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_ann_visit_event_state != 2)
         return 7;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 6;
     if (save.clock.weather_today == WEATHER_SUNNY)
         return 1;

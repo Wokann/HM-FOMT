@@ -24,7 +24,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
             return 23;
         u8 family_state = save.npcs.spouse_continues_family_work;
         bool has_child = save.npcs.GetChild() != nullptr;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
+        if (IsNpcScheduleDateListed(season, day)
             || save.clock.weather_today == WEATHER_TYPHOON
             || save.clock.weather_today == WEATHER_SNOWSTORM) {
             if (has_child) {
@@ -54,7 +54,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
     if (save.npcs.popuri.GetRivalEventCount() > 4) {
         if (season != SEASON_SUMMER)
             return 0;
-        if (static_cast<u8>(IsNpcScheduleDateListed(SEASON_SUMMER, day)))
+        if (IsNpcScheduleDateListed(SEASON_SUMMER, day))
             return 19;
         if (save.clock.weather_today == WEATHER_SUNNY)
             return 20;
@@ -68,7 +68,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
         && popuri != nullptr && popuri->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_popuri_visit_event_state != 2)
         return 18;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 16;
     if (save.event_state.popuri_blue_heart_event_choice)
         return 0;

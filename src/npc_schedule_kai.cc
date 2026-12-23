@@ -24,7 +24,7 @@ extern "C" u32 SelectKaiSchedule(GameStateSaveImage const * context)
 
     if (season == 1)
     {
-        if (IsNpcScheduleDateListed(1, day) << 0x18)
+        if (IsNpcScheduleDateListed(1, day))
             return 4;
 
         if (weekday == 0)

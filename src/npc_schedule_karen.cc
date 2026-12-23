@@ -30,7 +30,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
             return 23;
         u8 family_state = save.npcs.spouse_continues_family_work;
         bool has_child = save.npcs.GetChild() != nullptr;
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
+        if (IsNpcScheduleDateListed(season, day)
             || save.clock.weather_today == WEATHER_TYPHOON
             || save.clock.weather_today == WEATHER_SNOWSTORM) {
             if (has_child) {
@@ -57,7 +57,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
         return 14;
     }
     if (save.npcs.karen.GetRivalEventCount() > 4) {
-        if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+        if (IsNpcScheduleDateListed(season, day))
             return 10;
         if (weekday == DAY_OF_WEEK_SUNDAY)
             return 7;
@@ -68,7 +68,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
         && karen != nullptr && karen->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_karen_visit_event_state != 2)
         return 9;
-    if (static_cast<u8>(IsNpcScheduleDateListed(season, day)))
+    if (IsNpcScheduleDateListed(season, day))
         return 8;
     if (weekday == DAY_OF_WEEK_SUNDAY)
         return 3;

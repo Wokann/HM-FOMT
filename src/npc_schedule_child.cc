@@ -22,7 +22,7 @@ extern "C" u32 SelectChildSchedule(GameStateSaveImage const * context)
             u8 weekday = date.weekday;
             if (season == SEASON_FALL && day == DAY_13)
                 return 5;
-            if (static_cast<u8>(IsNpcScheduleDateListed(season, day))
+            if (IsNpcScheduleDateListed(season, day)
                 || save.clock.weather_today == WEATHER_TYPHOON
                 || save.clock.weather_today == WEATHER_SNOWSTORM)
                 return 2;
