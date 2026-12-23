@@ -1272,7 +1272,7 @@ void GameScene::CreateFarmHorse(i32 skip_creation, i32 age_stage, i32 map, i32 x
         Farm & farm = current->save->farm;
         farm.SetHorse(Horse(ActorLocation(Location(map, x, y), skip_creation),
             static_cast<u32>(age_stage) * 120));
-        current->game_object->vfunc_38(ENTITY_FARM_HORSE);
+        current->game_object->RebuildEntity(ENTITY_FARM_HORSE);
         AActorEntity * horse = static_cast<AActorEntity *>(current->game_object->GetEntity(ENTITY_FARM_HORSE));
         if (horse != nullptr && !horse->IsNormalUpdateSuspended())
             horse->SuspendNormalUpdates();
@@ -1749,7 +1749,7 @@ void GameScene::CreatePlayerChildEntity()
     GameStateSaveImage * save = current->save;
     save->npcs.CreateChild(save->clock.calendar.date);
     // Refresh may replace the world; resolve the child from the current slot.
-    current->game_object->vfunc_38(ENTITY_CHILD);
+    current->game_object->RebuildEntity(ENTITY_CHILD);
     AActorEntity * child = static_cast<AActorEntity *>(current->game_object->GetEntity(ENTITY_CHILD));
     if (child != nullptr && !child->IsNormalUpdateSuspended())
         child->SuspendNormalUpdates();
@@ -1789,7 +1789,7 @@ static inline AEntity * RefreshMissingContestAnimal(GameSceneWorldOwner & world,
     if (world->GetEntity(id) != nullptr)
         return nullptr;
     // Refresh can replace the world instance. Re-read the owner afterwards.
-    world->vfunc_38(id);
+    world->RebuildEntity(id);
     return SuspendRefreshedContestAnimal(world->GetEntity(id));
 }
 
@@ -1815,7 +1815,7 @@ void GameScene::ClearContestAnimal(i32 animal_kind)
             break;
         current->GetSave()->farm.barn.ClearContestAnimalIndex();
         u32 entity_id = ENTITY_BARN_ANIMAL_SLOT_1 + slot;
-        current->game_object->vfunc_38(entity_id);
+        current->game_object->RebuildEntity(entity_id);
         AEntity * animal = SuspendRefreshedContestAnimal(current->game_object->GetEntity(entity_id));
         Vec2 position = current->GetSave()->farm.barn.GetStallPosition(slot);
         if (animal != nullptr)
@@ -1828,7 +1828,7 @@ void GameScene::ClearContestAnimal(i32 animal_kind)
             break;
         current->GetSave()->farm.coop.ClearContestAnimalIndex();
         u32 entity_id = ENTITY_ANIMAL_CHICKEN_SLOT_1 + slot;
-        current->game_object->vfunc_38(entity_id);
+        current->game_object->RebuildEntity(entity_id);
         AEntity * chicken = SuspendRefreshedContestAnimal(current->game_object->GetEntity(entity_id));
         Vec2 position = current->GetSave()->farm.coop.GetStallPosition(slot);
         if (chicken != nullptr)
@@ -1897,7 +1897,7 @@ void GameScene::RedrawBlueFeatherShelfAfterPurchase()
 
 void GameScene::func_08016C10()
 {
-    state->game_object->vfunc_104();
+    state->game_object->RefreshFarmhouseStocking();
 }
 
 void GameScene::CreateNewYearSunriseEffect()
@@ -1941,7 +1941,7 @@ void GameScene::RefreshEntity(i32 entity_id)
 {
     // Refresh may replace the world; re-read its current slot afterwards.
     GameSceneWorldOwner & world = state->game_object;
-    world->vfunc_38(entity_id);
+    world->RebuildEntity(entity_id);
     AActorEntity * actor = static_cast<AActorEntity *>(world->GetEntity(entity_id));
     if (actor != nullptr && !actor->IsNormalUpdateSuspended())
         actor->SuspendNormalUpdates();

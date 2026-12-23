@@ -1419,7 +1419,7 @@ void ZackNpcActor::Update(EntityUpdateContext const & context)
         i32 x = GetQ16X() >> 16;
         i32 y = GetQ16Y() >> 16;
         if (x == 244 && y == 171)
-            GetGameWorld(*this)->vfunc_114();
+            GetGameWorld(*this)->ProcessDailyShippingPickup();
     }
 }
 
@@ -1433,7 +1433,7 @@ void ZackNpcActor::UpdateSchedule(i32 refresh_kind)
         i32 x = GetQ16X() >> 16;
         i32 y = GetQ16Y() >> 16;
         if (x == 244 && y == 171)
-            GetGameWorld(*this)->vfunc_114();
+            GetGameWorld(*this)->ProcessDailyShippingPickup();
     }
 }
 
