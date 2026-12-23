@@ -39,11 +39,11 @@ CharacterNameEntry const gCharacterNameEntries[] = {
     { gText_CharacterName_Gotz          ,  { BIRTHDAY_GOTZ             }, { 0                                  } }, // ENTITY_GOTZ
     { gText_CharacterName_Zack          ,  { BIRTHDAY_ZACK             }, { 0                                  } }, // ENTITY_ZACK
     { gText_CharacterName_Won           ,  { BIRTHDAY_WON              }, { 0                                  } }, // ENTITY_WON
-    { gText_CharacterName_Gourmet       ,  { SPECIALDAY_GOURMET        }, { 0                                  } }, // ENTITY_GOURMET
+    { gText_CharacterName_Gourmet       ,  { BIRTHDAY_GOURMET          }, { 0                                  } }, // ENTITY_GOURMET
     { gText_CharacterName_HarvestGoddess,  { BIRTHDAY_HARVEST_GODDESS  }, { BIRTHDAY_HARVEST_GODDESS_ALTERNATE } }, // ENTITY_HARVEST_GODDESS
-    { gText_CharacterName_Kappa         ,  { SPECIALDAY_KAPPA          }, { 0                                  } }, // ENTITY_KAPPA
-    { gText_CharacterName_Van           ,  { SPECIALDAY_VAN            }, { 0                                  } }, // ENTITY_VAN
-    { gText_CharacterName_LouOrRuby     ,  { SPECIALDAY_LOU_OR_RUBY    }, { 0                                  } }, // ENTITY_LOU_OR_RUBY
+    { gText_CharacterName_Kappa         ,  { BIRTHDAY_KAPPA            }, { 0                                  } }, // ENTITY_KAPPA
+    { gText_CharacterName_Van           ,  { BIRTHDAY_VAN              }, { 0                                  } }, // ENTITY_VAN
+    { gText_CharacterName_LouOrRuby     ,  { BIRTHDAY_LOU_OR_RUBY      }, { 0                                  } }, // ENTITY_LOU_OR_RUBY
     { gText_CharacterName_Empty         ,  { 0                         }, { 0                                  } }, // ENTITY_CHILD
     { gText_CharacterName_Staid         ,  { BIRTHDAY_STAID            }, { 0                                  } }, // ENTITY_STAID
     { gText_CharacterName_Nappy         ,  { BIRTHDAY_NAPPY            }, { 0                                  } }, // ENTITY_NAPPY
