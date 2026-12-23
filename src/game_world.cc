@@ -28,7 +28,6 @@
 #include "map_patch_flags.hh"
 #include "entity_actor.hh"
 #include "npc_entity.hh"
-#include "entity_ui.hh"
 #include "constants/animations.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"

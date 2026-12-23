@@ -4,7 +4,6 @@
 #include "constants/maps.h"
 #include "world_prop_entities.hh"
 
-#include "entity_ui.hh"
 #include "entity_auxiliary_sprites.hh"
 #include "animal_actor.hh"
 #include "event_state.hh"

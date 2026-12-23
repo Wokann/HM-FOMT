@@ -28,7 +28,6 @@
 #include "map_patch_flags.hh"
 #include "entity_actor.hh"
 #include "npc_entity.hh"
-#include "entity_ui.hh"
 #include "harvest_sprite_actor.hh"
 #include "world_prop_entities.hh"
 #include "constants/animals.h"

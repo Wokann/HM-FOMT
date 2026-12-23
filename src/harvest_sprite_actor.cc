@@ -12,7 +12,6 @@
 #include "animal_actor.hh"
 #include "player_actor.hh"
 #include "world_prop_entities.hh"
-#include "entity_ui.hh"
 #include "random.hh"
 #include "game_object.hh"
 #include "time_of_day_types.hh"

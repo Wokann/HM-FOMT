@@ -30,7 +30,6 @@
 #include "mine_item_codes.h"
 #include <stdlib.h>
 #include "game_state.hh"
-#include "entity_ui.hh"
 #include <string.h>
 #include "game_scene.hh"
 #include "game_scene_state.hh"
