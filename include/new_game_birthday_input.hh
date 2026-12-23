@@ -80,10 +80,7 @@ struct NewGameBirthdayInputCore : HardwareContext {
     i16 dialogue_state;
     i16 dialogue_choice;
 };
-#if defined(REGION_JP)
-#elif defined(REGION_DE)
-#elif defined(REGION_US) || defined(REGION_EU)
-#endif
+
 extern "C" {
 SceneTransitionOwner RunBirthdayInputCore(NewGameBirthdayInputCore *);
 void UpdateBirthdayInputUi(NewGameBirthdayInputCore *);
@@ -103,6 +100,5 @@ extern u16 const gNewGameBirthdayInputGlyphs[];
 extern char const gText_NewGameBirthdayInput_Confirmation[];
 extern char const gText_NewGameBirthdayInput_Yes[];
 extern char const gText_NewGameBirthdayInput_No[];
-
 
 #endif // NEW_GAME_BIRTHDAY_INPUT_HH

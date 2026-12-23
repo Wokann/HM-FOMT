@@ -198,7 +198,6 @@ private:
     HorseRaceScene & operator=(HorseRaceScene const &);
 };
 
-#pragma interface "horse_race.hh"
 // FA is the one-based round number, FB the player's horse name, and FC-FF the four
 // selected contestant names. Index 0x80 selects the player's horse name.
 struct HorseRaceTextVariables : ScriptTextVariableStore {
@@ -209,7 +208,6 @@ struct HorseRaceTextVariables : ScriptTextVariableStore {
     char const * player_horse_name;
 };
 
-#pragma interface "horse_race.hh"
 struct HorseRaceCore : HardwareContext {
     HorseRaceCore(GameStateSaveImage * image, bool compete);
     SceneTransitionOwner Run();
@@ -309,30 +307,6 @@ struct HorseRaceCore : HardwareContext {
     Horse * player_horse;
     HorseRaceTextVariables text_variables;
 };
-
-#pragma interface "horse_race.hh"
-
-#pragma interface "horse_race.hh"
-
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
-
-#pragma interface "horse_race.hh"
-
-#pragma interface "horse_race.hh"
-
-#pragma interface "horse_race.hh"
-
-#if defined(REGION_JP)
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-#endif
 
 extern "C" {
 extern u8 const gUiThreeLayerBackgroundTilemap0[];

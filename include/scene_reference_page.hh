@@ -121,8 +121,6 @@ struct ReferencePageSceneCore : HardwareContext {
     i16 page_id;
 };
 
-#pragma interface "scene_reference_page.hh"
-
 EXTERN_C
 
 void LoadReferencePageGraphics(ReferencePageSceneCore *);
@@ -137,8 +135,6 @@ void RenderReferencePageSprites(ReferencePageSceneCore *);
 void ScrollReferenceArticle(ReferencePageSceneCore *, i32 delta);
 
 EXTERN_C_END
-
-#pragma interface "scene_reference_page.hh"
 
 // The list initializer reads 32-bit source slots before storing each low
 // halfword in the active Library entry list.

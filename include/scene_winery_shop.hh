@@ -34,7 +34,6 @@ struct WineryShopSceneCore : ShopScreenCore {
 };
 
 // Member order releases the continuation before this owned core.
-#pragma interface "scene_winery_shop.hh"
 
 struct WineryShopCatalogEntry
 {
