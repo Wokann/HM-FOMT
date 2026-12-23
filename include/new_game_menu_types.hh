@@ -146,7 +146,7 @@ extern char const gText_NewGameMenu_FaceDisplay[];
 extern char const gText_NewGameMenu_NameDisplay[];
 
 
-// Directly copied status-line fragments and prompts used by asm/new_game.s.
+// Status-line fragments and prompts used by the save menu.
 extern char const gText_NewGameStatus_YearSuffix[];
 extern char const gText_NewGameStatus_SeasonSeparator[];
 extern char const gText_NewGameStatus_DaySuffix[];
