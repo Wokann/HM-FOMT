@@ -153,7 +153,7 @@ GameEventState::GameEventState(GameEventState const & other)
 
     barley_foal_offer_event_state = other.barley_foal_offer_event_state;
     barley_horse_year_evaluation_event_state = other.barley_horse_year_evaluation_event_state;
-    festival_horse_race_power_berry_obtained = other.festival_horse_race_power_berry_obtained;
+    horse_race_power_berry_obtained = other.horse_race_power_berry_obtained;
     frisbee_tournament_power_berry_obtained = other.frisbee_tournament_power_berry_obtained;
     barley_horse_evaluation_failure_days = other.barley_horse_evaluation_failure_days;
     barley_replacement_foal_event_state = other.barley_replacement_foal_event_state;
@@ -502,7 +502,7 @@ GameEventState::GameEventState(GameEventState const & other)
     tv_fairy_and_me_her_story_episode_index = other.tv_fairy_and_me_her_story_episode_index;
     tv_aaron_changes_episode_index = other.tv_aaron_changes_episode_index;
     tv_mechabot_ultror_episode_index = other.tv_mechabot_ultror_episode_index;
-    tv_mechabot_ultror_zero_reminder_index = other.tv_mechabot_ultror_zero_reminder_index;
+    tv_mechabot_ultror_zero_episode_index = other.tv_mechabot_ultror_zero_episode_index;
     tv_star_lily_bandit_girl_episode_index = other.tv_star_lily_bandit_girl_episode_index;
     tv_st_emerald_academy_episode_index = other.tv_st_emerald_academy_episode_index;
     tv_mine_research_group_episode_index = other.tv_mine_research_group_episode_index;
@@ -552,8 +552,8 @@ GameEventState::GameEventState(GameEventState const & other)
     gamecube_link_level = other.gamecube_link_level;
 
     jewel_of_truth_from_refrigerator_collected = other.jewel_of_truth_from_refrigerator_collected;
-    jewel_of_truth_from_festival_horse_race_prize_exchange_collected =
-        other.jewel_of_truth_from_festival_horse_race_prize_exchange_collected;
+    jewel_of_truth_from_horse_race_prize_exchange_collected =
+        other.jewel_of_truth_from_horse_race_prize_exchange_collected;
     jewel_of_truth_purchased_from_won = other.jewel_of_truth_purchased_from_won;
     jewel_of_truth_from_calendar_collected = other.jewel_of_truth_from_calendar_collected;
     jewel_of_truth_from_bookshelf_collected = other.jewel_of_truth_from_bookshelf_collected;
@@ -572,11 +572,11 @@ GameEventState::GameEventState(GameEventState const & other)
     harvest_goddess_marriage_blessing_received = other.harvest_goddess_marriage_blessing_received;
     shared_called_script_argument = other.shared_called_script_argument;
 
-    rick_and_karen_rival_wedding_routing_state = other.rick_and_karen_rival_wedding_routing_state;
-    popuri_and_kai_rival_wedding_routing_state = other.popuri_and_kai_rival_wedding_routing_state;
-    mary_and_gray_rival_wedding_routing_state = other.mary_and_gray_rival_wedding_routing_state;
-    elli_and_doctor_rival_wedding_routing_state = other.elli_and_doctor_rival_wedding_routing_state;
-    ann_and_cliff_rival_wedding_routing_state = other.ann_and_cliff_rival_wedding_routing_state;
+    rick_karen_rival_wedding_pending = other.rick_karen_rival_wedding_pending;
+    popuri_kai_rival_wedding_pending = other.popuri_kai_rival_wedding_pending;
+    mary_gray_rival_wedding_pending = other.mary_gray_rival_wedding_pending;
+    elli_doctor_rival_wedding_pending = other.elli_doctor_rival_wedding_pending;
+    ann_cliff_rival_wedding_pending = other.ann_cliff_rival_wedding_pending;
     moon_viewing_festival_partner = other.moon_viewing_festival_partner;
     wedding_anniversaries_elapsed = other.wedding_anniversaries_elapsed;
 }
@@ -588,7 +588,7 @@ NpcCollection::NpcCollection(NpcCollection const & other)
       library_second_floor_visited_today(other.library_second_floor_visited_today),
       average_friendship_bonus_stage(other.average_friendship_bonus_stage),
       has_child(other.has_child),
-      zack_empty_bin_advice_cycle(other.zack_empty_bin_advice_cycle),
+      zack_empty_shipping_bin_advice_cycle(other.zack_empty_shipping_bin_advice_cycle),
       child(other.child),
       wedding_date(other.wedding_date),
       locations(other.locations),

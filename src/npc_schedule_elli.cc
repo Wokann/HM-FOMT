@@ -8,7 +8,7 @@
 
 extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
 {
-    if (save->event_state.elli_and_doctor_rival_wedding_routing_state)
+    if (save->event_state.elli_doctor_rival_wedding_pending)
         return 0;
 
     GameDayDate date(save->clock.calendar);

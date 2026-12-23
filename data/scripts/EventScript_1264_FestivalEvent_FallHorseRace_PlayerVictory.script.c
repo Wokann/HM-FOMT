@@ -36,10 +36,10 @@ void EventScript_1264_FestivalEvent_FallHorseRace_PlayerVictory(void)
     SetTalkNameplateCharacter(ENTITY_THOMAS);
     ShowTalkMessage(gText_FestivalEvent_FallHorseRace_PlayerVictory);
     CloseTalkWindow();
-    if (IsPlayerHoldingNothing() == TRUE && VarGet(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED) == FALSE)
+    if (IsPlayerHoldingNothing() == TRUE && VarGet(VAR_HORSE_RACE_POWER_BERRY_OBTAINED) == FALSE)
     {
         ObtainPowerBerry();
-        VarSet(VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED, TRUE);
+        VarSet(VAR_HORSE_RACE_POWER_BERRY_OBTAINED, TRUE);
     }
     PlaySoundSequence(AUDIO_START, AUDIO_SFX_VICTORY);
     WaitFrames(60 * 4);

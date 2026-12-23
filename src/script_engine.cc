@@ -3330,7 +3330,7 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_FARMHOUSE_STOCKING_ARTICLE_ID:
         return engine->save->farm.farm_house.GetStockingArticleId();
     case VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE:
-        return engine->save->npcs.GetZackEmptyBinAdviceCycle();
+        return engine->save->npcs.GetZackEmptyShippingBinAdviceCycle();
     case VAR_CHILD_AGE_DAYS: {
         Child * child = engine->save->npcs.GetChild();
         if (child == nullptr)
@@ -4308,8 +4308,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.tv_aaron_changes_episode_index;
     case VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX:
         return engine->save->event_state.tv_mechabot_ultror_episode_index;
-    case VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX:
-        return engine->save->event_state.tv_mechabot_ultror_zero_reminder_index;
+    case VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX:
+        return engine->save->event_state.tv_mechabot_ultror_zero_episode_index;
     case VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX:
         return engine->save->event_state.tv_star_lily_bandit_girl_episode_index;
     case VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX:
@@ -4384,8 +4384,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.gamecube_link_level;
     case VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED:
         return engine->save->event_state.jewel_of_truth_from_refrigerator_collected;
-    case VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED:
-        return engine->save->event_state.jewel_of_truth_from_festival_horse_race_prize_exchange_collected;
+    case VAR_JEWEL_OF_TRUTH_FROM_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED:
+        return engine->save->event_state.jewel_of_truth_from_horse_race_prize_exchange_collected;
     case VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON:
         return engine->save->event_state.jewel_of_truth_purchased_from_won;
     case VAR_JEWEL_OF_TRUTH_FROM_CALENDAR_COLLECTED:
@@ -4492,20 +4492,20 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.harvest_goddess_marriage_blessing_received;
     case VAR_SHARED_CALLED_SCRIPT_ARGUMENT:
         return engine->save->event_state.shared_called_script_argument;
-    case VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE:
-        return engine->save->event_state.rick_and_karen_rival_wedding_routing_state;
-    case VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE:
-        return engine->save->event_state.popuri_and_kai_rival_wedding_routing_state;
-    case VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE:
-        return engine->save->event_state.mary_and_gray_rival_wedding_routing_state;
-    case VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE:
-        return engine->save->event_state.elli_and_doctor_rival_wedding_routing_state;
-    case VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE:
-        return engine->save->event_state.ann_and_cliff_rival_wedding_routing_state;
+    case VAR_RICK_KAREN_RIVAL_WEDDING_PENDING:
+        return engine->save->event_state.rick_karen_rival_wedding_pending;
+    case VAR_POPURI_KAI_RIVAL_WEDDING_PENDING:
+        return engine->save->event_state.popuri_kai_rival_wedding_pending;
+    case VAR_MARY_GRAY_RIVAL_WEDDING_PENDING:
+        return engine->save->event_state.mary_gray_rival_wedding_pending;
+    case VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING:
+        return engine->save->event_state.elli_doctor_rival_wedding_pending;
+    case VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING:
+        return engine->save->event_state.ann_cliff_rival_wedding_pending;
     case VAR_WEDDING_ANNIVERSARIES_ELAPSED:
         return engine->save->event_state.wedding_anniversaries_elapsed;
-    case VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED:
-        return engine->save->event_state.festival_horse_race_power_berry_obtained;
+    case VAR_HORSE_RACE_POWER_BERRY_OBTAINED:
+        return engine->save->event_state.horse_race_power_berry_obtained;
     case VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED:
         return engine->save->event_state.frisbee_tournament_power_berry_obtained;
     }
@@ -4601,7 +4601,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
             scene->RefreshFarmhouseStocking();
         break;
     case VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE:
-        save->npcs.SetZackEmptyBinAdviceCycle(value);
+        save->npcs.SetZackEmptyShippingBinAdviceCycle(value);
         break;
     case VAR_SPRING_HORSE_RACE_RESULT:
         save->event_state.spring_horse_race_result = value;
@@ -5947,8 +5947,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX:
         save->event_state.tv_mechabot_ultror_episode_index = value;
         break;
-    case VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX:
-        save->event_state.tv_mechabot_ultror_zero_reminder_index = value;
+    case VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX:
+        save->event_state.tv_mechabot_ultror_zero_episode_index = value;
         break;
     case VAR_TV_STAR_LILY_BANDIT_GIRL_EPISODE_INDEX:
         save->event_state.tv_star_lily_bandit_girl_episode_index = value;
@@ -6061,8 +6061,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_JEWEL_OF_TRUTH_FROM_REFRIGERATOR_COLLECTED:
         save->event_state.jewel_of_truth_from_refrigerator_collected = value;
         break;
-    case VAR_JEWEL_OF_TRUTH_FROM_FESTIVAL_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED:
-        save->event_state.jewel_of_truth_from_festival_horse_race_prize_exchange_collected = value;
+    case VAR_JEWEL_OF_TRUTH_FROM_HORSE_RACE_PRIZE_EXCHANGE_COLLECTED:
+        save->event_state.jewel_of_truth_from_horse_race_prize_exchange_collected = value;
         break;
     case VAR_JEWEL_OF_TRUTH_PURCHASED_FROM_WON:
         save->event_state.jewel_of_truth_purchased_from_won = value;
@@ -6223,26 +6223,26 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SHARED_CALLED_SCRIPT_ARGUMENT:
         save->event_state.shared_called_script_argument = value;
         break;
-    case VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE:
-        save->event_state.rick_and_karen_rival_wedding_routing_state = value;
+    case VAR_RICK_KAREN_RIVAL_WEDDING_PENDING:
+        save->event_state.rick_karen_rival_wedding_pending = value;
         break;
-    case VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE:
-        save->event_state.popuri_and_kai_rival_wedding_routing_state = value;
+    case VAR_POPURI_KAI_RIVAL_WEDDING_PENDING:
+        save->event_state.popuri_kai_rival_wedding_pending = value;
         break;
-    case VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE:
-        save->event_state.mary_and_gray_rival_wedding_routing_state = value;
+    case VAR_MARY_GRAY_RIVAL_WEDDING_PENDING:
+        save->event_state.mary_gray_rival_wedding_pending = value;
         break;
-    case VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE:
-        save->event_state.elli_and_doctor_rival_wedding_routing_state = value;
+    case VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING:
+        save->event_state.elli_doctor_rival_wedding_pending = value;
         break;
-    case VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE:
-        save->event_state.ann_and_cliff_rival_wedding_routing_state = value;
+    case VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING:
+        save->event_state.ann_cliff_rival_wedding_pending = value;
         break;
     case VAR_WEDDING_ANNIVERSARIES_ELAPSED:
         save->event_state.wedding_anniversaries_elapsed = value;
         break;
-    case VAR_FESTIVAL_HORSE_RACE_POWER_BERRY_OBTAINED:
-        save->event_state.festival_horse_race_power_berry_obtained = value;
+    case VAR_HORSE_RACE_POWER_BERRY_OBTAINED:
+        save->event_state.horse_race_power_berry_obtained = value;
         break;
     case VAR_FRISBEE_TOURNAMENT_POWER_BERRY_OBTAINED:
         save->event_state.frisbee_tournament_power_berry_obtained = value;

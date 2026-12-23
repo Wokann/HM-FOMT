@@ -164,7 +164,7 @@ GameEventState::GameEventState()
 
     barley_foal_offer_event_state = 0;
     barley_horse_year_evaluation_event_state = 0;
-    festival_horse_race_power_berry_obtained = 0;
+    horse_race_power_berry_obtained = 0;
     frisbee_tournament_power_berry_obtained = 0;
     barley_horse_evaluation_failure_days = 0;
     barley_replacement_foal_event_state = 0;
@@ -478,7 +478,7 @@ GameEventState::GameEventState()
     tv_fairy_and_me_her_story_episode_index = 0;
     tv_aaron_changes_episode_index = 0;
     tv_mechabot_ultror_episode_index = 0;
-    tv_mechabot_ultror_zero_reminder_index = 0;
+    tv_mechabot_ultror_zero_episode_index = 0;
     tv_star_lily_bandit_girl_episode_index = 0;
     tv_st_emerald_academy_episode_index = 0;
     tv_mine_research_group_episode_index = 0;
@@ -518,7 +518,7 @@ GameEventState::GameEventState()
     gamecube_link_level = 0;
 
     jewel_of_truth_from_refrigerator_collected = 0;
-    jewel_of_truth_from_festival_horse_race_prize_exchange_collected = 0;
+    jewel_of_truth_from_horse_race_prize_exchange_collected = 0;
     jewel_of_truth_purchased_from_won = 0;
     jewel_of_truth_from_calendar_collected = 0;
     jewel_of_truth_from_bookshelf_collected = 0;
@@ -536,11 +536,11 @@ GameEventState::GameEventState()
     harvest_goddess_marriage_blessing_received = 0;
     shared_called_script_argument = 0;
 
-    rick_and_karen_rival_wedding_routing_state = 0;
-    popuri_and_kai_rival_wedding_routing_state = 0;
-    mary_and_gray_rival_wedding_routing_state = 0;
-    elli_and_doctor_rival_wedding_routing_state = 0;
-    ann_and_cliff_rival_wedding_routing_state = 0;
+    rick_karen_rival_wedding_pending = 0;
+    popuri_kai_rival_wedding_pending = 0;
+    mary_gray_rival_wedding_pending = 0;
+    elli_doctor_rival_wedding_pending = 0;
+    ann_cliff_rival_wedding_pending = 0;
     moon_viewing_festival_partner = 0;
     wedding_anniversaries_elapsed = 0;
 }

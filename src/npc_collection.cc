@@ -67,7 +67,7 @@ static inline ActorLocation InitialNpcLocation()
 
 NpcCollection::NpcCollection()
     : paid_inn_order_count(0), supermarket_purchases(0), library_second_floor_visit_count(0), library_second_floor_visited_today(false),
-      average_friendship_bonus_stage(0), has_child(false), zack_empty_bin_advice_cycle(0),
+      average_friendship_bonus_stage(0), has_child(false), zack_empty_shipping_bin_advice_cycle(0),
       wedding_date(),
       lillia(InitialNpcLocation()),
       rick(InitialNpcLocation()),
@@ -279,38 +279,14 @@ Child const * NpcCollection::GetChild() const
     return has_child ? &child : nullptr;
 }
 
-#if defined(REGION_JP)
-
-u32 NpcCollection::GetZackEmptyBinAdviceCycle() const
+u32 NpcCollection::GetZackEmptyShippingBinAdviceCycle() const
 {
-    return zack_empty_bin_advice_cycle;
+    return zack_empty_shipping_bin_advice_cycle;
 }
 
-void NpcCollection::SetZackEmptyBinAdviceCycle(u32 value)
+void NpcCollection::SetZackEmptyShippingBinAdviceCycle(u32 value)
 {
-    zack_empty_bin_advice_cycle = value;
-}
-
-ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
-{
-    Npc const * npc = GetNpc(character_id);
-
-    if (npc != nullptr)
-        return npc->GetLocation();
-
-    return ActorLocation(Location(MAP_FARM, 0, 0), 0);
-}
-
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-
-u32 NpcCollection::GetZackEmptyBinAdviceCycle() const
-{
-    return zack_empty_bin_advice_cycle;
-}
-
-void NpcCollection::SetZackEmptyBinAdviceCycle(u32 value)
-{
-    zack_empty_bin_advice_cycle = value;
+    zack_empty_shipping_bin_advice_cycle = value;
 }
 
 ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
@@ -322,8 +298,6 @@ ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
 
     return ActorLocation(Location(MAP_FARM, 0, 0), 0);
 }
-
-#endif
 
 u32 NpcCollection::GetPartnerCharacterId() const
 {

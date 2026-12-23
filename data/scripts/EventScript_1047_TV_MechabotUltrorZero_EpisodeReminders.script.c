@@ -7,7 +7,7 @@
 void EventScript_1047_TV_MechabotUltrorZero_EpisodeReminders(void)
 {
     int var_0;
-    switch (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX))
+    switch (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX))
     {
         case 0:
             var_0 = ShowTelevisionMessage(gText_TV_MechabotUltrorZero_Reminder01);

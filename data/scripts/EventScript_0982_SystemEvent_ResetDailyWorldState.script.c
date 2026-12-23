@@ -42,7 +42,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
         VarSet(VAR_TV_FAIRY_AND_ME_HER_STORY_EPISODE_INDEX, 0);
         VarSet(VAR_TV_AARON_CHANGES_EPISODE_INDEX, 0);
         VarSet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX, 0);
-        VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX, 0);
+        VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, 0);
         VarSet(VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX, 0);
         VarSet(VAR_TV_HARVEST_GODDESS_NUMBER_GAME_PROGRESS, 0);
         VarSet(VAR_TV_ST_EMERALD_ACADEMY_EPISODE_INDEX, 0);
@@ -111,13 +111,13 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 VarSet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX, VarGet(VAR_TV_MECHABOT_ULTROR_EPISODE_INDEX) + 1);
             }
-            if (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX) == 19)
+            if (VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) == 19)
             {
-                VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX, 0);
+                VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, 0);
             }
             else
             {
-                VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX, VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_REMINDER_INDEX) + 1);
+                VarSet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX, VarGet(VAR_TV_MECHABOT_ULTROR_ZERO_EPISODE_INDEX) + 1);
             }
             if (VarGet(VAR_TV_MINERAL_TOWN_FRIENDS_PROFILE_INDEX) == 39)
             {
@@ -1016,7 +1016,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     if (VarGet(VAR_RICK_KAREN_WEDDING_MISSED))
     {
         VarSet(VAR_RICK_KAREN_WEDDING_MISSED, FALSE);
-        VarSet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+        VarSet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING, FALSE);
         ClearEntityEventScript(ENTITY_CARTER);
         ClearEntityEventScript(ENTITY_RICK);
         ClearEntityEventScript(ENTITY_LILLIA);
@@ -1033,9 +1033,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
     }
     else
     {
-        if (VarGet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE) == TRUE)
+        if (VarGet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING) == TRUE)
         {
-            VarSet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+            VarSet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING, FALSE);
             VarSet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
         }
         else
@@ -1043,7 +1043,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             if (VarGet(VAR_POPURI_KAI_WEDDING_MISSED))
             {
                 VarSet(VAR_POPURI_KAI_WEDDING_MISSED, FALSE);
-                VarSet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                VarSet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING, FALSE);
                 ClearEntityEventScript(ENTITY_RICK);
                 ClearEntityEventScript(ENTITY_POPURI);
                 ClearEntityEventScript(ENTITY_LILLIA);
@@ -1059,9 +1059,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             }
             else
             {
-                if (VarGet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE) == TRUE)
+                if (VarGet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING) == TRUE)
                 {
-                    VarSet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                    VarSet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING, FALSE);
                     VarSet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                 }
                 else
@@ -1069,7 +1069,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                     if (VarGet(VAR_ANN_CLIFF_WEDDING_MISSED))
                     {
                         VarSet(VAR_ANN_CLIFF_WEDDING_MISSED, FALSE);
-                        VarSet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                        VarSet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING, FALSE);
                         ClearEntityEventScript(ENTITY_CLIFF);
                         ClearEntityEventScript(ENTITY_DOUG);
                         ClearEntityEventScript(ENTITY_ANN);
@@ -1086,9 +1086,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                     }
                     else
                     {
-                        if (VarGet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE) == TRUE)
+                        if (VarGet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING) == TRUE)
                         {
-                            VarSet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                            VarSet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING, FALSE);
                             VarSet(VAR_ANN_CLIFF_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                         }
                         else
@@ -1096,7 +1096,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                             if (VarGet(VAR_MARY_GRAY_WEDDING_MISSED))
                             {
                                 VarSet(VAR_MARY_GRAY_WEDDING_MISSED, FALSE);
-                                VarSet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                                VarSet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING, FALSE);
                                 ClearEntityEventScript(ENTITY_BASIL);
                                 ClearEntityEventScript(ENTITY_MARY);
                                 ClearEntityEventScript(ENTITY_ANNA);
@@ -1113,9 +1113,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                             }
                             else
                             {
-                                if (VarGet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE) == TRUE)
+                                if (VarGet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING) == TRUE)
                                 {
-                                    VarSet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                                    VarSet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING, FALSE);
                                     VarSet(VAR_MARY_GRAY_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                                 }
                                 else
@@ -1123,7 +1123,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                                     if (VarGet(VAR_ELLI_DOCTOR_WEDDING_MISSED))
                                     {
                                         VarSet(VAR_ELLI_DOCTOR_WEDDING_MISSED, FALSE);
-                                        VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                                        VarSet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING, FALSE);
                                         ClearEntityEventScript(ENTITY_DOCTOR);
                                         ClearEntityEventScript(ENTITY_ELLEN);
                                         ClearEntityEventScript(ENTITY_ELLI);
@@ -1140,9 +1140,9 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                                     }
                                     else
                                     {
-                                        if (VarGet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE) == TRUE)
+                                        if (VarGet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING) == TRUE)
                                         {
-                                            VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, FALSE);
+                                            VarSet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING, FALSE);
                                             VarSet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE, MARRIAGE_STATE_MARRIED);
                                         }
                                     }

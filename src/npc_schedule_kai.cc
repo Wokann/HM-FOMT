@@ -8,7 +8,7 @@
 extern "C" u32 SelectKaiSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    if (save.event_state.popuri_and_kai_rival_wedding_routing_state)
+    if (save.event_state.popuri_kai_rival_wedding_pending)
         return 0;
     GameDayDate date(save.clock.calendar);
     u8 season = date.season;

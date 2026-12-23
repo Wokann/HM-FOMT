@@ -58,7 +58,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                 {
                                     if (GetNpcFriendship(ENTITY_RICK) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                     {
-                                        VarSet(VAR_RICK_AND_KAREN_RIVAL_WEDDING_ROUTING_STATE, TRUE);
+                                        VarSet(VAR_RICK_KAREN_RIVAL_WEDDING_PENDING, TRUE);
                                     }
                                     else
                                     {
@@ -83,7 +83,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                     {
                                         if (GetNpcFriendship(ENTITY_KAI) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                         {
-                                            VarSet(VAR_POPURI_AND_KAI_RIVAL_WEDDING_ROUTING_STATE, TRUE);
+                                            VarSet(VAR_POPURI_KAI_RIVAL_WEDDING_PENDING, TRUE);
                                         }
                                         else
                                         {
@@ -100,7 +100,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                         {
                                             if (GetNpcFriendship(ENTITY_CLIFF) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                             {
-                                                VarSet(VAR_ANN_AND_CLIFF_RIVAL_WEDDING_ROUTING_STATE, TRUE);
+                                                VarSet(VAR_ANN_CLIFF_RIVAL_WEDDING_PENDING, TRUE);
                                             }
                                             else
                                             {
@@ -117,7 +117,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                             {
                                                 if (GetNpcFriendship(ENTITY_GRAY) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                 {
-                                                    VarSet(VAR_MARY_AND_GRAY_RIVAL_WEDDING_ROUTING_STATE, TRUE);
+                                                    VarSet(VAR_MARY_GRAY_RIVAL_WEDDING_PENDING, TRUE);
                                                 }
                                                 else
                                                 {
@@ -134,7 +134,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                 {
                                                     if (GetNpcFriendship(ENTITY_DOCTOR) < 200 || (GetEntityMapId(ENTITY_PLAYER) == MAP_MOUNTAIN_COTTAGE || GetEntityMapId(ENTITY_PLAYER) == MAP_BEACH_HOUSE || GetEntityMapId(ENTITY_PLAYER) == MAP_TOWN_COTTAGE))
                                                     {
-                                                        VarSet(VAR_ELLI_AND_DOCTOR_RIVAL_WEDDING_ROUTING_STATE, TRUE);
+                                                        VarSet(VAR_ELLI_DOCTOR_RIVAL_WEDDING_PENDING, TRUE);
                                                     }
                                                     else
                                                     {

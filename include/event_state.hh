@@ -137,7 +137,7 @@ struct GameEventState {
 
     u32 barley_foal_offer_event_state : 2;
     u32 barley_horse_year_evaluation_event_state : 2;
-    u32 festival_horse_race_power_berry_obtained : 1;
+    u32 horse_race_power_berry_obtained : 1;
     u32 frisbee_tournament_power_berry_obtained : 1;
     u32 : 5; // +22 bit 7 through +23 bit 3: untouched padding.
     u32 barley_horse_evaluation_failure_days : 7;
@@ -458,7 +458,7 @@ struct GameEventState {
     u32 tv_fairy_and_me_her_story_episode_index : 8;
     u32 tv_aaron_changes_episode_index : 8;
     u32 tv_mechabot_ultror_episode_index : 8;
-    u32 tv_mechabot_ultror_zero_reminder_index : 8;
+    u32 tv_mechabot_ultror_zero_episode_index : 8;
     u32 tv_star_lily_bandit_girl_episode_index : 8;
     u32 tv_st_emerald_academy_episode_index : 8;
     u32 tv_mine_research_group_episode_index : 8;
@@ -498,7 +498,7 @@ struct GameEventState {
     u32 gamecube_link_level : 8;
 
     u32 jewel_of_truth_from_refrigerator_collected : 1;
-    u32 jewel_of_truth_from_festival_horse_race_prize_exchange_collected : 1;
+    u32 jewel_of_truth_from_horse_race_prize_exchange_collected : 1;
     u32 jewel_of_truth_purchased_from_won : 1;
     u32 jewel_of_truth_from_calendar_collected : 1;
     u32 jewel_of_truth_from_bookshelf_collected : 1;
@@ -516,11 +516,11 @@ struct GameEventState {
     u32 harvest_goddess_marriage_blessing_received : 1;
     u32 shared_called_script_argument : 2;
 
-    u32 rick_and_karen_rival_wedding_routing_state : 1;
-    u32 popuri_and_kai_rival_wedding_routing_state : 1;
-    u32 mary_and_gray_rival_wedding_routing_state : 1;
-    u32 elli_and_doctor_rival_wedding_routing_state : 1;
-    u32 ann_and_cliff_rival_wedding_routing_state : 1;
+    u32 rick_karen_rival_wedding_pending : 1;
+    u32 popuri_kai_rival_wedding_pending : 1;
+    u32 mary_gray_rival_wedding_pending : 1;
+    u32 elli_doctor_rival_wedding_pending : 1;
+    u32 ann_cliff_rival_wedding_pending : 1;
     u32 moon_viewing_festival_partner : 3;
     u32 wedding_anniversaries_elapsed : 6;
 };
