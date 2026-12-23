@@ -145,7 +145,7 @@ void PlayWorldAmbientSpriteSound(WorldAmbientSprite * self, u32 song_id)
 }
 
 inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x9B6, 1)
+    : WorldAmbientSprite(world, ANIMATION_SQUIRREL_IDLE, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -157,7 +157,7 @@ inline WorldAmbientSquirrel::WorldAmbientSquirrel(GameObject * world, i32 x, i32
 }
 
 inline WorldAmbientBee::WorldAmbientBee(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x10, 1)
+    : WorldAmbientSprite(world, ANIMATION_BEE, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -169,7 +169,7 @@ inline WorldAmbientBee::WorldAmbientBee(GameObject * world, i32 x, i32 y)
 }
 
 inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x3DB, 1)
+    : WorldAmbientSprite(world, ANIMATION_DRAGONFLY, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -181,7 +181,7 @@ inline WorldAmbientDragonfly::WorldAmbientDragonfly(GameObject * world, i32 x, i
 }
 
 inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x806, 1)
+    : WorldAmbientSprite(world, ANIMATION_LADYBUG, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -193,7 +193,7 @@ inline WorldAmbientLadybug::WorldAmbientLadybug(GameObject * world, i32 x, i32 y
 }
 
 inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x202, 1)
+    : WorldAmbientSprite(world, ANIMATION_WHITE_BUTTERFLY, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -206,7 +206,7 @@ inline WorldAmbientWhiteButterfly::WorldAmbientWhiteButterfly(GameObject * world
 }
 
 inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world)
-    : WorldAmbientSprite(world, 0x2A4, 1)
+    : WorldAmbientSprite(world, ANIMATION_PERCHING_INSECT_REST_UP, 1)
 {
     motion.direction = FACING_DOWN;
     perch_index = SelectWorldAmbientSpawnPosition(this, &motion, -1);
@@ -219,7 +219,7 @@ inline WorldAmbientPerchingInsect::WorldAmbientPerchingInsect(GameObject * world
 }
 
 inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x87B, 1)
+    : WorldAmbientSprite(world, ANIMATION_MONKEY_MOVE, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -231,7 +231,7 @@ inline WorldAmbientMonkey::WorldAmbientMonkey(GameObject * world, i32 x, i32 y)
 }
 
 inline WorldAmbientFox::WorldAmbientFox(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x65C, 1)
+    : WorldAmbientSprite(world, ANIMATION_FOX_MOVE, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -243,7 +243,7 @@ inline WorldAmbientFox::WorldAmbientFox(GameObject * world, i32 x, i32 y)
 }
 
 inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x8F9, 1)
+    : WorldAmbientSprite(world, ANIMATION_RABBIT_MOVE, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -255,7 +255,7 @@ inline WorldAmbientRabbit::WorldAmbientRabbit(GameObject * world, i32 x, i32 y)
 }
 
 inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x9A9, 1)
+    : WorldAmbientSprite(world, ANIMATION_SNAKE, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -267,7 +267,7 @@ inline WorldAmbientSnake::WorldAmbientSnake(GameObject * world, i32 x, i32 y)
 }
 
 inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world, i32 x, i32 y)
-    : WorldAmbientSprite(world, 0x8FD, 1)
+    : WorldAmbientSprite(world, ANIMATION_BLUE_INSECT, 1)
 {
     motion.direction = FACING_DOWN;
     motion.x = x;
@@ -279,7 +279,7 @@ inline WorldAmbientBlueInsect::WorldAmbientBlueInsect(GameObject * world, i32 x,
 }
 
 inline WorldAmbientBrownInsect::WorldAmbientBrownInsect(GameObject * world)
-    : WorldAmbientSprite(world, 0x15, 0)
+    : WorldAmbientSprite(world, ANIMATION_BROWN_INSECT, 0)
 {
     motion.direction = FACING_DOWN;
     SelectWorldAmbientSpawnPosition(this, &motion, -1);
