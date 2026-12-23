@@ -81,17 +81,13 @@ extern u8 const gHorseRaceContestantBoostProbabilities[][4] = {
 #include FOMT_TEXT_INCLUDE(horse_race_2.cc)
 
 #ifdef UNIFY_REGIONS
-enum { RACE_TICKET_ICON = RACE_BALANCE_TITLE + RACE_BALANCE_SPRITES };
-
 void LoadHorseRaceGlyphs(u32 first_tile)
 {
-    LoadUiSpriteGlyphs(first_tile, gHorseRaceTicketCharacterCodes, RACE_BALANCE_TITLE);
-    DrawUiSpriteLabel(first_tile + RACE_BALANCE_TITLE * UiMenuGlyphCell::TileCount,
-        RACE_BALANCE_SPRITES * 2, gHorseRaceTicketCharacterCodes + RACE_BALANCE_TITLE,
-        ARRAY_COUNT(gHorseRaceTicketCharacterCodes) - RACE_BALANCE_TITLE);
+    LoadUiSpriteGlyphs(first_tile, gHorseRaceTicketCharacterCodes, HORSE_RACE_BALANCE_TITLE);
+    DrawUiSpriteLabel(first_tile + HORSE_RACE_BALANCE_TITLE * UiMenuGlyphCell::TileCount,
+        HORSE_RACE_BALANCE_SPRITES * 2, gHorseRaceTicketCharacterCodes + HORSE_RACE_BALANCE_TITLE,
+        ARRAY_COUNT(gHorseRaceTicketCharacterCodes) - HORSE_RACE_BALANCE_TITLE);
 }
-#else
-enum { RACE_TICKET_ICON = ARRAY_COUNT(gHorseRaceTicketCharacterCodes) };
 #endif
 
 char const * const gHorseRaceTicketControls[] = {
@@ -951,7 +947,6 @@ static inline void * TicketBackgroundTileAddress(u32 tile_index)
 
 extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 payout)
 {
-    enum { NameTile = 0x140, TitleTile = 0x200 };
     if (!payout)
     {
         IndexedResourceGroupResult group = core->cursor_archive.GetGroupData(0);
@@ -962,7 +957,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
             OBJ_VRAM_TILES[core->tiles_640.GetTileIndex()],
             group.tiles.GetByteCount());
         CopyHardwareDma3(gFarmStatusCreatureIcon11Tiles,
-            OBJ_VRAM_TILES[RACE_TICKET_ICON * UiMenuGlyphCell::TileCount
+            OBJ_VRAM_TILES[HORSE_RACE_TICKET_ICON_INDEX * UiMenuGlyphCell::TileCount
                 + core->tiles_610.GetTileIndex()], 4 * TILE_SIZE_4BPP);
         CopyHardwareDma3(gFarmStatusCreatureIcon11Palette,
             OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
@@ -970,7 +965,7 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
     else
     {
         CopyHardwareDma3(gAnimalFestivalIcon01Tiles,
-            OBJ_VRAM_TILES[RACE_TICKET_ICON * UiMenuGlyphCell::TileCount
+            OBJ_VRAM_TILES[HORSE_RACE_TICKET_ICON_INDEX * UiMenuGlyphCell::TileCount
                 + core->tiles_610.GetTileIndex()], 4 * TILE_SIZE_4BPP);
         CopyHardwareDma3(gAnimalFestivalIcon01Palette,
             OBJ_PLTT_BANKS[core->palette_620.GetIndex()], PLTT_SIZE_4BPP);
@@ -984,7 +979,8 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
             name.DrawStringExt(0, 0, gText_AnimalFestival_LivestockContestantNames[runner->contestant_name_id], 0, 1);
         else
             name.DrawStringExt(0, 0, core->player_horse->GetName(), 0, 1);
-        CopyHardwareDma3(name.tiles, TicketBackgroundTileAddress(NameTile + index * name.TileCount), sizeof(name.tiles));
+        CopyHardwareDma3(name.tiles,
+            TicketBackgroundTileAddress(HORSE_RACE_TICKET_NAME_TILE + index * name.TileCount), sizeof(name.tiles));
     }
     UiTextTileBuffer<32> label;
     label.Clear();
@@ -994,15 +990,16 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
     u32 const suffix_column = strlen(gText_HorseRace_TicketPurchaseTitle) + MENU_DIGIT_WIDTH;
     label.DrawStringExt(suffix_column * 8, 0, gText_HorseRace_TicketPurchaseTitleSuffix, 0, 1);
 #endif
-    CopyHardwareDma3(label.tiles, TicketBackgroundTileAddress(TitleTile), sizeof(label.tiles));
+    CopyHardwareDma3(label.tiles, TicketBackgroundTileAddress(HORSE_RACE_TICKET_TITLE_TILE), sizeof(label.tiles));
     label.Clear();
     if (!payout)
         label.DrawStringExt(0, 0, gText_HorseRace_TicketPurchaseConfirm, 0, 1);
     else
         label.DrawStringExt(0, 0, gText_HorseRace_TicketPurchaseMedalsToWin, 0, 1);
-    CopyHardwareDma3(label.tiles, TicketBackgroundTileAddress(TitleTile + label.TileCount), sizeof(label.tiles));
+    CopyHardwareDma3(label.tiles,
+        TicketBackgroundTileAddress(HORSE_RACE_TICKET_TITLE_TILE + label.TileCount), sizeof(label.tiles));
     FillHardwareDma3(0xFFFFFFFF, core->background_tilemap.ticket, sizeof(core->background_tilemap.ticket));
-    u16 first_tile = (2 << 12) + NameTile;
+    u16 first_tile = (2 << 12) + HORSE_RACE_TICKET_NAME_TILE;
     for (i32 index = 0; index < 4; ++index)
     {
         for (i32 column = 0; column < name.TileWidth; ++column)
@@ -1014,8 +1011,9 @@ extern "C" void RenderHorseRaceTicketPurchaseScreen(HorseRaceCore * core, i32 pa
     }
     for (i32 index = 0; index < label.TileCount; ++index)
     {
-        core->background_tilemap.ticket[index / 32 + 4][index % 32] = (2 << 12) + TitleTile + index;
-        core->background_tilemap.ticket[index / 32 + 15][index % 32] = (2 << 12) + TitleTile + label.TileCount + index;
+        core->background_tilemap.ticket[index / 32 + 4][index % 32] = (2 << 12) + HORSE_RACE_TICKET_TITLE_TILE + index;
+        core->background_tilemap.ticket[index / 32 + 15][index % 32] =
+            (2 << 12) + HORSE_RACE_TICKET_TITLE_TILE + label.TileCount + index;
     }
     CopyHardwareDma3(core->background_tilemap.ticket, BG_SCREEN_BLOCKS[30], sizeof(core->background_tilemap.ticket));
 }
@@ -1058,22 +1056,23 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
     core->glyph_count = 0;
     if (!payout)
     {
-        AppendHorseRaceGlyph(core, 16, 4, RACE_TICKET_ICON, 1);
-        AppendHorseRaceNumber(core, 40, 4, 1, core->money_after_tickets, 10, RACE_GOLD_UNIT);
+        AppendHorseRaceGlyph(core, 16, 4, HORSE_RACE_TICKET_ICON_INDEX, 1);
+        AppendHorseRaceNumber(core, 40, 4, 1, core->money_after_tickets, 10, HORSE_RACE_GOLD_UNIT);
     }
     else
     {
 #ifdef UNIFY_REGIONS
-        for (i32 i = 0; i < RACE_BALANCE_SPRITES; ++i)
-            AppendHorseRaceGlyph(core, RACE_BALANCE_X + 16 * i, 4, RACE_BALANCE_TITLE + i, 1);
+        for (i32 i = 0; i < HORSE_RACE_BALANCE_SPRITES; ++i)
+            AppendHorseRaceGlyph(core, HORSE_RACE_BALANCE_X + 16 * i, 4, HORSE_RACE_BALANCE_TITLE + i, 1);
 #else
-        for (i32 index = 0; index < static_cast<i32>(RACE_TICKET_ICON) - RACE_BALANCE_TITLE; ++index)
-            AppendHorseRaceGlyph(core, 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8), 4, RACE_BALANCE_TITLE + index, 1);
+        for (i32 index = 0; index < HORSE_RACE_TICKET_ICON_INDEX - HORSE_RACE_BALANCE_TITLE; ++index)
+            AppendHorseRaceGlyph(core, 8 + index * (UiSpriteGlyphBuffer::TileWidth * 8),
+                4, HORSE_RACE_BALANCE_TITLE + index, 1);
 #endif
-        AppendHorseRaceNumber(core, RACE_MEDALS_X, 4, 1, core->medals, 5, RACE_MEDAL_UNIT);
-        AppendHorseRaceNumber(core, 160, 120, 2, core->payout_remaining, 4, RACE_MEDAL_UNIT);
+        AppendHorseRaceNumber(core, HORSE_RACE_MEDALS_X, 4, 1, core->medals, 5, HORSE_RACE_MEDAL_UNIT);
+        AppendHorseRaceNumber(core, 160, 120, 2, core->payout_remaining, 4, HORSE_RACE_MEDAL_UNIT);
         AppendHorseRaceGlyph(core, 0, 48 + core->finishing_order[0] * 16,
-            RACE_TICKET_ICON, 2);
+            HORSE_RACE_TICKET_ICON_INDEX, 2);
     }
 #if defined(UNIFY_REGIONS)
     AppendHorseRaceNumber(core, strlen(gText_HorseRace_TicketPurchaseTitle) * 8, 32, 2, core->round + 1, 1, 0);
@@ -1089,17 +1088,17 @@ extern "C" void BuildHorseRaceTicketGlyphs(HorseRaceCore * core, i32 payout)
     {
         i32 y = 48 + index * 16;
 #if defined(LANGUAGE_JP)
-        AppendHorseRaceNumber(core, 136, y, 2, runner->odds, 2, RACE_ODDS_UNIT);
+        AppendHorseRaceNumber(core, 136, y, 2, runner->odds, 2, HORSE_RACE_ODDS_UNIT);
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-        AppendHorseRaceGlyph(core, 136, y, RACE_ODDS_UNIT, 2);
+        AppendHorseRaceGlyph(core, 136, y, HORSE_RACE_ODDS_UNIT, 2);
 #ifdef UNIFY_REGIONS
-        i32 const unit_width = gHorseRaceTicketCharacterCodes[RACE_ODDS_UNIT] > 0xFF ? 16 : 8;
-        AppendHorseRaceNumber(core, 136 + unit_width, y, 2, runner->odds, 2, RACE_MEDAL_UNIT);
+        i32 const unit_width = gHorseRaceTicketCharacterCodes[HORSE_RACE_ODDS_UNIT] > 0xFF ? 16 : 8;
+        AppendHorseRaceNumber(core, 136 + unit_width, y, 2, runner->odds, 2, HORSE_RACE_MEDAL_UNIT);
 #else
-        AppendHorseRaceNumber(core, 144, y, 2, runner->odds, 2, RACE_MEDAL_UNIT);
+        AppendHorseRaceNumber(core, 144, y, 2, runner->odds, 2, HORSE_RACE_MEDAL_UNIT);
 #endif
 #endif
-        AppendHorseRaceNumber(core, 192, y, 2, runner->ticket_count, 2, RACE_MEDAL_UNIT);
+        AppendHorseRaceNumber(core, 192, y, 2, runner->ticket_count, 2, HORSE_RACE_MEDAL_UNIT);
     }
 }
 
@@ -1199,7 +1198,7 @@ extern "C" void RenderHorseRaceTicketSprites(HorseRaceCore * core)
         attributes.y = core->glyphs[core->glyph_count].y;
         attributes.tile_index = core->tiles_610.GetTileIndex() +
             core->glyphs[core->glyph_count].glyph_index * UiMenuGlyphCell::TileCount;
-        if (core->glyphs[core->glyph_count].glyph_index != RACE_TICKET_ICON)
+        if (core->glyphs[core->glyph_count].glyph_index != HORSE_RACE_TICKET_ICON_INDEX)
         {
             attributes.palette_bank = core->palette_618.GetIndex();
 #if !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
