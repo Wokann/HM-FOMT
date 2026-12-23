@@ -81,7 +81,7 @@ extern "C" u32 const gRunningPlayerCollisionEntitySlots[] ALIGN(1) = {
     0x0000005A,
 };
 
-extern "C" u16 const gPlayerToolChargeAnimations[6][7] ALIGN(1) = {
+extern "C" u16 const gPlayerToolChargeAnimations[CHARGEABLE_TOOL_COUNT][TOOL_CHARGE_COUNT] ALIGN(1) = {
     { 0x0166, 0x016A, 0x016E, 0x0172, 0x0176, 0x017A, 0x017E },
     { 0x001A, 0x001E, 0x0022, 0x0026, 0x002A, 0x002E, 0x0032 },
     { 0x01CE, 0x01D2, 0x01D6, 0x01DA, 0x01DE, 0x01E2, 0x01E6 },
@@ -90,7 +90,7 @@ extern "C" u16 const gPlayerToolChargeAnimations[6][7] ALIGN(1) = {
     { 0x0052, 0x0056, 0x005A, 0x005E, 0x0062, 0x0066, 0x006A },
 };
 
-extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[6][7] ALIGN(1) = {
+extern "C" PlayerToolActionParameters const gPlayerToolActionParameters[CHARGEABLE_TOOL_COUNT][TOOL_CHARGE_COUNT] ALIGN(1) = {
     {
         { 0x018A, 0x006F, -2, -10, 0x00, 0x00 },
         { 0x018A, 0x0070, -3, -15, 0x00, 0x00 },
@@ -337,7 +337,7 @@ enum { NO_SELECTED_ANIMAL = 100 };
 PlayerActor::PlayerActor(GameObject * world, GameStateSaveImage * save)
     : PlayerActorBase(world, save), save_image(save), farmer(&save->farmer),
       action_state(PLAYER_ACTION_IDLE), action_timer(0), movement_mode(PLAYER_MOVE_STILL), tool_action_kind(PLAYER_TOOL_ACTION_NONE),
-      tool_charge_level(0), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
+      tool_charge_level(TOOL_CHARGE_IRON), tool_charge_count(0), tool_charge_frames(0), tool_action_animation(0),
       caught_fish(gText_NotAvailable), action_had_effect(0), whistle_targets(0), holding_tool(false),
       tool_icon_override(0xFFFF), action_move_speed_q16(0), held_graphic(),
       unk_A4(1), empty_handed_idle_frames(0), presented_item_kind(HELD_ITEM_KIND_NONE),
@@ -2993,7 +2993,7 @@ void PlayerActor::AdvanceToolCharge()
         if (tool_charge_frames == 20) {
             tool_charge_frames = 0;
             ++tool_charge_level;
-            if (tool_charge_level == 5)
+            if (tool_charge_level == TOOL_CHARGE_CURSED_OR_BLESSED)
                 GetGameWorld(*this)->GetSongPlayerPool().FindAvailable()->Start(AUDIO_SFX_ATTENTION_CHIME);
         }
     }
@@ -3001,7 +3001,7 @@ void PlayerActor::AdvanceToolCharge()
 
 void PlayerActor::InitializeToolCharge()
 {
-    tool_charge_level = 0;
+    tool_charge_level = TOOL_CHARGE_IRON;
     tool_charge_frames = 0;
     if (farmer->held_tool.IsEmpty()) {
         tool_action_kind = PLAYER_TOOL_ACTION_NONE;
@@ -3165,7 +3165,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_HAMMER_IRON:
     case ITEM_TOOL_WATERING_CAN_IRON:
     case ITEM_TOOL_FISHING_ROD_IRON:
-        tool_charge_count = 1;
+        tool_charge_count = TOOL_CHARGE_IRON + 1;
         break;
     case ITEM_TOOL_SICKLE_COPPER:
     case ITEM_TOOL_HOE_COPPER:
@@ -3173,7 +3173,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_HAMMER_COPPER:
     case ITEM_TOOL_WATERING_CAN_COPPER:
     case ITEM_TOOL_FISHING_ROD_COPPER:
-        tool_charge_count = 2;
+        tool_charge_count = TOOL_CHARGE_COPPER + 1;
         break;
     case ITEM_TOOL_SICKLE_SILVER:
     case ITEM_TOOL_HOE_SILVER:
@@ -3181,7 +3181,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_HAMMER_SILVER:
     case ITEM_TOOL_WATERING_CAN_SILVER:
     case ITEM_TOOL_FISHING_ROD_SILVER:
-        tool_charge_count = 3;
+        tool_charge_count = TOOL_CHARGE_SILVER + 1;
         break;
     case ITEM_TOOL_SICKLE_GOLD:
     case ITEM_TOOL_HOE_GOLD:
@@ -3189,7 +3189,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_HAMMER_GOLD:
     case ITEM_TOOL_WATERING_CAN_GOLD:
     case ITEM_TOOL_FISHING_ROD_GOLD:
-        tool_charge_count = 4;
+        tool_charge_count = TOOL_CHARGE_GOLD + 1;
         break;
     case ITEM_TOOL_SICKLE_MYSTRILE:
     case ITEM_TOOL_HOE_MYSTRILE:
@@ -3197,7 +3197,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_HAMMER_MYSTRILE:
     case ITEM_TOOL_WATERING_CAN_MYSTRILE:
     case ITEM_TOOL_FISHING_ROD_MYSTRILE:
-        tool_charge_count = 5;
+        tool_charge_count = TOOL_CHARGE_MYSTRILE + 1;
         break;
     case ITEM_TOOL_SICKLE_CURSED:
     case ITEM_TOOL_SICKLE_BLESSED:
@@ -3211,7 +3211,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_WATERING_CAN_BLESSED:
     case ITEM_TOOL_FISHING_ROD_CURSED:
     case ITEM_TOOL_FISHING_ROD_BLESSED:
-        tool_charge_count = 6;
+        tool_charge_count = TOOL_CHARGE_CURSED_OR_BLESSED + 1;
         break;
     case ITEM_TOOL_SICKLE_MYTHIC:
     case ITEM_TOOL_HOE_MYTHIC:
@@ -3219,7 +3219,7 @@ void PlayerActor::InitializeToolCharge()
     case ITEM_TOOL_HAMMER_MYTHIC:
     case ITEM_TOOL_WATERING_CAN_MYTHIC:
     case ITEM_TOOL_FISHING_ROD_MYTHIC:
-        tool_charge_count = 7;
+        tool_charge_count = TOOL_CHARGE_MYTHIC + 1;
         break;
     default:
         tool_charge_count = 0;
@@ -4558,11 +4558,11 @@ static inline void PositionCaughtFish(PlayerActor * self, i32 zero)
 static inline void FinishPlayerJumpMotion(PlayerActor * self)
 {
     switch (self->facing) {
-    case 2 ... 3: {
+    case FACING_LEFT ... FACING_RIGHT: {
         i32 p = self->x_q16;
         self->x_speed_q16 = ((i32)self->field_jump_landing_pixel * 65536) - p;
     } break;
-    case 0 ... 1: {
+    case FACING_DOWN ... FACING_UP: {
         i32 p = self->y_q16;
         self->y_speed_q16 = ((i32)self->field_jump_landing_pixel * 65536) - p;
     } break;
@@ -4572,10 +4572,10 @@ static inline void FinishPlayerJumpMotion(PlayerActor * self)
 static inline void AdvancePlayerJumpMotion(PlayerActor * self)
 {
     switch (self->facing) {
-    case 2 ... 3:
+    case FACING_LEFT ... FACING_RIGHT:
         self->x_speed_q16 = self->action_move_speed_q16;
         break;
-    case 0 ... 1:
+    case FACING_DOWN ... FACING_UP:
         self->y_speed_q16 = self->action_move_speed_q16;
         break;
     }
@@ -4920,20 +4920,20 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 return;
             }
             switch (this->facing) {
-            case 1:
+            case FACING_UP:
                 target.y -= 16;
                 break;
-            case 0:
+            case FACING_DOWN:
                 target.y += 16;
                 break;
-            case 2:
+            case FACING_LEFT:
                 target.x -= 16;
                 break;
-            case 3:
+            case FACING_RIGHT:
                 target.x += 16;
                 break;
             }
-            if (::GetFishingArea(target) == 2) {
+            if (::GetFishingArea(target) == FISHING_AREA_GODDESS_POND) {
                 {
                     GameSceneScriptRequest request;
                     GetGameWorld(*this)->QueueScript(
@@ -4954,8 +4954,8 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         this->action_had_effect = false;
         in_mine = IsMiningMap(this);
         switch (this->tool_action_kind) {
-        case 0 ... 1:
-        case 3 ... 4: {
+        case PLAYER_TOOL_ACTION_SICKLE ... PLAYER_TOOL_ACTION_AXE:
+        case PLAYER_TOOL_ACTION_HOE ... PLAYER_TOOL_ACTION_HAMMER: {
             this->SelectNearestAnimal(::gAnimalToolHitPredicate);
             AnimalActor * animal = GetToolTargetAnimal(*this);
             if (animal && animal->CanBeHit())
@@ -5001,37 +5001,37 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             this->tool_target.spiral.ranks = ::gPlayerToolSpiralRanks[0];
             this->tool_target.spiral.swing_step = 1;
             switch (this->tool_charge_level) {
-            case 0:
+            case TOOL_CHARGE_IRON:
                 this->tool_target.spiral.rank = 3;
                 this->tool_target.spiral.last_rank = 3;
                 this->tool_target.spiral.swing_limit = 1;
                 break;
-            case 1:
+            case TOOL_CHARGE_COPPER:
                 this->tool_target.spiral.rank = 2;
                 this->tool_target.spiral.last_rank = 4;
                 this->tool_target.spiral.swing_limit = 1;
                 break;
-            case 2:
+            case TOOL_CHARGE_SILVER:
                 this->tool_target.spiral.rank = 0;
                 this->tool_target.spiral.last_rank = 5;
                 this->tool_target.spiral.swing_limit = 1;
                 break;
-            case 3:
+            case TOOL_CHARGE_GOLD:
                 this->tool_target.spiral.rank = 0;
                 this->tool_target.spiral.last_rank = 8;
                 this->tool_target.spiral.swing_limit = 1;
                 break;
-            case 4:
+            case TOOL_CHARGE_MYSTRILE:
                 this->tool_target.spiral.rank = 0;
                 this->tool_target.spiral.last_rank = 0x18;
                 this->tool_target.spiral.swing_limit = 2;
                 break;
-            case 5:
+            case TOOL_CHARGE_CURSED_OR_BLESSED:
                 this->tool_target.spiral.rank = 0;
                 this->tool_target.spiral.last_rank = 0x50;
                 this->tool_target.spiral.swing_limit = 3;
                 break;
-            case 6:
+            case TOOL_CHARGE_MYTHIC:
                 this->tool_target.spiral.rank = 0;
                 this->tool_target.spiral.last_rank = 0xe0;
                 this->tool_target.spiral.swing_limit = 4;
@@ -5041,7 +5041,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             return;
         }
         case PLAYER_TOOL_ACTION_AXE: {
-            if (this->tool_charge_level > 4)
+            if (this->tool_charge_level > TOOL_CHARGE_MYSTRILE)
                 this->action_had_effect = GetGameWorld(*this)->vfunc_F0(this->location_map, this->tool_charge_level);
             else {
                 i32 front_x, front_y;
@@ -5058,43 +5058,43 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             this->tool_target.rectangle.row = 0;
             u8 const charge = this->tool_charge_level;
             switch (charge) {
-            case 0:
+            case TOOL_CHARGE_IRON:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = 0;
                 this->tool_target.rectangle.columns = 1;
                 this->tool_target.rectangle.rows = 1;
                 break;
-            case 1:
+            case TOOL_CHARGE_COPPER:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = -1;
                 this->tool_target.rectangle.columns = 1;
                 this->tool_target.rectangle.rows = 3;
                 break;
-            case 2:
+            case TOOL_CHARGE_SILVER:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = -1;
                 this->tool_target.rectangle.columns = 2;
                 this->tool_target.rectangle.rows = 3;
                 break;
-            case 3:
+            case TOOL_CHARGE_GOLD:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = -1;
                 this->tool_target.rectangle.columns = 3;
                 this->tool_target.rectangle.rows = 3;
                 break;
-            case 4:
+            case TOOL_CHARGE_MYSTRILE:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = -2;
                 this->tool_target.rectangle.columns = 3;
                 this->tool_target.rectangle.rows = 5;
                 break;
-            case 5:
+            case TOOL_CHARGE_CURSED_OR_BLESSED:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = -6;
                 this->tool_target.rectangle.columns = 6;
                 this->tool_target.rectangle.rows = 13;
                 break;
-            case 6:
+            case TOOL_CHARGE_MYTHIC:
                 this->tool_target.rectangle.first_column = 1;
                 this->tool_target.rectangle.first_row = -10;
                 this->tool_target.rectangle.columns = 12;
@@ -5121,19 +5121,19 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             GetGameWorld(*this)->vfunc_F4();
             this->tool_target.hoe.end_column =
                 ::gPlayerToolEffectReachByChargeLevel[this->tool_charge_level];
-            if (this->tool_charge_level <= 4) {
+            if (this->tool_charge_level <= TOOL_CHARGE_MYSTRILE) {
                 this->tool_target.hoe.active_rows[0] = 0;
                 this->tool_target.hoe.active_rows[1] = 0;
                 this->tool_target.hoe.active_rows[2] = 1;
                 this->tool_target.hoe.active_rows[3] = 0;
                 this->tool_target.hoe.active_rows[4] = 0;
-            } else if (this->tool_charge_level <= 5) {
+            } else if (this->tool_charge_level <= TOOL_CHARGE_CURSED_OR_BLESSED) {
                 this->tool_target.hoe.active_rows[0] = 0;
                 this->tool_target.hoe.active_rows[1] = 1;
                 this->tool_target.hoe.active_rows[2] = 1;
                 this->tool_target.hoe.active_rows[3] = 1;
                 this->tool_target.hoe.active_rows[4] = 0;
-            } else if (this->tool_charge_level <= 6) {
+            } else if (this->tool_charge_level <= TOOL_CHARGE_MYTHIC) {
                 this->tool_target.hoe.active_rows[0] = 1;
                 this->tool_target.hoe.active_rows[1] = 1;
                 this->tool_target.hoe.active_rows[2] = 1;
@@ -5154,9 +5154,9 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 ::GivePlayerMineItem(this, mined_item);
                 return;
             }
-            if (this->tool_charge_level == 6)
+            if (this->tool_charge_level == TOOL_CHARGE_MYTHIC)
                 this->action_had_effect = GetGameWorld(*this)->vfunc_EC(this->location_map, this->tool_charge_level);
-            else if (this->tool_charge_level == 5) {
+            else if (this->tool_charge_level == TOOL_CHARGE_CURSED_OR_BLESSED) {
                 for (i32 row = 0; row <= 8; row++)
                     for (i32 column = 0; column <= 8; column++) {
                         PlayerOffset target_offset;
@@ -5390,7 +5390,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             return;
         }
     advance_cast_graphic:
-        if (this->tool_action_kind == 5) {
+        if (this->tool_action_kind == PLAYER_TOOL_ACTION_FISHING_ROD) {
             PlayerHeldGraphic & held_visual = this->held_graphic;
             held_visual.x_offset += held_visual.x_velocity;
             held_visual.y_offset += held_visual.y_velocity;
@@ -5424,7 +5424,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (++this->fishing_elapsed_frames != this->fishing_attempt.bite_delay_frames)
             break;
         this->fishing_elapsed_frames = 0;
-        i32 chance = this->tool_charge_level == 6 ? 60 : 30;
+        i32 chance = this->tool_charge_level == TOOL_CHARGE_MYTHIC ? 60 : 30;
         if (((::rand() >> 2) % 100) > chance)
             break;
         this->action_state = PLAYER_ACTION_FISH_BITE;
@@ -5464,22 +5464,22 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
             if (this->caught_fish.king_fish) {
                 switch (this->caught_fish.king_fish_record) {
                 default:
-                case 0x35:
+                case FISHING_RECORD_JAPANESE_HUCHEN:
                     ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x103);
                     break;
-                case 0x36:
+                case FISHING_RECORD_MONKFISH:
                     ::SetHeldActorGraphicIndex(&this->farmer->held_item, 7);
                     break;
-                case 0x37:
+                case FISHING_RECORD_CATFISH:
                     ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x141);
                     break;
-                case 0x38:
+                case FISHING_RECORD_CARP:
                     ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x10a);
                     break;
-                case 0x39:
+                case FISHING_RECORD_COELACANTH:
                     ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0x69);
                     break;
-                case 0x3a:
+                case FISHING_RECORD_SQUID:
                     ::SetHeldActorGraphicIndex(&this->farmer->held_item, 0xff);
                     break;
                 }
