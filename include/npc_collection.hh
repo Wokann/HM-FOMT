@@ -69,7 +69,6 @@ struct ALIGN(4) WeddingDate
     u32 GetYear() const { return EncodedGameYear(encoded_year).GetYear(); }
 };
 
-
 // Saved at GameStateSaveImage +0x1CD4. The character-ID resolver independently
 // verifies these named members; construction order follows physical storage.
 struct GameStateSaveImage;
@@ -205,8 +204,6 @@ struct NpcCollection
     /* +474 */ u8 spouse_continues_family_work;
 };
 
-
-
 // ROM birthday bytes use season in bits 0-1 and a one-based day in bits 2-6.
 // The two bytes after the alternate date are natural record alignment.
 // Table dates store days 1-30; GameDate stores days 0-29. The encoded
@@ -225,7 +222,6 @@ struct CharacterNameEntry
     CharacterBirthdayDate birthday_code;
     CharacterBirthdayDate alternate_birthday_code;
 };
-
 
 extern char const gText_CharacterName_Lillia[];
 extern char const gText_CharacterName_Rick[];

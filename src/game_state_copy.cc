@@ -571,7 +571,6 @@ GameEventState::GameEventState(GameEventState const & other)
     wedding_anniversaries_elapsed = other.wedding_anniversaries_elapsed;
 }
 
-
 NpcCollection::NpcCollection(NpcCollection const & other)
     : paid_inn_order_count(other.paid_inn_order_count),
       unk_00_6(other.unk_00_6),

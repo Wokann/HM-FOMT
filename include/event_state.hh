@@ -22,7 +22,6 @@ struct GameEventVariableList {
     u16 values[3];
 };
 
-
 // Saved at +0x214C. Packed members follow the actual VarGet/VarSet
 // storage order and use the canonical fomt_constants.h names.
 // One-bit script fields keep the low bit of integer writes.
@@ -502,6 +501,5 @@ struct GameEventState {
     u32 festival_moon_viewing_partner_index : 3;
     u32 wedding_anniversaries_elapsed : 6;
 };
-
 
 #endif // EVENT_STATE_HH

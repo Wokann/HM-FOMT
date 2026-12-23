@@ -3227,7 +3227,6 @@ extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
     }
 }
 
-
 int ScriptEngine::VarGet(u32 variable_id)
 {
     ScriptEngine * const engine = this;
@@ -4449,7 +4448,6 @@ int ScriptEngine::VarGet(u32 variable_id)
     }
     return 0;
 }
-
 
 extern "C" void UpdateScriptRomanceEvent(ScriptEngine * engine, u16 event_id,
     i32 character, i32 value, u32 event_number, bool rival);
@@ -6578,7 +6576,5 @@ EC Animal * GetScriptAnimal(ScriptEngine * engine, i32 kind, i32 index)
     }
     return animal;
 }
-
-
 
 #include FOMT_TEXT_INCLUDE(script_engine.cc)

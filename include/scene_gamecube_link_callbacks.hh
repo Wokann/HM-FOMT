@@ -13,8 +13,6 @@ inline JoyBusLinkProtocol::JoyBusLinkProtocol()
     SetMode(0);
 }
 
-
-
 inline void GameCubeLinkUiCore::SetPhase(u32 next)
 {
     phase = next;
@@ -156,6 +154,5 @@ inline u32 GameCubeLinkUiCore::GetHeldKeys()
 {
     return ::GetHardwareHeldKeys(&this->state);
 }
-
 
 #endif // SCENE_GAMECUBE_LINK_CALLBACKS_HH

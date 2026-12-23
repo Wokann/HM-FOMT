@@ -93,7 +93,6 @@ GameScene::GameScene(GameStateSaveImage * image, GameSceneResumeRequest const & 
     controller->script_engine.SetScene(this);
 }
 
-
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 GameScene::GameScene(GameStateSaveImage * image)
 {
@@ -1476,10 +1475,6 @@ void RemoveNaturallyDeadLivestock(GameScene * scene)
     RemoveDeadLivestock(scene->state, LIVESTOCK_LIFE_STATE_DIED_NATURALLY);
 }
 
-
-
-
-
 void GameScene::BeginHoldingActorGraphic(i32 animation_id)
 {
     // The native player action consumes only the low 16 animation-ID bits.
@@ -1878,8 +1873,6 @@ i32 GameScene::GetContestAnimalIndex(i32 animal_kind)
     }
     return result;
 }
-
-
 
 void GameScene::OpenDoor(i32 door_index)
 {

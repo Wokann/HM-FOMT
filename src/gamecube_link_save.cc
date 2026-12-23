@@ -215,5 +215,4 @@ LinkCommunicationGameCode const gLinkCommunicationGameCodeGYW = {
     0x00000000,
 };
 
-
 }
