@@ -1,4 +1,3 @@
-#include "farm_status_graphics.h"
 #include "config.h"
 #include "constants/articles.h"
 #include "constants/calendar.h"
@@ -7,6 +6,7 @@
 #include "constants/name_entry.h"
 #include "constants/portraits.h"
 #include "constants/tools.h"
+#include "farm_status_graphics.h"
 #include "hardware_blend_owner.hh"
 #include "game_scene.hh"
 #include "money_account.hh"

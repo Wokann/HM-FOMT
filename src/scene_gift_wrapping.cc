@@ -1,4 +1,5 @@
 #include "config.h"
+#include "constants/animations.h"
 #include "hardware_blend_owner.hh"
 #include "hardware_input.hh"
 #include "game_state.hh"
@@ -69,7 +70,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
                 break;
             }
             if (item.IsWrapped())
-                icon = 0x160;
+                icon = GAME_MENU_ICON_WRAPPED_ITEM;
             right_panel->SetCellIcon(index, &gCommonIndexedResourceArchive, icon, 1);
         }
     }
@@ -81,7 +82,7 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
         {
             u16 icon = GetHeldFood(held_item).GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-                icon = 0x160;
+                icon = GAME_MENU_ICON_WRAPPED_ITEM;
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
@@ -89,15 +90,15 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
         {
             u16 icon = held_item->GetArticle().GetIconId();
             if (MakeRucksackItemFromHeldItem(held_item).IsWrapped())
-                icon = 0x160;
+                icon = GAME_MENU_ICON_WRAPPED_ITEM;
             right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, icon, 1);
             break;
         }
         case HELD_ITEM_KIND_DOG:
             if (save->dog.GetGrowthStage() == 0)
-                right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x3DA, 1);
+                right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_FARM_DOG_PUPPY_HELD, 1);
             else
-                right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x374, 1);
+                right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_FARM_DOG_HELD, 1);
             break;
         case HELD_ITEM_KIND_CHICKEN:
         {
@@ -106,14 +107,14 @@ void GiftWrappingSceneCore::DrawItems(u32 count)
             if (chicken != nullptr)
             {
                 if (chicken->GetGrowthStage() == 0)
-                    right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x73D, 1);
+                    right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICK_HELD, 1);
                 else
-                    right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, 0x734, 1);
+                    right_panel->SetHeaderIcon(&gActorIndexedResourceArchive, ANIMATION_CHICKEN_HELD, 1);
             }
             break;
         }
         case HELD_ITEM_KIND_BASKET:
-            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, 0x35, 1);
+            right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_BASKET, 1);
             break;
         case HELD_ITEM_KIND_ACTOR_GRAPHIC:
             break;
@@ -282,13 +283,13 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
     if (selection == 9)
     {
         TryWrapHeldItem(held_item);
-        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, 0x160, 1);
+        right_panel->SetHeaderIcon(&gCommonIndexedResourceArchive, GAME_MENU_ICON_WRAPPED_ITEM, 1);
     }
     else
     {
         rucksack->GetItemAt(GetItemIndex(selection, 0)).TryWrap();
         GameMenuSpritePanel * panel = right_panel.value;
-        panel->SetCellIcon(GetItemIndex(selection, 0), &gCommonIndexedResourceArchive, 0x160, 1);
+        panel->SetCellIcon(GetItemIndex(selection, 0), &gCommonIndexedResourceArchive, GAME_MENU_ICON_WRAPPED_ITEM, 1);
     }
     SubtractMoneyFromAccount(&save->money_account, 100);
     save->npcs.AddUnk00_6(1);
