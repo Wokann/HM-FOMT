@@ -124,6 +124,13 @@ enum ProductId
     PRODUCT_FLUORITE = 0x64,
     PRODUCT_AGATE = 0x65,
     PRODUCT_AMETHYST = 0x66,
+    PRODUCT_NONE = 0x67,
+};
+
+/* Number of physical product records, excluding the sentinel. 不含哨兵的产品记录数。 */
+enum ProductCount
+{
+    NUM_PRODUCTS = 0x67,
 };
 
 #endif // GUARD_MFOMT_CONSTANTS_PRODUCTS_H
