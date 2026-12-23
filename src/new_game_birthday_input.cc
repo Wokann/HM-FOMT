@@ -299,54 +299,6 @@ void MoveBirthdayInputCursor(NewGameBirthdayInputCore * core)
 
 #include FOMT_TEXT_INCLUDE(new_game_birthday_input.cc)
 
-#if defined(UNIFY_REGIONS)
-// Input columns address the keyboard. Glyph slots address the packed OBJ cells.
-enum {
-    BirthdayBlankGlyph = -1,
-    BirthdayFirstSeason = 10,
-#if defined(LANGUAGE_JP)
-    BirthdaySeasonStep = 1,
-    BirthdaySeasonCodes = 1,
-    BirthdaySeasonCells = 1,
-    BirthdayFirstSeasonX = 18,
-    BirthdaySeasonSpacing = 34,
-    BirthdaySelectedX = 144,
-    BirthdayCaptionX = 80,
-    BirthdayCaptionCells = 3,
-    BirthdayCaptionPriority = 1,
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-    BirthdaySeasonStep = 4,
-    BirthdaySeasonCodes = 6,
-    BirthdaySeasonCells = 3,
-    BirthdayFirstSeasonX = 0,
-    BirthdaySeasonSpacing = 64,
-    BirthdaySelectedX = 120,
-    BirthdayCaptionX = 8,
-    BirthdayCaptionCells = 6,
-    BirthdayCaptionPriority = 3,
-#endif
-    BirthdayDayTens = BirthdaySeasonCells,
-    BirthdayDayOnes = BirthdayDayTens + 1,
-    BirthdayAfterSeasons = BirthdayFirstSeason + NUM_SEASONS * BirthdaySeasonCells,
-    BirthdayAfterSeasonCodes = BirthdayFirstSeason + NUM_SEASONS * BirthdaySeasonCodes,
-#if defined(LANGUAGE_JP)
-    BirthdayCaption = BirthdayAfterSeasons,
-    BirthdayMonthLabel = BirthdayCaption + BirthdayCaptionCells,
-    BirthdayDayLabel = BirthdayMonthLabel + 2,
-    BirthdayPlaceholder = BirthdayDayLabel + 1,
-#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-    BirthdayPlaceholder = BirthdayAfterSeasons,
-    BirthdayCaption = BirthdayPlaceholder + 1,
-#endif
-};
-#elif defined(REGION_JP) || defined(REGION_DE)
-// The last glyph is reserved for the empty tens place of a single-digit day.
-enum { BirthdayBlankGlyph = ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - 1 };
-#elif defined(REGION_US) || defined(REGION_EU)
-// The English table reuses the first space in the six-slot "Fall  " field.
-enum { BirthdayBlankGlyph = 26 };
-#endif
-
 void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
 {
 #if defined(LANGUAGE_JP)
@@ -365,8 +317,8 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
     {
         core->season_column = core->cursor_column;
 #if defined(UNIFY_REGIONS)
-        i32 first = BirthdayFirstSeason + (core->season_column / BirthdaySeasonStep) * BirthdaySeasonCells;
-        for (i32 i = 0; i < BirthdaySeasonCells; ++i)
+        i32 first = BIRTHDAY_FIRST_SEASON + (core->season_column / BIRTHDAY_SEASON_STEP) * BIRTHDAY_SEASON_CELLS;
+        for (i32 i = 0; i < BIRTHDAY_SEASON_CELLS; ++i)
             core->glyphs[i].glyph_index = first + i;
 #elif defined(REGION_JP)
         core->glyphs[0].glyph_index = core->cursor_column + 10;
@@ -404,13 +356,13 @@ void UpdateBirthdayInputCursor(NewGameBirthdayInputCore * core)
         day_digits[0] = static_cast<i8>(core->day % 10);
         day_digits[1] = static_cast<i8>(core->day / 10);
 #if defined(UNIFY_REGIONS)
-        core->glyphs[BirthdayDayTens].glyph_index = day_digits[1] == 0 ? BirthdayBlankGlyph : day_digits[1];
-        core->glyphs[BirthdayDayOnes].glyph_index = day_digits[0];
+        core->glyphs[BIRTHDAY_DAY_TENS].glyph_index = day_digits[1] == 0 ? BIRTHDAY_BLANK_GLYPH : day_digits[1];
+        core->glyphs[BIRTHDAY_DAY_ONES].glyph_index = day_digits[0];
 #elif defined(REGION_JP)
-        core->glyphs[1].glyph_index = day_digits[1] == 0 ? BirthdayBlankGlyph : day_digits[1];
+        core->glyphs[1].glyph_index = day_digits[1] == 0 ? BIRTHDAY_BLANK_GLYPH : day_digits[1];
         core->glyphs[2].glyph_index = day_digits[0];
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-        core->glyphs[6].glyph_index = day_digits[1] == 0 ? BirthdayBlankGlyph : day_digits[1];
+        core->glyphs[6].glyph_index = day_digits[1] == 0 ? BIRTHDAY_BLANK_GLYPH : day_digits[1];
         core->glyphs[7].glyph_index = day_digits[0];
 #endif
     }
@@ -448,8 +400,8 @@ bool CancelBirthdayInputSelection(NewGameBirthdayInputCore * core)
             core->cursor_column = core->saved_season_column;
             core->cursor_row = 0;
 #if defined(UNIFY_REGIONS)
-            core->glyphs[BirthdayDayTens].glyph_index = BirthdayPlaceholder;
-            core->glyphs[BirthdayDayOnes].glyph_index = BirthdayPlaceholder;
+            core->glyphs[BIRTHDAY_DAY_TENS].glyph_index = BIRTHDAY_PLACEHOLDER;
+            core->glyphs[BIRTHDAY_DAY_ONES].glyph_index = BIRTHDAY_PLACEHOLDER;
 #elif defined(REGION_JP)
             core->glyphs[1].glyph_index = 19;
             core->glyphs[2].glyph_index = 19;
@@ -496,20 +448,20 @@ void InitializeBirthdayInputGraphics(NewGameBirthdayInputCore * core)
 #ifdef UNIFY_REGIONS
     u32 const first = core->glyph_tiles.GetTileIndex();
     u32 const stride = UiMenuGlyphCell::TileCount;
-    LoadUiSpriteGlyphs(first, gNewGameBirthdayInputGlyphs, BirthdayFirstSeason);
+    LoadUiSpriteGlyphs(first, gNewGameBirthdayInputGlyphs, BIRTHDAY_FIRST_SEASON);
     for (u32 i = 0; i < NUM_SEASONS; ++i) {
-        u32 const cell = BirthdayFirstSeason + i * BirthdaySeasonCells;
-        u32 const code = BirthdayFirstSeason + i * BirthdaySeasonCodes;
-        DrawUiSpriteLabel(first + cell * stride, BirthdaySeasonCells * 2,
-            gNewGameBirthdayInputGlyphs + code, BirthdaySeasonCodes);
+        u32 const cell = BIRTHDAY_FIRST_SEASON + i * BIRTHDAY_SEASON_CELLS;
+        u32 const code = BIRTHDAY_FIRST_SEASON + i * BIRTHDAY_SEASON_CODES;
+        DrawUiSpriteLabel(first + cell * stride, BIRTHDAY_SEASON_CELLS * 2,
+            gNewGameBirthdayInputGlyphs + code, BIRTHDAY_SEASON_CODES);
     }
-    u16 const * tail = gNewGameBirthdayInputGlyphs + BirthdayAfterSeasonCodes;
+    u16 const * tail = gNewGameBirthdayInputGlyphs + BIRTHDAY_AFTER_SEASON_CODES;
 #if defined(LANGUAGE_JP)
-    LoadUiSpriteGlyphs(first + BirthdayCaption * stride, tail, BirthdayPlaceholder - BirthdayCaption + 1);
+    LoadUiSpriteGlyphs(first + BIRTHDAY_CAPTION * stride, tail, BIRTHDAY_PLACEHOLDER - BIRTHDAY_CAPTION + 1);
 #elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
-    LoadUiSpriteGlyphs(first + BirthdayPlaceholder * stride, tail, 1);
-    DrawUiSpriteLabel(first + BirthdayCaption * stride, BirthdayCaptionCells * 2,
-        tail + 1, ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - BirthdayAfterSeasonCodes - 1);
+    LoadUiSpriteGlyphs(first + BIRTHDAY_PLACEHOLDER * stride, tail, 1);
+    DrawUiSpriteLabel(first + BIRTHDAY_CAPTION * stride, BIRTHDAY_CAPTION_CELLS * 2,
+        tail + 1, ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - BIRTHDAY_AFTER_SEASON_CODES - 1);
 #endif
 #else
     UiSpriteGlyphBuffer glyph;
@@ -562,23 +514,25 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
 {
     core->glyph_count = 0;
 #ifdef UNIFY_REGIONS
-    i32 const first = BirthdayFirstSeason + (core->season_column / BirthdaySeasonStep) * BirthdaySeasonCells;
-    for (i32 i = 0; i < BirthdaySeasonCells; ++i)
-        AppendBirthdayInputGlyph(core, BirthdaySelectedX + 16 * i, 8, first + i, 1);
+    i32 const first = BIRTHDAY_FIRST_SEASON + (core->season_column / BIRTHDAY_SEASON_STEP) * BIRTHDAY_SEASON_CELLS;
+    for (i32 i = 0; i < BIRTHDAY_SEASON_CELLS; ++i)
+        AppendBirthdayInputGlyph(core, BIRTHDAY_SELECTED_X + 16 * i, 8, first + i, 1);
     i32 const tens = core->day / 10;
-    AppendBirthdayInputGlyph(core, 192, 8, tens ? tens : BirthdayBlankGlyph, 1);
+    AppendBirthdayInputGlyph(core, 192, 8, tens ? tens : BIRTHDAY_BLANK_GLYPH, 1);
     AppendBirthdayInputGlyph(core, 192 + MENU_DIGIT_WIDTH * 8, 8, core->day % 10, 1);
-    for (i32 i = 0; i < BirthdayCaptionCells; ++i)
-        AppendBirthdayInputGlyph(core, BirthdayCaptionX + 16 * i, 8, BirthdayCaption + i, BirthdayCaptionPriority);
+    for (i32 i = 0; i < BIRTHDAY_CAPTION_CELLS; ++i)
+        AppendBirthdayInputGlyph(core, BIRTHDAY_CAPTION_X + 16 * i, 8, BIRTHDAY_CAPTION + i,
+            BIRTHDAY_CAPTION_PRIORITY);
 #if defined(LANGUAGE_JP)
-    AppendBirthdayInputGlyph(core, 160, 8, BirthdayMonthLabel, 1);
-    AppendBirthdayInputGlyph(core, 176, 8, BirthdayMonthLabel + 1, 1);
-    AppendBirthdayInputGlyph(core, 224, 8, BirthdayDayLabel, 1);
+    AppendBirthdayInputGlyph(core, 160, 8, BIRTHDAY_MONTH_LABEL, 1);
+    AppendBirthdayInputGlyph(core, 176, 8, BIRTHDAY_MONTH_LABEL + 1, 1);
+    AppendBirthdayInputGlyph(core, 224, 8, BIRTHDAY_DAY_LABEL, 1);
 #endif
     for (i32 season = 0; season < NUM_SEASONS; ++season) {
-        i32 const x = BirthdayFirstSeasonX + season * BirthdaySeasonSpacing;
-        for (i32 i = 0; i < BirthdaySeasonCells; ++i)
-            AppendBirthdayInputGlyph(core, x + 16 * i, 40, BirthdayFirstSeason + season * BirthdaySeasonCells + i, 3);
+        i32 const x = BIRTHDAY_FIRST_SEASON_X + season * BIRTHDAY_SEASON_SPACING;
+        for (i32 i = 0; i < BIRTHDAY_SEASON_CELLS; ++i)
+            AppendBirthdayInputGlyph(core, x + 16 * i, 40, BIRTHDAY_FIRST_SEASON + season
+                * BIRTHDAY_SEASON_CELLS + i, 3);
     }
 #else
 #if defined(REGION_JP)
@@ -606,7 +560,7 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     }
 #endif
 #if defined(REGION_JP)
-    title[1] = static_cast<i8>(core->day / 10) == 0 ? BirthdayBlankGlyph : static_cast<i8>(core->day / 10);
+    title[1] = static_cast<i8>(core->day / 10) == 0 ? BIRTHDAY_BLANK_GLYPH : static_cast<i8>(core->day / 10);
     title[2] = static_cast<i8>(core->day % 10);
     AppendBirthdayInputGlyph(core, 144, 8, title[0], 1);
     AppendBirthdayInputGlyph(core, 192, 8, title[1], 1);
@@ -619,7 +573,7 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
     for (int i = 0; i < 4; ++i)
         AppendBirthdayInputGlyph(core, 18 + i * 34, 40, i + 10, 3);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-    title[6] = static_cast<i8>(core->day / 10) == 0 ? BirthdayBlankGlyph : static_cast<i8>(core->day / 10);
+    title[6] = static_cast<i8>(core->day / 10) == 0 ? BIRTHDAY_BLANK_GLYPH : static_cast<i8>(core->day / 10);
     title[7] = static_cast<i8>(core->day % 10);
     for (int i = 0; i < 6; ++i)
         AppendBirthdayInputGlyph(core, 120 + i * 8, 8, title[i], 1);
@@ -650,15 +604,13 @@ void BuildBirthdayInputGlyphs(NewGameBirthdayInputCore * core)
         AppendBirthdayInputGlyph(core, i * 8 + 128, 40, i + 22, 3);
     for (int i = 0; i < 6; ++i)
         AppendBirthdayInputGlyph(core, i * 8 + 192, 40, i + 28, 3);
-    // Digits, four six-slot seasons and the underscore precede the caption.
-    enum { CaptionStart = 10 + 4 * 6 + 1 };
 #if defined(REGION_US) || defined(REGION_EU)
     int const caption_end = ARRAY_COUNT(gNewGameBirthdayInputGlyphs);
 #elif defined(REGION_DE)
-    int const caption_end = BirthdayBlankGlyph;
+    int const caption_end = BIRTHDAY_BLANK_GLYPH;
 #endif
-    for (int i = 0; i < caption_end - CaptionStart; ++i) {
-        AppendBirthdayInputGlyph(core, i * 8 + 8, 8, i + CaptionStart, 3);
+    for (int i = 0; i < caption_end - BIRTHDAY_CAPTION_START; ++i) {
+        AppendBirthdayInputGlyph(core, i * 8 + 8, 8, i + BIRTHDAY_CAPTION_START, 3);
     }
 #endif
 }
@@ -697,7 +649,7 @@ void RenderBirthdayInputSprites(NewGameBirthdayInputCore * core)
     attributes.mosaic = 1;
     for (i32 index = core->glyph_count - 1; index >= 0; --index) {
 #ifdef UNIFY_REGIONS
-        if (core->glyphs[index].glyph_index == BirthdayBlankGlyph)
+        if (core->glyphs[index].glyph_index == BIRTHDAY_BLANK_GLYPH)
             continue;
 #endif
         attributes.priority = core->glyphs[index].priority;

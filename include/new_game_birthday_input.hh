@@ -1,6 +1,7 @@
 #ifndef NEW_GAME_BIRTHDAY_INPUT_HH
 #define NEW_GAME_BIRTHDAY_INPUT_HH
 
+#include "constants/calendar.h"
 #include "prelude.h"
 #include "font_draw.hh"
 #include "gbaio.h"
@@ -15,6 +16,59 @@
 #include "ui_state.hh"
 #include "new_game_ui.hh"
 #include "utility/fixed_str.hh"
+
+#if defined(UNIFY_REGIONS)
+// Input columns address the keyboard. Glyph slots address the packed OBJ cells.
+enum {
+    BIRTHDAY_BLANK_GLYPH = -1,
+    BIRTHDAY_FIRST_SEASON = 10,
+#if defined(LANGUAGE_JP)
+    BIRTHDAY_SEASON_STEP = 1,
+    BIRTHDAY_SEASON_CODES = 1,
+    BIRTHDAY_SEASON_CELLS = 1,
+    BIRTHDAY_FIRST_SEASON_X = 18,
+    BIRTHDAY_SEASON_SPACING = 34,
+    BIRTHDAY_SELECTED_X = 144,
+    BIRTHDAY_CAPTION_X = 80,
+    BIRTHDAY_CAPTION_CELLS = 3,
+    BIRTHDAY_CAPTION_PRIORITY = 1,
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
+    BIRTHDAY_SEASON_STEP = 4,
+    BIRTHDAY_SEASON_CODES = 6,
+    BIRTHDAY_SEASON_CELLS = 3,
+    BIRTHDAY_FIRST_SEASON_X = 0,
+    BIRTHDAY_SEASON_SPACING = 64,
+    BIRTHDAY_SELECTED_X = 120,
+    BIRTHDAY_CAPTION_X = 8,
+    BIRTHDAY_CAPTION_CELLS = 6,
+    BIRTHDAY_CAPTION_PRIORITY = 3,
+#endif
+    BIRTHDAY_DAY_TENS = BIRTHDAY_SEASON_CELLS,
+    BIRTHDAY_DAY_ONES = BIRTHDAY_DAY_TENS + 1,
+    BIRTHDAY_AFTER_SEASONS = BIRTHDAY_FIRST_SEASON + NUM_SEASONS * BIRTHDAY_SEASON_CELLS,
+    BIRTHDAY_AFTER_SEASON_CODES = BIRTHDAY_FIRST_SEASON + NUM_SEASONS * BIRTHDAY_SEASON_CODES,
+#if defined(LANGUAGE_JP)
+    BIRTHDAY_CAPTION = BIRTHDAY_AFTER_SEASONS,
+    BIRTHDAY_MONTH_LABEL = BIRTHDAY_CAPTION + BIRTHDAY_CAPTION_CELLS,
+    BIRTHDAY_DAY_LABEL = BIRTHDAY_MONTH_LABEL + 2,
+    BIRTHDAY_PLACEHOLDER = BIRTHDAY_DAY_LABEL + 1,
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
+    BIRTHDAY_PLACEHOLDER = BIRTHDAY_AFTER_SEASONS,
+    BIRTHDAY_CAPTION = BIRTHDAY_PLACEHOLDER + 1,
+#endif
+};
+#elif defined(REGION_JP) || defined(REGION_DE)
+// The last glyph is reserved for the empty tens place of a single-digit day.
+#define BIRTHDAY_BLANK_GLYPH static_cast<i32>(ARRAY_COUNT(gNewGameBirthdayInputGlyphs) - 1)
+#elif defined(REGION_US) || defined(REGION_EU)
+// The English table reuses the first space in the six-slot "Fall  " field.
+enum { BIRTHDAY_BLANK_GLYPH = 26 };
+#endif
+
+#if !defined(UNIFY_REGIONS) && (defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE))
+// Digits, four six-slot seasons and the underscore precede the caption.
+enum { BIRTHDAY_CAPTION_START = 10 + NUM_SEASONS * 6 + 1 };
+#endif
 
 #pragma interface "new_game_birthday_input.hh"
 
