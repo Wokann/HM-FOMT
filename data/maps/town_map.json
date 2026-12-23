@@ -734,11 +734,11 @@
         },
         "MAP_SPRING_MINE_FLOOR_0": {
             "positionPixels": [40, 63],
-            "symbol": "gTownMapAreaLookupFallback_034To133"
+            "symbol": "gTownMapAreaLookupFallback_SpringMine"
         },
         "MAP_LAKE_MINE_FLOOR_0": {
             "positionPixels": [10, 79],
-            "symbol": "gTownMapAreaLookupFallback_134To233"
+            "symbol": "gTownMapAreaLookupFallback_LakeMine"
         }
     },
     "regionOrder": [
