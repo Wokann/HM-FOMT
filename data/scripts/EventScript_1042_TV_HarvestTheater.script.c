@@ -237,10 +237,10 @@ void EventScript_1042_TV_HarvestTheater(void)
     CloseTalkWindow();
     switch (var_0)
     {
-        case TELEVISION_INPUT_UP_WEATHER:
-        case TELEVISION_INPUT_DOWN_FARM_PROGRAM:
-        case TELEVISION_INPUT_RIGHT_NEWS:
-        case TELEVISION_INPUT_LEFT_VARIETY:
+        case TELEVISION_INPUT_UP:
+        case TELEVISION_INPUT_DOWN:
+        case TELEVISION_INPUT_LEFT:
+        case TELEVISION_INPUT_RIGHT:
             VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_0);
             JumpToScript(EventScript_0540_TV_EntertainmentChannel);
             break;

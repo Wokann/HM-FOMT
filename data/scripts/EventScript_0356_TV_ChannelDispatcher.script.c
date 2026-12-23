@@ -96,14 +96,14 @@ void EventScript_0356_TV_ChannelDispatcher(void)
             {
                 script_switch_compact (VarGet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT))
                 {
-                    case 0:
+                    case TELEVISION_INPUT_UP:
                         JumpToScript(EventScript_1057_TV_WeatherChannelForecast);
                         break;
-                    case 3:
+                    case TELEVISION_INPUT_RIGHT:
                         SetTelevisionProgram(TELEVISION_PROGRAM_CALENDAR);
                         JumpToScript(EventScript_1049_TV_Calendar_Program);
                         break;
-                    case 1:
+                    case TELEVISION_INPUT_DOWN:
                         if (VarGet(VAR_HOUR) < 12)
                         {
                             SetTelevisionProgram(TELEVISION_PROGRAM_LIFE_ON_THE_FARM_ADVANCED);
@@ -115,7 +115,7 @@ void EventScript_0356_TV_ChannelDispatcher(void)
                             JumpToScript(EventScript_1044_TV_LifeOnTheFarm_Beginner);
                         }
                         break;
-                    case 2:
+                    case TELEVISION_INPUT_LEFT:
                         if (VarGet(VAR_SEASON) == SEASON_SPRING && (VarGet(VAR_DAY) == DAY_01 || VarGet(VAR_DAY) == DAY_02 || VarGet(VAR_DAY) == DAY_03 || VarGet(VAR_DAY) == DAY_04 || VarGet(VAR_DAY) == DAY_05))
                         {
                             var_0 = RandomIntInclusive(0, 1);
@@ -179,10 +179,10 @@ void EventScript_0356_TV_ChannelDispatcher(void)
     CloseTalkWindow();
     switch (var_1)
     {
-        case TELEVISION_INPUT_UP_WEATHER:
-        case TELEVISION_INPUT_DOWN_FARM_PROGRAM:
-        case TELEVISION_INPUT_RIGHT_NEWS:
-        case TELEVISION_INPUT_LEFT_VARIETY:
+        case TELEVISION_INPUT_UP:
+        case TELEVISION_INPUT_DOWN:
+        case TELEVISION_INPUT_LEFT:
+        case TELEVISION_INPUT_RIGHT:
             VarSet(VAR_SHARED_CALLED_SCRIPT_ARGUMENT, var_1);
             JumpToScript(EventScript_0540_TV_EntertainmentChannel);
             break;
