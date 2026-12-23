@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include "constants/fishing.h"
+#include "constants/object_icons.h"
 #include "config.h"
 #include "fishing_results_data.hh"
 
@@ -56,15 +57,15 @@ u32 FishingRecords::GetMaximumSize(u32 index) const {
 }
 
 // The fishing records page resolves these icons through the common object archive.
-u32 FishingRecords::GetKingFishIconId(u32 index) const {
+u32 FishingRecords::GetKingFishRecordIconId(u32 index) const {
     switch (index) {
-    default: return 0xFC;
-    case FISHING_RECORD_JAPANESE_HUCHEN: return 0xFC;
-    case FISHING_RECORD_MONKFISH: return 0xF9;
-    case FISHING_RECORD_CATFISH: return 0xFE;
-    case FISHING_RECORD_CARP: return 0xFD;
-    case FISHING_RECORD_COELACANTH: return 0xFA;
-    case FISHING_RECORD_SQUID: return 0xFB;
+    default:
+    case FISHING_RECORD_JAPANESE_HUCHEN: return ICON_KING_FISH_RECORD_JAPANESE_HUCHEN;
+    case FISHING_RECORD_MONKFISH: return ICON_KING_FISH_RECORD_MONKFISH;
+    case FISHING_RECORD_CATFISH: return ICON_KING_FISH_RECORD_CATFISH;
+    case FISHING_RECORD_CARP: return ICON_KING_FISH_RECORD_CARP;
+    case FISHING_RECORD_COELACANTH: return ICON_KING_FISH_RECORD_COELACANTH;
+    case FISHING_RECORD_SQUID: return ICON_KING_FISH_RECORD_SQUID;
     }
 }
 
