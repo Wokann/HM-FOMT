@@ -65,10 +65,10 @@ struct UiTextTileBuffer {
             x, y, text);
     }
 
-    // A label owns the whole cell. Short translations need no padding.
     void DrawLabel(char const * text)
     {
 #ifdef UNIFY_REGIONS
+        // A label owns the whole cell. Short translations need no padding.
         Clear();
 #endif
         DrawString(0, 0, text);
