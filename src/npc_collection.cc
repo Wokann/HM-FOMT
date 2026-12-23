@@ -233,7 +233,7 @@ Npc const * NpcCollection::GetNpc(u32 character_id) const
     }
 }
 
-Bachelorette const * NpcCollection::GetBachelorette(u32 character_id) const
+MarriageCandidate const * NpcCollection::GetMarriageCandidate(u32 character_id) const
 {
     switch (character_id) {
     default: return nullptr;
@@ -480,7 +480,7 @@ Npc * NpcCollection::GetNpc(u32 character_id)
     }
 }
 
-Bachelorette * NpcCollection::GetBachelorette(u32 character_id)
+MarriageCandidate * NpcCollection::GetMarriageCandidate(u32 character_id)
 {
     switch (character_id) {
     default: return nullptr;
@@ -670,7 +670,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             }
             affection /= 8;
             while (popuri.method_0809E4BC() <= 4
-                && affection >= gUnk_BacheloretteLoveThresholds00[popuri.method_0809E4BC()]) {
+                && affection >= gPopuriLoveThresholds[popuri.method_0809E4BC()]) {
                 popuri.AddLove(2500);
                 popuri.method_0809E550();
             }
@@ -679,7 +679,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     if (mary.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_MARY)) {
         u32 value = library_second_floor_visit_count;
         while (mary.method_0809E4BC() <= 4
-            && value >= gUnk_BacheloretteLoveThresholds01[mary.method_0809E4BC()]) {
+            && value >= gMaryLoveThresholds[mary.method_0809E4BC()]) {
             mary.AddLove(2500);
             mary.method_0809E550();
         }
@@ -687,7 +687,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     if (karen.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_KAREN)) {
         u32 value = unk_00_6;
         while (karen.method_0809E4BC() <= 4
-            && value >= gUnk_BacheloretteLoveThresholds02[karen.method_0809E4BC()]) {
+            && value >= gKarenLoveThresholds[karen.method_0809E4BC()]) {
             karen.AddLove(2500);
             karen.method_0809E550();
         }
@@ -695,7 +695,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     if (elli.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_ELLI)) {
         u32 value = GetFarmerConsecutiveZeroFatigueDays(farmer);
         while (elli.method_0809E4BC() <= 4
-            && value >= gUnk_BacheloretteLoveThresholds03[elli.method_0809E4BC()]) {
+            && value >= gElliLoveThresholds[elli.method_0809E4BC()]) {
             elli.AddLove(2500);
             elli.method_0809E550();
         }
@@ -703,7 +703,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     if (ann.method_0809E4BC() <= 4 && (!married || spouse == ENTITY_ANN)) {
         u32 value = paid_inn_order_count;
         while (ann.method_0809E4BC() <= 4
-            && value >= gAnnInnOrderLoveThresholds[ann.method_0809E4BC()]) {
+            && value >= gAnnLoveThresholds[ann.method_0809E4BC()]) {
             ann.AddLove(2500);
             ann.method_0809E550();
         }
@@ -731,7 +731,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
             }
         }
         u32 average = friendship / count;
-        while (unk_02_6 <= 4 && average >= gUnk_BacheloretteLoveThresholds05[unk_02_6]) {
+        while (unk_02_6 <= 4 && average >= gAverageFriendshipLoveThresholds[unk_02_6]) {
             if (!married || spouse == ENTITY_POPURI) popuri.AddLove(2500);
             if (!married || spouse == ENTITY_MARY) mary.AddLove(2500);
             if (!married || spouse == ENTITY_KAREN) karen.AddLove(2500);
@@ -808,7 +808,7 @@ void NpcCollection::ApplyDroppedItemFriendshipPenalty(Location const & location,
             case ENTITY_ELLI:
             case ENTITY_ANN:
             case ENTITY_HARVEST_GODDESS:
-                GetBachelorette(id)->SubtractLove(200);
+                GetMarriageCandidate(id)->SubtractLove(200);
                 break;
             }
         }

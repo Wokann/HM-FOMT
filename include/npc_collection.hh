@@ -2,7 +2,7 @@
 #define NPC_COLLECTION_HH
 
 #include "constants/calendar.h"
-#include "bachelorette.hh"
+#include "marriage_candidate.hh"
 #include "child.hh"
 #include "gotz.hh"
 #include "harvest_sprite.hh"
@@ -96,11 +96,11 @@ struct NpcCollection
     // Object lookups return null for unsupported IDs. The child requires
     // has_child, and harvest-sprite slot indices are 0-6.
     Npc const * GetNpc(u32 character_id) const;
-    Bachelorette const * GetBachelorette(u32 character_id) const;
+    MarriageCandidate const * GetMarriageCandidate(u32 character_id) const;
     HarvestSprite const * GetHarvestSpriteByCharacterId(u32 character_id) const;
     ActorLocation GetNpcLocation(u32 character_id) const;
     Npc * GetNpc(u32 character_id);
-    Bachelorette * GetBachelorette(u32 character_id);
+    MarriageCandidate * GetMarriageCandidate(u32 character_id);
     HarvestSprite * GetHarvestSpriteByCharacterId(u32 character_id);
     HarvestSprite * GetHarvestSpriteByIndex(u32 index);
     HarvestSprite const * GetHarvestSpriteByIndex(u32 index) const;
@@ -161,7 +161,7 @@ struct NpcCollection
     /* +030 */ NpcCollectionLocations locations;
     /* +070 */ Npc lillia;
     /* +084 */ Npc rick;
-    /* +098 */ Bachelorette popuri;
+    /* +098 */ MarriageCandidate popuri;
     /* +0B0 */ Npc barley;
     /* +0C4 */ Npc may;
     /* +0D8 */ Saibara saibara;
@@ -170,26 +170,26 @@ struct NpcCollection
     /* +118 */ Npc manna;
     /* +12C */ Npc basil;
     /* +140 */ Npc anna;
-    /* +154 */ Bachelorette mary;
+    /* +154 */ MarriageCandidate mary;
     /* +16C */ Npc thomas;
     /* +180 */ Npc harris;
     /* +194 */ Npc ellen;
     /* +1A8 */ Npc stu;
     /* +1BC */ Npc jeff;
     /* +1D0 */ Npc sasha;
-    /* +1E4 */ Bachelorette karen;
+    /* +1E4 */ MarriageCandidate karen;
     /* +1FC */ Npc doctor;
-    /* +210 */ Bachelorette elli;
+    /* +210 */ MarriageCandidate elli;
     /* +228 */ Npc carter;
     /* +23C */ Npc cliff;
     /* +250 */ Npc doug;
-    /* +264 */ Bachelorette ann;
+    /* +264 */ MarriageCandidate ann;
     /* +27C */ Npc kai;
     /* +290 */ Gotz gotz;
     /* +2A8 */ Npc zack;
     /* +2BC */ Npc won;
     /* +2D0 */ Npc gourmet;
-    /* +2E4 */ Bachelorette harvest_goddess;
+    /* +2E4 */ MarriageCandidate harvest_goddess;
     /* +2FC */ Npc kappa;
     /* +310 */ Van van;
     /* +328 */ Npc lou;

@@ -1,22 +1,20 @@
-#ifndef BACHELORETTE_HH
-#define BACHELORETTE_HH
+#ifndef MARRIAGE_CANDIDATE_HH
+#define MARRIAGE_CANDIDATE_HH
 
 #include "prelude.h"
 
 #include "npc.hh"
 
-// Six five-stage threshold rows consumed by NpcCollection::DayUpdate.
-// The meanings of its three saved unk counters are not yet established.
-extern u8 const gUnk_BacheloretteLoveThresholds00[];
-extern u8 const gUnk_BacheloretteLoveThresholds01[];
-extern u8 const gUnk_BacheloretteLoveThresholds02[];
-extern u8 const gUnk_BacheloretteLoveThresholds03[];
-extern u8 const gAnnInnOrderLoveThresholds[];
-extern u8 const gUnk_BacheloretteLoveThresholds05[];
+extern u8 const gPopuriLoveThresholds[];
+extern u8 const gMaryLoveThresholds[];
+extern u8 const gKarenLoveThresholds[];
+extern u8 const gElliLoveThresholds[];
+extern u8 const gAnnLoveThresholds[];
+extern u8 const gAverageFriendshipLoveThresholds[];
 
-struct Bachelorette : public Npc
+struct MarriageCandidate : public Npc
 {
-    Bachelorette(ActorLocation const & location);
+    MarriageCandidate(ActorLocation const & location);
 
     u32 GetLove() const;
     u32 GetPlayerEventCount() const;
@@ -40,4 +38,4 @@ struct Bachelorette : public Npc
     /* +17 */ u32 unk_17_4 : 3;
 };
 
-#endif // BACHELORETTE_HH
+#endif // MARRIAGE_CANDIDATE_HH

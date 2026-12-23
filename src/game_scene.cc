@@ -470,7 +470,7 @@ void GameScene::TalkShowHeartIndicator(u32 id)
     if (current->talk_window.Get() != nullptr &&
         current->save->display_options.show_portrait &&
         id != ENTITY_HARVEST_GODDESS) {
-        Bachelorette * girl = current->save->npcs.GetBachelorette(id);
+        MarriageCandidate * girl = current->save->npcs.GetMarriageCandidate(id);
         if (girl != nullptr) {
             u32 love = girl->GetLove();
             u32 heart;

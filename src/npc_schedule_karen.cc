@@ -63,7 +63,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
             return 7;
         return 6;
     }
-    Bachelorette const * karen = characters.GetBachelorette(ENTITY_KAREN);
+    MarriageCandidate const * karen = characters.GetMarriageCandidate(ENTITY_KAREN);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && karen != nullptr && karen->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_karen_visit_event_state != 2)

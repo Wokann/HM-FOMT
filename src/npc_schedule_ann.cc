@@ -57,7 +57,7 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
             return 3;
         return 4;
     }
-    Bachelorette const * ann = save.npcs.GetBachelorette(ENTITY_ANN);
+    MarriageCandidate const * ann = save.npcs.GetMarriageCandidate(ENTITY_ANN);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && ann != nullptr && ann->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_ann_visit_event_state != 2)

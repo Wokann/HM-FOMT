@@ -50,7 +50,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
             return 4;
         return 3;
     }
-    Bachelorette const * elli = characters.GetBachelorette(ENTITY_ELLI);
+    MarriageCandidate const * elli = characters.GetMarriageCandidate(ENTITY_ELLI);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && elli != nullptr && elli->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save->event_state.winter_thanksgiving_elli_visit_event_state != 2)

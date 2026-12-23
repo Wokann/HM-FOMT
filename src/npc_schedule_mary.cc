@@ -54,7 +54,7 @@ extern "C" u32 SelectMarySchedule(GameStateSaveImage const * context)
         }
         return 4;
     }
-    Bachelorette const * mary = characters.GetBachelorette(ENTITY_MARY);
+    MarriageCandidate const * mary = characters.GetMarriageCandidate(ENTITY_MARY);
     if (season == SEASON_WINTER && day == DAY_14 && spouse == 0
         && mary != nullptr && mary->GetLove() >= LOVE_HEART_PURPLE_MIN
         && save.event_state.winter_thanksgiving_mary_visit_event_state != 2)

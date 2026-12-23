@@ -272,7 +272,7 @@ FarmStatusOverviewPage::FarmStatusOverviewPage(ScrollMenu * owner, GameStateSave
 
     if (save_image->npcs.IsMarried()) {
         u32 character = save_image->npcs.GetSpouseCharacterId();
-        Bachelorette const * spouse = save_image->npcs.GetBachelorette(character);
+        MarriageCandidate const * spouse = save_image->npcs.GetMarriageCandidate(character);
         switch (character) {
         case ENTITY_POPURI:
             icon.tiles = gFarmStatusPopuriPortraitTiles;

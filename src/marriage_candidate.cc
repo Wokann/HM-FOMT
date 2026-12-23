@@ -1,34 +1,33 @@
-#include "bachelorette.hh"
+#include "marriage_candidate.hh"
 
 #include <stdlib.h> // rand
 
 // Each row is indexed by the five-stage counter in NpcCollection::DayUpdate.
-// Keep the unknown saved-counter meanings distinct from the verified callers.
-u8 const gUnk_BacheloretteLoveThresholds00[] = {
+u8 const gPopuriLoveThresholds[] = {
     0x96, 0xB4, 0xD2, 0xE6, 0xFF,
 };
 
-u8 const gUnk_BacheloretteLoveThresholds01[] = {
+u8 const gMaryLoveThresholds[] = {
     0x1E, 0x3C, 0x5A, 0x78, 0x96,
 };
 
-u8 const gUnk_BacheloretteLoveThresholds02[] = {
+u8 const gKarenLoveThresholds[] = {
     0x14, 0x28, 0x3C, 0x50, 0x64,
 };
 
-u8 const gUnk_BacheloretteLoveThresholds03[] = {
+u8 const gElliLoveThresholds[] = {
     0x0F, 0x1E, 0x2D, 0x3C, 0x4B,
 };
 
-u8 const gAnnInnOrderLoveThresholds[] = {
+u8 const gAnnLoveThresholds[] = {
     0x0A, 0x14, 0x1E, 0x28, 0x32,
 };
 
-u8 const gUnk_BacheloretteLoveThresholds05[] = {
+u8 const gAverageFriendshipLoveThresholds[] = {
     0x5A, 0x82, 0xAA, 0xD2, 0xFA,
 };
 
-Bachelorette::Bachelorette(ActorLocation const & location)
+MarriageCandidate::MarriageCandidate(ActorLocation const & location)
     : Npc(location)
 {
     love = 0;
@@ -39,37 +38,37 @@ Bachelorette::Bachelorette(ActorLocation const & location)
     unk_17_4 = 0;
 }
 
-u32 Bachelorette::GetLove() const
+u32 MarriageCandidate::GetLove() const
 {
     return love;
 }
 
-u32 Bachelorette::GetPlayerEventCount() const
+u32 MarriageCandidate::GetPlayerEventCount() const
 {
     return player_events;
 }
 
-u32 Bachelorette::GetDaysSincePlayerEvent_bugged() const
+u32 MarriageCandidate::GetDaysSincePlayerEvent_bugged() const
 {
     return days_since_rival_event;
 }
 
-u32 Bachelorette::GetRivalEventCount() const
+u32 MarriageCandidate::GetRivalEventCount() const
 {
     return rival_events;
 }
 
-u32 Bachelorette::GetDaysSinceRivalEvent() const
+u32 MarriageCandidate::GetDaysSinceRivalEvent() const
 {
     return days_since_rival_event;
 }
 
-u32 Bachelorette::method_0809E4BC() const
+u32 MarriageCandidate::method_0809E4BC() const
 {
     return unk_17_4;
 }
 
-void Bachelorette::AddLove(int amount)
+void MarriageCandidate::AddLove(int amount)
 {
     u32 total = love + amount;
 
@@ -82,17 +81,17 @@ void Bachelorette::AddLove(int amount)
     love = total;
 }
 
-void Bachelorette::SubtractLove(int amount)
+void MarriageCandidate::SubtractLove(int amount)
 {
     AddLove(-amount);
 }
 
-void Bachelorette::SetLove(int amount)
+void MarriageCandidate::SetLove(int amount)
 {
     love = amount;
 }
 
-void Bachelorette::PlayerEventUpdate()
+void MarriageCandidate::PlayerEventUpdate()
 {
     if (player_events < 6)
     {
@@ -101,7 +100,7 @@ void Bachelorette::PlayerEventUpdate()
     }
 }
 
-void Bachelorette::RivalEventUpdate()
+void MarriageCandidate::RivalEventUpdate()
 {
     if (rival_events < 5)
     {
@@ -110,7 +109,7 @@ void Bachelorette::RivalEventUpdate()
     }
 }
 
-void Bachelorette::method_0809E550()
+void MarriageCandidate::method_0809E550()
 {
     if (unk_17_4 < 5)
     {
@@ -118,7 +117,7 @@ void Bachelorette::method_0809E550()
     }
 }
 
-void Bachelorette::DayUpdate(bool decay_love, u32 arg_01)
+void MarriageCandidate::DayUpdate(bool decay_love, u32 arg_01)
 {
     if (HasBeenSpokenToToday())
         AddLove(200);
