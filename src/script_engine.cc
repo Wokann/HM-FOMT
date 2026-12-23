@@ -805,7 +805,7 @@ int ScriptEngine::OnCall(int id)
     }
     case ScriptCall::GetPlayerHeldToolStackCount: {
         ToolStack const & held_tool = engine->save->farmer.held_tool;
-        i32 amount = -1;
+        i32 amount = ITEM_TOOL_STACK_NOT_PRESENT;
         if (!held_tool.IsEmpty())
             amount = held_tool.GetAmount();
         engine->stack.Push(amount);
@@ -6637,7 +6637,7 @@ EC bool HasScriptArticle(ScriptEngine * engine, u32 article_id)
             return true;
     }
     u32 slot = engine->save->farmer.rucksack.GetFirstSlotWithArticle(article_id);
-    if (slot != static_cast<u32>(-1))
+    if (slot != RUCKSACK_SLOT_NOT_FOUND)
         return true;
     Shelf * shelf = engine->save->farm.farm_house.GetShelf();
     if (shelf != nullptr && shelf->GetFirstSlotWith(article_id) != slot)
@@ -6655,7 +6655,7 @@ EC bool HasScriptFood(ScriptEngine * engine, u32 food_id)
             return true;
     }
     u32 slot = engine->save->farmer.rucksack.GetFirstSlotWithFood(food_id);
-    if (slot != static_cast<u32>(-1))
+    if (slot != RUCKSACK_SLOT_NOT_FOUND)
         return true;
     Fridge * fridge = engine->save->farm.farm_house.GetFridge();
     if (fridge != nullptr && fridge->GetFirstSlotWith(food_id) != slot)
@@ -6674,7 +6674,7 @@ EC bool HasScriptTool(ScriptEngine * engine, u32 tool_id)
     }
     GameStateSaveImage * const & saved_state = engine->save;
     u32 slot = saved_state->farmer.rucksack.GetFirstSlotWithTool(tool_id);
-    if (slot != static_cast<u32>(-1))
+    if (slot != RUCKSACK_SLOT_NOT_FOUND)
         return true;
     if (saved_state->farm.farm_house.tool_chest.GetFirstSlotWith(tool_id) != slot)
         return true;
