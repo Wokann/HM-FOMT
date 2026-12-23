@@ -41,7 +41,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_PromptSelectEligibleShee
     "darf nicht krank, trächtig\r\n"
     "oder geschoren sein. {Press}";
 
-const char gText_FestivalEvent_SheepFestival_Invitation_ThomasRespondsToDeclinedEntry[] =
+const char gText_FestivalEvent_SheepFestival_Invitation_BarleyRespondsToDeclinedEntry[] =
     "Wirklich? Und\r\n"
     "ich dachte, dein Schaf hat\r\n"
     "eine gute Chance...{Press}";
@@ -56,7 +56,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_NoEligibleAdultSheep[] =
     "Schaf, aber ich hoffe, du \r\n"
     "kommst zum Zusehen!{Press}";
 
-const char gText_FestivalEvent_SheepFestival_Invitation_ThomasTakesSelectedSheepForEntry[] =
+const char gText_FestivalEvent_SheepFestival_Invitation_BarleyTakesSelectedSheepForEntry[] =
     "Ich bringe dieses hier\r\n"
     "dann mit mir. Vergiss\r\n"
     "morgen nicht zu kommen.{Press}";

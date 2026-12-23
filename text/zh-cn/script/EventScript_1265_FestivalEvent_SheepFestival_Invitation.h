@@ -40,7 +40,7 @@ const char gText_FestivalEvent_SheepFestival_Invitation_PromptSelectEligibleShee
     "但生病和怀孕的，\r\n"
     "以及剪了毛的羊可不行哦。{Press}";
 
-const char gText_FestivalEvent_SheepFestival_Invitation_ThomasRespondsToDeclinedEntry[] =
+const char gText_FestivalEvent_SheepFestival_Invitation_BarleyRespondsToDeclinedEntry[] =
     "是吗，\r\n"
     "我还觉得{Player}的羊\r\n"
     "应该会很棒呢。{Press}";
@@ -55,6 +55,6 @@ const char gText_FestivalEvent_SheepFestival_Invitation_NoEligibleAdultSheep[] =
     "那么，{Player}。\r\n"
     "我明天会等着你的。{Press}";
 
-const char gText_FestivalEvent_SheepFestival_Invitation_ThomasTakesSelectedSheepForEntry[] =
+const char gText_FestivalEvent_SheepFestival_Invitation_BarleyTakesSelectedSheepForEntry[] =
     "那么，我就把这家伙带走了。\r\n"
     "明天一定要来啊。{Press}";
