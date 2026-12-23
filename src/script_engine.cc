@@ -2,6 +2,7 @@
 #include "constants/articles.h"
 #include "constants/blacksmith.h"
 #include "constants/calendar.h"
+#include "constants/characters.h"
 #include "constants/entities.h"
 #include "fomt_callables.h"
 #include "constants/events.h"
@@ -1669,47 +1670,47 @@ int ScriptEngine::OnCall(int id)
         return SCRIPT_CONTINUE;
     }
     case ScriptCall::SelectMoonViewingPartner: {
-        enum { NO_PARTNER = 100 };
-        u32 partner = NO_PARTNER;
+        u32 partner = MOON_VIEWING_NO_PARTNER_ENTITY;
         if (engine->save->npcs.GetSpouseCharacterId() == 0) {
-            u16 love[5];
+            u16 love[MOON_VIEWING_CANDIDATE_COUNT];
             if (engine->save->npcs.popuri.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4)
-                love[0] = engine->save->npcs.popuri.GetLove();
+                love[MOON_VIEWING_CANDIDATE_POPURI] = engine->save->npcs.popuri.GetLove();
             else
-                love[0] = 0;
+                love[MOON_VIEWING_CANDIDATE_POPURI] = 0;
             if (engine->save->npcs.mary.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4)
-                love[1] = engine->save->npcs.mary.GetLove();
+                love[MOON_VIEWING_CANDIDATE_MARY] = engine->save->npcs.mary.GetLove();
             else
-                love[1] = 0;
+                love[MOON_VIEWING_CANDIDATE_MARY] = 0;
             if (engine->save->npcs.karen.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4)
-                love[2] = engine->save->npcs.karen.GetLove();
+                love[MOON_VIEWING_CANDIDATE_KAREN] = engine->save->npcs.karen.GetLove();
             else
-                love[2] = 0;
+                love[MOON_VIEWING_CANDIDATE_KAREN] = 0;
             if (engine->save->npcs.elli.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4)
-                love[3] = engine->save->npcs.elli.GetLove();
+                love[MOON_VIEWING_CANDIDATE_ELLI] = engine->save->npcs.elli.GetLove();
             else
-                love[3] = 0;
+                love[MOON_VIEWING_CANDIDATE_ELLI] = 0;
             if (engine->save->npcs.ann.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4)
-                love[4] = engine->save->npcs.ann.GetLove();
+                love[MOON_VIEWING_CANDIDATE_ANN] = engine->save->npcs.ann.GetLove();
             else
-                love[4] = 0;
-            i32 best = -1;
-            u32 highest_love = 30000;
+                love[MOON_VIEWING_CANDIDATE_ANN] = 0;
+            i32 best = MOON_VIEWING_CANDIDATE_NONE;
+            u32 highest_love = LOVE_HEART_GREEN_MIN;
             i32 candidate = 0;
-            for (; candidate < 5; ++candidate) {
+            for (; candidate < MOON_VIEWING_CANDIDATE_COUNT; ++candidate) {
                 if (love[candidate] > highest_love) {
                     best = candidate;
                     highest_love = love[candidate];
-                } else if (love[candidate] == highest_love && (best == -1 || ((rand() >> 8) & 1) == 0)) {
+                } else if (love[candidate] == highest_love
+                    && (best == MOON_VIEWING_CANDIDATE_NONE || ((rand() >> 8) & 1) == 0)) {
                     best = candidate;
                 }
             }
             switch (best) {
-            case 0: partner = ENTITY_POPURI; break;
-            case 1: partner = ENTITY_MARY; break;
-            case 2: partner = ENTITY_KAREN; break;
-            case 3: partner = ENTITY_ELLI; break;
-            case 4: partner = ENTITY_ANN; break;
+            case MOON_VIEWING_CANDIDATE_POPURI: partner = ENTITY_POPURI; break;
+            case MOON_VIEWING_CANDIDATE_MARY: partner = ENTITY_MARY; break;
+            case MOON_VIEWING_CANDIDATE_KAREN: partner = ENTITY_KAREN; break;
+            case MOON_VIEWING_CANDIDATE_ELLI: partner = ENTITY_ELLI; break;
+            case MOON_VIEWING_CANDIDATE_ANN: partner = ENTITY_ANN; break;
             }
         } else {
             switch (engine->save->npcs.GetSpouseCharacterId()) {
@@ -1720,7 +1721,7 @@ int ScriptEngine::OnCall(int id)
             case ENTITY_ANN: partner = ENTITY_ANN; break;
             }
         }
-        if (partner == NO_PARTNER)
+        if (partner == MOON_VIEWING_NO_PARTNER_ENTITY)
             partner = ENTITY_POPURI;
         switch (partner) {
         case ENTITY_KAREN:
