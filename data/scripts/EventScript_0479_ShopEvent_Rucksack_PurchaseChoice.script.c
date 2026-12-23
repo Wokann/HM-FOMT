@@ -18,7 +18,7 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
         SetTalkPortrait(TALK_PORTRAIT_JEFF_NORMAL);
         SetTalkNameplateCharacter(ENTITY_JEFF);
         ShowTalkMessage(gText_ShopEvent_Rucksack_PurchaseChoice_WelcomeWantToBuyARucksack);
-        if (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_SMALL)
+        if (VarGet(VAR_PLAYER_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_SMALL)
         {
             if (GetMoney() >= 3000)
             {
@@ -46,7 +46,7 @@ void EventScript_0479_ShopEvent_Rucksack_PurchaseChoice(void)
         }
         else
         {
-            if (VarGet(VAR_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_MEDIUM)
+            if (VarGet(VAR_PLAYER_RUCKSACK_UPGRADE_LEVEL) == RUCKSACK_UPGRADE_MEDIUM)
             {
                 if (GetMoney() >= 5000)
                 {

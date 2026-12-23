@@ -3259,9 +3259,9 @@ int ScriptEngine::VarGet(u32 variable_id)
         return GetFarmerMaxStamina(engine->save->farmer);
     case VAR_PLAYER_FATIGUE:
         return GetFarmerFatigue(engine->save->farmer);
-    case VAR_HAS_MYSTIC_BERRY:
+    case VAR_PLAYER_HAS_MYSTIC_BERRY:
         return HasFarmerMysticBerry(engine->save->farmer);
-    case VAR_STORED_LUMBER:
+    case VAR_FARM_STORED_LUMBER:
         return engine->save->farm.GetStoredLumberCount();
     case VAR_BARN_STORED_FODDER:
         return engine->save->farm.barn.GetStoredBushelCount();
@@ -3275,51 +3275,51 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->farm.coop.GetUpgradeLevel();
     case VAR_BARN_UPGRADE_LEVEL:
         return engine->save->farm.barn.GetUpgradeLevel();
-    case VAR_HAS_MOUNTAIN_COTTAGE:
+    case VAR_COTTAGE_MOUNTAIN_OWNED:
         return engine->save->HasMountainCottage();
-    case VAR_HAS_TOWN_COTTAGE:
+    case VAR_COTTAGE_TOWN_OWNED:
         return engine->save->HasTownCottage();
-    case VAR_HAS_SEASIDE_COTTAGE:
+    case VAR_COTTAGE_SEASIDE_OWNED:
         return engine->save->HasSeasideCottage();
-    case VAR_HAS_BATHROOM:
+    case VAR_FARMHOUSE_HAS_BATHROOM:
         return engine->save->farm.farm_house.HasBathroom();
-    case VAR_HAS_REFRIGERATOR:
+    case VAR_FARMHOUSE_HAS_REFRIGERATOR:
         return engine->save->farm.farm_house.GetFridge() != nullptr;
-    case VAR_HAS_SHELF:
+    case VAR_FARMHOUSE_HAS_SHELF:
         return engine->save->farm.farm_house.GetShelf() != nullptr;
-    case VAR_HAS_CARPET:
+    case VAR_FARMHOUSE_HAS_CARPET:
         return engine->save->farm.farm_house.HasCarpet();
-    case VAR_HAS_LARGE_BED:
+    case VAR_FARMHOUSE_HAS_LARGE_BED:
         return engine->save->farm.farm_house.HasLargeBed();
-    case VAR_HAS_MIRROR:
+    case VAR_FARMHOUSE_HAS_MIRROR:
         return engine->save->farm.farm_house.HasMirror();
-    case VAR_HAS_CLOCK:
+    case VAR_FARMHOUSE_HAS_CLOCK:
         return engine->save->farm.farm_house.HasClock();
-    case VAR_HAS_VASE:
+    case VAR_FARMHOUSE_HAS_VASE:
         return engine->save->farm.farm_house.HasVase();
-    case VAR_HAS_RECORD_PLAYER:
+    case VAR_FARMHOUSE_HAS_RECORD_PLAYER:
         return engine->save->farm.farm_house.GetRecordPlayer() != nullptr;
-    case VAR_HAS_KITCHEN:
+    case VAR_FARMHOUSE_HAS_KITCHEN:
         return engine->save->farm.farm_house.HasKitchen();
-    case VAR_HAS_KITCHEN_KNIFE:
+    case VAR_KITCHEN_HAS_KNIFE:
         return engine->save->farm.farm_house.HasKitchenKnife();
-    case VAR_HAS_KITCHEN_FRYING_PAN:
+    case VAR_KITCHEN_HAS_FRYING_PAN:
         return engine->save->farm.farm_house.HasKitchenFryingPan();
-    case VAR_HAS_KITCHEN_POT:
+    case VAR_KITCHEN_HAS_POT:
         return engine->save->farm.farm_house.HasKitchenPot();
-    case VAR_HAS_KITCHEN_MIXER:
+    case VAR_KITCHEN_HAS_MIXER:
         return engine->save->farm.farm_house.HasKitchenMixer();
-    case VAR_HAS_KITCHEN_WHISK:
+    case VAR_KITCHEN_HAS_WHISK:
         return engine->save->farm.farm_house.HasKitchenWhisk();
-    case VAR_HAS_KITCHEN_ROLLING_PIN:
+    case VAR_KITCHEN_HAS_ROLLING_PIN:
         return engine->save->farm.farm_house.HasKitchenRollingPin();
-    case VAR_HAS_KITCHEN_OVEN:
+    case VAR_KITCHEN_HAS_OVEN:
         return engine->save->farm.farm_house.HasKitchenOven();
-    case VAR_HAS_KITCHEN_SEASONING_SET:
+    case VAR_KITCHEN_HAS_SEASONING_SET:
         return engine->save->farm.farm_house.HasKitchenSeasoningSet();
-    case VAR_HAS_STOCKING:
+    case VAR_FARMHOUSE_HAS_STOCKING:
         return engine->save->farm.farm_house.HasStocking();
-    case VAR_RUCKSACK_UPGRADE_LEVEL:
+    case VAR_PLAYER_RUCKSACK_UPGRADE_LEVEL:
         return engine->save->farmer.rucksack.GetUpgradeLevel();
     case VAR_DOG_GROWTH_STAGE:
         return engine->save->dog.GetGrowthStage();
@@ -3327,7 +3327,7 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->dog.GetAffection();
     case VAR_PLAYER_STEP_COUNT:
         return engine->save->farmer.GetStepCount();
-    case VAR_STOCKING_ARTICLE_ID:
+    case VAR_FARMHOUSE_STOCKING_ARTICLE_ID:
         return engine->save->farm.farm_house.GetStockingArticleId();
     case VAR_ZACK_EMPTY_SHIPPING_BIN_ADVICE_CYCLE:
         return engine->save->npcs.GetZackEmptyBinAdviceCycle();
@@ -3355,27 +3355,27 @@ int ScriptEngine::VarGet(u32 variable_id)
             return 0;
         return child->GetBirthday().GetDay() + 1;
     }
-    case VAR_BUGGED_KAREN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
+    case VAR_KAREN_FINAL_PLAYER_EVENT_RIVAL_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_KAREN, false);
-    case VAR_BUGGED_POPURI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
+    case VAR_POPURI_FINAL_PLAYER_EVENT_RIVAL_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_POPURI, false);
-    case VAR_BUGGED_MARY_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
+    case VAR_MARY_FINAL_PLAYER_EVENT_RIVAL_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_MARY, false);
-    case VAR_BUGGED_ELLI_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
+    case VAR_ELLI_FINAL_PLAYER_EVENT_RIVAL_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ELLI, false);
-    case VAR_BUGGED_ANN_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
+    case VAR_ANN_FINAL_PLAYER_EVENT_RIVAL_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ANN, false);
-    case VAR_BUGGED_HARVEST_GODDESS_FINAL_PLAYER_EVENT_TIMER_READS_RIVAL_TIMER:
+    case VAR_HARVEST_GODDESS_FINAL_PLAYER_EVENT_RIVAL_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_HARVEST_GODDESS, false);
-    case VAR_DAYS_SINCE_KAREN_FINAL_RIVAL_EVENT:
+    case VAR_KAREN_FINAL_RIVAL_EVENT_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_KAREN, true);
-    case VAR_DAYS_SINCE_POPURI_FINAL_RIVAL_EVENT:
+    case VAR_POPURI_FINAL_RIVAL_EVENT_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_POPURI, true);
-    case VAR_DAYS_SINCE_MARY_FINAL_RIVAL_EVENT:
+    case VAR_MARY_FINAL_RIVAL_EVENT_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_MARY, true);
-    case VAR_DAYS_SINCE_ELLI_FINAL_RIVAL_EVENT:
+    case VAR_ELLI_FINAL_RIVAL_EVENT_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ELLI, true);
-    case VAR_DAYS_SINCE_ANN_FINAL_RIVAL_EVENT:
+    case VAR_ANN_FINAL_RIVAL_EVENT_DAYS:
         return GetScriptDaysSinceFinalRomanceEvent(engine, ENTITY_ANN, true);
     case VAR_DAYS_SINCE_PREGNANCY_EVENT: {
         GameEventState const & event = engine->save->event_state;
@@ -3394,7 +3394,7 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->npcs.GetWeddingDate().date.GetDay() + 1;
     case VAR_SPOUSE_CONTINUES_FAMILY_WORK:
         return engine->save->npcs.spouse_continues_family_work;
-    case VAR_HAS_HORSE:
+    case VAR_HORSE_PRESENT:
         return engine->save->farm.GetHorse() != nullptr;
     case VAR_HORSE_GROWTH_STAGE: {
         Horse * horse = engine->save->farm.GetHorse();
@@ -4460,7 +4460,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         if (value == 0 && save->farm.HasBeehiveHoney())
             save->farm.ClearBeehiveHoney();
         break;
-    case VAR_STORED_LUMBER: {
+    case VAR_FARM_STORED_LUMBER: {
         i32 const delta = static_cast<u32>(value) - save->farm.GetStoredLumberCount();
         if (delta >= 0)
             save->farm.AddStoredLumber(delta);
@@ -4493,7 +4493,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
             child->SetCanWalk();
         break;
     }
-    case VAR_HAS_VASE:
+    case VAR_FARMHOUSE_HAS_VASE:
         if (!save->farm.farm_house.HasVase() && value != 0)
             save->farm.farm_house.AddVase();
         break;
@@ -4527,12 +4527,12 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
                 scene->ClearContestAnimal(ANIMAL_KIND_HORSE);
         }
         break;
-    case VAR_HAS_STOCKING:
+    case VAR_FARMHOUSE_HAS_STOCKING:
         save->farm.farm_house.AddStocking();
         if (scene != nullptr)
             scene->RefreshFarmhouseStocking();
         break;
-    case VAR_STOCKING_ARTICLE_ID:
+    case VAR_FARMHOUSE_STOCKING_ARTICLE_ID:
         save->farm.farm_house.SetStockingArticleId(value);
         if (scene != nullptr)
             scene->RefreshFarmhouseStocking();

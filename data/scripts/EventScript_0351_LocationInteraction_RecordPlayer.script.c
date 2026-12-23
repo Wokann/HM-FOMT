@@ -7,7 +7,7 @@
 void EventScript_0351_LocationInteraction_RecordPlayer(void)
 {
     int var_0, var_1;
-    if (VarGet(VAR_HAS_RECORD_PLAYER) == TRUE)
+    if (VarGet(VAR_FARMHOUSE_HAS_RECORD_PLAYER) == TRUE)
     {
         var_0 = FALSE;
         if (!IsPlayerHoldingNothing() && GetPlayerHeldItemKind() == HELD_ITEM_KIND_ARTICLE)

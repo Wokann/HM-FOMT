@@ -48,7 +48,7 @@ void EventScript_0572_NPCEvent_Kappa_CucumberOffering(void)
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_ITEM_OBTAINED);
             ObtainMysticBerry();
             VarSet(VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE, EVENT_LIFECYCLE_COMPLETED);
-            VarSet(VAR_HAS_MYSTIC_BERRY, TRUE);
+            VarSet(VAR_PLAYER_HAS_MYSTIC_BERRY, TRUE);
         }
         else
         {

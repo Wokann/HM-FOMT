@@ -16,7 +16,7 @@ void EventScript_0322_CollectibleEvent_Library2FBookshelfJewelOfTruth(void)
         }
         else
         {
-            if (VarGet(VAR_HAS_SHELF) == TRUE)
+            if (VarGet(VAR_FARMHOUSE_HAS_SHELF) == TRUE)
             {
                 if (IsPlayerHoldingNothing() == TRUE)
                 {
