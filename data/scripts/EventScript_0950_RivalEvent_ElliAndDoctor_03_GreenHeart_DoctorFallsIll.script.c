@@ -72,7 +72,7 @@ void EventScript_0950_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll(void
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_HAPPY);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
-    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToAWife);
+    ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern);
     SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
     SetTalkNameplateCharacter(ENTITY_DOCTOR);
     ShowTalkMessage(gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorSaysElliWillMakeAGoodWife);

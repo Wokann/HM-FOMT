@@ -74,7 +74,7 @@ void EventScript_0795_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe(void)
     SetTalkNameplateCharacter(ENTITY_KAI);
     ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCustomerCount);
     SetTalkPortrait(TALK_PORTRAIT_KAI_AFRAID);
-    ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingShouldAttractCustomers);
+    ShowTalkMessage(gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine);
     CloseTalkWindow();
     OpenTalkWindow();
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);

@@ -105,12 +105,12 @@ const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipFirstC
     "Boo...baa....boo...{Press}";
 
 #ifndef UNIFY_REGIONS
-const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse_2[] =
+const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation[] =
     "Bibaaa!{Press}";
 #endif
 
 #ifndef UNIFY_REGIONS
-const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse_2[] =
+const char gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation[] =
     "Da?...{Press}";
 #endif
 

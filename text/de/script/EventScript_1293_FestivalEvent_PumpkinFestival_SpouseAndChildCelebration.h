@@ -55,7 +55,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryInv
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInvitesFamilyToEatSweets[] =
     "Iss jetzt auf!{Press}";
 
-const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets[] =
+const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities[] =
     "Mir ist schlecht von den \r\n"
     "vielen Süßigkeiten...ich \r\n"
     "fühle schon die {Press}\r\n"

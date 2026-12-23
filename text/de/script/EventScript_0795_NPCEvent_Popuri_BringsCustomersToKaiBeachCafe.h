@@ -10,7 +10,7 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCust
     "Mir egal, aber so ist \r\n"
     "es eben. {Press}";
 
-const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingShouldAttractCustomers[] =
+const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine[] =
     "Warum wohl...?\r\n"
     "Ich denke, ich koche gut.{Press}";
 

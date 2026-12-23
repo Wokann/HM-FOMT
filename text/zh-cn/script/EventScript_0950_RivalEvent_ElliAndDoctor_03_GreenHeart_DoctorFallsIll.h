@@ -33,7 +33,7 @@ const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_ElliSaysS
     "要是勉强自己的话，\r\n"
     "我会发火的哦。{Press}";
 
-const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorComparesEllisConcernToAWife[] =
+const char gText_RivalEvent_ElliAndDoctor_03_GreenHeart_DoctorFallsIll_DoctorRespondsToEllisConcern[] =
     "嗯，我知道啦。\r\n"
     "你这说得好像是我老婆一样。{Press}";
 

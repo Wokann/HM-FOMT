@@ -16,14 +16,14 @@ void EventScript_1168_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor(void)
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_YouShouldDrinkMilkEverydayYou);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorRecommendsDailyMilk);
     }
     else
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_DOCTOR_NORMAL);
         SetTalkNameplateCharacter(ENTITY_DOCTOR);
-        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoYouThinkYouHaveA);
+        ShowTalkMessage(gText_FestivalEvent_CowFestival_PreJudgingDialogue_Doctor_DoctorAsksCowContestConfidence);
     }
     CloseTalkWindow();
     if (WasNpcSpokenToToday(ENTITY_DOCTOR) == FALSE)

@@ -76,7 +76,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HowCanYou
     "gedankenlos sein! Und ich\r\n"
     "habe dich auch gemocht!{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_TheGodsWillSurelyPunishYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment[] =
     "Die Götter werden dich\r\n"
     "bestrafen, wenn du dich\r\n"
     "weiter so benimmst!{Press}";
@@ -86,7 +86,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouToo
     "verstehen, was die Leute\r\n"
     "so sauer macht!?...{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedOfYourselfYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed[] =
     "Schämst du dich \r\n"
     "nicht selber für dich?\r\n"
     "Das solltest du!{Press}";
@@ -97,7 +97,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IveEvenHe
     "Du solltest dich wirklich\r\n"
     "schämen!{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToArouseEven[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval[] =
     "Du hast es geschafft, sogar\r\n"
     "mich wütend zu machen.\r\n"
     "Bessere dich schleunigst!{Press}";

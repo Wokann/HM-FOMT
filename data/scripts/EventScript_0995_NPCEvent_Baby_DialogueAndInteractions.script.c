@@ -1033,7 +1033,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                             ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantDislikedGiftOrYoungChildLowFriendshipRepeatResponse_2);
+                            ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantLowFriendshipRepeatConversation);
 #endif
                         }
                     }
@@ -1047,7 +1047,7 @@ void EventScript_0995_NPCEvent_Baby_DialogueAndInteractions(void)
 #if defined(UNIFY_REGIONS) || defined(REGION_JP)
                                 ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse);
 #elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
-                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantHatedGiftResponse_2);
+                                ShowTalkMessage(gText_NPCEvent_Baby_DialogueAndInteractions_InfantMediumFriendshipFirstConversation);
 #endif
                             }
                             else

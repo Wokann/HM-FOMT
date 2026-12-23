@@ -313,7 +313,7 @@ void EventScript_0819_NPCEvent_TownResidents_GoldenLumberAngerConfrontation(void
         OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_CARTER);
         SetTalkPortrait(TALK_PORTRAIT_CARTER_ANGRY);
-        ShowTalkMessage(gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_TheGodsWillSurelyPunishYou);
+        ShowTalkMessage(gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment);
         CloseTalkWindow();
         ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
         SetEntityFacing(ENTITY_CARTER, FACING_UP);
@@ -353,7 +353,7 @@ void EventScript_0819_NPCEvent_TownResidents_GoldenLumberAngerConfrontation(void
         OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_ZACK);
         SetTalkPortrait(TALK_PORTRAIT_ZACK_ANGRY);
-        ShowTalkMessage(gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedOfYourselfYou);
+        ShowTalkMessage(gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed);
         CloseTalkWindow();
         ShowEntityEmote(ENTITY_PLAYER, ENTITY_EMOTE_THINKING, FALSE);
         SetEntityFacing(ENTITY_ZACK, FACING_UP);
@@ -398,7 +398,7 @@ void EventScript_0819_NPCEvent_TownResidents_GoldenLumberAngerConfrontation(void
         OpenTalkWindow();
         SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-        ShowTalkMessage(gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToArouseEven);
+        ShowTalkMessage(gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval);
         CloseTalkWindow();
         SetEntityFacing(ENTITY_HARVEST_GODDESS, FACING_DOWN);
         SetEntityAnimation(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_LEVITATE);

@@ -13,7 +13,7 @@ const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Nic
     "Wo willst du denn hin?{Press}?";
 #endif
 
-const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantTakeYourEyesOff[] =
+const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantLeaveBabyAlone[] =
     "Du kannst den Blick nicht \r\n"
     "von {Baby} abwenden.{Press}";
 

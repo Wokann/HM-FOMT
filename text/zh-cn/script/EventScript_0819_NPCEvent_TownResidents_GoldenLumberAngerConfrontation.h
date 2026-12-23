@@ -70,7 +70,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HowCanYou
     "真不像样！\r\n"
     "{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_TheGodsWillSurelyPunishYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_CarterWarnsOfPunishment[] =
     "再继续这样做的话，\r\n"
     "你说不定会遭天谴的！{Press}";
 
@@ -78,7 +78,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_AreYouToo
     "你这小子……\r\n"
     "不被人骂就理解不了吗？{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ArentYouEmbarrassedOfYourselfYou[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_ZackAsksIfPlayerIsAshamed[] =
     "给我适可而止！\r\n"
     "不觉得不好意思吗？\r\n"
     "{Press}";
@@ -89,7 +89,7 @@ const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_IveEvenHe
     "你呀，到底在想什么？\r\n"
     "知耻一点。{Press}";
 
-const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_YouHaveManagedToArouseEven[] =
+const char gText_NPCEvent_TownResidents_GoldenLumberAngerConfrontation_HarvestGoddessDemandsRemoval[] =
     "哎呀～\r\n"
     "你真是做了件夸张的事呢。\r\n"
     "神也在发怒哦。{Press}\p"

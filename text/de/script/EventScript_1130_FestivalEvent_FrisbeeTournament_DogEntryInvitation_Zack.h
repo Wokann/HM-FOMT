@@ -28,10 +28,10 @@ const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_AdultDo
 const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog[] =
     "Mitmachen.";
 
-const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_DontCompete[] =
+const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceDecline[] =
     "Nicht mitmachen.";
 
-const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_InThatCaseIllTakeHim[] =
+const char gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ZackTakesEnteredDog[] =
     "Wenn das so ist, nehme\r\n"
     "ich ihn jetzt mit. {Press}";
 

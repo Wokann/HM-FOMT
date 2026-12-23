@@ -52,7 +52,7 @@ const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_MaryInv
 const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_ElliInvitesFamilyToEatSweets[] =
     "じゃ、どうぞ。{Press}";
 
-const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerOvereatsPumpkinSweets[] =
+const char gText_FestivalEvent_PumpkinFestival_SpouseAndChildCelebration_PlayerWorriesAboutCavities[] =
     "甘いものを食べすぎたなぁ。\r\n"
     "虫歯にならなきゃいいけど…{Press}";
 

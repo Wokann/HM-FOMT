@@ -54,7 +54,7 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
 #endif
         CloseTalkWindow();
         OpenTalkWindow();
-        var_0 = Show2TalkChoices(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog, gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_DontCompete);
+        var_0 = Show2TalkChoices(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceEnterDog, gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ChoiceDecline);
         switch (var_0)
         {
             case CHOICE_OPTION_1:
@@ -83,7 +83,7 @@ void EventScript_1130_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack(vo
                 OpenTalkWindow();
                 SetTalkPortrait(TALK_PORTRAIT_ZACK_HAPPY);
                 SetTalkNameplateCharacter(ENTITY_ZACK);
-                ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_InThatCaseIllTakeHim);
+                ShowTalkMessage(gText_FestivalEvent_FrisbeeTournament_DogEntryInvitation_Zack_ZackTakesEnteredDog);
                 CloseTalkWindow();
                 SetEntityFacing(ENTITY_ZACK, FACING_RIGHT);
                 SetEntityAnimation(ENTITY_ZACK, ANIMATION_ZACK_WALK);

@@ -10,7 +10,7 @@ const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiAcceptsLowCust
     "いいって、気にしなくてもさ。\r\n"
     "本当のことなんだから。{Press}";
 
-const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingShouldAttractCustomers[] =
+const char gText_NPCEvent_Popuri_BringsCustomersToKaiBeachCafe_KaiSaysHisCookingTastesFine[] =
     "うーん…\r\n"
     "味は悪くはないと思うんだけど\r\n"
     "な…{Press}";

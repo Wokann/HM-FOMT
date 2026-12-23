@@ -182,7 +182,7 @@ void EventScript_0341_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoic
                                                     if (VarGet(VAR_HARVEST_GODDESS_CHILD_FIRST_STEPS_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
                                                     {
                                                         OpenTalkWindow();
-                                                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantTakeYourEyesOff);
+                                                        ShowTalkMessage(gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantLeaveBabyAlone);
                                                         CloseTalkWindow();
                                                         return;
                                                     }

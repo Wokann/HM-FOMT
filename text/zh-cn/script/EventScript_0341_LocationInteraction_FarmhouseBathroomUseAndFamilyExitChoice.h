@@ -5,7 +5,7 @@ const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_Pla
     "{Player}亲，\r\n"
     "你要去哪里？{Press}";
 
-const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantTakeYourEyesOff[] =
+const char gText_LocationInteraction_FarmhouseBathroomUseAndFamilyExitChoice_YouCantLeaveBabyAlone[] =
     "眼睛离开的话\r\n"
     "会很担心{Baby}……{Press}";
 

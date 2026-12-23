@@ -1,4 +1,4 @@
-const char gText_ShopEvent_Clinic_ExaminationChoice_Table[] =
+const char gText_ShopEvent_Clinic_ExaminationChoice_ReceptionDesk[] =
     "Table{Press}";
 
 const char gText_ShopEvent_Clinic_ExaminationChoice_ExaminationPrice[] =
