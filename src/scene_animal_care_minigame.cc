@@ -73,7 +73,7 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
+    blend.object->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
@@ -103,8 +103,8 @@ SceneTransitionOwner HarvestSpriteAnimalCareCore::Run()
     if (!blend.object->IsLinked()) {
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = SPRITE_GAME_BLEND_STEP;
-            fade.blend.End(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
     }
@@ -740,7 +740,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     HardwareBlendObject * fade = blend.object;
                     if (!blend.IsQueued()) {
                         {
-                            u32 step = SPRITE_GAME_BLEND_STEP;
+                            u32 step = BLEND_STEP_NORMAL;
                             HardwareBlendController * controller = &fade->blend;
                             controller->End(step, 1, true);
                         }
@@ -752,7 +752,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                     {
                         HardwareBlendObject * fade = blend.object;
-                        u32 step = SPRITE_GAME_BLEND_STEP;
+                        u32 step = BLEND_STEP_NORMAL;
                         fade->blend.Begin(step, 1, true);
                     }
                     GetHardwareCommandList(&state)->Append(blend.object);

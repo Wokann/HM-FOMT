@@ -105,7 +105,7 @@ void RunNewGameMenuOpeningBlend(HardwareContext * core)
 {
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject fade(GetHardwareDisplayState(&core->state));
-    fade.blend.Begin(0x889, 1, 1);
+    fade.blend.Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(&fade);
     while (fade.IsLinked())
         UpdateHardwareFrame(core);
@@ -115,7 +115,7 @@ void RunNewGameMenuClosingBlend(HardwareContext * core)
 {
     GetHardwareDisplayState(&core->state)->SetBlendControl(BLDCNT_TGT1_ALL);
     HardwareBlendObject fade(GetHardwareDisplayState(&core->state));
-    fade.blend.End(0x889, 1, 1);
+    fade.blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(&fade);
     while (fade.IsLinked())
         UpdateHardwareFrame(core);

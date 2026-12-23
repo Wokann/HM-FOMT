@@ -81,7 +81,7 @@ SceneTransitionOwner HarvestSpriteWateringCore::Run()
     HardwareDisplayState * display = GetHardwareDisplayState(&this->state);
     HardwareDisplayRegisterValue control(BLDCNT_TGT1_ALL);
     display->SetBlendControl(control);
-    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
+    blend.object->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     ConfigureDifficulty();
     ResetState();
@@ -117,8 +117,8 @@ SceneTransitionOwner HarvestSpriteWateringCore::Run()
     if (!blend.object->IsLinked()) {
         {
             HardwareBlendObject & fade = *blend.object;
-            i16 step = SPRITE_GAME_BLEND_STEP;
-            fade.blend.End(step, 1, 1);
+            i16 step = BLEND_STEP_NORMAL;
+            fade.blend.End(step, BLEND_MODE_LIGHTEN, 1);
         }
         GetHardwareCommandList(&this->state)->Append(blend.object);
     }
@@ -632,14 +632,14 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                     core->ResetState();
                     ClearWateringInstructionCells(core);
                     if (!core->blend.IsQueued()) {
-                        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
+                        core->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                         GetHardwareCommandList(&core->state)->Append(core->blend.object);
                     }
                     while (core->blend.IsQueued())
                         UpdateHardwareFrame(core);
                     HardwareBlendObject * fade = core->blend.object;
-                    i16 step = SPRITE_GAME_BLEND_STEP;
-                    fade->Begin(step, 1, 1);
+                    i16 step = BLEND_STEP_NORMAL;
+                    fade->Begin(step, BLEND_MODE_LIGHTEN, 1);
                     GetHardwareCommandList(&core->state)->Append(core->blend.object);
                 }
             } else if (page == WATERING_LESSON_ORDERED_WATERING) {
@@ -1438,7 +1438,7 @@ extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * cor
                 core->demonstration_state = WATERING_FADE_OUT;
                 HardwareBlendObject * blend = core->blend.object;
                 if (!core->blend.IsQueued()) {
-                    blend->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
+                    blend->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
                     HardwareLinkedList * commands = GetHardwareCommandList(&core->state);
                     commands->Append(core->blend.object);
                 }
@@ -1469,7 +1469,7 @@ void HarvestSpriteWateringCore::PrepareRound()
     cursor_column = 2;
     cell_offset_y = 0;
     cell_offset_x = 0;
-    blend.object->Begin(SPRITE_GAME_BLEND_STEP, 1, 1);
+    blend.object->Begin(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&this->state)->Append(blend.object);
     DrawWateringMinigameFrame(this);
     music_player_2.Start(AUDIO_SFX_MINIGAME_TIME_UP);
@@ -1586,7 +1586,7 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
 
     if (core->phase == WATERING_DEMONSTRATION) {
         if (!core->blend.IsQueued()) {
-            core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1);
+            core->blend.End(BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(core->blend.object);
         }
         while (core->blend.IsQueued()) {
@@ -1594,8 +1594,8 @@ extern "C" void RunWateringMinigameTimeUp(HarvestSpriteWateringCore * core)
             DrawWateringMinigameFrame(core);
         }
         HardwareBlendObject * fade_in = core->blend.object;
-        i16 step = SPRITE_GAME_BLEND_STEP;
-        fade_in->blend.Begin(step, 1, 1);
+        i16 step = BLEND_STEP_NORMAL;
+        fade_in->blend.Begin(step, BLEND_MODE_LIGHTEN, 1);
         GetHardwareCommandList(&core->state)->Append(core->blend.object);
         {
             IndexedResourceHandle * shadow = core->sprite_5F0_handle.Get();

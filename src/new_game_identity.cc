@@ -64,7 +64,7 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
 
     HardwareBlendOwner owner(new HardwareBlendObject(
         GetHardwareDisplayState(&core->state)));
-    BeginHardwareBlend(&owner.object->blend, 0x889, 1, 1);
+    BeginHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
     GetHardwareCommandList(&core->state)->Append(owner.object);
 
     i16 phase = 0;
@@ -86,7 +86,7 @@ SceneTransitionOwner RunNewGameIdentityCore(NewGameIdentityCore * core)
                 phase = 2;
             break;
         case 2:
-            EndHardwareBlend(&owner.object->blend, 0x889, 1, 1);
+            EndHardwareBlend(&owner.object->blend, BLEND_STEP_NORMAL, BLEND_MODE_LIGHTEN, 1);
             GetHardwareCommandList(&core->state)->Append(owner.object);
             phase = 3;
             break;

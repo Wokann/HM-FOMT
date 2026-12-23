@@ -49,8 +49,8 @@ SceneTransitionOwner StaffCreditsCore::Run()
     music_player_0.Start(AUDIO_BGM_CREDITS);
     {
         HardwareBlendObject & fade = *blend.object;
-        i16 step = 0x889;
-        fade.blend.Begin(step, 1, 0);
+        i16 step = BLEND_STEP_NORMAL;
+        fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 0);
     }
     GetHardwareCommandList(&this->state)->Append(blend.object);
     i32 finished = 0;
@@ -84,8 +84,8 @@ SceneTransitionOwner StaffCreditsCore::Run()
                 picture_scroll_q16 = static_cast<u32>(picture_scroll_y) << 16;
                 {
                     HardwareBlendObject & fade = *blend.object;
-                    i16 step = 0x889;
-                    fade.blend.End(step, 1, 0);
+                    i16 step = BLEND_STEP_NORMAL;
+                    fade.blend.End(step, BLEND_MODE_LIGHTEN, 0);
                 }
                 GetHardwareCommandList(&this->state)->Append(blend.object);
                 phase = 7;
@@ -100,8 +100,8 @@ SceneTransitionOwner StaffCreditsCore::Run()
                     DISPCNT_BG1_ON | DISPCNT_BG2_ON | DISPCNT_OBJ_1D_MAP);
                 {
                     HardwareBlendObject & fade = *blend.object;
-                    i16 step = 0x889;
-                    fade.blend.Begin(step, 1, 0);
+                    i16 step = BLEND_STEP_NORMAL;
+                    fade.blend.Begin(step, BLEND_MODE_LIGHTEN, 0);
                 }
                 GetHardwareCommandList(&this->state)->Append(blend.object);
             }
@@ -135,8 +135,8 @@ SceneTransitionOwner StaffCreditsCore::Run()
         case 5:
             {
                 HardwareBlendObject & fade = *blend.object;
-                i16 step = 0x889;
-                fade.blend.End(step, 1, 0);
+                i16 step = BLEND_STEP_NORMAL;
+                fade.blend.End(step, BLEND_MODE_LIGHTEN, 0);
             }
             GetHardwareCommandList(&this->state)->Append(blend.object);
             phase = 6;
