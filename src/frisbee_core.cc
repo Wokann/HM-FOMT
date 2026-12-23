@@ -2,6 +2,7 @@
 #include "graphics/minigame_frisbee_interface_layout.h"
 #include "constants/animations.h"
 #include "constants/articles.h"
+#include "constants/object_icons.h"
 #include "constants/songs.h"
 #include "allocation_failure.hh"
 #include "frisbee_core.hh"
@@ -112,7 +113,7 @@ FrisbeeCore::FrisbeeCore(GameStateSaveImage * image, bool is_contest)
       player_sprite(&actor_archive, ANIMATION_PLAYER_FRISBEE_INITIAL),
       dog_sprite(&actor_archive, ANIMATION_FARM_DOG_IDLE_RIGHT),
       interface_sprite(&interface_archive, 0), direction_arrow_sprite(&direction_arrow_archive, 0),
-      shadow_sprite(&actor_archive, ANIMATION_SHADOW_SMALL_ANIMAL), disc_sprite(&common_archive, 201),
+      shadow_sprite(&actor_archive, ANIMATION_SHADOW_SMALL_ANIMAL), disc_sprite(&common_archive, ICON_ARTICLE_FRISBEE),
       dog_dust_sprite(&dust_puff_archive, 1), disc_landing_sprite(&dust_puff_archive, 2),
       contest_marker_sprite(&actor_archive, ANIMATION_FESTIVAL_CONTESTANT_1_WIN_UP),
       emotion_bubble_sprite(&emotion_bubble_archive, 2),
@@ -925,33 +926,33 @@ extern "C" i32 UpdateFrisbeeRound(FrisbeeCore * core)
             }
             break;
         case FRISBEE_DISC_REST:
-            ResolveIndexedResourceHandle(&core->disc_sprite.resource, 0xC9);
+            ResolveIndexedResourceHandle(&core->disc_sprite.resource, ICON_ARTICLE_FRISBEE);
             break;
         case FRISBEE_DISC_CARRIED:
         {
             i32 anim;
             core->disc_x = core->dog_x;
             core->disc_y = core->dog_y;
-            anim = 0xB9;
+            anim = ICON_DOG_FRISBEE_STATIONARY_5;
             switch (core->dog_animation_id)
             {
                 case ANIMATION_FARM_DOG_STATIONARY_5:
-                    anim = 0xB9;
+                    anim = ICON_DOG_FRISBEE_STATIONARY_5;
                     break;
                 case ANIMATION_FARM_DOG_STATIONARY_5_RIGHT:
-                    anim = 0xBC;
+                    anim = ICON_DOG_FRISBEE_STATIONARY_5_RIGHT;
                     break;
                 case ANIMATION_FARM_DOG_WALK_RIGHT:
-                    anim = 0xB0;
+                    anim = ICON_DOG_FRISBEE_WALK_RIGHT;
                     break;
                 case ANIMATION_FARM_DOG_FRISBEE_JUMP_RISE_RIGHT:
-                    anim = 0xC0;
+                    anim = ICON_DOG_FRISBEE_JUMP_RISE_RIGHT;
                     break;
                 case ANIMATION_FARM_DOG_FRISBEE_JUMP_APEX_RIGHT:
-                    anim = 0xC4;
+                    anim = ICON_DOG_FRISBEE_JUMP_APEX_RIGHT;
                     break;
                 case ANIMATION_FARM_DOG_FRISBEE_JUMP_FALL_RIGHT:
-                    anim = 0xC8;
+                    anim = ICON_DOG_FRISBEE_JUMP_FALL_RIGHT;
                     break;
             }
             ResolveIndexedResourceHandle(&core->disc_sprite.resource, anim);
