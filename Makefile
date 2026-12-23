@@ -335,7 +335,7 @@ $(addprefix $(BUILD_DIR)/src/, \
     hardware_blend_tables.o resource_archive.o shop_scene_tables.o \
     status_screen_transitions.o hardware_context_commands.o \
     hardware_dma_copy_commands.o ui_text_window_commands.o entity_actor_lifetimes.o \
-    world_map_command_lifetimes.o world_ambient_behaviors.o intro_story_lifetimes.o \
+    world_map_command_lifetimes.o saved_map_tree.o world_ambient_behaviors.o intro_story_lifetimes.o \
     name_entry.o resource_archive_provider.o resource_archive_lifetimes.o): CXXFLAGS += -fno-weak
 
 $(addprefix $(BUILD_DIR)/src/, \
@@ -343,7 +343,7 @@ $(addprefix $(BUILD_DIR)/src/, \
     game_scene_controller_tables.o game_world_tables.o game_world.o \
     game_world_interface.o scene_sprite_tables.o scene_sprite.o intro_story_scene.o \
     hardware_manager_tables.o hardware_context.o hardware_context_tables.o \
-    world_map_tables.o saved_map_tree.o resource_sprite_renderer_tables.o \
+    world_map_tables.o resource_sprite_renderer_tables.o \
     shop_common_tables.o script_engine_base_tables.o scene_gamecube_link.o \
     hardware_sound.o ui_vcount.o map_clock_status_lifetimes.o \
     entity_visual_controller.o world_sprite_effects.o): CXXFLAGS += -fno-weak -fno-implement-inlines
