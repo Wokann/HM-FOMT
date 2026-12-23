@@ -261,7 +261,7 @@ GameEventState::GameEventState(GameEventState const & other)
     won_introduction_event_state = other.won_introduction_event_state;
     won_apple_challenge_event_state = other.won_apple_challenge_event_state;
     won_vase_purchase_event_state = other.won_vase_purchase_event_state;
-    unknown_007 = other.unknown_007;
+    event_unknown_after_won_vase_purchase = other.event_unknown_after_won_vase_purchase;
     van_introduction_event_state = other.van_introduction_event_state;
     event_guard_state_008 = other.event_guard_state_008;
     event_guard_state_009 = other.event_guard_state_009;
@@ -288,15 +288,15 @@ GameEventState::GameEventState(GameEventState const & other)
     harvest_goddess_chosen_as_favorite_value = other.harvest_goddess_chosen_as_favorite_value;
     harvest_goddess_ten_offerings_power_berry_state = other.harvest_goddess_ten_offerings_power_berry_state;
     harvest_goddess_jewel_exchange_state = other.harvest_goddess_jewel_exchange_state;
-    unknown_012 = other.unknown_012;
+    event_unknown_after_goddess_jewel_exchange = other.event_unknown_after_goddess_jewel_exchange;
     kappa_first_cucumber_offering_state = other.kappa_first_cucumber_offering_state;
     collect_power_berry_event_state = other.collect_power_berry_event_state;
     kappa_mystic_berry_reward_state = other.kappa_mystic_berry_reward_state;
     kappa_daily_appearance_event_state = other.kappa_daily_appearance_event_state;
     unmapped_kappa_event_flag = other.unmapped_kappa_event_flag;
     kappa_jewel_exchange_state = other.kappa_jewel_exchange_state;
-    unknown_013 = other.unknown_013;
-    event_guard_slot_334 = other.event_guard_slot_334;
+    event_unknown_after_kappa_jewel_exchange = other.event_unknown_after_kappa_jewel_exchange;
+    event_guard_after_kappa_jewel_exchange = other.event_guard_after_kappa_jewel_exchange;
     event_guard_state_014 = other.event_guard_state_014;
     event_guard_state_015 = other.event_guard_state_015;
     golden_lumber_anger_dialogue_variant_state = other.golden_lumber_anger_dialogue_variant_state;
@@ -305,7 +305,7 @@ GameEventState::GameEventState(GameEventState const & other)
     jewels_of_truth_found_count = other.jewels_of_truth_found_count;
     jewels_of_truth_reward_state = other.jewels_of_truth_reward_state;
     shooting_star_wish_event_state = other.shooting_star_wish_event_state;
-    unknown_016 = other.unknown_016;
+    event_unknown_after_shooting_star_wish = other.event_unknown_after_shooting_star_wish;
     event_guard_state_017 = other.event_guard_state_017;
 
     achievement_walked_10000_steps_state = other.achievement_walked_10000_steps_state;
@@ -528,13 +528,13 @@ GameEventState::GameEventState(GameEventState const & other)
     gamecube_link_lou_or_ruby_recipe_unlocks_pending = other.gamecube_link_lou_or_ruby_recipe_unlocks_pending;
     gamecube_link_van_introduction_available = other.gamecube_link_van_introduction_available;
     gamecube_link_lou_or_ruby_introduction_available = other.gamecube_link_lou_or_ruby_introduction_available;
-    gamecube_link_vacation_villa_milestone_recorded = other.gamecube_link_vacation_villa_milestone_recorded;
-    gamecube_link_all_villagers_max_friendship_milestone_recorded =
-        other.gamecube_link_all_villagers_max_friendship_milestone_recorded;
+    gamecube_link_hundred_million_g_milestone_recorded = other.gamecube_link_hundred_million_g_milestone_recorded;
+    gamecube_link_villager_friendship_milestone_recorded =
+        other.gamecube_link_villager_friendship_milestone_recorded;
     gamecube_link_all_crops_shipped_milestone_recorded =
         other.gamecube_link_all_crops_shipped_milestone_recorded;
-    gamecube_link_all_farm_animals_max_affection_milestone_recorded =
-        other.gamecube_link_all_farm_animals_max_affection_milestone_recorded;
+    gamecube_link_farm_animal_affection_milestone_recorded =
+        other.gamecube_link_farm_animal_affection_milestone_recorded;
     gamecube_link_all_minerals_shipped_milestone_recorded =
         other.gamecube_link_all_minerals_shipped_milestone_recorded;
     gamecube_link_all_fish_species_caught_milestone_recorded =

@@ -234,7 +234,7 @@ struct GameEventState {
     u32 won_introduction_event_state : 2;
     u32 won_apple_challenge_event_state : 2;
     u32 won_vase_purchase_event_state : 2;
-    u32 unknown_007 : 3;
+    u32 event_unknown_after_won_vase_purchase : 3;
     u32 van_introduction_event_state : 2;
     u32 event_guard_state_008 : 2;
     u32 event_guard_state_009 : 2;
@@ -248,15 +248,15 @@ struct GameEventState {
     u32 harvest_goddess_chosen_as_favorite_value : 3;
     u32 harvest_goddess_ten_offerings_power_berry_state : 2;
     u32 harvest_goddess_jewel_exchange_state : 2;
-    u32 unknown_012 : 4;
+    u32 event_unknown_after_goddess_jewel_exchange : 4;
     u32 kappa_first_cucumber_offering_state : 2;
     u32 collect_power_berry_event_state : 2;
     u32 kappa_mystic_berry_reward_state : 2;
     u32 kappa_daily_appearance_event_state : 2;
     u32 unmapped_kappa_event_flag : 1;
     u32 kappa_jewel_exchange_state : 2;
-    u32 unknown_013 : 4;
-    u32 event_guard_slot_334 : 2;
+    u32 event_unknown_after_kappa_jewel_exchange : 4;
+    u32 event_guard_after_kappa_jewel_exchange : 2;
     u32 event_guard_state_014 : 2;
     u32 event_guard_state_015 : 2;
     u32 golden_lumber_anger_dialogue_variant_state : 2;
@@ -265,7 +265,7 @@ struct GameEventState {
     u32 jewels_of_truth_found_count : 4;
     u32 jewels_of_truth_reward_state : 2;
     u32 shooting_star_wish_event_state : 2;
-    u32 unknown_016 : 1;
+    u32 event_unknown_after_shooting_star_wish : 1;
     u32 event_guard_state_017 : 2;
 
     u32 achievement_walked_10000_steps_state : 2;
@@ -483,10 +483,10 @@ struct GameEventState {
     u32 gamecube_link_lou_or_ruby_recipe_unlocks_pending : 4;
     u32 gamecube_link_van_introduction_available : 1;
     u32 gamecube_link_lou_or_ruby_introduction_available : 1;
-    u32 gamecube_link_vacation_villa_milestone_recorded : 1;
-    u32 gamecube_link_all_villagers_max_friendship_milestone_recorded : 1;
+    u32 gamecube_link_hundred_million_g_milestone_recorded : 1;
+    u32 gamecube_link_villager_friendship_milestone_recorded : 1;
     u32 gamecube_link_all_crops_shipped_milestone_recorded : 1;
-    u32 gamecube_link_all_farm_animals_max_affection_milestone_recorded : 1;
+    u32 gamecube_link_farm_animal_affection_milestone_recorded : 1;
     u32 gamecube_link_all_minerals_shipped_milestone_recorded : 1;
     u32 gamecube_link_all_fish_species_caught_milestone_recorded : 1;
     u32 gamecube_link_one_million_steps_milestone_recorded : 1;

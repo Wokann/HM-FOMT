@@ -259,7 +259,7 @@ GameEventState::GameEventState()
     won_introduction_event_state = 0;
     won_apple_challenge_event_state = 0;
     won_vase_purchase_event_state = 0;
-    unknown_007 = 0;
+    event_unknown_after_won_vase_purchase = 0;
     van_introduction_event_state = 0;
     event_guard_state_008 = 0;
     event_guard_state_009 = 0;
@@ -273,15 +273,15 @@ GameEventState::GameEventState()
     harvest_goddess_chosen_as_favorite_value = 0;
     harvest_goddess_ten_offerings_power_berry_state = 0;
     harvest_goddess_jewel_exchange_state = 0;
-    unknown_012 = 0;
+    event_unknown_after_goddess_jewel_exchange = 0;
     kappa_first_cucumber_offering_state = 0;
     collect_power_berry_event_state = 0;
     kappa_mystic_berry_reward_state = 0;
     kappa_daily_appearance_event_state = 0;
     unmapped_kappa_event_flag = 0;
     kappa_jewel_exchange_state = 0;
-    unknown_013 = 0;
-    event_guard_slot_334 = 0;
+    event_unknown_after_kappa_jewel_exchange = 0;
+    event_guard_after_kappa_jewel_exchange = 0;
     event_guard_state_014 = 0;
     event_guard_state_015 = 0;
     golden_lumber_anger_dialogue_variant_state = 0;
@@ -290,7 +290,7 @@ GameEventState::GameEventState()
     jewels_of_truth_found_count = 0;
     jewels_of_truth_reward_state = 0;
     shooting_star_wish_event_state = 0;
-    unknown_016 = 0;
+    event_unknown_after_shooting_star_wish = 0;
     event_guard_state_017 = 0;
 
     achievement_walked_10000_steps_state = 0;
@@ -503,10 +503,10 @@ GameEventState::GameEventState()
     gamecube_link_lou_or_ruby_recipe_unlocks_pending = 0;
     gamecube_link_van_introduction_available = 0;
     gamecube_link_lou_or_ruby_introduction_available = 0;
-    gamecube_link_vacation_villa_milestone_recorded = 0;
-    gamecube_link_all_villagers_max_friendship_milestone_recorded = 0;
+    gamecube_link_hundred_million_g_milestone_recorded = 0;
+    gamecube_link_villager_friendship_milestone_recorded = 0;
     gamecube_link_all_crops_shipped_milestone_recorded = 0;
-    gamecube_link_all_farm_animals_max_affection_milestone_recorded = 0;
+    gamecube_link_farm_animal_affection_milestone_recorded = 0;
     gamecube_link_all_minerals_shipped_milestone_recorded = 0;
     gamecube_link_all_fish_species_caught_milestone_recorded = 0;
     gamecube_link_one_million_steps_milestone_recorded = 0;

@@ -3901,8 +3901,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.won_apple_challenge_event_state;
     case VAR_WON_VASE_PURCHASE_EVENT_STATE:
         return engine->save->event_state.won_vase_purchase_event_state;
-    case VAR_UNKNOWN_007:
-        return engine->save->event_state.unknown_007;
+    case VAR_EVENT_UNKNOWN_AFTER_WON_VASE_PURCHASE:
+        return engine->save->event_state.event_unknown_after_won_vase_purchase;
     case VAR_VAN_INTRODUCTION_EVENT_STATE:
         return engine->save->event_state.van_introduction_event_state;
     case VAR_EVENT_GUARD_STATE_008:
@@ -3927,8 +3927,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.harvest_goddess_ten_offerings_power_berry_state;
     case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
         return engine->save->event_state.harvest_goddess_jewel_exchange_state;
-    case VAR_UNKNOWN_012:
-        return engine->save->event_state.unknown_012;
+    case VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE:
+        return engine->save->event_state.event_unknown_after_goddess_jewel_exchange;
     case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
         return engine->save->event_state.kappa_first_cucumber_offering_state;
     case VAR_COLLECT_POWER_BERRY_EVENT_STATE:
@@ -3939,10 +3939,10 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.kappa_daily_appearance_event_state;
     case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
         return engine->save->event_state.kappa_jewel_exchange_state;
-    case VAR_UNKNOWN_013:
-        return engine->save->event_state.unknown_013;
-    case VAR_EVENT_GUARD_SLOT_334:
-        return engine->save->event_state.event_guard_slot_334;
+    case VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE:
+        return engine->save->event_state.event_unknown_after_kappa_jewel_exchange;
+    case VAR_EVENT_GUARD_AFTER_KAPPA_JEWEL_EXCHANGE:
+        return engine->save->event_state.event_guard_after_kappa_jewel_exchange;
     case VAR_EVENT_GUARD_STATE_014:
         return engine->save->event_state.event_guard_state_014;
     case VAR_EVENT_GUARD_STATE_015:
@@ -3959,8 +3959,8 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.jewels_of_truth_reward_state;
     case VAR_SHOOTING_STAR_WISH_EVENT_STATE:
         return engine->save->event_state.shooting_star_wish_event_state;
-    case VAR_UNKNOWN_016:
-        return engine->save->event_state.unknown_016;
+    case VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH:
+        return engine->save->event_state.event_unknown_after_shooting_star_wish;
     case VAR_EVENT_GUARD_STATE_017:
         return engine->save->event_state.event_guard_state_017;
     case VAR_ACHIEVEMENT_WALKED_10000_STEPS_STATE:
@@ -4294,13 +4294,13 @@ int ScriptEngine::VarGet(u32 variable_id)
     case VAR_GAMECUBE_LINK_LOU_OR_RUBY_INTRODUCTION_AVAILABLE:
         return engine->save->event_state.gamecube_link_lou_or_ruby_introduction_available;
     case VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED:
-        return engine->save->event_state.gamecube_link_vacation_villa_milestone_recorded;
+        return engine->save->event_state.gamecube_link_hundred_million_g_milestone_recorded;
     case VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED:
-        return engine->save->event_state.gamecube_link_all_villagers_max_friendship_milestone_recorded;
+        return engine->save->event_state.gamecube_link_villager_friendship_milestone_recorded;
     case VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED:
         return engine->save->event_state.gamecube_link_all_crops_shipped_milestone_recorded;
     case VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED:
-        return engine->save->event_state.gamecube_link_all_farm_animals_max_affection_milestone_recorded;
+        return engine->save->event_state.gamecube_link_farm_animal_affection_milestone_recorded;
     case VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED:
         return engine->save->event_state.gamecube_link_all_minerals_shipped_milestone_recorded;
     case VAR_GAMECUBE_LINK_ALL_FISH_SPECIES_CAUGHT_MILESTONE_RECORDED:
@@ -5335,8 +5335,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_WON_VASE_PURCHASE_EVENT_STATE:
         save->event_state.won_vase_purchase_event_state = value;
         break;
-    case VAR_UNKNOWN_007:
-        save->event_state.unknown_007 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_WON_VASE_PURCHASE:
+        save->event_state.event_unknown_after_won_vase_purchase = value;
         break;
     case VAR_VAN_INTRODUCTION_EVENT_STATE:
         save->event_state.van_introduction_event_state = value;
@@ -5374,8 +5374,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_HARVEST_GODDESS_JEWEL_EXCHANGE_STATE:
         save->event_state.harvest_goddess_jewel_exchange_state = value;
         break;
-    case VAR_UNKNOWN_012:
-        save->event_state.unknown_012 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_GODDESS_JEWEL_EXCHANGE:
+        save->event_state.event_unknown_after_goddess_jewel_exchange = value;
         break;
     case VAR_KAPPA_FIRST_CUCUMBER_OFFERING_STATE:
         save->event_state.kappa_first_cucumber_offering_state = value;
@@ -5392,11 +5392,11 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
         save->event_state.kappa_jewel_exchange_state = value;
         break;
-    case VAR_UNKNOWN_013:
-        save->event_state.unknown_013 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_KAPPA_JEWEL_EXCHANGE:
+        save->event_state.event_unknown_after_kappa_jewel_exchange = value;
         break;
-    case VAR_EVENT_GUARD_SLOT_334:
-        save->event_state.event_guard_slot_334 = value;
+    case VAR_EVENT_GUARD_AFTER_KAPPA_JEWEL_EXCHANGE:
+        save->event_state.event_guard_after_kappa_jewel_exchange = value;
         break;
     case VAR_EVENT_GUARD_STATE_014:
         save->event_state.event_guard_state_014 = value;
@@ -5422,8 +5422,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_SHOOTING_STAR_WISH_EVENT_STATE:
         save->event_state.shooting_star_wish_event_state = value;
         break;
-    case VAR_UNKNOWN_016:
-        save->event_state.unknown_016 = value;
+    case VAR_EVENT_UNKNOWN_AFTER_SHOOTING_STAR_WISH:
+        save->event_state.event_unknown_after_shooting_star_wish = value;
         break;
     case VAR_EVENT_GUARD_STATE_017:
         save->event_state.event_guard_state_017 = value;
@@ -5894,16 +5894,16 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
         save->event_state.gamecube_link_lou_or_ruby_introduction_available = value;
         break;
     case VAR_GAMECUBE_LINK_HUNDRED_MILLION_G_MILESTONE_RECORDED:
-        save->event_state.gamecube_link_vacation_villa_milestone_recorded = value;
+        save->event_state.gamecube_link_hundred_million_g_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_VILLAGER_FRIENDSHIP_MILESTONE_RECORDED:
-        save->event_state.gamecube_link_all_villagers_max_friendship_milestone_recorded = value;
+        save->event_state.gamecube_link_villager_friendship_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_ALL_CROPS_SHIPPED_MILESTONE_RECORDED:
         save->event_state.gamecube_link_all_crops_shipped_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_FARM_ANIMAL_AFFECTION_MILESTONE_RECORDED:
-        save->event_state.gamecube_link_all_farm_animals_max_affection_milestone_recorded = value;
+        save->event_state.gamecube_link_farm_animal_affection_milestone_recorded = value;
         break;
     case VAR_GAMECUBE_LINK_ALL_MINERALS_SHIPPED_MILESTONE_RECORDED:
         save->event_state.gamecube_link_all_minerals_shipped_milestone_recorded = value;
@@ -6343,7 +6343,7 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_KAPPA_MYSTIC_BERRY_REWARD_STATE:
     case VAR_KAPPA_DAILY_APPEARANCE_EVENT_STATE:
     case VAR_KAPPA_JEWEL_EXCHANGE_STATE:
-    case VAR_EVENT_GUARD_SLOT_334:
+    case VAR_EVENT_GUARD_AFTER_KAPPA_JEWEL_EXCHANGE:
     case VAR_EVENT_GUARD_STATE_014:
     case VAR_EVENT_GUARD_STATE_015:
     case VAR_GOLDEN_LUMBER_ANGER_DIALOGUE_VARIANT_STATE:
