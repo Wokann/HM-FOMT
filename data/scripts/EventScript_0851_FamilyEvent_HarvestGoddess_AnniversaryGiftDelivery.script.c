@@ -34,7 +34,7 @@ void EventScript_0851_FamilyEvent_HarvestGoddess_AnniversaryGiftDelivery(void)
         WaitFrames(30);
         FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
         WaitFrames(60);
-        VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+        VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
         DisableScriptedNpcControl();
         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
         if (VarGet(VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED)

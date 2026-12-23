@@ -40,7 +40,7 @@ void EventScript_0596_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift(voi
         }
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_ANN);
     SetTalkPortrait(TALK_PORTRAIT_ANN_HAPPY);
@@ -52,7 +52,7 @@ void EventScript_0596_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift(voi
     ShowTalkMessage(gText_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift_VisitSuggestion);
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_ANN);
-    VarSet(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     BuildMountainCottage();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ChangeMap(MAP_FARMHOUSE, X(327), Y(112));

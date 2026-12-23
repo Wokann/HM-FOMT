@@ -46,5 +46,5 @@ void EventScript_0624_FamilyEvent_Popuri_SpouseBirthdayDinner(void)
     {
         SetEntityEventScript(ENTITY_CHILD, EventScript_0626_FamilyEvent_Popuri_SpouseBirthdayDinnerBabyGooGoo);
     }
-    VarSet(VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_POPURI_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

@@ -50,7 +50,7 @@ void EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ELLI);
-                        VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -87,7 +87,7 @@ void EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ELLI);
-                        VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -107,7 +107,7 @@ void EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ELLI);
-                        VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }
@@ -153,7 +153,7 @@ void EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ELLI);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -175,7 +175,7 @@ void EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ELLI);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -197,7 +197,7 @@ void EventScript_0647_FamilyEvent_Elli_PlayerBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ELLI);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }

@@ -155,9 +155,9 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                         {
                                                             var_5 += 120;
                                                         }
-                                                        if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
+                                                        if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_KAREN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                         {
-                                                            VarSet(VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                                                            VarSet(VAR_KAREN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                             JumpToScript(EventScript_0604_FamilyEvent_Karen_FiftiethAnniversaryMountainCottageGift);
                                                         }
                                                         else
@@ -219,9 +219,9 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                             {
                                                                 var_5 += 120;
                                                             }
-                                                            if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
+                                                            if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                             {
-                                                                VarSet(VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                                                                VarSet(VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                 JumpToScript(EventScript_0592_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift);
                                                             }
                                                             else
@@ -283,9 +283,9 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                 {
                                                                     var_5 += 120;
                                                                 }
-                                                                if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
+                                                                if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                                 {
-                                                                    VarSet(VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                                                                    VarSet(VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                     JumpToScript(EventScript_0596_FamilyEvent_Ann_FiftiethAnniversaryMountainCottageGift);
                                                                 }
                                                                 else
@@ -347,9 +347,9 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                     {
                                                                         var_5 += 120;
                                                                     }
-                                                                    if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
+                                                                    if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_MARY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                                     {
-                                                                        VarSet(VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                                                                        VarSet(VAR_MARY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                         JumpToScript(EventScript_0608_FamilyEvent_Mary_FiftiethAnniversaryMountainCottageGift);
                                                                     }
                                                                     else
@@ -411,9 +411,9 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                         {
                                                                             var_5 += 120;
                                                                         }
-                                                                        if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
+                                                                        if (VarGet(VAR_WEDDING_ANNIVERSARIES_ELAPSED) == 50 && VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1 && VarGet(VAR_ELLI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED)
                                                                         {
-                                                                            VarSet(VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                                                                            VarSet(VAR_ELLI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                             JumpToScript(EventScript_0600_FamilyEvent_Elli_FiftiethAnniversaryMountainCottageGift);
                                                                         }
                                                                         else
@@ -484,7 +484,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                             {
                                                                                 if (VarGet(VAR_WEDDING_SEASON) == var_0 && VarGet(VAR_WEDDING_DAY) == var_1)
                                                                                 {
-                                                                                    VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                                                                                    VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                     JumpToScript(EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice);
                                                                                 }
                                                                                 else

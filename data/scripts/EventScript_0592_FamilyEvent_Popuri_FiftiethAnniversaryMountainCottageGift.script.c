@@ -40,7 +40,7 @@ void EventScript_0592_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift(
         }
     }
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
-    VarSet(VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);
     SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
@@ -52,7 +52,7 @@ void EventScript_0592_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift(
     ShowTalkMessage(gText_FamilyEvent_Popuri_FiftiethAnniversaryMountainCottageGift_VisitSuggestion);
     CloseTalkWindow();
     MarkNpcSpokenTo(ENTITY_POPURI);
-    VarSet(VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE, EVENT_LIFECYCLE_COMPLETED);
+    VarSet(VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
     BuildMountainCottage();
     FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     ChangeMap(MAP_FARMHOUSE, X(327), Y(112));

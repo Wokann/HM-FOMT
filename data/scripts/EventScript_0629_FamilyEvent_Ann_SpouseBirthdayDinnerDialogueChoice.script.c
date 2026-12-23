@@ -50,7 +50,7 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ANN);
-                        VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -74,7 +74,7 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ANN);
-                        VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -111,7 +111,7 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ANN);
-                        VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }
@@ -144,7 +144,7 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ANN);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -191,7 +191,7 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ANN);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -213,7 +213,7 @@ void EventScript_0629_FamilyEvent_Ann_SpouseBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_ANN);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }

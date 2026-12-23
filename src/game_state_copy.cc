@@ -101,30 +101,30 @@ GameEventState::GameEventState(GameEventState const & other)
     tv_shopping_clock_delivery_state = other.tv_shopping_clock_delivery_state;
 
     popuri_anniversary_event_state = other.popuri_anniversary_event_state;
-    popuri_anniversary_morning_reminder_state = other.popuri_anniversary_morning_reminder_state;
+    popuri_fiftieth_anniversary_gift_event_state = other.popuri_fiftieth_anniversary_gift_event_state;
     ann_anniversary_event_state = other.ann_anniversary_event_state;
-    ann_anniversary_morning_reminder_state = other.ann_anniversary_morning_reminder_state;
+    ann_fiftieth_anniversary_gift_event_state = other.ann_fiftieth_anniversary_gift_event_state;
     elli_anniversary_event_state = other.elli_anniversary_event_state;
-    elli_anniversary_morning_reminder_state = other.elli_anniversary_morning_reminder_state;
+    elli_fiftieth_anniversary_gift_event_state = other.elli_fiftieth_anniversary_gift_event_state;
     karen_anniversary_event_state = other.karen_anniversary_event_state;
-    karen_anniversary_morning_reminder_state = other.karen_anniversary_morning_reminder_state;
+    karen_fiftieth_anniversary_gift_event_state = other.karen_fiftieth_anniversary_gift_event_state;
     mary_anniversary_event_state = other.mary_anniversary_event_state;
-    mary_anniversary_morning_reminder_state = other.mary_anniversary_morning_reminder_state;
+    mary_fiftieth_anniversary_gift_event_state = other.mary_fiftieth_anniversary_gift_event_state;
     popuri_child_birthday_event_state = other.popuri_child_birthday_event_state;
     ann_child_birthday_event_state = other.ann_child_birthday_event_state;
     elli_child_birthday_event_state = other.elli_child_birthday_event_state;
     karen_child_birthday_event_state = other.karen_child_birthday_event_state;
     mary_child_birthday_event_state = other.mary_child_birthday_event_state;
-    popuri_family_event_child_stage_1_state = other.popuri_family_event_child_stage_1_state;
-    ann_family_event_child_stage_1_state = other.ann_family_event_child_stage_1_state;
-    elli_family_event_child_stage_1_state = other.elli_family_event_child_stage_1_state;
-    karen_family_event_child_stage_1_state = other.karen_family_event_child_stage_1_state;
-    mary_family_event_child_stage_1_state = other.mary_family_event_child_stage_1_state;
-    popuri_family_event_child_stage_2_state = other.popuri_family_event_child_stage_2_state;
-    ann_family_event_child_stage_2_state = other.ann_family_event_child_stage_2_state;
-    elli_family_event_child_stage_2_state = other.elli_family_event_child_stage_2_state;
-    karen_family_event_child_stage_2_state = other.karen_family_event_child_stage_2_state;
-    mary_family_event_child_stage_2_state = other.mary_family_event_child_stage_2_state;
+    popuri_spouse_birthday_event_state = other.popuri_spouse_birthday_event_state;
+    ann_spouse_birthday_event_state = other.ann_spouse_birthday_event_state;
+    elli_spouse_birthday_event_state = other.elli_spouse_birthday_event_state;
+    karen_spouse_birthday_event_state = other.karen_spouse_birthday_event_state;
+    mary_spouse_birthday_event_state = other.mary_spouse_birthday_event_state;
+    popuri_player_birthday_event_state = other.popuri_player_birthday_event_state;
+    ann_player_birthday_event_state = other.ann_player_birthday_event_state;
+    elli_player_birthday_event_state = other.elli_player_birthday_event_state;
+    karen_player_birthday_event_state = other.karen_player_birthday_event_state;
+    mary_player_birthday_event_state = other.mary_player_birthday_event_state;
     popuri_pregnancy_event_state = other.popuri_pregnancy_event_state;
     ann_pregnancy_event_state = other.ann_pregnancy_event_state;
     elli_pregnancy_event_state = other.elli_pregnancy_event_state;
@@ -337,12 +337,12 @@ GameEventState::GameEventState(GameEventState const & other)
 
     unmapped_family_event_state_1 = other.unmapped_family_event_state_1;
     unmapped_family_event_state_2 = other.unmapped_family_event_state_2;
-    harvest_goddess_anniversary_and_birthday_event_state =
-        other.harvest_goddess_anniversary_and_birthday_event_state;
+    harvest_goddess_anniversary_event_state =
+        other.harvest_goddess_anniversary_event_state;
     harvest_goddess_fiftieth_anniversary_gift_event_state =
         other.harvest_goddess_fiftieth_anniversary_gift_event_state;
     harvest_goddess_child_birthday_event_state = other.harvest_goddess_child_birthday_event_state;
-    harvest_goddess_family_evening_event_state = other.harvest_goddess_family_evening_event_state;
+    harvest_goddess_spouse_birthday_event_state = other.harvest_goddess_spouse_birthday_event_state;
     harvest_goddess_player_birthday_event_state = other.harvest_goddess_player_birthday_event_state;
     harvest_goddess_pregnancy_event_state = other.harvest_goddess_pregnancy_event_state;
     harvest_goddess_childbirth_event_state = other.harvest_goddess_childbirth_event_state;

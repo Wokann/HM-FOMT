@@ -46,5 +46,5 @@ void EventScript_0856_FamilyEvent_HarvestGoddess_Evening(void)
     {
         SetEntityEventScript(ENTITY_CHILD, EventScript_0857_FamilyEvent_HarvestGoddess_EveningChildDialogue);
     }
-    VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+    VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
 }

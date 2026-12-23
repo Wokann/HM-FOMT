@@ -64,7 +64,7 @@ void EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
-                        VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -96,7 +96,7 @@ void EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
-                        VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -132,7 +132,7 @@ void EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
-                        VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }
@@ -173,7 +173,7 @@ void EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -215,7 +215,7 @@ void EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -249,7 +249,7 @@ void EventScript_0858_FamilyEvent_HarvestGoddess_EveningDateChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_HARVEST_GODDESS);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }

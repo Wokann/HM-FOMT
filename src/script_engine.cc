@@ -3615,24 +3615,24 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.tv_shopping_clock_delivery_state;
     case VAR_POPURI_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.popuri_anniversary_event_state;
-    case VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.popuri_anniversary_morning_reminder_state;
+    case VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.popuri_fiftieth_anniversary_gift_event_state;
     case VAR_ANN_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.ann_anniversary_event_state;
-    case VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.ann_anniversary_morning_reminder_state;
+    case VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.ann_fiftieth_anniversary_gift_event_state;
     case VAR_ELLI_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.elli_anniversary_event_state;
-    case VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.elli_anniversary_morning_reminder_state;
+    case VAR_ELLI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.elli_fiftieth_anniversary_gift_event_state;
     case VAR_KAREN_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.karen_anniversary_event_state;
-    case VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.karen_anniversary_morning_reminder_state;
+    case VAR_KAREN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.karen_fiftieth_anniversary_gift_event_state;
     case VAR_MARY_ANNIVERSARY_EVENT_STATE:
         return engine->save->event_state.mary_anniversary_event_state;
-    case VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE:
-        return engine->save->event_state.mary_anniversary_morning_reminder_state;
+    case VAR_MARY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        return engine->save->event_state.mary_fiftieth_anniversary_gift_event_state;
     case VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE:
         return engine->save->event_state.popuri_child_birthday_event_state;
     case VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE:
@@ -3643,26 +3643,26 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.karen_child_birthday_event_state;
     case VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE:
         return engine->save->event_state.mary_child_birthday_event_state;
-    case VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.popuri_family_event_child_stage_1_state;
-    case VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.ann_family_event_child_stage_1_state;
-    case VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.elli_family_event_child_stage_1_state;
-    case VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.karen_family_event_child_stage_1_state;
-    case VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        return engine->save->event_state.mary_family_event_child_stage_1_state;
-    case VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.popuri_family_event_child_stage_2_state;
-    case VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.ann_family_event_child_stage_2_state;
-    case VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.elli_family_event_child_stage_2_state;
-    case VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.karen_family_event_child_stage_2_state;
-    case VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        return engine->save->event_state.mary_family_event_child_stage_2_state;
+    case VAR_POPURI_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.popuri_spouse_birthday_event_state;
+    case VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.ann_spouse_birthday_event_state;
+    case VAR_ELLI_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.elli_spouse_birthday_event_state;
+    case VAR_KAREN_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.karen_spouse_birthday_event_state;
+    case VAR_MARY_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.mary_spouse_birthday_event_state;
+    case VAR_POPURI_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.popuri_player_birthday_event_state;
+    case VAR_ANN_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.ann_player_birthday_event_state;
+    case VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.elli_player_birthday_event_state;
+    case VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.karen_player_birthday_event_state;
+    case VAR_MARY_PLAYER_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.mary_player_birthday_event_state;
     case VAR_POPURI_PREGNANCY_EVENT_STATE:
         return engine->save->event_state.popuri_pregnancy_event_state;
     case VAR_ANN_PREGNANCY_EVENT_STATE:
@@ -4013,14 +4013,14 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.achievement_collected_every_spring_mine_item_state;
     case VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE:
         return engine->save->event_state.achievement_collected_every_lake_mine_item_state;
-    case VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        return engine->save->event_state.harvest_goddess_anniversary_and_birthday_event_state;
+    case VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE:
+        return engine->save->event_state.harvest_goddess_anniversary_event_state;
     case VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         return engine->save->event_state.harvest_goddess_fiftieth_anniversary_gift_event_state;
     case VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE:
         return engine->save->event_state.harvest_goddess_child_birthday_event_state;
-    case VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE:
-        return engine->save->event_state.harvest_goddess_family_evening_event_state;
+    case VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE:
+        return engine->save->event_state.harvest_goddess_spouse_birthday_event_state;
     case VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE:
         return engine->save->event_state.harvest_goddess_player_birthday_event_state;
     case VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE:
@@ -4903,32 +4903,32 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_POPURI_ANNIVERSARY_EVENT_STATE:
         save->event_state.popuri_anniversary_event_state = value;
         break;
-    case VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.popuri_anniversary_morning_reminder_state = value;
+    case VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.popuri_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_ANN_ANNIVERSARY_EVENT_STATE:
         save->event_state.ann_anniversary_event_state = value;
         break;
-    case VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.ann_anniversary_morning_reminder_state = value;
+    case VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.ann_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_ELLI_ANNIVERSARY_EVENT_STATE:
         save->event_state.elli_anniversary_event_state = value;
         break;
-    case VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.elli_anniversary_morning_reminder_state = value;
+    case VAR_ELLI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.elli_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_KAREN_ANNIVERSARY_EVENT_STATE:
         save->event_state.karen_anniversary_event_state = value;
         break;
-    case VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.karen_anniversary_morning_reminder_state = value;
+    case VAR_KAREN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.karen_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_MARY_ANNIVERSARY_EVENT_STATE:
         save->event_state.mary_anniversary_event_state = value;
         break;
-    case VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE:
-        save->event_state.mary_anniversary_morning_reminder_state = value;
+    case VAR_MARY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
+        save->event_state.mary_fiftieth_anniversary_gift_event_state = value;
         break;
     case VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE:
         save->event_state.popuri_child_birthday_event_state = value;
@@ -4945,35 +4945,35 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE:
         save->event_state.mary_child_birthday_event_state = value;
         break;
-    case VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.popuri_family_event_child_stage_1_state = value;
+    case VAR_POPURI_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.popuri_spouse_birthday_event_state = value;
         break;
-    case VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.ann_family_event_child_stage_1_state = value;
+    case VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.ann_spouse_birthday_event_state = value;
         break;
-    case VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.elli_family_event_child_stage_1_state = value;
+    case VAR_ELLI_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.elli_spouse_birthday_event_state = value;
         break;
-    case VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.karen_family_event_child_stage_1_state = value;
+    case VAR_KAREN_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.karen_spouse_birthday_event_state = value;
         break;
-    case VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-        save->event_state.mary_family_event_child_stage_1_state = value;
+    case VAR_MARY_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.mary_spouse_birthday_event_state = value;
         break;
-    case VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.popuri_family_event_child_stage_2_state = value;
+    case VAR_POPURI_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.popuri_player_birthday_event_state = value;
         break;
-    case VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.ann_family_event_child_stage_2_state = value;
+    case VAR_ANN_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.ann_player_birthday_event_state = value;
         break;
-    case VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.elli_family_event_child_stage_2_state = value;
+    case VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.elli_player_birthday_event_state = value;
         break;
-    case VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.karen_family_event_child_stage_2_state = value;
+    case VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.karen_player_birthday_event_state = value;
         break;
-    case VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-        save->event_state.mary_family_event_child_stage_2_state = value;
+    case VAR_MARY_PLAYER_BIRTHDAY_EVENT_STATE:
+        save->event_state.mary_player_birthday_event_state = value;
         break;
     case VAR_POPURI_PREGNANCY_EVENT_STATE:
         save->event_state.popuri_pregnancy_event_state = value;
@@ -5503,8 +5503,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE:
         save->event_state.achievement_collected_every_lake_mine_item_state = value;
         break;
-    case VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
-        save->event_state.harvest_goddess_anniversary_and_birthday_event_state = value;
+    case VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE:
+        save->event_state.harvest_goddess_anniversary_event_state = value;
         break;
     case VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
         save->event_state.harvest_goddess_fiftieth_anniversary_gift_event_state = value;
@@ -5512,8 +5512,8 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE:
         save->event_state.harvest_goddess_child_birthday_event_state = value;
         break;
-    case VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE:
-        save->event_state.harvest_goddess_family_evening_event_state = value;
+    case VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE:
+        save->event_state.harvest_goddess_spouse_birthday_event_state = value;
         break;
     case VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE:
         save->event_state.harvest_goddess_player_birthday_event_state = value;
@@ -6208,30 +6208,30 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_TV_SHOPPING_MIRROR_DELIVERY_STATE:
     case VAR_TV_SHOPPING_CLOCK_DELIVERY_STATE:
     case VAR_POPURI_ANNIVERSARY_EVENT_STATE:
-    case VAR_POPURI_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_POPURI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_ANN_ANNIVERSARY_EVENT_STATE:
-    case VAR_ANN_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_ANN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_ELLI_ANNIVERSARY_EVENT_STATE:
-    case VAR_ELLI_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_ELLI_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_KAREN_ANNIVERSARY_EVENT_STATE:
-    case VAR_KAREN_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_KAREN_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_MARY_ANNIVERSARY_EVENT_STATE:
-    case VAR_MARY_ANNIVERSARY_MORNING_REMINDER_STATE:
+    case VAR_MARY_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_POPURI_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_ANN_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_ELLI_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_KAREN_CHILD_BIRTHDAY_EVENT_STATE:
     case VAR_MARY_CHILD_BIRTHDAY_EVENT_STATE:
-    case VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_ANN_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_MARY_FAMILY_EVENT_CHILD_STAGE_1_STATE:
-    case VAR_POPURI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_ANN_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_ELLI_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE:
-    case VAR_MARY_FAMILY_EVENT_CHILD_STAGE_2_STATE:
+    case VAR_POPURI_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_ANN_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_ELLI_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_KAREN_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_MARY_SPOUSE_BIRTHDAY_EVENT_STATE:
+    case VAR_POPURI_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_ANN_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_ELLI_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE:
+    case VAR_MARY_PLAYER_BIRTHDAY_EVENT_STATE:
     case VAR_POPURI_PREGNANCY_EVENT_STATE:
     case VAR_ANN_PREGNANCY_EVENT_STATE:
     case VAR_ELLI_PREGNANCY_EVENT_STATE:
@@ -6379,10 +6379,10 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ACHIEVEMENT_COLLECTED_EVERY_LAKE_MINE_ITEM_STATE:
     case VAR_HARVEST_GODDESS_PROPOSAL_EVENT_STATE:
     case VAR_HARVEST_GODDESS_WEDDING_AND_NICKNAME_EVENT_STATE:
-    case VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE:
+    case VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE:
     case VAR_HARVEST_GODDESS_FIFTIETH_ANNIVERSARY_GIFT_EVENT_STATE:
     case VAR_HARVEST_GODDESS_CHILD_BIRTHDAY_EVENT_STATE:
-    case VAR_HARVEST_GODDESS_FAMILY_EVENING_EVENT_STATE:
+    case VAR_HARVEST_GODDESS_SPOUSE_BIRTHDAY_EVENT_STATE:
     case VAR_HARVEST_GODDESS_PLAYER_BIRTHDAY_EVENT_STATE:
     case VAR_HARVEST_GODDESS_PREGNANCY_EVENT_STATE:
     case VAR_HARVEST_GODDESS_CHILDBIRTH_EVENT_STATE:

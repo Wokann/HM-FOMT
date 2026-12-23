@@ -50,7 +50,7 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_KAREN);
-                        VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -87,7 +87,7 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_KAREN);
-                        VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -107,7 +107,7 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         CloseTalkWindow();
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_KAREN);
-                        VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }
@@ -157,7 +157,7 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_KAREN);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_2:
@@ -183,7 +183,7 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_KAREN);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                     case CHOICE_OPTION_3:
@@ -205,7 +205,7 @@ void EventScript_0650_FamilyEvent_Karen_PlayerBirthdayDinnerDialogueChoice(void)
                         DisableScriptedNpcControl();
                         ClearEntityEventScript(ENTITY_KAREN);
                         ClearEntityEventScript(ENTITY_CHILD);
-                        VarSet(VAR_KAREN_FAMILY_EVENT_CHILD_STAGE_2_STATE, EVENT_LIFECYCLE_COMPLETED);
+                        VarSet(VAR_KAREN_PLAYER_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                         JumpToScript(EventScript_0988_SystemEvent_PreserveLocationAndAdvanceToNextDay);
                         break;
                 }

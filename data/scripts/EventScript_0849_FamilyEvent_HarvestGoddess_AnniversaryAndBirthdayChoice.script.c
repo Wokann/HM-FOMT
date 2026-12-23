@@ -71,7 +71,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
             ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_IncorrectHarvestGoddessBirthdayResponse);
             CloseTalkWindow();
-            VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+            VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             WaitFrames(60);
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
             SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_HARVEST_GODDESS)), Y(GetEntityY(ENTITY_HARVEST_GODDESS) + 4), FACING_DOWN);
@@ -125,7 +125,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
                 WaitFrames(30);
                 FadeInScreen(SCREEN_FADE_STYLE_WHITE, SCREEN_FADE_SPEED_NORMAL);
                 WaitFrames(60);
-                VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+                VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
                 FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
                 ChangeMap(MAP_FARMHOUSE, X(327), Y(112));
                 SetEntityPosition(ENTITY_PLAYER, X(327), Y(112), FACING_LEFT);
@@ -142,7 +142,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
                 {
                     SetEntityEventScript(ENTITY_CHILD, EventScript_0850_FamilyEvent_HarvestGoddess_ChildPreWalkingInteraction);
                 }
-                VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
+                VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             }
             break;
         case CHOICE_OPTION_3:
@@ -153,7 +153,7 @@ void EventScript_0849_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice(vo
             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
             ShowTalkMessage(gText_FamilyEvent_HarvestGoddess_AnniversaryAndBirthdayChoice_IncorrectPlayerBirthdayResponse);
             CloseTalkWindow();
-            VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_AND_BIRTHDAY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
+            VarSet(VAR_HARVEST_GODDESS_ANNIVERSARY_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             WaitFrames(60);
             PlaySoundSequence(AUDIO_START, AUDIO_SFX_HARVEST_GODDESS_APPEARS);
             SetEntityPosition(ENTITY_SCRIPT_VISUAL_EFFECT_SLOT_0, X(GetEntityX(ENTITY_HARVEST_GODDESS)), Y(GetEntityY(ENTITY_HARVEST_GODDESS) + 4), FACING_DOWN);
