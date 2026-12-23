@@ -1,0 +1,85 @@
+{
+    "attributesSymbol": "gMapLibrary1FTerrainAttributes",
+    "gridSymbol": "gMapLibrary1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0305_NPCEvent_Mary_BlocksLibraryUpstairsAccess",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0306_LocationTransition_ExitLibraryWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0301_LocationInteraction_InspectLibraryChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0302_LocationInteraction_InspectLibrary1FCounter"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0303_LocationInteraction_InspectLibraryTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0304_LocationInteraction_InspectLibrary1FLadder"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0308_SystemMenu_ReferenceGuide_OpenHarvestSpriteMinigamesPage"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0309_SystemMenu_ReferenceGuide_ShowFestivalMinigames"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0310_SystemMenu_ReferenceGuide_ShowControls"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0311_SystemMenu_ReferenceGuide_ShowRaisingCrops"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0312_SystemMenu_ReferenceGuide_ShowSeasonalCrops"
+        }
+    ]
+}

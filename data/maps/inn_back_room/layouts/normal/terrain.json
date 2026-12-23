@@ -1,0 +1,97 @@
+{
+    "attributesSymbol": "gMapInnBackRoomTerrainAttributes",
+    "gridSymbol": "gMapInnBackRoomTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0268_LocationTransition_Inn2FTo1F",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0254_LocationInteraction_InspectInnBackRoomWestBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0255_LocationInteraction_InspectInnBackRoomChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0256_LocationInteraction_InspectInnBackRoomSouthwestTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0257_LocationInteraction_InspectDresser"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0260_LocationInteraction_InspectInnBackRoomKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0261_LocationInteraction_InspectBigKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0262_LocationInteraction_InspectInnBackRoomCookingUtensils"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0263_LocationInteraction_InspectInnBackRoomRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0264_LocationInteraction_InspectInnBackRoomShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0265_LocationInteraction_InspectInnBackRoomEastBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0266_LocationInteraction_InspectInnBackRoomBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0267_LocationInteraction_InspectInnBackRoomNortheastTable"
+        }
+    ]
+}

@@ -1,0 +1,55 @@
+{
+    "attributesSymbol": "gMapAjaWineryStorage1FTerrainAttributes",
+    "gridSymbol": "gMapAjaWineryStorage1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0415_RivalEvent_AnnAndCliff_04_OrangeHeart_ExitWineryStorageToNorthTown",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0416_LocationTransition_EnterWineryBasement",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0412_LocationInteraction_InspectAjaWineryStorageBarrel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0413_LocationInteraction_InspectWineBottles"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0414_LocationInteraction_InspectAjaWineryStorageShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0417_LocationInteraction_InspectAjaWineryStorageWoodBox"
+        }
+    ]
+}

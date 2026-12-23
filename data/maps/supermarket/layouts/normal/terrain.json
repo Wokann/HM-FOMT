@@ -1,0 +1,115 @@
+{
+    "attributesSymbol": "gMapSupermarketTerrainAttributes",
+    "gridSymbol": "gMapSupermarketTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0205_LocationTransition_EnterSupermarketBackRoomWithAccessGuard"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0206_LocationTransition_ExitSupermarketWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0202_LocationInteraction_InspectSupermarketCounterDuringEvent"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0203_LocationInteraction_InspectSupermarketWestShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0204_LocationInteraction_InspectSupermarketEastShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0207_LocationInteraction_InspectAdvertisement"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0208_LocationInteraction_InspectSupermarketPoster"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0469_ShopEvent_Supermarket_BasketPurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0471_ShopEvent_Supermarket_BreadPurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0472_ShopEvent_Supermarket_ChocolatePurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0473_ShopEvent_Supermarket_CurryPowderPurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0474_ShopEvent_Supermarket_DumplingPowderPurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0475_ShopEvent_Supermarket_FlourPurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0476_ShopEvent_Supermarket_OilPurchase"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0477_ShopEvent_Supermarket_GiftWrappingChoice"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0478_ShopEvent_Supermarket_RiceBallPurchase"
+        }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "attributesSymbol": "gMapMineralClinic1FTerrainAttributes",
+    "gridSymbol": "gMapMineralClinic1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0237_NPCEvent_Doctor_BlocksClinicUpstairsAccess",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0238_LocationTransition_ExitClinicWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0229_LocationInteraction_InspectClinicBedDuringCliffRecovery"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0230_LocationInteraction_InspectClinic1FWestBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0231_LocationInteraction_InspectClinic1FCenterBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0232_LocationInteraction_InspectClinic1FEastBookshelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0233_LocationInteraction_InspectClinic1FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0234_LocationInteraction_InspectClinic1FPlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0235_LocationInteraction_InspectClinic1FShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0236_LocationInteraction_InspectClinic1FSofa"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0482_ShopEvent_Clinic_Counter"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0483_ShopEvent_Clinic_ExaminationChoice"
+        }
+    ]
+}

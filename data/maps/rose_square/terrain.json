@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapRoseSquareTerrainAttributes",
+    "gridSymbol": "gMapRoseSquareTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0408_LocationInteraction_InspectSquaresStreetLamp"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0409_FestivalEvent_TownSquareExitGuard_FromBeachEntrance",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0410_FestivalEvent_TownSquareExitGuard_FromNorthTownEntrance",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0411_FestivalEvent_TownSquareExitGuard_FromSouthTownEntrance",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0402_LocationInteraction_InspectSquaresBench"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0403_SystemMenu_FestivalCalendar"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0405_LocationInteraction_InspectTheSquaresGarbageCanThrowAway"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0408_LocationInteraction_InspectSquaresStreetLamp"
+        }
+    ]
+}

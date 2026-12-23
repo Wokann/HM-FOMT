@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapKaiRestaurantTerrainAttributes",
+    "gridSymbol": "gMapKaiRestaurantTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0440_LocationTransition_ExitKaiRestaurantWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0432_LocationInteraction_InspectKaiRestaurantChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0433_LocationInteraction_InspectKaiRestaurantKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0434_LocationInteraction_InspectMenu"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0435_LocationInteraction_InspectKaiRestaurantCookingUtensils"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0436_LocationInteraction_InspectKaiRestaurantPoster"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0437_LocationInteraction_InspectKaiRestaurantRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0438_LocationInteraction_InspectKaiRestaurantKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0439_LocationInteraction_InspectKaiRestaurantTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0486_ShopEvent_BeachCafe_Counter"
+        }
+    ]
+}

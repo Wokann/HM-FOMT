@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapBasilHouse1FTerrainAttributes",
+    "gridSymbol": "gMapBasilHouse1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0292_NPCEvent_Anna_BlocksBasilHouseUpstairsAccess",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0293_LocationTransition_ExitBasilHouse",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0286_LocationInteraction_InspectBasilHouse1FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0287_LocationInteraction_InspectBasilHouse1FKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0288_LocationInteraction_InspectBasilHouse1FCookingUtensils"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0289_LocationInteraction_InspectBasilHouse1FRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0290_LocationInteraction_InspectBasilHouse1FKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0291_LocationInteraction_InspectBasilHouse1FTable"
+        }
+    ]
+}

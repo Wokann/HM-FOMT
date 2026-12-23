@@ -7,6 +7,7 @@
 *.gba
 *.map
 !graphics/**/*.map
+!data/maps/**/doors/*.map
 /fomt_*.sym
 *.sav
 *.lz
@@ -20,6 +21,8 @@ graphics/**/*.gbapal
 # Generated audio sequences and waveforms.
 sound/songs/midi/*.s
 sound/direct_sound_samples/*.bin
+tools/mapcompiler/mapcompiler
+tools/mapcompiler/mapcompiler.exe
 tools/mid2agb/mid2agb
 tools/mid2agb/mid2agb.exe
 tools/wav2agb/wav2agb

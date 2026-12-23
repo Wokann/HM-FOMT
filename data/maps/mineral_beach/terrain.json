@@ -1,0 +1,85 @@
+{
+    "attributesSymbol": "gMapMineralBeachTerrainAttributes",
+    "gridSymbol": "gMapMineralBeachTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0106_LocationTransition_EnterRoseSquareFromBeachWithFestivalDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": true,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0100_LocationInteraction_InspectBeachBench"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0103_LocationInteraction_InspectBoat"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0105_LocationTransition_EnterZackHouseWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0108_LocationTransition_EnterKaiRestaurantWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0109_LocationInteraction_InspectTimber"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0110_LocationInteraction_InspectBeachWoodBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0492_FarmEvent_Dog_BeachFrisbeePracticeChoice"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0493_LocationInteraction_InspectKaiRestaurantBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": true,
+            "step": null,
+            "interact": null
+        }
+    ]
+}

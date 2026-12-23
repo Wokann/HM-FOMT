@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapGotzHouseTerrainAttributes",
+    "gridSymbol": "gMapGotzHouseTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0550_LocationTransition_ExitGotzHouseWithEventStateCleanupAndDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0488_ShopEvent_Carpenter_Counter"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0542_LocationInteraction_InspectGotzHouseBed"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0543_LocationInteraction_InspectGotzHouseChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0545_LocationInteraction_InspectGotzHouseKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0546_LocationInteraction_InspectGotzHousePlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0547_LocationInteraction_InspectGotzHouseKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0548_LocationInteraction_InspectGotzHouseFireplace"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0549_LocationInteraction_InspectGotzHouseTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0551_LocationInteraction_InspectGotzHouseWoodBox"
+        }
+    ]
+}

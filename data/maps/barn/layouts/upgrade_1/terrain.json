@@ -1,0 +1,160 @@
+{
+    "attributesSymbol": "gMapBarnUpgrade1TerrainAttributes",
+    "gridSymbol": "gMapBarnUpgrade1TerrainGrid",
+    "grid": "terrain.bin",
+    "regionalGrids": {
+        "jp": "terrain.jp.bin"
+    },
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0462_LocationTransition_ExitBarn",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0363_LocationInteraction_InspectTownAndFarmBuildingBarrel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0442_LocationInteraction_InspectBarnNorthRowSlot01FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0443_LocationInteraction_InspectBarnNorthRowSlot06FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0444_LocationInteraction_InspectBarnNorthRowSlot07FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0445_LocationInteraction_InspectBarnNorthRowSlot08FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0446_LocationInteraction_InspectBarnSouthRowSlot05FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0447_LocationInteraction_InspectBarnSouthRowSlot06FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0448_LocationInteraction_InspectBarnSouthRowSlot07FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0449_LocationInteraction_InspectBarnSouthRowSlot08FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0450_LocationInteraction_InspectBarnNorthRowSlot02FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0451_LocationInteraction_InspectBarnNorthRowSlot03FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0452_LocationInteraction_InspectBarnNorthRowSlot04FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0453_LocationInteraction_InspectBarnSouthRowSlot01FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0454_LocationInteraction_InspectBarnSouthRowSlot02FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0455_LocationInteraction_InspectBarnSouthRowSlot03FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0456_LocationInteraction_InspectBarnSouthRowSlot04FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0457_LocationInteraction_InspectBarnNorthRowSlot05FeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0458_LocationInteraction_InspectBarnFeedStorageEmptyNotice"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0459_LocationInteraction_InspectBarnNorthPregnantAnimalFeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0460_LocationInteraction_InspectBarnSouthPregnantAnimalFeedBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0461_LocationInteraction_InspectBarnStoredFodderAmount"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0464_LocationInteraction_InspectShipmentBoxInstructions"
+        }
+    ]
+}

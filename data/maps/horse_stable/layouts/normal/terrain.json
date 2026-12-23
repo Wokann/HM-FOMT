@@ -1,0 +1,55 @@
+{
+    "attributesSymbol": "gMapHorseStableTerrainAttributes",
+    "gridSymbol": "gMapHorseStableTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0097_LocationTransition_ExitHorseStable",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0094_LocationInteraction_InspectBucket"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0095_LocationInteraction_InspectStraw"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0096_LocationInteraction_InspectTools"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0098_LocationInteraction_InspectWaterTank"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0099_LocationInteraction_InspectHorseStableWoodBox"
+        }
+    ]
+}

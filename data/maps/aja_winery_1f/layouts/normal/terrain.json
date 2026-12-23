@@ -1,0 +1,85 @@
+{
+    "attributesSymbol": "gMapAjaWinery1FTerrainAttributes",
+    "gridSymbol": "gMapAjaWinery1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0389_LocationTransition_ExitAjaWinery",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0390_NPCEvent_DukeAndManna_MissingJuiceArgument_BlockWineryUpstairs",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0382_LocationInteraction_InspectAjaWinery1FBarrel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0383_LocationInteraction_InspectAjaWinery1FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0384_LocationInteraction_InspectAjaWinery1FKitchen"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0385_LocationInteraction_InspectAjaWinery1FCookingUtensils"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0386_LocationInteraction_InspectAjaWinery1FRefrigerator"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0387_LocationInteraction_InspectAjaWinery1FKitchenCabinet"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0388_LocationInteraction_InspectAjaWinery1FTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0391_LocationInteraction_InspectAjaWinery1FWoodBox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0485_ShopEvent_Winery_Counter"
+        }
+    ]
+}

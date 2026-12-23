@@ -106,6 +106,8 @@ ALL_OBJS := $(C_OBJS) $(CXX_OBJS) $(C_ASM_OBJS) $(DATA_ASM_OBJS) $(MID_OBJS)
 ALL_DEPS := $(ALL_OBJS:%.o=%.d)
 
 include graphics_file_rules.mk
+MAP_BUILD := $(BUILD_DIR)
+include map_file_rules.mk
 include audio_rules.mk
 
 SUBDIRS := $(sort $(dir $(ALL_OBJS)))

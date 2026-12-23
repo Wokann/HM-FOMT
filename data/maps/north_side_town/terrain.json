@@ -1,0 +1,205 @@
+{
+    "attributesSymbol": "gMapNorthSideTownTerrainAttributes",
+    "gridSymbol": "gMapNorthSideTownTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0367_LocationInteraction_InspectStreetLamp"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0368_CollectibleEvent_TownNorthStreetLampJewelOfTruth"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0142_LocationTransition_ExitChurchRearDoor",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0379_LocationTransition_EnterRoseSquareFromTownNorthWithFestivalDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0381_LocationTransition_ExitAjaWineryStorageToSouthTown",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0363_LocationInteraction_InspectTownAndFarmBuildingBarrel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0364_LocationInteraction_InspectTownNorthBench"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0365_LocationInteraction_InspectGrapeVine"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0366_LocationInteraction_InspectMailbox"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0367_LocationInteraction_InspectStreetLamp"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0368_CollectibleEvent_TownNorthStreetLampJewelOfTruth"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0369_LocationInteraction_InspectGrave"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0370_LocationTransition_EnterChurchWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0371_LocationTransition_EnterEllenHouseWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0372_LocationTransition_EnterSupermarketWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0373_LocationTransition_EnterMineralClinic1FWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0374_LocationTransition_EnterInn1FWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0375_LocationTransition_EnterBasilHouse1FWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0376_LocationTransition_EnterLibrary1FWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0377_LocationTransition_EnterMayorHouseWithAccessGuard"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0378_LocationTransition_EnterAjaWinery1FWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0380_LocationTransition_AjaWineryBasementToStorageWithEventDispatch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0495_LocationInteraction_InspectChurch"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0496_LocationInteraction_InspectSupermarketBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0497_LocationInteraction_InspectChurchNorthSideOfMineralTown"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0498_LocationInteraction_InspectTownNorthSouthEntranceSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0499_LocationInteraction_InspectTownNorthCentralDistrictSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0500_LocationInteraction_InspectClinicBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0501_LocationInteraction_InspectInnBusinessHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0502_LocationInteraction_InspectTownNorthLibraryHoursSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0503_LocationInteraction_InspectAjaWineryBusinessHoursSign"
+        }
+    ]
+}

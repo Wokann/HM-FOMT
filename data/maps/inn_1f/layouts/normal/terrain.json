@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapInn1FTerrainAttributes",
+    "gridSymbol": "gMapInn1FTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0271_LocationTransition_EnterInnBackRoomWithEventDispatch"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0272_NPCEvent_AnnAndDoug_BlockInnUpstairsAccess",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0273_LocationTransition_ExitInnWithEventStateCleanup",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0251_LocationInteraction_InspectInn1FBarrel"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0252_LocationInteraction_InspectInn1FChair"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0253_LocationInteraction_InspectLiquorShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0269_LocationInteraction_InspectInn1FShelf"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0270_LocationInteraction_InspectInn1FTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0285_TV_Shopping_PhoneOrder"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0484_ShopEvent_Inn_Counter"
+        }
+    ]
+}

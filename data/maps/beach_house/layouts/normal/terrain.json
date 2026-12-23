@@ -1,0 +1,67 @@
+{
+    "attributesSymbol": "gMapBeachHouseTerrainAttributes",
+    "gridSymbol": "gMapBeachHouseTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0430_LocationTransition_EnterMineralBeachWithFestivalDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0227_LocationInteraction_InspectMountainAndBeachCottageTable"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0425_LocationInteraction_FarmhouseBedSleepChoice"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0426_LocationInteraction_OpenBeachCottageCalendar"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0427_LocationInteraction_InspectBeachCottageClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0428_LocationInteraction_OpenBeachCottageClock"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0429_LocationInteraction_InspectBeachHousePlant"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0431_LocationInteraction_InspectBeachHouseWindow"
+        }
+    ]
+}

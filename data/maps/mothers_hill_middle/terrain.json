@@ -1,0 +1,79 @@
+{
+    "attributesSymbol": "gMapMothersHillMiddleTerrainAttributes",
+    "gridSymbol": "gMapMothersHillMiddleTerrainGrid",
+    "grid": "terrain.bin",
+    "attributes": [
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0085_LocationInteraction_EnterHotSpring"
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0088_LocationTransition_WarpToForestEntrance",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0089_LocationTransition_EnterSpringMine",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0090_LocationTransition_ExitMountainCottage",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0092_LocationTransition_EnterLakeMineWithFloorGeneration",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": false,
+            "step": "EventScript_0093_LocationTransition_EnterMothersHillSummitWithFestivalAndCharacterEventDispatch",
+            "interact": null
+        },
+        {
+            "blocksMovement": false,
+            "water": true,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": null
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0490_LocationInteraction_InspectHotSpringSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": null,
+            "interact": "EventScript_0491_LocationInteraction_InspectHotSpringEggSign"
+        },
+        {
+            "blocksMovement": true,
+            "water": false,
+            "step": "EventScript_0088_LocationTransition_WarpToForestEntrance",
+            "interact": null
+        }
+    ]
+}
