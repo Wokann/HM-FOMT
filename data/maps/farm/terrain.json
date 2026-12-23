@@ -54,7 +54,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0157_LocationInteraction_InspectNoLetterInside"
+            "interact": "EventScript_0157_LocationInteraction_CheckMailboxAndReceiveLetters"
         },
         "9": {
             "blocksMovement": true,

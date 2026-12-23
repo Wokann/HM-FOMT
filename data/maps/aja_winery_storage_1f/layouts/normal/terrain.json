@@ -36,7 +36,7 @@
             "blocksMovement": true,
             "water": false,
             "step": null,
-            "interact": "EventScript_0413_LocationInteraction_InspectWineBottles"
+            "interact": "EventScript_0413_LocationInteraction_InspectAjaWineryWineRack"
         },
         "6": {
             "blocksMovement": true,

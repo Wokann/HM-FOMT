@@ -2,9 +2,9 @@
 #include "fomt_callables.h"
 #include "fomt_scripts.h"
 
-#include "EventScript_0157_LocationInteraction_InspectNoLetterInside.h"
+#include "EventScript_0157_LocationInteraction_CheckMailboxAndReceiveLetters.h"
 
-void EventScript_0157_LocationInteraction_InspectNoLetterInside(void)
+void EventScript_0157_LocationInteraction_CheckMailboxAndReceiveLetters(void)
 {
     int var_0;
     if (IsPlayerRidingHorse())
@@ -14,7 +14,7 @@ void EventScript_0157_LocationInteraction_InspectNoLetterInside(void)
     if (GetWaitingLetterCount() == 0)
     {
         OpenTalkWindow();
-        ShowInstantTalkMessage(gText_LocationInteraction_InspectNoLetterInside);
+        ShowInstantTalkMessage(gText_LocationInteraction_CheckMailboxAndReceiveLetters_NoLetterInside);
         CloseTalkWindow();
     }
     else
