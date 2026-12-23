@@ -9,7 +9,7 @@ void EventScript_0053_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn_FollowupDoug
     if (VarGet(VAR_ANN_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
     }
-    if (VarGet(VAR_ANN_YELLOW_HEART_EVENT_CHOICE) == ANN_YELLOW_HEART_RESPONSE_LIKE_ANN)
+    if (VarGet(VAR_ANN_YELLOW_HEART_RESPONSE) == ANN_YELLOW_HEART_RESPONSE_LIKE_ANN)
     {
         SetEntityFacing(ENTITY_DOUG, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         OpenTalkWindow();

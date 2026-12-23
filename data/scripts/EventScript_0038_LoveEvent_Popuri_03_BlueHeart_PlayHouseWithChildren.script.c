@@ -339,7 +339,7 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
             MarkNpcSpokenTo(ENTITY_CARTER);
             MarkNpcSpokenTo(ENTITY_MAY);
             MarkNpcSpokenTo(ENTITY_STU);
-            VarSet(VAR_POPURI_BLUE_HEART_EVENT_CHOICE, POPURI_BLUE_HEART_RESPONSE_PLAY_WITH_CHILDREN);
+            VarSet(VAR_POPURI_BLUE_HEART_RESPONSE, POPURI_BLUE_HEART_RESPONSE_PLAY_WITH_CHILDREN);
             VarSet(VAR_POPURI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
             break;
         case CHOICE_OPTION_2:
@@ -439,7 +439,7 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
             WaitFrames(60);
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             VarSet(VAR_POPURI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_COMPLETED);
-            VarSet(VAR_POPURI_BLUE_HEART_EVENT_CHOICE, POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK);
+            VarSet(VAR_POPURI_BLUE_HEART_RESPONSE, POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK);
             ChangeMap(MAP_NORTH_SIDE_TOWN, X(1232), Y(168));
             SetEntityPosition(ENTITY_PLAYER, X(1232), Y(168), FACING_DOWN);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);

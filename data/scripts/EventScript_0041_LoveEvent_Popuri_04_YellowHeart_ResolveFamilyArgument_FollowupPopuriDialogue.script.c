@@ -8,7 +8,7 @@ void EventScript_0041_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
 {
     if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
-        if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE) == POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI)
+        if (VarGet(VAR_POPURI_YELLOW_HEART_RESPONSE) == POPURI_YELLOW_HEART_RESPONSE_SUPPORT_POPURI)
         {
             SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
             OpenTalkWindow();
@@ -22,7 +22,7 @@ void EventScript_0041_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_Foll
         }
         else
         {
-            if (VarGet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE) == POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK)
+            if (VarGet(VAR_POPURI_YELLOW_HEART_RESPONSE) == POPURI_YELLOW_HEART_RESPONSE_SUPPORT_RICK)
             {
                 SetEntityFacing(ENTITY_POPURI, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
                 OpenTalkWindow();

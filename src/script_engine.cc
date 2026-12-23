@@ -3545,22 +3545,22 @@ int ScriptEngine::VarGet(u32 variable_id)
         return engine->save->event_state.mary_nickname_event_state;
     case VAR_ELLI_NICKNAME_EVENT_STATE:
         return engine->save->event_state.elli_nickname_event_state;
-    case VAR_KAREN_PURPLE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.karen_purple_heart_event_choice;
-    case VAR_POPURI_BLUE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.popuri_blue_heart_event_choice;
-    case VAR_POPURI_YELLOW_HEART_EVENT_CHOICE:
-        return engine->save->event_state.popuri_yellow_heart_event_choice;
-    case VAR_ANN_PURPLE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.ann_purple_heart_event_choice;
-    case VAR_ANN_BLUE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.ann_blue_heart_event_choice;
-    case VAR_ANN_YELLOW_HEART_EVENT_CHOICE:
-        return engine->save->event_state.ann_yellow_heart_event_choice;
-    case VAR_MARY_PURPLE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.mary_purple_heart_event_choice;
-    case VAR_ELLI_BLUE_HEART_EVENT_CHOICE:
-        return engine->save->event_state.elli_blue_heart_event_choice;
+    case VAR_KAREN_PURPLE_HEART_RESPONSE:
+        return engine->save->event_state.karen_purple_heart_response;
+    case VAR_POPURI_BLUE_HEART_RESPONSE:
+        return engine->save->event_state.popuri_blue_heart_response;
+    case VAR_POPURI_YELLOW_HEART_RESPONSE:
+        return engine->save->event_state.popuri_yellow_heart_response;
+    case VAR_ANN_PURPLE_HEART_RESPONSE:
+        return engine->save->event_state.ann_purple_heart_response;
+    case VAR_ANN_BLUE_HEART_RESPONSE:
+        return engine->save->event_state.ann_blue_heart_response;
+    case VAR_ANN_YELLOW_HEART_RESPONSE:
+        return engine->save->event_state.ann_yellow_heart_response;
+    case VAR_MARY_PURPLE_HEART_RESPONSE:
+        return engine->save->event_state.mary_purple_heart_response;
+    case VAR_ELLI_BLUE_HEART_RESPONSE:
+        return engine->save->event_state.elli_blue_heart_response;
     case VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED:
         return engine->save->event_state.rick_karen_wedding_attendance_deferred;
     case VAR_POPURI_KAI_WEDDING_ATTENDANCE_DEFERRED:
@@ -4798,29 +4798,29 @@ void ScriptEngine::VarSet(u32 variable_id, int value)
     case VAR_ELLI_NICKNAME_EVENT_STATE:
         save->event_state.elli_nickname_event_state = value;
         break;
-    case VAR_KAREN_PURPLE_HEART_EVENT_CHOICE:
-        save->event_state.karen_purple_heart_event_choice = value;
+    case VAR_KAREN_PURPLE_HEART_RESPONSE:
+        save->event_state.karen_purple_heart_response = value;
         break;
-    case VAR_POPURI_BLUE_HEART_EVENT_CHOICE:
-        save->event_state.popuri_blue_heart_event_choice = value;
+    case VAR_POPURI_BLUE_HEART_RESPONSE:
+        save->event_state.popuri_blue_heart_response = value;
         break;
-    case VAR_POPURI_YELLOW_HEART_EVENT_CHOICE:
-        save->event_state.popuri_yellow_heart_event_choice = value;
+    case VAR_POPURI_YELLOW_HEART_RESPONSE:
+        save->event_state.popuri_yellow_heart_response = value;
         break;
-    case VAR_ANN_PURPLE_HEART_EVENT_CHOICE:
-        save->event_state.ann_purple_heart_event_choice = value;
+    case VAR_ANN_PURPLE_HEART_RESPONSE:
+        save->event_state.ann_purple_heart_response = value;
         break;
-    case VAR_ANN_BLUE_HEART_EVENT_CHOICE:
-        save->event_state.ann_blue_heart_event_choice = value;
+    case VAR_ANN_BLUE_HEART_RESPONSE:
+        save->event_state.ann_blue_heart_response = value;
         break;
-    case VAR_ANN_YELLOW_HEART_EVENT_CHOICE:
-        save->event_state.ann_yellow_heart_event_choice = value;
+    case VAR_ANN_YELLOW_HEART_RESPONSE:
+        save->event_state.ann_yellow_heart_response = value;
         break;
-    case VAR_MARY_PURPLE_HEART_EVENT_CHOICE:
-        save->event_state.mary_purple_heart_event_choice = value;
+    case VAR_MARY_PURPLE_HEART_RESPONSE:
+        save->event_state.mary_purple_heart_response = value;
         break;
-    case VAR_ELLI_BLUE_HEART_EVENT_CHOICE:
-        save->event_state.elli_blue_heart_event_choice = value;
+    case VAR_ELLI_BLUE_HEART_RESPONSE:
+        save->event_state.elli_blue_heart_response = value;
         break;
     case VAR_RICK_KAREN_WEDDING_ATTENDANCE_DEFERRED:
         save->event_state.rick_karen_wedding_attendance_deferred = value;

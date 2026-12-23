@@ -17,7 +17,7 @@ extern "C" u32 SelectStuSchedule(GameStateSaveImage const * context)
         return 5;
     if (IsNpcScheduleDateListed(season, day))
         return 4;
-    if (save.event_state.popuri_blue_heart_event_choice)
+    if (save.event_state.popuri_blue_heart_response)
         return 0;
     if (weekday == 1 || weekday == 3)
         return 3;

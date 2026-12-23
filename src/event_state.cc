@@ -69,18 +69,18 @@ GameEventState::GameEventState()
 {
     active_romance_event = 0xFFFF;
 
-    karen_purple_heart_event_choice = 0;
+    karen_purple_heart_response = 0;
     karen_nickname_event_state = 0;
-    popuri_blue_heart_event_choice = 0;
-    popuri_yellow_heart_event_choice = 0;
+    popuri_blue_heart_response = 0;
+    popuri_yellow_heart_response = 0;
     popuri_nickname_event_state = 0;
-    ann_purple_heart_event_choice = 0;
-    ann_blue_heart_event_choice = 0;
-    ann_yellow_heart_event_choice = 0;
+    ann_purple_heart_response = 0;
+    ann_blue_heart_response = 0;
+    ann_yellow_heart_response = 0;
     ann_nickname_event_state = 0;
-    mary_purple_heart_event_choice = 0;
+    mary_purple_heart_response = 0;
     mary_nickname_event_state = 0;
-    elli_blue_heart_event_choice = 0;
+    elli_blue_heart_response = 0;
     elli_nickname_event_state = 0;
 
     rick_karen_wedding_attendance_deferred = 0;

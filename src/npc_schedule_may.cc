@@ -15,7 +15,7 @@ extern "C" u32 SelectMaySchedule(GameStateSaveImage const * context)
     if (season == 2 && day == 30
         && save.event_state.pumpkin_festival_may_treat_visit_state != 2)
         return 6;
-    if (save.event_state.popuri_blue_heart_event_choice)
+    if (save.event_state.popuri_blue_heart_response)
         return 0;
     if (save.clock.weather_today == 0) {
         if (weekday == 1)

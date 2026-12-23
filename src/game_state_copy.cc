@@ -58,18 +58,18 @@ GameEventState::GameEventState(GameEventState const & other)
     registered_variables.count = count;
     active_romance_event = other.active_romance_event;
 
-    karen_purple_heart_event_choice = other.karen_purple_heart_event_choice;
+    karen_purple_heart_response = other.karen_purple_heart_response;
     karen_nickname_event_state = other.karen_nickname_event_state;
-    popuri_blue_heart_event_choice = other.popuri_blue_heart_event_choice;
-    popuri_yellow_heart_event_choice = other.popuri_yellow_heart_event_choice;
+    popuri_blue_heart_response = other.popuri_blue_heart_response;
+    popuri_yellow_heart_response = other.popuri_yellow_heart_response;
     popuri_nickname_event_state = other.popuri_nickname_event_state;
-    ann_purple_heart_event_choice = other.ann_purple_heart_event_choice;
-    ann_blue_heart_event_choice = other.ann_blue_heart_event_choice;
-    ann_yellow_heart_event_choice = other.ann_yellow_heart_event_choice;
+    ann_purple_heart_response = other.ann_purple_heart_response;
+    ann_blue_heart_response = other.ann_blue_heart_response;
+    ann_yellow_heart_response = other.ann_yellow_heart_response;
     ann_nickname_event_state = other.ann_nickname_event_state;
-    mary_purple_heart_event_choice = other.mary_purple_heart_event_choice;
+    mary_purple_heart_response = other.mary_purple_heart_response;
     mary_nickname_event_state = other.mary_nickname_event_state;
-    elli_blue_heart_event_choice = other.elli_blue_heart_event_choice;
+    elli_blue_heart_response = other.elli_blue_heart_response;
     elli_nickname_event_state = other.elli_nickname_event_state;
 
     rick_karen_wedding_attendance_deferred = other.rick_karen_wedding_attendance_deferred;

@@ -154,7 +154,7 @@ void EventScript_0052_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn(void)
             MarkNpcSpokenTo(ENTITY_ANN);
             MarkNpcSpokenTo(ENTITY_DOUG);
             SetEntityEventScript(ENTITY_DOUG, EventScript_0053_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn_FollowupDougDialogue);
-            VarSet(VAR_ANN_YELLOW_HEART_EVENT_CHOICE, ANN_YELLOW_HEART_RESPONSE_LIKE_ANN);
+            VarSet(VAR_ANN_YELLOW_HEART_RESPONSE, ANN_YELLOW_HEART_RESPONSE_LIKE_ANN);
             VarSet(VAR_ANN_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
@@ -174,7 +174,7 @@ void EventScript_0052_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn(void)
             EnableScriptedNpcControl();
             MarkNpcSpokenTo(ENTITY_DOUG);
             SetEntityEventScript(ENTITY_DOUG, EventScript_0053_LoveEvent_Ann_04_YellowHeart_DougAsksAboutAnn_FollowupDougDialogue);
-            VarSet(VAR_ANN_YELLOW_HEART_EVENT_CHOICE, ANN_YELLOW_HEART_RESPONSE_ONLY_FRIENDS);
+            VarSet(VAR_ANN_YELLOW_HEART_RESPONSE, ANN_YELLOW_HEART_RESPONSE_ONLY_FRIENDS);
             VarSet(VAR_ANN_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
     }

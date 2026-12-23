@@ -9,7 +9,7 @@ void EventScript_0050_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning_FollowupAnnDi
     if (VarGet(VAR_ANN_PURPLE_HEART_EVENT_STATE) == EVENT_LIFECYCLE_IN_PROGRESS)
     {
     }
-    if (VarGet(VAR_ANN_PURPLE_HEART_EVENT_CHOICE) == ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING)
+    if (VarGet(VAR_ANN_PURPLE_HEART_RESPONSE) == ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING)
     {
         SetEntityFacing(ENTITY_ANN, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         OpenTalkWindow();

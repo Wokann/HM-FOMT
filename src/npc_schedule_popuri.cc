@@ -70,7 +70,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
         return 18;
     if (IsNpcScheduleDateListed(season, day))
         return 16;
-    if (save.event_state.popuri_blue_heart_event_choice)
+    if (save.event_state.popuri_blue_heart_response)
         return 0;
     if (weekday == DAY_OF_WEEK_SUNDAY) {
         if (save.clock.weather_today == WEATHER_SUNNY) {

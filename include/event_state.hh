@@ -42,18 +42,18 @@ struct GameEventState {
     // Separate from the three-entry registration list; FFFF means none.
     u16 active_romance_event;
 
-    u32 karen_purple_heart_event_choice : 1;
+    u32 karen_purple_heart_response : 1;
     u32 karen_nickname_event_state : 2;
-    u32 popuri_blue_heart_event_choice : 1;
-    u32 popuri_yellow_heart_event_choice : 2;
+    u32 popuri_blue_heart_response : 1;
+    u32 popuri_yellow_heart_response : 2;
     u32 popuri_nickname_event_state : 2;
-    u32 ann_purple_heart_event_choice : 1;
-    u32 ann_blue_heart_event_choice : 1;
-    u32 ann_yellow_heart_event_choice : 1;
+    u32 ann_purple_heart_response : 1;
+    u32 ann_blue_heart_response : 1;
+    u32 ann_yellow_heart_response : 1;
     u32 ann_nickname_event_state : 2;
-    u32 mary_purple_heart_event_choice : 1;
+    u32 mary_purple_heart_response : 1;
     u32 mary_nickname_event_state : 2;
-    u32 elli_blue_heart_event_choice : 1;
+    u32 elli_blue_heart_response : 1;
     u32 elli_nickname_event_state : 2;
 
     u32 rick_karen_wedding_attendance_deferred : 1;

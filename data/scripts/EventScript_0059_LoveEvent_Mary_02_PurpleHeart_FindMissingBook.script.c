@@ -179,7 +179,7 @@ void EventScript_0059_LoveEvent_Mary_02_PurpleHeart_FindMissingBook(void)
             EnableScriptedNpcControl();
             MarkNpcSpokenTo(ENTITY_MARY);
             SetEntityEventScript(ENTITY_MARY, EventScript_0060_LoveEvent_Mary_02_PurpleHeart_FindMissingBook_FollowupMaryDialogue);
-            VarSet(VAR_MARY_PURPLE_HEART_EVENT_CHOICE, MARY_PURPLE_HEART_RESPONSE_HELP_FIND_BOOK);
+            VarSet(VAR_MARY_PURPLE_HEART_RESPONSE, MARY_PURPLE_HEART_RESPONSE_HELP_FIND_BOOK);
             VarSet(VAR_MARY_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
@@ -196,7 +196,7 @@ void EventScript_0059_LoveEvent_Mary_02_PurpleHeart_FindMissingBook(void)
             EnableScriptedNpcControl();
             MarkNpcSpokenTo(ENTITY_MARY);
             SetEntityEventScript(ENTITY_MARY, EventScript_0060_LoveEvent_Mary_02_PurpleHeart_FindMissingBook_FollowupMaryDialogue);
-            VarSet(VAR_MARY_PURPLE_HEART_EVENT_CHOICE, MARY_PURPLE_HEART_RESPONSE_REFUSE_TO_HELP);
+            VarSet(VAR_MARY_PURPLE_HEART_RESPONSE, MARY_PURPLE_HEART_RESPONSE_REFUSE_TO_HELP);
             VarSet(VAR_MARY_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
     }

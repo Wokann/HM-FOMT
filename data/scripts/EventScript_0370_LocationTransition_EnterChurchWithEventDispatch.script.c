@@ -27,7 +27,7 @@ void EventScript_0370_LocationTransition_EnterChurchWithEventDispatch(void)
             }
             else
             {
-                if (VarGet(VAR_POPURI_BLUE_HEART_EVENT_CHOICE) == POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK)
+                if (VarGet(VAR_POPURI_BLUE_HEART_RESPONSE) == POPURI_BLUE_HEART_RESPONSE_RETURN_TO_WORK)
                 {
                     var_0 = FALSE;
                 }

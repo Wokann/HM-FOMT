@@ -139,7 +139,7 @@ void EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument(void
             SetEntityEventScript(ENTITY_RICK, EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRickDialogue);
             SetEntityEventScript(ENTITY_POPURI, EventScript_0041_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupPopuriDialogue);
             SetEntityEventScript(ENTITY_LILLIA, EventScript_0042_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLilliaDialogue);
-            VarSet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE, POPURI_YELLOW_HEART_CHOICE_SUPPORT_POPURI);
+            VarSet(VAR_POPURI_YELLOW_HEART_RESPONSE, POPURI_YELLOW_HEART_RESPONSE_SUPPORT_POPURI);
             VarSet(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
@@ -195,7 +195,7 @@ void EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument(void
             SetEntityEventScript(ENTITY_RICK, EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRickDialogue);
             SetEntityEventScript(ENTITY_POPURI, EventScript_0041_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupPopuriDialogue);
             SetEntityEventScript(ENTITY_LILLIA, EventScript_0042_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLilliaDialogue);
-            VarSet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE, POPURI_YELLOW_HEART_CHOICE_SUPPORT_RICK);
+            VarSet(VAR_POPURI_YELLOW_HEART_RESPONSE, POPURI_YELLOW_HEART_RESPONSE_SUPPORT_RICK);
             VarSet(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_3:
@@ -249,7 +249,7 @@ void EventScript_0039_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument(void
             SetEntityEventScript(ENTITY_RICK, EventScript_0040_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupRickDialogue);
             SetEntityEventScript(ENTITY_POPURI, EventScript_0041_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupPopuriDialogue);
             SetEntityEventScript(ENTITY_LILLIA, EventScript_0042_LoveEvent_Popuri_04_YellowHeart_ResolveFamilyArgument_FollowupLilliaDialogue);
-            VarSet(VAR_POPURI_YELLOW_HEART_EVENT_CHOICE, POPURI_YELLOW_HEART_CHOICE_SYMPATHIZE_WITH_LILLIA);
+            VarSet(VAR_POPURI_YELLOW_HEART_RESPONSE, POPURI_YELLOW_HEART_RESPONSE_SYMPATHIZE_WITH_LILLIA);
             VarSet(VAR_POPURI_YELLOW_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
     }

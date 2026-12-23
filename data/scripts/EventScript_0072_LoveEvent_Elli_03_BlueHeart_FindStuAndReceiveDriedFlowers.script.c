@@ -126,7 +126,7 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
             SetEntityEventScript(ENTITY_ELLI, EventScript_0074_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupElliDialogue);
             SetEntityEventScript(ENTITY_ELLEN, EventScript_0073_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupEllenDialogue);
             SetEntityEventScript(ENTITY_STU, EventScript_0075_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupStuDialogue);
-            VarSet(VAR_ELLI_BLUE_HEART_EVENT_CHOICE, ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH);
+            VarSet(VAR_ELLI_BLUE_HEART_RESPONSE, ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH);
             VarSet(VAR_ELLI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
@@ -302,7 +302,7 @@ void EventScript_0072_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers(
             SetEntityEventScript(ENTITY_ELLI, EventScript_0074_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupElliDialogue);
             SetEntityEventScript(ENTITY_ELLEN, EventScript_0073_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupEllenDialogue);
             SetEntityEventScript(ENTITY_STU, EventScript_0075_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupStuDialogue);
-            VarSet(VAR_ELLI_BLUE_HEART_EVENT_CHOICE, ELLI_BLUE_HEART_RESPONSE_HELP_FIND_STU);
+            VarSet(VAR_ELLI_BLUE_HEART_RESPONSE, ELLI_BLUE_HEART_RESPONSE_HELP_FIND_STU);
             VarSet(VAR_ELLI_BLUE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
     }

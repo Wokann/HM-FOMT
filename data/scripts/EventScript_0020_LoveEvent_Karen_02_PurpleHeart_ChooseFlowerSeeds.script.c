@@ -132,7 +132,7 @@ void EventScript_0020_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds(void)
             SetEntityEventScript(ENTITY_SASHA, EventScript_0023_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSashaDialogue);
             SetEntityEventScript(ENTITY_JEFF, EventScript_0021_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupJeffDialogue);
             VarSet(VAR_KAREN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-            VarSet(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE, KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS);
+            VarSet(VAR_KAREN_PURPLE_HEART_RESPONSE, KAREN_PURPLE_HEART_RESPONSE_MOONDROP_SEEDS);
             break;
         case CHOICE_OPTION_2:
             AddMarriageCandidateLove(ENTITY_KAREN, NEG(2000));
@@ -165,7 +165,7 @@ void EventScript_0020_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds(void)
             SetEntityEventScript(ENTITY_SASHA, EventScript_0023_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupSashaDialogue);
             SetEntityEventScript(ENTITY_JEFF, EventScript_0021_LoveEvent_Karen_02_PurpleHeart_ChooseFlowerSeeds_FollowupJeffDialogue);
             VarSet(VAR_KAREN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
-            VarSet(VAR_KAREN_PURPLE_HEART_EVENT_CHOICE, KAREN_PURPLE_HEART_RESPONSE_PINK_CAT_SEEDS);
+            VarSet(VAR_KAREN_PURPLE_HEART_RESPONSE, KAREN_PURPLE_HEART_RESPONSE_PINK_CAT_SEEDS);
             break;
     }
 }

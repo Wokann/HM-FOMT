@@ -90,7 +90,7 @@ void EventScript_0051_LoveEvent_Ann_03_BlueHeart_VisitClinicAfterOvereating(void
             AddNpcFriendship(ENTITY_DOUG, 20);
             AddNpcFriendship(ENTITY_DOCTOR, 20);
             AddNpcFriendship(ENTITY_ELLI, 20);
-            VarSet(VAR_ANN_BLUE_HEART_EVENT_CHOICE, ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC);
+            VarSet(VAR_ANN_BLUE_HEART_RESPONSE, ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC);
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_NORMAL);
@@ -103,7 +103,7 @@ void EventScript_0051_LoveEvent_Ann_03_BlueHeart_VisitClinicAfterOvereating(void
             FadeOutScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
             break;
         case CHOICE_OPTION_2:
-            VarSet(VAR_ANN_BLUE_HEART_EVENT_CHOICE, ANN_BLUE_HEART_RESPONSE_DO_NOT_KNOW);
+            VarSet(VAR_ANN_BLUE_HEART_RESPONSE, ANN_BLUE_HEART_RESPONSE_DO_NOT_KNOW);
             CloseTalkWindow();
             OpenTalkWindow();
             SetTalkPortrait(TALK_PORTRAIT_DOUG_ANGRY);
@@ -229,7 +229,7 @@ void EventScript_0051_LoveEvent_Ann_03_BlueHeart_VisitClinicAfterOvereating(void
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_SHAKE_HEAD_NO);
     WaitFrames(60);
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_IDLE_EMPTY_HANDED);
-    if (VarGet(VAR_ANN_BLUE_HEART_EVENT_CHOICE) == ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC)
+    if (VarGet(VAR_ANN_BLUE_HEART_RESPONSE) == ANN_BLUE_HEART_RESPONSE_TAKE_TO_CLINIC)
     {
         OpenTalkWindow();
         SetTalkPortrait(TALK_PORTRAIT_ANN_BLUSHING);

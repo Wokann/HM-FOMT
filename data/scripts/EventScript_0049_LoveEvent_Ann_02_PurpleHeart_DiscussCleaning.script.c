@@ -72,7 +72,7 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
             EnableScriptedNpcControl();
             MarkNpcSpokenTo(ENTITY_ANN);
             SetEntityEventScript(ENTITY_ANN, EventScript_0050_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning_FollowupAnnDialogue);
-            VarSet(VAR_ANN_PURPLE_HEART_EVENT_CHOICE, ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING);
+            VarSet(VAR_ANN_PURPLE_HEART_RESPONSE, ANN_PURPLE_HEART_RESPONSE_LIKE_CLEANING);
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
         case CHOICE_OPTION_2:
@@ -90,7 +90,7 @@ void EventScript_0049_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning(void)
             EnableScriptedNpcControl();
             MarkNpcSpokenTo(ENTITY_ANN);
             SetEntityEventScript(ENTITY_ANN, EventScript_0050_LoveEvent_Ann_02_PurpleHeart_DiscussCleaning_FollowupAnnDialogue);
-            VarSet(VAR_ANN_PURPLE_HEART_EVENT_CHOICE, ANN_PURPLE_HEART_RESPONSE_HATE_CLEANING);
+            VarSet(VAR_ANN_PURPLE_HEART_RESPONSE, ANN_PURPLE_HEART_RESPONSE_HATE_CLEANING);
             VarSet(VAR_ANN_PURPLE_HEART_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
             break;
     }

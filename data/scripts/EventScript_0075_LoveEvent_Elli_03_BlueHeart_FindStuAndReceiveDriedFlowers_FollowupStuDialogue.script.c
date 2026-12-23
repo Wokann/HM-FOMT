@@ -6,7 +6,7 @@
 
 void EventScript_0075_LoveEvent_Elli_03_BlueHeart_FindStuAndReceiveDriedFlowers_FollowupStuDialogue(void)
 {
-    if (VarGet(VAR_ELLI_BLUE_HEART_EVENT_CHOICE) == ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH)
+    if (VarGet(VAR_ELLI_BLUE_HEART_RESPONSE) == ELLI_BLUE_HEART_RESPONSE_REFUSE_TO_SEARCH)
     {
         SetEntityFacing(ENTITY_STU, GetOppositeFacing(GetEntityFacing(ENTITY_PLAYER)));
         OpenTalkWindow();
