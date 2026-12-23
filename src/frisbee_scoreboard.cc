@@ -93,7 +93,7 @@ enum {
     RankOnesColumn = 2,
     RankSuffixColumn = 4
 };
-#else
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
 enum {
     RankGlyphWidth = 1,
     HeadingWidth = 27,

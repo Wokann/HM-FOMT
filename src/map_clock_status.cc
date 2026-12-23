@@ -205,9 +205,9 @@ static inline void WriteCalendarWeekday(MapClockStatusHudData * state, u32 weekd
     u32 const first = CLOCK_WEEKDAYS + weekday * CLOCK_WEEKDAY_WIDTH;
     for (u32 i = 0; i < CLOCK_WEEKDAY_WIDTH; ++i)
         state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE + i, GetMapClockStatusGlyph(first + i));
-#elif defined(REGION_JP)
+#elif defined(LANGUAGE_JP)
     state->time_tiles.SetTile(MAP_CLOCK_TIME_WEEKDAY_FIRST_TILE, GetMapClockStatusGlyph(weekday + CLOCK_WEEKDAYS));
-#elif defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
+#elif defined(LANGUAGE_US) || defined(LANGUAGE_EU) || defined(LANGUAGE_DE)
     u32 tiles[3];
     switch (weekday) {
     default:
