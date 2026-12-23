@@ -39,7 +39,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_Yes[] =
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_No[] =
     "否";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RightNowYourLinkStrengthIs[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_CurrentLinkLevel[] =
     "那么，目前的连接度是……\r\n"
     "{Press}";
 
@@ -265,23 +265,23 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThatsAbo
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ThereIsNothingNewRightNow[] =
     "这次似乎什么新消息也没有……{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_JustAFewNewEventsMay[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksFewEvents[] =
     "这之后似乎会发生一点\r\n"
     "新事呢。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_SomeNewEventsMayHappenIn[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSomeEvents[] =
     "这之后似乎会发生些\r\n"
     "新事呢。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ManyNewEventsMayHappenIn[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksManyEvents[] =
     "这之后似乎会发生很多\r\n"
     "新事呢。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_VeryManyNewEventsMayHappen[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksVeryManyEvents[] =
     "这之后似乎会发生非常多\r\n"
     "新事呢。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_YourLinkLevelHasNowReached[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSeasideCottage[] =
     "当当个当——\r\n"
     "就在刚才，连接度\r\n"
     "已经达到满分了。{Press}\p"
@@ -289,7 +289,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_YourLink
     "我在矿石海滩给你建了别墅。{Press}\p"
     "有空时就去看看吧。{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ISee[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkDeclined[] =
     "啊，对了。{Press}\p";
 
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_TenOfferingsPowerBerryReward[] =
@@ -362,7 +362,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_IllMakeE
     "艾丽亲的爱情度，\r\n"
     "稍微等一下哦。{Press}\p";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_AllDoneDontBeAStranger[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete[] =
     "好，结束了——{Press}\p"
     "那么，有时间要再来哦。{Press}";
 
@@ -443,7 +443,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LaterTen
 const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_WhiteGrassRewardFarewell[] =
     "那么，有时间要再来哦。{Press}\p";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIJustLoved[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering[] =
     "顺带一提，刚刚的供品\r\n"
     "是我很喜欢的东西哦——\r\n"
     "再见啦——{Press}";
@@ -458,7 +458,7 @@ const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWay
     "不喜欢也不讨厌的东西哦——\r\n"
     "再见啦——{Press}";
 
-const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDidnt[] =
+const char gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering[] =
     "顺带一提，刚刚的供品\r\n"
     "是我比较讨厌的东西哦——\r\n"
     "再见啦——{Press}";

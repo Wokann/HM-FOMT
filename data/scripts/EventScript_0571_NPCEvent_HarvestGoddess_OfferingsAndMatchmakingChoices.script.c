@@ -695,7 +695,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_RightNowYourLinkStrengthIs);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_CurrentLinkLevel);
                 ClearTalkNameplate();
                 ClearTalkPortrait();
                 switch (VarGet(VAR_GAMECUBE_LINK_LEVEL))
@@ -938,23 +938,23 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 {
                     if (VarGet(VAR_GAMECUBE_LINK_LEVEL) - var_7 < 4)
                     {
-                        ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_JustAFewNewEventsMay);
+                        ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksFewEvents);
                     }
                     else
                     {
                         if (VarGet(VAR_GAMECUBE_LINK_LEVEL) - var_7 < 11)
                         {
-                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_SomeNewEventsMayHappenIn);
+                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSomeEvents);
                         }
                         else
                         {
                             if (VarGet(VAR_GAMECUBE_LINK_LEVEL) - var_7 < 21)
                             {
-                                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ManyNewEventsMayHappenIn);
+                                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksManyEvents);
                             }
                             else
                             {
-                                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_VeryManyNewEventsMayHappen);
+                                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksVeryManyEvents);
                             }
                         }
                     }
@@ -966,13 +966,13 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                         OpenTalkWindow();
                         SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                         SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
-                        ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_YourLinkLevelHasNowReached);
+                        ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkUnlocksSeasideCottage);
                         BuildSeasideCottage();
                     }
                 }
                 break;
             case CHOICE_OPTION_2:
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ISee);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LinkDeclined);
                 break;
         }
         OpenTalkWindow();
@@ -1050,7 +1050,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_AllDoneDontBeAStranger);
+                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete);
                                         }
                                         break;
                                     case CHOICE_OPTION_2:
@@ -1085,7 +1085,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_AllDoneDontBeAStranger);
+                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete);
                                         }
                                         break;
                                     case CHOICE_OPTION_3:
@@ -1120,7 +1120,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_AllDoneDontBeAStranger);
+                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete);
                                         }
                                         break;
                                     case CHOICE_OPTION_4:
@@ -1151,7 +1151,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_AllDoneDontBeAStranger);
+                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete);
                                         }
                                         break;
                                     case CHOICE_OPTION_5:
@@ -1186,7 +1186,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                                             OpenTalkWindow();
                                             SetTalkNameplateCharacter(ENTITY_HARVEST_GODDESS);
                                             SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
-                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_AllDoneDontBeAStranger);
+                                            ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_MatchmakingComplete);
                                         }
                                         break;
                                     case CHOICE_OPTION_6:
@@ -1531,7 +1531,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
             case 1:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_HAPPY);
 #if defined(UNIFY_REGIONS) || defined(REGION_JP) || defined(REGION_US) || defined(REGION_EU)
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIJustLoved);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_LovedLastOffering);
 #elif defined(REGION_DE)
                 ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyLiked);
 #endif
@@ -1546,7 +1546,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 break;
             case 4:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDidnt);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering);
                 break;
             case 5:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
@@ -1562,15 +1562,15 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                 break;
             case 9:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDidnt);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering);
                 break;
             case 10:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDidnt);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering);
                 break;
             case 11:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_ANGRY);
-                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_ByTheWayIReallyDidnt);
+                ShowTalkMessage(gText_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices_DislikedLastOffering);
                 break;
             case 6:
                 SetTalkPortrait(TALK_PORTRAIT_HARVEST_GODDESS_NORMAL);
