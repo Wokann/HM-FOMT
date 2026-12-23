@@ -1762,7 +1762,7 @@ bool PlayerActor::TryShipHeldItem()
         held_graphic.SetPosition(0, 0, 0);
         PlayerSpriteController * controller = static_cast<PlayerSpriteController *>(visual_controller.Get());
         if (controller != 0) {
-            u32 sprite_index = facing + 54;
+            u32 sprite_index = ICON_BASKET_EMPTYING_DOWN + facing;
             controller->held_actor_sprite.SetResource(
                 controller->entity->GetGameObject()->GetObjectIconArchive(), sprite_index);
         }
@@ -2899,7 +2899,7 @@ extern "C" void ExecuteSelectedPlayerTool(PlayerActor * player)
 
     switch (player->tool_action_kind) {
     case PLAYER_TOOL_ACTION_FISHING_ROD: {
-        player->SetHeldGraphic(162, 1);
+        player->SetHeldGraphic(ICON_FISHING_FLOAT_AIRBORNE, 1);
         PlayerHeldGraphic & graphic = player->held_graphic;
         graphic.SetPosition(0, 0, 16 << 16);
         const i32 cast_speed = 0x1B6DB;
@@ -5265,13 +5265,13 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                     }
                 }
                 this->action_state = PLAYER_ACTION_FISH_WAIT;
-                this->SetHeldGraphic(0xa0, 0);
+                this->SetHeldGraphic(ICON_FISHING_FLOAT_WAIT, 0);
                 return;
             }
             FishingCatchResult no_catch(::gText_NotAvailable);
             this->caught_fish = no_catch;
             this->action_state = PLAYER_ACTION_REEL_IN;
-            this->SetHeldGraphic(0xa2, 1);
+            this->SetHeldGraphic(ICON_FISHING_FLOAT_AIRBORNE, 1);
             return;
         }
         case PLAYER_TOOL_ACTION_SEEDS: {
@@ -5428,7 +5428,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
     case PLAYER_ACTION_FISH_WAIT: {
         if (this->condition_action) {
             this->action_state = PLAYER_ACTION_REEL_IN;
-            this->SetHeldGraphic(0xa2, 1);
+            this->SetHeldGraphic(ICON_FISHING_FLOAT_AIRBORNE, 1);
             break;
         }
         if (input && ({
@@ -5436,7 +5436,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 k & 2;
             })) {
             this->action_state = PLAYER_ACTION_REEL_IN;
-            this->SetHeldGraphic(0xa2, 1);
+            this->SetHeldGraphic(ICON_FISHING_FLOAT_AIRBORNE, 1);
             break;
         }
         if (!this->fishing_attempt.bite_delay_frames)
@@ -5448,7 +5448,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (((::rand() >> 2) % 100) > chance)
             break;
         this->action_state = PLAYER_ACTION_FISH_BITE;
-        this->SetHeldGraphic(0xa1, 0);
+        this->SetHeldGraphic(ICON_FISHING_FLOAT_BITE, 0);
         ::StartActorSpriteEffect(*this, 2, 0);
         this->action_had_effect = true;
         break;
@@ -5457,7 +5457,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
         if (++this->fishing_elapsed_frames == this->fishing_attempt.reaction_window_frames) {
             this->fishing_elapsed_frames = 0;
             this->action_state = PLAYER_ACTION_FISH_WAIT;
-            this->SetHeldGraphic(0xa0, 0);
+            this->SetHeldGraphic(ICON_FISHING_FLOAT_WAIT, 0);
         }
         if (input && ({
                 u32 k = input->pressed;
@@ -5467,7 +5467,7 @@ void PlayerActor::UpdateAction(HardwareInputState * input, bool minute_advanced)
                 this->fishing_attempt.area, this->tool_charge_level, this->save_image);
             this->caught_fish = event;
             this->action_state = PLAYER_ACTION_REEL_IN;
-            this->SetHeldGraphic(0xa2, 1);
+            this->SetHeldGraphic(ICON_FISHING_FLOAT_AIRBORNE, 1);
         }
         break;
     }

@@ -1,4 +1,5 @@
 #include "constants/food.h"
+#include "constants/object_icons.h"
 #include "constants/songs.h"
 #include "rucksack.hh"
 #include "prelude.h"
@@ -2480,14 +2481,14 @@ SceneTransitionOwner CookingScene::Run()
 
 // Icon IDs in the common archive, in utensil flag order.
 u16 const gCookingRecipeUtensilIconIds[] = {
-    0x0109,
-    0x00CC,
-    0x015A,
-    0x0040,
-    0x01D8,
-    0x0139,
-    0x0147,
-    0x0190,
+    ICON_COOKING_UTENSIL_KNIFE,
+    ICON_COOKING_UTENSIL_FRYING_PAN,
+    ICON_COOKING_UTENSIL_POT,
+    ICON_COOKING_UTENSIL_MIXER,
+    ICON_COOKING_UTENSIL_WHISK,
+    ICON_COOKING_UTENSIL_ROLLING_PIN,
+    ICON_COOKING_UTENSIL_OVEN,
+    ICON_COOKING_UTENSIL_SEASONING_SET,
 };
 
 #include FOMT_TEXT_INCLUDE(scene_cooking_2.cc)
