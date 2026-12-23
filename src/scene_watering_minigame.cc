@@ -580,43 +580,6 @@ static inline void PointAtWateringInstructionCell(HarvestSpriteWateringCore * co
 }
 
 // The fade-out sign test keeps the link load in r0 before setting next_frame.
-// This backward branch reloads the blend owner inside the wait.
-#define RESTART_WATERING_PREVIEW(lesson, resume_frame) { \
-    if (!core->blend.IsQueued()) { \
-        core->blend.End(SPRITE_GAME_BLEND_STEP, 1, 1); \
-        GetHardwareCommandList(&core->state)->Append(core->blend.object); \
-    } \
-    u32 fading_out; \
-    { \
-        uptr link = reinterpret_cast<uptr>(core->blend.object->previous_slot); \
-        fading_out = 0 - link; \
-        fading_out |= link; \
-    } \
-    next_frame = resume_frame; \
-    if (fading_out >> 31) { \
-    wait_out_##lesson: \
-        UpdateHardwareFrame(core); \
-        DrawWateringMinigameFrame(core); \
-        { \
-            uptr link = reinterpret_cast<uptr>(core->blend.object->previous_slot); \
-            fading_out = 0 - link; \
-            fading_out |= link; \
-        } \
-        if (fading_out >> 31) \
-            goto wait_out_##lesson; \
-    } \
-    HardwareBlendObject * fade_in = core->blend.object; \
-    i16 step = SPRITE_GAME_BLEND_STEP; \
-    fade_in->blend.Begin(step, 1, 1); \
-    GetHardwareCommandList(&core->state)->Append(core->blend.object); \
-    core->sprite_x = 120; \
-    core->sprite_y = 81; \
-    while (core->blend.IsQueued()) { \
-        UpdateHardwareFrame(core); \
-        DrawWateringMinigameFrame(core); \
-    } \
-}
-
 extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core)
 {
     typedef HarvestSpriteWateringCore Watering;
@@ -806,7 +769,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                 core->show_cell_effect = 0;
                 core->cell_animations[1].watered = 0;
                 core->cell_animations[23].watered = 0;
-                RESTART_WATERING_PREVIEW(basic, 61);
+                RESTART_WATERING_PREVIEW(core, basic, next_frame, 61);
             } else {
                 // Keep the fallback tick in its own register scope until a motion branch advances the frame.
                 i32 step;
@@ -933,7 +896,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                 core->show_cell_effect = 0;
                 core->cell_animations[3].watered = 0;
                 core->cell_animations[20].watered = 0;
-                RESTART_WATERING_PREVIEW(ordered, 61);
+                RESTART_WATERING_PREVIEW(core, ordered, next_frame, 61);
             } else {
                 // Keep the fallback tick in its own register scope until a motion branch advances the frame.
                 i32 step;
@@ -1084,7 +1047,7 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
                 core->cell_animations[5].watered = 0;
                 core->cell_animations[13].watered = 0;
                 core->cell_animations[23].watered = 0;
-                RESTART_WATERING_PREVIEW(mistakes, 91);
+                RESTART_WATERING_PREVIEW(core, mistakes, next_frame, 91);
             } else {
                 // Keep the fallback tick in its own register scope until a motion branch advances the frame.
                 i32 step;
@@ -1239,8 +1202,6 @@ extern "C" void RunWateringMinigameInstructions(HarvestSpriteWateringCore * core
     }
 }
 
-#undef RESTART_WATERING_PREVIEW
-
 extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core)
 {
 #if defined(UNIFY_REGIONS) || (defined(BUGFIX) && defined(REGION_DE))
@@ -1258,33 +1219,12 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     strcat(message, digits);
     strcat(message, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
 #else
-#if defined(REGION_JP)
-    enum {
-        DigitCapacity = 8,
-        PrefixBytes = 10, PrefixCapacity = 12,
-        SuffixBytes = 18, SuffixCapacity = 20,
-    };
-#elif defined(REGION_US) || defined(REGION_EU)
-    enum {
-        DigitCapacity = 4,
-        PrefixBytes = 6, PrefixCapacity = 8,
-        LeadBytes = 15, LeadCapacity = 16,
-        SuffixBytes = 10, SuffixCapacity = 12,
-    };
-#elif defined(REGION_DE)
-    enum {
-        DigitCapacity = 4,
-        PrefixBytes = 8, PrefixCapacity = 8,
-        SuffixBytes = 16, SuffixCapacity = 16,
-    };
-#endif
-
-    char digits[DigitCapacity];
-    char prefix_copy[PrefixCapacity];
+    char digits[WATERING_TARGET_DIGIT_CAPACITY];
+    char prefix_copy[WATERING_TARGET_PREFIX_CAPACITY];
 #if defined(REGION_US) || defined(REGION_EU)
-    char lead_copy[LeadCapacity];
+    char lead_copy[WATERING_TARGET_LEAD_CAPACITY];
 #endif
-    char suffix_copy[SuffixCapacity];
+    char suffix_copy[WATERING_TARGET_SUFFIX_CAPACITY];
     char buffer[36] ALIGN(4);
     u16 display_flags;
 
@@ -1296,38 +1236,37 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
         // Form the stack-buffer arguments before loading the text symbols.
         char * const prefix_buffer = prefix_copy;
         char const * prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
-        memcpy(prefix_buffer, prefix, PrefixBytes);
+        memcpy(prefix_buffer, prefix, WATERING_TARGET_PREFIX_BYTES);
         char const * const suffix = gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix;
-        memcpy(suffix_copy, suffix, SuffixBytes);
+        memcpy(suffix_copy, suffix, WATERING_TARGET_SUFFIX_BYTES);
         // The original writes the word-aligned prefix twice before appending the score.
         typedef char AlignedChar ALIGN(4);
         AlignedChar * const text = buffer;
         AlignedChar const * const control = prefix;
-        memcpy(text, control, PrefixBytes);
-        memcpy(text, control, PrefixBytes);
+        memcpy(text, control, WATERING_TARGET_PREFIX_BYTES);
+        memcpy(text, control, WATERING_TARGET_PREFIX_BYTES);
         strcat(buffer, digits);
         strcat(buffer, suffix);
     }
 #elif defined(REGION_US) || defined(REGION_EU)
     // The original copies the six-byte command prefix through the library.
-    memcpy(prefix_copy, gText_HarvestSpriteMiniGame_Watering_ScorePrefix, PrefixBytes);
-    memcpy(lead_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix, LeadBytes);
-    memcpy(suffix_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix, SuffixBytes);
+    memcpy(prefix_copy, gText_HarvestSpriteMiniGame_Watering_ScorePrefix, WATERING_TARGET_PREFIX_BYTES);
+    memcpy(lead_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix, WATERING_TARGET_LEAD_BYTES);
+    memcpy(suffix_copy, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix, WATERING_TARGET_SUFFIX_BYTES);
 
     char const * score_prefix = gText_HarvestSpriteMiniGame_Watering_ScorePrefix;
     // Write the command prefix twice, reusing its word and tail.
     typedef char AlignedChar ALIGN(4);
     AlignedChar const * const source = score_prefix;
-    enum { TailIndex = sizeof(u32) / sizeof(u16) };
     u16 * const halfwords = reinterpret_cast<u16 *>(buffer);
 
     u32 control;
     memcpy(&control, source, sizeof(control));
     memcpy(buffer, &control, sizeof(control));
-    u16 const tail = reinterpret_cast<u16 const *>(source)[TailIndex];
-    halfwords[TailIndex] = tail;
+    u16 const tail = reinterpret_cast<u16 const *>(source)[WATERING_COMMAND_TAIL_INDEX];
+    halfwords[WATERING_COMMAND_TAIL_INDEX] = tail;
     memcpy(buffer, &control, sizeof(control));
-    halfwords[TailIndex] = tail;
+    halfwords[WATERING_COMMAND_TAIL_INDEX] = tail;
     strcat(buffer, gText_HarvestSpriteMiniGame_Watering_ScoreResultPrefix);
     strcat(buffer, digits);
     strcat(buffer, gText_HarvestSpriteMiniGame_Watering_ScoreResultSuffix);
@@ -1349,11 +1288,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
     i32 pending_score = 1;
     {
         u16 * shadow = &GetHardwareDisplayState(&core->state)->registers.control.dispcnt;
-        enum {
-            DisplayFlags = DISPCNT_OBJ_1D_MAP | DISPCNT_BG0_ON | DISPCNT_BG1_ON
-                         | DISPCNT_BG2_ON | DISPCNT_OBJ_ON,
-        };
-        u16 const value = DisplayFlags;
+        u16 const value = WATERING_TARGET_DISPLAY_FLAGS;
         *flags = value;
         *shadow = value;
     }
@@ -1419,9 +1354,7 @@ extern "C" void ShowWateringMinigameTargetScore(HarvestSpriteWateringCore * core
 
 extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * core)
 {
-    enum { BOARD_CELL_COUNT = ARRAY_COUNT(core->cell_animations) };
-
-    u8 reserved_cells[BOARD_CELL_COUNT];
+    u8 reserved_cells[HarvestSpriteWateringCore::GRID_CELL_COUNT];
 
     core->sprite_x = 120;
     core->sprite_y = 152;
@@ -1436,7 +1369,7 @@ extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * cor
     i32 const finish_wait = static_cast<u8>(difficulty.finish_wait);
 
     i32 index;
-    for (index = 0; index < BOARD_CELL_COUNT; ++index) {
+    for (index = 0; index < HarvestSpriteWateringCore::GRID_CELL_COUNT; ++index) {
         core->cell_animations[index].watered = 0;
         core->cell_animations[index].sparkling = 0;
     }
@@ -1444,12 +1377,12 @@ extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * cor
         core->plants[index].end_of_list = 0;
         core->plants[index].watered = 0;
     }
-    for (index = 0; index < BOARD_CELL_COUNT; ++index)
+    for (index = 0; index < HarvestSpriteWateringCore::GRID_CELL_COUNT; ++index)
         reserved_cells[index] = 0;
 
     // Each draw ranks a plant among the cells that are still free.
     for (index = 0; index < plant_count; ++index) {
-        u16 range = BOARD_CELL_COUNT - index;
+        u16 range = HarvestSpriteWateringCore::GRID_CELL_COUNT - index;
         core->plants[index].cell_index = (static_cast<u32>(static_cast<u16>(rand())) * range) >> 16;
     }
     reserved_cells[core->plants[0].cell_index] = 1;
@@ -1527,7 +1460,7 @@ extern "C" void RunWateringMinigameDemonstration(HarvestSpriteWateringCore * cor
 void HarvestSpriteWateringCore::PrepareRound()
 {
     u32 frames = 0;
-    for (i32 i = 0; i < GRID_WIDTH * GRID_WIDTH; ++i) {
+    for (i32 i = 0; i < GRID_CELL_COUNT; ++i) {
         cell_animations[i].watered = 0;
         cell_animations[i].sparkling = 0;
     }
