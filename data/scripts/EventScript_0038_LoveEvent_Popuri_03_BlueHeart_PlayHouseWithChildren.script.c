@@ -307,7 +307,7 @@ void EventScript_0038_LoveEvent_Popuri_03_BlueHeart_PlayHouseWithChildren(void)
             MoveEntityXTo(ENTITY_POPURI, X(1000), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
             WaitForEntityMovement(ENTITY_POPURI);
             SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
-            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_GESTURE);
             WaitFrames(60);
             SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);

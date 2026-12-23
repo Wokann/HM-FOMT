@@ -20,7 +20,7 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
             ShowTalkHeartIndicator(ENTITY_POPURI);
             ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ThisIsFromMeIHope);
             CloseTalkWindow();
-            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_GESTURE);
             WaitFrames(60);
             SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);
@@ -62,7 +62,7 @@ void EventScript_1294_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri(void)
             ShowTalkHeartIndicator(ENTITY_POPURI);
             ShowTalkMessage(gText_FestivalEvent_WinterThanksgiving_GiftVisit_Popuri_ThisIsForTheCookiesYou);
             CloseTalkWindow();
-            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+            SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_GESTURE);
             WaitFrames(60);
             SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
             SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_PREPARE_TO_HOLD_ITEM);

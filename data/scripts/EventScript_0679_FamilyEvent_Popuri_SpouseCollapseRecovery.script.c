@@ -21,7 +21,7 @@ void EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery(void)
     SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED);
     FadeInScreen(SCREEN_FADE_STYLE_BLACK_MOSAIC, SCREEN_FADE_SPEED_NORMAL);
     WaitFrames(60);
-    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
+    SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED_AWAKE);
     WaitFrames(60);
     OpenTalkWindow();
     SetTalkNameplateCharacter(ENTITY_POPURI);

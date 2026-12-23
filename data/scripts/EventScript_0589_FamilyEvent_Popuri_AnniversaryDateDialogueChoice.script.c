@@ -83,7 +83,7 @@ void EventScript_0589_FamilyEvent_Popuri_AnniversaryDateDialogueChoice(void)
                 SetTalkPortrait(TALK_PORTRAIT_POPURI_HAPPY);
                 ShowTalkMessage(gText_FamilyEvent_Popuri_AnniversaryDateDialogueChoice_ImmediateGiftDelivery);
                 CloseTalkWindow();
-                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_HAND_OVER_ITEM);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_GESTURE);
                 WaitFrames(60);
                 SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IDLE);
                 PlaySoundSequence(AUDIO_START, AUDIO_SFX_PICK_UP_ITEM);

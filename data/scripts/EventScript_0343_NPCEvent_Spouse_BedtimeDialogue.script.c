@@ -265,7 +265,7 @@ void EventScript_0343_NPCEvent_Spouse_BedtimeDialogue(void)
         {
             if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
             {
-                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_REACTION);
+                SetEntityAnimation(ENTITY_POPURI, ANIMATION_POPURI_IN_BED_AWAKE);
                 WaitFrames(15);
                 OpenTalkWindow();
                 SetTalkNameplateCharacter(ENTITY_POPURI);
