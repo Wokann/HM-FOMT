@@ -56,7 +56,7 @@ extern "C" u32 SelectKarenSchedule(GameStateSaveImage const * context)
             return 15;
         return 14;
     }
-    if (save.npcs.karen.GetRivalEventCount() > 4) {
+    if (save.npcs.karen.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 10;
         if (weekday == DAY_OF_WEEK_SUNDAY)

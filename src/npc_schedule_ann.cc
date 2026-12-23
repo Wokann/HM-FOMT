@@ -50,7 +50,7 @@ extern "C" u32 SelectAnnSchedule(GameStateSaveImage const * context)
             return 11;
         return 10;
     }
-    if (save.npcs.ann.GetRivalEventCount() > 4) {
+    if (save.npcs.ann.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 6;
         if (save.clock.weather_today == WEATHER_SUNNY)

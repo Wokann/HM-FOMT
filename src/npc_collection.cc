@@ -327,23 +327,23 @@ ActorLocation NpcCollection::GetNpcLocation(u32 character_id) const
 
 u32 NpcCollection::GetPartnerCharacterId() const
 {
-    if (popuri.GetPlayerEventCount() > 4) return ENTITY_POPURI;
-    if (mary.GetPlayerEventCount() > 4) return ENTITY_MARY;
-    if (karen.GetPlayerEventCount() > 4) return ENTITY_KAREN;
-    if (elli.GetPlayerEventCount() > 4) return ENTITY_ELLI;
-    if (ann.GetPlayerEventCount() > 4) return ENTITY_ANN;
-    if (harvest_goddess.GetPlayerEventCount() > 4) return ENTITY_HARVEST_GODDESS;
+    if (popuri.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_POPURI;
+    if (mary.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_MARY;
+    if (karen.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_KAREN;
+    if (elli.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_ELLI;
+    if (ann.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_ANN;
+    if (harvest_goddess.GetPlayerEventCount() > PLAYER_ROMANCE_YELLOW_HEART) return ENTITY_HARVEST_GODDESS;
     return 0;
 }
 
 u32 NpcCollection::GetSpouseCharacterId() const
 {
-    if (popuri.GetPlayerEventCount() > 5) return ENTITY_POPURI;
-    if (mary.GetPlayerEventCount() > 5) return ENTITY_MARY;
-    if (karen.GetPlayerEventCount() > 5) return ENTITY_KAREN;
-    if (elli.GetPlayerEventCount() > 5) return ENTITY_ELLI;
-    if (ann.GetPlayerEventCount() > 5) return ENTITY_ANN;
-    if (harvest_goddess.GetPlayerEventCount() > 5) return ENTITY_HARVEST_GODDESS;
+    if (popuri.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_POPURI;
+    if (mary.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_MARY;
+    if (karen.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_KAREN;
+    if (elli.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_ELLI;
+    if (ann.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_ANN;
+    if (harvest_goddess.GetPlayerEventCount() > PLAYER_ROMANCE_PROPOSAL) return ENTITY_HARVEST_GODDESS;
     return 0;
 }
 
@@ -593,7 +593,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
     bool married = spouse != 0;
     lillia.DayUpdate(rand() % 100);
     rick.DayUpdate(rand() % 100);
-    if (popuri.GetRivalEventCount() <= 4 || clock.calendar.date.season == SEASON_SUMMER)
+    if (popuri.GetRivalEventCount() <= RIVAL_ROMANCE_EVENT_4 || clock.calendar.date.season == SEASON_SUMMER)
         popuri.DayUpdate(married, rand() % 100);
     barley.DayUpdate(rand() % 100);
     may.DayUpdate(rand() % 100);

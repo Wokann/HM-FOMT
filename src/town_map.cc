@@ -206,7 +206,7 @@ extern "C" void UpdateTownMapHotspot(TownMapUiCore * core, i32 delta_x, i32 delt
             : static_cast<char const *>(core->farm_description);
         break;
     case 10:
-        if (core->show_alternate_text && core->save->npcs.mary.GetRivalEventCount() > 4)
+        if (core->show_alternate_text && core->save->npcs.mary.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4)
             text = gText_TownMap_LibraryOpeningHours;
         else
             text = core->show_alternate_text ? gTownMapHotspots[10].alternate_text : gTownMapHotspots[10].primary_text;

@@ -51,7 +51,7 @@ extern "C" u32 SelectPopuriSchedule(GameStateSaveImage const * context)
         return 9;
     }
 
-    if (save.npcs.popuri.GetRivalEventCount() > 4) {
+    if (save.npcs.popuri.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (season != SEASON_SUMMER)
             return 0;
         if (IsNpcScheduleDateListed(SEASON_SUMMER, day))

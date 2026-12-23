@@ -43,7 +43,7 @@ extern "C" u32 SelectElliSchedule(GameStateSaveImage const * save)
             return 8;
         return 10;
     }
-    if (save->npcs.elli.GetRivalEventCount() > 4) {
+    if (save->npcs.elli.GetRivalEventCount() > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 7;
         if (weekday == DAY_OF_WEEK_WEDNESDAY)

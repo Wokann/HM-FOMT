@@ -173,15 +173,15 @@ void GameStateSaveImage::DayUpdate()
             && forecast_day == static_cast<i32>(wedding.date.GetDay() + 1))
             mandatory_sunny = 1;
     }
-    if (npcs.popuri.GetRivalEventCount() == 4 && npcs.popuri.GetDaysSinceRivalEvent() == 5)
+    if (npcs.popuri.GetRivalEventCount() == RIVAL_ROMANCE_EVENT_4 && npcs.popuri.GetDaysSinceRivalEvent() == 5)
         mandatory_sunny = 1;
-    if (npcs.mary.GetRivalEventCount() == 4 && npcs.mary.GetDaysSinceRivalEvent() == 5)
+    if (npcs.mary.GetRivalEventCount() == RIVAL_ROMANCE_EVENT_4 && npcs.mary.GetDaysSinceRivalEvent() == 5)
         mandatory_sunny = 1;
-    if (npcs.karen.GetRivalEventCount() == 4 && npcs.karen.GetDaysSinceRivalEvent() == 5)
+    if (npcs.karen.GetRivalEventCount() == RIVAL_ROMANCE_EVENT_4 && npcs.karen.GetDaysSinceRivalEvent() == 5)
         mandatory_sunny = 1;
-    if (npcs.elli.GetRivalEventCount() == 4 && npcs.elli.GetDaysSinceRivalEvent() == 5)
+    if (npcs.elli.GetRivalEventCount() == RIVAL_ROMANCE_EVENT_4 && npcs.elli.GetDaysSinceRivalEvent() == 5)
         mandatory_sunny = 1;
-    if (npcs.ann.GetRivalEventCount() == 4 && npcs.ann.GetDaysSinceRivalEvent() == 5)
+    if (npcs.ann.GetRivalEventCount() == RIVAL_ROMANCE_EVENT_4 && npcs.ann.GetDaysSinceRivalEvent() == 5)
         mandatory_sunny = 1;
     if (mandatory_sunny == 1) {
         clock.weather_tomorrow = WEATHER_SUNNY;

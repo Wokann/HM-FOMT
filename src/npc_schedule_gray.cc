@@ -15,7 +15,7 @@ extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
     u8 day = date.day;
     u8 weekday = date.weekday;
     u32 count = save.npcs.mary.GetRivalEventCount();
-    if (count > 4) {
+    if (count > RIVAL_ROMANCE_EVENT_4) {
         if (IsNpcScheduleDateListed(season, day))
             return 9;
         if (weekday == DAY_OF_WEEK_THURSDAY) {
