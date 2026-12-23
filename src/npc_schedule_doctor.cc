@@ -1,39 +1,26 @@
+#include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_doctor.hh"
 #include "game_state.hh"
 
 extern "C" u32 SelectDoctorSchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    u8 season;
-    u8 day;
-    u8 weekday;
-    u32 rival_wedding;
-
-    rival_wedding =
-        save.event_state.elli_and_doctor_rival_wedding_routing_state;
-
-    if (rival_wedding != 0)
+    if (save.event_state.elli_and_doctor_rival_wedding_routing_state)
         return 0;
-
     GameDayDate date(save.clock.calendar);
-
-    season = date.season;
-    day = date.day;
-    weekday = date.weekday;
-
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
     if (IsNpcScheduleDateListed(season, day))
         return 4;
-
-    if (weekday == 3)
-    {
-        if (save.clock.weather_today == 0)
+    if (weekday == DAY_OF_WEEK_WEDNESDAY) {
+        if (save.clock.weather_today == WEATHER_SUNNY)
             return 2;
-
         return 3;
     }
-
     return 1;
 }
 

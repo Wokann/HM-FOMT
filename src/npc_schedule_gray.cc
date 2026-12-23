@@ -1,43 +1,36 @@
+#include "constants/calendar.h"
 #include "constants/entities.h"
 #include "constants/maps.h"
+#include "constants/weather.h"
 #include "npc_schedule_gray.hh"
 #include "game_state.hh"
 
 extern "C" u32 SelectGraySchedule(GameStateSaveImage const * context)
 {
     GameStateSaveImage const & save = *context;
-    u8 season;
-    u8 day;
-    u8 weekday;
-    u32 count;
-
     if (save.event_state.mary_and_gray_rival_wedding_routing_state)
         return 0;
     GameDayDate date(save.clock.calendar);
-    season = date.season;
-    day = date.day;
-    weekday = date.weekday;
-    count = save.npcs.mary.GetRivalEventCount();
-    if (count > 4)
-    {
+    u8 season = date.season;
+    u8 day = date.day;
+    u8 weekday = date.weekday;
+    u32 count = save.npcs.mary.GetRivalEventCount();
+    if (count > 4) {
         if (IsNpcScheduleDateListed(season, day))
             return 9;
-        if (weekday == 4)
-        {
-            if (save.clock.weather_today == 0)
+        if (weekday == DAY_OF_WEEK_THURSDAY) {
+            if (save.clock.weather_today == WEATHER_SUNNY)
                 return 6;
-            else
-                return 7;
+            return 7;
         }
         return 5;
     }
     if (IsNpcScheduleDateListed(season, day))
         return 8;
-    if (count != 0)
-    {
-        if (weekday == 1)
+    if (count != 0) {
+        if (weekday == DAY_OF_WEEK_MONDAY)
             return 3;
-        if (weekday == 4)
+        if (weekday == DAY_OF_WEEK_THURSDAY)
             return 4;
         return 2;
     }
