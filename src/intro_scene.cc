@@ -134,7 +134,7 @@ IntroSceneCore * ConstructIntroSceneCore(void * object)
     InitializeIntroSceneHardwarePoolHandle(&core->pool_handle_6D20);
     core->run_state = 0;
     core->startup_hold_frames = 0;
-    core->unk_6C6D = 0;
+    core->title_option_count = 0;
     core->continuation = 0;
     return core;
 }
@@ -243,9 +243,9 @@ int RunIntroSceneSequence(IntroSceneCore * core)
     core->sprite_matrix.pc = 0;
     core->sprite_matrix.pd = 0x400;
     core->startup_phase = 3;
-    core->unk_6D30 = 224;
-    core->unk_6C6D = 0;
-    core->unk_6C6C = 0;
+    core->background_scroll_x = 224;
+    core->title_option_count = 0;
+    core->paired_actor_motion_phase = 0;
 
     i8 countdown = 0;
     i16 left_state = 0;
@@ -275,12 +275,12 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                 core->startup_phase = 4;
             break;
         case 4:
-            if (static_cast<i16>(--core->unk_6D30) < 0)
-                core->unk_6D30 = 0;
+            if (static_cast<i16>(--core->background_scroll_x) < 0)
+                core->background_scroll_x = 0;
             core->resources[0].x -= 0xB000;
             if (core->resources[0].x <= 0x6FFFFF)
                 core->resources[0].x = 0x700000;
-            if (static_cast<i16>(core->unk_6D30) == 0 && core->resources[0].x == 0x700000)
+            if (static_cast<i16>(core->background_scroll_x) == 0 && core->resources[0].x == 0x700000)
             {
                 ResolveIndexedResourceHandle(&core->resources[0].handle, 0x194);
                 core->startup_hold_frames = 90;
@@ -333,7 +333,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             if (core->resources[8].y >= 0)
             {
                 core->resources[8].y = 0;
-                core->unk_6C6C = 1;
+                core->paired_actor_motion_phase = 1;
                 reset_pending = true;
                 sound_state = 3;
                 core->startup_phase = 10;
@@ -349,7 +349,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             }
             break;
         case 11:
-            core->unk_6D30 = 0;
+            core->background_scroll_x = 0;
             core->resources[0].x = 0x700000;
             ResolveIndexedResourceHandle(&core->resources[0].handle, 0x192);
             ResolveIndexedResourceHandle(&core->resources[1].handle, 0x338);
@@ -357,7 +357,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             reset_pending = false;
             sound_state = 0;
             right_state = left_state = 2;
-            core->unk_6C6C = 9;
+            core->paired_actor_motion_phase = 9;
             core->resources[8].y = 0;
             core->sprite_matrix.pa = 0x100;
             core->sprite_matrix.pd = 0x100;
@@ -369,7 +369,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             SramAccess access;
             if (GetSramSaveSlotMask(&access) == 0)
             {
-                core->unk_6C6D = 1;
+                core->title_option_count = 1;
                 core->continuation = 0;
                 core->resources[10].x = TITLE_SINGLE_ITEM_X * 65536;
                 ResolveIndexedResourceHandle(&core->resources[10].handle, TITLE_NEW_GAME_SELECTED);
@@ -377,7 +377,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             }
             else
             {
-                core->unk_6C6D = 2;
+                core->title_option_count = 2;
                 core->continuation = 1;
                 core->resources[10].x = TITLE_NEW_GAME_X * 65536;
                 core->resources[11].x = TITLE_CONTINUE_X * 65536;
@@ -390,7 +390,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
         }
         case 13:
         {
-            if (core->unk_6C6D == 2)
+            if (core->title_option_count == 2)
             {
                 bool moved = false;
                 if (static_cast<u16>(GetHardwarePressedKeys(&core->state) & DPAD_LEFT)
@@ -518,7 +518,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             break;
         }
 
-        switch (core->unk_6C6C)
+        switch (core->paired_actor_motion_phase)
         {
         case 1:
             core->resources[5].y += 0x10000;
@@ -526,7 +526,7 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             core->resources[5].x -= 0x10000;
             core->resources[6].x += 0x10000;
             if (core->resources[5].y > 0x5FFFFF)
-                core->unk_6C6C = 2;
+                core->paired_actor_motion_phase = 2;
             break;
         case 2:
             core->resources[5].y += 0x10000;
@@ -535,14 +535,14 @@ int RunIntroSceneSequence(IntroSceneCore * core)
             core->resources[6].x -= 0x10000;
             if (core->resources[5].y <= 0x93FFFF)
                 break;
-            core->unk_6C6C = 3;
+            core->paired_actor_motion_phase = 3;
             // Start the hold immediately when this movement completes.
         case 3:
         case 9:
             core->resources[5].x = 0x1C0000;
             core->resources[6].x = 0xD40000;
             core->resources[6].y = core->resources[5].y = 0x940000;
-            if (core->unk_6C6C == 3)
+            if (core->paired_actor_motion_phase == 3)
                 countdown = 30;
             else
             {
@@ -550,22 +550,22 @@ int RunIntroSceneSequence(IntroSceneCore * core)
                 ResolveIndexedResourceHandle(&core->resources[6].handle, 0x71C);
                 countdown = 0;
             }
-            core->unk_6C6C = 4;
+            core->paired_actor_motion_phase = 4;
             // The first countdown tick belongs to the same frame.
         case 4:
             if (--countdown < 0)
             {
                 ResolveIndexedResourceHandle(&core->resources[5].handle, 0x71C);
                 ResolveIndexedResourceHandle(&core->resources[6].handle, 0x71C);
-                core->unk_6C6C = 5;
+                core->paired_actor_motion_phase = 5;
             }
             break;
         }
 
-        GetHardwareDisplayState(&core->state)->SetBackgroundX(0, core->unk_6D30);
-        GetHardwareDisplayState(&core->state)->SetBackgroundX(1, core->unk_6D30);
-        GetHardwareDisplayState(&core->state)->SetBackgroundX(2, core->unk_6D30);
-        GetHardwareDisplayState(&core->state)->SetBackgroundX(3, core->unk_6D30);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(0, core->background_scroll_x);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(1, core->background_scroll_x);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(2, core->background_scroll_x);
+        GetHardwareDisplayState(&core->state)->SetBackgroundX(3, core->background_scroll_x);
         RenderIntroSceneFrame(core);
     } while (!finished);
     return confirmed;
@@ -790,7 +790,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     core->resources[4].flags.raw = UpdateIndexedResourceHandle(&core->resources[4].handle).value;
     core->resources[5].flags.raw = UpdateIndexedResourceHandle(&core->resources[5].handle).value;
 
-    if (core->unk_6C6D != 0)
+    if (core->title_option_count != 0)
     {
         group = core->resources[12].handle.GetGroupData();
         parameters.x = GetIntroScenePixelX(core->resources[12]);
@@ -811,7 +811,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         DrawIndexedResourceSprites(GetHardwareSpriteBuffer(&core->state),
             group.sprites.Data(), group.sprites.Count(), &parameters);
 
-        if (core->unk_6C6D == 2)
+        if (core->title_option_count == 2)
         {
             core->resources[11].flags.raw = UpdateIndexedResourceHandle(&core->resources[11].handle).value;
             group = core->resources[11].handle.GetGroupData();
@@ -907,7 +907,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
         group.sprites.Data(), group.sprites.Count(), &parameters);
     SubmitIntroSceneSprite(core, parameters.x, parameters.y, 0);
 
-    if (core->unk_6C6C != 0)
+    if (core->paired_actor_motion_phase != 0)
     {
 
         group = core->resources[5].handle.GetGroupData();
@@ -937,7 +937,7 @@ void RenderIntroSceneFrame(IntroSceneCore * core)
     }
 
     group = core->resources[2].handle.GetGroupData();
-    parameters.x = (GetIntroScenePixelX(core->resources[2])) - core->unk_6D30;
+    parameters.x = (GetIntroScenePixelX(core->resources[2])) - core->background_scroll_x;
     parameters.y = GetIntroScenePixelY(core->resources[2]);
     parameters.priority = 0;
     parameters.tile_offset = GetIntroSceneTileIndex(core->state_handle_6C88);
