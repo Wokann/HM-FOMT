@@ -122,8 +122,8 @@ struct NpcCollection
     // Paid inn orders contribute to Ann's daily love update.
     u32 GetPaidInnOrderCount() const;
     void AddPaidInnOrders(u32 amount);
-    u32 GetUnk00_6() const;
-    void AddUnk00_6(u32 amount);
+    u32 GetSupermarketPurchases() const;
+    void AddSupermarketPurchases(u32 amount);
     // The first visit each day counts toward Mary's library bonus.
     u32 GetLibrarySecondFloorVisitCount() const;
     void RecordLibrarySecondFloorVisit();
@@ -143,7 +143,7 @@ struct NpcCollection
         Farmer const & farmer, Farm const & farm);
 
     /* +000 */ u32 paid_inn_order_count : 6;
-    /* +000 */ u32 unk_00_6 : 7;
+    /* +000 */ u32 supermarket_purchases : 7;
     /* +001 */ u32 library_second_floor_visit_count : 8;
     /* +002 */ bool library_second_floor_visited_today : 1;
     /* +002 */ u32 average_friendship_bonus_stage : 3;

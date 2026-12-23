@@ -293,7 +293,7 @@ void GiftWrappingSceneCore::WrapItem(i32 selection)
         panel->SetCellIcon(GetItemIndex(selection, 0), &gCommonIndexedResourceArchive, GAME_MENU_ICON_WRAPPED_ITEM, 1);
     }
     SubtractMoneyFromAccount(&save->money_account, 100);
-    save->npcs.AddUnk00_6(1);
+    save->npcs.AddSupermarketPurchases(1);
 }
 
 void GiftWrappingSceneCore::Run()

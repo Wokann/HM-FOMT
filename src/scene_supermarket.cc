@@ -492,7 +492,7 @@ void SupermarketPurchaseSceneCore::Run()
                 if (static_cast<u8>(GetHardwarePressedKeys(&state)) & A_BUTTON) {
                     u32 remaining = quantity_selector.GetQuantity();
                     bool all_delivered = true;
-                    save->npcs.AddUnk00_6(remaining);
+                    save->npcs.AddSupermarketPurchases(remaining);
                     SubtractMoneyFromAccount(&save->money_account, offer.price * remaining);
                     DrawShopMoney(this);
 

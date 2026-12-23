@@ -66,7 +66,7 @@ static inline ActorLocation InitialNpcLocation()
 }
 
 NpcCollection::NpcCollection()
-    : paid_inn_order_count(0), unk_00_6(0), library_second_floor_visit_count(0), library_second_floor_visited_today(false),
+    : paid_inn_order_count(0), supermarket_purchases(0), library_second_floor_visit_count(0), library_second_floor_visited_today(false),
       average_friendship_bonus_stage(0), has_child(false), zack_empty_bin_advice_cycle(0),
       wedding_date(),
       lillia(InitialNpcLocation()),
@@ -383,9 +383,9 @@ u32 NpcCollection::GetPaidInnOrderCount() const
     return paid_inn_order_count;
 }
 
-u32 NpcCollection::GetUnk00_6() const
+u32 NpcCollection::GetSupermarketPurchases() const
 {
-    return unk_00_6;
+    return supermarket_purchases;
 }
 
 u32 NpcCollection::GetLibrarySecondFloorVisitCount() const
@@ -531,9 +531,9 @@ void NpcCollection::AddPaidInnOrders(u32 amount)
     paid_inn_order_count = std::min(paid_inn_order_count + amount, 63u);
 }
 
-void NpcCollection::AddUnk00_6(u32 amount)
+void NpcCollection::AddSupermarketPurchases(u32 amount)
 {
-    unk_00_6 = std::min(unk_00_6 + amount, 127u);
+    supermarket_purchases = std::min(supermarket_purchases + amount, 127u);
 }
 
 void NpcCollection::RecordLibrarySecondFloorVisit()
@@ -685,7 +685,7 @@ void NpcCollection::DayUpdate(GameStateClock const & clock, GameEventState const
         }
     }
     if (karen.GetLoveBonusStage() <= 4 && (!married || spouse == ENTITY_KAREN)) {
-        u32 value = unk_00_6;
+        u32 value = supermarket_purchases;
         while (karen.GetLoveBonusStage() <= 4
             && value >= gKarenLoveThresholds[karen.GetLoveBonusStage()]) {
             karen.AddLove(2500);

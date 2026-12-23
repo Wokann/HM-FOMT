@@ -583,7 +583,7 @@ GameEventState::GameEventState(GameEventState const & other)
 
 NpcCollection::NpcCollection(NpcCollection const & other)
     : paid_inn_order_count(other.paid_inn_order_count),
-      unk_00_6(other.unk_00_6),
+      supermarket_purchases(other.supermarket_purchases),
       library_second_floor_visit_count(other.library_second_floor_visit_count),
       library_second_floor_visited_today(other.library_second_floor_visited_today),
       average_friendship_bonus_stage(other.average_friendship_bonus_stage),
