@@ -564,10 +564,10 @@ char const gText_Item_Food_CurryPowder_Description[] =
     "Kann so gegessen oder\r\n"
     "zum Kochen benutzt werden.";
 
-char const gText_Item_Food_MuffinMix_Name[] =
+char const gText_Item_Food_DumplingFlour_Name[] =
     "Muffin-Mix";
 
-char const gText_Item_Food_MuffinMix_Description[] =
+char const gText_Item_Food_DumplingFlour_Description[] =
     "Muffin-Mix\r\n"
     "Kann so gegessen oder\r\n"
     "zum Kochen benutzt werden.";
@@ -913,10 +913,10 @@ char const gText_Item_Food_Greens_Description[] =
     "Gesund und köstlich.\r\n"
     "Selberessen o. verschenken.";
 
-char const gText_Item_Food_ScrambledEggs_Name[] =
+char const gText_Item_Food_JapaneseOmelet_Name[] =
     "Rührei";
 
-char const gText_Item_Food_ScrambledEggs_Description[] =
+char const gText_Item_Food_JapaneseOmelet_Description[] =
     "Rührei\r\n"
     "Mit frischen Eiern gemacht.\r\n"
     "Selberessen o. verschenken.";
@@ -1390,10 +1390,10 @@ char const gText_Item_Food_TempuraRice_Description[] =
     "Tempura mit Reis/\r\n"
     "Selberessen o. verschenken.";
 
-char const gText_Item_Food_EggOverRice_Name[] =
+char const gText_Item_Food_EggBowl_Name[] =
     "Ei auf Reis";
 
-char const gText_Item_Food_EggOverRice_Description[] =
+char const gText_Item_Food_EggBowl_Description[] =
     "Ei auf Reis\r\n"
     "Aus Eiern und Reis gemacht.\r\n"
     "Selberessen o. verschenken.";
@@ -1430,10 +1430,10 @@ char const gText_Item_Food_CandiedPotato_Description[] =
     "Kartoffel mit süßer Glasur.\r\n"
     "Selberessen o. verschenken.";
 
-char const gText_Item_Food_PotatoPancakes_Name[] =
+char const gText_Item_Food_Croquette_Name[] =
     "Kartoffelpfannku.";
 
-char const gText_Item_Food_PotatoPancakes_Description[] =
+char const gText_Item_Food_Croquette_Description[] =
     "Kartoffelpfannku.\r\n"
     "Aus Kartoffeln gemacht.\r\n"
     "Selberessen o. verschenken.";

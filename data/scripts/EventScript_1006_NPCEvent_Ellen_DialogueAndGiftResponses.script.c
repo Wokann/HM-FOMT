@@ -53,7 +53,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_TRUFFLE:
                         case ITEM_FOOD_GRAPE_JUICE:
                         case ITEM_FOOD_FLOUR:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_RELAX_TEA_LEAVES:
                         case ITEM_FOOD_SUGDW_APPLE:
                         case ITEM_FOOD_HMSGB_APPLE:
@@ -91,7 +91,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_SWEET_POTATOES:
                         case ITEM_FOOD_BAKED_SWEET_POTATO:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_HOT_MILK:
                         case ITEM_FOOD_CHEESE_CAKE:
@@ -111,7 +111,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_CAKE:
                         case ITEM_FOOD_PUDDING:
                         case ITEM_FOOD_MOUNTAIN_STEW:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_PANCAKES:
                         case ITEM_FOOD_CANDIED_POTATO:
                             var_0 = NPC_INTERACTION_LIKED_GIFT;
@@ -177,7 +177,7 @@ void EventScript_1006_NPCEvent_Ellen_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_TOASTED_RICE_BALL:
                         case ITEM_FOOD_RICE_GRUEL:
                         case ITEM_FOOD_FISH_STICKS:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_SANDWICH:

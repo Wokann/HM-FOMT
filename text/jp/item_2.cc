@@ -544,10 +544,10 @@ char const gText_Item_Food_CurryPowder_Description[] =
     "そのまま食べても、\r\n"
     "お料理に使ってもいい。";
 
-char const gText_Item_Food_MuffinMix_Name[] =
+char const gText_Item_Food_DumplingFlour_Name[] =
     "だんご粉";
 
-char const gText_Item_Food_MuffinMix_Description[] =
+char const gText_Item_Food_DumplingFlour_Description[] =
     "だんご粉\r\n"
     "そのまま食べても、\r\n"
     "お料理に使ってもいい。";
@@ -856,10 +856,10 @@ char const gText_Item_Food_Greens_Description[] =
     "ほうれんそうを使ったお料理。\r\n"
     "食べられるけど出荷は無理。";
 
-char const gText_Item_Food_ScrambledEggs_Name[] =
+char const gText_Item_Food_JapaneseOmelet_Name[] =
     "卵焼き";
 
-char const gText_Item_Food_ScrambledEggs_Description[] =
+char const gText_Item_Food_JapaneseOmelet_Description[] =
     "卵焼き\r\n"
     "卵を使ったお料理。\r\n"
     "食べられるけど出荷は無理。";
@@ -1295,10 +1295,10 @@ char const gText_Item_Food_TempuraRice_Description[] =
     "ごはんに天ぷらを乗せた物。\r\n"
     "食べられるけど出荷は無理。";
 
-char const gText_Item_Food_EggOverRice_Name[] =
+char const gText_Item_Food_EggBowl_Name[] =
     "たまご丼";
 
-char const gText_Item_Food_EggOverRice_Description[] =
+char const gText_Item_Food_EggBowl_Description[] =
     "たまご丼\r\n"
     "ごはんに卵を乗せた物。\r\n"
     "食べられるけど出荷は無理。";
@@ -1335,10 +1335,10 @@ char const gText_Item_Food_CandiedPotato_Description[] =
     "じゃがいもを使ったお料理。\r\n"
     "食べられるけど出荷は無理。";
 
-char const gText_Item_Food_PotatoPancakes_Name[] =
+char const gText_Item_Food_Croquette_Name[] =
     "コロッケ";
 
-char const gText_Item_Food_PotatoPancakes_Description[] =
+char const gText_Item_Food_Croquette_Description[] =
     "コロッケ\r\n"
     "じゃがいもを使ったお料理。\r\n"
     "食べられるけど出荷は無理。";

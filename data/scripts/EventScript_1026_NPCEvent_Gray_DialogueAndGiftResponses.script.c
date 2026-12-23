@@ -82,7 +82,7 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_KETCHUP:
                         case ITEM_FOOD_POPCORN:
                         case ITEM_FOOD_CORN_FLAKES:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_CHEESE_FONDUE:
                         case ITEM_FOOD_DINNER_ROLL:
                         case ITEM_FOOD_PIZZA:
@@ -93,8 +93,8 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_RICE_CAKE:
                         case ITEM_FOOD_ROASTED_RICE_CAKE:
                         case ITEM_FOOD_LARGE_FISH:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_EGG_BOWL:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_LIKED_GIFT;
                             break;
                         case ITEM_FOOD_CUCUMBER:
@@ -189,7 +189,7 @@ void EventScript_1026_NPCEvent_Gray_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_SPA_BOILED_EGG:
                         case ITEM_FOOD_BAMBOO_SHOOT:
                         case ITEM_FOOD_YELLOW_GRASS:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_BUCKWHEAT_FLOUR:
                         case ITEM_FOOD_TOMATO_JUICE:
                         case ITEM_FOOD_BAMBOO_RICE:

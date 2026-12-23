@@ -525,10 +525,10 @@ char const gText_Item_Food_CurryPowder_Description[] =
     "可以直接食用，\r\n"
     "也可以用来烹饪。";
 
-char const gText_Item_Food_MuffinMix_Name[] =
+char const gText_Item_Food_DumplingFlour_Name[] =
     "团子粉";
 
-char const gText_Item_Food_MuffinMix_Description[] =
+char const gText_Item_Food_DumplingFlour_Description[] =
     "团子粉\r\n"
     "可以直接食用，\r\n"
     "也可以用来烹饪。";
@@ -835,10 +835,10 @@ char const gText_Item_Food_Greens_Description[] =
     "用菠菜做成的菜肴。\r\n"
     "可以食用，但不能拿来出货。";
 
-char const gText_Item_Food_ScrambledEggs_Name[] =
+char const gText_Item_Food_JapaneseOmelet_Name[] =
     "玉子烧";
 
-char const gText_Item_Food_ScrambledEggs_Description[] =
+char const gText_Item_Food_JapaneseOmelet_Description[] =
     "玉子烧\r\n"
     "用蛋类做成的菜肴。\r\n"
     "可以食用，但不能拿来出货。";
@@ -1274,10 +1274,10 @@ char const gText_Item_Food_TempuraRice_Description[] =
     "在米饭上加入天妇罗而成。\r\n"
     "可以食用，但不能拿来出货。";
 
-char const gText_Item_Food_EggOverRice_Name[] =
+char const gText_Item_Food_EggBowl_Name[] =
     "鸡蛋盖饭";
 
-char const gText_Item_Food_EggOverRice_Description[] =
+char const gText_Item_Food_EggBowl_Description[] =
     "鸡蛋盖饭\r\n"
     "在米饭上加了鸡蛋的餐品。\r\n"
     "可以食用，但不能拿来出货。";
@@ -1314,10 +1314,10 @@ char const gText_Item_Food_CandiedPotato_Description[] =
     "用番薯做成的菜肴。\r\n"
     "可以食用，但不能拿来出货。";
 
-char const gText_Item_Food_PotatoPancakes_Name[] =
+char const gText_Item_Food_Croquette_Name[] =
     "可乐饼";
 
-char const gText_Item_Food_PotatoPancakes_Description[] =
+char const gText_Item_Food_Croquette_Description[] =
     "可乐饼\r\n"
     "用马铃薯做成的餐品。\r\n"
     "可以食用，但不能拿来出货。";

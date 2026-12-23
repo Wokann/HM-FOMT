@@ -41,7 +41,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_WINE:
                         case ITEM_FOOD_BREAD:
                         case ITEM_FOOD_FLOUR:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_RELAX_TEA_LEAVES:
                         case ITEM_FOOD_WILD_GRAPE_JUICE:
                         case ITEM_FOOD_STRAWBERRY_MILK:
@@ -109,7 +109,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_PUDDING:
                         case ITEM_FOOD_RICE_CAKE:
                         case ITEM_FOOD_ROASTED_RICE_CAKE:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_PANCAKES:
                             var_0 = HARVEST_SPRITE_INTERACTION_LIKED_GIFT;
                             break;
@@ -155,7 +155,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_KETCHUP:
                         case ITEM_FOOD_POPCORN:
                         case ITEM_FOOD_CORN_FLAKES:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_BOILED_EGG:
                         case ITEM_FOOD_TRUFFLE_RICE:
                         case ITEM_FOOD_SUSHI:
@@ -172,7 +172,7 @@ void EventScript_1004_NPCEvent_Aqua_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_MOON_DUMPLINGS:
                         case ITEM_FOOD_TOASTED_RICE_BALL:
                         case ITEM_FOOD_RICE_GRUEL:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_CABBAGE:

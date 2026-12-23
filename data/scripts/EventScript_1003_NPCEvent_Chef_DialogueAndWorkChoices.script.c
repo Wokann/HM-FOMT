@@ -127,7 +127,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_ROASTED_RICE_CAKE:
                         case ITEM_FOOD_LARGE_FISH:
                         case ITEM_FOOD_TOASTED_RICE_BALL:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                        case ITEM_FOOD_EGG_BOWL:
                         case ITEM_FOOD_RICE_GRUEL:
                             var_0 = HARVEST_SPRITE_INTERACTION_LIKED_GIFT;
                             break;
@@ -149,7 +149,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_BAMBOO_SHOOT:
                         case ITEM_FOOD_MUSHROOM:
                         case ITEM_FOOD_WHITE_GRASS:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_CURRY_RICE:
                         case ITEM_FOOD_STEW:
                         case ITEM_FOOD_STIR_FRY:
@@ -167,7 +167,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_HAPPY_EGGPLANT:
                         case ITEM_FOOD_BAKED_SWEET_POTATO:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_CHEESE_CAKE:
                         case ITEM_FOOD_CHEESE_FONDUE:
                         case ITEM_FOOD_BAMBOO_RICE:
@@ -195,7 +195,7 @@ void EventScript_1003_NPCEvent_Chef_DialogueAndWorkChoices(void)
                         case ITEM_FOOD_TEMPURA_RICE:
                         case ITEM_FOOD_PANCAKES:
                         case ITEM_FOOD_FISH_STICKS:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = HARVEST_SPRITE_INTERACTION_NEUTRAL_GIFT;
                             break;
                         case ITEM_FOOD_SWEET_POTATOES:

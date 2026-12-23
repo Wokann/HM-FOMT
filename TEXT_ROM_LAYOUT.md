@@ -4344,8 +4344,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080EB49C` | `gText_Item_Food_Flower_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EB4D0` | `gText_Item_Food_CurryPowder_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EB4DC` | `gText_Item_Food_CurryPowder_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EB514` | `gText_Item_Food_MuffinMix_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EB520` | `gText_Item_Food_MuffinMix_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EB514` | `gText_Item_Food_DumplingFlour_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EB520` | `gText_Item_Food_DumplingFlour_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EB558` | `gText_Item_Food_Chocolate_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EB568` | `gText_Item_Food_Chocolate_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EB5A4` | `gText_Item_Food_RelaxTeaLeaves_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
@@ -4422,8 +4422,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080EC138` | `gText_Item_Food_BakedSweetPotato_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC17C` | `gText_Item_Food_Greens_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC188` | `gText_Item_Food_Greens_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EC1CC` | `gText_Item_Food_ScrambledEggs_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EC1D4` | `gText_Item_Food_ScrambledEggs_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EC1CC` | `gText_Item_Food_JapaneseOmelet_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EC1D4` | `gText_Item_Food_JapaneseOmelet_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC20C` | `gText_Item_Food_Omelet_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC218` | `gText_Item_Food_Omelet_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC254` | `gText_Item_Food_OmeletRice_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
@@ -4533,8 +4533,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080ED168` | `gText_Item_Food_ToastedRiceBall_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED1AC` | `gText_Item_Food_TempuraRice_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED1B8` | `gText_Item_Food_TempuraRice_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080ED1FC` | `gText_Item_Food_EggOverRice_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080ED208` | `gText_Item_Food_EggOverRice_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080ED1FC` | `gText_Item_Food_EggBowl_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080ED208` | `gText_Item_Food_EggBowl_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED248` | `gText_Item_Food_RiceGruel_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED250` | `gText_Item_Food_RiceGruel_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED294` | `gText_Item_Food_Pancakes_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
@@ -4543,8 +4543,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080ED2F4` | `gText_Item_Food_FishSticks_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED338` | `gText_Item_Food_CandiedPotato_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ED344` | `gText_Item_Food_CandiedPotato_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080ED388` | `gText_Item_Food_PotatoPancakes_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080ED394` | `gText_Item_Food_PotatoPancakes_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080ED388` | `gText_Item_Food_Croquette_Name` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080ED394` | `gText_Item_Food_Croquette_Description` | `data/text/jp/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDE88` | `gText_Item_Article_MoonDropGrass_Name` | `data/text/jp/item_3.cc` | `src/item.o(.rodata)` |
 | `0x080EDE9C` | `gText_Item_Article_MoonDropGrass_Description` | `data/text/jp/item_3.cc` | `src/item.o(.rodata)` |
 | `0x080EDED0` | `gText_Item_Article_PinkCatGrass_Name` | `data/text/jp/item_3.cc` | `src/item.o(.rodata)` |
@@ -6170,8 +6170,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080EBF4C` | `gText_Item_Food_Flower_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EBF80` | `gText_Item_Food_CurryPowder_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EBF90` | `gText_Item_Food_CurryPowder_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EBFC8` | `gText_Item_Food_MuffinMix_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EBFD4` | `gText_Item_Food_MuffinMix_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EBFC8` | `gText_Item_Food_DumplingFlour_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EBFD4` | `gText_Item_Food_DumplingFlour_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC00C` | `gText_Item_Food_Chocolate_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC018` | `gText_Item_Food_Chocolate_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EC050` | `gText_Item_Food_RelaxTeaLeaves_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
@@ -6248,8 +6248,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080ECAF4` | `gText_Item_Food_BakedSweetPotato_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ECB38` | `gText_Item_Food_Greens_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ECB40` | `gText_Item_Food_Greens_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080ECB7C` | `gText_Item_Food_ScrambledEggs_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080ECB8C` | `gText_Item_Food_ScrambledEggs_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080ECB7C` | `gText_Item_Food_JapaneseOmelet_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080ECB8C` | `gText_Item_Food_JapaneseOmelet_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ECBCC` | `gText_Item_Food_Omelet_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ECBD4` | `gText_Item_Food_Omelet_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080ECC0C` | `gText_Item_Food_OmeletRice_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
@@ -6357,8 +6357,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080EDA88` | `gText_Item_Food_ToastedRiceBall_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDAC8` | `gText_Item_Food_TempuraRice_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDAD8` | `gText_Item_Food_TempuraRice_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EDB14` | `gText_Item_Food_EggOverRice_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EDB24` | `gText_Item_Food_EggOverRice_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EDB14` | `gText_Item_Food_EggBowl_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EDB24` | `gText_Item_Food_EggBowl_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDB68` | `gText_Item_Food_RiceGruel_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDB74` | `gText_Item_Food_RiceGruel_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDBAC` | `gText_Item_Food_Pancakes_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
@@ -6367,8 +6367,8 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080EDBFC` | `gText_Item_Food_FishSticks_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDC34` | `gText_Item_Food_CandiedPotato_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EDC44` | `gText_Item_Food_CandiedPotato_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EDC88` | `gText_Item_Food_PotatoPancakes_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
-| `0x080EDC98` | `gText_Item_Food_PotatoPancakes_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EDC88` | `gText_Item_Food_Croquette_Name` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
+| `0x080EDC98` | `gText_Item_Food_Croquette_Description` | `data/text/us/item_2.cc` | `src/item.o(.rodata)` |
 | `0x080EE788` | `gText_Item_Article_MoonDropGrass_Name` | `data/text/us/item_3.cc` | `src/item.o(.rodata)` |
 | `0x080EE798` | `gText_Item_Article_MoonDropGrass_Description` | `data/text/us/item_3.cc` | `src/item.o(.rodata)` |
 | `0x080EE7D0` | `gText_Item_Article_PinkCatGrass_Name` | `data/text/us/item_3.cc` | `src/item.o(.rodata)` |

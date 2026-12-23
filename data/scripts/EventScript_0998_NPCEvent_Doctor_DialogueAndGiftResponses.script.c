@@ -112,8 +112,8 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_RELAXATION_TEA:
                         case ITEM_FOOD_MOUNTAIN_STEW:
                         case ITEM_FOOD_SMALL_FISH:
-                        case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
-                        case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                        case ITEM_FOOD_EGG_BOWL:
+                        case ITEM_FOOD_CROQUETTE:
                             var_0 = NPC_INTERACTION_LIKED_GIFT;
                             break;
                         case ITEM_FOOD_CUCUMBER:
@@ -139,7 +139,7 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_OIL:
                         case ITEM_FOOD_FLOUR:
                         case ITEM_FOOD_CURRY_POWDER:
-                        case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                        case ITEM_FOOD_DUMPLING_FLOUR:
                         case ITEM_FOOD_CHOCOLATE:
                         case ITEM_FOOD_RELAX_TEA_LEAVES:
                         case ITEM_FOOD_SALAD:
@@ -160,7 +160,7 @@ void EventScript_0998_NPCEvent_Doctor_DialogueAndGiftResponses(void)
                         case ITEM_FOOD_SWEET_POTATOES:
                         case ITEM_FOOD_BAKED_SWEET_POTATO:
                         case ITEM_FOOD_GREENS:
-                        case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                        case ITEM_FOOD_JAPANESE_OMELET:
                         case ITEM_FOOD_OMELET:
                         case ITEM_FOOD_OMELET_RICE:
                         case ITEM_FOOD_BOILED_EGG:

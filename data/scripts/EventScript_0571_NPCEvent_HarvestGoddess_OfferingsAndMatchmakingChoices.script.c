@@ -1311,7 +1311,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_OIL:
                     case ITEM_FOOD_FLOUR:
                     case ITEM_FOOD_CURRY_POWDER:
-                    case ITEM_FOOD_MUFFIN_MIX_OR_RICE_FLOUR:
+                    case ITEM_FOOD_DUMPLING_FLOUR:
                     case ITEM_FOOD_CHOCOLATE:
                     case ITEM_FOOD_BUCKWHEAT_FLOUR:
                     case ITEM_FOOD_WILD_GRAPE_JUICE:
@@ -1346,7 +1346,7 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_SWEET_POTATOES:
                     case ITEM_FOOD_BAKED_SWEET_POTATO:
                     case ITEM_FOOD_GREENS:
-                    case ITEM_FOOD_SCRAMBLED_EGGS_OR_JAPANESE_OMELET:
+                    case ITEM_FOOD_JAPANESE_OMELET:
                     case ITEM_FOOD_OMELET:
                     case ITEM_FOOD_OMELET_RICE:
                     case ITEM_FOOD_BOILED_EGG:
@@ -1401,12 +1401,12 @@ void EventScript_0571_NPCEvent_HarvestGoddess_OfferingsAndMatchmakingChoices(voi
                     case ITEM_FOOD_FAILED_NOODLES:
                     case ITEM_FOOD_TOASTED_RICE_BALL:
                     case ITEM_FOOD_TEMPURA_RICE:
-                    case ITEM_FOOD_EGG_OVER_RICE_OR_EGG_BOWL:
+                    case ITEM_FOOD_EGG_BOWL:
                     case ITEM_FOOD_RICE_GRUEL:
                     case ITEM_FOOD_PANCAKES:
                     case ITEM_FOOD_FISH_STICKS:
                     case ITEM_FOOD_CANDIED_POTATO:
-                    case ITEM_FOOD_POTATO_PANCAKES_OR_CROQUETTE:
+                    case ITEM_FOOD_CROQUETTE:
                         var_1 = 4;
                         break;
                 }
