@@ -84,7 +84,7 @@ void EventScript_0848_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection(v
     ShowTalkMessage(gText_WeddingEvent_HarvestGoddess_CeremonyAndNicknameSelection_HarvestSpriteWeddingBlessing);
     CloseTalkWindow();
     SetEntityAnimation(ENTITY_PLAYER, ANIMATION_PLAYER_WEDDING_WALK);
-    SetEntityAnimation(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_WEDDING_WALK);
+    SetEntityAnimation(ENTITY_HARVEST_GODDESS, ANIMATION_HARVEST_GODDESS_WALK);
     MoveEntityYTo(ENTITY_PLAYER, Y(179), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     MoveEntityYTo(ENTITY_HARVEST_GODDESS, Y(179), ENTITY_MOVE_SPEED_1_PIXEL_PER_FRAME);
     WaitForEntityMovement(ENTITY_PLAYER);

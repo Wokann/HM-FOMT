@@ -1466,7 +1466,7 @@ EntityVisualController * GourmetNpcActor::CreateVisualController()
 HarvestGoddessNpcActor::HarvestGoddessNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const * context)
     : ANpcEntity(world, npc, context,
         nullptr,
-        ANIMATION_HARVEST_GODDESS_IDLE, ANIMATION_HARVEST_GODDESS_WEDDING_WALK,
+        ANIMATION_HARVEST_GODDESS_IDLE, ANIMATION_HARVEST_GODDESS_WALK,
         EventScript_None)
 {
 }
