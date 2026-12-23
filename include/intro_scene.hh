@@ -3,13 +3,13 @@
 
 #include "intro_scene_resource_size.hh"
 
-// The native object reserves at least 0x6A00 bytes, independently of the
-// archive's decoded length. Larger archives grow this same inline storage.
-// Four-byte rounding preserves the ordinary alignment of following members.
-#if INTRO_SCENE_RESOURCE_BYTES > 0x6A00
+#define INTRO_SCENE_RESOURCE_MINIMUM 0x6A00
+
+// Keep the original storage unless a larger archive needs more space.
+#if INTRO_SCENE_RESOURCE_BYTES > INTRO_SCENE_RESOURCE_MINIMUM
 #define INTRO_SCENE_RESOURCE_CAPACITY ((INTRO_SCENE_RESOURCE_BYTES + 3) & ~3)
 #else
-#define INTRO_SCENE_RESOURCE_CAPACITY 0x6A00
+#define INTRO_SCENE_RESOURCE_CAPACITY INTRO_SCENE_RESOURCE_MINIMUM
 #endif
 
 #include "prelude.h"

@@ -1,8 +1,8 @@
 # Graphics conversion and packing rules.
 #
 # Like pret/pokeemerald's graphics_file_rules.mk, this file owns generated
-# graphics artifacts. Outputs live beside their authoring sources under
-# graphics/; build/ is reserved for compiler and linker intermediates.
+# graphics artifacts. Converted sheets live beside their sources, while
+# compiled archives and generated headers belong to the build variant.
 
 GRAPHICS_RULES := graphics_file_rules.mk
 
@@ -27,7 +27,7 @@ PROFILE_ASSETS := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/% graphics/others/clock_fo
 gfx_tags = $(if $(filter $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/title_copyright.%,$1),$(REGION_DIR) us,\
     $(if $(filter $(PROFILE_ASSETS),$1),$(LANGUAGE_DIR) $(GFX_PROFILE) us jp,$(GFX_TAGS)))
 gfx_tag = $(firstword $(foreach t,$(call gfx_tags,$1),$(if $(filter $(basename $1).$(t)$(suffix $1),$(GFX_SOURCES)),$(t))))
-gfx_path = $(basename $1).$(call gfx_tag,$1).$2
+gfx_path = $(basename $1)$(addprefix .,$(call gfx_tag,$1)).$2
 
 # Rebuild the affected inputs when an override appears or disappears.
 gfx_ext = $(if $(filter %.bmp,$1),[148]bpp,$(if $(filter %.pal,$1),gbapal,map))
@@ -39,9 +39,8 @@ $(GFX_SELECTION): check_graphics
 	@printf '%s\n' $(foreach f,$(GFX_KEYS),$(if $(call gfx_tag,$f),$(call gfx_rule,$f))) > $@.tmp
 	@cmp -s $@ $@.tmp && rm -f $@.tmp || mv -f $@.tmp $@
 
-INTRO_INDEXED_ARCHIVE_BINS := $(wildcard $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.*.bin)
 INTRO_INDEXED_ARCHIVE_SOURCE_OBJ := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/intro_title_screen.o
-INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.$(BUILD_VARIANT).bin
+INTRO_INDEXED_ARCHIVE_SOURCE_BIN := $(BUILD_DIR)/$(INTRO_INDEXED_ARCHIVE_SOURCE_DIR)/archive.bin
 INTRO_INDEXED_ARCHIVE_OUTPUT := $(INTRO_INDEXED_ARCHIVE_SOURCE_BIN).lz
 INTRO_SCENE_SIZE_HEADER := $(BUILD_DIR)/intro_scene_resource_size.hh
 GFX_FLAGS := -DINTRO_TITLE_ARCHIVE='"$(INTRO_INDEXED_ARCHIVE_OUTPUT)"'
