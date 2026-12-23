@@ -183,7 +183,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 {
                     if (VarGet(VAR_GRAPE_HARVEST_JOB_TOLD_CLIFF) == FALSE && VarGet(VAR_YEAR) >= 2)
                     {
-                        DeliverLetter(LETTER_NEW_YEAR_CLIFF_AT_INN);
+                        DeliverLetter(LETTER_NEW_YEAR_CLIFF_AFTER_LEAVING_TOWN);
                     }
                     else
                     {
@@ -201,7 +201,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (VarGet(VAR_ELLI_DOCTOR_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_ELLI_DOCTOR_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    DeliverLetter(LETTER_NEW_YEAR_DOCTOR_WITH_ELLI);
+                    DeliverLetter(LETTER_NEW_YEAR_DOCTOR_AFTER_MARRYING_ELLI);
                 }
                 else
                 {
@@ -226,17 +226,17 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
                 }
                 if (VarGet(VAR_RICK_KAREN_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_WEDDING_POPURI_INTRO_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_RICK_KAREN_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_RICK_AND_KAREN);
+                    DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_LILLIA_RICK_AND_KAREN);
                 }
                 else
                 {
                     if (VarGet(VAR_POPURI_KAI_WEDDING_EVENT_STATE) == EVENT_LIFECYCLE_COMPLETED || VarGet(VAR_POPURI_KAI_RIVAL_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_WITHOUT_POPURI);
+                        DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_LILLIA_AND_RICK);
                     }
                     if (VarGet(VAR_POPURI_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                     {
-                        DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_TO_POPURI);
+                        DeliverLetter(LETTER_NEW_YEAR_POULTRY_FARM_TO_PLAYER_AND_POPURI);
                     }
                 }
             }
@@ -286,7 +286,7 @@ void EventScript_0982_SystemEvent_ResetDailyWorldState(void)
             {
                 if (VarGet(VAR_ANN_MARRIAGE_STATE) == MARRIAGE_STATE_MARRIED)
                 {
-                    DeliverLetter(LETTER_NEW_YEAR_DOUG_TO_ANN_AND_PLAYER);
+                    DeliverLetter(LETTER_NEW_YEAR_DOUG_TO_PLAYER_AND_ANN);
                 }
                 else
                 {
