@@ -197,7 +197,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                             }
                                                                             else
                                                                             {
-                                                                                if (VarGet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_KAREN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                if (VarGet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastNpcContact(ENTITY_KAREN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                 {
                                                                                     VarSet(VAR_KAREN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                     JumpToScript(EventScript_0682_FamilyEvent_Karen_SpouseCollapseRecovery);
@@ -261,7 +261,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                 }
                                                                                 else
                                                                                 {
-                                                                                    if (VarGet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_POPURI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                    if (VarGet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastNpcContact(ENTITY_POPURI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                     {
                                                                                         VarSet(VAR_POPURI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                         JumpToScript(EventScript_0679_FamilyEvent_Popuri_SpouseCollapseRecovery);
@@ -325,7 +325,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                     }
                                                                                     else
                                                                                     {
-                                                                                        if (VarGet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_ANN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                        if (VarGet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastNpcContact(ENTITY_ANN) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                         {
                                                                                             VarSet(VAR_ANN_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                             JumpToScript(EventScript_0680_FamilyEvent_Ann_SpouseCollapseRecovery);
@@ -389,7 +389,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                         }
                                                                                         else
                                                                                         {
-                                                                                            if (VarGet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_MARY) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                            if (VarGet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastNpcContact(ENTITY_MARY) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                             {
                                                                                                 VarSet(VAR_MARY_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                 JumpToScript(EventScript_0683_FamilyEvent_Mary_SpouseCollapseRecovery);
@@ -453,7 +453,7 @@ void EventScript_0983_SystemEvent_ScheduleDailyEvents(void)
                                                                                             }
                                                                                             else
                                                                                             {
-                                                                                                if (VarGet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastSpokenToNpc(ENTITY_ELLI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
+                                                                                                if (VarGet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE) == EVENT_LIFECYCLE_NOT_STARTED && GetDaysSinceLastNpcContact(ENTITY_ELLI) >= 10 && VarGet(VAR_DAYS_SINCE_PREGNANCY_EVENT) == 0 && VarGet(VAR_CHILD_AGE_DAYS) == 0)
                                                                                                 {
                                                                                                     VarSet(VAR_ELLI_SPOUSE_COLLAPSE_EVENT_STATE, EVENT_LIFECYCLE_IN_PROGRESS);
                                                                                                     JumpToScript(EventScript_0681_FamilyEvent_Elli_SpouseCollapseRecovery);
