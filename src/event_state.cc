@@ -11,6 +11,7 @@ bool GameEventState::HasRegisteredEvents() const
 {
     return registered_variables.count != 0;
 }
+
 void GameEventState::RegisterEventVariable(u16 value)
 {
     u16 const * const first = registered_variables.values;
@@ -28,6 +29,7 @@ void GameEventState::RegisterEventVariable(u16 value)
         }
     }
 }
+
 void GameEventState::RemoveEventVariable(u16 value)
 {
     u16 * const first = registered_variables.values;
@@ -43,25 +45,30 @@ void GameEventState::RemoveEventVariable(u16 value)
         --registered_variables.count;
     }
 }
+
 bool GameEventState::IsActiveRomanceEvent(u16 value) const
 {
     return active_romance_event == value;
 }
+
 void GameEventState::SetActiveRomanceEvent(u16 value)
 {
     active_romance_event = value;
 }
+
 // The caller checks the event ID before clearing the active slot.
 void GameEventState::ClearActiveRomanceEvent(u16)
 {
     active_romance_event = 0xFFFF;
 }
+
 // Preserve the native omissions: inactive entry storage, list padding,
 // five padding bits, Carter job flag and five Starry Night invitation flags.
 // +49 bits 2..3 and 4..5 are independent fields, as the copy path confirms.
 GameEventState::GameEventState()
 {
     active_romance_event = 0xFFFF;
+
     karen_purple_heart_event_choice = 0;
     karen_nickname_event_state = 0;
     popuri_blue_heart_event_choice = 0;
@@ -75,6 +82,7 @@ GameEventState::GameEventState()
     mary_nickname_event_state = 0;
     elli_blue_heart_event_choice = 0;
     elli_nickname_event_state = 0;
+
     rick_karen_wedding_attendance_deferred = 0;
     rick_karen_wedding_missed = 0;
     popuri_kai_wedding_attendance_deferred = 0;
@@ -85,6 +93,7 @@ GameEventState::GameEventState()
     mary_gray_wedding_missed = 0;
     elli_doctor_wedding_attendance_deferred = 0;
     elli_doctor_wedding_missed = 0;
+
     tv_shopping_refrigerator_delivery_state = 0;
     tv_shopping_shelf_delivery_state = 0;
     tv_shopping_kitchen_delivery_state = 0;
@@ -101,6 +110,7 @@ GameEventState::GameEventState()
     tv_shopping_power_berry_delivery_state = 0;
     tv_shopping_mirror_delivery_state = 0;
     tv_shopping_clock_delivery_state = 0;
+
     popuri_anniversary_event_state = 0;
     popuri_anniversary_morning_reminder_state = 0;
     ann_anniversary_event_state = 0;
@@ -151,6 +161,7 @@ GameEventState::GameEventState()
     elli_child_injury_event_state = 0;
     karen_child_injury_event_state = 0;
     mary_child_injury_event_state = 0;
+
     barley_foal_offer_event_state = 0;
     barley_horse_year_evaluation_event_state = 0;
     festival_horse_race_power_berry_obtained = 0;
@@ -194,6 +205,7 @@ GameEventState::GameEventState()
     anna_cooking_lessons_completed_count = 0;
     mary_and_gray_book_and_health_event_state = 0;
     mary_married_life_and_writing_event_state = 0;
+
     farm_introduction_and_shipping_tutorial_state = 0;
     thomas_random_item_request_event_state = 0;
     thomas_random_item_requested_item_index = 0;
@@ -234,6 +246,7 @@ GameEventState::GameEventState()
     ann_and_cliff_sibling_comparison_argument_event_state = 0;
     popuri_brings_customers_to_kais_beach_cafe_event_state = 0;
     kai_returns_for_summer_event_state = 0;
+
     kai_return_greeting_event_state = 0;
     kai_leaves_after_summer_event_state = 0;
     gotz_loses_motivation_event_state = 0;
@@ -254,6 +267,7 @@ GameEventState::GameEventState()
     unknown_010 = 0;
     unknown_011 = 0;
     harvest_sprite_tea_party_event_state = 0;
+
     harvest_goddess_first_offering_event_state = 0;
     harvest_goddess_ten_offerings_matchmaking_event_state = 0;
     harvest_goddess_chosen_as_favorite_value = 0;
@@ -278,6 +292,7 @@ GameEventState::GameEventState()
     shooting_star_wish_event_state = 0;
     unknown_016 = 0;
     unknown_017 = 0;
+
     achievement_walked_10000_steps_state = 0;
     achievement_walked_100000_steps_state = 0;
     achievement_walked_1000000_steps_state = 0;
@@ -303,6 +318,7 @@ GameEventState::GameEventState()
     achievement_reached_spring_mine_bottom_state = 0;
     achievement_collected_every_spring_mine_item_state = 0;
     achievement_collected_every_lake_mine_item_state = 0;
+
     unk_49_2 = 0;
     unk_49_4 = 0;
     harvest_goddess_anniversary_and_birthday_event_state = 0;
@@ -319,11 +335,13 @@ GameEventState::GameEventState()
     unknown_020 = 0;
     new_year_rice_cake_festival_event_state = 0;
     unknown_021 = 0;
+
     thanksgiving_gift_exchanged_with_karen = 0;
     thanksgiving_gift_exchanged_with_popuri = 0;
     thanksgiving_gift_exchanged_with_mary = 0;
     thanksgiving_gift_exchanged_with_elli = 0;
     thanksgiving_gift_exchanged_with_ann = 0;
+
     festival_horse_race_invitation_event_state = 0;
     festival_horse_race_player_entry_selected = 0;
     spring_festival_horse_race_festival_active = 0;
@@ -358,6 +376,7 @@ GameEventState::GameEventState()
     unknown_022 = 0;
     moon_viewing_festival_event_state = 0;
     unk_54_7 = 0;
+
     fall_festival_horse_race_invitation_event_state = 0;
     fall_festival_horse_race_player_entry_selected = 0;
     fall_festival_horse_race_festival_active = 0;
@@ -370,6 +389,7 @@ GameEventState::GameEventState()
     pumpkin_festival_stu_treat_visit_state = 0;
     pumpkin_festival_popuri_treat_visit_state = 0;
     pumpkin_festival_farmhouse_spouse_event_state = 0;
+
     winter_thanksgiving_popuri_visit_event_state = 0;
     winter_thanksgiving_gift_received_from_popuri = 0;
     winter_thanksgiving_ann_visit_event_state = 0;
@@ -382,6 +402,7 @@ GameEventState::GameEventState()
     winter_thanksgiving_gift_received_from_mary = 0;
     winter_thanksgiving_farmhouse_spouse_gift_event_state = 0;
     unknown_slot_449 = 0;
+
     festival_starry_night_host_index = 0;
     starry_night_popuri_event_state = 0;
     starry_night_ann_event_state = 0;
@@ -389,11 +410,13 @@ GameEventState::GameEventState()
     starry_night_karen_event_state = 0;
     starry_night_mary_event_state = 0;
     starry_night_farmhouse_spouse_event_state = 0;
+
     thomas_stocking_delivery_event_state = 0;
     thomas_stocking_gift_selection = 0;
     new_years_eve_noodle_festival_event_state = 0;
     new_year_sunrise_event_state = 0;
     new_year_sunrise_scene_write_marker = 0;
+
     recipe_learned_from_lillia = 0;
     recipe_learned_from_barley = 0;
     recipe_learned_from_saibara = 0;
@@ -409,6 +432,7 @@ GameEventState::GameEventState()
     recipe_learned_from_gotz = 0;
     recipe_learned_from_zack = 0;
     recipe_learned_from_chef = 0;
+
     gamecube_link_awl_player_profile_level = 0;
     gamecube_link_awl_child_profile_level = 0;
     gamecube_link_awl_takakura_profile_level = 0;
@@ -446,6 +470,7 @@ GameEventState::GameEventState()
     gamecube_link_awl_nak_profile_level = 0;
     gamecube_link_awl_nic_profile_level = 0;
     gamecube_link_awl_flak_profile_level = 0;
+
     tv_card_collector_chisato_episode_index = 0;
     tv_my_dear_princess_episode_index = 0;
     tv_dueling_chefs_episode_index = 0;
@@ -460,6 +485,7 @@ GameEventState::GameEventState()
     tv_mineral_town_friends_profile_index = 0;
     tv_harvest_goddess_number_game_progress = 0;
     tv_fishing_hour_segment_index = 0;
+
     gamecube_link_van_dialogue_pending = 0;
     gamecube_link_lou_or_ruby_dialogue_pending = 0;
     gamecube_link_ellen_dialogue_pending = 0;
@@ -490,6 +516,7 @@ GameEventState::GameEventState()
     gamecube_link_mountain_and_seaside_cottages_milestone_recorded = 0;
     gamecube_link_mythic_tool_milestone_recorded = 0;
     gamecube_link_level = 0;
+
     jewel_of_truth_from_refrigerator_collected = 0;
     jewel_of_truth_from_festival_horse_race_prize_exchange_collected = 0;
     jewel_of_truth_purchased_from_won = 0;
@@ -508,6 +535,7 @@ GameEventState::GameEventState()
     entered_farmhouse_today = 0;
     harvest_goddess_marriage_blessing_received = 0;
     shared_called_script_argument = 0;
+
     rick_and_karen_rival_wedding_routing_state = 0;
     popuri_and_kai_rival_wedding_routing_state = 0;
     mary_and_gray_rival_wedding_routing_state = 0;

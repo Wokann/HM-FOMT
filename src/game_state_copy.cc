@@ -63,7 +63,6 @@ GameEventState::GameEventState(GameEventState const & other)
     popuri_blue_heart_event_choice = other.popuri_blue_heart_event_choice;
     popuri_yellow_heart_event_choice = other.popuri_yellow_heart_event_choice;
     popuri_nickname_event_state = other.popuri_nickname_event_state;
-
     ann_purple_heart_event_choice = other.ann_purple_heart_event_choice;
     ann_blue_heart_event_choice = other.ann_blue_heart_event_choice;
     ann_yellow_heart_event_choice = other.ann_yellow_heart_event_choice;
@@ -72,6 +71,7 @@ GameEventState::GameEventState(GameEventState const & other)
     mary_nickname_event_state = other.mary_nickname_event_state;
     elli_blue_heart_event_choice = other.elli_blue_heart_event_choice;
     elli_nickname_event_state = other.elli_nickname_event_state;
+
     rick_karen_wedding_attendance_deferred = other.rick_karen_wedding_attendance_deferred;
     rick_karen_wedding_missed = other.rick_karen_wedding_missed;
     popuri_kai_wedding_attendance_deferred = other.popuri_kai_wedding_attendance_deferred;
@@ -82,6 +82,7 @@ GameEventState::GameEventState(GameEventState const & other)
     mary_gray_wedding_missed = other.mary_gray_wedding_missed;
     elli_doctor_wedding_attendance_deferred = other.elli_doctor_wedding_attendance_deferred;
     elli_doctor_wedding_missed = other.elli_doctor_wedding_missed;
+
     tv_shopping_refrigerator_delivery_state = other.tv_shopping_refrigerator_delivery_state;
     tv_shopping_shelf_delivery_state = other.tv_shopping_shelf_delivery_state;
     tv_shopping_kitchen_delivery_state = other.tv_shopping_kitchen_delivery_state;
@@ -98,6 +99,7 @@ GameEventState::GameEventState(GameEventState const & other)
     tv_shopping_power_berry_delivery_state = other.tv_shopping_power_berry_delivery_state;
     tv_shopping_mirror_delivery_state = other.tv_shopping_mirror_delivery_state;
     tv_shopping_clock_delivery_state = other.tv_shopping_clock_delivery_state;
+
     popuri_anniversary_event_state = other.popuri_anniversary_event_state;
     popuri_anniversary_morning_reminder_state = other.popuri_anniversary_morning_reminder_state;
     ann_anniversary_event_state = other.ann_anniversary_event_state;
@@ -148,11 +150,11 @@ GameEventState::GameEventState(GameEventState const & other)
     elli_child_injury_event_state = other.elli_child_injury_event_state;
     karen_child_injury_event_state = other.karen_child_injury_event_state;
     mary_child_injury_event_state = other.mary_child_injury_event_state;
+
     barley_foal_offer_event_state = other.barley_foal_offer_event_state;
     barley_horse_year_evaluation_event_state = other.barley_horse_year_evaluation_event_state;
     festival_horse_race_power_berry_obtained = other.festival_horse_race_power_berry_obtained;
     frisbee_tournament_power_berry_obtained = other.frisbee_tournament_power_berry_obtained;
-
     days_since_failed_horse_year_evaluation = other.days_since_failed_horse_year_evaluation;
     barley_replacement_foal_event_state = other.barley_replacement_foal_event_state;
     unknown_001 = other.unknown_001;
@@ -195,6 +197,7 @@ GameEventState::GameEventState(GameEventState const & other)
     anna_cooking_lessons_completed_count = other.anna_cooking_lessons_completed_count;
     mary_and_gray_book_and_health_event_state = other.mary_and_gray_book_and_health_event_state;
     mary_married_life_and_writing_event_state = other.mary_married_life_and_writing_event_state;
+
     farm_introduction_and_shipping_tutorial_state = other.farm_introduction_and_shipping_tutorial_state;
     thomas_random_item_request_event_state = other.thomas_random_item_request_event_state;
     thomas_random_item_requested_item_index = other.thomas_random_item_requested_item_index;
@@ -244,6 +247,7 @@ GameEventState::GameEventState(GameEventState const & other)
     popuri_brings_customers_to_kais_beach_cafe_event_state =
         other.popuri_brings_customers_to_kais_beach_cafe_event_state;
     kai_returns_for_summer_event_state = other.kai_returns_for_summer_event_state;
+
     kai_return_greeting_event_state = other.kai_return_greeting_event_state;
     kai_leaves_after_summer_event_state = other.kai_leaves_after_summer_event_state;
     gotz_loses_motivation_event_state = other.gotz_loses_motivation_event_state;
@@ -261,7 +265,6 @@ GameEventState::GameEventState(GameEventState const & other)
     van_introduction_event_state = other.van_introduction_event_state;
     unknown_008 = other.unknown_008;
     unknown_009 = other.unknown_009;
-
     // agbcp allocates different spill slots for the packed fields without these
     // ten dead updates. The saved count above is final. No increments are emitted.
     ++count;
@@ -274,11 +277,11 @@ GameEventState::GameEventState(GameEventState const & other)
     ++count;
     ++count;
     ++count;
-
     lou_or_ruby_introduction_event_state = other.lou_or_ruby_introduction_event_state;
     unknown_010 = other.unknown_010;
     unknown_011 = other.unknown_011;
     harvest_sprite_tea_party_event_state = other.harvest_sprite_tea_party_event_state;
+
     harvest_goddess_first_offering_event_state = other.harvest_goddess_first_offering_event_state;
     harvest_goddess_ten_offerings_matchmaking_event_state =
         other.harvest_goddess_ten_offerings_matchmaking_event_state;
@@ -304,6 +307,7 @@ GameEventState::GameEventState(GameEventState const & other)
     shooting_star_wish_event_state = other.shooting_star_wish_event_state;
     unknown_016 = other.unknown_016;
     unknown_017 = other.unknown_017;
+
     achievement_walked_10000_steps_state = other.achievement_walked_10000_steps_state;
     achievement_walked_100000_steps_state = other.achievement_walked_100000_steps_state;
     achievement_walked_1000000_steps_state = other.achievement_walked_1000000_steps_state;
@@ -330,6 +334,7 @@ GameEventState::GameEventState(GameEventState const & other)
     achievement_collected_every_spring_mine_item_state =
         other.achievement_collected_every_spring_mine_item_state;
     achievement_collected_every_lake_mine_item_state = other.achievement_collected_every_lake_mine_item_state;
+
     unk_49_2 = other.unk_49_2;
     unk_49_4 = other.unk_49_4;
     harvest_goddess_anniversary_and_birthday_event_state =
@@ -348,11 +353,13 @@ GameEventState::GameEventState(GameEventState const & other)
     unknown_020 = other.unknown_020;
     new_year_rice_cake_festival_event_state = other.new_year_rice_cake_festival_event_state;
     unknown_021 = other.unknown_021;
+
     thanksgiving_gift_exchanged_with_karen = other.thanksgiving_gift_exchanged_with_karen;
     thanksgiving_gift_exchanged_with_popuri = other.thanksgiving_gift_exchanged_with_popuri;
     thanksgiving_gift_exchanged_with_mary = other.thanksgiving_gift_exchanged_with_mary;
     thanksgiving_gift_exchanged_with_elli = other.thanksgiving_gift_exchanged_with_elli;
     thanksgiving_gift_exchanged_with_ann = other.thanksgiving_gift_exchanged_with_ann;
+
     festival_horse_race_invitation_event_state = other.festival_horse_race_invitation_event_state;
     festival_horse_race_player_entry_selected = other.festival_horse_race_player_entry_selected;
     spring_festival_horse_race_festival_active = other.spring_festival_horse_race_festival_active;
@@ -387,6 +394,7 @@ GameEventState::GameEventState(GameEventState const & other)
     unknown_022 = other.unknown_022;
     moon_viewing_festival_event_state = other.moon_viewing_festival_event_state;
     unk_54_7 = other.unk_54_7;
+
     fall_festival_horse_race_invitation_event_state = other.fall_festival_horse_race_invitation_event_state;
     fall_festival_horse_race_player_entry_selected = other.fall_festival_horse_race_player_entry_selected;
     fall_festival_horse_race_festival_active = other.fall_festival_horse_race_festival_active;
@@ -399,6 +407,7 @@ GameEventState::GameEventState(GameEventState const & other)
     pumpkin_festival_stu_treat_visit_state = other.pumpkin_festival_stu_treat_visit_state;
     pumpkin_festival_popuri_treat_visit_state = other.pumpkin_festival_popuri_treat_visit_state;
     pumpkin_festival_farmhouse_spouse_event_state = other.pumpkin_festival_farmhouse_spouse_event_state;
+
     winter_thanksgiving_popuri_visit_event_state = other.winter_thanksgiving_popuri_visit_event_state;
     winter_thanksgiving_gift_received_from_popuri = other.winter_thanksgiving_gift_received_from_popuri;
     winter_thanksgiving_ann_visit_event_state = other.winter_thanksgiving_ann_visit_event_state;
@@ -406,13 +415,13 @@ GameEventState::GameEventState(GameEventState const & other)
     winter_thanksgiving_elli_visit_event_state = other.winter_thanksgiving_elli_visit_event_state;
     winter_thanksgiving_gift_received_from_elli = other.winter_thanksgiving_gift_received_from_elli;
     winter_thanksgiving_karen_visit_event_state = other.winter_thanksgiving_karen_visit_event_state;
-
     winter_thanksgiving_gift_received_from_karen = other.winter_thanksgiving_gift_received_from_karen;
     winter_thanksgiving_mary_visit_event_state = other.winter_thanksgiving_mary_visit_event_state;
     winter_thanksgiving_gift_received_from_mary = other.winter_thanksgiving_gift_received_from_mary;
     winter_thanksgiving_farmhouse_spouse_gift_event_state =
         other.winter_thanksgiving_farmhouse_spouse_gift_event_state;
     unknown_slot_449 = other.unknown_slot_449;
+
     festival_starry_night_host_index = other.festival_starry_night_host_index;
     starry_night_popuri_invitation_handled = other.starry_night_popuri_invitation_handled;
     starry_night_ann_invitation_handled = other.starry_night_ann_invitation_handled;
@@ -425,6 +434,7 @@ GameEventState::GameEventState(GameEventState const & other)
     starry_night_karen_event_state = other.starry_night_karen_event_state;
     starry_night_mary_event_state = other.starry_night_mary_event_state;
     starry_night_farmhouse_spouse_event_state = other.starry_night_farmhouse_spouse_event_state;
+
     thomas_stocking_delivery_event_state = other.thomas_stocking_delivery_event_state;
     thomas_stocking_gift_selection = other.thomas_stocking_gift_selection;
     new_years_eve_noodle_festival_event_state = other.new_years_eve_noodle_festival_event_state;
@@ -442,14 +452,12 @@ GameEventState::GameEventState(GameEventState const & other)
     recipe_learned_from_doctor = other.recipe_learned_from_doctor;
     recipe_learned_from_carter = other.recipe_learned_from_carter;
     recipe_learned_from_doug = other.recipe_learned_from_doug;
-
     recipe_learned_from_kai = other.recipe_learned_from_kai;
     recipe_learned_from_gotz = other.recipe_learned_from_gotz;
     recipe_learned_from_zack = other.recipe_learned_from_zack;
     recipe_learned_from_chef = other.recipe_learned_from_chef;
 
     gamecube_link_awl_player_profile_level = other.gamecube_link_awl_player_profile_level;
-
     gamecube_link_awl_child_profile_level = other.gamecube_link_awl_child_profile_level;
     gamecube_link_awl_takakura_profile_level = other.gamecube_link_awl_takakura_profile_level;
     gamecube_link_awl_romana_profile_level = other.gamecube_link_awl_romana_profile_level;
@@ -486,6 +494,7 @@ GameEventState::GameEventState(GameEventState const & other)
     gamecube_link_awl_nak_profile_level = other.gamecube_link_awl_nak_profile_level;
     gamecube_link_awl_nic_profile_level = other.gamecube_link_awl_nic_profile_level;
     gamecube_link_awl_flak_profile_level = other.gamecube_link_awl_flak_profile_level;
+
     tv_card_collector_chisato_episode_index = other.tv_card_collector_chisato_episode_index;
     tv_my_dear_princess_episode_index = other.tv_my_dear_princess_episode_index;
     tv_dueling_chefs_episode_index = other.tv_dueling_chefs_episode_index;
@@ -541,6 +550,7 @@ GameEventState::GameEventState(GameEventState const & other)
         other.gamecube_link_mountain_and_seaside_cottages_milestone_recorded;
     gamecube_link_mythic_tool_milestone_recorded = other.gamecube_link_mythic_tool_milestone_recorded;
     gamecube_link_level = other.gamecube_link_level;
+
     jewel_of_truth_from_refrigerator_collected = other.jewel_of_truth_from_refrigerator_collected;
     jewel_of_truth_from_festival_horse_race_prize_exchange_collected =
         other.jewel_of_truth_from_festival_horse_race_prize_exchange_collected;
