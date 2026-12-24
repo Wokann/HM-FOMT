@@ -835,7 +835,7 @@ LilliaNpcActor::LilliaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 
 EntityVisualController * LilliaNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -850,7 +850,7 @@ RickNpcActor::RickNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * RickNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -897,7 +897,7 @@ void PopuriNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * PopuriNpcActor::CreateVisualController()
 {
     RefreshPopuriNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -912,7 +912,7 @@ BarleyNpcActor::BarleyNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 
 EntityVisualController * BarleyNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_BARLEY,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -927,7 +927,7 @@ MayNpcActor::MayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 
 EntityVisualController * MayNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_CHILD,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -942,7 +942,7 @@ SaibaraNpcActor::SaibaraNpcActor(GameObject * world, Npc * npc, GameStateSaveIma
 
 EntityVisualController * SaibaraNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -957,7 +957,7 @@ GrayNpcActor::GrayNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * GrayNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_HIGH,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -972,7 +972,7 @@ DukeNpcActor::DukeNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * DukeNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -987,7 +987,7 @@ MannaNpcActor::MannaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 
 EntityVisualController * MannaNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1002,7 +1002,7 @@ BasilNpcActor::BasilNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 
 EntityVisualController * BasilNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_HIGH,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1017,7 +1017,7 @@ AnnaNpcActor::AnnaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * AnnaNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1064,7 +1064,7 @@ void MaryNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * MaryNpcActor::CreateVisualController()
 {
     RefreshMaryNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1079,7 +1079,7 @@ ThomasNpcActor::ThomasNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 
 EntityVisualController * ThomasNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1094,7 +1094,7 @@ HarrisNpcActor::HarrisNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 
 EntityVisualController * HarrisNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_HIGH,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1109,7 +1109,7 @@ EllenNpcActor::EllenNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 
 EntityVisualController * EllenNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_HIGH,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1124,7 +1124,7 @@ StuNpcActor::StuNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 
 EntityVisualController * StuNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_CHILD,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1139,7 +1139,7 @@ JeffNpcActor::JeffNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * JeffNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1154,7 +1154,7 @@ SashaNpcActor::SashaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 
 EntityVisualController * SashaNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1201,7 +1201,7 @@ void KarenNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * KarenNpcActor::CreateVisualController()
 {
     RefreshKarenNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1216,7 +1216,7 @@ DoctorNpcActor::DoctorNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 
 EntityVisualController * DoctorNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1263,7 +1263,7 @@ void ElliNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * ElliNpcActor::CreateVisualController()
 {
     RefreshElliNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1278,7 +1278,7 @@ CarterNpcActor::CarterNpcActor(GameObject * world, Npc * npc, GameStateSaveImage
 
 EntityVisualController * CarterNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1316,7 +1316,7 @@ void CliffNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * CliffNpcActor::CreateVisualController()
 {
     RefreshCliffNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1331,7 +1331,7 @@ DougNpcActor::DougNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * DougNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1346,7 +1346,7 @@ LouOrRubyNpcActor::LouOrRubyNpcActor(GameObject * world, Npc * npc, GameStateSav
 
 EntityVisualController * LouOrRubyNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1393,7 +1393,7 @@ void AnnNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * AnnNpcActor::CreateVisualController()
 {
     RefreshAnnNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1408,7 +1408,7 @@ KaiNpcActor::KaiNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 
 EntityVisualController * KaiNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1448,7 +1448,7 @@ void GotzNpcActor::UpdateSchedule(i32 refresh_kind)
 EntityVisualController * GotzNpcActor::CreateVisualController()
 {
     RefreshGotzNpcAnimations(*this);
-    return new EntitySpriteController(this, 5, 27,
+    return new EntitySpriteController(this, 5, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1463,7 +1463,7 @@ ZackNpcActor::ZackNpcActor(GameObject * world, Npc * npc, GameStateSaveImage con
 
 EntityVisualController * ZackNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_HIGH,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1505,7 +1505,7 @@ WonNpcActor::WonNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 
 EntityVisualController * WonNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1520,7 +1520,7 @@ GourmetNpcActor::GourmetNpcActor(GameObject * world, Npc * npc, GameStateSaveIma
 
 EntityVisualController * GourmetNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_HIGH,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1535,7 +1535,7 @@ HarvestGoddessNpcActor::HarvestGoddessNpcActor(GameObject * world, Npc * npc, Ga
 
 EntityVisualController * HarvestGoddessNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1550,7 +1550,7 @@ KappaNpcActor::KappaNpcActor(GameObject * world, Npc * npc, GameStateSaveImage c
 
 EntityVisualController * KappaNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1565,7 +1565,7 @@ VanNpcActor::VanNpcActor(GameObject * world, Npc * npc, GameStateSaveImage const
 
 EntityVisualController * VanNpcActor::CreateVisualController()
 {
-    return new EntitySpriteController(this, 4, 27,
+    return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
         ENTITY_AUX_RENDER_DEFAULT, ENTITY_EFFECT_OFFSET_DEFAULT,
         ACTOR_SPRITE_PRIORITY_UNIFORM, false);
 }
@@ -1615,7 +1615,7 @@ EntityVisualController * ChildNpcActor::CreateVisualController()
     if (child != nullptr) {
         RefreshChildNpcAnimations(*this);
         u32 effect_offset_kind = child->CanWalk() ? ENTITY_EFFECT_OFFSET_LOW : ENTITY_EFFECT_OFFSET_CHILD;
-        return new EntitySpriteController(this, 4, 27,
+        return new EntitySpriteController(this, 4, WORLD_PALETTE_DYNAMIC,
             ENTITY_AUX_RENDER_SMALL_ANIMAL, effect_offset_kind,
             ACTOR_SPRITE_PRIORITY_UNIFORM, false);
     }
