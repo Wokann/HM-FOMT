@@ -3787,11 +3787,11 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F9756`–`0x080F9757` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F9758`–`0x080F9761` | `src/ui_text_rows.o(.rodata)` | [自然库输出] | `src/ui_text_rows.cc`<br>`include/ui_text_rows.hh` | 真实文本输出行／像素new存储API的标准声明输出，非手工文本。 |
 | `0x080F9762`–`0x080F9763` | 下一输入自然对齐 | [对齐] | 普通对象对齐 | 2字节零间隙。 |
-| `0x080F9764`–`0x080F9781` | `src/decimal_text.o(.rodata)` | [数字文本矩阵] | `src/decimal_text.cc`<br>`include/decimal_text.hh`<br>`data/text/jp/decimal_text.cc` | gUnk_PreUiTextLayoutDigitRows，10×3字节；读者复制每项两个编码字节，第三字节是C字符串终止符，固定步长属真实格式限制。 |
+| `0x080F9764`–`0x080F9781` | `src/decimal_text.o(.rodata)` | [数字文本矩阵] | `src/decimal_text.cc`<br>`include/decimal_text.hh`<br>`data/text/jp/decimal_text.cc` | gText_Decimal_FullWidthDigits，10×3字节；读者复制每项两个编码字节，第三字节是C字符串终止符，固定步长属真实格式限制。 |
 | `0x080F9782`–`0x080F9783` | 对象内自然对齐 | [对齐] | 普通文本对齐 | 2字节零间隙。 |
-| `0x080F9784`–`0x080F9786` | `src/decimal_text.o(.rodata)` | [全角空格] | `data/text/jp/decimal_text.cc` → `src/decimal_text.cc`<br>`include/decimal_text.hh` | gUnk_PreUiTextLayoutFullWidthSpace。 |
+| `0x080F9784`–`0x080F9786` | `src/decimal_text.o(.rodata)` | [全角空格] | `data/text/jp/decimal_text.cc` → `src/decimal_text.cc`<br>`include/decimal_text.hh` | gText_Decimal_FullWidthSpace。 |
 | `0x080F9787`–`0x080F9787` | 对象内自然对齐 | [对齐] | 普通文本对齐 | 1字节零间隙。 |
-| `0x080F9788`–`0x080F978A` | `src/decimal_text.o(.rodata)` | [全角连字号] | `data/text/jp/decimal_text.cc` → `src/decimal_text.cc`<br>`include/decimal_text.hh` | gUnk_PreUiTextLayoutFullWidthHyphen。 |
+| `0x080F9788`–`0x080F978A` | `src/decimal_text.o(.rodata)` | [全角连字号] | `data/text/jp/decimal_text.cc` → `src/decimal_text.cc`<br>`include/decimal_text.hh` | gText_Decimal_FullWidthHyphen。 |
 | `0x080F978B`–`0x080F978B` | 下一输入自然对齐 | [对齐] | 普通对象对齐 | 1字节零间隙。 |
 | `0x080F978C`–`0x080F9795` | `src/ui_state.o(.rodata)` | [自然库输出] | `src/ui_state.cc`<br>`include/ui_state.hh` | 真实状态对象及其输出存储分配API的标准声明输出；原12字节缺口已由正常生成及对齐恢复。 |
 | `0x080F9796`–`0x080F9797` | 对象内自然对齐 | [对齐] | 普通对象对齐 | 2字节零间隙。 |
@@ -5672,7 +5672,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F9EE0`–`0x080F9EF3` | `src/spouse_gift.o(.rodata)` | [数据] | `src/spouse_gift.cc`<br>`include/spouse_gift.hh` | `gSpouseGiftArticleSelectionEntries`；汇编调用为符号重定位 |
 | `0x080F9EF4`–`0x080F9EF9` | `src/farm_house.o(.rodata)` | [数据] | `src/farm_house.cc`<br>`include/farm_house.hh` | `gFarmHouseBedXPositions`；唯一汇编调用为符号重定位 |
 | `0x080F9EFA`–`0x080F9EFB` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
-| `0x080F9EFC`–`0x080F9F7F` | `src/ui_state.o(.rodata)` | [文本与数据] | `data/text/us/ui_state.cc` → `src/ui_state.cc`<br>`include/ui_state.hh` | 运行时字符串 `2` 项<br>`gUnk_PreUiTextLayoutDigitRows`, `gUnk_PreUiTextLayoutFullWidthSpace`, `gUnk_PreUiTextLayoutFullWidthHyphen`, `gUiTextLayoutPositionTable`, `gUiSharedTiles`, `gUiSharedTileByteCount`, `gUiSharedPalette`, `gUiSharedPaletteByteCount`<br>两个原始资源入口为 `data_0813B288.s` 中的直接标签，所有已知使用处均为符号重定位 |
+| `0x080F9EFC`–`0x080F9F7F` | `src/ui_state.o(.rodata)` | [文本与数据] | `data/text/us/ui_state.cc` → `src/ui_state.cc`<br>`include/ui_state.hh` | 运行时字符串 `2` 项<br>`gText_Decimal_FullWidthDigits`, `gText_Decimal_FullWidthSpace`, `gText_Decimal_FullWidthHyphen`, `gUiTextLayoutPositionTable`, `gUiSharedTiles`, `gUiSharedTileByteCount`, `gUiSharedPalette`, `gUiSharedPaletteByteCount`<br>两个原始资源入口为 `data_0813B288.s` 中的直接标签，所有已知使用处均为符号重定位 |
 | `0x080F9F80`–`0x080FA157` | `src/new_game_name_entry_ui_data.o(.rodata)` | [文本与数据] | `data/text/us/new_game_name_entry_ui_data.cc` → `src/new_game_name_entry_ui_data.cc`<br>`include/new_game_name_entry_ui_data.hh` | 运行时字符串 `1` 项、30 行固定宽度 `gText_NameEntry_PresetAnimalNames`、`gNewGameNameEntryUiCharacterCodes`<br>runtime 文本、姓名数组和字形表在同一对象中按 ROM 顺序排列；所有已知汇编读取为符号重定位 |
 | `0x080FA158`–`0x080FA173` | `src/frisbee_scoreboard.o(.rodata)` | [嵌入文本] | `data/text/us/frisbee_scoreboard.cc` → `src/frisbee_scoreboard.cc`<br>`include/frisbee_scoreboard.hh` | `gText_Frisbee_TournamentScoreboard`；唯一汇编调用为符号重定位<br>后续飞盘文本与本对象之间夹有动物节数据，故保持独立模块 |
 | `0x080FA174`–`0x080FA39B` | `src/animal_festival_ranking_score_data.o(.rodata)` | [文本与数据] | `data/text/us/animal_festival_ranking_score_data.cc` → `src/animal_festival_ranking_score_data.cc`<br>`include/animal_festival_ranking_score_data.hh` | `gAnimalFestivalRankingScoreTable`、运行时字符串 `1` 项、`gUnk_080FA246`、`gUnk_080FA264`、`gUnk_080FA2E8`、`gUnk_080FA36C`、`gAnimalFestivalRewardChanceWeights`、`gAnimalFestivalRewardArticleIds`<br>对象内 `00` 对齐 `2` 字节；所有已知汇编读取均为符号重定位，未证实含义的原始表保留 `gUnk` 名称 |

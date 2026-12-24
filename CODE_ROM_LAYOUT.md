@@ -30247,10 +30247,10 @@ ROM 逐字节／SHA-1、保留重定位的完整链接与直接调用核查全�
 | DE | `0x0804EA5C–0x0804EB7C` | `func_0804EC84` 位于 `0x0804EB7C` |
 
 每区完整函数为 288 字节，含原有 12 字节常量池。实际数字字形
-由 `gUnk_PreUiTextLayoutDigitRows[10][3]` 管理，每行是两个编码
+由 `gText_Decimal_FullWidthDigits[10][3]` 管理，每行是两个编码
 字节和字符串终止符；空格、减号也直接调用既有文本符号。
 原循环先验证字符为 ASCII `48..57`，随后仍用该原始字符乘以 3，
-故数字常量池必须引用 `gUnk_PreUiTextLayoutDigitRows - ('0' * 3)`。
+故数字常量池必须引用 `gText_Decimal_FullWidthDigits - ('0' * 3)`。
 这是真实的数组索引基址偏置：最终访问地址为
 `DigitRows + (character - '0') * 3`，不是脚本索引表内的数据。
 海外版旧 `gEventScriptTable + 0x14A4` 关联已删除，JP 的三个原始
