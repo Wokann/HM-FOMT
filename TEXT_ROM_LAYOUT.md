@@ -1948,7 +1948,7 @@ EU、DE 仍分别位于 `0x080E4F40`、`0x080E5B00`、`0x080E5B4C`、
 仍由编译器生成，原址和函数指针值保持不变。
 
 玩家姓名分支的实时农田查询现使用 `Farm::HasGoldenLumber()` 真实符号，
-与“当天开始时存在黄金木材”的独立事件位共同控制 `gText_Moneybags`。
+与“当天开始时存在黄金木材”的独立事件位共同控制 `gText_Scene_GoldenLumberPlayerName`。
 JP 脚本 callable `0x0C6` 内的一次固定字节调用也已改为直接符号重定位；
 四版各两处实际调用均可跟随函数地址变化。既有查询正文仍为 64 字节，
 未新增文本、别名或数据 section，此项不增加 C++ 字节统计。
@@ -3772,7 +3772,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F06DE`–`0x080F06DF` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F06E0`–`0x080F11D1` | `src/entity_ui.o(.rodata)` | [嵌入文本 / 数据] | `src/entity_ui.cc`<br>`include/entity_ui.hh`<br>`data/text/jp/entity_ui_1.cc`–`entity_ui_10.cc` | 文本 `1` 项（详见下方索引）<br>运行时字符串 `18` 项<br>`gUnk_080F0E88`, `gUnk_080F0F78`, `gUnk_080F0FCC`, `gUnk_080F1020`, `gUnk_080F1170`, `gUnk_080F1178`, … +41<br>所有外部表与运行时文本均集中在同名头文件声明；汇编读取保持符号重定位<br>单一主 UI 模块；终点由后续 `src/common_ui.o(.rodata)` 起点自然限制 |
 | `0x080F11D2`–`0x080F11D3` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
-| `0x080F11D4`–`0x080F12D9` | `src/common_ui.o(.rodata)` | [嵌入文本 / 数据] | `src/common_ui.cc`<br>`include/common_ui.hh`<br>`data/text/jp/common_ui_1.cc`–`common_ui_5.cc` | 文本 `12` 项（详见下方索引）<br>运行时字符串 `6` 项<br>`gText_EmptyUiLabel`、`gUnk_080F19AE`、`gMenuEntryIds`、`gMenuEntryLabels`、`gUnk_080F1A66`<br>五段文本严格按物理断点插入：起始固定标签/回退文本 → 半字表 → 两条运行时文本 → 菜单编号表 → 菜单标签 → 指针表 → 两条运行时文本 → 字节表 → 尾部运行时文本<br>固定容量文本槽保留原始字节；所有汇编读取均为直接符号重定位；下方起点约束此可本地化范围 |
+| `0x080F11D4`–`0x080F12D9` | `src/common_ui.o(.rodata)` | [嵌入文本 / 数据] | `src/common_ui.cc`<br>`include/common_ui.hh`<br>`data/text/jp/common_ui_1.cc`–`common_ui_5.cc` | 文本 `12` 项（详见下方索引）<br>运行时字符串 `6` 项<br>`gText_Scene_NoHorseName`、`gUnk_080F19AE`、`gMenuEntryIds`、`gMenuEntryLabels`、`gUnk_080F1A66`<br>五段文本严格按物理断点插入：起始固定标签/回退文本 → 半字表 → 两条运行时文本 → 菜单编号表 → 菜单标签 → 指针表 → 两条运行时文本 → 字节表 → 尾部运行时文本<br>固定容量文本槽保留原始字节；所有汇编读取均为直接符号重定位；下方起点约束此可本地化范围 |
 | `0x080F12DA`–`0x080F12DB` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F12DC`–`0x080F2C11` | `src/data_schedules.o(.rodata)` | [嵌入文本 / 数据] | `src/data_schedules.cc`<br>`include/data_schedules.hh`<br>`data/text/jp/data_schedules_1.cc`–`data_schedules_7.cc` | 运行时字符串 `7` 处（`gCppRuntimeBadAllocPrefix_FourthSchedule` 与 `gUnk_080F2DC0` 共同保持原 JP 的可重定位分界）<br>`ScheduleInfo_Unk_080F1A80`、`Unk_080F1A80_Schedules`、`Unk_080F1A80_Schedule_1`、`Unk_080F1A80_Schedule_2`、`Unk_080F1A80_Schedule_3`、`Unk_080F1A80_Schedule_4`，… +271<br>所有表、路径和外部声明均集中于同名模块并使用符号重定位；3 个 JP 汇编对象中的 15 个跨块调度指针也已拆为真实标签重定位；下一对象起点限制此连续块 |
 | `0x080F2C12`–`0x080F2C13` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
@@ -4757,9 +4757,9 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080EFF58` | `gText_AnimalMemorialFallbackNone` | `data/text/jp/animal_data_1.cc` | `src/animal_data.o(.rodata)` |
 | `0x080F0090` | `gText_AnimalDataFallbackNone` | `data/text/jp/animal_data_2.cc` | `src/animal_data.o(.rodata)` |
 | `0x080F06E0` | `gText_NotAvailable` | `data/text/jp/entity_ui_1.cc` | `src/entity_ui.o(.rodata)` |
-| `0x080F11D4` | `gText_Moneybags` | `data/text/jp/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
-| `0x080F11E0` | `gText_EmptyUiLabel` | `data/text/jp/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
-| `0x080F11E4` | `gText_UnnamedSetting` | `data/text/jp/common_ui_2.cc` | `src/common_ui.o(.rodata)` |
+| `0x080F11D4` | `gText_Scene_GoldenLumberPlayerName` | `data/text/jp/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
+| `0x080F11E0` | `gText_Scene_NoHorseName` | `data/text/jp/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
+| `0x080F11E4` | `gText_Scene_NoChildName` | `data/text/jp/common_ui_2.cc` | `src/common_ui.o(.rodata)` |
 | `0x080F11FC` | `gText_Fallback_Error` | `data/text/jp/common_ui_3.cc` | `src/common_ui.o(.rodata)` |
 | `0x080F1204` | `gText_Fallback_None` | `data/text/jp/common_ui_3.cc` | `src/common_ui.o(.rodata)` |
 | `0x080F1244` | `gText_Menu_Diary` | `data/text/jp/common_ui_5.cc` | `src/common_ui.o(.rodata)` |
@@ -5659,7 +5659,7 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F0E7E`–`0x080F0E7F` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F0E80`–`0x080F1971` | `src/entity_ui.o(.rodata)` | [嵌入文本 / 数据] | `src/entity_ui.cc`<br>`include/entity_ui.hh`<br>`data/text/us/entity_ui_1.cc`–`entity_ui_10.cc` | 文本 `1` 项（详见下方索引）<br>运行时字符串 `18` 项<br>`gUnk_080F0E88`, `gUnk_080F0F78`, `gUnk_080F0FCC`, `gUnk_080F1020`, `gUnk_080F1170`, `gUnk_080F1178`, … +41<br>所有外部表与运行时文本均集中在同名头文件声明；汇编读取保持符号重定位<br>单一主 UI 模块；终点由后续 `src/common_ui.o(.rodata)` 起点自然限制 |
 | `0x080F1972`–`0x080F1973` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
-| `0x080F1974`–`0x080F1A7D` | `src/common_ui.o(.rodata)` | [嵌入文本 / 数据] | `src/common_ui.cc`<br>`include/common_ui.hh`<br>`data/text/us/common_ui_1.cc`–`common_ui_5.cc` | 文本 `12` 项（详见下方索引）<br>运行时字符串 `6` 项<br>`gText_EmptyUiLabel`、`gUnk_080F19AE`、`gMenuEntryIds`、`gMenuEntryLabels`、`gUnk_080F1A66`<br>五段文本严格按物理断点插入：起始固定标签/回退文本 → 半字表 → 两条运行时文本 → 菜单编号表 → 菜单标签 → 指针表 → 两条运行时文本 → 字节表 → 尾部运行时文本<br>固定容量文本槽保留原始字节；所有汇编读取均为直接符号重定位；下方起点约束此可本地化范围 |
+| `0x080F1974`–`0x080F1A7D` | `src/common_ui.o(.rodata)` | [嵌入文本 / 数据] | `src/common_ui.cc`<br>`include/common_ui.hh`<br>`data/text/us/common_ui_1.cc`–`common_ui_5.cc` | 文本 `12` 项（详见下方索引）<br>运行时字符串 `6` 项<br>`gText_Scene_NoHorseName`、`gUnk_080F19AE`、`gMenuEntryIds`、`gMenuEntryLabels`、`gUnk_080F1A66`<br>五段文本严格按物理断点插入：起始固定标签/回退文本 → 半字表 → 两条运行时文本 → 菜单编号表 → 菜单标签 → 指针表 → 两条运行时文本 → 字节表 → 尾部运行时文本<br>固定容量文本槽保留原始字节；所有汇编读取均为直接符号重定位；下方起点约束此可本地化范围 |
 | `0x080F1A7E`–`0x080F1A7F` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
 | `0x080F1A80`–`0x080F33B5` | `src/data_schedules.o(.rodata)` | [嵌入文本 / 数据] | `src/data_schedules.cc`<br>`include/data_schedules.hh`<br>`data/text/us/data_schedules_1.cc`–`data_schedules_7.cc` | 运行时字符串 `7` 处<br>`ScheduleInfo_Unk_080F1A80`、`Unk_080F1A80_Schedules`、`Unk_080F1A80_Schedule_1`、`Unk_080F1A80_Schedule_2`、`Unk_080F1A80_Schedule_3`、`Unk_080F1A80_Schedule_4`，… +271<br>所有表、路径和外部声明均集中于同名模块并使用符号重定位；下一对象起点限制此连续块 |
 | `0x080F33B6`–`0x080F33B7` | `*fill*` | [填充] | 链接脚本填充字节 `00` | 2 字节 |
@@ -6579,9 +6579,9 @@ sections 内，未进入 ROM；移除这一未使用输入常量不构成文本�
 | `0x080F06F8` | `gText_AnimalMemorialFallbackNone` | `data/text/us/animal_data_1.cc` | `src/animal_data.o(.rodata)` |
 | `0x080F0830` | `gText_AnimalDataFallbackNone` | `data/text/us/animal_data_2.cc` | `src/animal_data.o(.rodata)` |
 | `0x080F0E80` | `gText_NotAvailable` | `data/text/us/entity_ui_1.cc` | `src/entity_ui.o(.rodata)` |
-| `0x080F1974` | `gText_Moneybags` | `data/text/us/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
-| `0x080F1980` | `gText_EmptyUiLabel` | `data/text/us/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
-| `0x080F1984` | `gText_UnnamedSetting` | `data/text/us/common_ui_2.cc` | `src/common_ui.o(.rodata)` |
+| `0x080F1974` | `gText_Scene_GoldenLumberPlayerName` | `data/text/us/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
+| `0x080F1980` | `gText_Scene_NoHorseName` | `data/text/us/common_ui_1.cc` | `src/common_ui.o(.rodata)` |
+| `0x080F1984` | `gText_Scene_NoChildName` | `data/text/us/common_ui_2.cc` | `src/common_ui.o(.rodata)` |
 | `0x080F19A0` | `gText_Fallback_Error` | `data/text/us/common_ui_3.cc` | `src/common_ui.o(.rodata)` |
 | `0x080F19A8` | `gText_Fallback_None` | `data/text/us/common_ui_3.cc` | `src/common_ui.o(.rodata)` |
 | `0x080F19E8` | `gText_Menu_Diary` | `data/text/us/common_ui_5.cc` | `src/common_ui.o(.rodata)` |
