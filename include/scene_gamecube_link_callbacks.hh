@@ -11,7 +11,7 @@
 inline JoyBusLinkProtocol::JoyBusLinkProtocol()
 {
     InitializeJoyBusContext(&context);
-    SetMode(0);
+    SetResponseMode(USE_PARTNER_RESPONSES);
 }
 
 inline void GameCubeLinkUiCore::SetPhase(u32 next)
