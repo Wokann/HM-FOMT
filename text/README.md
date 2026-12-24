@@ -12,7 +12,7 @@ The build reads the files under `text/<language>/` directly. Python 3.10+
 is only needed to exchange text with a spreadsheet. From the repository root run
 
 ```sh
-python3 text/localize.py export translations.xlsx zh-cn fr
+python3 text/localize.py export translations.xlsx fr
 python3 text/localize.py import translations.xlsx fr --template eu
 make jp LOCALIZATION=fr
 ```

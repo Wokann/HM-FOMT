@@ -1,2 +1,0 @@
-const char gText_LocationInteraction_InspectClinic2FPlant[] =
-    "植物{Press}";

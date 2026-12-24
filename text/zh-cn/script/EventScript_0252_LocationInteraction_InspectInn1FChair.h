@@ -1,2 +1,0 @@
-const char gText_LocationInteraction_InspectInn1FChair[] =
-    "椅子{Press}";

@@ -1,2 +1,0 @@
-const char gText_FamilyEvent_Karen_ChildFirstSteps_FollowupChildDialogue_ChildCallsPlayerDaDa[] =
-    "哒。{Press}";
