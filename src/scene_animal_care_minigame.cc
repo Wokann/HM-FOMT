@@ -5,6 +5,7 @@
 #include "scene_minigames.hh"
 #include "obj_palette_collection.hh"
 #include "constants/animations.h"
+#include "constants/entities.h"
 #include "constants/portraits.h"
 #include "constants/songs.h"
 #include "scene_animal_care_minigame.hh"
@@ -61,7 +62,7 @@ bool HarvestSpriteAnimalCareCore::Succeeded()
 
 extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core);
 extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core);
-extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore * core);
+extern "C" void UpdateAnimalCareBubbles(HarvestSpriteAnimalCareCore * core);
 extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore * core);
 extern "C" void ShowAnimalCareMinigameTargetScore(HarvestSpriteAnimalCareCore * core);
 extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core);
@@ -300,7 +301,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
 
     for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         IndexedResourceHandle * handle =
-            new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
+            new IndexedResourceHandle(core->emotion_bubble_archive.Get(), ENTITY_EMOTE_ANGRY, ANIMATION_STEP_NORMAL);
         core->emotion_bubble_handles[i] = handle;
         IndexedResourceSpriteParameters * replacement = new IndexedResourceSpriteParameters;
         core->emotion_bubble_parameters[i] = replacement;
@@ -316,7 +317,7 @@ extern "C" void InitializeAnimalCareMinigameDisplay(HarvestSpriteAnimalCareCore 
 
 extern "C" u16 GetAnimalCareFeedResourceIndex(HarvestSpriteAnimalCareCore *, u32);
 extern "C" u16 GetAnimalCareChickenResourceIndex(HarvestSpriteAnimalCareCore *, u32);
-extern "C" u16 GetAnimalCareTimerResourceIndex(HarvestSpriteAnimalCareCore *, u32);
+extern "C" u16 GetAnimalCareBubbleResourceIndex(HarvestSpriteAnimalCareCore *, u32);
 
 extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
 {
@@ -376,12 +377,12 @@ extern "C" void DrawAnimalCareMinigameFrame(HarvestSpriteAnimalCareCore * core)
         for (i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
 
             parameters[i]->y = core->chicken_y[i] - 24;
-            if (core->timers[i]) {
-                u8 * flags = core->phase_flags;
+            if (core->bubble_states[i]) {
+                u8 * flags = core->bubble_graphics_dirty;
                 u8 * dirty = flags + i;
                 if (*dirty) {
                     ResolveIndexedResourceHandle(core->emotion_bubble_handles[i].Get(),
-                                                 GetAnimalCareTimerResourceIndex(core, i));
+                                                 GetAnimalCareBubbleResourceIndex(core, i));
                     *dirty = 0;
                 }
                 SmartPtr<IndexedResourceHandle> & handle = *ANIMAL_CARE_SLOT(core, emotion_bubble_handles, i);
@@ -618,14 +619,14 @@ void HarvestSpriteAnimalCareCore::ResetState()
     for (i32 i = 0; i < ANIMAL_CARE_SLOT_COUNT; ++i) {
         chicken_phases[i] = ANIMAL_CARE_CHICKEN_IDLE;
         feed_states[i] = ANIMAL_CARE_FEED_IDLE;
-        timers[i] = 0;
+        bubble_states[i] = ANIMAL_CARE_BUBBLE_NONE;
         chicken_y[i] = 112;
         chicken_phase_frames[i] = 0;
         needs_wait_interval[i] = true;
         chicken_reentry_frames[i] = 0;
-        counters[i] = 0;
+        bubble_frames[i] = 0;
         chicken_graphics_dirty[i] = 1;
-        phase_flags[i] = 1;
+        bubble_graphics_dirty[i] = 1;
         feed_count_pending[i] = 1;
     }
     feed_cursor_x = 120;
@@ -656,14 +657,14 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
     i32 message_pauses = 0;
     i32 frame = 0;
     i32 wait_frames[ANIMAL_CARE_SLOT_COUNT];
-    i32 counters[ANIMAL_CARE_SLOT_COUNT];
+    i32 lesson_frames[ANIMAL_CARE_SLOT_COUNT];
     u8 fed[ANIMAL_CARE_SLOT_COUNT];
     i32 hunger_delays[ANIMAL_CARE_SLOT_COUNT];
     i32 feeding_order[ANIMAL_CARE_SLOT_COUNT];
     i32 slot;
 
     for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
-        counters[slot] = 0;
+        lesson_frames[slot] = 0;
         fed[slot] = 0;
     }
 
@@ -781,7 +782,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                     animation_dirty = 1;
                     chicken_y[2] = 0x70;
-                    timers[2] = 0;
+                    bubble_states[2] = ANIMAL_CARE_BUBBLE_NONE;
                     feed_states[2] = ANIMAL_CARE_FEED_IDLE;
                 }
             }
@@ -843,7 +844,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         message_pauses = 0;
                         frame = 0;
                         for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
-                            counters[slot] = 0;
+                            lesson_frames[slot] = 0;
                             fed[slot] = 0;
                         }
                         all_outside = 0;
@@ -881,7 +882,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             break;
         case ANIMAL_CARE_LESSON_FEEDING_EXAMPLE: {
             // The scan finishes at slot five. Access the object bytes because the
-            // tutorial writes phase_flags[0], just past chicken_graphics_dirty.
+            // tutorial writes bubble_graphics_dirty[0], just past chicken_graphics_dirty.
             u8 * const bytes = reinterpret_cast<u8 *>(this);
             size_t const dirty_offset = offsetof(HarvestSpriteAnimalCareCore, chicken_graphics_dirty);
             if (frame == 0) {
@@ -891,11 +892,11 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 chicken_graphics_dirty[2] = 1;
                 music_player_2.Start(AUDIO_SFX_THROW_ITEM);
             } else if (frame == 30) {
-                timers[2] = 1;
-                phase_flags[2] = 1;
+                bubble_states[2] = ANIMAL_CARE_BUBBLE_ANGRY;
+                bubble_graphics_dirty[2] = 1;
                 music_player_2.Start(AUDIO_SFX_ERROR);
             } else if (frame == 60) {
-                timers[2] = 0;
+                bubble_states[2] = ANIMAL_CARE_BUBBLE_NONE;
                 sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
@@ -911,8 +912,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 music_player_2.Start(AUDIO_SFX_THROW_ITEM);
             } else if (frame == 120) {
                 feed_states[2] = ANIMAL_CARE_FEED_IDLE;
-                timers[2] = 2;
-                phase_flags[2] = 1;
+                bubble_states[2] = ANIMAL_CARE_BUBBLE_HAPPY;
+                bubble_graphics_dirty[2] = 1;
                 sprite_motion = ANIMAL_CARE_SPRITE_IDLE;
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
@@ -920,7 +921,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 flags[slot] = 1;
                 music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
             } else if (frame == 150) {
-                timers[2] = 0;
+                bubble_states[2] = ANIMAL_CARE_BUBBLE_NONE;
             } else if (frame == 180) {
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_HUNGRY;
                 u8 * flags = bytes + dirty_offset;
@@ -945,11 +946,11 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 animation_dirty = 1;
                 chicken_phases[2] = ANIMAL_CARE_CHICKEN_WAITING;
                 chicken_graphics_dirty[2] = 1;
-                timers[2] = 2;
-                phase_flags[2] = 1;
+                bubble_states[2] = ANIMAL_CARE_BUBBLE_HAPPY;
+                bubble_graphics_dirty[2] = 1;
                 music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
             } else if (frame == 300) {
-                timers[2] = 0;
+                bubble_states[2] = ANIMAL_CARE_BUBBLE_NONE;
                 ui_state->EnableResume();
                 frame = -1;
                 feeding_shown = 1;
@@ -967,25 +968,25 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                     switch (chicken_phases[slot]) {
                     case ANIMAL_CARE_CHICKEN_WAITING:
-                        if (++counters[slot] == (wait_frames[slot] >> 1)) {
+                        if (++lesson_frames[slot] == (wait_frames[slot] >> 1)) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_HUNGRY;
                             chicken_graphics_dirty[slot] = 1;
-                            counters[slot] = 0;
+                            lesson_frames[slot] = 0;
                             feed_states[slot] = ANIMAL_CARE_FEED_REQUESTED;
                         }
                         break;
                     case ANIMAL_CARE_CHICKEN_HUNGRY:
-                        if (++counters[slot] == (wait_frames[slot] >> 1)) {
+                        if (++lesson_frames[slot] == (wait_frames[slot] >> 1)) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_LEAVING;
                             chicken_graphics_dirty[slot] = 1;
-                            counters[slot] = 0;
+                            lesson_frames[slot] = 0;
                             feed_states[slot] = ANIMAL_CARE_FEED_HIDDEN;
                             music_player_2.Start(AUDIO_SFX_CHICKEN_SQUAWK);
                         }
                         break;
                     case ANIMAL_CARE_CHICKEN_OUTSIDE:
-                        if (fed[slot] && ++counters[slot] == 120) {
-                            counters[slot] = 0;
+                        if (fed[slot] && ++lesson_frames[slot] == 120) {
+                            lesson_frames[slot] = 0;
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_ENTERING;
                             chicken_graphics_dirty[slot] = 1;
                         }
@@ -994,8 +995,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         if (--chicken_y[slot] == 0x70) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_IDLE;
                             chicken_graphics_dirty[slot] = 1;
-                            timers[slot] = 2;
-                            phase_flags[slot] = 1;
+                            bubble_states[slot] = ANIMAL_CARE_BUBBLE_HAPPY;
+                            bubble_graphics_dirty[slot] = 1;
                             music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
                         }
                         break;
@@ -1003,8 +1004,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         if (++chicken_y[slot] == 0xA8) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_OUTSIDE;
                             chicken_graphics_dirty[slot] = 1;
-                            timers[slot] = 1;
-                            phase_flags[slot] = 1;
+                            bubble_states[slot] = ANIMAL_CARE_BUBBLE_ANGRY;
+                            bubble_graphics_dirty[slot] = 1;
                             music_player_2.Start(AUDIO_SFX_ERROR);
                         }
                         break;
@@ -1051,7 +1052,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         }
                         break;
                     case ANIMAL_CARE_SPRITE_FEED:
-                        if (++feeding_pause > 30) {
+                        if (++feeding_pause > ANIMAL_CARE_TUTORIAL_FEED_PAUSE) {
                             if (feed_slot_index != 4)
                                 sprite_motion = ANIMAL_CARE_SPRITE_MOVE_RIGHT;
                             else
@@ -1094,16 +1095,16 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                 for (slot = 0; slot < ANIMAL_CARE_SLOT_COUNT; ++slot) {
                     switch (chicken_phases[slot]) {
                     case ANIMAL_CARE_CHICKEN_WAITING:
-                        if (++counters[slot] == wait_frames[slot]) {
-                            counters[slot] = 0;
+                        if (++lesson_frames[slot] == wait_frames[slot]) {
+                            lesson_frames[slot] = 0;
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_HUNGRY;
                             chicken_graphics_dirty[slot] = 1;
                             feed_states[slot] = ANIMAL_CARE_FEED_REQUESTED;
                         }
                         break;
                     case ANIMAL_CARE_CHICKEN_HUNGRY:
-                        if (++counters[slot] == hunger_delays[slot]) {
-                            counters[slot] = 0;
+                        if (++lesson_frames[slot] == hunger_delays[slot]) {
+                            lesson_frames[slot] = 0;
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_LEAVING;
                             chicken_graphics_dirty[slot] = 1;
                             feed_states[slot] = ANIMAL_CARE_FEED_HIDDEN;
@@ -1112,8 +1113,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         if (fed[slot]) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_IDLE;
                             chicken_graphics_dirty[slot] = 1;
-                            timers[slot] = 2;
-                            phase_flags[slot] = 1;
+                            bubble_states[slot] = ANIMAL_CARE_BUBBLE_HAPPY;
+                            bubble_graphics_dirty[slot] = 1;
                             music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
                         }
                         break;
@@ -1121,8 +1122,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         if (++chicken_y[slot] == 0xA8) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_OUTSIDE;
                             chicken_graphics_dirty[slot] = 1;
-                            timers[slot] = 1;
-                            phase_flags[slot] = 1;
+                            bubble_states[slot] = ANIMAL_CARE_BUBBLE_ANGRY;
+                            bubble_graphics_dirty[slot] = 1;
                             music_player_2.Start(AUDIO_SFX_ERROR);
                         }
                         if (fed[slot]) {
@@ -1134,8 +1135,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         if (--chicken_y[slot] == 0x70) {
                             chicken_phases[slot] = ANIMAL_CARE_CHICKEN_IDLE;
                             chicken_graphics_dirty[slot] = 1;
-                            timers[slot] = 2;
-                            phase_flags[slot] = 1;
+                            bubble_states[slot] = ANIMAL_CARE_BUBBLE_HAPPY;
+                            bubble_graphics_dirty[slot] = 1;
                             music_player_4.Start(AUDIO_SFX_STAR_SPARKLE);
                         }
                         break;
@@ -1160,7 +1161,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                     }
                     break;
                 }
-                case 1:
+                case ANIMAL_CARE_SPRITE_MOVE_LEFT:
                     feed_cursor_x -= 2;
                     UpdateAnimalCareFeedSlotIndex(this);
                     if (feed_slot_index == feeding_order[order_index]) {
@@ -1168,7 +1169,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         animation_dirty = 1;
                     }
                     break;
-                case 2:
+                case ANIMAL_CARE_SPRITE_MOVE_RIGHT:
                     feed_cursor_x += 2;
                     UpdateAnimalCareFeedSlotIndex(this);
                     if (feed_slot_index == feeding_order[order_index]) {
@@ -1176,8 +1177,8 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
                         animation_dirty = 1;
                     }
                     break;
-                case 3:
-                    if (++feeding_pause == 30) {
+                case ANIMAL_CARE_SPRITE_FEED:
+                    if (++feeding_pause == ANIMAL_CARE_TUTORIAL_FEED_PAUSE) {
                         feeding_pause = 0;
                         if (order_index == 0 || order_index == 2)
                             sprite_motion = ANIMAL_CARE_SPRITE_MOVE_LEFT;
@@ -1198,7 +1199,7 @@ void HarvestSpriteAnimalCareCore::RunInstructions()
             }
             break;
         }
-        AdvanceAnimalCareSlotCounters(this);
+        UpdateAnimalCareBubbles(this);
         DrawAnimalCareMinigameFrame(this);
     }
 }
@@ -1354,7 +1355,7 @@ extern "C" void RunAnimalCareMinigameRound(HarvestSpriteAnimalCareCore * core)
         case SPRITE_GAME_RUNNING:
             UpdateAnimalCareInput(core);
             UpdateAnimalCareChickenStates(core);
-            AdvanceAnimalCareSlotCounters(core);
+            UpdateAnimalCareBubbles(core);
             ++frame;
             UpdateAnimalCareCountdown(core, frame);
             if (frame == SPRITE_GAME_FRAMES_PER_SECOND)
@@ -1394,8 +1395,8 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
             core->chicken_phases[i] = ANIMAL_CARE_CHICKEN_IDLE;
             core->chicken_graphics_dirty[i] = 1;
         }
-        core->timers[i] = 0;
-        core->phase_flags[i] = 1;
+        core->bubble_states[i] = ANIMAL_CARE_BUBBLE_NONE;
+        core->bubble_graphics_dirty[i] = 1;
     }
 
     core->feeds_counted -= ARRAY_COUNT(core->chicken_phases);
@@ -1513,7 +1514,7 @@ extern "C" void ShowAnimalCareMinigameResults(HarvestSpriteAnimalCareCore * core
     }
 
     IndexedResourceHandle * mistake_icon =
-        new IndexedResourceHandle(core->emotion_bubble_archive.Get(), 0, ANIMATION_STEP_NORMAL);
+        new IndexedResourceHandle(core->emotion_bubble_archive.Get(), ENTITY_EMOTE_ANGRY, ANIMATION_STEP_NORMAL);
     core->mistake_icon_handle = mistake_icon;
     IndexedResourceSpriteParameters * mistake_parameters = new IndexedResourceSpriteParameters;
     core->mistake_icon_parameters = mistake_parameters;
@@ -1798,8 +1799,8 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
             i32 scaled_wait = (sample * interval_range) >> 16;
             // Computing the stride first keeps the index shift ahead of the array load.
             i32 const byte_offset = index * sizeof(core->wait_intervals[0]);
-            u16 * timers = core->wait_intervals;
-            u16 & timer = timers[index];
+            u16 * intervals = core->wait_intervals;
+            u16 & timer = intervals[index];
             bool request_pending = false;
             timer = scaled_wait + minimum_wait;
             core->needs_wait_interval[index] = request_pending;
@@ -1810,21 +1811,21 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
                 --core->chicken_y[index];
             if (core->chicken_y[index] == 112) {
                 core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_WAITING;
-                core->timers[index] = 2;
+                core->bubble_states[index] = ANIMAL_CARE_BUBBLE_HAPPY;
                 core->needs_wait_interval[index] = true;
                 core->chicken_phase_frames[index] = 0;
                 core->chicken_graphics_dirty[index] = 1;
-                core->phase_flags[index] = 1;
+                core->bubble_graphics_dirty[index] = 1;
             }
             break;
         case ANIMAL_CARE_CHICKEN_LEAVING:
             ++core->chicken_y[index];
             if (core->chicken_y[index] == 168) {
                 core->chicken_phases[index] = ANIMAL_CARE_CHICKEN_OUTSIDE;
-                core->timers[index] = 1;
+                core->bubble_states[index] = ANIMAL_CARE_BUBBLE_ANGRY;
                 ++core->feeding_mistakes;
                 core->chicken_graphics_dirty[index] = 1;
-                core->phase_flags[index] = 1;
+                core->bubble_graphics_dirty[index] = 1;
                 core->music_player_2.Start(AUDIO_SFX_ERROR);
             }
             break;
@@ -1865,20 +1866,20 @@ extern "C" void UpdateAnimalCareChickenStates(HarvestSpriteAnimalCareCore * core
     }
 }
 
-extern "C" void AdvanceAnimalCareSlotCounters(HarvestSpriteAnimalCareCore * core)
+extern "C" void UpdateAnimalCareBubbles(HarvestSpriteAnimalCareCore * core)
 {
-    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->timers)); ++index)
+    for (i32 index = 0; index < static_cast<i32>(ARRAY_COUNT(core->bubble_states)); ++index)
     {
-        switch (core->timers[index])
+        switch (core->bubble_states[index])
         {
-        case 1:
-        case 2:
-            ++core->counters[index];
-            if (core->counters[index] == 60)
+        case ANIMAL_CARE_BUBBLE_ANGRY:
+        case ANIMAL_CARE_BUBBLE_HAPPY:
+            ++core->bubble_frames[index];
+            if (core->bubble_frames[index] == ANIMAL_CARE_BUBBLE_FRAMES)
             {
-                core->counters[index] = 0;
-                core->timers[index] = 0;
-                core->phase_flags[index] = 1;
+                core->bubble_frames[index] = 0;
+                core->bubble_states[index] = ANIMAL_CARE_BUBBLE_NONE;
+                core->bubble_graphics_dirty[index] = 1;
             }
             break;
         }
@@ -1902,10 +1903,10 @@ extern "C" u16 GetAnimalCareChickenResourceIndex(HarvestSpriteAnimalCareCore * c
     return table[core->chicken_phases[index]];
 }
 
-extern "C" u16 GetAnimalCareTimerResourceIndex(HarvestSpriteAnimalCareCore * core, u32 index)
+extern "C" u16 GetAnimalCareBubbleResourceIndex(HarvestSpriteAnimalCareCore * core, u32 index)
 {
-    u16 const * table = gAnimalCareTimerResourceIndices;
-    return table[core->timers[index]];
+    u16 const * table = gAnimalCareBubbleResourceIndices;
+    return table[core->bubble_states[index]];
 }
 
 extern "C" u16 GetAnimalCareInstructionPortrait(HarvestSpriteAnimalCareCore const * core)
@@ -1922,10 +1923,10 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
     if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_IDLE) {
         if (core->chicken_phases[core->feed_slot_index] == ANIMAL_CARE_CHICKEN_WAITING) {
             core->chicken_phase_frames[core->feed_slot_index] = 0;
-            core->timers[core->feed_slot_index] = 1;
+            core->bubble_states[core->feed_slot_index] = ANIMAL_CARE_BUBBLE_ANGRY;
             ++core->feeding_mistakes;
-            core->phase_flags[core->feed_slot_index] = 1;
-            core->counters[core->feed_slot_index] = 0;
+            core->bubble_graphics_dirty[core->feed_slot_index] = 1;
+            core->bubble_frames[core->feed_slot_index] = 0;
             core->music_player_2.Start(AUDIO_SFX_ERROR);
         }
     } else if (core->feed_states[core->feed_slot_index] == ANIMAL_CARE_FEED_REQUESTED) {
@@ -1935,10 +1936,10 @@ extern "C" void ApplyAnimalCareFeedAction(HarvestSpriteAnimalCareCore * core)
         core->needs_wait_interval[core->feed_slot_index] = true;
         u32 animation_slot = core->feed_slot_index;
         core->chicken_phases[animation_slot] = ANIMAL_CARE_CHICKEN_WAITING;
-        core->timers[animation_slot] = 2;
+        core->bubble_states[animation_slot] = ANIMAL_CARE_BUBBLE_HAPPY;
         core->chicken_graphics_dirty[animation_slot] = 1;
         core->feed_count_pending[core->feed_slot_index] = 1;
-        core->phase_flags[core->feed_slot_index] = 1;
+        core->bubble_graphics_dirty[core->feed_slot_index] = 1;
         core->music_player_2.Start(AUDIO_SFX_THROW_ITEM);
     } else {
         core->music_player_2.Start(AUDIO_SFX_THROW_ITEM);
@@ -2034,8 +2035,8 @@ u16 const gAnimalCareChickenResourceIndices[ANIMAL_CARE_VISIBLE_PHASE_COUNT] = {
     ANIMATION_CHICKEN_WALK_UP,
     ANIMATION_CHICKEN_WALK,
 };
-u16 const gAnimalCareTimerResourceIndices[3] = {
-    0, 0, 5,
+u16 const gAnimalCareBubbleResourceIndices[ANIMAL_CARE_BUBBLE_COUNT] = {
+    0, ENTITY_EMOTE_ANGRY, ENTITY_EMOTE_HAPPY,
 };
 u16 const gAnimalCareInstructionPortraits[SPRITE_GAME_VARIANT_COUNT] = {
     TALK_PORTRAIT_STAID_NORMAL,
