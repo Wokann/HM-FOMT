@@ -6,10 +6,10 @@
 
 #if defined(REGION_US) || defined(REGION_EU) || defined(REGION_DE)
 // The overseas factories are followed by two separate fallback strings.
-extern char const gUnk_IntroSceneFactoryError[] ALIGN(4) =
+extern char const gIntroSceneFactoryErrorText[] ALIGN(4) =
     "Error";
 
-extern char const gUnk_IntroSceneFactoryFallbackNone[] ALIGN(4) =
+extern char const gIntroSceneFactoryNotAvailableText[] ALIGN(4) =
     "N/A ";
 #endif
 
